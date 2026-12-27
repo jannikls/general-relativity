@@ -1,0 +1,66 @@
+name: Verify Certificates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "verify/**"
+      - ".github/workflows/verify.yml"
+  pull_request:
+    paths:
+      - "verify/**"
+      - ".github/workflows/verify.yml"
+
+jobs:
+  verify-suites:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect verification suites
+        id: detect
+        run: |
+          suites=$(find verify -mindepth 2 -maxdepth 2 -name "verify_all.py" -o -name "run_all.py" -o -name "run_verify.sh" | sort)
+          if [ -z "$suites" ]; then
+            echo "has_suites=false" >> "$GITHUB_OUTPUT"
+            echo "No verification suites present yet; skipping toolchain install and replay."
+          else
+            echo "has_suites=true" >> "$GITHUB_OUTPUT"
+            echo "Found suites:"
+            echo "$suites"
+          fi
+
+      - name: Install native FLINT/Arb and Python scientific stack
+        if: steps.detect.outputs.has_suites == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential g++ clang libflint-dev libgmp-dev libmpfr-dev python3-venv python3-dev
+          python3 -m venv .ci-venv
+          .ci-venv/bin/pip install --quiet --upgrade pip
+          .ci-venv/bin/pip install --quiet python-flint sympy numpy scipy
+
+      - name: Run available verification suites
+        if: steps.detect.outputs.has_suites == 'true'
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/.ci-venv/bin:$PATH"
+          for manifest in verify/*/SHA256SUMS; do
+            [ -f "$manifest" ] || continue
+            dir=$(dirname "$manifest")
+            echo "=== Checking manifest: $dir ==="
+            (cd "$dir" && sha256sum -c SHA256SUMS)
+          done
+          for script in verify/*/verify_all.py verify/*/run_all.py; do
+            [ -f "$script" ] || continue
+            dir=$(dirname "$script")
+            base=$(basename "$script")
+            echo "=== Running verifier: $dir/$base ==="
+            (cd "$dir" && python3 -B "$base")
+          done
+          for script in verify/*/run_verify.sh; do
+            [ -f "$script" ] || continue
+            dir=$(dirname "$script")
+            echo "=== Running shell verifier: $dir/run_verify.sh ==="
+            (cd "$dir" && sh run_verify.sh)
+          done
