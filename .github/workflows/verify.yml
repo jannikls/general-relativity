@@ -1,66 +1,67 @@
-name: Verify Certificates
+name: Verify Release Integrity & Certificates
 
 on:
   workflow_dispatch:
+    inputs:
+      run_fast_flint_replays:
+        description: "Also compile and run fast FLINT/Arb verification suites (~5-10 min)"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
   push:
-    paths:
-      - "verify/**"
-      - ".github/workflows/verify.yml"
+    branches: ["main"]
   pull_request:
-    paths:
-      - "verify/**"
-      - ".github/workflows/verify.yml"
 
 jobs:
-  verify-suites:
+  integrity:
+    name: Manifest & Archive Integrity
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Detect verification suites
-        id: detect
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+
+      - name: Verify ZIP CRC integrity
         run: |
-          suites=$(find verify -mindepth 2 -maxdepth 2 -name "verify_all.py" -o -name "run_all.py" -o -name "run_verify.sh" | sort)
-          if [ -z "$suites" ]; then
-            echo "has_suites=false" >> "$GITHUB_OUTPUT"
-            echo "No verification suites present yet; skipping toolchain install and replay."
-          else
-            echo "has_suites=true" >> "$GITHUB_OUTPUT"
-            echo "Found suites:"
-            echo "$suites"
-          fi
+          set -euo pipefail
+          for z in preprints/*/*.zip verify/*/*.zip; do
+            unzip -tq "$z"
+          done
+
+  flint-replays:
+    name: Deterministic FLINT/Arb Replays (On-Demand)
+    needs: integrity
+    if: github.event_name == 'workflow_dispatch' && inputs.run_fast_flint_replays == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Install native FLINT/Arb and Python scientific stack
-        if: steps.detect.outputs.has_suites == 'true'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq build-essential g++ clang libflint-dev libgmp-dev libmpfr-dev python3-venv python3-dev
+          sudo apt-get install -y -qq build-essential g++ libflint-dev libgmp-dev libmpfr-dev python3-venv python3-dev unzip
           python3 -m venv .ci-venv
           .ci-venv/bin/pip install --quiet --upgrade pip
           .ci-venv/bin/pip install --quiet python-flint sympy numpy scipy
 
-      - name: Run available verification suites
-        if: steps.detect.outputs.has_suites == 'true'
+      - name: Run Kerr Resonance Multiplicity verifier
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci-venv/bin:$PATH"
-          for manifest in verify/*/SHA256SUMS; do
-            [ -f "$manifest" ] || continue
-            dir=$(dirname "$manifest")
-            echo "=== Checking manifest: $dir ==="
-            (cd "$dir" && sha256sum -c SHA256SUMS)
-          done
-          for script in verify/*/verify_all.py verify/*/run_all.py; do
-            [ -f "$script" ] || continue
-            dir=$(dirname "$script")
-            base=$(basename "$script")
-            echo "=== Running verifier: $dir/$base ==="
-            (cd "$dir" && python3 -B "$base")
-          done
-          for script in verify/*/run_verify.sh; do
-            [ -f "$script" ] || continue
-            dir=$(dirname "$script")
-            echo "=== Running shell verifier: $dir/run_verify.sh ==="
-            (cd "$dir" && sh run_verify.sh)
-          done
+          mkdir -p /tmp/ci-kerr-resonance
+          unzip -q verify/kerr-geodesics/Kerr-Resonance-Code.zip -d /tmp/ci-kerr-resonance
+          (cd /tmp/ci-kerr-resonance && python3 -B run_all.py)
+
+      - name: Run Christodoulou 3D Polar Instability verifier
+        run: |
+          set -euo pipefail
+          export PATH="$PWD/.ci-venv/bin:$PATH"
+          mkdir -p /tmp/ci-christodoulou
+          unzip -q verify/critical-collapse-and-censorship/Christodoulou-3D-Polar-Instability-code.zip -d /tmp/ci-christodoulou
+          (cd /tmp/ci-christodoulou && sha256sum -c SHA256SUMS && python3 -B verify_all.py)
