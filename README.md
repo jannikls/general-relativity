@@ -1,6 +1,6 @@
 # General Relativity
 
-Nine preprints in four-dimensional general relativity, with LaTeX sources and FLINT/Arb verification code.
+AI-assisted contributions to general relativity: nine preprints, with LaTeX sources and FLINT/Arb verification code.
 
 ## Papers
 
@@ -28,7 +28,7 @@ Build and replay instructions are in [VERIFICATION.md](VERIFICATION.md). Per-pap
 
 ## Notes
 
-- These are unrefereed preprints produced with AI assistance (symbolic computation, verification code, and drafting) and are provided as is.
+- Unrefereed preprints provided as is; symbolic computation, verification code, and drafting were AI-assisted.
 - Open an [issue](https://github.com/jannikls/general-relativity/issues) for errors, verification problems, or missing prior/concurrent references. Updates are logged in [HISTORY.md](HISTORY.md).
 
 ## License
