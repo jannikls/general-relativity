@@ -1,10 +1,6 @@
-# Verification & Reproduction Guide
+# Verification
 
-Every manuscript in this repository is paired with a reproducible LaTeX source archive (`preprints/*/*-source.zip`) and a standalone deterministic verification suite (`verify/*/*.zip`, plus the 80 MB Choptuik archive on the `v1.0.0` GitHub Release).
-
----
-
-## 1. Verify Checksums & Archive Integrity
+## Checksums
 
 ```sh
 # macOS
@@ -14,64 +10,51 @@ shasum -a 256 -c SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-All tracked ZIPs can be CRC-checked with:
+## Dependencies
 
-```sh
-for z in preprints/*/*.zip verify/*/*.zip; do unzip -tq "$z"; done
-```
+Ubuntu 24.04:
 
----
-
-## 2. Install FLINT/Arb and Python Dependencies
-
-### Ubuntu 24.04 (Linux x86_64)
 ```sh
 sudo apt-get update
 sudo apt-get install -y build-essential g++ libflint-dev libgmp-dev libmpfr-dev python3-venv python3-dev unzip
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install python-flint sympy numpy scipy
 ```
 
-### macOS (Apple Silicon / Homebrew)
+macOS (Homebrew):
+
 ```sh
 brew install flint gmp mpfr
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install python-flint sympy numpy scipy
 ```
 
----
+## Running a verifier
 
-## 3. Run a Standalone Verifier
-
-Extract any code archive into a clean temporary directory and run its verifier **with `-B` and assertions enabled** (never pass `-O` or `-OO` — the drivers intentionally refuse optimized execution):
+Unzip any code archive into a temporary directory and run its driver with assertions enabled (do not pass `-O` or `-OO`, which the drivers reject):
 
 ```sh
-# Example 1: Kerr Resonance Multiplicity (~30s)
 unzip -q verify/kerr-geodesics/Kerr-Resonance-Code.zip -d /tmp/verify-kerr
 (cd /tmp/verify-kerr && python3 -B run_all.py)
-
-# Example 2: Christodoulou 3D Polar Instability (~3 min)
-unzip -q verify/critical-collapse-and-censorship/Christodoulou-3D-Polar-Instability-code.zip -d /tmp/verify-christodoulou
-(cd /tmp/verify-christodoulou && shasum -a 256 -c SHA256SUMS && python3 -B verify_all.py)
 ```
 
-Each code ZIP contains its own `README` detailing exact flags, runtime, memory footprint, and architecture notes.
+Each archive includes a `README` with its entry point, expected runtime, and memory requirements.
 
----
-
-## 4. Verify `RefAplusB.dat` Against `arXiv:1203.3766` (Choptuik Paper)
-
-The Choptuik all-$\ell$ mode-stability proof uses the exact background enclosure of Reiterer & Trubowitz (`arXiv:1203.3766`, *CMP* 368, 2019). Independent auditors should download the ancillary file `RefAplusB.dat` directly from `https://arxiv.org/src/1203.3766` and confirm its SHA-256 matches the copy pinned inside `Choptuik-All-Ell-Mode-Stability-code.zip`.
-
----
-
-## 5. Rebuild Any PDF From Source
+## Rebuilding a PDF
 
 ```sh
 unzip -q preprints/critical-collapse-and-censorship/Christodoulou-3D-Polar-Instability-source.zip -d /tmp/build-paper
 (cd /tmp/build-paper && for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex; done)
 ```
 
-Rebuilds are byte-identical on TeX Live 2022 (`pdfTeX 1.40.24`).
+## Computational dependencies and scope notes
+
+- **`Kerr-Resonance-Multiplicity.pdf`**: C++20 outward-rounded binary64 interval/affine arithmetic with 170-bit Arb tables, 760-bit Arb root isolation, and FLINT polynomial factorization. Covers exterior regular bound timelike tori ($0 \le a < 1, 0 < E < 1$); excludes exact extremality and zero-amplitude boundary orbits.
+- **`Fourfold-Kerr-Isofrequency.pdf`**: FLINT/Arb interval Newton contractions at $a/M = 0.99999$ on a nonresonant frequency cube of radius $10^{-108}$, cross-checked with Boyer–Lindquist geodesic ODE integrations.
+- **`Kerr-Newman-Global-Superradiance-Exact-Maximum.pdf`**: C++20 FLINT/Arb and outward-rounded binary64 radial transport, 256-bit Arb Bernstein-ellipse Rouché patches, and fixed-charge concavity checks. Scope is neutral ($q = 0$) massive separated test Klein–Gordon fields on subextremal Kerr–Newman ($a^2 + Q^2 < M^2$); excludes charged fields, backreaction, transients, and exact extremality.
+- **`Kerr-Extremal-Ringdown-Bifurcation.pdf`**: C++20 FLINT/Arb Taylor-model contractions linking Leaver continued fractions across $0 \le a < 1$ to extremal double-confluent Heun matching as $\sqrt{1-a^2} \to 0^+$. Tracks 12 gravitational quadrupole branches ($m=2, n=0\ldots 7$; $m=1, n=0\ldots 3$); makes no claim about untracked overtones.
+- **`Kerr-dS-Real-EP3-SCC.pdf`**: 400-bit `python-flint`/Arb Taylor transport and Rouché winding proofs for the two real-parameter cubic exceptional points ($EP_3$). The global high-$m$ proof of $\beta < 1/2$ on rotating Kerr–dS is analytic prose, not machine-checked.
+- **`Choptuik-All-Ell-Mode-Stability.pdf`**: Conditional on the published Reiterer–Trubowitz (2019, *CMP* 368; `arXiv:1203.3766`) background enclosure imported via `RefAplusB.dat` (which should be checked against the ancillary archive of `arXiv:1203.3766`). Uses C++20 FLINT/Arb, bounded binary64 finite-product kernels, energy currents, and weighted-$\ell^1$ right inverses. Establishes linear Floquet mode stability in the stated analytic profile spaces, not nonlinear 3+1D evolution.
+- **`Christodoulou-3D-Polar-Instability.pdf`**: Small-$k$ instability theorem is analytic; finite-$k$ enclosures use 448-bit FLINT/Arb Picard/Taylor ODE bounds. Linear separated polar modes in the past cone only; no nonlinear evolution claim.
+- **`Hirschmann-Eardley-Polar-Instability.pdf`**: Analytic past-cone matching with Arb remainder bounds for $\ell=1,2$ polar modes, and interval Cholesky checks for all-$\ell \ge 2$ axial energy currents on Hirschmann–Eardley and Evans–Coleman backgrounds.
+- **`Vacuum-AdS4-Standing-Geon-Splitting.pdf`**: Exact rational arithmetic (FLINT/SymPy) and Arb bounds for the 4-wave resonant tensor and 5th-order splitting. Perturbative/formal statement; nonlinear periodic existence and Banach Floquet stability remain open.

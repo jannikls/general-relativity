@@ -1,15 +1,12 @@
 ---
-name: Prior or Concurrent Work Notice
-about: Flag overlapping literature, missing citations, or priority corrections
-title: "[Priority] "
+name: Prior or concurrent work
+about: Report overlapping literature or missing citations
+title: "[Literature] "
 labels: ["literature"]
 ---
 
-### Affected Manuscript
-- Folder / title:
+**Manuscript:**
 
-### Prior or Concurrent Reference(s)
-- Authors, title, year, arXiv ID / DOI / journal:
+**Reference (authors, year, arXiv ID / DOI):**
 
-### Specific Overlap or Correction
-Please indicate which theorem, bound, or construction overlaps and how attribution should be updated:
+**Details:**

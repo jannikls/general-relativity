@@ -1,10 +1,10 @@
-name: Verify Release Integrity & Certificates
+name: Verify archives
 
 on:
   workflow_dispatch:
     inputs:
       run_fast_flint_replays:
-        description: "Also compile and run fast FLINT/Arb verification suites (~5-10 min)"
+        description: "Also compile and run fast FLINT/Arb verifiers (~5-10 min)"
         required: false
         default: "true"
         type: choice
@@ -17,16 +17,15 @@ on:
 
 jobs:
   integrity:
-    name: Manifest & Archive Integrity
+    name: Checksums and ZIPs
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Verify SHA256SUMS
         run: sha256sum -c SHA256SUMS
 
-      - name: Verify ZIP CRC integrity
+      - name: Verify ZIP integrity
         run: |
           set -euo pipefail
           for z in preprints/*/*.zip verify/*/*.zip; do
@@ -34,15 +33,14 @@ jobs:
           done
 
   flint-replays:
-    name: Deterministic FLINT/Arb Replays (On-Demand)
+    name: FLINT/Arb replays (manual)
     needs: integrity
     if: github.event_name == 'workflow_dispatch' && inputs.run_fast_flint_replays == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Install native FLINT/Arb and Python scientific stack
+      - name: Install FLINT/Arb and Python dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq build-essential g++ libflint-dev libgmp-dev libmpfr-dev python3-venv python3-dev unzip
@@ -50,7 +48,7 @@ jobs:
           .ci-venv/bin/pip install --quiet --upgrade pip
           .ci-venv/bin/pip install --quiet python-flint sympy numpy scipy
 
-      - name: Run Kerr Resonance Multiplicity verifier
+      - name: Kerr Resonance Multiplicity
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci-venv/bin:$PATH"
@@ -58,7 +56,7 @@ jobs:
           unzip -q verify/kerr-geodesics/Kerr-Resonance-Code.zip -d /tmp/ci-kerr-resonance
           (cd /tmp/ci-kerr-resonance && python3 -B run_all.py)
 
-      - name: Run Christodoulou 3D Polar Instability verifier
+      - name: Christodoulou 3D Polar Instability
         run: |
           set -euo pipefail
           export PATH="$PWD/.ci-venv/bin:$PATH"

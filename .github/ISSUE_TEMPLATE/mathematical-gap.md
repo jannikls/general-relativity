@@ -1,21 +1,16 @@
 ---
-name: Mathematical or Verification Gap
-about: Report a proof gap, sign/convention error, arithmetic defect, or failed replay
-title: "[Gap] "
+name: Error or verification issue
+about: Report a proof gap, sign error, or verification failure
+title: "[Issue] "
 labels: ["verification"]
 ---
 
-### Affected Manuscript / Package
-- Folder / title:
-- Version / commit hash:
+**Manuscript / archive:**
 
-### Location
-- Section / Lemma / Theorem / Equation (or file + line number):
+**Location (section, theorem, equation, or file/line):**
 
-### Description of the Issue
-Please describe the mathematical gap, sign or convention discrepancy, edge case, or verification failure:
+**Description:**
 
-### Reproduction Steps (if computational)
+**Reproduction (if computational):**
 ```sh
-# Commands and environment (OS, compiler, FLINT/Python versions)
 ```

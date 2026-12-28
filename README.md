@@ -24,12 +24,12 @@ Check archive integrity:
 shasum -a 256 -c SHA256SUMS
 ```
 
-Build and replay instructions are in [VERIFICATION.md](VERIFICATION.md). Per-paper assumptions, arithmetic models, and scope limits are in [audits/TRUSTED_COMPUTING_BASE.md](audits/TRUSTED_COMPUTING_BASE.md). Checksums for the 80 MB Choptuik code archive are in [SHA256SUMS.release-assets](SHA256SUMS.release-assets).
+Build instructions, dependencies, and per-paper computational assumptions are in [VERIFICATION.md](VERIFICATION.md). Checksums for the 80 MB Choptuik code archive are in [SHA256SUMS.release-assets](SHA256SUMS.release-assets).
 
 ## Notes
 
 - Symbolic calculations, FLINT/Arb verification suites, and manuscript drafts were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but these preprints have not been peer reviewed and could still contain errors or omissions.
-- Released as research data. Open an [issue](https://github.com/jannikls/general-relativity/issues) for errors, verification problems, or missing prior/concurrent references. Updates are logged in [HISTORY.md](HISTORY.md).
+- Released as research data. Open an [issue](https://github.com/jannikls/general-relativity/issues) for errors, verification problems, or missing references. Updates are logged in [HISTORY.md](HISTORY.md).
 
 ## License
 
