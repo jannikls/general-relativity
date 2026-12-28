@@ -28,8 +28,8 @@ Build and replay instructions are in [VERIFICATION.md](VERIFICATION.md). Per-pap
 
 ## Notes
 
-- Unrefereed preprints provided as is; symbolic computation, verification code, and drafting were AI-assisted.
-- Open an [issue](https://github.com/jannikls/general-relativity/issues) for errors, verification problems, or missing prior/concurrent references. Updates are logged in [HISTORY.md](HISTORY.md).
+- Symbolic calculations, FLINT/Arb verification suites, and manuscript drafts were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but these preprints have not been peer reviewed and could still contain errors or omissions.
+- Released as research data. Open an [issue](https://github.com/jannikls/general-relativity/issues) for errors, verification problems, or missing prior/concurrent references. Updates are logged in [HISTORY.md](HISTORY.md).
 
 ## License
 
