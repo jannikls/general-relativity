@@ -1,6 +1,6 @@
 module
 
-public import NoHair.Seal.Boundary
-public import NoHair.Seal.PD
-public import NoHair.Seal.Reconstruction
-public import NoHair.Seal.Scaled
+public import NoHair.Geometry.Boundary
+public import NoHair.Geometry.PD
+public import NoHair.Geometry.Reconstruction
+public import NoHair.Geometry.Scaled

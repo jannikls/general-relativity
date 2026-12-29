@@ -4,7 +4,7 @@ if sys.flags.optimize:
     raise SystemExit("Unoptimized Python required")
 import contextlib, io, json
 from pathlib import Path
-import referee_metrics as m
+import frame_metrics as m
 mp=m.mp
 def run():
     report=io.StringIO()
@@ -14,7 +14,7 @@ def run():
         mp.mp.dps=prec
         m.saved={}; m.worst={}; m.tests=[]
         with contextlib.redirect_stdout(report):
-            m.audit(False)
+            m.evaluate_samples(False)
         assert len(m.tests)==len(m.saved)==52
         passes.append(m.saved)
         observations.append({t:d for t,d in m.tests})

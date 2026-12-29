@@ -38,7 +38,7 @@ def partition():
         "1.72440400090661477061063485269570696)e-7\n"
         "surface 14784 retained 196 error < 2e-16 weighted < 2e-13 1e-13 1e-14\n"
         "dc_fixed_b < -3e-7 | exterior 46 interior 6\n"
-        "basin 46 dc_fixed_a < -2e-8 hessian < -1e-7 I | Kerr corner dc_fixed_a > 8e-8\n"
+        "basin 46 dc_fixed_a < -2e-8 hessian < -1e-7 I | unshifted corner dc_fixed_a > 8e-8\n"
     )
     records.append(b"".join(lines))
     need(records[-1] == expected.encode(), "surface gates")

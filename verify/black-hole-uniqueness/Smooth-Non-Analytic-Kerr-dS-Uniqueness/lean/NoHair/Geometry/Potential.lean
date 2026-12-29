@@ -4,7 +4,7 @@ public import NoHair.Model
 
 @[expose] public section
 noncomputable section
-namespace NoHair.Seal
+namespace NoHair.Geometry
 open Complex
 
 /-- Pullback by simultaneous reversal of the two orbit coordinates, in the
@@ -132,4 +132,4 @@ theorem equation (B : Basis) (P : Projection F z f) (hy : P.y = reverseOrbit P.x
   rw [← frame_free B P hy]
   exact projected_equation P
 
-end NoHair.Seal
+end NoHair.Geometry

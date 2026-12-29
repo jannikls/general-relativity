@@ -26,10 +26,7 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 # The version and commit are reported in the supplied kernel transcript.
 VERSION = "4.37.1"
 COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
-TRANSCRIPTS = {
-    "axioms.log": "a061fd1941f76d1c009f2ab82abe0ac5b17635dd81cc927a4f2ab603f2c5f38e",
-    "kernel.log": "20da19efba2fc168ce6f7207a9e9ea1a324ff7c7903cde54847320440552918c",
-}
+REPLAY_SHA256 = "963f304a66c86fa5504337e67c018375099d7b63542e1182d717bb505e6b3453"
 STANDARD = "propext, Classical.choice, Quot.sound"
 
 
@@ -98,7 +95,7 @@ def mathematical_checks():
         ("exact_checks.py", "exact.log", ()),
         ("pd_exact.py", "polynomial.log", ()),
         ("outside_lineage_check.py", "coordinate.log", ()),
-        ("referee_metrics.py", "numeric_replay.log", ("140",)),
+        ("frame_metrics.py", "numeric_replay.log", ("140",)),
         ("observations.py", "observations.json", ()),
     ):
         result = python_check(script, *arguments)
@@ -115,7 +112,7 @@ def mathematical_checks():
 
 
 def sources():
-    """Enumerate the exact Lean tree and derive the independent axiom query."""
+    """Match the full source inventory against the shipped axiom queries."""
     check(not LEAN.is_symlink() and LEAN.is_dir(), "invalid Lean root")
     hashes, modules, declarations = {}, {}, []
     for path in sorted(LEAN.rglob("*")):
@@ -142,7 +139,7 @@ def sources():
         print(f"  {len(local):2d}  {module}")
     names = sorted(declarations)
     check(len(names) == len(set(names)) == 82 and
-          sum(n.startswith("NoHair.Seal.") for n in names) == 38, "unexpected declaration list")
+          sum(n.startswith("NoHair.Geometry.") for n in names) == 38, "unexpected declaration list")
     check(len(hashes) == 16 and len(modules) == 12, "incomplete Lean source inventory")
     imports, pending = set(), ["NoHair"]
     while pending:
@@ -152,10 +149,8 @@ def sources():
             pending.extend(modules[module])
     check(imports == set(modules), "unreachable local module")
     listed = (LEAN / "CheckAxioms.lean").read_text(encoding="utf-8")
-    check(sorted(re.findall(r"^#print axioms (\S+)$", listed, re.M)) == names,
-          "source queries do not cover the declaration list")
-    query = "import NoHair\n" + "".join(f"#print axioms {n}\n" for n in names)
-    hashes["Referee.lean"] = digest(query.encode())
+    query_names = re.findall(r"^#print axioms (\S+)$", listed, re.M)
+    check(sorted(query_names) == names, "source queries do not cover the declaration list")
     check((LEAN / "lean-toolchain").read_text().strip() == f"leanprover/lean4:v{VERSION}",
           "unexpected toolchain")
     packages = json.loads((LEAN / "lake-manifest.json").read_bytes())["packages"]
@@ -163,7 +158,7 @@ def sources():
     check(len(pins) == len(packages) == 9 and all(re.fullmatch(r"[a-f0-9]{40}", rev)
           for rev in pins.values()) and pins["mathlib"] == "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
           "unexpected dependency revisions")
-    return hashes, sorted(modules), names, query, pins
+    return hashes, sorted(modules), query_names, pins
 
 
 def axiom_reports(log, names):
@@ -178,84 +173,121 @@ def module_replay(log, modules):
           "per-module replay list differs from sources")
 
 
+def commands(pins):
+    return ["lean --version", "lake --version",
+            *(f"git -C .lake/packages/{name} rev-parse HEAD" for name in sorted(pins)),
+            "lake clean curvature", "lake build NoHair",
+            "lake env lean -DwarningAsError=true CheckAxioms.lean",
+            "lake env leanchecker -v NoHair", "lake env leanchecker --fresh -v NoHair"]
+
+
+def check_replay(outputs, modules, names, pins):
+    check(list(outputs) == commands(pins), "Lean replay command sequence changed")
+    version = outputs["lean --version"]
+    check(f"Lean (version {VERSION}," in version and f"commit {COMMIT}," in version and
+          f"Lean version {VERSION}" in outputs["lake --version"], "unexpected toolchain")
+    for package, revision in pins.items():
+        check(outputs[f"git -C .lake/packages/{package} rev-parse HEAD"] == revision,
+              f"changed checkout {package}")
+    build = outputs["lake build NoHair"]
+    check("Build completed successfully" in build and
+          sorted(re.findall(r" Built (NoHair[\w.]*) ", build)) == modules,
+          "Lean build differs from module inventory")
+    axiom_reports(outputs["lake env lean -DwarningAsError=true CheckAxioms.lean"], names)
+    module_replay(outputs["lake env leanchecker -v NoHair"], modules)
+    check(outputs["lake env leanchecker --fresh -v NoHair"] == "replaying NoHair with --fresh",
+          "fresh kernel replay missing")
+    check(not re.search(r"warning:|error:|sorryAx", "\n".join(outputs.values()), re.I),
+          "Lean diagnostic")
+
+
+def replay_text(outputs, hashes):
+    """Portable transcript of successful commands with their complete output."""
+    lines = ["SHA256 of Lean sources and configuration",
+             *(f"{value}  {name}" for name, value in sorted(hashes.items()))]
+    for cmd, output in outputs.items():
+        lines.append("$ " + cmd)
+        if output:
+            lines.append(output)
+        lines.append("exit 0")
+    lines.append("SHA256 unchanged for all 16 inputs")
+    return "\n".join(lines) + "\n"
+
+
 def recorded_lean():
-    for name, value in TRANSCRIPTS.items():
-        check(sha(EVIDENCE / name) == value, f"changed Lean transcript {name}")
-    ax = (EVIDENCE / "axioms.log").read_text(encoding="utf-8")
-    kernel = (EVIDENCE / "kernel.log").read_text(encoding="utf-8")
-    hashes, modules, names, query, pins = sources()
-    records = re.findall(r"^([0-9a-f]{64})  (.+)$", ax, re.M)
-    recorded = [(name, h) for h, name in records if not name.startswith(".lake/")]
-    check(sorted(recorded) == sorted(hashes.items()), "Lean source hash mismatch")
-    objects = [name for _, name in records if name.startswith(".lake/")]
-    check(sorted(objects) == sorted(".lake/build/lib/lean/" + m.replace(".", "/") + ".olean"
-                                    for m in modules), "incomplete recorded object inventory")
-    for log, copies in ((ax, 1), (kernel, 2)):
-        matched = re.findall(r"^(.+): OK$", log, re.M)
-        check(sorted(matched) == sorted(list(hashes) * copies), "missing source check")
-        axiom_reports(log, names)
-    passed("16 source and configuration files plus a reconstructed query match recorded hashes")
-    passed("9 dependency revisions in the pinned manifest, 82 declarations, no proof holes")
-    check(f"Lean (version {VERSION}," in kernel and f"commit {COMMIT}," in kernel,
-          "recorded Lean version mismatch")
-    check(sorted(re.findall(r" Built (NoHair[\w.]*) ", kernel)) == modules,
-          "recorded build list differs from sources")
-    module_replay(kernel, modules)
-    for marker in ("$ lake clean ", "$ lake build\n", "Build completed successfully",
-                   "$ lake env leanchecker --fresh -v NoHair", "replaying NoHair with --fresh",
-                   "leanchecker fresh exited 0", "$ lake env leanchecker -v NoHair",
-                   "leanchecker per-module exited 0", "AXIOMS 82/82 OK"):
-        check(marker in kernel, f"missing kernel record {marker}")
-    check("independent sweep exit 0" in ax, "no independent axiom result")
-    passed(f"recorded Lean {VERSION} build, fresh kernel replay and {len(modules)} modules")
-    passed(f"both recorded axiom sweeps cover all {len(names)} names, only {STANDARD}")
-    return hashes, modules, names, query, pins
+    hashes, modules, names, pins = sources()
+    log = EVIDENCE / "lean-replay.log"
+    check(sha(log) == REPLAY_SHA256, "changed Lean transcript")
+    text = log.read_text(encoding="utf-8")
+    outputs = {}
+    for part in text.split("\n$ ")[1:]:
+        cmd, body = part.split("\n", 1)
+        outputs[cmd] = body.split("exit 0", 1)[0].rstrip()
+    check(text == replay_text(outputs, hashes), "Lean source hash or command status mismatch")
+    check_replay(outputs, modules, names, pins)
+    passed("16 Lean source and configuration hashes, 9 pinned revisions")
+    passed(f"recorded Lean {VERSION} build, {len(modules)} modules and fresh kernel replay")
+    passed(f"all {len(names)} recorded axiom reports match the sources, only {STANDARD}")
+    return hashes, modules, names, pins
 
 
-def live_lean(hashes, modules, names, query, pins):
-    """Build only in a disposable copy. Dependency checkout may require network access."""
+def live_lean(hashes, modules, names, pins, destination=None):
+    """Build and replay in a disposable copy with pinned dependencies."""
     for program in ("lean", "lake", "git"):
         check(shutil.which(program), f"install {program} to use --live-lean")
     with tempfile.TemporaryDirectory(prefix="curvature-") as directory:
         work = Path(directory) / "lean"
         shutil.copytree(LEAN, work)
-        (work / "Referee.lean").write_bytes(query.encode())
+        env = dict(ENV, LEAN_NUM_THREADS="1", MATHLIB_CACHE_PARALLEL_MAX="2",
+                   MATHLIB_NO_CACHE_ON_UPDATE="1")
 
         def run(*cmd):
             print("Running", *cmd, flush=True)
-            result = subprocess.run(cmd, cwd=work, env=ENV, text=True, encoding="utf-8",
+            result = subprocess.run(cmd, cwd=work, env=env, encoding="utf-8",
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             if result.returncode:
                 raise RuntimeError(f"{cmd} failed\n{result.stdout[-4000:]}")
-            return result.stdout
+            return result.stdout.rstrip()
 
-        version = run("lean", "--version")
-        check(f"version {VERSION}," in version and f"commit {COMMIT}," in version,
-              f"unexpected Lean build {version}")
-        run("lake", "exe", "cache", "get")
-        for package, revision in pins.items():
-            value = run("git", "-C", f".lake/packages/{package}", "rev-parse", "HEAD")
-            check(value.strip() == revision, f"changed checkout {package}")
-        run("lake", "build", "NoHair")
-        check("replaying NoHair with --fresh" in run("lake", "env", "leanchecker", "--fresh",
-                                                     "-v", "NoHair"), "fresh replay missing")
-        module_replay(run("lake", "env", "leanchecker", "-v", "NoHair"), modules)
-        axiom_reports(run("lake", "env", "lean", "-DwarningAsError=true", "Referee.lean"), names)
+        # Fetch only the committed snapshots, including the transitive dependencies.
+        packages = json.loads((work / "lake-manifest.json").read_bytes())["packages"]
+        for p in packages:
+            folder = f".lake/packages/{p['name']}"
+            run("git", "init", "-q", folder)
+            run("git", "-C", folder, "remote", "add", "origin", p["url"])
+            run("git", "-C", folder, "fetch", "--depth=1", "--no-tags", "origin", p["rev"])
+            run("git", "-C", folder, "checkout", "-q", "--detach", "FETCH_HEAD")
+        run("lake", "exe", "cache", "get", "NoHair")
+        outputs = {cmd: run(*cmd.split()) for cmd in commands(pins)}
+        check_replay(outputs, modules, names, pins)
         for name, value in hashes.items():
             check(sha(work / name) == value, f"changed build input {name}")
-        passed(f"live Lean {VERSION}, {len(modules)} modules and {len(names)} axiom reports")
+        if destination is not None:
+            with destination.open("x", encoding="utf-8", newline="\n") as out:
+                out.write(replay_text(outputs, hashes))
+        passed(f"live Lean {VERSION}, {len(modules)} modules, fresh kernel replay and "
+               f"{len(names)} axiom reports")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live-lean", action="store_true",
                         help="also build a temporary Lean project and replay its kernel checks")
+    parser.add_argument("--lean-only", action="store_true",
+                        help="skip the numerical and symbolic Python programs")
+    parser.add_argument("--save-lean-log", type=Path, metavar="FILE",
+                        help="write the successful live transcript to a new file")
     args = parser.parse_args()
+    if args.save_lean_log and not args.live_lean:
+        parser.error("--save-lean-log requires --live-lean")
+    if args.save_lean_log and args.save_lean_log.exists():
+        parser.error("--save-lean-log requires a new file")
     check_manifest()
     inventory = recorded_lean()
-    mathematical_checks()
+    if not args.lean_only:
+        mathematical_checks()
     if args.live_lean:
-        live_lean(*inventory)
+        live_lean(*inventory, destination=args.save_lean_log)
     passed("requested checks complete")
 
 

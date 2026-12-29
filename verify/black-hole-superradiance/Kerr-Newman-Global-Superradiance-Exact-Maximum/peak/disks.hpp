@@ -1,4 +1,4 @@
-// Four-variable Taylor disks, extending Kerr Leaver closure
+// Four-variable Taylor disks.
 #pragma once
 #include <grproof/heun_leaver.hpp>
 #include <iostream>

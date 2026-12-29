@@ -1,7 +1,7 @@
 import sys
 if sys.flags.optimize:
     raise SystemExit("Unoptimized Python required")
-"""Independent algebra for the radial argument, the Fang obstruction and the PC-3932 comparison."""
+"""Independent algebra for the radial argument, the stationary Killing form and the PC-3932 comparison."""
 import sympy as sp
 
 def zero(name, expr):

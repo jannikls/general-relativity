@@ -2,7 +2,7 @@ import sys
 if sys.flags.optimize:
     raise SystemExit("Unoptimized Python required")
 """Fresh metric-to-wave test.  Python 3 + mpmath.
-Usage: python3 -B referee_metrics.py [dps] [short]
+Usage: python3 -B frame_metrics.py [dps] [short]
 The base coordinates occupy slots 1 and 2, the Killing coordinates 0 and 3.
 All quantities in the calculation come from input metrics.  Model expressions
 for the PD family are used solely on the check side of comparisons.
@@ -122,7 +122,7 @@ def kasner(x,y):
 
 def shear(x,y):
     # Columns (2,3) and (1/5,2) in the old Killing basis. This makes
-    # the time generator spacelike at the point used in the audit.
+    # the time generator spacelike at the point used in the calculation.
     (a,c,d,b,e),h=kasner(x,y)
     m=R(1)/5
     return (4*a+12*e+9*b,c,d,m*m*a+4*m*e+4*b,2*m*a+(4+3*m)*e+6*b),h
@@ -327,7 +327,7 @@ def run(tag,x0,y0,make,*,pdparam=None):
         worst[key]=max(worst.get(key,0),val)
     tests.append((tag,info))
 
-def audit(short):
+def evaluate_samples(short):
     print('Python',sys.version.split()[0], 'mpmath',mp.__version__, 'dps',mp.mp.dps, 'short',short)
     for x,y in [('1.9','.8'), ('.82','-1.21'), ('2.12','-.13')]:
         run('Curzon('+x+')',x,y,curzon)
@@ -362,7 +362,7 @@ if __name__=='__main__':
         worst={}
         tests=[]
         saved={}
-        audit(short)
+        evaluate_samples(short)
         assert len(tests)==len(saved)
         records.append(saved)
     lo,hi=records

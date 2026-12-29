@@ -1,7 +1,7 @@
 if not __debug__: raise SystemExit("Refusing optimized Python (-O or -OO). Assertions are required.")
 """Exact outer projection of the closed dyadic leaves."""
 
-import gzip, csv, math
+import csv, math
 from pathlib import Path
 from collections import Counter
 from functools import lru_cache
@@ -82,7 +82,7 @@ def load():
     rows = []
     hulls = {}
     last = (-1,)
-    with gzip.open(BASE / "open_leaves.csv.gz", "rt") as f:
+    with open(BASE / "open_leaves.csv", "rt") as f:
         need(next(f).strip() == "i,part,path,cap_1e13,x0,x1,L0,L1,s0,s1,delta0,delta1", "header")
         for line in f:
             i, j, path, cap, *r = map(int, line.split(","))

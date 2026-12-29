@@ -1,11 +1,11 @@
 module
 
-public import NoHair.Seal.Potential
+public import NoHair.Geometry.Potential
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section
 noncomputable section
-namespace NoHair.Seal
+namespace NoHair.Geometry
 open Complex Filter Topology
 
 abbrev Mat := Matrix (Fin 3) (Fin 3) ℂ
@@ -91,4 +91,4 @@ theorem vanishing {T : Type*} [TopologicalSpace T] [CompactSpace T]
   have h₃ := energy_positive (F := F x ho) (hneg x ho) hx
   linarith only [h₁, h₂, h₃, chiral_identity hreg he]
 
-end NoHair.Seal
+end NoHair.Geometry

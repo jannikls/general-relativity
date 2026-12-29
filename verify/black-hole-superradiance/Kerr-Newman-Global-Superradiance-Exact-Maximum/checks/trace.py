@@ -3,7 +3,7 @@ if not __debug__: raise SystemExit("Refusing optimized Python (-O or -OO). Asser
 if not __debug__: raise RuntimeError("Run with Python assertions enabled")
 from pathlib import Path
 import subprocess as sp
-import sys,os,gzip
+import sys,os
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 P=Path(__file__).resolve().parent
@@ -90,11 +90,11 @@ def go(mode):
         assert used==covered.keys() and counts['hull']==123139 and counts['clipped']==1750 and not counts['wedge_only']
         print('First pass raw binary64 endpoints captured',len(lines),'roots',counts,'L seam integer',cut)
         assert counts['kept']==len(actual)==220479 and counts['raw']==343618
-        with gzip.open('open_leaves.csv.gz','rt') as f:
+        with open('open_leaves.csv','rt') as f:
             next(f)
             for s in f:actual.remove(tuple(map(int,s.split(','))))
         assert not actual
-        print('PASS bijection to gzip, caps and every endpoint, no collapsed visited box')
+        print('PASS bijection to CSV, caps and every endpoint, no collapsed visited box')
     elif mode=='refine':
         src=run.source('refine')
         src=change(src,' Params p(1,x,L,z,',' for(I v : {x,L,z,d})assert(v.l<v.h);\n Params p(1,x,L,z,')

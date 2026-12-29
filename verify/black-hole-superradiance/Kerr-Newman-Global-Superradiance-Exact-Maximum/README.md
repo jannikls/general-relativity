@@ -18,9 +18,9 @@ checks only those stages. The union of the following stages is the full verifica
 
 * formulas checks separation, currents, comparison and derivative identities.
 * global, sectors, flux check all-mode caps, angular bins, the flux barrier and the 91 small-s tests.
-* first and refine compile instrumented copies in temporary storage, re-evaluate both radial searches, match the path logs and compare all endpoint bits with radial/open_leaves.csv.gz. The first stage also uses the refinement records checked by refine.
+* first and refine compile instrumented copies in temporary storage, re-evaluate both radial searches, match the path logs and compare all endpoint bits with radial/open_leaves.csv. The first stage also uses the refinement records checked by refine.
 * tables checks the two transfers, the independent charge equation, exact dyadics, the trial location and radial counts. It requires the replayed records from the other stages for the theorem.
-* branch re-evaluates the final radial matching, all analytic patches and tensor samples, the Kerr face, a fixed-charge spin–mass Hessian and the stationary bracket. It also checks the empty point projections and the moving disk inputs. The short label “hessian” in peak/certificate.log means only the two spin and mass coordinates. The old corner there is the unshifted rectangle.
+* branch re-evaluates the final radial matching, all analytic patches and tensor samples, the Kerr face, a fixed-charge spin–mass Hessian and the stationary bracket. It also checks the empty point projections and the moving disk inputs. The short label “hessian” in peak/certificate.log means only the two spin and mass coordinates. The “unshifted corner” is the corner of the unshifted Kerr rectangle discussed in “Two different charge derivatives”.
 * disks, nodes, surface and curvature perform separate 256-bit ball calculations with a different infinite tail, matrix interpolation, closed cells and finite differences. Their stronger signs and margins appear in the paper. The optional interval inertia survey printed by surface is inconclusive on some cells. The direct directional test in curvature proves indefiniteness at one interior point.
 * spin checks the separate fixed-spin example at 99/100.
 

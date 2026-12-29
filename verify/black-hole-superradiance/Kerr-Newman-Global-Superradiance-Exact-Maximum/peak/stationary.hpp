@@ -1,6 +1,6 @@
 #pragma once
 namespace atlas {
-// Independently evaluate a shifted copy of the Kerr stencil in the KN tube.
+// Independently evaluate the fourth-order derivative stencil in the KN tube.
 C residual(R b, R u, C w) {
   auto p = coeff(C(b), C(u), C(0), w, 15, 15);
   return Leaver{p.B, p.V, p.E, p.F, p.S}.determinant(50000);

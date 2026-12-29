@@ -3,6 +3,8 @@
 ## 2026-12-29 (post-v1.1.0)
 
 - Replaced the extremal Kerr second-order horizon charge balance draft (`15 pp.`) with the repaired compensated manuscript (`24 pp.`), replacing the uncompensated Theorem 3 claim with all 210 compensated quadratic coefficients certified to 54 decimal places and passing all 8/8 dynamical tolerance checks.
+- Updated smooth non-analytic Kerr–de Sitter uniqueness (`43 pp.` → `48 pp.`) with expanded attributions and derivations, explicit scope comparison against Kuang's Physics Commons Theorem G, explicit Lean-vs.-prose demarcation, and a standalone Lean 4.37.1 replay log (`code/evidence/lean-replay.log`).
+- Rebuilt Kerr–Newman scalar superradiance (removing internal cross-references) and Choptuik all-$\ell$ mode stability (removing pending-DOI and in-preparation placeholders and refreshing the unbundled 26.7 MB release asset).
 
 ## v1.1.0 (2026-12-29)
 

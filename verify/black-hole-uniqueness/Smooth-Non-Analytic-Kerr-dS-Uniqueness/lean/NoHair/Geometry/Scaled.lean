@@ -1,13 +1,13 @@
 module
 
 public import NoHair.Corner
-public import NoHair.Seal.Potential
+public import NoHair.Geometry.Potential
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 @[expose] public section
 noncomputable section
-namespace NoHair.Seal
+namespace NoHair.Geometry
 open Complex Filter Topology MeasureTheory
 
 /-- Componentwise period integral in the kernel plus a unit rotation plane.
@@ -108,4 +108,4 @@ theorem interior_margin {U U₀ : ℂ} {h : ℝ} (hh : 0 < h) (hm : U₀.re ≤ 
   rw [sub_re] at H
   constructor <;> linarith
 
-end NoHair.Seal
+end NoHair.Geometry

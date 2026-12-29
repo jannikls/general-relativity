@@ -1,10 +1,10 @@
 module
 
-public import NoHair.Seal.Potential
+public import NoHair.Geometry.Potential
 
 @[expose] public section
 noncomputable section
-namespace NoHair.Seal
+namespace NoHair.Geometry
 open Complex
 
 /-- Bianchi algebra for the CKY candidate. F and H in the definitions of
@@ -139,4 +139,4 @@ theorem unique_parameters (R H M h : ℝ) (hr : 0 < R) (hH : 0 < H) (hh : 0 < h)
   have e := hu u ⟨hU,h₂⟩
   exact Prod.ext (h₁.trans (by rw [e])) e
 
-end NoHair.Seal
+end NoHair.Geometry

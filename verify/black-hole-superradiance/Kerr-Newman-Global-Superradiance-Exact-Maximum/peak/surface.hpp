@@ -210,13 +210,13 @@ struct Proof {
     check(power(R(".0795"), 2) - R(".001") > power(R(".0729"), 2), "physical containment");
     basin(R(".0729"), R(".0825"), R(".44825"), R(".44960"), 0, R(".001"));
     auto corner = model(R(".083375"), R(".449625"), 0);
-    check(corner.slope > R("8e-8"), "Kerr corner");
+    check(corner.slope > R("8e-8"), "unshifted corner");
     ostringstream os;
     os << "surface " << nn << " retained " << terms.size()
        << " error < 2e-16 weighted < 2e-13 1e-13 1e-14\n"
        << "dc_fixed_b < -3e-7 | exterior " << ext << " interior " << interior << "\n"
        << "basin " << cells
-       << " dc_fixed_a < -2e-8 hessian < -1e-7 I | Kerr corner dc_fixed_a > 8e-8";
+       << " dc_fixed_a < -2e-8 hessian < -1e-7 I | unshifted corner dc_fixed_a > 8e-8";
     return os.str();
   }
 };

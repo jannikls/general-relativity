@@ -4,7 +4,7 @@ public import NoHair.Moments
 
 @[expose] public section
 noncomputable section
-namespace NoHair.Seal
+namespace NoHair.Geometry
 open Complex
 
 /-- Plebański–Demiański coordinates, z = c(r-ip)/(1-brp). -/
@@ -106,4 +106,4 @@ theorem pd_criterion {A B c : ℂ} {M M₀ b n r p : ℝ}
   · have H' : c^3 = (M₀:ℂ)/(M+I*(-n:ℝ)) := by simpa [sub_eq_add_neg] using H
     simpa using pd_reality (b := b) hm hm₀ hc H'
 
-end NoHair.Seal
+end NoHair.Geometry

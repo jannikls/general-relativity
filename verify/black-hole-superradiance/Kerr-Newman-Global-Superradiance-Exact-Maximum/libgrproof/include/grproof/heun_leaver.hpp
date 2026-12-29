@@ -5,7 +5,7 @@ namespace grproof {
 // alpha = (n+1)(n+B), diagonal = V-2n²-n(1+B+E+S), G=n²+nE+F.
 struct Leaver {
   Acb B, V, E, F, S;
-  // Invariant disks about 1-s/sqrt(n), radius K/n. Leaver tail bound.
+  // Invariant disks about 1-s/sqrt(n), radius K/n. See “Two implementations of the analytic test” in the paper.
   std::pair<Acb, Arb> tail(slong N) const {
     require(N >= 2 && S.re() > 0, "tail branch");
     Acb A = B + 1, s = sqrt(S), L = E + S, J = -V - B;

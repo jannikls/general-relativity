@@ -1,7 +1,7 @@
 if not __debug__: raise SystemExit("Refusing optimized Python (-O or -OO). Assertions are required.")
 """Audit upstream geometry and invert the *actual* Kerr-Newman transport. Use an unrelated charge equation."""
 if not __debug__: raise RuntimeError("Run with Python assertions enabled")
-import sys,os,gzip,csv,hashlib
+import sys,os,csv,hashlib
 from pathlib import Path
 from fractions import Fraction as Q
 from collections import Counter
@@ -137,7 +137,7 @@ def projection():
     visits=Counter()
     minb=U
     minwidth=[U]*4
-    with gzip.open(D/'open_leaves.csv.gz','rt') as f:
+    with open(D/'open_leaves.csv','rt') as f:
         next(f)
         for v,s in zip(rows,f,strict=True):
             i,part,path,cap,*r=map(int,s.split(','))
