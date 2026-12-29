@@ -1,5 +1,9 @@
 # History
 
+## 2026-12-29 (post-v1.1.0)
+
+- Replaced the extremal Kerr second-order horizon charge balance draft (`15 pp.`) with the repaired compensated manuscript (`24 pp.`), replacing the uncompensated Theorem 3 claim with all 210 compensated quadratic coefficients certified to 54 decimal places and passing all 8/8 dynamical tolerance checks.
+
 ## v1.1.0 (2026-12-29)
 
 - Unpacked all tracked LaTeX sources (`preprints/*/*-source/`) and verification suites (`verify/*/`) directly into the Git tree so every source file and script is directly readable and greppable.
