@@ -25,11 +25,14 @@ jobs:
       - name: Verify SHA256SUMS
         run: sha256sum -c SHA256SUMS
 
-      - name: Verify ZIP integrity
+      - name: Verify archive integrity
         run: |
           set -euo pipefail
           for z in preprints/*/*.zip verify/*/*.zip; do
             unzip -tq "$z"
+          done
+          for t in preprints/*/*.tar.gz; do
+            tar -tzf "$t" >/dev/null
           done
 
   flint-replays:
