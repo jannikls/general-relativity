@@ -1,0 +1,65 @@
+\section{Independent checks and the scope of formal verification}\label{verify}
+\subsection{Testing the original density at the fold}
+The numerical test differentiates \(L=\det(e)f(T)\) in four coordinates. With \(H=e^{-1}\) and \(F^a{}_{ij}=\partial_i e^a{}_j-\partial_j e^a{}_i\), form \(S^a{}_{bc}=H^i{}_b H^j{}_c F^a{}_{ij}\) and use \eqref{action}. The sixteen quantities tested are
+\[
+ \mathfrak{E}_a{}^j=L_{e^a{}_j}-\partial_i L_{\partial_i e^a{}_j}.
+\]
+The derivatives are taken before imposing spherical relations. The first implementation treats all sixteen coframe entries and their sixty-four derivatives as independent inputs to reverse differentiation. Each carries its first spacetime jet from a two-jet of the candidate. A separate calculation constructs the Ricci tensor from the metric. In five cases a dense coordinate transformation and a constant internal boost mix the slots. Corrupting one derivative then produces a signal in every slot.
+
+To evaluate the fold without a singular subtraction in the field equations, use \(r=R(1-\zeta^2),\ J=\zeta K(\zeta)\) with \(K>0\) even. At fixed \(R\), \(B_\zeta=A(\zeta)/\zeta^2,\ A=2RrcY/K^3\). Integrating from \(-1\) gives
+\[
+ \EE=b_0-A(0)+\int_0^1\frac{A(\zeta)-A(0)}{\zeta^2}\,d\zeta,\qquad
+ B=-A(0)/\zeta+\EE+\tfrac12 A''(0)\zeta+O(\zeta^3).
+\]
+Implicit Taylor inversion gives \(p_*(R)\), and dividing the regular numerator before differentiation gives the coframe jets. We use 175 decimal digits, rising to 380 near the flat switch, and Gauss--Legendre midpoint nodes and weights. These are point tests with tolerance \(10^{-110}\). At \(R=3\) the finite part and derivatives through second order agree to within \(2\cdot10^{-171}\) between 320 and 420 nodes. Reversing the finite part on one side jumps the time coefficient by about \(2.61969\). A regular-sheet residual alone would miss this defect.
+
+\begin{table}[tb]
+\caption{\label{tab:fold}Quadratic turns at \(\lambda=10^{-3}\). Values are rounded to the digits shown. The first row tests local extension at the omitted radius. The final column is the maximum absolute raw density residual at 175 digits.}
+\centering
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrr}
+\toprule
+\(R\)&\(p_*\)&\(p_*\EE\)&\(\Ric\)&\(\OO/(rM)\)&\(\max|\mathfrak{E}|\)\\
+\midrule
+\(2\)&\(2.8323911\)&\(-14.75346\)&\(3.71523\times10^{-5}\)&\(-0.297945\)&\(8.29\times10^{-173}\)\\
+\(3\)&\(0.5627833\)&\(-2.02344\)&\(4.78720\times10^{-7}\)&\(0.964624\)&\(7.85\times10^{-175}\)\\
+\(12\)&\(0.00726065\)&\(-2.01032\)&\(3.89003\times10^{-13}\)&\(1.40890\)&\(2.24\times10^{-174}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:fold} gives three individual examples. The full point run covers \(102\) cases, \(1632\) entries, with maximum below \(3.03\cdot10^{-128}\). All \(61\) negative tests exceed \(4.58\cdot10^{-23}\) in maximum norm. They alter clocks, actions, derivatives or lapse data. The cases include both active sheets, rotated and static solutions, local incoming data, the product and the stationary end. Additional clock tests use an alternative endpoint \(L=-199/200\) in \eqref{flux}. In that check set \(\delta=1/200,\ A=5/4,\ S_f=S(-1+\delta),\ \Delta=[Q_0(-1+\delta)-Q_i]/\delta-S_f\). Multiply both step increments of \eqref{steps} by \(\delta\), with slopes \(S_1=S_f-.89\Delta,\ S_2=S_f-\Delta/20\). Their weighted difference \((1+A)S_2-AS_1=S_f+\Delta\) gives the required endpoint. Appendix~\ref{alternate} derives this second exterior. Only the original departure jet is used in Theorem~\ref{exterior}.
+
+Figure~\ref{fig:tests} compares an additional precision run with the sign control and displays both end rates. A second implementation uses 448-bit FLINT/Arb balls and a different signed parameter \(r=R(1-\zeta^2)^2\), with interval root bracketing and integration of the regularized weight including its first two parameter derivatives. The density is expanded along arbitrary matrix directions through second order. Polarizing the second coefficient between a gradient variation and a spacetime derivative gives the momentum divergence. All \(912\) residual balls at \(57\) events contain zero with absolute upper bounds below \(9\cdot10^{-91}\). The tests include the fold at \(R=2^{40}\), with \(\Ric\simeq9.034\cdot10^{-123}\), and three other actions. They detect \(36\) altered jets or actions and four incorrect reflections. These enclosures test individual events. The analytic proofs provide the continuum statements.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/residuals.pdf}
+\caption{\label{fig:tests}Left, a separate 128-decimal-digit evaluation of the sixteen raw Euler--Lagrange entries at each signed turn, with the opposite quadratic coefficient applied to the same fields as a control. Radii are equally spaced categories. Right, maximum absolute Cartesian spacetime torsion component along \((2,-3,6)/7\) on the stationary fast end (solid) and in outgoing free fall (dashed). Lines connect samples.}
+\end{figure}
+
+\subsection{What the kernel checks}
+Lean 4.37.1 checks 161 named theorems in 17 modules on jet and profile algebra, the quadratic fold bridge, conditional clock and endpoint lemmas and selected characteristic identities, while the spacetime construction, global estimates and causal arguments, horizon rigidity, classification completeness, constrained wave quotient and smooth PDE growth are proved on paper.
+\begin{table}[tb]
+\centering
+\caption{\label{tab:lean}Scope of the standalone replay. The integral bridge uses the original quadratic profiles, the switch with \(\beta=1/1000\) and interior turns \(R>2\).}
+\begin{tabular}{@{}p{.29\linewidth}rp{.56\linewidth}@{}}
+\toprule
+Modules&Names&Checked statements and inputs\\
+\midrule
+Exterior, Front, Turn, Warped, Joined, ReturnPath, Junction&82&
+Root bounds, flat switch, lapse calculus, curvature and free matrix tests from encoded torsion and Christoffel data, both signed witnesses with normalized return speed, conditional smooth division.\\[3pt]
+Inverse, Reflection, Joint, Atlas, Coordinates&35&
+Implicit radius and signed charts, actual integral reflection, joint smoothness of \(JB\) with both restrictions, residue and determinant sign.\\[3pt]
+Spherical, Branches, FastEnd&26&
+Rotated contractions, skew projections, switch symbol, static implicit scalar, rotating profiles, flux and selected alternative endpoint inequalities under stated bounds.\\[3pt]
+Extension&3&Clock normalization and endpoint results given smooth local sections or metric speed bounds.\\[3pt]
+Characteristics&15&Even pairing, moving axes, odd elimination, coefficient and sign identities, initial momentum and growing eigenvector algebra.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:lean}, \texttt{Atlas.JB} and \texttt{Coordinates.signed\_chart} identify the actual outgoing integral and reflected value. The latter is stronger than assuming a smooth product at the turn. The global angular bundle, past flux inversion at the double root, assembly of the charts, ADM interpretation, static ODE integration and general smooth-action estimates still use analysis. The replay recompiles each module, queries each theorem and runs the kernel checker. Dependencies in the queries lie in \(\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}\). Imported libraries and the compiler are trusted. The transcript records the run. Its physical interpretation requires separate arguments.
+
+\section{Conclusion}
+The mass law constrains each excited level. A finite maximum radius lets that constraint coexist with an unchanged spatial end. The second ingredient is the independent angular orientation, which allows the exact outgoing departure even when spacetime torsion must decay as \(r^{-2}\) on bounded rest-time intervals. A uniform estimate along the front would change the boundary problem. So would an incoming graph in a controlled full polar exterior. On the active side, tilting the time sheet removes the particular characteristic degeneracy of the departure normal, yet the constrained odd modes can still amplify curvature at arbitrarily short times. The open questions include a forward comparison regular at a future event horizon without polar coverage, a regular matter interior, and nonlinear evolution on varying or rotated backgrounds.

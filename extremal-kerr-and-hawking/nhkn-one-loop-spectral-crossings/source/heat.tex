@@ -1,0 +1,115 @@
+\section{The coupled local heat coefficient}\label{sec:heat}
+
+\subsection{Hessian, field metric and ghosts}
+
+In this section write \(h=\delta g\), \(b=\delta A\), \(f=\rd b\), \(H=\tr h\), \(S=FF^T\). The field \(b\) here is a one-form. In a normal orthonormal frame, varying the inverse metric by \(-h\) and the volume density by \(H\sqrt g/2\) gives
+\[
+ \delta S=fF^T+Ff^T-FhF^T,\quad
+ \delta F^2=2F:f-2S:h,\quad
+ \frac{\delta(\sqrt g\,F^{ij})}{\sqrt g}=(f-hF-Fh+HF/2)_{ij}.
+\]
+The colon denotes full contraction. Use harmonic and Lorenz gauge functions
+\[
+ B_j[h]=\nabla^i h_{ij}-\tfrac12\nabla_jH,\qquad L[b]=\nabla^i b_i.
+\]
+Twice the variation of the trace-reversed Einstein equation contains \(2\nabla_{(i}B_{j)}\). Subtracting it leaves the Lichnerowicz principal part and the algebraic curvature action. For Maxwell take minus the variation of the divergence equation and subtract \(\rd L\). Writing \(\mathcal R(h)_{ij}=R_{ikjl}h^{kl}\), the two outputs are
+\begin{equation}
+ \begin{aligned}
+ D_h={}&-\nabla^2 h+\Ric\,h+h\,\Ric-2\mathcal R(h)
+       +4FhF^T+F^2h-2g(S:h)\\
+       &\hspace{1em}-4(fF^T+Ff^T)+2g(F:f),\\
+ (D_b)_j={}&-\nabla^2 b_j+R_j{}^k b_k+
+                \nabla^i(hF+Fh-HF/2)_{ij}.
+ \end{aligned}
+ \label{eq:hessian}
+\end{equation}
+For \(\Psi=(h,b)\), the real quadratic term has normalization
+\[
+ I^{(2)}=\frac{1}{64\pi G_N}\int\sqrt g\,\langle\Psi,\mathcal G D\Psi\rangle\,\rd^4x,\qquad
+ \mathcal G=\operatorname{diag}(\mathsf{TR},8I_4),\qquad \mathsf{TR}(h)=h-gH/2 .
+\]
+The relative factor follows from varying the Maxwell action and trace reversing the Einstein equation. In a basis storing each symmetric off-diagonal entry just once, the tensor contraction counts that entry twice.
+
+Use a covariant gauge parameter so that the infinitesimal action is
+\(U(\xi,\lambda)=(\mathcal L_\xi g,\iota_\xi F+\rd\lambda)\). Covariance annihilates this variation in the ungauged equations on shell. Taking minus the gauge functions on it gives the Faddeev--Popov map
+\begin{equation}
+ D_{\rm FP}=
+ \begin{pmatrix}
+ -\nabla^2 I-\Ric&0\\
+ -\operatorname{div}(\iota_{(\cdot)}F)&-\nabla^2
+ \end{pmatrix}.
+ \label{eq:fp}
+\end{equation}
+In particular \(DU=(-2\nabla_{(i}B_{j)}[U],-\rd L[U])\). The bracket on the first component denotes symmetrization. For \(D=-\nabla^2+P^i\nabla_i+Q_0\), the compact-support adjoint identities are
+\[
+ \mathcal G P^i+(P^i)^T\mathcal G=0,\qquad
+ \mathcal G Q_0-Q_0^T\mathcal G=\mathcal G\nabla_iP^i .
+\]
+They follow by integration by parts and the block formulas. Neither the local Ward identity nor this pairing chooses a boundary ghost domain.
+
+\subsection{Completion of the connection}
+
+Write \(D=-(\nabla-P/2)^2-E\). If \(\mathcal R^{\rm bun}\) denotes the original bundle curvature, direct expansion gives
+\begin{equation}
+ \begin{aligned}
+ E&=-Q_0+\tfrac12\nabla_iP^i-\tfrac14P_iP^i,\\
+ \Omega_{ij}&=\mathcal R^{\rm bun}_{ij}
+ -\tfrac12(\nabla_iP_j-\nabla_jP_i)+\tfrac14[P_i,P_j].
+ \end{aligned}
+ \label{eq:completion}
+\end{equation}
+A complex ghost pair carries weight \(-2\) relative to a real boson. All ghost matrices in this construction are block triangular, so only diagonal blocks contribute to traces of their products. The scalar ghost has vanishing endomorphism. The vector ghost contributes the Ricci endomorphism and vector bundle curvature before weighting.
+
+\begin{lemma}[Polynomial supertraces]\label{lem:poly}
+With \(N=\nabla_iF_{jk}\nabla^iF^{jk}\) and \(\Omega^2=\Omega_{ij}\Omega^{ij}\), the weighted traces are
+\begin{equation}
+ \begin{aligned}
+ \str I&=4,\qquad \str E=6F^2,\\
+ \str E^2&=3K-6J+3N+9(F^2)^2,\\
+ \str\Omega^2&=-5K+38J-18N-54(F^2)^2 .
+ \end{aligned}
+ \label{eq:traces}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here are the column construction and reduction for the finite polynomial calculation. Let \(e_i\) be coordinate unit vectors in the frame and \(A_{ij}=e_ie_j^T-e_je_i^T\). For each symmetric basis tensor \(h\) define \(M(h,X)=hX+Xh-(\tr h)X/2\). The derivative block in direction \(i\) is determined by
+\[
+ \begin{aligned}
+ P^i(h,0)&=(0,M(h,F)_{i\,\cdot}),\\
+ P^i(0,e_j)&=(-4(A_{ij}F^T+FA_{ij}^T)+2g(F:A_{ij}),0).
+ \end{aligned}
+\]
+To obtain \(\nabla_kP^i\) replace \(F\) by \(\nabla_kF\). The lower-left entry of \(Q_0\) is \(\sum_i M(h,\nabla_i F)_{i\,\cdot}\), the upper-right entry vanishes, and its diagonal entries are the algebraic terms of Eq.~\eqref{eq:hessian}. A frame curvature matrix \(C\) acts by \(Ch-hC\) and \(Cb\) on the two summands.
+
+For the first reduction take \(F=eA_{01}+b_*A_{23}\). Any real skew form has this form after an orthogonal change of frame. Take the two independent trace-free symmetric Weyl blocks on self-dual and anti-self-dual two-forms and add the Ricci part fixed by the stress tensor. Of the 24 first derivatives of \(F\), eliminate four divergence and four closure equations. Their rank is eight. This leaves 16 free derivatives. Polynomial continuation extends the resulting identities to complex fields.
+
+More explicitly, set \(U_F=R_{ijkl}F^{ij}F^{kl}\), \(B_F=N-U_F+J\). Multiplying the columns above and subtracting the vector ghost squares \(2J\) and \(-2K\), respectively, gives
+\[
+ \begin{aligned}
+ \str E^2&=3K-9J+3U_F+9(F^2)^2+3B_F,\\
+ \str\Omega^2&=-5K+56J-18U_F-54(F^2)^2-18B_F .
+ \end{aligned}
+\]
+The scalar ghost enters \(\str I=14-2(4+1)\). The linear trace of Eq.~\eqref{eq:completion} gives \(6F^2\). Expanding \(B_F\) proves Eq.~\eqref{eq:traces}. Maxwell's Weitzenb\"ock identity also gives \(B_F=\nabla^2 F^2/2\), but the cancellation below is polynomial.
+
+For reproducibility the second reduction keeps all six entries of \(F\) free. It constructs the ten Weyl directions as the nullspace of Ricci contraction and the first Bianchi constraint on symmetric curvature pair matrices. It obtains the Maxwell derivative space by a second nullspace calculation. In the rational polynomial ring on these 32 variables, it forms every column of Eq.~\eqref{eq:completion} and tests the residuals of the trace identities coefficient by coefficient. The two implementations are identified in Appendix~\ref{sec:records}.
+\end{proof}
+
+\subsection{Cancellation and the local divergence}
+
+\begin{proof}[Proof of Theorem~\ref{th:heat}]
+The scalar-flat Laplace-type formula~\cite{Heat,BPS} gives
+\begin{equation}
+ 360(4\pi)^2a_4
+ =2(K-J)\str I+180\str E^2+30\str\Omega^2+60\nabla^2\str E .
+ \label{eq:formula}
+\end{equation}
+The coefficients of \(N\) cancel as \(180(3)-30(18)=0\), and the quartic terms as \(180(9)-30(54)=0\). The remaining weights of \(K,J\) are
+\[
+ 8+540-150=398,\qquad -8-1080+1140=52 .
+\]
+The final term gives \(360\nabla^2 F^2\). On Eq.~\eqref{eq:throat}, \(\Gamma\nabla^2 F^2=\partial_x(p\,\partial_xF^2)\). The rational \(F^2\) in Eq.~\eqref{eq:invariants} is smooth at both poles, so the flux vanishes there.
+\end{proof}
+
+For a real minimal scalar the same normalization gives \(2K-2J\). A fixed-background Maxwell field with its scalar ghosts has weighted dimension two, squared endomorphism trace \(J\) and curvature trace \(-K\). Its answer is \(-26K+176J\). These checks are sensitive to multiplicity and to the curvature sign. The coupled answer modulo derivatives is precisely Eq.~(2.17) of Ref.~\cite{BPS}. The local calculation uses analytic continuation of the invariant polynomial and requires no assertion of a global heat semigroup on the complex saddle.

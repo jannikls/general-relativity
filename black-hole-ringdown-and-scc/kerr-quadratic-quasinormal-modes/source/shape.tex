@@ -1,0 +1,101 @@
+\section{Between the samples}\label{sec:shape}
+
+\subsection{Identification of the branch}
+
+The parent label refers to continuation from the Schwarzschild fundamental. A chain of simple zeros establishes identity along a path. Spectral completeness, tracking of other overtones and a choice of the least damped root at every spin are separate questions.
+
+Use local unit-disk variables \(u,v,s_0\) in
+\[
+ a=a_c+h u,\qquad
+ \omega=w+p h u+r v,\qquad
+ E=A+q h u+g r v+t s_0 .
+\]
+The two determinant rows have Taylor enclosures including their continued-fraction tails. First compare the coefficient of \(s_0\) in the angular row with the sum of all other terms. Subtract the multiple of this row that cancels \(s_0\) in the radial equation and compare the coefficient of \(v\) with the remaining cost. On 116 consecutive negative-spin charts these ratios of cost to principal coefficient are below \(0.55\) and \(0.48\), respectively. Two applications of Rouch\'e's theorem give a simple graph. For adjacent charts with endpoint centers \((w_j,A_j)\), the inclusion of the first contracted graph in the second full chart uses
+\[
+ |w_1-w_2|+R_1<r_2,\qquad
+ |A_1-A_2-g_2(w_1-w_2)|+|g_1-g_2|R_1+T_1<t_2 ,
+\]
+where \(R_1,T_1\) are the contracted radii. One direction of inclusion suffices. The last join reaches the first nonnegative chart. The negative point enclosures are tested on this chain.
+
+For the nonnegative branch, the 100 base charts in \texttt{line/path0.csv} have their parameter radii enlarged by a factor of \(1.0006\). The root radii are contracted twice with new uniqueness tests. The original endpoint joins and uniqueness identify the extensions. In the complex-spin calculation each of 3340 subintervals of \([0,0.999]\) is thickened in both Cartesian directions by \(10^{-8}\) and checked for containment. A separate narrower calculation is retained for comparison.
+
+\subsection{Continuity of the forced readout}
+
+Three details are needed to infer anything between points. First, the backward analysis runs on the thickened cells with tail start at most \(42\,092\). To keep the horizon exponent narrow, difference the square roots before dividing. If \(b_c=\sqrt{1-a_c^2}\), \(\Delta w=\omega-w-p(a-a_c)\), then
+\[
+ \frac{\omega-a}{b}=\frac{w-a_c}{b_c}+
+ \frac{\left[p-1+(w-a_c)(a+a_c)/(b_c(b_c+b))\right](a-a_c)+\Delta w}{b}.
+\]
+The interval tests give \(|Y(1)|>10^{-4}\), \(\sum(n+1)^2|Y_n|<10^{30}\) and \(0.3<|\omega|<1\). These suffice for local normal convergence and division by the parent trace.
+
+Second, the angular normalization uses holomorphic reflection \(v^\sharp(a)=\overline{v(\bar a)}\). For example, divide a column by its diagonal coordinate and normalize by the square root of the transpose product with its reflection. The square root is positive on the real slice. The finite centers have norm below 2, diagonal modulus above \(0.6\), transpose self-pairing modulus above \(0.65\), and vector error below \(0.12\). The quadratic uncertainty is bounded by \(4(0.12)+0.12^2=0.4944\). Both the bilinear and reflected divisors stay separated from zero. The wider calculation retains 16 daughter projections. The complementary angular energy follows by inverting the first 16 coordinates of the transpose conditions and bounding the remaining block as in Sec.~\ref{sec:angular}.
+
+Third, for a unit star-norm right side propagate absolute bounds \(T_n,W_n\) for \(t_n,w_n\) in the forward elimination. With a pivot lower bound \(d_n^-\) and an upper bound \(h_n^+\) on \(|h_n|\), use
+\[
+ T_{-1}=0,\quad W_0=1,\quad
+ T_n=(1+|\gamma_n|T_{n-1})/d_n^-,\quad
+ W_{n+1}=1+h_n^+W_n .
+\]
+For a nonempty elimination the wider test leaves \(gJ-C>1\) and checks
+\[
+ \sum_{n<J}W_n T_n+
+ 2(3+W_J)\bigl(1+(J+1)|\gamma_J|T_{J-1}\bigr)<10^{18}.
+\]
+This follows from the same real-form estimate, keeping just a unit lower bound and using \(\sum(n+1)^{-2}<4\) for the trace. Where the diagonal already suffices one uses the form directly. A positive linear weight survives at infinity. On the form space of Definition~\ref{def:minimal} the parameter variations of radial entries grow at most linearly in \(n\), since the leading quadratic part is independent of the spin. They are bounded into the dual. The angular perturbation is bounded as well. The inverse obtained by finite sections and elimination therefore admits a local Neumann series under these variations, on the domain where the row expression belongs to the dual.
+
+These estimates give analyticity, with a large loss in the norm. For example, the real-axis factored angular functions and derivatives can be bounded by \(10^{14}\). The checked radial gap exceeds \(0.019\) for each linear kernel factor, with constant modulus between 1 and 4. A common geometric majorant has ratio \(1-0.019/4\). Using it before taking the angular norm costs at most \((4/0.019)^{10}(1+40/0.019)\) for ten factors. Together with the source integer bounds and parent sum this gives a forcing bound \(10^{177}\). Including the projection, trace and normalization costs gives \(|R|<10^{215}\) for each listed response. This is a conservative analytic bound with little numerical resolving power.
+
+\subsection{The interpolation problem}
+
+Use the increasing coordinate \(\xi=4\operatorname{atanh}(a)/\log(1999)-1\). For each complex series, sample \(\xi_j=\cos(j\pi/33)\) and form the degree-33 interpolant \(P(\xi)=\sum_{k=0}^{33}c_k T_k(\xi)\), with \(T_k\) now denoting Chebyshev polynomials. Cosine orthogonality gives
+\[
+ c_k=\frac{2d_k}{33}\sum_{j=0}^{33}d_j R(a(\xi_j))\cos(kj\pi/33),
+ \qquad d_0=d_{33}=\tfrac12,\qquad d_j=1\ \ (0<j<33).
+\]
+The output \texttt{chebyshev.csv} contains 12 series, including the next two spheroidal daughters. Each component of each coefficient has rounding and node uncertainty at most \(10^{-31}\). The induced complex value uncertainty in the polynomial is below \(6.8\times10^{-30}\). It measures representation of the interpolant.
+
+For a function bounded by \(M\) on a Bernstein ellipse of parameter \(\rho\), the absolute tail and its aliases give
+\[
+ \norm{R-P}_\infty\le 4M\rho^{-33}/(\rho-1).
+\]
+The verified thin neighborhood accommodates \(\rho=1+10^{-9}\) since the inverse spin map has derivative of modulus below 4 there. The estimate is weaker than simply bounding the difference by \(2\times10^{215}\) using the separate norms. In contrast, the largest upper bound among 966 \emph{sample} comparisons is \(7.37636685\times10^{-14}\), for \(T_Y\). There are 100 comparison spins per \(44\) series and 61 per higher series, including the two interpolation endpoints. The 32 targeted samples are among these comparisons. This is neither a uniform estimate nor a test on 966 independent spin values.
+
+\subsection{Exact polynomial signs and pointwise evidence}
+
+For \(Q=|P|^2\), let \(e_j\) bound the complex error in derivative \(j\) and put \(M_j=\sum_k(|\Re c_k|+|\Im c_k|)k^{2j}\), with unit weight for \(j=0\). Product differentiation bounds the errors in \(Q'\) and \(Q''\) by
+\[
+ 2(M_0e_1+M_1e_0+e_0e_1),\qquad
+ 2(2M_1e_1+e_1^2+M_0e_2+M_2e_0+e_0e_2).
+\]
+The rounding budgets use \(e_j=68\cdot33^{2j}10^{-31}\). For a real polynomial \(\sum a_i u^i\) of degree \(n\) in \(u=(1+\xi)/2\), the Bernstein coefficients are
+\[
+ b_j=\sum_{i\le j}a_i\binom ji\big/\binom ni .
+\]
+Their convex hull contains the range. Exact integer subdivision tests all coefficients against the error budget. On unresolved intervals it tests the derivative using adjacent differences. Opposite exterior signs with one strict derivative sign give exactly one root. The test also passes a sensitivity calculation adding the hypothetical tail for \(\rho=2,M=1\). That larger ellipse is unproved.
+
+The interpolated direct and total magnitudes decrease strictly in both bases. Each mixed magnitude has one minimum and one maximum. The direct imaginary part has one maximum and two zeros in each basis. The total imaginary part has one maximum and stays negative. To obtain an inference for the actual recurrence we use the fitted roots only to select additional spins.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:events}Centers of open intervals containing events of the infinite recurrence. The half-width is \(10^{-6}\) for extrema and \(10^{-10}\) for sign changes. Each entry asserts existence.}
+\begin{tabular}{lrr}
+\toprule
+Observable and event & Spherical & Spheroidal\\
+\midrule
+\(\Im D_B\), maximum &0.910325777497&0.911045299635\\
+\(\Im D_B\), rising through zero &0.792673283898&0.804827420996\\
+\(\Im D_B\), falling through zero &0.978048065515&0.975008329552\\
+\(|M_B|\), minimum &0.671127316487&0.687900133884\\
+\(|M_B|\), maximum &0.962056365552&0.961569366627\\
+\(\Im T_B\), maximum &0.846702616232&0.846552903938\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}\label{cor:events}
+Across the listed observables there are at least eight interior extrema and four direct imaginary crossings in the intervals of Table~\ref{tab:events}.
+\end{corollary}
+\begin{proof}
+For each maximum the center lower endpoint exceeds both outer upper endpoints. The minimum tests reverse these inequalities. Continuity forces an extremum in the interior. Each crossing has strict opposite signs at the two ends. The \(8\cdot3+4\cdot2=32\) enclosures are linked to the parent charts and compared as integers in \texttt{witnesses.csv}.
+\end{proof}
+A zero of the imaginary part need not be a zero of the complex coefficient. Additional turns and zeros between tests remain possible. Specifically, strict sample inequalities leave continuous all-spin monotonicity of the direct and total magnitudes unresolved.

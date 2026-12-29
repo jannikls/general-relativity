@@ -1,0 +1,85 @@
+\section{Error control for the driven infinite recurrence}\label{sec:inverse}
+
+\subsection{Polynomial products, quadrature and truncation}
+
+The three kernels multiplying \(Y^2,YY',(Y')^2\) can be bounded before convolution. For a linear denominator \(d_0-d_1z\) suppose \(|d_0|-|d_1|\ge g>0\), \(|d_1|\le u\). Its inverse has ordinary absolute coefficient sum at most \(1/g\), and first moment at most \(u/g^2\). The derivative product rule bounds the star norm of a product of \(p\) such inverses by
+\[
+ g^{-p}(1+pu/g).
+\]
+On the real angular interval the smallest gap is at \(|x|=1\), by differencing the two square roots. On the Bernstein ellipse of parameter 2, \(|\Im x|\le3/4\), \(|x|\le5/4\). For \(1\pm\ii ax\) the real part is at least \(1/4\). The difference of squared moduli of constant and slope in the radial denominator is at least \(b\), and the sum of moduli is at most \(6.5\). This gives \(g\ge b/6.5\). A further real-axis calculation scales \(z\) by \(R>1\), checks the scaled gap and charges \(R^{-L_f}\) times the scaled norm for a kernel cut at length \(L_f\).
+
+For a vector-valued analytic integrand bounded by \(M\) on that ellipse, the Chebyshev coefficients beyond degree \(2q-1\) sum in norm to at most \(4M\,2^{-2q}\). Both the integral and its positive Gauss rule have mass two and agree on the truncated polynomial. The resulting error including the azimuthal integral is at most \(32\pi M\,2^{-2q}\). Only the finite angular polynomials use this ellipse argument. The real-axis vector errors from Lemma~\ref{lem:angular} are added separately. For two factors each known to precision \(e\), the product error costs \(e(|u|+|v|+e)\).
+
+For the unprojected complement the needed space is a radial square sum of angular \(L^2\) norms. If \(\sum_n(n+1)|g_n(\theta,\phi)|\le M\) pointwise, then
+\begin{equation}
+ \sum_n(n+1)^2\norm{g_n}_{L^2(\mathbb S^2)}^2
+ \le\int_{\mathbb S^2}\left(\sum_n(n+1)|g_n|\right)^2\dd\Omega
+ \le 4\pi M^2 .
+ \label{eq:complement}
+\end{equation}
+Taking the square root justifies the factor 4 used for the complement. Maximizing each coefficient separately over the sphere before summing would require an additional argument.
+
+Convolution is submultiplicative since \(j+k+1\le(j+1)(k+1)\). For \(m_f\) complex coefficients truncated to a Cartesian mesh of step \(h_f=2^{-286}\), both component losses together cost at most \(h_f m_f(m_f+1)\). The implementation charges \(h_f(m_f+1)^2\) plus the weighted input radii. It computes the resulting integer polynomial products exactly. For stored factors \(A,B\) with errors \(u,v\), add \(u\norm{B}_*+v\norm{A}_*+uv\). The shift by eight only decreases the weighted error.
+
+\subsection{A coercive tail after elimination}
+
+\begin{definition}[Minimal class]\label{def:minimal}
+In the driven recurrence put \(y_n=(n+1)Z_n\). Require
+\(\sum_{n\ge0}(n+1)|y_n|^2<\infty\)
+for a scalar channel. For the angular complement take the corresponding Hilbert norm and include finite summed angular form energy \(\sum_n\langle y_n,Dy_n\rangle\).
+\end{definition}
+
+The definition ensures an absolutely convergent trace at \(z=1\). It selects a unique solution under the tests below. The rotation used in the proof is denoted by \(\zeta=1+\ii\) to distinguish it from the parent amplitude ratio \(\eta\).
+
+For the negative of the scaled radial operator, take the real part after multiplication by \(\zeta\). The unrotated link entries in the positive operator between rows \(n,n+1\) are
+\[
+ n^2+Bn+\frac{n+B}{n+2},\qquad
+ n^2+(3+T)n+2+2T+H+\frac{H}{n+1}.
+\]
+In the Hermitian part the linear coefficient is \(\ell_0=(\zeta B+\overline{\zeta(3+T)})/2\). Put \(L_0=\Re\ell_0\). The modulus of the link is bounded by \(A_n=n^2+nL_0+M_0\), where one may take
+\[
+ M_0=1+\frac{|\ell_0|^2}{2}
+   +\frac{|\zeta|}{2}\left(1+\frac{|B-2|}{2}+|2+2T+H|+|H|\right).
+\]
+Indeed \(|n^2+n\ell_0|\le n^2+n\Re\ell_0+|\ell_0|^2/2\) by concavity of the square root. Charge each link to its two neighboring squares. The \(n^2\) terms cancel on subtracting \(A_{n-1}+A_n\) from the diagonal, leaving a lower bound \(gn-C\), with
+\[
+ g=2-2L_0-\Re(\zeta U)=\Re(-4\zeta bW),\qquad
+ C=1+|L_0|+2M_0+\Re(\zeta V).
+\]
+Here \(W\) has the daughter frequency.
+
+For \(n<J\), eliminate from the left by setting \(h_{-1}=t_{-1}=0\) and
+\begin{align*}
+ d_n&=-\beta_n-\gamma_n h_{n-1},&
+ h_n&=\alpha_n/d_n,&
+ t_n&=(\gamma_n t_{n-1}-f_n)/d_n .
+\end{align*}
+Then \(Z_n=h_n Z_{n+1}+t_n\). The interface subtracts a diagonal term at row \(J\). Its cost is compared with the missing link on the left.
+
+\begin{proposition}[Trace bound]\label{prop:inverse}
+Suppose every eliminated pivot excludes zero, \(g>0\), \(gJ/2>C+g/2\) and \(A_{J-1}>\Re(\zeta\gamma_J h_{J-1})\). For a right side of finite star norm there is exactly one solution in Definition~\ref{def:minimal}. With
+\[
+ F_J=\sum_{n\ge J}(n+1)|f_n|+(J+1)|\gamma_Jt_{J-1}|,
+ \qquad w_0=1,\quad w_{n+1}=1+h_nw_n ,
+\]
+its trace satisfies
+\[
+ \left|Z(1)-\sum_{n<J}w_nt_n\right|
+ \le \frac{2|\zeta|F_J}{gJ}(1+|w_J-1|).
+\]
+\end{proposition}
+\begin{proof}
+Impose zero right boundary data on a finite section. The interface test absorbs the eliminated diagonal contribution, so the real form dominates \((g/2)\sum_{n\ge J}(n+1)|y_n|^2\) there. Pair the equation with \(y\) and use Cauchy--Schwarz to bound the weighted square root by \(2|\zeta|F_J/g\). This also proves invertibility in each finite section. A weakly convergent subsequence solves every fixed row with the same bound.
+
+For a homogeneous infinite solution the right boundary pairing at \(n\) is at most a constant times \(n^2(|y_n|^2+|y_{n+1}|^2)\). A strictly positive lower limit would contradict summability after division by \(n\). Taking a subsequence with vanishing boundary pairing proves uniqueness. Finally \(\sum_{n\ge J}(n+1)^{-3}\le J^{-2}\) bounds the tail trace by another Cauchy--Schwarz inequality. Summing the eliminated equations gives the extra coefficient \(w_J-1\) of \(Z_J\).
+\end{proof}
+
+On the invariant angular complement take \(J=0\) without elimination. Add the angular lower bound from Sec.~\ref{sec:angular} and subtract the bounded perturbation cost \(|\zeta|(4|c|+|c|^2)\). The implementation tests a stronger margin, reserving twice this cost. The strict gap permits retaining a positive fraction of the angular energy. One can use projected finite spherical spans for Galerkin approximation since the finite-rank correction preserves the diagonal form domain. The same compactness and uniqueness arguments apply. In the trace estimate replace \(1/J\) by 2 and use Eq.~\eqref{eq:complement} for the forcing.
+
+\subsection{Completion of the point argument}
+
+\begin{proof}[Proof of Theorem~\ref{th:grid}]
+At each listed spin the angular checks supply the parent and retained daughters and a bound for the complementary subspace. Lemma~\ref{lem:disks}, the finite sweep and Eq.~\eqref{eq:rouche} isolate the parent and enclose its normalized coefficients. The kernel estimates and integer products enclose the two prescribed sources. Proposition~\ref{prop:inverse} and the complementary estimate give the traces in Eq.~\eqref{eq:radialratio}. The normalized projections in Eq.~\eqref{eq:read} and outward rounding produce the four pairs of integers per complex value. The arithmetic tests and their records are specified in Appendix~\ref{sec:records}. The width test subtracts the two integers in each pair. The monotone sample test compares the lower modulus endpoint at one spin to the upper endpoint at the next, separately for both bases and both channels.
+\end{proof}
+
+The proof uses the numerical inequalities evaluated by the interval programs. Stored output and consistency checks make the calculation inspectable. Checking a digest alone would leave all the inequalities untested.

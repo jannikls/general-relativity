@@ -1,0 +1,110 @@
+\section{The outgoing null direction}\label{sec:visibility}
+
+\subsection{Continuation through infinite acoustic radius}
+Use $w=1/y$, $V=ya$, $a=wV$, $d=zh$. Starting at $z=3$ with $\sigma=0$, take $\D=w\partial_\sigma$ on profiles. Put $M_b=m/w^2$ by continuous extension. Equations~\eqref{eq:bg} and \eqref{eq:identities} become
+\begin{align}
+ M_b&=\frac{2F-gd/(1-a)}{1-w^2},\qquad N=2F+w^2M_b,\qquad L=1-a+w^2M_b-qN,\nonumber\\
+ w_\sigma&=-L,\qquad V_\sigma=M_b-qV^2N,\qquad
+ d_\sigma=d[-2qV(1+2F)-(g+2qa)wM_b].\label{eq:outerbg}
+\end{align}
+Indeed $\D(ya)=y(m-qa^2N)$ and $\D\log d=2-(g+2qa)N$. The new system is regular at $w=0$ and does not divide by $L$ at a turning point. In coordinates $(\log r,\sigma)$ the frame and algebraic fields are
+\[
+ W\begin{pmatrix}cV&c\\1&w\end{pmatrix},\qquad
+ Z=1+q(2dH-V^2),\qquad 8\pi\rho=2qdW^2 .
+\]
+The determinant is $-cW^2(1-a)$. For $q>0$ these formulas continue the spacetime analytically wherever $a<1$, $Z>0$ and the chart is regular. An outgoing future ray has tangent parallel to $e_0+e_1$, hence
+\begin{equation}
+ \frac{\dd\sigma}{\dd\log r}=\frac{c+w}{1+cV}.
+ \label{eq:ray}
+\end{equation}
+The outgoing self-similar direction has $w=-c$ and $1+cV>0$. The past light cone has $w=c$.
+
+\subsection{Uniform signs and a constrained minimum}
+The initial data are $(1/\sqrt3,\sqrt3\,a(3),3h(3))$. The continuation in \texttt{visibility.cpp} takes steps of length $1/50$, retaining $36$ radial coefficients with the summable tail of Appendix~\ref{app:charts}. It tests $16$ closed time slices and $8$ real pressure slices per step. The sign tests are listed in Table~\ref{tab:strip}.
+
+\begin{table}[tb]
+\caption{\label{tab:strip}Bounds in the regular chart. Disk indices refer to Eq.~\eqref{eq:bgdisk}. The last test uses its real parameter $t$.}
+\centering
+\begin{tabular}{l@{\quad}l@{\quad}l}
+\toprule
+$\sigma$ & Range & Verified inequalities\\
+\midrule
+$[0,0.68]$ & all & $|w|<1,\ a<1,\ V<0,\ d>0,\ Z>0,\ qV^2<1$\\
+$[0,0.68]$ & $w\le0$ & $w_\sigma+2(1-a)>0$\\
+$[0,0.60]$ & all & $w_\sigma<0$\\
+$[0.60,0.68]$ & all & $w<0,\ w_{\sigma\sigma}>1,\ 0<w_q<4$\\
+$[0.68,0.74]$ & disk $19$ & $|w|<1,\ a<1,\ V<0,\ d>0,\ Z>0,\ w_\sigma>0$\\
+$0.74$ & disk $19$, $0.260\le t\le0.501$ & $V<-10$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The acceleration test differentiates $-L$ along Eq.~\eqref{eq:outerbg}. For the pressure derivative subtract the affine polynomial in $t$. Cauchy's estimate on $|t|\le1/2$ charges twice the remaining unit-disk bound before division by $530\times10^{-6}$. In particular $w$ crosses $c$ once on the initially decreasing part, where $L>0$. This also controls the geometry out to the past cone for the spectral problem.
+
+Define
+\[
+ G(q)=\sqrt q+\min_{0.60\le\sigma\le0.68} w(\sigma,q).
+\]
+Strict convexity gives a unique minimizer $\sigma_m(q)$ and compactness gives continuity. For a pressure increment, compare the two minimum values first at the old minimizer and then at the new one. The resulting difference quotients have a common limit, even at a constrained endpoint. Thus
+\[
+ G'(q)=(2\sqrt q)^{-1}+w_q(\sigma_m(q),q)>4 ,
+ \qquad 4<G'(q)<9\quad(0.01<q\le\qmax).
+\]
+Only near the fold do we need an interior minimum.
+
+\subsection{Removing the turning time and certifying the rounding}
+Use the rational trial pair
+\begin{align*}
+ \qs&=0.010485125355808154923292571600749963167234116615537801365,\\
+ \sigma_*&=0.636488849576877861200966082699932011143374687876622725080775 .
+\end{align*}
+A separate shooting calculation at $\qs$ uses $246$ inner orders and $62$ orders on each continuation step. Its first record gives $|w_\sigma|\le10^{-41}$ and the following interval at the trial pair,
+\[
+ \begin{aligned}10^{42}w_-&=-102396901104516609894125847895480147808391,\\
+ 10^{42}w_+&=-102396901104516609894125847895480147808390.\end{aligned}
+\]
+The lower curvature bound places the minimizer within $10^{-41}$ of $\sigma_*$. Indeed the derivative changes sign within that distance. The drop in value is bounded by $10^{-82}/2$ by minimizing the tangent quadratic of curvature one. Both endpoints exceed the minimum by more than $10^{-4}$. The $w_q$ bound preserves the gaps on $I_*=[\qs-10^{-41},\qs+10^{-41}]$.
+
+The two exact comparisons
+\begin{equation}
+       (-w_- -10^{-42})^2<\qs<(-w_+ +10^{-42})^2
+       \label{eq:squares}
+\end{equation}
+give $|G(\qs)|<10^{-42}+10^{-82}/2$. On $I_*$ the map $q\longmapsto q-G(q)/7$ has Lipschitz constant at most $3/7$ using the relaxed slope interval $[4,10]$. Its interval image lies in
+\[
+ \qs-G(\qs)/7+(1-[4,10]/7)(I_*-\qs)\subset\operatorname{int}I_* ,
+\]
+since $(10^{-42}+10^{-82}/2)/7+(3/7)10^{-41}<10^{-41}$. This proves existence and local uniqueness. In the variable order $(q,\sigma)$ the double-direction system $(w+\sqrt q,w_\sigma)$ has determinant $G'w_{\sigma\sigma}>0$ at the solution. Strict monotonicity fixes the signs on the entire pressure range.
+
+The inclusion in $I_*$ alone would leave the last digits undecided. The mean value theorem gives
+\[
+       |\qns-\qs|\le(10^{-42}+10^{-82}/2)/4<3\times10^{-43}.
+\]
+This interval lies inside the rounding cell of radius $5\times10^{-43}$ about $d_{41}$. To bound the error about the \emph{printed} centre as well, note that $(-w_- -10^{-43})^2<\qs$. Thus $G(\qs)>-10^{-43}-10^{-82}/2$ and
+\begin{equation}
+ \qs-10^{-42}/4 < \qns <
+ \qs+(10^{-43}+10^{-82}/2)/4 .
+ \label{eq:asymmetric}
+\end{equation}
+Subtracting $d_{41}$ proves the claimed radius directly.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/precision.pdf}
+\caption{\label{fig:precision}Left, the last-place rounding cell at the visibility threshold. The dark segment is Eq.~\eqref{eq:asymmetric}. Right, the earlier full width divided by twice each predictor radius. Each mark represents an entire panel at fixed pressure, with the horizontal coordinate giving its index in increasing pressure order.}
+\end{figure}
+
+\subsection{From a direction to a geodesic}
+
+\begin{proof}[Proof of Theorem~\ref{th:fold}]
+If $G<0$ the first zero of $w+c$ lies on the decreasing part of the curve. If $G=0$ the minimum is interior and the direction is double. In either case $1+cV>0$. The homothety $K=\partial_{\log r}$ is tangent to the constant-$\sigma$ ray, and inversion of the frame gives
+\[
+ K^2=\frac{1-w^2/q}{W^2(1-a)^2},\qquad
+ \nabla_K K=2K-\tfrac12\nabla(K^2)
+          =\left(2+\frac{w_\sigma}{1-a}\right)K
+ \quad\text{on the ray}.
+\]
+The coefficient $\nu_K$ is positive by Table~\ref{tab:strip} and equals two at equality. The affine length back to the centre is proportional to $\int_0^r v^{\nu_K-1}\dd v<\infty$. The scalar curvature $8\pi(1-3q)\rho$ diverges as $r^{-2}$.
+
+For $G>0$ the pressure lies in the final disk with $t>0.260$ and $q>0.01$. The final velocity test gives $1+cV<0$ at $0.74$, while $c+w$ stays positive up to first trapping. For each fixed such pressure $(1+cV)/(c+w)$ stays bounded on this compact strip. Integrating Eq.~\eqref{eq:ray} in inverse form cannot cover the infinite past range of $\log r$ needed for a ray from zero. The ingoing radial velocity is negative. At trapping the outgoing expansion vanishes and null focusing for $\rho+p>0$ prevents recovery of positive expansion along that generator before a caustic. This proves the local claim.
+\end{proof}

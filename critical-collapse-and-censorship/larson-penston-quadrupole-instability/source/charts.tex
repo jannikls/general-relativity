@@ -1,0 +1,61 @@
+\section{Taylor enclosures and arithmetic}\label{app:charts}
+Let $x$ be a radial chart coordinate and $f_x$ the factor in $x\partial_x=f_x\D$. For spherical shooting the centre chart has radius $2/5$ and the sonic chart radius $1/2$. They meet at $z=1/3$. The far side of the sonic chart reaches $z=3$. At an ordinary base $z_b\ge3$ advance to $z'=\min(3z_b/2,z_e)$, where $z_e$ is the target of the integration. The charts are
+\begin{equation}
+\begin{array}{lll}
+ \text{centre} &x=z/(z+1/2),&f_x=1/[2(1-x)L],\\
+ \text{sound} &x=(z-1)/(z+1),&f_x=x/[(1-x^2)L],\\
+ \text{ordinary} &x=(z-z_b)/(z+z_b),&f_x=x/[(1-x^2)L].
+\end{array}
+\label{eq:charts}
+\end{equation}
+The ordinary radius is $(z'-z_b)/(z'+z_b)$. At sound the ratio $f_x/(1-z)$ simplifies to $-1/[2(1+x)L]$. In forming $\D N$ we use
+\begin{equation}
+ \D N=2Lzn-\frac{1+x}{2g}\,\frac{G}{x}.
+\label{eq:charts11}
+\end{equation}
+The constant term of $G$ is exactly zero by Eq.~\eqref{eq:sonic}. Division by $x$ shifts the series. In rescaled coordinates the old tail divided by the chart radius is charged both to the last retained coefficient and to the new tail. This covers the order lost by the shift.
+
+\subsection{Infinite Taylor bounds}
+
+Divide each chart coordinate by its radius. Write each series on the unit disk as a prefix $p$ of orders $0,\ldots,N_r-1$ and an unknown tail of coefficient $\ell^1$ norm at most $E_p$. Put $P_p=\sum_{j<N_r}|p_j|$ using upper bounds, and define
+\begin{equation}
+ \mathcal L(p,r)=
+ \sum_{\substack{j,k<N_r\\j+k\ge N_r}}|p_j||r_k| .
+\label{eq:charts19}
+\end{equation}
+We use the same letters for a series and its prefix in bounds. Sums add radii. The product and quotient rules for tails are
+\begin{align}
+ E_{pr}^{\rm req}&=\mathcal L(p,r)+P_pE_r+E_p(P_r+E_r),\nonumber\\
+ E_{w}^{\rm req}&=
+ \frac{E_a+\mathcal L(b,w)+E_bP_w}
+ {|b_0|-\sum_{1\le j<N_r}|b_j|-E_b},\qquad bw=a .
+ \label{eq:tails}
+\end{align}
+Here the denominator uses a lower bound for $|b_0|$ and must be positive. To derive the second line, isolate the product of $b_0$ with the unknown tail of $w$ in the orders $\ge N_r$ of $bw=a$. The convolution of that tail with $b-b_0$ moves to the left by the triangle inequality. The same strict denominator bound gives a Neumann inverse on the whole candidate set. Thus every intermediate quotient is a continuous bounded map on that set.
+
+\begin{lemma}[Enclosure on a closed chart]\label{lem:tail}
+For $xY_x=F_*(x,Y)$ let a compatible prefix solve the coefficient equations below order $N_r$, and suppose every positive-order indicial matrix is invertible. If the tail bound for every component of $F_*$ is strictly smaller than $N_r$ times its proposed solution tail radius, with all divisions justified by Eq.~\eqref{eq:tails}, then the analytic solution belongs to the proposed enclosure.
+\end{lemma}
+\begin{proof}
+Fix exact compatible data in the input balls. In the product of the coefficient spaces take the closed convex set of tails supported on orders $j\ge N_r$ with the stated component bounds. Add the prefix, evaluate $F_*$, restrict to these orders and divide each coefficient by $j$. This continuous map takes the set into itself. Its image is relatively compact since truncating the divided output at order $m$ costs at most $C/(m+1)$ for a uniform bound $C$ on the undivided output. The truncated image is bounded and finite dimensional. Schauder's theorem gives a fixed point. Its lower orders are unchanged. If two fixed points first differed at order $j$, the difference would be killed by $jI-\partial_Y F_*(0,Y_0)$. This proves uniqueness in the Taylor class. Absolute convergence gives the endpoint values, and ordinary continuation applies there when the equation is regular.
+\end{proof}
+
+For the finite recursion compute each order $j>0$ with the order-$j$ unknown set to zero on the right, then solve with $jI-\partial_Y F_*(0,Y_0)$ on the left. For the tail use the \emph{full} right hand side. For a linear system with coefficient matrix $A$ the tested inequalities are
+\begin{equation}
+ \sum_k\left[\mathcal L(A_{ik},Y_k)+E_{A_{ik}}P_{Y_k}
+            +(P_{A_{ik}}+E_{A_{ik}})E_{Y_k}\right]
+                   <N_r E_{Y_i} .\label{eq:linear}
+\end{equation}
+In the maximum norm weighted by the proposed radii the tail map is a Banach contraction by the last term. This avoids any assumption of normality of the residue. Trial radii are enlarged iteratively. Acceptance requires a complete pass with strict inclusion and no changes.
+
+\subsection{Polynomial parameters and complex disks}
+
+The spherical calculation uses Arb balls~\cite{arb}. For a complex unit pressure parameter retain real coefficient balls through degree $12$. At the last order interpret the radius as that of a complex disk about the real midpoint on the boundary circle. In a product the last coefficient enters linearly with real constant factors. Terms above the retained order, including the product of two last disks, are bounded in modulus and added to the final radius. This permits an arbitrary uniform error to be placed at the last order on the circle. An interior evaluation must charge the error at its full size.
+
+For division by $b$ compute a trial quotient $v$ through the penultimate degree. Lower terms of $a-vb$ cancel for the compatible exact coefficients. Divide the remaining residual bound by the lower gap for $|b|$. For a square root use $(x-v^2)/(\sqrt{x}+v)$ and a positive real-part bound on the denominator. Range disks excluding zero verify nonvanishing inductively. Equivalently a boundary image in a disk missing zero has winding zero and the already holomorphic divisor has no interior zero. The maximum principle controls the whole holomorphic residual in the interior. Formal Newton iterations produce only predictors. Every inclusion is recomputed with errors enabled.
+
+\subsection{Spectral arithmetic}
+
+The faster path stores a polynomial of bidegree $(9,5)$ in pressure and frequency, with one absolute error on the closed bidisk. Let $P$ denote the coefficient one-norm. The product error contains the absolute discarded convolution and the two input errors as in Eq.~\eqref{eq:tails}. For any trial quotient $v$ its error is bounded by the residual norm divided by $|b_{00}|-P(b-b_{00})-e_b$, with a positive lower gap required. Square roots use the same residual identity as above. All these bounds hold in modulus. In the adjoint chart transposition is followed by negation and addition of $r_c$ to the constant diagonal coefficient. Its size allowance increases by the norm of $r_c$.
+
+The implementation requires binary round-to-nearest arithmetic with a $64$-bit significand for extended precision, unit roundoff $\epsilon_f=2^{-64}$, without contraction or reassociation. Addition and positive-integer division allow $10^{-19}$ times the output norm. Each convolution coefficient sums at most $60$ rounded products. Since $61\epsilon_f/(1-61\epsilon_f)<4\times10^{-18}$, the charge $4\times10^{-18}P(a)P(b)$ covers their accumulated rounding. Nonnegative majorants receive a factor $1+10^{-12}$ and a floor $10^{-300}$. The largest uninflated sums in the series and matrix bounds contain fewer than $10^4$ terms. The floor dominates underflow in this format. Divisor gaps are discounted and exported integers include guard margins. The arithmetic model, compiler semantics, library operations and the implementation of the displayed tests are assumptions of the computer-assisted proof.

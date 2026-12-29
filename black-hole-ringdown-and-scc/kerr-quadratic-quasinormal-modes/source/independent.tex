@@ -1,0 +1,42 @@
+\section{A second implementation and two sign tests}\label{sec:independent}
+
+\subsection{Local construction}
+
+A useful independent calculation must change more than the precision of the recurrence. We use a second tensor implementation, different radial coordinates for continuation, and a different way of obtaining the polynomial source. Both implementations share the defining physical conventions. The comparison values were known during development.
+
+The second code constructs the scaled Kinnersley frame, computes the connection from commutators by the Koszul formula and differentiates a scalar expression graph for the reconstructed metrics. It evaluates the direct metric and the sum of metrics separately. At fixed angular quadrature points it tests \((R,R')=(1,0),(0,1),(1,1)\). Subtracting the first two results from the third isolates the coefficient of \(RR'\). Clearing \(B_0^7G^3\) gives radial polynomials through degree 22. Interpolation on shifted complex circles of radius \(1.65\) uses 25 to 29 points. Excess coefficients, the ten first-order Ricci components and the pure mirror source at selected nodes provide checks independent of the integer tables.
+
+For the radial solution introduce \(u_d=(z-1+d)/d\) at \(d=1,1/2,\ldots\). At \(u_d=1/2\) the next center has \(u_{d/2}=0\). Its derivative is half the old derivative. Continue the horizon Taylor data until \(d\le b/2\), then eliminate the outer series backward with zero terminal data. A secant method matches the two parent derivatives. For the forced problem propagate an affine relation between derivative and value, reducing growth of the unwanted homogeneous component. At a generic ordinary point we also compare the pulled-back coefficients for each sign of \(s\) with direct differentiation of Eq.~\eqref{eq:teuk}.
+
+The two rotating resolutions increase Taylor order from 312 to 380 and outer depth from 3150 to 4600. Angular dimension increases from 48 to 58, retained daughters from 32 to 37 and quadrature order from 96 to 106. At zero spin only the \(44\) daughter contributes. A third run there uses order 420, depth 6650 and 24 angular nodes. Working precision ranges from 105 to 186 decimal digits. The use of midpoint arithmetic and approximate eigensystems makes this a numerical test.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:second}Spherical total from the local series, rounded. The change is the largest complex difference over the last two resolutions for frequency, direct and total coefficients in both bases and, when rotating, the next two spheroidal daughters. A dash indicates a spin outside the signed interval grid.}
+\begin{tabular}{rrrrr}
+\toprule
+\(a\)& \(\Re T_Y\)& \(\Im T_Y\)& Last change & Scalar inclusions\\
+\midrule
+\(-0.50\)&0.150891506276&\(-0.015617578007\)&\(6.96\times10^{-60}\)&52\\
+\(0\)&0.153122626964&\(-0.010443911003\)&\(8.33\times10^{-60}\)&104\\
+\(0.70\)&0.139247027476&\(-0.002675496140\)&\(4.73\times10^{-74}\)&152\\
+\(0.80\)&0.133805126604&\(-0.002134776119\)&\(9.53\times10^{-72}\)&152\\
+\(0.95\)&0.120009183276&\(-0.002630729750\)&\(3.02\times10^{-80}\)&152\\
+\(1-10^{-6}\)&0.103465282362&\(-0.005093736989\)&\(8.07\times10^{-70}\)&---\\
+\(1-10^{-12}\)&0.102296358941&\(-0.006250377835\)&\(9.99\times10^{-70}\)&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 15 baseline calculations in Table~\ref{tab:second} give 612 scalar inclusions at the five ordinary spins. They compare real and imaginary parts, moduli and phases of the frequency and available coefficients, including both strain and curvature and both tables where present. These tests are correlated. Across the calculations the largest parent matching residual is below \(4.43\times10^{-101}\), the largest tested tensor null residual below \(1.24\times10^{-99}\), and the largest excess polynomial coefficient below \(3.15\times10^{-88}\). The largest value before removal of the eight horizon terms is below \(1.78\times10^{-52}\). Neither small residuals nor refinement stability establish exact identities.
+
+\subsection{Sign and parity}
+
+Two additional runs change the source before solving. Reverse the direct sign, and replace the total by twice the direct source minus the total source. The expected coefficients are \(-D_B\) and \(D_B-M_B\). Both controls agree with those predictions within \(10^{-53}\). The first change preserves every direct magnitude. At \(a=0.95\) it changes the complex spherical coefficient by \(0.2071027\) in modulus of the difference. Reversing the mixed term changes the spherical total by \(0.03353536\). The spheroidal differences are \(0.2090093\) and \(0.03339479\).
+
+At \(a=0\) the combinations \(D+M_B,2D,D-M_B\), with \(D=D_Y=D_S\), correspond to the three parity tests in Table S1 of Chen and Xie~\cite{Chen}. Their magnitude and phase pairs are
+\[
+ (0.15347838,-0.06810072),\quad (0.27414535,-0.08354790),\quad
+ (0.12070856,-0.10318916).
+\]
+The six residuals are smaller than \(5\times10^{-9}\). In the conversion for Table I of Bourg et al.~\cite{Bourg}, \(D/\omega^2\) and \(M_B/\omega^2\) round to \(0.861400+0.347958\ii\) and \(0.096965+0.056497\ii\). These comparisons test normalization and phase independently of the rotating basis discrepancy.

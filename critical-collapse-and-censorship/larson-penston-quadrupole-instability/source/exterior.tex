@@ -1,0 +1,115 @@
+\section{A boundary plane uniform down to zero pressure}\label{sec:exterior}
+
+On the first $14$ panels, $0\le q\le0.000140$, set $z_e=4096$. In the finite radial calculation $10^9q=m_e+10000U$ with $m_e$ the panel midpoint. Real coverage uses $|U|\le1/2$. The common predictor is $0.352156330+5.92q$ and $R=90000$. The exterior analysis is uniform for
+\begin{equation}
+ 0.351\le\Re s\le0.354,\qquad |\Im s|\le0.002 .
+ \label{eq:rectangle}
+\end{equation}
+All the small-pressure counting disks lie strictly inside this rectangle.
+
+\subsection{The geometry of the long interval}
+
+Put $u=1/z$, $\theta=64\sqrt u$, $t=1-\xi$. Use time $\tau$ with $\dd\log y/\dd\tau=t$ and $\tau=0$ at entry. Then
+\[
+ \theta_\tau=-t\theta,\quad u_\tau=-2ut,\quad \xi_\tau=2\xi t,\qquad
+ \xi=\frac{\xi_0e^{2\tau}}{1+\xi_0(e^{2\tau}-1)},\qquad \xi_0=4096q .
+\]
+Thus $\tau\to\infty$ approaches the cone for $q>0$ and acoustic infinity at zero. At entry \texttt{small.cpp} verifies $-0.052<a<-0.046$ and $7.1<d<10.3$. Throughout this region
+\begin{equation}
+ 7<d<12,\quad -0.056\theta<a<-0.046\theta,\quad
+ 0<-m<10.4u,\quad L>0.81,\quad 0<N<2 .
+ \label{eq:farbox}
+\end{equation}
+Indeed, on the provisional first two bounds, $m=u(2F-gd/(1-a))/(1-u)$ gives the remaining bounds. Also
+\[
+ 0<\D\log d=-2qa(1+2F)-(g+2qa)m<13u .
+\]
+Integrating in $\log y$ increases $d$ by a factor at most $\exp[13/(2\cdot0.81\cdot4096)]$. The derivative $\D(ya)=y(m-qa^2N)$ is negative, with total decrease at most $11/(64\cdot0.81)<64(0.056-0.052)$. This closes the provisional bounds by continuation. In particular $a=\ord(1/y)$ at zero, as used in Sec.~\ref{sec:newt}.
+
+\subsection{A backward equation for the normal row}
+Set $X_b=(K,B+0.353K,C,P)^{\mathsf T}$ and $J=M+C$. Let $\R$ be the matrix representing $t(\D+u_4)$ on this ordered state, obtained from Eqs.~\eqref{eq:system} and \eqref{eq:rows}. For example the first entry in its last row simplifies to
+\[
+ -4qNn-4h+12hH+4(m-a)[a+s(1-a)-0.353+n].
+\]
+The implementation keeps $J$ in the fourth slot and permutes the other indices accordingly. Drop the common scalar shift and put
+\[
+ \mathcal B=\R/L=\begin{pmatrix}A&b\\ c_*&d_J\end{pmatrix},\qquad
+ \partial_\tau\beta=\beta(d_J+\beta b)-c_*-\beta A .
+\]
+Here $b$ denotes a column. This Riccati equation is obtained by requiring the derivative of $J+\beta X_b$ to equal $(d_J+\beta b)(J+\beta X_b)$ in the shifted system. Restoring the scalar shift subtracts $t u_4/L$ from the pairing rate and leaves the row equation unchanged.
+
+Start with $\beta(T_b)=0$ at an arbitrary finite terminal time. For componentwise moduli take widths
+\[
+ H_b=(0.003+0.020\theta^2,\ 0.004+0.076\theta,\ 0.133,\ 0.003+0.085\theta).
+\]
+Write $h_i$ for their entries and $g_0=\Re d_J-\sum_l h_l|b_l|$. The four tests are
+\begin{equation}
+  (\Re A_{ii}-g_0)h_i+|c_{*,i}|+\sum_{l\ne i}h_l|A_{li}|-t\theta h_i'(\theta)<0 .
+ \label{eq:row}
+\end{equation}
+On the face $|\beta_i|=h_i$ the forward derivative of $|\beta_i|-h_i$ is bounded below by the negative of the left side. Here $\partial_\tau h_i=-t\theta h_i'$. This proves invariance under backward transport, including complex frequency. The native test multiplies \eqref{eq:row} by $L>0$.
+
+\subsection{First variations}
+
+Divide pressure variations at fixed $\tau$ by $4096e^{2\tau}$ and denote the resulting operator by $\delta_q$. The logistic formula gives $|\delta_q\xi|\le1$. At entry $|a_q|<130$, $|d_q|<490$, and $u$ is fixed. The following bounds persist,
+\[
+ (|\delta_q a|,|\delta_q d|,|\delta_q u|,|\delta_q \xi|)
+ \le(0.032,0.120,0.00026,1).
+\]
+To see this, set $F_a=t(m-qa^2N)/L$ and $F_d=td[2-(g+2qa)N]/L$, so $a_\tau=-ta+F_a$, $d_\tau=F_d$. The three forward face tests are
+\begin{align*}
+ |\delta_q F_a|+|a|-(2+t)0.032&<0,\qquad
+ |\delta_q F_d|-2(0.120)<0,\\
+ 2u-(2+2t)0.00026&<0 .
+\end{align*}
+In the coefficient formulas $q=\xi u$ is varied by the product rule using independent symmetric bounds. The diagonal terms retain their signs.
+
+For $\delta_q\beta$ and $\partial_s\beta$ use respectively
+\begin{align*}
+ p_b&=(0.880+1.5\theta,\ 1.080+2.9\theta,\ 2.3+2.7\theta,\ 0.440+1.3\theta),\\
+ r_b&=(0.5,0.5,0.9,0.5).
+\end{align*}
+With $(w,\delta,\eta)$ equal to $(p_b,\delta_q,2)$ or $(r_b,\partial_s,0)$, differentiate the row equation. The backward tests become
+\begin{align}
+ &(\Re A_{ii}-g_0+\eta)w_i+|\delta c_{*,i}|+\sum_{l\ne i}w_l|A_{li}|
+   +\sum_l h_l|\delta A_{li}|\nonumber\\
+ &\quad +h_i\left(|\delta d_J|+\sum_l(w_l|b_l|+h_l|\delta b_l|)\right)
+       -t\theta w_i'<0 .\label{eq:tangents}
+\end{align}
+The $+2$ accounts for the exponential pressure normalization. The three forward, four row and eight tangent tests give fifteen strict inequalities. The routine in \texttt{far.hpp} subdivides $(\theta,\xi)\in[0,1]^2$ into $32\times64$ closed boxes using complex balls for the row and real frequency for the tangents. The independent computation in \texttt{checks/exterior.py} repeats all fifteen on $40\times80$ boxes at $145$ bits, with complex frequency also in the tangent tests. Both covers give strictly negative upper endpoints.
+
+\subsection{Removing the terminal time}
+
+\begin{lemma}\label{lem:limit}
+The limiting row at entry exists, is holomorphic in $s$ in the interior of Eq.~\eqref{eq:rectangle}, and is continuously differentiable in real pressure and real frequency, including the pressure derivative from the right at zero. Its kernel is the regular exterior plane.
+\end{lemma}
+\begin{proof}
+First take real frequency. For two terminal solutions write $D_b=\beta_1-\beta_2$. Their difference satisfies
+\[
+ \partial_\tau D_b=D_b(d_J+\beta_1 b)-D_b A+(D_b b)\beta_2 .
+\]
+Both rows are bounded by $H_b$. Remove the coefficient forcing from Eq.~\eqref{eq:tangents} for $p_b$. The remaining inequality applies to this homogeneous equation. On a component attaining $\max_i|D_{b,i}|/p_{b,i}$ the forward logarithmic derivative is at least $2+\epsilon$ for some $\epsilon>0$. Indeed the excess divided by the positive width has a positive minimum on the finite covering, and the face derivative accounts for the varying norm. Thus the backward evolution from $v$ to $\tau$ has norm at most $C e^{-(2+\epsilon)(v-\tau)}$. Comparing at the earlier of two terminal times gives uniform convergence on compact time intervals, uniformly down to zero pressure.
+
+For the differentiated equations the same propagator bound holds with coincident rows. The forcing for the unscaled pressure derivative is bounded by $Ce^{2v}$, that for the frequency derivative by a constant. Variation of constants from zero terminal variation therefore admits an integrable majorant at entry. On finite time intervals the coefficients and rows converge uniformly. Passing to the limit proves convergence of the derivatives and $C^1$ dependence up to the endpoint. For complex $s$ the finite rows are holomorphic by ODE dependence and the invariant box. Normal families and uniqueness of the limit on a real segment give local uniform convergence.
+
+For positive pressure the unshifted pairing rate tends to $-2r_c$ since $t,b$ tend to zero in the block system. Its real part is positive. Every bounded solution has zero pairing, so the four cone-analytic columns exhaust the kernel. At zero the unshifted $J$ row is $\ord(1/y)$ by Eq.~\eqref{eq:limitmatrix}. Comparing the terminal row with zero in the same difference estimate, now with forcing $c_*=\ord(1/y)$, gives $\beta=\ord(e^{-\tau})$ uniformly before the terminal time. The unshifted pairing rate is integrable. The coefficient of the initial $J$ in the terminal functional $J(T_b)$ is the exponential of its integrated rate, by taking $X_b(0)=0,J(0)=1$. This coefficient stays bounded away from zero. The limiting plane is therefore $J_\infty=0$ for real $s$.
+
+For complex frequency the limiting tide functional is holomorphic by uniform stable convolution in Sec.~\ref{sec:newt}. It is nonzero at every frequency since stationary data started sufficiently far out have limiting $J$ arbitrarily close to one. Its proportionality to the limiting row extends by the identity theorem applied to their two-row minors. This identifies the plane throughout the rectangle.
+\end{proof}
+
+\subsection{Counting and differentiating at entry}
+
+At $z_e$ put $f=J+\beta X_b$. Write $J=J_{10}v+\widetilde J$, where $J_{10}$ is the retained linear frequency coefficient of pressure degree zero. For $b_0=1,E/R$, \texttt{small.cpp} verifies
+\[
+ J_{10}b_0>\norm{\widetilde J}_{b_0}+\sum_i h_i\norm{X_{b,i}}_{b_0}+10^{-9}
+\]
+with $J_{10}>0$. The norms sum absolute polynomial terms at $|U|=0.500001$, $|v|=b_0$ and include the full errors. The boundary row need only be enclosed for real pressure. Rouch\'e's theorem in $v$ gives the same two counts as before.
+
+On the reduced real interval, for a model error $e$ the derivative costs in $U,v$ are $e/(1-|U|)$ and $e/(1-|v|)$ by Cauchy's estimate on the finite transport bidisk. For $f_s$ subtract the terms bounded by
+$\sum_i(h_i|X_{b,i,s}|+r_{b,i}|X_{b,i}|)$ from the lower estimate for $J_s$. In the direction $\partial_q+5.92\partial_s$ the predictor is followed with $v$ fixed. The row derivative costs at most $4096p_{b,i}+6r_{b,i}$ at entry. The final integers $D_*,A_*$ of each small-panel record satisfy
+\begin{equation}
+ 10^4 f_s\ge D_*>0,\qquad 10^4|f_q+5.92 f_s|\le A_*,
+ \qquad |s'-5.92|\le A_*/D_* .
+ \label{eq:drive}
+\end{equation}
+The last step is implicit differentiation. In particular, differentiating the finite transport alone would omit the variation of the exterior boundary.

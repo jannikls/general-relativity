@@ -1,0 +1,110 @@
+\section{Two counts with infinite tails}\label{sec:counts}
+
+A projected eigenvalue gives a variational upper bound on the ground value. A crossing needs information on both sides. We certify the integer
+\[
+ N_m(e,t)=\#\{r:D_{m,r}(t)<e\}
+\]
+and simultaneously exclude equality at each comparison point. The first implementation eliminates a positive tail of the square. The second keeps the indefinite first-order tail and counts through a finite matrix depending on the spectral parameter.
+
+\subsection{Band matrix of the square}
+
+With compatible phases for the spin harmonics, define
+\[
+ F_\ell=\frac{1}{\ell+1}
+ \sqrt{\frac{(\ell+1)^2-m^2}{(2\ell+1)(2\ell+3)}} .
+\]
+Multiplication by \(x\) on spin \(j\) has diagonal \(-mj/[\ell(\ell+1)]\) and upper entry \(F_\ell\sqrt{(\ell+1)^2-j^2}\). The rectangular entries of multiplication by \(\rho\) between spins are
+\begin{equation}
+ \begin{aligned}
+ Y_{1\ell,2\ell}&=\frac{m\sqrt{(\ell-1)(\ell+2)}}{\ell(\ell+1)},\\
+ Y_{1,\ell+1\,;\,2\ell}&=-F_\ell\sqrt{(\ell-1)\ell},&
+ Y_{1\ell\,;\,2,\ell+1}&=F_\ell\sqrt{(\ell+2)(\ell+3)} .
+ \end{aligned}
+ \label{eq:Y}
+\end{equation}
+These are the spherical multiplication rules of Ref.~\cite{DRB}, Eq.~(2.24), up to a common phase. The distinction between the last two entries affects the spherical endpoint. We interleave the spins by \(\ell\), omit absent states and use half-bandwidth four. If \(X\) is multiplication by \(x\), then the compression of \(X^2\) must include the path from \(L\) to \(L+1\) and back. Squaring the compressed \(X\) loses that contribution.
+
+\begin{lemma}[Positive-tail count]\label{lem:tail}
+For truncation through \(\ell=L\), let \(C_L\) be the compressed \(\D_m-e\) and \(\Pi\) the projection onto its last two multiplets. Define
+\[
+ W_m=2m+m^2t^2,\qquad
+ g=(L+3/2)^2+m^2t(5t-6)-W_m-e .
+\]
+If \(g>0\) and \(C_L\) and \(C_L-(W_m^2/g)\Pi\) are invertible with equal negative inertia, this common integer is \(N_m(e,t)\) and \(e\) is in the resolvent set.
+\end{lemma}
+
+\begin{proof}
+The two multiplier eigenvalues give
+\[
+ \|V_t(x)\|\le3t|x|+\sqrt{(2-3t)^2x^2+b^2p}\le2 ,
+\]
+since \((2-3t)^2-b^2=t^2\). The nonconstant perturbation has norm at most \(W_m\). The omitted diagonal block \(T_L\) therefore satisfies \(T_L\ge g I\), and the link \(C\) to that block has norm at most \(W_m\) with range in \(\Pi\). Completing the quadratic form in the tail removes a positive form and subtracts \(CT_L^{-1}C^*\) from \(C_L\). This subtraction lies between zero and \((W_m^2/g)\Pi\). Ordered finite eigenvalues are squeezed between the two tested lists. Equal inertia and strict signs keep each eigenvalue away from zero.
+\end{proof}
+
+The implementation uses reverse \(LDL^T\) elimination. At a scalar pivot \(h\) the preceding block changes by \(-vv^T/h\), where \(v\) is the corresponding column above the pivot. Only four entries of \(v\) can be nonzero. We count negative pivots and require every pivot interval to exclude zero. A nonpositive lower bound on the gap or inconsistent counts stops the proof.
+
+\subsection{Flow of the first-order Schur complement}
+
+For \(q>0\) the same question can be asked between two walls of \(H\),
+\begin{equation}
+ -w<\lambda<w,\qquad w^2=e+\kappa^2-\tfrac94+4m^2t^2 .
+ \label{eq:walls}
+\end{equation}
+A strictly negative square gives count zero. The procedure below requires a strictly positive square otherwise. The first-order implementation builds its multiplication matrices directly from Jacobi norms. Set \(u=(1+x)/2\) and use weight \(2(1-u)^{a_j}u^{b_j}\rd u\). For \(P_n^{(a_j,b_j)}(2u-1)\) the leading coefficient, ratio of subleading to leading coefficient and squared norm are
+\[
+ k_n=\binom{2\ell}{n},\qquad
+ v_n=-\frac{(n+b_j)}{k_n}\binom{2\ell-1}{n-1},\qquad
+ h_n=\frac{2(n+a_j)!(n+b_j)!}{(2\ell+1)n!(n+a_j+b_j)!},
+\]
+with \(v_0=0\). Matching the two highest powers in the three-term recurrence and using orthogonality gives \(X_{nn}=2(v_n-v_{n+1})-1\) and \(X_{n+1,n}=2k_n\sqrt{h_{n+1}/h_n}/k_{n+1}\).
+In a real ladder basis let \(S_\ell=\sqrt{(\ell-1)(\ell+2)}\) act from spin one to spin two. The commutator of spin raising with \(x\) is \(\rho\). Thus the rectangular matrix from spin one to two is \(SX_1-X_2S\). This route avoids using Eq.~\eqref{eq:Y} as computational input.
+
+Let \(n_*\) denote the first omitted \(\ell\). The unperturbed blocks have absolute eigenvalue \(\sqrt{\kappa^2+S_\ell^2}\). The perturbation has norm at most \(A\), since its pointwise square is \((A^2p+B^2x^2)I\) and \(A\ge |B|\). Suppose
+\[
+ g_1=\sqrt{\kappa^2+S_{n_*}^2}-A-w>0 .
+\]
+The entire closed wall interval then lies in the resolvent of the compressed tail \(H_T\), with inverse norm bounded by \(1/g_1\) after shifting by any point in that interval.
+
+\begin{lemma}[Two-wall count]\label{lem:flow}
+Use the retained block \(H_C\), the link \(C\) and the last retained multiplet projection \(\Pi_1\). At each wall \(u=\pm w\), test the two finite matrices \(H_C-uI\pm(A^2/g_1)\Pi_1\). Assume both are invertible with the same negative count \(n(u)\) at that wall. Then
+\[
+ N_m(e,t)=n(w)-n(-w)
+\]
+and there is no eigenvalue at the tested energy.
+\end{lemma}
+
+\begin{proof}
+Eliminating the tail leaves a pencil with derivative
+\[
+ \begin{aligned}
+ F(u)&=H_C-uI-C(H_T-uI)^{-1}C^*,\\
+ F'(u)&=-I-C(H_T-uI)^{-2}C^*\le-I .
+ \end{aligned}
+\]
+The tail resolvent bound and the single-multiplet link squeeze \(F(u)\) at each wall. Its kernel at an interior point lifts bijectively to the kernel of \(H-uI\), by attaching the tail component \(-(H_T-uI)^{-1}C^*v\) to a retained vector \(v\). Every zero crosses downwards with its full multiplicity. The difference of the two finite counts therefore counts the intervening spectrum. Each infinite negative index separately would be divergent.
+\end{proof}
+
+Here elimination runs backwards in two-dimensional blocks. Negative determinant contributes one negative direction. Positive determinant contributes zero or two according to the trace. At \(\ell=1\) only the scalar pivot is tested. For \(q=0\) we instead form the two decoupled scalar matrices with a dense product for \(X^2\), again retaining the extra Jacobi level in that product. Each tail is positive after a sufficiently large cutoff by Lemma~\ref{lem:tail}.
+
+\subsection{From counts to decimal enclosures}
+
+All sign decisions use outward ball arithmetic~\cite{Arb}. For a fixed \(t\), counts of \(r,r+1\) at increasing energies enclose the rank \(r\) value. At a fixed energy the same counts at increasing \(t\) give opposite signs of \(D_{m,r}(t)-e\). Continuity supplies an equality. On a strictly decreasing interval the equality is unique. The counts alone make no claim of global uniqueness for a higher rank.
+
+For each of the first three events let \(K_*\) be the integer in Table~\ref{tab:walls}. At \(t=K_*10^{-74}\) and \(t=(K_*+1)10^{-74}\) both algorithms return \(0,1\), respectively. We evaluate \(s=\sqrt{t/(1-t)}\) on the full interval. For each printed spin \(k\,10^{-68}\) the resulting ball satisfies \(|10^{68}s-k|<1/2\). This strict comparison matters when the uncertainty straddles a rounding boundary.
+
+\begin{table}[tb]
+\caption{\label{tab:walls}Consecutive mesh points enclosing the first three crossings. The column \(K_*\) gives the lower point in units of \(10^{-74}\). The upper point is one unit larger.}
+\centering
+\small
+\begin{tabular}{r@{\quad}r@{\quad}l}
+\toprule
+\(m\)&\(4e\)&\(K_*\)\\
+\midrule
+3&9&8854865443280836557493557810454280834267992898219234068003863942203969574\\
+2&1&10082313955451029145576445100150335069357173661647464944749605602026778673\\
+2&0&11484111594533136357212689132654255322722933957115967681071604872439674706\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two-wall search starts with \(0\le t\le3/25\) for the two positive energies and \(1/100\le t\le3/25\) for BF equality. It bisects the integer grid at 448 bits with 74 multiplets, then repeats the final counts with 101. The squared checks at the two ends use 640 bits with 64 and 82 multiplets. The two reconstructions share Arb arithmetic. They differ in basis construction, the pencil, the sign test and the omitted-tail estimate. Appendix~\ref{sec:records} specifies the wider survey at lower decimal precision.

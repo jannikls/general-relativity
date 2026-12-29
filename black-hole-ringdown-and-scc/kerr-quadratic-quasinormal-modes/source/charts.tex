@@ -1,0 +1,44 @@
+\section{Two radial charts near extremality}\label{sec:charts}
+
+\subsection{Matching finite elements}
+
+At small \(b\) a single horizon expansion spends increasing depth resolving the far region. Write \(x_r=r-1\), \(y=x_r/b\). The inner chart is \(z=(y-1)/(y+1)\), and the outer chart uses \(1/(r-r_-)=(1-z)/(2b)\). They are affinely related at fixed spin. The advantage comes from the placement of the elements in physical radius. Split at \(x_r=\sqrt b\), so the join is at \(y=1/\sqrt b\). Partition \(r-r_-\) from \(2b\) to \(b+\sqrt b\) and then to 3 into geometric ratios at most 5. The final inverse-distance element reaches infinity. The nine tested gaps need from 4 to 10 elements.
+
+On each element expand the regular unknown in \(n\) Chebyshev coefficients. Use \(n-2\) interior Gauss--Chebyshev nodes on internal elements, \(n-1\) on each end element. The remaining rows prescribe values at the internal interfaces. Evaluate the full finite-\(b\) operator, solving for the columns corresponding to each interface value and the two particular sources. The derivative traces give a small matching system. For the parent set the trace at the chart join to one. The omitted derivative equation becomes the scalar frequency determinant. After solving it, normalize the parent by its value at infinity. For the daughters evaluate the integer forcing at the interior nodes, perform angular quadrature, match derivatives and project the outer trace. The parent angular dimension is 56.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/extreme.pdf}
+\caption{\label{fig:extreme}Refinement at \(1-a=10^{-k}\). Each ordinate is the maximum absolute complex difference over \(D_Y,D_S,T_Y,T_S\). Left, changes between the two common resolutions fluctuate with the gap. Right, differences from the local-series calculation at the two shared gaps. The angular dimension and quadrature increase along with \(n\). The lines connect discrete calculations.}
+\end{figure}
+
+\subsection{What the finite boxes contain}
+
+Midpoint solves at 640 bits supply centers. A separate calculation at 1856 bits encloses the 96-coefficient systems with finite angular matrices and enclosed quadrature nodes and weights. Angular roots are ordered by separated real parts. For each block or trace matrix \(A\), choose a point preconditioner \(Y_0\) and bound \(q_*=\norm{I-Y_0 A}_\infty\) by the largest absolute row sum. Require \(q_*<1/2\). For each right side \(F\), put \(X_0=Y_0F\). The Neumann series gives
+\[
+ \norm{A^{-1}F-X_0}_\infty
+ \le\frac{q_*}{1-q_*}\norm{X_0}_\infty .
+\]
+The ball for \(X_0\) already includes input uncertainty. For the parent determinant the same test must hold on the entire frequency box enclosing the Cauchy disk. Invertibility of the eliminated matrices and simplicity of the angular root give analyticity. Use Eq.~\eqref{eq:rouche} with \(R_0=10^{-62}\), \(h_0=10^{-110}\), \(r_0=10^{-220}\). Evaluate both forced systems on the enclosed parent root. All nine records have Cartesian endpoint units \(10^{-25}\).
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:charts}Differences from the independent solution. Each column gives radial coefficients per element, daughter dimension and angular quadrature order. Only the middle finite system has interval validation.}
+\begin{tabular}{rrrr}
+\toprule
+\(1-a\)& \((64,17,40)\)&\((96,19,48)\)&\((112,22,52)\)\\
+\midrule
+\(10^{-6}\)&\(9.1764\times10^{-14}\)&\(8.8535\times10^{-28}\)&---\\
+\(10^{-12}\)&\(9.4201\times10^{-9}\)&\(2.8790\times10^{-21}\)&\(1.0134\times10^{-27}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A direct diagnostic of truncation}
+
+Figure~\ref{fig:extreme} shows that the coarse refinement changes have no simple trend in the gap. The largest is about \(1.59\times10^{-8}\). The independent series uses 12 local panels at \(10^{-6}\) and 22 at \(10^{-12}\). At the former gap all four amplitudes and the frequency lie in the finite boxes. At the latter gap the frequency remains inside and \emph{all four amplitudes lie outside}. For example the independent value is
+\begin{align*}
+ \Re T_Y&\simeq 0.1022963589406079577665382137656163,\\
+ \Im T_Y&\simeq-0.0062503778352142996431256581513822 .
+\end{align*}
+The upper endpoint of the finite real interval is \(0.1022963589406079577647703\). The excess is about \(17\,679\) times the interval width \(10^{-25}\). This discrepancy is small on the scale of the amplitude and large on the scale of arithmetic uncertainty. The finest comparison in Table~\ref{tab:charts} is within \(1.02\times10^{-27}\). It measures agreement between methods. A bound for finite near-extremal truncation error in radius, angular resolution and quadrature remains open.

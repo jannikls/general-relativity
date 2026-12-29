@@ -1,0 +1,60 @@
+\section{A scalar boundary equation on moving disks}\label{sec:disks}
+
+\subsection{The disks and their normalization}
+Set $x_p=10^9 q$. On a closed interval $l\le x_p\le r_p$ the row $(l,r_p,m_p,S,H_p,R,E)$ of \texttt{curve.tsv} specifies
+\begin{equation}
+ \widehat s(q)=10^{-9}[S+H_p(x_p-m_p)],\qquad
+ s=\widehat s(q)+10^{-9}R v,\qquad |v|\le1 .
+ \label{eq:predict}
+\end{equation}
+The counting radius is $10^{-9}R$ and the smaller error radius is $10^{-9}E$, with $0<E<R$. The first $14$ rows have $m_p=0$ as common predictor origin. Subsequent rows use the integer midpoint rounded down. Appendix~\ref{app:records} gives a reconstruction rule for the grid. Either row is valid at a shared endpoint. At real pressure even the larger disks have $0.352<\Re s<0.420$.
+
+The centre gives columns $U_1,U_2$ from the free coordinates in Eq.~\eqref{eq:centre}. Write $S_-$ for the four inward sonic columns evaluated at $z=1/3$. With the same four seeds at sound for outward transmission, solve
+\begin{equation}
+       [-U_2,S_-]\binom{C_0}{\alpha_s}=U_1 .
+       \label{eq:match}
+\end{equation}
+Here $\alpha_s$ is a column of four coefficients. The verified elimination pivots of the left-preconditioned matrix are nonzero over each parameter bidisk. Since a square product is invertible only if both factors are, a floating-point choice of constant preconditioner causes no assumption about its accuracy. For a polynomial trial vector with errors removed, the routine forms the residual anew and solves for its correction with errors included. Hence the normalization $K_0=1$ is legitimate. In fact any solution with $K_0=0$ would have all remaining coefficients zero by this same inversion.
+
+The spectral charts have radius $1/4$ at both centre and sound and use $72$ terms. Centre columns travel from $1/6$ via $1/4$ to $1/3$ in $z$, and the inward sonic columns from $3/5$ via $9/20$ to $1/3$. The transmitted solution proceeds via $5/3,9/4,3$ and then by ratios of at most $3/2$. Short interior transfers use $58$ terms, the first step from $3$ uses $58$, and subsequent ordinary steps use $42$. The routine multiplies the transfer matrices in a balanced tree. In the exterior charts the spherical variables are $a,d$. All series carry tails.
+
+Let $Y_e$ be the transmitted state at the terminal radius and $\pi$ a nonzero row killing the regular exterior plane there. Then $f=\pi Y_e$ is the remaining scalar equation. In a local analytic basis of that plane the full matching determinant differs from $f$ by the nonzero determinant of Eq.~\eqref{eq:match} and a nonvanishing change of basis factor. Thus the scalar count includes multiplicity. At zero the plane means absence of an applied tide.
+
+\subsection{The finite past cone}
+
+For the last $84$ panels set $q=10^{-9}(m_p+h_p U)$ with $|U|\le1$ and let $z_e$ be the last entry in the corresponding line of \texttt{grid.txt}. Tests on the integers give
+\[
+  \begin{gathered}\max(m_p-l,r_p-m_p)<h_p<m_p,\qquad
+  |m_p-530000i-265000|+h_p<530000,\\
+  (m_p+h_p)z_e<7\times10^8 .\end{gathered}
+\]
+This keeps pressure away from zero and inside the selected complex shooting disk. The ordinary background chart from $z_e$ reaches $1/q$ at $b_c=(1-qz_e)/(1+qz_e)$. Restart with $x=(qz-1)/(qz+1)$ at the cone and return to $-b_c$. The multiplier of the wave row is exactly $-1/[2(1+x)L]$. Both cone charts use $76$ orders. The routine \texttt{cone} in \texttt{wave.hpp} verifies $\Re r_c<-10^{-8}$ on the bidisk.
+
+\begin{lemma}\label{lem:adjoint}
+For $xY_x=A(x)Y$ in the cone chart with residue \eqref{eq:cone}, solve
+\[
+        xp_x=(r_c I-A^{\mathsf T})p,\qquad p(0)=\ell .
+\]
+Then $p(-b_c)^{\mathsf T}$ annihilates exactly the analytic cone plane.
+\end{lemma}
+\begin{proof}
+The indices are zero and $r_c$ four times. At order $j>0$ the exceptional $M$ component is solved first with divisor $j$, the others with $j-r_c$. This yields a holomorphic row by Eq.~\eqref{eq:rec}. Its pairing satisfies $x(p^{\mathsf T}Y)_x=r_c p^{\mathsf T}Y$. A bounded state on the approach to the cone has zero pairing because $\Re r_c<0$. Ordinary invertibility keeps the row nonzero and the four analytic columns remain independent. They exhaust its kernel. The pairing uses transpose without complex conjugation.
+\end{proof}
+
+\subsection{Two circles and a pressure derivative}
+
+With $f=p(-b_c)^{\mathsf T}Y_e$ the calculation encloses
+\[
+ f=\sum_{i=0}^5\sum_{j=0}^9 f_{ij}v^i U^j+\mathcal E,\qquad |\mathcal E|\le e .
+\]
+For each $b_0\in\{1,E/R\}$ the program \texttt{spectrum.cpp} checks
+\begin{equation}
+ b_0 |f_{10}|>e+\sum_{(i,j)\ne(1,0)} |f_{ij}|\,b_0^{\min(1,i)}+10^{-10}.
+ \label{eq:rouche}
+\end{equation}
+This dominates the difference from $f_{10}v$ on the whole circle. Rouch\'e's theorem gives one zero counted with multiplicity inside each. The two zeros coincide and are simple. Conjugation gives reality on real pressure. Local holomorphic roots agree wherever defined on this pressure disk by uniqueness. Applying Cauchy's estimate to $s-\widehat s$ on disks centred at real pressures gives
+\begin{equation}
+ |s'-H_p|\le\frac{E}{h_p-\max(m_p-l,r_p-m_p)} .
+ \label{eq:cauchy}
+\end{equation}
+The pressure and frequency units cancel. In particular the loss uses the smaller radius while multiplicity is controlled on the larger one. The least resulting lower bound on these panels exceeds $5.060046$.

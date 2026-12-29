@@ -1,0 +1,53 @@
+\section{Validated shooting and the Newtonian trace}\label{sec:validation}
+
+\subsection{Local charts and uniform inversion}
+Write $U(n_0)$ and $V(a_s)$ for the two section maps at fixed pressure, using $U,V$ only in this subsection for the maps. The residual is $\mathcal F=U-V$. We use $x=z/(z+1/2)$ from the centre and $x=(z-1)/(z+1)$ from sound, with radii $2/5$ and $1/2$. The regular singular construction in Sec.~\ref{sec:germs} gives holomorphic local solutions. In particular the seed derivatives are $(0,1)$ at the centre and $(1,-J_{21}/J_{22})$ at sound for the sonic matrix $J$ of Eq.~\eqref{eq:jac}. The derivatives satisfy the differentiated equations along the entire chart. Appendix~\ref{app:charts} gives the estimates that reach the section.
+
+\begin{proposition}\label{prop:background}
+The shooting root in Eq.~\eqref{eq:anchor} extends to a locally unique real analytic family over $[0,\qmax]$. Up to $z=3$ it satisfies $a<0$, $h,L,Z>0$, $qz<1$ and the strict upper-root condition $P_s'(n_s)>0$ at sound.
+\end{proposition}
+\begin{proof}
+Use the twenty closed complex disks
+\begin{equation}
+ q=10^{-6}(265+530i+530t),\qquad |t|\le1,\qquad 0\le i<20 .
+ \label{eq:bgdisk}
+\end{equation}
+Only $-1/2\le t\le1/2$ is needed for real coverage. On each disk \texttt{background} in \texttt{core.hpp} constructs a polynomial predictor $p_c$ for $p_*=(n_0,a_s)$, then recomputes the residual and Jacobian with tails. Let $B$ be the pointwise inverse at the predictor. The two-by-two inversion is justified by a determinant gap. With coefficient bounds denoted by $\norm{\cdot}_1$, the tests are
+\begin{align}
+ \epsilon&=4\sum_i\norm{(B\mathcal F(p_c,q))_i}_1+10^{-67}<10^{-16},\label{eq:kraw}\\
+ \sup_{\norm{p-p_c}_\infty\le10^{-14}}\norm{I-B\partial_p\mathcal F(p,q)}_\infty&<1/2 .\nonumber
+\end{align}
+For the second inequality the program enlarges both input coordinates before solving for the variations. Thus $p\longmapsto p-B\mathcal F(p,q)$ is a contraction mapping both the small ball of radius $\epsilon$ and the uniqueness ball of radius $10^{-14}$ into themselves. Its fixed point has invertible Jacobian. Holomorphic dependence follows from the implicit function theorem, with conjugation symmetry on real pressure.
+
+Each pressure record of \texttt{visibility.release} gives twelve coefficient balls and a uniform remainder per coordinate. At all $19$ common real endpoints the span of the two enclosures in each coordinate is below $10^{-15}$. Adding the distance from a root to its predictor still puts the other root inside its uniqueness ball. The separate trace at zero and the higher-order solve at the fold trial join in the same way. The trace lies in Eq.~\eqref{eq:anchor}. All the inner tests use $126$ retained radial orders for the family, $320$-bit balls and degree $12$ in $t$. On each chart half, $32$ closed slices with the full tail added give the geometric signs. At sound the two extra tests are $580(1-a_s)>1000L_s$ and $659(1-a_s)<2000L_s$. The spectral integrations use the very coefficients and uniform remainders of these records.
+\end{proof}
+
+\subsection{What the shooting coordinates identify}
+
+At $q=0$ put $X=y(1-a)$ and $d=zh$. Then $\D=X\partial_X$ and, in the normalization of Ref.~\cite{lp},
+\[
+ \widehat\omega=y/X,\qquad \widehat\rho=d/(2X^2),\qquad
+ \D\log\widehat\rho=-N,\qquad \D\log\widehat\omega=L-1.
+\]
+Here $\widehat\omega$ is a relative radial velocity divided by similarity radius. Substituting $a=1-1/\widehat\omega$ in Eq.~\eqref{eq:bg} gives
+\[
+ X\partial_X\log\widehat\rho=
+ -\frac{2X^2\widehat\omega(\widehat\rho-\widehat\omega)}{1-X^2\widehat\omega^2},
+ \qquad X\partial_X\widehat\omega=1-3\widehat\omega-\widehat\omega X\partial_X\log\widehat\rho .
+\]
+At the centre the values are $\widehat\omega=1/3$ and $\widehat\rho=(2+n_0)/6$. At $X_s=1-a_s$ both equal $1/X_s$. The larger root is $n_s=1$, so $L_s=X_s-1$ and the derivatives of $(\widehat\rho,\widehat\omega)$ are $(-1,X_s-2)/X_s^2$. These are the Larson--Penston sonic data.
+
+A prescribed sonic slope alone does not determine $X_s$. Consider the box
+\begin{equation}
+ X_s\in[2.3411172805,2.34111728062],\qquad
+ \widehat\rho(0)\in[0.83290803,0.83290811] .
+ \label{eq:comparison}
+\end{equation}
+The trace in \texttt{anchor.release} lies strictly inside it. Over the whole transformed rectangle \texttt{identity} in \texttt{small.cpp} uses $126$ orders at $256$ bits and gives
+\begin{align*}
+ \det[U',V']&\in[-1.397396,-1.047600],\\
+ \det\partial_{(n_0,a_s)}(U-V)=\det[U',-V']&\in[1.047600,1.397396].
+\end{align*}
+Primes here differentiate the two maps in their own arguments. The entrywise interval matrix is convex. The integral of the signed Jacobian along a straight segment, with the segment parameter running from zero to one, belongs to that box and is invertible. Applying it to the difference of two roots proves uniqueness.
+
+For comparison, Ref.~\cite{ghjs}, Theorem~2.1, Eq.~(2.11) and Appendix~D, Lemmas~D.6--D.7, report $\partial_X\widehat\omega>0$ and the bounds in Eq.~\eqref{eq:comparison}. Any analytic profile with these data and the indicated slope has increasing $y=X\widehat\omega$ on the inner interval. Its two germs reach the same section and the preceding uniqueness argument identifies it with our trace. This comparison with the profile of that work is conditional on its reported data. We have verified the shooting solution and local uniqueness directly, without invoking its external interval program. The continuing germ is locally unique. Equality with every relativistic construction is a separate question.

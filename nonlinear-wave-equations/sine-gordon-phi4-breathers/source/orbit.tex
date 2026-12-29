@@ -1,0 +1,550 @@
+\section{The decaying comparison and its center value}\label{sec:orbit}
+
+We prove the orbit lemma used in Sec.~\ref{sec:comparison}. The only scalar inputs are the strip, inverse and singular expansions of Sec.~\ref{sec:geometry}. For the inner problems we use the Laplace solutions, expansions and jumps proved in Sec.~\ref{sec:curvature} and Sec.~\ref{sec:quartic}. We give the selection argument here, since two solutions with the same power expansion on an individual ray need not have the same exponentially small term.
+
+\subsection{Statement and conventions}
+
+Use any of the three laws \(F\) from Table~\ref{tab:forces}, with
+\(F(s)=bs^2+cs^3+O(s^5)\), \(\lambda=5b^2/6+3c/4\). Take any certified profile \(Q\), with upper singular point \(iP\), \(0<P<1\). Put
+\[
+ \tau=\omega t,\quad \omega^2=1-\varepsilon^2,\quad C_n=\cos(n\tau),
+ \qquad U=Q/\sqrt\lambda,\qquad h=P+ix .
+\]
+Here \(x\) is the scaled radial coordinate, and \(h\) in this section is a complex coordinate. A prime means differentiation in the independent variable of the displayed equation. Use \(\mathcal W\), the complex cosine Wiener algebra with norm \(|f|=\sum_{n\ge0}|[f]_n|\). The constant counts once. The identity \(2C_n C_j=C_{n+j}+C_{|n-j|}\) gives \(|fg|\le |f|\,|g|\). For sine we take the closed odd-index subspace for the unknowns, invariant under odd analytic composition. For the other laws we take all indices. Row 1 is slow. The fast rows \(f\) consist of 0 when present and the open rows \({\rm op}\) beginning at \(p=3\) for sine and \(p=2\) otherwise. This restriction on the auxiliary construction places no restriction on the candidate solution in the radial comparison.
+
+Define
+\[
+ \nu_n=n^2(1-\varepsilon^2)-1,\qquad
+ k_n=\sqrt{\nu_n}\quad(n\in{\rm op}),\qquad k=\sqrt{p^2-1},
+ \qquad N(W)=x\varepsilon^{-3}F(\varepsilon W/x).
+\]
+Thus \(k_n\ge n/2\) for small \(\varepsilon\), and \(-\nu_1=\varepsilon^2\). Differentiation of \(N\) in the field gives the multiplication operator \(N'(W)=\varepsilon^{-2}F'(\varepsilon W/x)\).
+
+\begin{lemma}[Comparison orbit]\label{lem:orbit} Fix any even integer \(J\ge24\). For all sufficiently small \(\varepsilon>0\) there are a decaying real-axis field \(W^a\) and a real open-row vector \(B\) such that, with \(E=e^{-x^2}\), \(J_b=ETB\),
+\[
+ (W^a)''+\varepsilon^{-2}\nu W^a+N(W^a-J_b)+N'(U^o)J_b=0,
+ \qquad W^a(0)=T(0)B .
+\]
+Here \(U^o\) is the finite expansion from Sec.~\ref{sub:orbit1} and \(T\) the neighboring-row change from Sec.~\ref{sub:orbit2}. The equation holds row by row. Values and first derivatives are continuous in \(\mathcal W\) up to zero. On the real half-line \(T-I\) and its first two derivatives are \(O(\varepsilon)\) on both \(\mathcal W\) and time \(L^2\), and \([T(0)B]_0=0\). The estimates in Sec.~\ref{sub:orbit4} give all the real-axis bounds needed in the comparison. In the lower-minus-upper normalization of the Stokes sections,
+\begin{equation}\label{eq:O1}
+ [B]_p=
+ \begin{cases}
+ -\pi e^{-kP/\varepsilon}\big(K_\mu+o(1)\big),& p=3,\\
+ -\pi(P/\varepsilon)e^{-kP/\varepsilon}\big(K_2+o(1)\big),&p=2 .
+ \end{cases}
+\end{equation}
+In particular \(W^a(0)\ne0\). The sign corresponds to \(v=(P+ix)/\varepsilon\) below. Only nonvanishing is used by the radial comparison.
+
+\end{lemma}
+
+Constants \(C\) may increase from line to line and may depend on the law, shot and fixed \(J\). In the strip estimates they are independent of the height cutoff \(\sigma_*\) above a fixed minimum, and of sufficiently small \(\varepsilon\) subject to the indicated choices. We fix the cutoff before taking limits. The proof works in particular for \(J=2048\), but Sec.~\ref{sub:orbit6} uses the slow diagonal to permit \(J=24\) for every law.
+
+\subsection{Construction to arbitrary finite order}\label{sub:orbit1}
+
+Write
+\[
+ \Delta_x=\partial_x^2+2x^{-1}\partial_x,\qquad
+ \mathcal L=-\Delta_x+1-3Q^2 .
+\]
+Substitution of \(x=\varepsilon r\), \(\tau=\omega t\) in the radial wave equation gives \((1+\partial_\tau^2)u=\varepsilon^2(\Delta_x+\partial_\tau^2)u+F(u)\). For a formal physical field \(u=\sum_{j\ge1}\varepsilon^j u_j\) use the equations
+\[
+ (1+\partial_\tau^2)u_j=(\Delta_x+\partial_\tau^2)u_{j-2}+
+                      [\varepsilon^j]F(u),\qquad u_i=0\ (i\le0).
+\]
+Square brackets with an explicit power extract that power. Set
+\[
+ u_1=U C_1,\qquad u_2=bU^2(1/2-C_2/6),\qquad
+ U^o=x\sum_{j=1}^{J+1}\varepsilon^{j-1}u_j.
+\]
+We construct coefficients at all finite degrees without claiming convergence of this outer series. At each step impose that indices at degree \(j\) are at most \(j\) and congruent to it modulo two. Products preserve both properties, and the differential term comes from degree \(j-2\). The sine construction has all even degrees zero. On complementary rows divide the right side by \(1-n^2\). Every even degree has automatic slow compatibility by parity. Degree three gives \((-\Delta_x+1)U=\lambda U^3\), using
+\([C_1(1/2-C_2/6)]_1=5/12\) and \([C_1^3]_1=3/4\).
+
+For odd \(j\ge3\), the complementary part of \(u_j\) uses only earlier coefficients. Insert \(y C_1\) for its remaining part. The dependence of \(u_{j+1}\) on \(y\) is precisely \(2bUy(1/2-C_2/6)\). The slow condition at \(j+2\) contains \((\Delta_x-1)y\). The nonlinear terms involving \(y\) there are the projections of
+\[
+ 2b\big(u_2 yC_1+2bU^2 y C_1(1/2-C_2/6)\big)+3cU^2 y C_1^3.
+\]
+Their coefficient is \(3\lambda U^2=3Q^2\). Two factors involving \(y\) would have total degree at least \(2j>j+2\). Thus \(\mathcal L y=G_j\), where \(G_j\) is the slow right side evaluated with \(y=0\). This procedure determines \(u_j,u_{j+1}\) from earlier terms. For the last retained odd degree the same step uses the next even degree provisionally.
+
+Solve for \(xy\) with the real Dirichlet inverse of \(-\partial_x^2+1-3Q^2\) from Sec.~\ref{sec:geometry}, on source \(xG_j\). Inductively all sources are even analytic at zero, since \(\Delta_x\) preserves such germs. The solution for \(xy\) is odd there by uniqueness, so division is regular. It decays with each fixed derivative at any rate less than one. Indeed this holds first for \(Q\) by the tail estimate, then for products and differentiation by induction, and for each slow inverse by its exponentially bounded kernel and derivative, followed by its equation. Polynomial factors of \(x\) are absorbed by starting with a slightly faster rate. The coefficients continue analytically over the strip away from the singular corners. For the linear equation for \(xy\), the continued coefficients and source are holomorphic, and integration of the first-order system along bounded paths gives unique continuation on this simply connected region. The germ at zero supplies continuation through zero. On vertical segments at large \(\Re x\) the coefficients are bounded and the lengths at most \(P\), so the integral inequality for the Cauchy pair gives the same exponential estimates. Further derivatives follow from the equation. Reality on the imaginary axis below \(iP\) follows first from the real even germs and then by continuation.
+
+\subsubsection{Corner estimates with resonances}
+
+For each fixed \(j\), each integer \(l\ge-j\) and each fixed number of Euler derivatives \(D=h\partial_h\), we have on \(0\le\arg h\le\pi/2\)
+\begin{equation}\label{eq:ostep1}
+ u_j=\sum_{m=-j}^{l} h^m P_{j,m}(\log h)
+            +O\big(|h|^{l+1}(1+|\log h|)^C\big),
+\end{equation}
+where the polynomials have finite cosine support and \(P_{j,-j}\) is constant in its argument. The same remainder estimate holds after those derivatives. Use the logarithm real for \(h>0\).
+
+Here are details of the integration step. For \((D-\alpha)y=f\), \(\alpha\) an integer, a term \(h^m P(\log h)\) in \(f\) has a primitive \(h^m R(\log h)\) with \(R'+(m-\alpha)R=P\). Solve down the polynomial coefficients for \(m\ne\alpha\), and integrate \(P\) for \(m=\alpha\). For a residual \(O(r^p(1+|\log r|)^d)\), \(r=|h|\), integrate \(h^{-\alpha}f\,dh/h\) from a fixed radius inward if \(p\le\alpha\). The result after multiplication by \(h^\alpha\) is \(O(r^p(1+|\log r|)^{d+1})\), the extra log needed only for equality. If \(p>\alpha\), the primitive has a limit at zero along each radius. The limits coincide because its variation on an arc of radius \(r\) is \(O(r^{p-\alpha}(1+|\log r|)^d)\). Keep the common homogeneous constant times \(h^\alpha\) and integrate the rest from zero to get \(O(r^p(1+|\log r|)^d)\). Bounds on initial arcs are uniform by analyticity there. For a pair of distinct Euler roots apply the rule to the two scalar components obtained by diagonalizing the constant matrix on \((y,Dy)\). This yields estimates for both components. The equation then gives higher Euler derivatives whenever the data have the corresponding estimates.
+
+For \(q=Q/\sqrt2\) the scalar estimates give \(v_0=hq-1=O(r)\), \(Dv_0=O(r)\). The scalar equation reads
+\[
+ (D-4)(D+1)v_0=
+ \frac{2h}{P-h}(D-1)(1+v_0)+6v_0^2+2v_0^3-h^2(1+v_0).
+\]
+An error of order \(r^p\) up to log powers in the pair, starting at \(p=1\), produces an error of order \(r^{p+1}\) up to log powers on the right, since \(v_0=O(r)\). The integration rule therefore constructs one further order at a time, retaining the homogeneous coefficient at order four. The equation also gives \(D^m v_0=O(r)\) for every fixed \(m\ge1\) by differentiation, and the same induction after subtraction gives the differentiated remainders. This proves \eqref{eq:ostep1} at \(j=1\).
+
+For fast rows the products have total degree \(j\), and the differentiated term has at most two derivatives of \(u_{j-2}\), with \(1/x\) analytic at the corner. Thus the lowest power is at least \(-j\), with no leading log, and \eqref{eq:ostep1} follows by termwise operations at sufficiently high finite orders. For the unknown slow term at odd \(j\ge3\) the same reasoning, using the provisional complementary step, gives \(h^2G_j\) starting at \(-j\) with no leading log. In the variable \(h\) the equation becomes
+\begin{equation}\label{eq:ostep2}
+ (D+2)(D-3)y=h^2G_j+
+        \frac{2h}{P-h}Dy+(3h^2Q^2-6-h^2)y.
+\end{equation}
+The two perturbation coefficients are \(O(r)\) with complete expansions. To justify the initial bound, the unperturbed propagator on \((y,Dy)\) from radius \(s\) to \(r\le s\) has norm at most \(C(s/r)^2\) by diagonalization. For \(Y(r)=r^j(|y|+|Dy|)\) variation of constants gives
+\[
+ Y(r)\le C+C\int_r^{r_*}(r/s)^{j-2}\{1+sY(s)\}\,ds/s .
+\]
+The integral of the first term is at most \(1/(j-2)\). The integral of the second is bounded by \(\int_r^{r_*}Y(s)\,ds\) times a constant. Iteration on a truncated interval gives the bound \(C\exp(Cr_*)\) independently of the inner endpoint. Hence the pair is \(O(r^{-j})\). The leading term on the right of \eqref{eq:ostep2} now comes solely from \(h^2G_j\). Its divisor \((-j+2)(-j-3)\) is nonzero. After this term the two perturbations gain a power on each current error, so the integration rule proves \eqref{eq:ostep1} successively, including the homogeneous terms at \(-2,3\) once their orders are passed. Lower-order polynomial coefficients are unique since a nonzero polynomial in \(\log r\) cannot be \(O(r(1+|\log r|)^d)\) on the positive ray. Higher Euler derivatives again follow by differentiating \eqref{eq:ostep2}. This completes the finite induction, including every coefficient through degree 2049 if that truncation is used.
+
+For sine \(U=4q\). In degree three \([u_3]_3=-U^3/192\), and in degree five the part of the slow source independent of \([u_3]_1\) is
+\[
+ [\,U^2 C_1^2 [u_3]_3 C_3/2-U^5 C_1^5/120\,]_1=-3U^5/512=-6q^5 .
+\]
+Thus \([u_3]_1=-6Z\) with \(\mathcal L Z=q^5\). We will use the two scalar terms
+\[
+ q=h^{-1}+1/(3P)+O(h),\qquad
+ Z=(6h^3)^{-1}+h^{-2}\big(-4\log h/(15P)+C_Z+
+                             O(r(1+|\log r|))\big)
+\]
+proved in Sec.~\ref{sec:geometry}, where \(C_Z\) is real.
+
+\subsection{Residual and change of variables}\label{sub:orbit2}
+
+Write \(x=\xi+i\eta\), and work on the closed half-strip
+\[
+ \xi\ge0,\quad 0\le\eta\le P-\sigma_*\varepsilon,\qquad
+ d=\min(1,|P+ix|),\qquad w_*=\varepsilon^J d^{-J-1}e^{-\xi/2}.
+\]
+Take \(\sigma_*\) large, then \(\varepsilon\) small so \(\sigma_*\varepsilon<P\). In particular \(\varepsilon/d\le1/\sigma_*\). The finite estimates just proved imply
+\[
+ |\partial_x^i u_j|+|\partial_x^i(xu_j)|\le C d^{-j-i} e^{-\xi/2}
+ \quad (0\le i\le2,\ 1\le j\le J+1).
+\]
+Indeed at the corner all logs after the leading power are accompanied by a positive power, and outside it the estimates follow from compactness and tail decay. For
+\(R^o=(U^o)''+\varepsilon^{-2}\nu U^o+N(U^o)\) we claim
+\begin{equation}\label{eq:O2}
+ |[R^o]_1|\le C w_*/d^2,\qquad |R^o_f|\le C w_*/(\varepsilon d).
+\end{equation}
+For fixed \(x\), replace \(\varepsilon\) by a complex variable \(z\) throughout \(\varepsilon^2 R^o\), including in \(\nu\). With \(u^{[J]}=\sum_{j=1}^{J+1} z^j u_j\) the result is
+\[
+ \frac{x}{z}\left(z^2(\Delta_x+\partial_\tau^2)u^{[J]}
+                  -(1+\partial_\tau^2)u^{[J]}+F(u^{[J]})\right).
+\]
+It is analytic at \(z=0\), and on \(|z|=c_*d\), \(0<c_*<1\) fixed, its norm is at most \(C d^{-1}e^{-\xi/2}\). For the radial term use \(x\Delta_x u_j=(xu_j)''\), for the angular terms use finite support, and for the force use \(|F(u^{[J]})|\le C|u^{[J]}|^2\) on the bounded ball there. The expression in parentheses vanishes through degree \(J+1\), and in the slow row through degree \(J+2\) by parity. Cauchy's estimate with \(\varepsilon/d\le c_*/2\) and division by \(\varepsilon^2\) give \eqref{eq:O2}.
+
+The field derivative \(V=N'(U^o)\) has the expansion
+\[
+ V=V_1/\varepsilon+V_2+O(\varepsilon d^{-3}),\qquad
+ V_1=2bU C_1,\quad V_2=2b u_2+3cU^2 C_1^2 .
+\]
+The error follows by expanding the bounded physical field \(\varepsilon U^o/x=\varepsilon U C_1+\varepsilon^2u_2+O((\varepsilon/d)^3)\) in the algebra. Define
+\[
+ S_{nj}=-(V_1)_{nj}/(\nu_n-\nu_j)\quad(n\ne j),\qquad
+ S_{nn}=0,\qquad T=I+\varepsilon S .
+\]
+Here \((V_1)_{nj}=[V_1 C_j]_n\). Only neighbors occur and \(|\nu_n-\nu_j|\ge1-\varepsilon^2\) there. Thus for \(i=0,1,2\), row and column sums of \(|\partial_x^i S_{nj}|\) are bounded by \(C d^{-1-i}e^{-\xi/2}\). On the real axis these control time \(L^2\) since the normalized time \(L^2\)-norm is \((|f_0|^2+\sum_{n\ge1}|f_n|^2/2)^{1/2}\), and the matrix has at most two entries in each row and column. The inverse of \(T\) is given by the geometric series, with \(T^{-1}-I=O(\varepsilon/d)\). This works also on the weaker norm \(\sum_n |f_n|/(1+n^2)\), since a neighboring shift costs at most three. On ordinary Wiener data the inverses agree term by term. This weaker space allows multiplication of second-derivative equations containing \(\nu\) at traces. In the interior one can also calculate row by row with the finite-band matrices before applying the inverse.
+
+Put
+\[
+\begin{gathered}
+ W^a=U^o+Tw,\quad B=w_{\rm op}(0),\quad [w(0)]_1=[w(0)]_0=0,\\
+ z=T(w-EB),\qquad
+ \mathcal R(z)=N(U^o+z)-N(U^o)-Vz ,
+\end{gathered}
+\]
+omitting absent rows. Then \(W^a-J_b=U^o+z\) vanishes at zero and the modified source is exactly \(N(U^o)+VTw+\mathcal R(z)\). Since \([\nu,S]=-V_1\), the required equation is
+\begin{equation}\label{eq:O3}
+\begin{gathered}
+ w''+\varepsilon^{-2}\nu w+
+ T^{-1}\big\{M w+2\varepsilon S'w'+R^o+\mathcal R(z)\big\}=0,\\
+ M=VT-V_1/\varepsilon+\varepsilon S''
+   =V_2+V_1S+O(\varepsilon d^{-3}).
+\end{gathered}
+\end{equation}
+In particular \(S C_1=2bU(1/2-C_2/6)/(1-\varepsilon^2)\), including the exact static normalization. The slow diagonal of \(V_2+V_1S\) is
+\[
+ U^2\left(\frac{5b^2}{6}+\frac{9c}{4}
+                       +\frac{5b^2}{3(1-\varepsilon^2)}\right)
+ =3Q^2+O(\varepsilon^2 d^{-2}).
+\]
+Consequently \(\|T^{-1}M\|\le C d^{-2}\) and its slow diagonal differs from \(3Q^2\) by at most \(C\varepsilon d^{-3}\). Keep \(3Q^2[w]_1\) on the slow left side.
+
+\subsection{The three half-strip inverses}\label{sub:orbit3}
+
+Use the norms
+\[
+ l(w)=\sup\frac{|[w]_1|+d|[w']_1|}{w_*},\qquad
+ u_f(w)=\sup\frac{|w_f|+\varepsilon |w_f'|}{w_*}.
+\]
+The space consists of \(\mathcal W\)-valued functions holomorphic inside, with value and derivative continuous on the closed half-strip, real on the real axis, satisfying the two stated zero conditions at the origin. It is complete in the sum norm. In fact Cauchy sequences and their derivatives converge uniformly on compact sets up to the boundary, and the primitive identity on interior segments passes to the limit. The same identity on boundary segments follows by approximation, so traces have the prescribed tangential derivatives. We use holomorphic sources \(f\) continuous up to the boundary, real on the real axis. We show that
+\[
+ |f_1|\le w_*/d^2,\quad |f_f|\le w_*/(\varepsilon d)
+ \quad\Longrightarrow\quad l(y)+u_f(y)\le C
+\]
+for the inverses of \(y''+\varepsilon^{-2}\nu y+3Q^2[y]_1 C_1=f\).
+
+\emph{Open rows.} Set
+\[
+ y_n(x)=\int_0^\infty \frac{\varepsilon}{k_n}
+              \sin(k_n t/\varepsilon) f_n(x+t)\,dt,\qquad
+ y_n'(x)=-\int_0^\infty \cos(k_n t/\varepsilon) f_n(x+t)\,dt .
+\]
+The ray is horizontal. The derivative formula follows by varying the real lower endpoint at fixed height with absolute integration variable. A second differentiation that way gives the row equation. For \(t\ge0\), \(|h+it|^2\ge |h|^2+t^2\). Thus
+\begin{equation}\label{eq:ostep3}
+ \int_0^\infty (w_*/d)(x+t)\,dt\le C w_*(x).
+\end{equation}
+Indeed on \([0,1]\) the denominator \(d(x+t)\) is at least \(\max(d(x),t)\), and on \([1,\infty)\) the exponential suffices. Summing absolute values inside the integrals proves the required bound and also
+\begin{equation}\label{eq:ostep4}
+ \sum_{n>N,\ n\in{\rm op}} |y_n(x)|\le C w_*(x)/N\qquad(N\ge1).
+\end{equation}
+These integrals are holomorphic by local domination and have continuous boundary values in the norm by dominated convergence. The estimates use the summed norm of \(f(x+t)\), with no separate supremum in \(x\) on each row.
+
+\emph{Static row.} For \(y''-y/\varepsilon^2=f_0\) set
+\[
+ y(x)=-\frac{\varepsilon}{2}\left[
+ \int_0^x e^{-(x-t)/\varepsilon} f_0(t)\,dt+
+ \int_x^{x+\infty} e^{-(t-x)/\varepsilon} f_0(t)\,dt-
+ e^{-x/\varepsilon}\int_0^\infty e^{-t/\varepsilon}f_0(t)\,dt\right].
+\]
+The last term imposes \(y(0)=0\). The first path goes from zero to \(i\eta\) and then right. It is the limit of interior paths of a holomorphic primitive. The second runs horizontally and is holomorphic as for \eqref{eq:ostep3}. Endpoint terms cancel on differentiation, and the second derivative gives the displayed equation. Each bracket term must be bounded by \(C w_*(x)/\varepsilon\), which also controls the derivative with the required scaling. Equation \eqref{eq:ostep3} gives this for the rightward integral. On the vertical part of the first path, \(d(it)=P-t\) and
+\[
+ \int_0^\eta (w_*/d)(it)\,dt
+  =\frac{\varepsilon^J}{J+1}\big((P-\eta)^{-J-1}-P^{-J-1}\big)
+  \le w_*(i\eta)/(J+1).
+\]
+For \(0\le s\le\xi\), \(d(x)\le d(x-s)+s\) and \(d(x-s)\ge\sigma_*\varepsilon\). Hence
+\[
+ e^{-s/\varepsilon}\frac{(w_*/d)(x-s)}{(w_*/d)(x)}
+ \le e^{-s/\varepsilon+s/2}(1+s/(\sigma_*\varepsilon))^{J+2}
+ \le e^{-s/(2\varepsilon)}
+\]
+when \(\sigma_*\ge4(J+2)\), \(\varepsilon\le1/2\). The same bound holds with \(w_*\) alone. It transports the vertical contribution to \(x\) and bounds the backward horizontal contribution by \(2(w_*/d)(x)\le 2w_*(x)/\varepsilon\). Finally \(w_*(0)\le w_*(i\eta)\), so \eqref{eq:ostep3} at zero and the same transport bound control the boundary correction. These estimates and the path formulas give continuity to every edge.
+
+\emph{Slow row.} On the real line apply the Dirichlet inverse from Sec.~\ref{sec:geometry} to \(-f_1\) for the operator \(-\partial_x^2+1-3Q^2\). Since \(d\ge P\) there, the kernel and its first derivative bounded by \(C e^{-|x-t|}\) give \(|y|+|y'|\le C\varepsilon^J e^{-x/2}\). For continuation, take the fundamental matrix of the homogeneous system with identity data at zero. Its determinant stays one since the system matrix has zero trace. Variation of constants uses the primitive of its inverse times \((0,f_1)\) with initial data at zero from the real solution. Path independence follows by taking limits of interior paths, using continuity on each compact rectangle. This constructs a holomorphic solution extending the real one. Estimate it by going vertically from \(\xi\). Until a fixed small corner \(|h|\le r_*\) is entered, coefficients are uniformly bounded, including at arbitrarily large \(\xi\). The integral equation over length at most \(P\) gives \(|y|+|y'|\le C\varepsilon^J e^{-\xi/2}\) there.
+
+Inside that corner write \(r=|h|\) and use decreasing modulus along the upward vertical segment. In \(h\) the equation is
+\[
+ y_{hh}-6h^{-2}y=-f_1+(3Q^2-1-6h^{-2})y,\qquad
+ |3Q^2-1-6h^{-2}|\le C/r .
+\]
+For initial point \(a\), the homogeneous Euler solutions with unit value or unit derivative data respectively are
+\[
+ H(h,a)=\frac{2(h/a)^3+3(a/h)^2}{5},\qquad
+ G(h,a)=\frac{h^3 a^{-2}-h^{-2}a^3}{5}.
+\]
+For \(|h|\le |a|\) their value plus \(|h|\) times derivative costs at most \(C|a|^2/r^2\) and \(C|a|^3/r^2\). Multiplying variation of constants by \(r^2\), the perturbation contributes at most \(C\int Y(a)|da|\), where \(Y(h)=r^2(|y|+r|y_h|)\). The source contributes at most
+\[
+ C\varepsilon^J e^{-\xi/2}\int |a|^{-J}|da|
+ \le C\varepsilon^J e^{-\xi/2} r^{1-J}.
+\]
+Indeed going backward a distance \(s\) increases squared modulus by at least \(s^2\), so use \(\int_0^\infty(r^2+s^2)^{-J/2}ds\). The entrance data satisfy this same bound, and it increases along the forward path. Iterating the integral inequality multiplies it by at most \(e^{CP}\). Dividing by \(r^2\) proves the stated slow norm bound. This completes the three inverses, with constants uniform as the cutoff is raised.
+
+\subsection{Contraction and real-axis consequences}\label{sub:orbit4}
+
+For a fixed ball \(l+u_f\le R_b\) one has
+\[
+ |B|\le C R_b\varepsilon^J,\quad |z|\le C R_b w_*,
+ \qquad
+ |z|\le C R_b\varepsilon^J\min(1,|x|/\varepsilon)
+                    \quad(|x|\le P/2).
+\]
+In fact \(|E|\le e^{P^2-\xi^2}\), and near zero \(d\ge P/2\) and \(|z'|\le C R_b\varepsilon^{J-1}\). Integrate from \(z(0)=0\). Differences obey the same estimates with \(R_b\) replaced by \(l(w-\tilde w)+u_f(w-\tilde w)\), denoted by \(\Delta_b\). The quotient \(z/x\) extends continuously by the segment integral for \(z'\). Outside this neighborhood \(\varepsilon w_*\le\sigma_*^{-J-1}\). For each fixed \(R_b\), taking the cutoff large and \(\varepsilon\) small puts all physical arguments of \(F''\) on the relevant segments in the unit ball, since \(|\varepsilon U^o/x|\le C\varepsilon/d\). Thus the Taylor bound
+\[
+ |\mathcal R(z)-\mathcal R(\tilde z)|
+ \le \frac{C}{\varepsilon |x|}(|z|+|\tilde z|)|z-\tilde z|
+\]
+has constant independent of the ball radius with these choices. It extends by continuity at the vertex. In units \(w_*/d^2\), its cost is at most \(C\rho\Delta_b\), where
+\[
+ \rho=R_b\big(\sigma_*^{1-J}+\varepsilon^{J-2}\big).
+\]
+For \(|x|\ge P/2\) this uses \(d^2w_*/\varepsilon\le\sigma_*^{1-J}\). For \(|x|\le P/2\) use the segment estimate on one factor to cancel \(|x|\). Fast source units cost at most this much since \(\varepsilon/d\le1\).
+
+Define a map by applying Sec.~\ref{sub:orbit3} to the negative brace of \eqref{eq:O3} multiplied by \(T^{-1}\), adding back \(3Q^2[w]_1 C_1\) on the right. To see the precise small factors, in slow source units the slow diagonal error costs \(C\varepsilon l/d\), and the fast input of \(T^{-1}M\) costs \(C u_f\). The derivative term costs \(C(\varepsilon l/d+u_f)\) in the same units. For fast output the full multiplier and derivative terms cost \(C(\varepsilon/d)(l+u_f)\) in fast units. In the slow projection the fast part of \(R^o\) is multiplied by \(T^{-1}-I=O(\varepsilon/d)\), exactly canceling the ratio of source units. Thus there is \(K_*\ge1\) independent of cutoff and ball radius under the choices above, such that
+\[
+ \begin{aligned}
+ l_{\rm out}&\le K_*(1+u_f+l/\sigma_*+\rho(l+u_f)),\\
+ (u_f)_{\rm out}&\le K_*(1+(l+u_f)/\sigma_*+\rho(l+u_f)).
+ \end{aligned}
+\]
+For differences delete the two constants \(1\) and take norms of the difference on both sides. Every inverse preserves the stipulated reality, analyticity and boundary conditions.
+
+Take \(L_f=8(1+K_*)\), \(R_b=4(1+L_f)K_*\). In the ball \(l+L_f u_f\le R_b\) choose \(\sigma_*\) and then small \(\varepsilon\) so \((1+L_f)K_*(1/\sigma_*+\rho)<1/4\). The Lipschitz bound in this norm is at most \(K_*/L_f+1/4<3/8\), and the image of zero has norm at most \(R_b/4\). The contraction theorem gives \(w\) and therefore the orbit, with
+\begin{equation}\label{eq:O4}
+ |W^a-U^o|+\varepsilon |(W^a-U^o)'|\le C w_* .
+\end{equation}
+The equations are valid up to the boundary rowwise, since the right sides determining each second derivative are continuous there and one may pass to the limit in the integrated first-derivative equation. All estimates persist with the same constants on choosing a larger initial cutoff. We take it large enough for the inner sums and the estimates in Sec.~\ref{sub:orbit6}--\ref{sub:orbit7}, and use \emph{one} resulting orbit for all fixed matching points \(\kappa\ge\sigma_*\).
+
+For clarity the real-axis consequences are as follows. There \(w_*\le C\varepsilon^J e^{-x/2}\), \(|\partial_x^i J_b|\le C\varepsilon^J e^{-x^2/2}\) for \(0\le i\le2\). The first-order bound for \(z\) and \(z(0)=0\) give
+\[
+ |z|\le C\varepsilon^{J-1}\min(x,1)e^{-x/2}.
+\]
+For the slow second derivative of \(W^a-U^o\), subtract the residual equation to obtain
+\[
+ [(W^a-U^o)'']_1=[\,W^a-U^o-R^o-V(W^a-U^o)-\mathcal R(z)\,]_1 .
+\]
+Since \(\|V\|\le C/\varepsilon\) there, its right side costs \(C\varepsilon^{J-1}e^{-x/2}\). Together with the finite expansion this yields
+\[
+ \begin{aligned}
+ |W^a-J_b|&\le C\min(x,1)e^{-x/2},\\
+ |(W^a-J_b)_f|&\le C\varepsilon\min(x,1)e^{-x/2},\\
+ \big|\partial_x^i([W^a]_1-xU)\big|&\le C\varepsilon^2 e^{-x/2}
+                      \quad(0\le i\le2).
+ \end{aligned}
+\]
+The last line uses absence of a slow term at degree two. \(T(0)\) maps open rows to rows of index at least one, and \(T-I\) has the time \(L^2\) bounds from Sec.~\ref{sub:orbit2}. Embedding the comparison cosines as \(\cos(nm\sigma)\) in a larger period preserves their normalized norms. Reality gives a real \(x\)-derivative at zero.
+
+\subsection{Inner equation and return of the imaginary part}\label{sub:orbit5}
+
+Put
+\[
+\begin{gathered}
+ v=(P+ix)/\varepsilon,\quad L=P/\varepsilon,\quad
+ \mu=1/L,\quad R=1-v/L=x/(iP),\\
+ \psi=\varepsilon W^a/(iP),\quad
+ \psi^o=\varepsilon U^o/(iP),\quad \beta=-\varepsilon B/P .
+\end{gathered}
+\]
+The inner strip has \(\sigma_*\le\Re v\le L,\ \Im v\ge0\). Here primes denote \(v\)-derivatives. The unmodified equations for \(\varphi=\psi/R\) and for \(\psi\) are
+\begin{equation}\label{eq:O5}
+ [\partial_v^2+1+(1-\varepsilon^2)\partial_\tau^2]\varphi
+       = F(\varphi)+2\mu\varphi'/R,\qquad
+ \psi''-\nu\psi=R F(\psi/R).
+\end{equation}
+Indeed \(dx/dv=-i\varepsilon\) and \((R\varphi)''=R\varphi''-2\mu\varphi'\). In the actual second equation replace the right side by
+\begin{equation}\label{eq:ostep5}
+ R F(\widetilde\psi/R)+iF'(\psi^o/R)ET\beta,\qquad
+ \widetilde\psi=\psi-iET\beta .
+\end{equation}
+This follows from \(\varepsilon J_b/(iP)=iET\beta\). The quotients in \eqref{eq:ostep5} are regular up to the vertex by Sec.~\ref{sub:orbit4}. On \(|R|\ge1/2\) wherever the physical fields are bounded, the change in the right side of the second equation is \(O(\varepsilon^{J+1})\) by the mean value integral, the bound on \(B\), and the uniform bounds for \(E,T\).
+
+Take \(v\) real in \([\kappa,L]\) for a fixed sufficiently large \(\kappa\ge\sigma_*\). There \(x=i(P-\varepsilon v)\), \(U^o\) is purely imaginary, and \(T,E,\psi^o\) are real. With \(D=\Im\psi\) we have
+\[
+ D(L)=T(0)\beta,\qquad D'(L)=0
+\]
+because \(\psi'(L)=-\varepsilon^2(W^a)'(0)/P\) is real. In particular \(|D_{\{0,1\}}(L)|\le C\varepsilon|\beta|\). The two physical quotients in \eqref{eq:ostep5} satisfy
+\[
+ \widetilde\psi/R,\ \psi^o/R
+       =\varepsilon U(x) C_1+O(v^{-2}),\qquad |\varepsilon U(x)|\le C/v .
+\]
+For the finite polynomial, \(d=\varepsilon v\) here and the claim follows by summing the terms of degree at least two. For its correction, \(\widetilde\psi/R-\psi^o/R=\varepsilon z/x\). Away from \(|x|\le P/2\) its norm is at most \(C v^{-J-1}\), and near zero the segment estimate of Sec.~\ref{sub:orbit4} gives \(C\varepsilon^J\le C v^{-J}\).
+
+Let \(\mathcal V\) be multiplication by the integral of \(F'\) along the straight segment from \(\overline{\widetilde\psi/R}\) to \(\widetilde\psi/R\), parameterized by \([0,1]\). This is a real multiplier. Subtract conjugate values in \eqref{eq:ostep5} and divide by \(2i\), obtaining
+\begin{equation}\label{eq:O6}
+ D''-\nu D=\mathcal V D+\mathcal E\beta,\quad
+ \mathcal V=2b\varepsilon U(x) C_1+O(v^{-2}),\quad
+ \mathcal E=(F'(\psi^o/R)-\mathcal V)ET=O(v^{-2}).
+\end{equation}
+The last bound uses agreement of the first terms of the two quotients. The linear part of the modification in \eqref{eq:ostep5} is needed for this cancellation. All estimates are in the operator norm on \(\mathcal W\).
+
+\subsubsection{The weighted mixed boundary estimate}
+
+Let \(k_e=k_p\), \(\Omega(v)=e^{k_e(v-\kappa)}\) and put
+\[
+ A_s=\sup_{\kappa\le v\le L} \Omega(v)|D(v)|,\qquad D_o=|D_{\rm op}(\kappa)|.
+\]
+For fixed \(\varepsilon,\kappa\) the supremum is finite by continuity. Inverting \(T(0)\) gives \(\Omega(L)|\beta|\le C A_s\). In an open row use value at \(\kappa\) and zero derivative at \(L\). The homogeneous solution and the Green kernel are
+\[
+\begin{gathered}
+ D_{n,h}(v)=D_n(\kappa)\frac{\cosh(k_n(L-v))}{\cosh(k_n(L-\kappa))},\\
+ G_n(v,t)=-\frac{\sinh(k_n(\min(v,t)-\kappa))\cosh(k_n(L-\max(v,t)))}
+              {k_n\cosh(k_n(L-\kappa))}.
+\end{gathered}
+\]
+The kernel has unit derivative jump, zero left value and zero right derivative. Its magnitude is at most \(2 e^{-k_n|v-t|}/k_n\). On multiplying by \(\Omega(v)/\Omega(t)\) it stays bounded in row \(p\) and is bounded by \(C e^{-c_0|v-t|}\) in every higher row, because the next allowed \(k_n-k_e\) is bounded below. Likewise the weighted homogeneous factor is bounded by \(2e^{-(k_n-k_e)(v-\kappa)}\). For the static and slow rows integrate backward from \(L\) with frequencies \(1,\varepsilon\) respectively. The value-data factors are cosines, and the kernels for \(t\ge v\) are bounded by \(t-v\). After weighting these kernels are bounded by \(C e^{-c_0(t-v)}\), decreasing \(c_0>0\) if necessary. The weighted value-data contribution is \(O(\varepsilon e^{-c_0(L-v)}A_s)\).
+
+The full weighted source in \eqref{eq:O6} costs at most \(C A_s/t\), since \(\Omega(t)|\beta|\le C \Omega(t)A_s/\Omega(L)\). In the target row the term \(2b\varepsilon U C_1\) sends \(C_p\) entirely off that row. Thus its source costs only \(C(A_s/t^2+\Omega(t)|D_{\ne p}(t)|/t)\). Summing inside the integrals yields
+\begin{equation}\label{eq:O7}
+ \begin{aligned}
+ \Omega(v)|D_{\ne p}(v)|&\le C e^{-c_0(v-\kappa)}D_o+
+          C\big(v^{-1}+\varepsilon e^{-c_0(L-v)}\big)A_s,\\
+ \sup_v \Omega(v)|D_p(v)-D_{p,h}(v)|
+ &\le C\int_\kappa^L\left(A_s/t^2+\Omega(t)|D_{\ne p}(t)|/t\right)dt .
+ \end{aligned}
+\end{equation}
+For the first line the integral of \(e^{-c_0|v-t|}/t\) costs \(C/v\) since on \(t\ge v/2\) the denominator suffices, and on \(t<v/2\) use \(t\ge1\) and the exponential tail. In the second line the first estimate gives \(C(D_o+A_s)/\kappa\), integrating \(1/t^2\) and using \(1/t\le1/\kappa\) on the two exponential terms. Since \(\varepsilon\le P/\kappa\) and \(\Omega|D_{p,h}|\le 2D_o\), we have \(A_s\le C D_o+C A_s/\kappa\). Increase the lower bound on \(\kappa\) to absorb. This avoids integrating the full \(1/v\) coefficient in the target row. At \(v=L\) use \(T(0)=I+O(\varepsilon)\) and \(\Omega(L)|\beta|\le C A_s\) to conclude
+\begin{equation}\label{eq:O8}
+ e^{k_e(L-\kappa)}\beta_p
+ =\frac{e^{k_e(L-\kappa)}}{\cosh(k_e(L-\kappa))}D_p(\kappa)
+       +O\big((\kappa^{-1}+\varepsilon) D_o\big),\qquad A_s\le C D_o .
+\end{equation}
+All constants here are independent of \(\kappa\) above the lower bound and of small \(\varepsilon\). Also \(k-k_e=p^2\varepsilon^2/(k+k_e)\), so \(e^{(k-k_e)(L-\kappa)}\to1\).
+
+\subsection{The polynomial laws and selection on a quadrant}\label{sub:orbit6}
+
+We prove on each fixed compact subset of
+\(\mathcal Q=\{\Re v\ge\sigma_*,\ \Im v\ge0\}\)
+that \(\psi\) tends in \(\mathcal W\) to the lower Laplace solution \(\Phi_-\) of Sec.~\ref{sec:quartic}. Take \(\sigma_*\) sufficiently large that this sum has its expansion throughout the quadrant. The positive imaginary direction in \(v\) corresponds to the rightward direction in \(x\).
+
+\emph{Compactness.} Each compact rectangle in \(\mathcal Q\) lies in the inner strip for all sufficiently small \(\varepsilon\), with \(|R|\ge1/2\) and \(d=\varepsilon |v|\). The jet bound of Sec.~\ref{sub:orbit2} and \eqref{eq:O4} give uniform bounds for \(\psi,\partial_v\psi\) there. In particular
+\[
+ |\psi-\psi^o|+|(\psi-\psi^o)'|\le C\varepsilon w_*\le C|v|^{-J-1}.
+\]
+The tail beyond row \(N>J+2\) of \(\psi^o\) vanishes. For the other part, \eqref{eq:ostep4} applied to the bounded source of the fixed point gives an open tail bounded by \(C w_*/(N-1)\) beyond \(N-1\) in \(w\). Since \(T\) shifts at most one row, the scaled tail of \(\psi\) is at most \(C|v|^{-J-1}/(N-1)\). Finite projections are equicontinuous by the derivative bound on segments. Uniform tail approximation and a diagonal subsequence over projections and rectangles give local uniform convergence in the closed quadrant along a subsequence of every sequence \(\varepsilon\downarrow0\).
+
+Call such a limit \(\Psi\). It is holomorphic inside. The row equations \eqref{eq:ostep5} give uniform convergence of each second derivative on compact rectangles since \(R\to1\), the \(\nu_n\) have fixed-row limits and the modification tends to zero. First derivatives converge rowwise also up to the traces. Indeed a forward difference quotient in the real direction differs from the derivative by at most half the step times the uniform bound on that second derivative on a slightly larger rectangle. Passing to the limit in the integrated equations yields
+\[
+ \Psi''+D_0\Psi=F(\Psi),\qquad (D_0)_n=1-n^2 .
+\]
+The ordinary norm bounds for derivative errors pass by summing finite projections first. By \eqref{eq:ostep1}, at each fixed \(v\),
+\[
+ \psi^o=R\sum_{j=1}^{J+1}\varepsilon^j u_j
+       \longrightarrow \sum_{j=1}^{J+1} a_j v^{-j},
+ \qquad a_j=P_{j,-j}.
+\]
+The same is true after one \(v\)-derivative. Every subsequent term has a positive power of \(\varepsilon\) even after a fixed log loss. The error bound for \(\Psi\) relative to this finite sum, in value and derivative, is \(C|v|^{-J-1}\) throughout \(\mathcal Q\). The constant is independent of \(v\) because the bound before passing to the limit is uniform whenever \(d=\varepsilon |v|\).
+
+To identify \(a_j\), take the coefficient of \(h^{-j}\) in the degree-\(j\) system of Sec.~\ref{sub:orbit1}. The radial second derivative contributes \(-(j-2)(j-1)a_{j-2}\), and \(2x^{-1}\partial_x\) and \(\partial_\tau^2\) on \(u_{j-2}\) are lower order. Products use only the leading coefficients. This is exactly the flat recursion for the equation of \(\Psi\), with \(a_1=A C_1\), \(A=\sqrt{2/\lambda}\), and \([a_2]_1=0\). In detail the fast divisors are \(1-n^2\), the fundamental at degree \(j\ge3\) is determined two orders later by \(j(j+1)-3\lambda A^2=j(j+1)-6\), using the same two quadratic contributions as in Sec.~\ref{sub:orbit1}. The only translational freedom at degree two has been fixed. The recursion extends two orders further whenever necessary by Sec.~\ref{sub:orbit1}. Hence these coincide with the coefficients of \(\Phi_-\).
+
+\emph{Uniqueness with two integration directions.} Let \(u=\Psi-\Phi_-\), \(r=|v|\), \(q_*=J+1\). On a smaller quadrant \(\Re v>B_*,\ \Im v>0\) with \(B_*\) large, both values and derivatives of \(u\) are \(O(r^{-q_*})\). The common first two coefficients give, by polynomial subtraction,
+\[
+\begin{gathered}
+ u''+D_0u=(M_1/v+M_2/v^2+O(r^{-3}))u,\\
+ M_1=2bA C_1,\quad M_2=2b a_2+3cA^2 C_1^2,\quad
+ a_2=bA^2(1/2-C_2/6).
+\end{gathered}
+\]
+The \(O\)-term is in multiplication norm. Set \(u=(I+S_*/v)z\), with zero diagonal and
+\((S_*)_{nj}=(M_1)_{nj}/(j^2-n^2)\) for \(n\ne j\). Then \([D_0,S_*]=M_1\), and the inverse exists on the ordinary and weaker spaces of Sec.~\ref{sub:orbit2}. Direct differentiation gives
+\begin{equation}\label{eq:ostep6}
+ z''+D_0 z=f,\qquad
+ f=\frac{(M_2+M_1 S_*)z+2S_* z'}{v^2}
+                      +O\big(r^{-3}(|z|+|z'|)\big).
+\end{equation}
+Indeed the second derivative of \(S_*/v\) contributes \(-2S_*z/v^3\) on the right, and inverse multiplication changes the displayed second-order terms by \(O(r^{-3})\). The key slow diagonal of \(M_2+M_1 S_*\) is \(3\lambda A^2=6\) by the calculation in Sec.~\ref{sub:orbit2} at zero detuning. Explicitly, \(S_* C_1=2bA(1/2-C_2/6)\). The direct quadratic, cubic and iterated quadratic contributions are \(5b^2 A^2/6,\ 9c A^2/4,\ 5b^2 A^2/3\), respectively. This exact diagonal permits a small fixed jet depth.
+
+Put \(Z_*=\sup r^{q_*}(|z|+|z'|)<\infty\) in the open quadrant. Equation \eqref{eq:ostep6} first gives \(|f|\le C Z_*r^{-q_*-2}\). On the static row, integrate from infinity on the ray \(v+s\), \(s\ge0\). The homogeneous equation there is \(y_{ss}+y=0\). On each open row integrate on \(v+is\), where the equation becomes \(y_{ss}+(n^2-1)y=-f_n\). On the slow row use the same vertical ray and \(y_{ss}=-f_1\). For any of these equations \(y_{ss}+\gamma^2 y=g\), the value at zero is \(\int_0^\infty \sin(\gamma s)g(s)\,ds/\gamma\) and its ray derivative is \(-\int_0^\infty\cos(\gamma s)g(s)\,ds\), taking the continuous kernel limit at \(\gamma=0\). These identities follow by solving backward from a finite \(s=S\) and letting \(S\to\infty\). On oscillatory rows the endpoint value terms are bounded by the value and derivative there, and for derivative formulas a fixed frequency times the value also tends to zero row by row. The slow affine term costs at most \(|y(S)|+S|y_s(S)|\to0\). The integral kernels have absolute value at most one for fast values and all derivatives, and \(s\) for the slow value. A vertical ray for the static row would instead allow a free \(e^{iv}\) term.
+
+Both rays increase squared modulus by at least \(s^2\). Summing the absolutely bounded integral formulas on their respective rays gives
+\[
+ |z_f|+|z'|\le C Z_* \int_0^\infty(r^2+s^2)^{-(q_*+2)/2}ds
+             \le C Z_*r^{-q_*-1}.
+\]
+Substitute this gain into the slow row of \eqref{eq:ostep6}. The fast inputs and all derivative terms now cost \(C Z_*r^{-q_*-3}\). Thus
+\[
+ |f_1|\le6 Z_*r^{-q_*-2}+C Z_*r^{-q_*-3}.
+\]
+Since \(\int_0^\infty s(r^2+s^2)^{-(q_*+2)/2}\,ds=r^{-q_*}/q_*\), the slow value costs at most \((6/q_*+C/B_*)Z_*r^{-q_*}\). Combining all estimates yields \(Z_*\le(6/q_*+C/B_*)Z_*\), with \(C\) independent of further increases of \(B_*\). Since \(q_*>6\), take \(B_*\) large. Then \(z=0\) and \(\Psi=\Phi_-\) on that quadrant, hence everywhere in the common interior by the identity theorem and on the traces by continuity. Every subsequential limit agrees, proving convergence of the whole family.
+
+For each fixed sufficiently large real \(\kappa\), the jump estimate in Sec.~\ref{sec:quartic} now gives
+\begin{equation}\label{eq:ostep7}
+ \lim_{\varepsilon\downarrow0}D(\kappa)
+ =\Im\Phi_-(\kappa)
+ =e^{-k\kappa}\left(\frac{\pi K_2}{2} C_2+
+                       O\big((1+\log^2\kappa)/\kappa\big)\right).
+\end{equation}
+
+\subsection{Sine-Gordon and the curvature term}\label{sub:orbit7}
+
+Here the flat solution \(\Phi=4\arctan(C_1/v)\) is real on the positive real axis. We need an error \(o(\mu)\) there at fixed matching points. Take the lower-ray solution \(X\) from the sine calculation with
+\[
+ (\partial_v^2+\partial_\tau^2+\cos\Phi)X=2\Phi',\quad
+ \ell=2/5,\quad \theta=-3P C_Z/2 .
+\]
+It has the differentiated expansion beginning with
+\[
+ X=4C_1/3+
+   v^{-2}\big(4C_1(\ell\log v+\theta)-C_3/3\big)
+                   +O((1+\log |v|)|v|^{-4}) .
+\]
+Write
+\[
+ Y=X-\ell\log\varepsilon\,\Phi',\qquad \varphi_a=\Phi+\mu Y,\qquad
+ T_0=\varepsilon^{-1/10},\qquad \Lambda=1+|\log\varepsilon|.
+\]
+The term \(\Phi'\) satisfies the homogeneous linearized equation by differentiation, hence \(Y\) solves the same inhomogeneous equation as \(X\).
+
+\subsubsection{Identification at the top of a rectangle}
+
+In \eqref{eq:ostep1} substitute \(h=\varepsilon v\). The first two powers in \(\varepsilon^j u_j\) are
+\[
+ a_j v^{-j}+\mu P\,v^{1-j} P_{j,1-j}(\log\varepsilon+\log v).
+\]
+Their sums over formal degrees are the expansions of \(\Phi\) and \(\mu Y\), respectively. To verify this, organize the terms of \eqref{eq:ostep1} at degree \(j\) by their offset \(s=m+j\ge0\). A term then becomes \(\varepsilon^s v^{s-j}\) times a polynomial in the logs. The second radial derivative combined with \(\varepsilon^2\) preserves the offset, the curvature term increases it by at least one on expanding \(1/(P-h)\), and \(\varepsilon^2\partial_\tau^2\) increases it by two. Products add offsets. At fixed offset and inverse power every coefficient uses finitely many outer equations and finitely many products, since \(j\ge1\). Logarithmic differentiation is included by \eqref{eq:ostep1}. Thus the first two offset equations are precisely the flat and first-variation equations from \eqref{eq:O5} with \(\log\varepsilon\) a parameter. The flat coefficients equal those of \(\Phi\) by the recursion of Sec.~\ref{sub:orbit6}, now with \(b=0\) and higher odd terms that do not affect its slow divisor.
+
+At offset one, \(\varepsilon U=4/v+4\mu/3+O(\varepsilon^2 |v|)\). The coefficient of \(\mu v^{-2}\) in row one from \([u_3]_1=-6Z\) is
+\[
+ (8/5)\log(\varepsilon v)-6P C_Z=4(\ell\log(\varepsilon v)+\theta).
+\]
+The coefficient in row three from \(-U^3/192\) is \(-1/3\). These agree with \(Y\), since \(\Phi'=-4C_1/v^2+O(v^{-4})\). For uniqueness of the full offset-one series, if two differ, write the leading difference \(v^a H(\log v)\) for integer \(a\le0\) and a nonzero cosine-valued polynomial \(H\). In the homogeneous equation the multiplier \(1-\cos\Phi\) starts at \(8 C_1^2/v^2\). At the leading power the fast divisors force \(H\) onto \(C_1\) alone. At power \(a-2\) the slow equation gives
+\[
+ \big((a+\partial)(a-1+\partial)-6\big)H=0
+\]
+where \(\partial\) differentiates the polynomial argument. The top log coefficient requires \(a=3\) or \(-2\). Only \(-2\) is allowed, and then the operator is \(\partial^2-5\partial\), forcing a constant polynomial. That coefficient already agrees. This proves equality at every finite order.
+
+In the rectangle \(v=t+is,\ \sigma_*\le t\le T_0,\ 0\le s\le T_0\) we have \(r=|v|\), \(d=\varepsilon r\), \(|R|\ge1/2\) for small \(\varepsilon\). Set \(e=\psi-R\varphi_a\). On the top \(s=T_0\) the preceding matching gives
+\begin{equation}\label{eq:ostep8}
+ |e|+|\partial_s e|\le H_0,\qquad
+ H_0=C\Lambda^C(T_0^{-J}+\varepsilon^2 T_0).
+\end{equation}
+Indeed on that edge \(T_0\le r\le\sqrt2 T_0\). The scaled \eqref{eq:O4} error costs \(C T_0^{-J-1}\), including the derivative. The first omitted outer terms at degree \(j\) cost \(C\Lambda^C\varepsilon^2 T_0^{2-j}\) by \eqref{eq:ostep1}, and their derivatives cost at most this much by the Euler bounds. Truncating the inner expansions after the matched terms through degree \(J+1\) costs at most \(C\Lambda^C T_0^{-J}\) from their differentiated asymptotics. Multiplication by \(R\) and its differentiation preserve these bounds.
+
+\subsubsection{Error equation and downward propagation}
+
+The residual of \(R\varphi_a\) in the unmodified second equation of \eqref{eq:O5} is bounded throughout the rectangle by
+\(r_0=C\varepsilon^2\Lambda^C\). In detail it equals
+\[
+ R\left[(\partial_v^2+1+\partial_\tau^2)\varphi_a-F(\varphi_a)
+           -\varepsilon^2\partial_\tau^2\varphi_a\right]-2\mu\varphi_a' .
+\]
+The first two terms inside the bracket give \(2\mu\Phi'+O(\mu^2|Y|^2)\). The uncancelled derivative terms are \(-2\mu^2(v\Phi'+Y')\). The expansions from the sine calculation with two angular weights bound \(|Y|+|Y'|+|\partial_\tau^2 Y|\le C\Lambda^C\) and \(|v\Phi'|+|\partial_\tau^2\Phi|\le C\) on this rectangle. Thus the residual bound follows. The change \eqref{eq:ostep5} for the actual solution also fits this bound after increasing \(C\).
+
+In fact \(\varphi=\psi/R=4C_1/v+O(r^{-3}+\varepsilon)\) by the jet and \eqref{eq:O4}, since sine has no second-degree term and \(\varepsilon w_*\le r^{-J-1}\). Likewise \(\varphi_a=4C_1/v+O(r^{-3}+\varepsilon\Lambda^C)\). Both are \(O(1/r)\) since \(\varepsilon T_0\Lambda^C\to0\). Integrate \(F'=1-\cos\) on their joining segment. The multiplier on \(e\) after subtraction is
+\[
+ 8C_1^2/v^2+O(r^{-4}+\varepsilon\Lambda^C/r+\varepsilon^2\Lambda^C).
+\]
+The slow diagonal of the first term is \(6/v^2\). Since \(\nu_1=-\varepsilon^2\), we have the following row system, with constants uniform for all large cutoffs,
+\begin{equation}\label{eq:ostep9}
+ \begin{aligned}
+ e_{\rm op}''-\nu e_{\rm op}&=f_{\rm op},&
+ |f_{\rm op}|&\le C r^{-2}|e|+r_0,\\
+ e_1''-6e_1/v^2&=f_1,&
+ |f_1|&\le C(r^{-4}+\varepsilon\Lambda^C/r+\varepsilon^2\Lambda^C)|e_1|
+                     +C r^{-2}|e_{\rm op}|+r_0 .
+ \end{aligned}
+\end{equation}
+No static row occurs in this construction.
+
+Fix \(t\) and let \(D_*=\sup_{0\le s\le T_0} |v|^2 |e(v)|\). In the variable \(s\) the fast left side is minus the oscillatory operator \(\partial_s^2+k_n^2\). Solving from the top, the homogeneous factors are bounded by one on the two data since \(k_n\ge1\), and the sine kernel is bounded by one. Summing and using \(|v+iu|^2\ge r^2+u^2\) gives
+\begin{equation}\label{eq:ostep10}
+ |e_{\rm op}(v)|\le C(H_0+T_0 r_0)+C D_*\int_0^\infty(r^2+u^2)^{-2}du
+ \le C(H_0+T_0 r_0)+C D_* r^{-3}.
+\end{equation}
+For the slow equation use the Euler kernels \(H,G\) of Sec.~\ref{sub:orbit3} with \(h=v\) and \(a=w=v+iu\). In the variation formula multiplied by \(r^2\), data at the top cost \(C T_0^3H_0\), and a source at \(w\) costs \(C|w|^3|f_1(w)|\,du\). The residual thus costs \(C T_0^4 r_0\). The three slow multiplier errors in \eqref{eq:ostep9} contribute at most
+\[
+ C D_* \int_0^{T_0-s}
+         (|w|^{-3}+\varepsilon\Lambda^C+\varepsilon^2\Lambda^C|w|)\,du
+ \le C D_*(r^{-2}+\varepsilon T_0\Lambda^C+\varepsilon^2 T_0^2\Lambda^C).
+\]
+The fast term by \eqref{eq:ostep10} contributes at most
+\[
+ C T_0^2(H_0+T_0 r_0)+C D_* \int_0^{T_0-s}|w|^{-2}\,du
+ \le C T_0^2(H_0+T_0 r_0)+ C D_*/r .
+\]
+Combining with \(r^2\) times \eqref{eq:ostep10} and taking the supremum yields
+\[
+ D_*\le C(T_0^3 H_0+T_0^4 r_0)+
+ C(\sigma_*^{-1}+\varepsilon T_0\Lambda^C+\varepsilon^2 T_0^2\Lambda^C)D_* .
+\]
+The first coefficient in parentheses can be made small by the initial cutoff choice of Sec.~\ref{sub:orbit4}, and the others then tend to zero. Consequently
+\[
+ D_*\le C\Lambda^C(T_0^{3-J}+\varepsilon^2 T_0^4)=o(\varepsilon).
+\]
+Indeed the powers of \(\varepsilon\) are at least \(21/10\) and \(8/5\) for \(J\ge24\). This estimate does not require resolving an exponentially small term at a moving real matching point.
+
+At each fixed real \(\kappa\) sufficiently large, \(\Phi,\Phi'\) and \(R\) are real, \(R\to1\), and the translation term has zero imaginary part. The sine jump formula now gives
+\begin{equation}\label{eq:ostep11}
+ \lim_{\varepsilon\downarrow0}\frac{D(\kappa)}{\mu}
+   =\Im X(\kappa)
+   =e^{-k\kappa}\left(\frac{\pi K_\mu}{2} C_3+
+                         O((1+\log\kappa)/\kappa)\right).
+\end{equation}
+
+\subsection{Two successive limits}\label{sub:orbit8}
+
+Let \(\delta=1\) for the two polynomial laws and \(\delta=\mu\) for sine, with \(K=K_2,K_\mu\) respectively. By \eqref{eq:ostep7} and \eqref{eq:ostep11}, for each fixed sufficiently large \(\kappa\) the vector \(D(\kappa)/\delta\) converges in \(\mathcal W\), and its limit times \(e^{k\kappa}\) differs from \((\pi K/2) C_p\) by at most \(C(1+\log^2\kappa)/\kappa\). In particular \(\limsup e^{k\kappa}D_o/\delta\) is bounded uniformly in such \(\kappa\). Multiply \eqref{eq:O8} by \(e^{k\kappa+(k-k_e)(L-\kappa)}/\delta\) and first let \(\varepsilon\downarrow0\) with \(\kappa\) fixed. The homogeneous ratio tends to two. The error containing \(D_o\) has limsup at most \(C/\kappa\). We obtain
+\[
+ \limsup_{\varepsilon\downarrow0}
+   \left|e^{kL}\beta_p/\delta-\pi K\right|
+      \le C(1+\log^2\kappa)/\kappa .
+\]
+The same orbit and the same left side occur at every such \(\kappa\). Sending \(\kappa\to\infty\) proves \(e^{kL}\beta_p/\delta\to\pi K\). Using \(\beta=-\varepsilon B/P\) gives \eqref{eq:O1}, including its scaling and sign. Nonzero Stokes coefficients and invertibility of \(T(0)\) give the asserted nonzero boundary value. The proof uses an existential smallness threshold, with a common choice for a finite set of laws and profiles by taking the minimum.

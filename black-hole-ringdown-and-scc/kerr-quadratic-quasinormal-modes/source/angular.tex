@@ -1,0 +1,59 @@
+\section{Angular projection at complex frequency}\label{sec:angular}
+
+\subsection{Which dual and which normalization}
+
+On the spin \(-2\) spherical basis at fixed positive \(m\), let \(X\) represent multiplication by \(x=\cos\theta\). Its nonzero entries are given by symmetry and
+\[
+ X_{\ell\ell}=\frac{2m}{\ell(\ell+1)},\qquad
+ X_{\ell,\ell-1}=\sqrt{\frac{(\ell^2-m^2)(\ell^2-4)}{\ell^2(4\ell^2-1)}} .
+\]
+For \(c=a\Omega\) the matrix to diagonalize is
+\begin{equation}
+ \mathcal L(c)=D-4cX-c^2X^2,\qquad D_{\ell\ell}=\ell(\ell+1)-2 .
+ \label{eq:angular}
+\end{equation}
+In compressing \(X^2\) one keeps the path through one extra row. The transpose symmetry is exact at complex \(c\). If the eigenvalues differ, \(v_i^T v_j=0\) follows by moving \(\mathcal L\) across the bilinear pairing. Thus the coefficient and projector for a column \(v_j\) are
+\[
+ \pi_j f=\frac{v_j^T f}{v_j^T v_j},\qquad \Pi_j f=v_j\pi_j f .
+\]
+We use the Hermitian norm to set the length to one and fix the diagonal spherical component real positive. Using the conjugate transpose in \(\pi_j\) would in general give the wrong modal coefficient.
+
+Let \(p_0\) denote the first coefficient of the unit parent, and \(u_{0j}\) the first coefficient of the unit daughter of angular label \(j\). Denote by \(C_j\) the strain coefficient of this daughter for a unit spheroidal parent, for either source. Linearity of the readout and quadratic scaling of the source give
+\begin{equation}
+ R_S=C_4,\qquad
+ R_Y=p_0^{-2}\sum_{j\ge4}u_{0j} C_j .
+ \label{eq:read}
+\end{equation}
+Operationally the infinite remainder is the response on the invariant complement of the retained projectors. No expansion theorem for a nonnormal infinite matrix is needed. With first parent coordinate set to one instead, its squared norm is \(p_0^{-2}\). At \(a=0.95\), the next direct unit daughters have coefficients approximately \(0.006004296743-0.000153723100\ii\) and \(0.000356056785-0.000034980254\ii\). Even retaining these two corrections leaves a remainder in the spherical readout.
+
+\subsection{Eigenpair enclosures}
+
+The finite eigensolve supplies a change of coordinates \(T\), extended by the identity outside the finite block. Its inverse is evaluated in complex balls. Let the approximate eigenvalues be \(\lambda_i\). For column \(k\) write the unknown as \(T(e_k+x)\), \(x_k=0\), with eigenvalue \(\lambda_k+d\). Subtract the diagonal model and divide all other finite rows by \(\lambda_i-\lambda_k\), the tail rows by \(D_{ii}-\lambda_k\), and row \(k\) by \(-1\), placing \(d\) in the empty slot. The norm is \(\norm{x}_1+|d|\), with tail weights starting at one and growing by \(\rho=8\) for the parent and \(\rho=1\) for the daughter.
+
+\begin{lemma}[Angular contraction]\label{lem:angular}
+Let \(F_k\) bound the constant residual after division, \(q\) the linear defect in the weighted column norm, and \(D_*\) the largest absolute reciprocal used. If
+\[
+ 2F_k<\epsilon,\qquad q+2\epsilon D_*<1/2,
+\]
+the normalized eigenproblem has a unique solution in the closed ball of radius \(\epsilon\). The spherical vector error is at most \(\epsilon\max(1,\norm{T}_1)\).
+\end{lemma}
+\begin{proof}
+The only nonlinear term is the divided product \(dx\), with no product in the selected row. Its norm on the ball is bounded by \(D_*\epsilon^2\), and its Lipschitz constant by \(2D_*\epsilon\). The image radius is at most \(F_k+(q+D_*\epsilon)\epsilon<\epsilon\). The contraction theorem and the coordinate change give the claims.
+\end{proof}
+
+For the finite block the defect uses \(T^{-1}(\mathcal L_{\rm fin} T-T\operatorname{diag}\lambda)\). Only two rows or columns cross the boundary. Their sums enter separately, with the input weight divided out. Each column of \(X\) has at most three entries of modulus at most one. A step changes the weight by at most \(\rho\), so the tail perturbation before division costs at most \(12|c|\rho+9|c|^2\rho^2\). The program checks positive separations and strict ordering of enclosed real parts.
+
+The parent polynomial must be differentiated after removing its axis factor. For a normalized factored basis polynomial of degree \(j>0\) and sup norm \(M_j\), Markov's inequality bounds the derivative by \(j^2M_j\). From a maximum there is a one-sided interval of length \(j^{-2}\) in the domain. The smallest weight \(2\pi(1+x)^4\) for the resulting triangle occurs at the left endpoint. Thus
+\[
+ 1\ge 2\pi M_j^2\int_0^{j^{-2}} t^4(1-j^2t)^2\,\dd t
+    =\frac{2\pi M_j^2}{105j^{10}} .
+\]
+The bound for a derivative grows as \(j^7\). Beyond degree 32 the successive growth is below 8. This explains the factor \(8(N+1)^7\) multiplying the weighted vector error at angular depth \(N\). The constant basis function and the first-coordinate divisor are checked separately.
+
+\subsection{The omitted daughters}
+
+For a vector error \(e\), the uncertainty in a transpose self-pairing is at most \(2\norm{v}_2 e+e^2\). The code excludes zero before dividing. Write \(Q=I-\sum_j\Pi_j\) for the complement of the first \(K_d\) enclosed daughters. It commutes with the angular operator. The first \(K_d\) rows of \(Q\) have operator norm below \(1/2\), using a Frobenius bound on the finite part and the tail error of each rank-one factor. For \(v=Qv\), at least three quarters of its squared norm therefore lies above these rows. In indices starting at zero this gives
+\[
+ \langle v,Dv\rangle\ge\tfrac34 D_{K_d K_d}\norm{v}_2^2 .
+\]
+The source projection pays \(\norm{Q}\). For the return to the spherical coefficient one also uses the much smaller norm of row zero of \(Q\). This distinction is essential for the error at the highest certified spin.

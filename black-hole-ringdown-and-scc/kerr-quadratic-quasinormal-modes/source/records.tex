@@ -1,0 +1,35 @@
+\section{Arithmetic records and reproduction}\label{sec:records}
+
+The companion archive contains the governing programs and plain-text inputs. In a clean extraction, \texttt{python3 -B replay.py} checks the file inventory, the numerical records, the two extractions of the published data and the independent comparisons. It uses the stored vector coordinates offline. Repeating extraction from versioned documents is optional. The comparison script checks the PDF digests before reading the paths. The files are identified by their relative names throughout.
+
+\subsection{Point records}
+
+Each line of \texttt{spins.jsonl} contains a decimal spin and a field \texttt{w} for the parent frequency. The prefixes \texttt{Y} and \texttt{S} specify the basis. The suffixes \texttt{dir}, \texttt{mix}, \texttt{total} select the direct, combined mixed and reflection-symmetric coefficients. The infix \texttt{psi} marks curvature ratios. A value consists of four integer pairs in units of \(10^{-34}\), in the order real part, imaginary part, modulus and principal argument. A pair \([l,u]\) represents the closed interval, including both endpoints. The supplementary table also includes the next two unit spheroidal daughters. A null argument indicates a zero amplitude.
+
+The settings \(N,J,K_d,L_f,q\) are the backward depth, forward interface, retained daughters, kernel length and angular quadrature order. At \(a=0.95\) these are \((27393,19722,54,1136,228)\). At \(0.999\) they are \((149746,107817,62,7556,252)\). The point program uses 448 bits. The C++ code evaluates the backward disks, determinant separation, parent sum, exact fixed-point convolutions and coercive trace estimates. The Python layer supplies the angular contraction and the kernel bounds. The row settings and output fields permit comparison across implementations without depending on the floating-point seed.
+
+There are 29 additional decimal computations, some overlapping the signed grid, 32 interior interpolation nodes and 32 further targeted spins. These give 189 point-like records including the original grid. The wider phase tolerance at three interior nodes affects the arguments of very small daughter coefficients. The Cartesian components used for interpolation retain the ordinary two-unit width test. The interval replay checks the sums, moduli, arguments where defined and Eq.~\eqref{eq:strain} by interval overlap. These are necessary consistency tests.
+
+\subsection{Coverage and finite systems}
+
+The signed joins, extended positive-spin cells, cosine transform, Bernstein brackets and targeted comparisons are separate records. The transform is repeated using decimal cosines. The holdout calculation uses forward Chebyshev recurrence in place of Clenshaw evaluation. For independent reproduction of Table~\ref{tab:events}, the extremum record contains both endpoint intervals and the center interval. The crossing record contains just the two endpoint intervals. Subtracting the adverse endpoints gives a strictly positive integer margin in either case.
+
+For the scaled detuning calculation, the linear angular, characteristic and connection rows are enclosed on a polydisk of radius \(10^{-6}\). A forward difference of step \(10^{-14}\) pays the Cauchy slope error of Eq.~\eqref{eq:rouche} in each entry. If \(B\) encloses the inverse center Jacobian, the row bounds \(M_i\) on radius \(D\) give the test
+\[
+ \max_j\sum_i |B_{ji}|
+ \left(|f_i|+\frac{M_i r^2}{D(D-r)}\right)<r/2,\qquad r=10^{-21}.
+\]
+On the boundary the preconditioned function is homotopic to the identity displacement without a boundary zero. The isolated zero is tested for membership in the linear branch chart. The files under \texttt{records/confinement} use units \(10^{-20}\), those under \texttt{records/leading} use \(10^{-30}\). Only the latter include the proposed leading response. The finite boxes under \texttt{records/finite} use \(10^{-25}\). The separate \texttt{records/charts} values are numerical estimates.
+
+\subsection{Recomputation and provenance}
+
+The original signed grid has 96 paired calculation records and five repeats on a second provider. For the supplementary calculations 157 output digests and 93 pairs of optimized and instrumented C++ output digests were checked. Instrumentation included address and undefined-behavior sanitizers and signed overflow trapping for the C++ translation unit. Historical input snapshots could be reconstructed for 62 of the 157 jobs. The other 95 aggregate input digests serve only as provenance. The corresponding historical cross-architecture smoke test covered three recurrence coefficients. Stored digests, consistency checks and numerical recomputation have different evidentiary roles.
+
+The public programs use local inputs and serial defaults. The archive guide gives commands for regenerating the integer source, individual enclosures, chart solves and comparisons. The separate \texttt{independent} directory contains the tensor and series solver and its 17 records, including the two sign controls. Recomputing these records uses no stored integer source or point solution. The reported comparisons with the certified grid take place after the independent solves.
+
+\subsection{Finite totals for the nine gaps}
+
+The table gives the reflection-symmetric coefficients at \(1-a=10^{-k}\) for \(n=96\), including the last gap, so that each row uses the same discrete orders. Each displayed component rounds identically at both endpoints of its finite interval. The corresponding independent calculation appears in Table~\ref{tab:second} at the two shared spins.
+\input{finite}
+
+At the three smallest gaps, the spherical real part first increases and then decreases while the imaginary part becomes more negative. These changes are visible well before the predicted singular term competes with the entire regular amplitude. They illustrate why a straight extrapolation of the moderate-spin trend is unreliable. The finite comparison provides no extension of Theorem~\ref{th:grid} to those gaps.

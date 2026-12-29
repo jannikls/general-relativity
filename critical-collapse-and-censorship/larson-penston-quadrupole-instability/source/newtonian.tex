@@ -1,0 +1,57 @@
+\section{The isothermal boundary condition}\label{sec:newt}
+
+\subsection{Projection and inverse}
+
+In the Newtonian scaling use $X=r/(cT)$, with central proper time normalization. Set $V=ya$, $X=y(1-a)$ in the limit, $E=X\partial_X$, $G_X=-E\log\rho$ at fixed time, $d=zh$ and $j=d\,y/X$. Then $\D=E$ on limiting profiles. Equation~\eqref{eq:bg} gives
+\begin{equation}
+ EV+y(2-G_X)=0,\qquad yEV=G_X-j,\qquad Ej=d-j,\qquad Ed=d(2-G_X).
+ \label{eq:newbg}
+\end{equation}
+In particular $y=X+V$. The limit keeps acoustic radii fixed and describes isothermal Euler--Poisson collapse. Setting the physical pressure identically to zero at fixed physical radius would define a different limiting problem.
+
+Strip $T^{-s}$ and absorb $q^{-s/2}$ into the mode normalization, leaving $(y/X)^s=(1-a)^{-s}$. Write $k/q=-2\Phi$, $\gamma/c=b_r$, $\alpha/(cr)=b_T$, $\omega=o$ at leading order, and $\tens=sX+yE$. The leading density constraint and the three conservation equations are
+\begin{align}
+ (E^2+E-6)\Phi&=d\,o,\qquad
+ \tens o+Eb_r+(2-G_X)b_r-6b_T=0,\nonumber\\
+ \tens b_r+(EV)b_r+E(o+\Phi)&=0,\qquad
+ \tens b_T+Vb_T+o+\Phi=0 .
+ \label{eq:poisson}
+\end{align}
+Indeed $rW\to1$, $rU/c\to V$, $r\mu/c\to EV$, $r\nu/q\to G_X$ and $r^2\Delta/q\to2d$. Acting on a dimensionless separated amplitude the leading time derivative is $(c/r)\tens$. The extra $V$ in the angular equation differentiates the explicit radius in $\alpha$.
+
+To check that the scaled metric problem contains no extra degree of freedom, set $f_0=-2\Phi$, $p_0=Ef_0$, $u_v=EV$. Let $p_3,c_4$ be the leading coefficients of $\psi/c^3,\chi/c^4$. The inverse is triangular,
+\begin{align}
+ 3p_3={}&2db_r-E(\tens f_0)+\tens f_0+(u_v-2V)p_0,\nonumber\\
+ p_{3,1}={}&4db_T-2u_v f_0-2\tens f_0,\qquad
+ c_{4,1}=-sXp_3-yp_{3,1}-2G_X f_0-2u_v p_3,\nonumber\\
+ 2c_4={}&\tens^2 f_0+3V\tens f_0-Ep_0+p_0-c_{4,1}
+                -(G_X+2)p_0\nonumber\\
+ &-(4j-2V^2-6)f_0+2(V-u_v)p_3 .\label{eq:lift}
+\end{align}
+The first line is the radial constraint, the next two definitions come from angular momentum and transport, and the last equation is the acoustic evolution. For a direct substitution use $Ep_0=6f_0-p_0-2do$ and eliminate $Eo,Eb_r$ by the two coupled fluid equations. Differentiating Eq.~\eqref{eq:newbg} eliminates $Eu_v,EG_X$. One obtains $Ep_3=p_{3,1}$, $Ec_4=c_{4,1}$ and
+\begin{align}
+ E c_{4,1}-c_{4,1}+2(u_v-V)p_{3,1}
+ ={}&-2[2d-6j-2V(u_v-V)]f_0+4c_4+4(u_v-V)\tens f_0\nonumber\\
+ &+2c_{4,1}-2[-2(u_v-V)+Eu_v-u_v]p_3 ,
+\label{eq:newtonian31}
+\end{align}
+the remaining wave equation. The map from $(f_0,p_0,o,b_r,b_T)$ to $(f_0,p_0,c_4,c_{4,1},p_3)$ has determinant $8d^3y(1-y^2)/3$, as can also be checked with \texttt{checks/newtonian.py}. It is invertible on both open segments. At sound the lift itself has no division by $1-y^2$ once $Ep_0$ is substituted. For analytic data the displayed identities extend by continuity. In the reverse direction the density and velocity constraints differentiate analytic metric fields and divide by a nonzero density there. At the regular centre $f_0,o=\ord(X^2)$ and $b_r,b_T=\ord(X)$, so $p_3=\ord(X^3)$. In the last line of Eq.~\eqref{eq:lift} the terms of order $X^2$ cancel, giving $c_4=\ord(X^4)$. Thus the lift respects the regular solution space.
+
+\subsection{The applied tide at infinity}
+
+For $q=0$ let a subscript $\lambda$ denote differentiation with respect to $\lambda=\log y$. In $J=M+C$ coordinates the limiting constant system at $u=\xi=a=0$ is
+\begin{align}
+ K_\lambda&=B-2K,\qquad B_\lambda=-s(s+1)K-(2s+3)B+C+J,\nonumber\\
+ C_\lambda&=J-5C,\qquad J_\lambda=0,\qquad
+ P_\lambda=C-J-(3+s)P .\label{eq:limitmatrix}
+\end{align}
+The exponents off the stationary space are $-5,-2-s,-3-s,-3-s$. Its stationary vector normalized by $J=1$ has
+\begin{equation}
+          K_*=\frac{6}{5(s+2)(s+3)},\qquad B_*=2K_*,
+          \qquad C_*=\frac15,\qquad P_*=-\frac{4}{5(s+3)} .
+ \label{eq:stationary}
+\end{equation}
+For $J=M+C$, Eq.~\eqref{eq:outerbg} and the bounds of Sec.~\ref{sec:exterior} give a perturbation $\ord(1/y)$ of this matrix, integrable in $\lambda$. The limiting semigroup is bounded uniformly on the small-pressure frequency rectangle of Sec.~\ref{sec:exterior}, since polynomial factors on the stable complement are absorbed by exponential decay. Variation of constants and Gronwall's inequality bound the full solution. Its $J$ derivative is integrable, so $J\to J_\infty$ uniformly for bounded data there. The stable convolution of a bounded solution with the integrable error tends to zero. Consequently $Y$ tends to the stationary vector times $J_\infty$.
+
+In the same normalization $-2\Phi=y^2K/(1-a)^s$ up to a nonzero constant depending on the time scale. As $X/y\to1$, the coefficient of an applied $X^2$ quadrupole is proportional to $K_*J_\infty$. Thus absence of the tide is precisely $J_\infty=0$. To see decay in this case, set $\eta_y=1/y$. Equation~\eqref{eq:outerbg} at $q=0$ gives regular analytic equations for $ya,d$ in $\eta_y$ because $m=\ord(\eta_y^2)$ and $\D(ya)=ym$. Boundedness gives analytic continuation to $\eta_y=0$. The remaining system is regular singular there. After removing the stationary solution, the stable powers have real part greater than two in $\eta_y$, so the potential decays even if logarithms occur.
+

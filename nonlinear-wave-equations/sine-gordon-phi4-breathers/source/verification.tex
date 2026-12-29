@@ -1,0 +1,63 @@
+\section{Verification and scope}\label{sec:verification}
+
+\subsection{The continuum cover}
+
+The companion contains the interval producers, their output and separate rational checks. The first \(1012\) real boxes give \(2128\) negative-energy leaves. The \(672\) further boxes give \(475\) negative-energy leaves and \(302\) exclusions by the return and Robin test. For a root interval \([l,r]\) and a binary address beginning with one, strip the leading digit and interpret the remaining \(h\) bits as \(j\). The exact child endpoints are \(l+(r-l)i/2^h\) for \(i=j,j+1\). The checker requires both endpoints in the recorded balls and exact adjacency in sorted order. The three omitted windows have half-width \(10^{-14}\), inside the variation tubes of radius \(3\cdot10^{-14}\). The cover ends at \(45\). Requiring even \(45+10^{-30}\) would fail.
+
+On the complex side the checker reconstructs \(865\) columns for each of the three shots. It tests the overlaps, the height relative to the cone, and all step and size bounds. A missing corner column is detected. For the third profile the signed tail allowance \(2(2\cdot10^{-19})^3/48^2\) is below \(10^{-59}\), but exceeds \(10^{-60}\). The change in margin is necessary. A separate high-precision calculation starts from \(29.12,29.14\) and ends with a Robin condition at radius \(67\). This checks the location and node count. The rigorous real center comes from the bracket and the half-line match in Sec.~\ref{sub:geometry3}. A root of the finite-radius condition alone would not prove decay.
+
+\subsection{Independent evaluations of the jumps}
+
+For the quartics one may test the result without using moments. In the Borel variable set \(t=2w/(1-w^2)\), \(w=z/\sqrt3\). The static points have preimages of modulus \(\sqrt3\), the real pair moves to \(\pm1\), and \(t'(1)=2\sqrt3\). In the notation of Sec.~\ref{sec:moments}, the coefficient of \(z^{2m+1}\) in the second cosine is
+\[
+ c_m=3^{-m-1/2}\sum_{\ell=0}^m \binom{m+\ell}{2\ell}
+       \frac{2^{2\ell+1}[f_{2\ell+2}]_2}{(2\ell+1)!}.
+\]
+The two polar terms suggest the estimator \(-2\sqrt3\,c_m\). The companion takes finite differences of the estimates after multiplying by falling factorials. At degree \(1080\), cosine cutoff \(42\) and precision \(1472\) bits, orders \(45\) and \(60\) give values inside both respective \(40\)-place bins. These are correlated numerical checks. The proof of the enclosures uses the residual bound, including its infinite tail.
+
+For sine-Gordon an independent extraction expands the double denominator of the Wronskian outside the poles. Put \(E_j=\binom{2j}{j}/4^j\). The terms containing \(C_3\) combine into a total derivative, whose Laurent coefficient at degree \(-1\) vanishes. The remaining term gives
+\[
+ K_\mu=-16\sum_{j\ge0}\frac{(-1)^j(j+1)8^{j+1}}{(2j+3)!}
+  \left(-2E_{j+3}+3E_{j+2}-\tfrac34 E_{j+1}\right).
+\]
+Since \(E_j\le1\) and the successive prefactor ratio is below \(1/2\) after \(70\) terms, twelve times the next absolute prefactor bounds the tail by \(4.656\cdot10^{-180}\). Exact fractions put this interval inside the \(100\)-place enclosure of the angular mean. This checks the normalization including the half jump.
+
+\subsection{What is checked formally}
+
+The accompanying Lean \(4.37.1\) file has \(90\) theorems and \(22\) definitions, hence \(112\) declarations. The transcript records axiom queries and kernel replay. The only dependencies reported by the queries are subsets of propositional extensionality, classical choice and quotient soundness. The companion also tests \(19\) paired changes of statements, each with a separate control. Failure of an unchanged proof on a modified statement tests sensitivity only.
+
+The formal reductions include the force and phase algebra, temporal integrals, signed gap and moment implications, absorption and backward estimates, the linearization, recurrence identities and ordered limits. The quartic implications take intervals for \(10^{40}\mathcal N\) as hypotheses and recover \(33\) decimal places for \(K_2\). The angular integral, its series and the \(100\)-place sine enclosure are checked in Lean. The derivation of that integral from the Wronskian is analytic. Likewise the matching implication assumes a nonzero coefficient, a cut identity, decay and fixed-distance matching.
+
+The field estimates entering these reductions, compactness and comparison, the sine amplitude endpoint, mass growth, strip enclosures and the infinite-dimensional error analysis of the moment method remain mathematical proofs in the text. Neither PDE theorem is formalized end to end. The numerical proofs rely on the implementation of the producers and on FLINT/Arb ball arithmetic. The computational records are unsigned. Checksums bind the distributed bytes and provide no independent attestation.
+
+\subsection{Why the radial cap does not extend directly}
+
+Allow \(W=ru\) to depend on direction and average also over the unit sphere. With \(f(u)=\int_0^u F(v)\,dv\), the radial Hamiltonian now satisfies
+\[
+\begin{aligned}
+ H&=\left\langle W_x^2+\varepsilon^{-2}(W_t^2-W^2)
+      -x^{-2}|\nabla_{S^2}W|^2+2x^2\varepsilon^{-4}f(u)\right\rangle,\\
+ H'&=2x^{-3}\langle|\nabla_{S^2}W|^2\rangle+
+       2x\varepsilon^{-4}\langle 2f(u)-uF(u)\rangle .
+\end{aligned}
+\]
+The angular contribution to the derivative is positive. Moreover a regular spherical harmonic of degree \(\ell\ge1\) can leave a nonzero \(x^{\ell+1}\) coefficient despite vanishing value and slope at the origin. Taking the spherical mean does not close the equation. For example, a dipole \(h(r)\Omega_3\cos(\omega t)\) has mean zero and its square has mean \(h(r)^2(1+\cos(2\omega t))/6\). These obstructions explain the different ranges in Theorems~\ref{th:radial} and \ref{th:mass}. The center discrepancy is an auxiliary boundary value. It gives no dynamical radiation rate.
+
+\subsection{From the records to the stated precision}
+
+For each of the following positive quantities \(x\) the last column is an integer \(q\) such that \(q\le10^s x\le q+1\). These entries allow comparison of the scale in Fig.~\ref{fig:profiles} with the substantially narrower inputs used in the proof.
+\[
+\begin{array}{lrl}
+\toprule
+ x & s & q\\
+\midrule
+ \beta_2 &40&291312115757104902301564813204112097888207\\
+ P_2 &31&884149360765344838942616323202\\
+ \mathcal N\ \text{(positive cubic force)} &40&3888271790339754478801592806495683918197\\
+ \mathcal N\ \text{(shifted well)} &40&92498101135107504781829217190587760364\\
+\bottomrule
+\end{array}
+\]
+Here \(\mathcal N\) is the projected numerator, so that \(K_2=\mathcal N/\sqrt3\). A narrow bound on the numerator may lose a last place after outward rounding. The \(40\)-place \(K_2\) records in Sec.~\ref{sec:quartic} are obtained by dividing the original balls before printing. For the sine coefficient the negative interval in \texttt{sine.tsv} is ordered by signed value.
+
+The file \texttt{verify.py} in the companion runs the rational checks, the phase and moment tests, and an inspection of the Lean transcript. Fresh computation is separate. The program \texttt{recompute.py} rebuilds the ball arithmetic and tests the resulting cover. The enclosed Lean project permits both ordinary kernel replay and replay including imported declarations. None of these numerical precisions supplies a smallness threshold for Theorem~\ref{th:radial}.

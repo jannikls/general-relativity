@@ -2,6 +2,8 @@
 
 ## 2026-12-29 (post-v1.1.0)
 
+- Upgraded relativistic-fluid self-similar quadrupole instability (`21 pp.` → `31 pp.`) with the 41-digit Ori–Piran local visibility threshold, strict growth-rate monotonicity, moving-disk zero uniqueness, and Lipschitz-to-analytic sonic regularity; upgraded 3D sine-Gordon and $\phi^4$ breather nonexistence (`42 pp.` → `82 pp.`) through $45\varepsilon/\sqrt{\lambda}$ with nonradial restrictions and 90 auxiliary Lean 4 theorems.
+- Added preprints on nonlinear teleparallel $f(T)$ metric non-uniqueness (`41 pp.`), near-horizon extremal Kerr–Newman spectral crossings and local one-loop heat kernel (`29 pp.`), and rotating Kerr quadratic quasinormal modes (`32 pp.`).
 - Reorganized the repository into top-level topic folders, placing each paper's PDF, `source/`, and `code/` together and moving repository metadata into `docs/`.
 - Replaced the restricted Kerr–AdS Hawking–Reall mode-stability draft (`24 pp.`) with the sharp necessary-and-sufficient Hawking–Reall threshold preprint (`56 pp.`), and added preprints on all-subextremal Kerr–de Sitter spin-two mode stability (`53 pp.`), Kerr–Newman–de Sitter separated-mode exclusions (`44 pp.`), and tree-level graviton positivity and crossing spin bounds (`39 pp.`).
 - Replaced the extremal Kerr second-order horizon charge balance draft (`15 pp.`) with the repaired compensated manuscript (`24 pp.`), replacing the uncompensated Theorem 3 rate with all 210 compensated quadratic coefficients certified to 54 decimal places and passing all 8/8 dynamical tolerance checks.

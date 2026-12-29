@@ -1,0 +1,62 @@
+\section{Reading and replaying the certificates}\label{app:records}
+
+\subsection{Panel construction}
+
+All pressure endpoints in the table are in units of $10^{-9}$. The first fourteen rows have length $10000$ in those units. From $l=140000$ onward use
+\begin{align*}
+ \Delta x&=\min(\lfloor 56l/1000\rfloor,320000,10600000-l),\quad
+ m_p=l+\lfloor\Delta x/2\rfloor,\quad i=\lfloor m_p/530000\rfloor,\\
+ h_p&=\min(\lfloor52m_p/1000\rfloor,330000,529000-|m_p-530000i-265000|),\\
+ R&=\min(92000,\lfloor11h_p/10\rfloor),\qquad
+ z_e=\operatorname{round}(590000000/m_p).
+\end{align*}
+Advance by $\Delta x$ to $10600000$. Interpolate the three nearest samples in \texttt{samples.tsv} augmented with the value $0.352156330336$ at zero. The quadratic value rounded in frequency units gives $S$. Its slope with respect to pressure is rounded to millionths for $H_p$. The implementation in \texttt{grid.py} uses exact rational interpolation and a centred difference exact for quadratics. Neither the samples nor the independent midpoint calculations certify any signs.
+
+The last two fields of a finite-cone record are an integer percentage $p_e$ and the winding count. The smaller radius is $E=R p_e/100$. The first fifteen lines of \texttt{small.release} enclose upper bounds for the exterior tests. Next come the cover size and the determinant of $[U^\prime,V^\prime]$ before the sign change, followed by the small-pressure rows with percentage, count and the two integers in Eq.~\eqref{eq:drive}. Table~\ref{tab:panels} gives examples. The last two columns of the companion table round the derivative endpoints outwards to six decimal places. Equation~\eqref{eq:floor} uses the exact integers before this rounding.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:panels}Selected rows of the two-circle calculation. An origin of zero in the first two rows is shared by the small-pressure predictors.}
+\begin{tabular}{r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r@{\quad}r}
+\toprule
+$l$ & $r_p$ & $m_p$ & $S$ & $H_p$ & $R$ & $E$\\
+\midrule
+0&10000&0&352156330&5.920000&90000&8100\\
+130000&140000&0&352156330&5.920000&90000&4500\\
+140000&147840&143920&353008025&5.909581&8231&987.72\\
+10170603&10490603&10330603&408688001&5.092517&92000&5520\\
+10490603&10600000&10545301&409779874&5.078725&92000&4600\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent diagnostics}
+
+The companion also solves a differently organized problem with $384$-bit GMP floating point. It differentiates the mass relation, matches at $z=1/2$, uses temporal components $B+s(1-a)K$ and $M+s(1-a)C$, and transports four primal regular columns from the cone to $z=3/(5q)$. For the fold it takes $V$ as independent variable near the minimum, dividing the first and third equations for derivatives in Eq.~\eqref{eq:outerbg} by $V_\sigma$. Orders $248$ and $320$ give opposite residual signs at the two ends of $I_*$ and a numerical secant near $6.19$. These tests have no directed tail estimate.
+
+Table~\ref{tab:diagnostic} gives independent estimates at selected pressures. The sampled slopes decrease. Whether the branch is concave remains open.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:diagnostic}Independent shooting diagnostics without interval error bounds. The slope column uses centred secants of step $10^{-9}$, a forward step of $10^{-10}$ at zero and a backward step of $10^{-9}$ at the upper endpoint. The last column is the excluded density power.}
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\qquad}r}
+\toprule
+$q$ & Numerical $s$ & Secant slope & $\lambda_s-1$\\
+\midrule
+0 & 0.3521563303361643 & 5.926268 & 0.130906\\
+0.000010 & 0.3522155869842499 & 5.925064 & 0.130848\\
+0.000140 & 0.3529848551618591 & 5.909949 & 0.130093\\
+0.005000 & 0.3805730561145529 & 5.468489 & 0.102965\\
+$q_*$ & 0.4094741413437958 & 5.082630 & 0.074174\\
+0.010600 & 0.4100575865679605 & 5.075321 & 0.073587\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At all $98$ panel midpoints the refined numerical roots fall inside the pointwise bounds. The largest observed discrepancy divided by the certified radius is approximately $0.050224$. This statistic does not shrink any radius. An initial order-$114$ computation at zero missed the narrow bracket by returning a displacement of about $2.04\times10^{-13}$ from its centre. The last retained term was still about $4.25\times10^{-12}$. With a revised centre chart $z/(1+3z)$ and cutoff $z=10^{38}$, orders $160$ and $282$ agree beyond $59$ decimal places. The exterior plane and the two sign tests supply the proof at zero. Additional controls perturb the frequency and the transmitted wave component and insert the fractional sonic seed on both sides. The diagnostic records retain the failed precision test.
+
+\subsection{Reproducibility}
+
+The companion contains the native sources, paired output streams, integer records, \texttt{curve.tsv} and the independently computed \texttt{midpoints.tsv}. The archived optimized and sanitized calculations agree byte for byte in all $58$ job groups. They used GCC on x86-64 Linux, C++20 and FLINT 3.0.1. The checked build also enabled address and undefined-behaviour sanitizers and trapping of signed overflow. Both disabled fast math and floating-point contraction.
+
+Run \texttt{python3 -B verify\_all.py} for an offline check of the record hashes, exact comparisons, joins, panel bounds and generated table. The \texttt{-{}-checks} option also runs the symbolic calculations, independent interval covers and representative numerical solves. The \texttt{-{}-native} option recompiles the four programs and compares their output to the records. The companion documents the platform requirements and the separate sanitizer option. Only native execution repeats the radial enclosures. File integrity and numerical agreement alone cannot establish the tail inequalities.

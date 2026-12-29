@@ -1,0 +1,71 @@
+\section{Certificates and independent checks}\label{sec:records}
+
+\subsection{High-precision crossings}
+
+The companion file \texttt{crossings.tsv} gives eight events. Each record contains \(m,r,4e\), the two integer endpoints for \(10^{74}t\), and the rounded \(s,q,\chi\) at 68 decimal places. Angles are in radians. Table~\ref{tab:more} gives shorter values for comparison. The first three entries are global first crossings in the senses of Theorem~\ref{th:finite}. The other rows enclose at least one event of the stated ordered rank within the given narrow interval. They carry no assertion of global uniqueness.
+
+\begin{table}[b]
+\caption{\label{tab:more}Spin and charge rounded to 16 places from the fine grid. Rank starts at zero. The charge near \(0.66096\) belongs to the second quadrupole level.}
+\centering
+\begin{tabular}{r@{\quad}r@{\quad}r@{\qquad}l@{\qquad}l}
+\toprule
+\(m\)&\(r\)&\(4e\)&\(s\)&\(q\)\\
+\midrule
+3&0&9&0.3116909824462632&0.9501835251474755\\
+2&0&1&0.3348555853946955&0.9422694608921462\\
+2&0&0&0.3601953365530063&0.9328769048087033\\
+\midrule
+2&1&9&0.5182146773998011&0.8552505762216241\\
+2&1&1&0.7217486492956124&0.6921552479321089\\
+2&1&0&0.7504186747083207&0.6609627921819863\\
+1&0&1&0.8349711634661758&0.5502936999275394\\
+1&0&0&0.9350063924920641&0.3546308587799097\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The charge fraction at the first BF equality, rounded to the same precision as the spin, is
+\[
+ q_{\rm BF}\simeq0.93287690480870333943184402963006876855864964702679607683697340551918 .
+\]
+The two fine-grid endpoints differ by one even for the second quadrupole level. The independent squared count verifies both endpoints of every row after the first-order search.
+
+\subsection{Wider survey and interval format}
+
+The 384-bit C++ calculation writes \texttt{certificate.txt}. Its closed decimal intervals are pairs of integers in units of \(10^{-44}\), with width at most \(2\cdot10^{-44}\). The fine-grid precision applies only to the separate file above. The three types of row are as follows.
+
+\paragraph{Arc.}
+For each \(0\le i\le128\) set \(\chi=i\pi/256\). The twelve entries are
+\[
+ s,\ q,\ c_{\rm loc},\ c_A,\ \frac{M^3T_q}{G_N},\
+ \frac{M^3T_{\rm eq}}{G_N},\ \frac32,\ \frac{2q}{R},\
+ w_c(0),\ w_c(1),\ \frac{12\pi}{3+z},\ s(q^2+Rw_c(0)).
+\]
+The final two entries give the dimensionless tensor slope and the charge-weighted equatorial photon coefficient. The last row uses the scaled limit of Proposition~\ref{prop:axial}.
+
+\paragraph{Cut.}
+The indices are \(m,r,4e\), followed by \(t,s,q,\chi\). Ground rows cover \(1\le m\le33\) for \(4e=0,1\) and \(3\le m\le33\) for \(4e=9\). The three additional cuts are at \(m=2,r=1\). The native count uses 52 multiplets except for the dipole, which uses 38. It bisects 169 times in \(t\).
+
+\paragraph{Sample.}
+For \(1\le i\le64\), \(t=i/128\) and \(m=1,2,3\), the values are \(d_m,\mu_{\rm eff}^2,\Re\Delta,\Im\Delta\). The ground isolation uses 36 multiplets and 177 bisections in energy. In every search the final two counts must differ by exactly one.
+
+The totals are 129 arc rows, 100 cuts and 192 samples. A separate band assembly in \texttt{spectrum.py} uses 60 multiplets for the cuts and 44 for the samples, checking all 584 outer spectral endpoints. The Jacobi calculation in \texttt{dirac.py} with \texttt{certificate.py} refines every printed cut by 64 halvings and every sample by 40. The scalar Kerr check replaces the two-wall method at zero charge. Recomputing the derived coordinates, weights and arc data verifies inclusion in all \(129(12)+100(4)+192(4)=2716\) intervals.
+
+\subsection{Pole expansion as an independent check}
+
+The second computation of the axial profile uses powers of \(p\) rather than harmonics. Acting on \(p^n\), the coefficients at degrees \(n-1,n,n+1\) are
+\[
+ -4Rn^2,\qquad 4(R+z)n(n-1)+6Rn+2(1-z),\qquad -zn(4n-2).
+\]
+Solve the positive rows through degree 270 with the next coefficient zero. For coefficients \(c_n\) the scaled constant is \(2(1-z)c_0=4R c_1\). The only residual is the last upward term. Equation~\eqref{eq:max} bounds the scaled error by its absolute coefficient, below \(10^{-70}\) at every sampled angle. This sampled estimate supplements the uniform Legendre bound.
+
+\subsection{Reproduction and controls}
+
+Run \texttt{python3 -B verify\_all.py --replay} in the extracted companion. The driver checks hashes, regenerates the fine-grid table, verifies the wider intervals, and compares native optimized and sanitized output byte for byte with the data. Both builds run 32 shards serially. The header for the arithmetic wrapper is included. The two counts share the FLINT/Arb library and make different reductions of the same separated system.
+
+The frame and canonical-form calculation is in \texttt{nhkn\_1loop\_raw.py}. The coordinate and unrestricted polynomial checks are in \texttt{geometry.py} and \texttt{bundle.py}. The latter also tests all 16 diffeomorphism first jets. In \texttt{thermal.py} the mixed coefficient in gap and tensor amplitude is computed from the parent metric and Maxwell field with rational Taylor arithmetic. At spins \(0,3/5,1/2,1\) the respective tests give \(2|n|/(R\Gamma)\) before the angular average. The tests supplement the symbolic projection.
+
+The controls in \texttt{analysis\_checks.py} reject inadequate cutoffs, ambiguous pivots and a displaced BF bracket. At \(t=11/100\) the quadrupole has one level below \(1/4\) and none below zero. Suppressing either angular coupling changes the BF count at \(t=3/25\). At \(t=1/5\) a 1024-bit test gives exactly one level below \(-m/4\) for each of \(m=5,10,20,50,100,200\). The continuum proof uses no extrapolation of these tests.
+
+\paragraph{Bibliographic identification.}
+The symmetry-sector calculation is arXiv:1912.12285 by Kapec, Mahajan and Stanford~\cite{KMS}. For disambiguation, arXiv:2305.00023 is the unrelated astronomical absorption-line catalogue of Monadi et al.~\cite{Monadi}.
