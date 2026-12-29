@@ -1,0 +1,606 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},
+ pdftitle={Real-parameter cubic exceptional points and an all-spin spectral bound for massive scalar fields on Kerr-de Sitter black holes}}
+\pdfstringdefDisableCommands{\def\\{}}
+\AddToHook{env/acknowledgments/begin}{\hyphenpenalty=10000\relax}
+\setlength{\tabcolsep}{8pt}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{glyphtounicode}
+\pdfgentounicode=1
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\V}{\mathcal V}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bmde}{\beta_{\rm mode}}
+\newcommand{\ep}{\mathrm{EP}_3}
+\newcommand{\datum}[2]{#2}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\begin{document}
+\title{Real-parameter cubic exceptional points and an all-spin spectral bound\\
+ for massive scalar fields on Kerr--de Sitter black holes}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+For every fixed rotating subextremal Kerr--de Sitter black hole with simple horizons and every fixed finite scalar mass, we construct prograde quasinormal modes whose damping tends to a limit strictly below half the inner surface gravity. An exact orbit inequality gives the strict comparison. Global complex deformation of the radial equation and a holomorphic angular ground state give the modes. At finite frequency we certify two cubic exceptional points of the neutral Klein--Gordon field, one on Kerr--de Sitter and one on Kerr--Newman--de Sitter. All physical parameters are real. In each case a single separated mode supports a third-order pole, a real cusp of double roots and a cyclic exchange of three branches under complex continuation of mass squared. At the uncharged cubic a separate mode bounds the exterior spectral ratio by $\beta<\datum{cut}{0.263739}$. The spectral estimate concerns the linear exterior problem. Interior transmission and nonlinear inextendibility require further arguments.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Cubic exceptional points and the Kerr--de Sitter spectral gap}%
+         {\small\itshape Cubic exceptional points and the Kerr--de Sitter spectral gap}
+
+\section{Introduction}
+
+How slowly can a massive scalar field decay outside a rotating de Sitter black hole? The question has two different spectral aspects. A single slowly damped mode bounds the spectral gap from above, even if its excitation is small. A multiple pole changes the time dependence of a mode, even if other modes decay more slowly. We study both effects in the same separated boundary problem.
+
+Use time dependence $\ee^{-\ii\omega t}$ and let $\kappa_-$ be the positive magnitude of the inner surface gravity in the same time coordinate. For nonstationary decaying quasinormal modes (QNMs) set
+\begin{equation}\label{gap}
+ \bmde(\omega)=\frac{-\im\omega}{\kappa_-},\qquad
+ \beta=\inf_{\omega}\bmde(\omega).
+\end{equation}
+We take all angular sectors and overtones. Including any further nondecaying modes can only lower this infimum. In particular we need no convention for counting a stationary massless solution. The threshold $1/2$ arises because a transmitted power with real exponent $\bmde$ in a regular transverse coordinate $v$ gives a derivative of size $|v|^{\bmde-1}$. Its square is locally integrable precisely above the threshold for a nonzero singular term. Cauchy-horizon regularity, the interior scattering coefficient and nonlinear stability are distinct issues \cite{HV,FM,HV2}.
+
+Dias, Eperon, Reall and Santos \cite{DERS} proposed the prograde photon-orbit argument for Kerr--de Sitter, including the use of arbitrarily high angular momentum at fixed geometry. Davey, Dias and Sola Gil \cite{DDS} discussed the effect of mass and charge in the eikonal approximation and studied mode competition in Kerr--Newman--de Sitter. In particular one expects a fixed mass to disappear from the leading damping. Theorem~\ref{global} supplies a strict algebraic comparison and proves existence of actual outgoing frequencies with the required limit.
+
+Dyatlov's quantization theorem \cite{Dy} and the equatorial inverse problem of Li \cite{Li} concern slow rotation. For related semiclassical barrier analysis see Bony, Fujii\'e, Ramond and Zerzeri \cite{BFRZ}. Petersen and Vasy \cite{PV,PV2} give a framework for waves and resonances across the subextremal range. Our argument constructs one sequence directly. It keeps the frequency dependence of the angular eigenvalue through the radial quantization step.
+
+At finite frequency, Cavalcante, Richartz and Carneiro da Cunha \cite{CR} studied successive mode exchanges for massive Kerr fields. Nakamoto and Oshita \cite{NO} found exceptional lines of massive scalar modes near the Nariai limit, and Rossi et al.\ \cite{RO} studied Kerr--de Sitter degeneracies and excitation. Destounis \cite{De} analyzed the linear time factor of a merging pair in an Einstein--Maxwell problem. A permutation produced by successive pair encounters alone does not determine local pole order. Theorem~\ref{cubic} resolves that order at two real parameter points by coupling angular regularity to the radial determinant. We use $\ep$ for an order-three zero with one mode line in the specified separated sector. We make no claim of historical priority.
+
+\section{Geometry and separated boundary conditions}\label{geometry}
+Write $h=\Lambda/3>0$, $u=\cos\vartheta$, $\alpha=ha^2$, $X=1+\alpha$, $\rho^2=r^2+a^2u^2$, and define
+\[
+ D=(r^2+a^2)(1-hr^2)-2Mr+Q^2,\qquad
+ B=(1-u^2)(1+\alpha u^2).
+\]
+Here $M>0$ is the metric mass parameter, $\phi$ has period $2\pi$, and we may orient the azimuth so $a>0$. We choose $Q\ge0$ since the field is neutral. Our metric is
+\[
+ g=\frac{-D(\mathrm dt-a(1-u^2)\mathrm d\phi/X)^2+
+ B(a\,\mathrm dt-(r^2+a^2)\mathrm d\phi/X)^2}{\rho^2}
+ +\rho^2\left(\frac{\mathrm dr^2}{D}+\frac{\mathrm du^2}{B}\right).
+\]
+The three positive simple roots are $r_-<r_+<r_c$, in order the inner, event and cosmological horizons. The fourth is their negative sum. At $r_i$ the generator is $\partial_t+\Omega_i\partial_\phi$ with
+\[
+ \Omega_i=\frac{aX}{r_i^2+a^2},\qquad
+ \kappa_i=\frac{|D'(r_i)|}{2(r_i^2+a^2)}.
+\]
+Indeed the radial derivative of its squared norm there is $-D'(r_i)\rho_i^2/(r_i^2+a^2)^2$. Comparison with squared proper radial distance on the side $D>0$ gives the formula.
+
+\subsection{Separation and the five singular points}
+The volume density is $\rho^2/X$. After multiplication by $\rho^2$ the time and azimuthal part of the wave operator is
+\[
+ -D^{-1}\big((r^2+a^2)\partial_t+aX\partial_\phi\big)^2
+ +B^{-1}\big(a(1-u^2)\partial_t+X\partial_\phi\big)^2.
+\]
+Hence $(\Box_g-\mu^2)\Psi=0$ for $\Psi=\ee^{-\ii\omega t+\ii m\phi}R(r)S(u)$, $m\in\mathbb Z$, separates as
+\begin{align}
+ (DR')'+(K^2/D-L-\mu^2r^2)R&=0,& K&=(r^2+a^2)\omega-amX,\label{radial}\\
+ (BS')'+(L-J_u^2/B-\mu^2a^2u^2)S&=0,& J_u&=a\omega(1-u^2)-mX.\label{angular}
+\end{align}
+The separation constant $L$ must satisfy both equations at the same frequency. At a root $r_i$ the radial exponents are $\pm\ii K_i/D'(r_i)$, $K_i=K(r_i)$. At the two exterior ends choose the power
+\begin{equation}\label{powers}
+ d_i^{-\ii K_i/|D'(r_i)|},\qquad d_+=r-r_+,\quad d_c=r_c-r,
+\end{equation}
+times an analytic factor. These are ingoing at the event horizon and outgoing at the cosmological horizon. We call this pair of conditions outgoing. At the four angular roots $\pm1,\pm\ii/\sqrt\alpha$ the exponents are $\pm J_u/B'$ evaluated at the root. At each pole take the regular branch with exponent $|m|/2$, excluding the logarithm when $m=0$.
+
+For either original equation, insertion of a power $y^\nu$ at infinity gives $\nu^2+3\nu+b=0$, where $b=\mu^2/h$. Thus both are generically five-point Fuchsian equations of generalized Heun type. A reduction to four singularities needs justification. Angular parity allows matching at the equator without such a reduction.
+
+\subsection{A chart from the horizon roots}
+For the finite computations measure lengths in units of $r_+$, so that
+\[
+ r_-=x,\quad r_+=1,\quad r_c=c,\quad d=x+1+c,\quad
+ f=\frac{a^2}{a^2+Q^2},\qquad s=\frac{\ii\omega}{\kappa_c}.
+\]
+For $0<x<1<c$ and $0<f\le1$ let $A_0=(d^2+x^2+1+c^2)/2$. Comparing coefficients of $D=-h(r+d)(r-x)(r-1)(r-c)$ gives
+\begin{equation}\label{chart}
+\begin{aligned}
+ a^2&=\frac{2fxcd}{A_0+\sqrt{A_0^2+4fxcd}},&
+ h&=\frac1{A_0+a^2},\\
+ Q^2&=(1-f)hxcd,& 2M&=h(x+1)(x+c)(1+c).
+\end{aligned}
+\end{equation}
+In particular $a^2(A_0+a^2)=fxcd$. The ordered simple roots recover the length ratios locally, and $b$ recovers the mass for $\mu\ge0$. This chart avoids imposing a flat-space spin cutoff.
+
+\begin{lemma}\label{spin}
+One has $a<r_+$ and $0<ha^2<7-4\sqrt3<1$. The upper endpoint is sharp.
+\end{lemma}
+\begin{proof}
+Eliminating $M$ at $r_+$ gives
+\[
+ 0<D'(r_+)=r_+-\frac{a^2+Q^2}{r_+}-hr_+(3r_+^2+a^2).
+\]
+This gives $a<r_+$ and $\alpha<1$. At an interior negative minimum between $r_-$ and $r_+$, eliminate $M$ using $D'=0$. There
+$3hr^4-(1-\alpha)r^2+a^2+Q^2<0$. The quadratic in $r^2$ requires $(1-\alpha)^2>12h(a^2+Q^2)\ge12\alpha$. Taking the smaller root yields the bound. With $f=1$, $x\uparrow1$ and $c\downarrow1$, the roots approach $-3,1,1,1$. Equation~\eqref{chart} gives $a^2\to-3+\sqrt{12}$ and $h\to1/(3+\sqrt{12})$, realizing the supremum in the limit.
+\end{proof}
+
+\section{An all-spin exterior spectral bound}\label{high}
+
+\begin{theorem}\label{global}
+Fix an uncharged Kerr--de Sitter geometry as in Section~\ref{geometry}, with $a>0$, and any fixed $0\le\mu<\infty$. For every sufficiently large positive integer $m$ there is a QNM on the angular ground branch with
+\[
+ \omega_m=m\Omega+z_*+o(1),\qquad
+ -\im\omega_m\longrightarrow\lambda/2,\qquad 0<\lambda<\kappa_- .
+\]
+Here $\Omega,\lambda$ are given by \eqref{orbit} and $z_*$ by \eqref{root}. In particular $\beta<1/2$.
+\end{theorem}
+The assertion is pointwise in the geometry and mass. Azimuthal reversal covers the opposite spin. The uncharged zero-spin case has no positive inner horizon of the type assumed here. The proof occupies the rest of this section.
+
+\subsection{Equatorial orbit and inner surface gravity}
+Let $k$ be the maximum of $(a+\sqrt D)/r^2$ on $[r_+,r_c]$, attained at $p$. At either endpoint the inward square-root gain dominates the smooth variation, so $r_+<p<r_c$ and $k>a/r_+^2$. Define
+\begin{equation}\label{orbit}
+ w=kp^2-a=\sqrt{D(p)},\qquad
+ \Omega=\frac{Xk}{1+ak},\quad J=X-a\Omega>0,\quad
+ \lambda=\frac{w\sqrt{3M/p}}{p^2+a^2+aw}.
+\end{equation}
+In particular $\Omega=Jk$. The leading radial polynomial at equatorial angular energy $J^2$ has a double zero, the circular null orbit condition. Indeed $(kr^2-a)^2-D$ vanishes to order at least two at $p$ and vanishes at zero since $Q=0$. The missing cubic coefficient and the linear coefficient give
+\begin{equation}\label{factor}
+ (kr^2-a)^2-D=(k^2+h)r(r-p)^2(r+2p),\qquad M=(k^2+h)p^3.
+\end{equation}
+This proves uniqueness and nondegeneracy. At $\sqrt{a/k}<r_+$ the identity gives $D<0$, placing this radius above $r_-$. Thus $kr_-^2-a<0$, whereas $kr_i^2-a>0$ at both exterior ends.
+
+The normalization in \eqref{orbit} can also be read off from the null geodesic equations. In the equatorial plane take conserved covector components $p_t=-\Omega$ and $p_\phi=1$. The inverse metric gives, with dots denoting affine derivatives,
+\[
+ r^4\dot r^2=J^2[(kr^2-a)^2-D],\qquad
+ r^2\dot t=J\left(\frac{(r^2+a^2)(kr^2-a)}{D}+a\right).
+\]
+At $p$ the quadratic coefficient on the right of the first equation is $3J^2M/p$. Dividing the linearized radial growth rate by $\dot t(p)$ gives precisely $\lambda$ in coordinate time.
+
+\begin{lemma}\label{ineq}
+The positive rate $\lambda$ in \eqref{orbit} is strictly smaller than $\kappa_-$.
+\end{lemma}
+\begin{proof}
+Set $t=r_-/p\in(0,1)$, $S_0=\sqrt{t(t+2)}$, $g_0=\sqrt{M/p}$ and $K_0=kp/g_0<1$. Evaluation of \eqref{factor} with the inner sign just determined gives
+\[
+ \frac a{pg_0}=K_0t^2+(1-t)S_0,\qquad
+ \frac w{pg_0}=(1-t)H,\quad H=K_0(1+t)-S_0>0 .
+\]
+Differentiate \eqref{factor} in $r$ before substituting $r=pt$. Then
+\[
+ D'(r_-)=-2g_0^2p(1-t)N,\qquad N=2K_0tS_0-2t^2-2t+1,
+ \qquad
+ \frac{\kappa_-}{\lambda}=\frac NH
+ \frac{p^2+a^2+aw}{\sqrt3(t^2p^2+a^2)}.
+\]
+At fixed $t$, $\partial_{K_0}(N/H)=(t-1)/H^2<0$, and at $K_0=1$ the quotient equals $1-t+S_0$. Since $a<r_+<p$ by Lemma~\ref{spin},
+\[
+ (p^2+a^2+aw)(1+t^2)-2(t^2p^2+a^2)
+ =(p^2-a^2)(1-t^2)+aw(1+t^2)>0 .
+\]
+Consequently $\kappa_-/\lambda>2(1-t+S_0)/(\sqrt3(1+t^2))>1$. For the last step use $S_0\ge\sqrt3\,t$. After clearing the denominator the difference is bounded below by $(1-t)(2-\sqrt3+\sqrt3\,t)>0$.
+\end{proof}
+
+\subsection{The angular ground branch}
+Put $\eps=1/m$ and $\omega=m\Omega+z$ for $z$ in a fixed bounded complex disk. In $L^2((-1,1),\mathrm du)$ the scaled eigenvalue $E=\eps^2 L$ belongs to the regular angular problem for
+\[
+ \mathcal A_\eps(z)=-\eps^2\partial_u B\partial_u+
+ \frac{(X-a(\Omega+\eps z)(1-u^2))^2}{B}+\eps^2\mu^2a^2u^2 .
+\]
+\begin{lemma}\label{ang}
+For sufficiently small $\eps$ the ground level at zero continues to a simple holomorphic branch throughout the disk, with uniform expansion
+\begin{equation}\label{exp}
+ E=J^2+\eps(\sqrt C-2aJz+o(1)),\qquad
+ C=2Ja\Omega+(1-\alpha)J^2>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At zero take the Friedrichs realization. The divergent potential controls the integral of $|S|^2$ near either endpoint by a constant times the cutoff width times the form norm squared. Interior compactness gives compact form embedding for fixed $\eps$. The negative power with exponent $-m/2$ is outside $L^2$ even for $m=1$, and the positive power lies in the form domain. By Lemma~\ref{spin}, $0<B\le1$ in the interior, and
+\[
+ \frac{(J+a\Omega u^2)^2}{B}-J^2
+ =\frac{Cu^2+((a\Omega)^2+\alpha J^2)u^4}{B}\ge Cu^2.
+\]
+Thus $A_\eps=(\mathcal A_\eps(0)-J^2)/\eps\ge Cu^2/\eps$ in forms.
+
+Under $u=\sqrt\eps\,v$, the unitary dilation sends $S$ to $\eps^{1/4}S(\sqrt\eps\,v)$. On compact sets the dilated kinetic coefficient tends to one and the potential to $Cv^2$. Cutoffs of the first two eigenfunctions of $-\partial_v^2+Cv^2$ give upper bounds $\sqrt C+o(1)$ and $3\sqrt C+o(1)$ by min--max. Conversely the two normalized low eigenfunctions have uniformly bounded second moments and local $H^1$ norms. Extend by zero for the $L^2$ comparison. Rellich compactness on bounded intervals and the moment bound give a joint strongly convergent subsequence along any sequence with convergent levels. Norms and orthogonality survive. Local weak equations and lower semicontinuity on expanding intervals give oscillator eigenfunctions of finite form norm. Simplicity and ordering force the two limits $\sqrt C,3\sqrt C$.
+
+For complex $z$, after subtracting $J^2$, dividing by $\eps$ and adding $2aJz$, the operator is $A_\eps+R_z$, where
+\[
+ R_z=\frac{-2az(a\Omega-\alpha J)u^2+\eps a^2z^2(1-u^2)}{1+\alpha u^2}.
+\]
+The multiplier is bounded, so the operator domain is unchanged. Weighted Cauchy--Schwarz and the form bound give
+$\|(A_\eps+1)^{-1/2}R_z(A_\eps+1)^{-1/2}\|=O(\eps)$.
+On a circle of small fixed radius about the lowest level of $A_\eps$, the spectral theorem bounds
+$\sup_{\nu\in\operatorname{spec} A_\eps}(\nu+1)/|\nu-\zeta|$
+uniformly in $\eps$ and the contour variable $\zeta$. A Neumann inverse therefore exists on the circle throughout the homotopy from zero to $R_z$. The Riesz projection stays rank one and depends holomorphically on $z$. Taking arbitrarily small fixed radii proves \eqref{exp}.
+\end{proof}
+
+\subsection{Exact deformation from horizon to horizon}
+Use a real coordinate $\xi$ with $\mathrm d\xi/\mathrm dr=1/D$ and $\xi(p)=0$. Multiplying \eqref{radial} by $\eps^2 D$ gives
+\begin{align}
+ \eps^2 R_{\xi\xi}+(V+\eps W_\eps)R&=0,\qquad
+ V=J^2[(kr^2-a)^2-D],\label{xi}\\
+ W_\eps&=2J(kr^2-a)(r^2+a^2)z+\eps(r^2+a^2)^2z^2
+ -D\left(\frac{E-J^2}{\eps}+\eps\mu^2r^2\right).\notag
+\end{align}
+Indeed $(r^2+a^2)\Omega-aX=J(kr^2-a)$. Define a signed square root and coordinate by
+\[
+ S_r=J(r-p)\sqrt{(k^2+h)r(r+2p)},\quad
+ \frac{q^2}{2}=\int_0^\xi S_r\,\mathrm d\xi,\qquad
+ \operatorname{sgn}q=\operatorname{sgn}\xi .
+\]
+Here $S_r^2=V$ by \eqref{factor}. Its $\xi$ derivative at zero is $JD(p)\sqrt{3M/p}>0$. Hence $q$ is analytic and strictly increasing through zero. Elsewhere $q_\xi=S_r/q>0$, and the integral diverges positively at both ends. Thus $q$ covers $\R$. Write $P=\mathrm d\xi/\mathrm dq=q/S_r$. We have
+\[
+ P^2 V=q^2,\qquad P(0)^{-2}=JD(p)\sqrt{3M/p}.
+\]
+Substitution of $R=P^{1/2}U$ in \eqref{xi} gives the exact equation
+\begin{equation}\label{normal}
+ \eps^2 U''+(q^2+\eps P^2W_\eps+\eps^2 L_P)U=0,\qquad
+ L_P=\frac{P''}{2P}-\frac34\left(\frac{P'}{P}\right)^2 ,
+\end{equation}
+with derivatives now in $q$.
+
+\begin{lemma}\label{rotate}
+For a sufficiently small fixed $0<\theta<\pi/4$ the coefficients in \eqref{normal} continue to the rotated line
+\[
+ q=\ee^{\ii\theta}\sqrt\eps\, y,\qquad y\in\R .
+\]
+There $L_P=O(1)$ and $P^2W_\eps=O(1+|q|^2)$ uniformly for bounded $z$. For large $m$, square integrability in $y$ at either end selects precisely the corresponding outgoing line of \eqref{powers}.
+\end{lemma}
+\begin{proof}
+At either horizon $D=|D'_i|d_i+O(d_i^2)$, where $D'_i=D'(r_i)$. The sign of $S_r\,\mathrm dr/\mathrm dd_i$ is negative at both ends. Integration gives
+\[
+ q^2/2=-c_i\log d_i+H_i(d_i),\qquad
+ c_i=\frac{v_i}{|D'_i|},\qquad v_i=J(kr_i^2-a)=|S_r(r_i)|>0,
+\]
+with $H_i$ analytic. Invert $d\mapsto d\exp(-H_i(d)/c_i)$ near zero. The inverse at $E_i=\exp(-q^2/(2c_i))$ has the form $d_i=a_iE_i(1+O(E_i))$ with $a_i>0$. On closed sectors of half-angle $\theta_0<\pi/4$ about the positive and negative real rays,
+$|E_i|\le\exp(-|q|^2\cos(2\theta_0)/(2c_i))$. This gives the two continuations beyond a common finite radius.
+
+On the remaining compact segment, including overlaps with the tails, a finite chain of inverse disks centered on the real axis patches by uniqueness. Shrink the tube to avoid zeros of $P$ and other singularities. A small fixed angle fits the compact part and joins the sectors on both sides. The inverse $r(q)$ and the continued square root of $P$ are then defined on a simply connected neighborhood of the deformation. In the tails $P=q(1+O(E_i))/S_r(r_i)$. Differentiation costs only polynomial factors in the exponentially small errors on narrower sectors. Hence $L_P=-3/(4q^2)+o(|q|^{-2})$ there. Equation~\eqref{exp} and boundedness of $r(q)$ give the other asserted bound.
+
+Put $A_i=r_i^2+a^2$, so $K_i=mv_i+A_i z$. The two exponents differ by a number whose imaginary part grows in magnitude with $m$, hence are nonresonant. Continue the logarithm as $\log d_i=-q^2/(2c_i)+H_i(d_i)/c_i$ through all windings. Up to a nonzero constant and a factor tending to one at each end for fixed $m,z$, the desired radial solution on the ray is
+\[
+ \exp\left(\frac{\ii}{2}\ee^{2\ii\theta}y^2
+ \left(1+\eps A_i z/v_i\right)\right).
+\]
+Its real exponent is at most $-\sin(2\theta)y^2/4$ for small $\eps$. The opposite power grows exponentially, and division by $\sqrt P$ changes only an algebraic factor. Analytic continuation back to the real interval therefore recovers exactly the desired horizon conditions.
+\end{proof}
+
+\subsection{Fredholm reduction and existence of a zero}
+On the rotated line \eqref{normal} becomes the pencil
+\[
+ \mathcal T_\eps(z)=T_\theta-\ee^{2\ii\theta}
+ \big(P^2W_\eps+\eps L_P\big),\qquad
+ T_\theta=-\partial_y^2-\ee^{4\ii\theta}y^2 .
+\]
+Use the form space $\V=\{v\in H^1(\R):yv\in L^2\}$ with squared norm $\|v\|^2+\|v'\|^2+\|yv\|^2$ and its anti-dual $\V^*$. Write $W_0$ for the limit in \eqref{xi} given by \eqref{exp}. Uniformly on the spectral disk,
+\begin{equation}\label{limit}
+ \mathcal T_\eps(z)\to \mathcal T_0(z)
+ =T_\theta-\ee^{2\ii\theta}P(0)^2 W_0(p,z)
+ \quad\text{in }\mathcal L(\V,\V^*).
+\end{equation}
+In fact the multiplier difference divided by $1+y^2$ tends uniformly to zero on compact $y$ intervals. For $|y|>A\ge1$ it is bounded by a constant times $A^{-2}+\eps$ by Lemma~\ref{rotate}. Weighted Cauchy--Schwarz proves \eqref{limit}. Holomorphy in this norm follows from the angular branch and the same bounds on a slightly larger disk.
+
+Let $\delta=-\ii\ee^{2\ii\theta}$, with $\re\delta>0$. Then $T_\theta=-\partial_y^2+\delta^2 y^2$. The real part of its form divided by $\delta$ is
+$\sin(2\theta)(\|v'\|^2+\|yv\|^2)$, which controls $\|v\|^2$ by integration by parts and $\|v\|^2\le2\|v'\|\|yv\|$. Lax--Milgram gives an isomorphism $\V\to\V^*$. The embedding into $L^2$ is compact by local compactness and the moment bound. Constant spectral shifts are therefore Fredholm of index zero.
+
+The Gaussian $g(y)=\exp(-\delta y^2/2)$ satisfies $T_\theta g=\delta g$. Two kernel vectors of $T_\theta-\delta$ have a constant integrable Wronskian, necessarily zero, so the kernel is one-dimensional. The adjoint kernel is spanned by $\bar g$ and the pairing $\int_\R g^2\,\mathrm dy=\sqrt{\pi/\delta}\ne0$ excludes a Jordan chain. Now
+\[
+ W_0(p,z)=2Jw(p^2+a^2+aw)z-D(p)\sqrt C .
+\]
+The term $aw$ comes from the angular translation in \eqref{exp}. The equation $P(0)^2W_0(p,z)=-\ii$ gives
+\begin{equation}\label{root}
+ z_*=\frac{D(p)\sqrt C-\ii/P(0)^2}{2Jw(p^2+a^2+aw)},\qquad
+ -\im z_*=\frac{w\sqrt{3M/p}}{2(p^2+a^2+aw)}=\frac{\lambda}{2}.
+\end{equation}
+
+Choose the original bounded disk large enough to contain $z_*$ in its interior. Split off $g$ in the domain using pairing with $\bar g$, and in the range split off the functional represented by $g$ using evaluation on $\bar g$. At $z_*$ the complementary block of $\mathcal T_0$ is bijective by the kernel and index calculations. It stays invertible on a small closed disk, then uniformly for $\mathcal T_\eps$ by \eqref{limit}. The scalar Schur complements converge uniformly and holomorphically. Both limiting off-diagonal blocks vanish at $z_*$. Thus, up to normalization, the limiting scalar derivative there is
+\[
+ -\ee^{2\ii\theta}P(0)^2\,2Jw(p^2+a^2+aw)\int_\R g^2\,\mathrm dy\ne0 .
+\]
+Rouch\'e's theorem on arbitrarily small fixed circles gives a zero $z_\eps\to z_*$ for all sufficiently large $m$. The corresponding nonzero weak solution is classical by the ODE. Lemma~\ref{rotate} returns an outgoing radial solution at the angular eigenvalue of Lemma~\ref{ang}. By \eqref{root} and Lemma~\ref{ineq} some finite $m$ already gives $0<\bmde<1/2$. Taking the infimum proves Theorem~\ref{global}.\hfill$\square$
+
+Neither a cutoff uniform near coincident horizons nor an estimate for mass growing with $m$ follows. For $Q\ne0$ the constant term in \eqref{factor} changes, so this proof gives no all-parameter charged bound.
+
+\section{Cubic exceptional points at real parameters}\label{epsection}
+
+\begin{theorem}[Two real cubic points]\label{cubic}
+On each of the slices $c=2$, $f=1$ and $c=2$, $f=1/2$, there exists a subextremal geometry and a positive real scalar mass with an axisymmetric angular ground state at $\omega_*=-\ii\gamma$, $\gamma>0$, as in Table~\ref{physical}. In each case the outgoing separated eigenspace on this branch is a line and the separated Green kernel has a pole of exact order three. The real controls $(x,b)$ unfold the zero with rank two. The double-root locus has a cusp, and continuation around a sufficiently small complex circle in $b$ at fixed geometry cycles the three roots. A real smooth compactly supported initial velocity can excite a $t^2\ee^{-\gamma t}$ pole contribution.
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\caption{Physical parameters and damping at the two cubic points. Each entry is rounded from an enclosure. The metric time is that of Section~\ref{geometry}.}\label{physical}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$f$ & $a/M$ & $Q/M$ & $\Lambda M^2$ & $M\mu$ & $M\gamma$ & $\bmde$\\
+\midrule
+$1$ & \datum{Ea}{1.0495349264} & $0$ & \datum{Elam}{0.1374491455} & \datum{Emu}{0.1442456208} & \datum{Egam}{0.0463272978} & \datum{Ebeta}{0.76769513}\\
+$1/2$ & \datum{Ka}{0.7370457239} & \datum{KQ}{0.7370457239} & \datum{Klam}{0.1513119159} & \datum{Kmu}{0.1611287220} & \datum{Kgam}{0.0469608826} & \datum{Kbeta}{0.73289373}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The proof is computer assisted. The variable $s$ is real on the imaginary frequency axis and serves as a complex coordinate for determining multiplicity. For $m=0$ the two equations have real coefficients on the real slice. This allows all three vanishing conditions on the reduced determinant to be imposed over $\R$.
+
+\subsection{Polynomial gauges and determinants}
+Write either equation as $(E_0Y')'+(T/E_0+V_0)Y=0$, with $(E_0,T)=(D,K^2)$ or $(B,-J_u^2)$. Extract $Y=\exp(\int W/E_0)\,v$. The regularized equation is
+\[
+ E_0v''+P_1v'+V_1v=0,\quad
+ P_1=E_0'+2W,\quad V_1=W'+(W^2+T)/E_0+V_0.
+\]
+For the radial gauge put $z=r-1$, $D=zY_0$, $I=\ii K$, $F_0^{\rm g}=2I(1)/D'(1)$ and $W=I-F_0^{\rm g}Y_0$. Then $W(1)=-I(1)$ and $W(c)=I(c)$, giving \eqref{powers}. Also $(W^2+K^2)/D=-F_0^{\rm g}(W+I)/z$ is polynomial. For the angular gauge use
+\[
+ W=-|m|u(1+\alpha u^2)-\ii\sqrt\alpha\,(a\omega-m\alpha)u(1-u^2).
+\]
+At $\pm1$ the residue of $W/B$ is $|m|/2$. Substitution at the four roots shows $B$ divides $W^2-J_u^2$. The angular gauge factor is even, so it preserves parity. Both triples of polynomial coefficients have degrees at most $4,3,2$.
+
+Normalize the analytic endpoint factors $v$ to one at their starting points. Let $F$ be $c-1$ times $v_+v_c'-v_+'v_c$ at $(1+c)/2$. For the solution from $u=1$ let $G$ be $v'(0)$ for even parity and $v(0)$ for odd parity. For the cubics we take even parity. Nonzero gauge factors and endpoint normalizations preserve the zero order of the Wronskian wherever these solutions are analytic in the parameters.
+
+\subsection{Validated transport in a truncated jet algebra}
+We give the error estimates used for $F,G$ and their derivatives. At each spatial center write the local polynomials in a displacement $z$ as
+\[
+ E_0=z^\sigma\sum Y_k z^k,\qquad P_1=\sum P_k z^k,\qquad V_1=\sum V_k z^k,
+\]
+where $\sigma=1$ at a starting root and $0$ at an ordinary center. The dropped constant term at a starting root vanishes identically by factorization, including in the parameter derivatives. With signed step $H$ put $v(z)=\sum v_n(z/H)^n$. Equating coefficients gives, for $n\ge2-\sigma$,
+\begin{equation}\label{rec}
+ \sum_{k=0}^{\min(n,d_0)}H^k
+ \left[(n-k)\big((n-k-1)Y_k+P_{k-1+\sigma}\big)+V_{k-2+\sigma}\right]v_{n-k}=0,
+ \qquad d_0=4-\sigma .
+\end{equation}
+Absent coefficients are zero. At an ordinary center use the incoming value and $H$ times the incoming derivative. At a starting root use $v_0=1$.
+
+The spatial coefficients take values in $\C[\tau]/(\tau^l)$ with
+$\|v\|_\delta=\sum_{j<l}|v[j]|\delta^j$, $\delta=10^{-\datum{weight}{3}}$. Convolution followed by deletion of high terms proves submultiplicativity. We use \datum{bits}{400}-bit Arb ball arithmetic, entering proof data as integers or decimal strings. The finite recurrence through $N$ tests every divisor for a nonzero constant jet term.
+
+\begin{lemma}\label{tails}
+Let $N>d_0$, and use lower and upper bounds over the input balls. Form
+\begin{align*}
+ \ell_0&=|Y_0[0]|_{\rm lo}-\sum_{j>0}|Y_0[j]|_{\rm hi}\delta^j
+           -\sigma\|P_0\|_\delta/N,\\
+ \eta&=\sum_{k=1}^{d_0}\frac{|H|^k}{\ell_0}
+ \left(\|Y_k\|_\delta+\frac{\|P_{k-1+\sigma}\|_\delta}{N}
+                  +\frac{\|V_{k-2+\sigma}\|_\delta}{N^2}\right).
+\end{align*}
+If $\ell_0>0$ and $\eta<1$, put $U=\max_{N-d_0<n\le N}\|v_n\|_\delta$. The step-end errors in value and derivative are bounded in jet norm by
+\[
+ T_0=\frac{d_0 U\eta}{1-\eta},\qquad
+ \frac{T_0}{|H|}\left(N+\frac{d_0}{1-\eta}\right),
+\]
+respectively.
+\end{lemma}
+\begin{proof}
+Divide \eqref{rec} by $n(n-1)$ for $n>N$. The leading divisor becomes $Y_0+\sigma P_0/(n-1)$. The reciprocal series about $Y_0[0]$ bounds its inverse norm by $1/\ell_0$. For positive lags the three scalar multipliers after division are bounded by $1,1/N,1/N^2$. Hence the first block of $d_0$ omitted coefficients is bounded by $U\eta$, even when a lag uses an earlier member of that block. Inductively block $j$ is bounded by $U\eta^j$. This gives convergence beyond the unit step. Sum the geometric bounds, weighting block $j$ by $(N+jd_0)/|H|$ for the derivative.
+\end{proof}
+
+The implementation proposes the remaining distance and multiplies by $3/4$ until $\eta<\datum{eta}{0.76}$, requiring $\ell_0>0$. An error $e$ widens coefficient $j$ by $e/\delta^j$ before the next step, in both components for complex calculations. On the real axisymmetric slice all transported jets are real. Strict bounds persist locally, and the subdivisions are fixed during each jet evaluation. Thus the recurrences differentiate the analytic solution at fixed spatial endpoints. The only varied controls in the cubic computation are $x,b$ at fixed $c,f$.
+
+\subsection{Real inclusion and multiplicity}
+For $H=F$ or $G$ let $H_j$ denote the coefficient of $\tau^j$ in
+\[
+ H(s+\tau,L+L_1\tau+L_2\tau^2,x,b).
+\]
+Solve $\mathcal F=(F_0,F_1,F_2,G_0,G_1,G_2)=0$ for $X_0=(s,L,x,b,L_1,L_2)$.
+In six jet slots, adding $\tau^3$ in any of $L,x,b$ and subtracting the base jet gives $\tau^3$ times the corresponding partial through degree five. If $D_j$ denotes the resulting $L$ partial at order $j$, the $s$ column is
+$(j+1)H_{j+1}-L_1D_j-2L_2D_{j-1}$ by differentiation along the path. The last columns are $D_{j-1},D_{j-2}$ with negative indices zero. In particular $L_2$ is a Taylor coefficient.
+
+Newton refinement supplies a dyadic center $X^0$ only. For radius $r_0$ the code encloses the closed cube and its center by an outward hull $\mathcal B$. It takes the midpoint inverse of the center Jacobian enclosure as a point matrix $C_0$ and checks $\det C_0\ne0$. In the maximum norm with its induced row-sum norm it verifies
+\begin{equation}\label{inc}
+ e_0=\|C_0\mathcal F(X^0)\|_\infty,\qquad
+ q_0=\|I-C_0 D\mathcal F(\mathcal B)\|_\infty,\qquad
+ e_0+q_0r_0<r_0 .
+\end{equation}
+Thus $X\mapsto X-C_0\mathcal F(X)$ contracts the intended cube into itself, proving a unique zero and invertible derivative. For complex rectangles of component radius $r_0$ we use $2q_0r_0$ instead, since the displacement in complex max norm is at most $\sqrt2 r_0$. Interval inputs kept fixed during a solve give the same conclusion pointwise.
+
+For the two cubic inclusions $N=\datum{depth}{640}$ and $r_0=10^{-\datum{cube}{85}}$. The interval enclosures give $e_0<\datum{defect}{7}\cdot10^{-101}$ and $q_0<\datum{contraction}{3}\cdot10^{-78}$ in each case, with outward rounding on the printed balls. Table~\ref{jets} lists rounded values.
+
+\begin{table}[htbp]\centering
+\caption{Coordinates of the enclosed zeros and reduced determinant data. The last three rows use the normalization of the polynomial gauges.}\label{jets}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Kerr--de Sitter & Kerr--Newman--de Sitter\\
+\midrule
+$s_*$ & $\datum{Es}{0.831497117578}$ & $\datum{Ks}{0.781932325521}$\\
+$L_*$ & $\datum{EL}{0.006069950547}$ & $\datum{KL}{0.003903473892}$\\
+$x_*$ & $\datum{Ex}{0.692133992719}$ & $\datum{Kx}{0.737852915195}$\\
+$b_*$ & $\datum{Eb}{0.454134488521}$ & $\datum{Kb}{0.514747266558}$\\
+$L_1$ & $\datum{ELone}{-0.003757667828}$ & $\datum{KLone}{-0.002033136883}$\\
+$L_2$ & $\datum{ELtwo}{-0.002260054016}$ & $\datum{KLtwo}{-0.001300210510}$\\
+\midrule
+$A$ & $\datum{EA}{78.12710212}$ & $\datum{KA}{41.70359336}$\\
+$B_*$ & $\datum{EB}{2.26888388}$ & $\datum{KB}{4.08911690}$\\
+$\mathcal H$ & $\datum{EH}{-1011.3179}$ & $\datum{KH}{-1340.4203}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The enclosures verify $0<x<1<c$, $b>0$, positive $M,\kappa_i$, $0<s<1$ and $1<s\kappa_c/\kappa_+<2$. Thus the radial exponents have nonintegral differences. At $m=0$ and imaginary frequency the angular problem is self-adjoint. Its kinetic form dominates the Legendre form, and its potential is bounded below by $-a^2|\omega|^2>-1$ by the enclosure. The second eigenvalue is therefore greater than one by min--max, whereas $L_*<1$. This identifies the simple ground state.
+
+The verified $G_L\ne0$ gives a holomorphic $L(s,x,b)$, real on the real slice. Put $\widehat F=F(s,L(s,x,b),x,b)$. The three angular equations identify the Taylor data through second order. The first three reduced radial coefficients vanish. Correcting for the missing angular cubic coefficient gives
+\[
+ A=[(\Delta s)^3]\widehat F=F_3-(F_L/G_L)G_3,\qquad
+ B_*=\widehat F_b=F_b-(F_L/G_L)G_b .
+\]
+Both enclosures exclude zero, proving exact order three. Here $\Delta s=s-s_*$. The tested minor is
+\[
+ \mathcal H=\det\frac{\partial(F_0,F_1,G_0,G_1)}{\partial(L,L_1,x,b)}.
+\]
+Eliminating $L,L_1$ with the angular rows divides this determinant by $G_L^2$ up to sign. Thus $(\widehat F,\widehat F_s)$ has rank two in $(x,b)$.
+
+\subsection{Real cusp and certified double roots}
+By the Weierstrass preparation theorem and translation, $\widehat F$ is a nonvanishing analytic unit times
+\[
+ v^3+P_c v+Q_c .
+\]
+Here $v$ is $\Delta s$ shifted by a function of the controls vanishing at the center. The coefficients are real for real controls by uniqueness. Multiplication by the unit induces an invertible triangular change on the two control differentials of the value and first derivative at the triple root. Depression leaves the first differentials of the constant and linear coefficients unchanged. Hence $(P_c,Q_c)$ are local real coordinates. Solving for a repeated root $v=t$ gives the cusp $(-3t^2,2t^3)$, with a double zero whenever $t\ne0$.
+
+For a separate test, fix $s$ at dyadic approximations to a refined center shifted by
+$j/\datum{denom}{1024}$, $j\in\{\pm1,\pm2,\pm4,\pm8\}$. These are nominal shifts from the numerical center. Apply \eqref{inc} to $(F_0,F_1,G_0,G_1)$ in $(L,x,b,L_1)$ with $L_2=0$, $N=\datum{armdepth}{240}$ and radius $10^{-\datum{armradius}{27}}$. At all \datum{arms}{16} points the enclosures give $G_L\ne0$ and $j(F_2-F_LG_2/G_L)>0$. The control boxes are disjoint within each slice. Thus each sample is of exact order two.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/cusp.pdf}
+\caption{Double roots and the complex continuation model. The two left panels show the real slices in coordinates $X_c=10^6(x_*-x)$ and $Y_c=10^6[b-b_*-d_b(x-x_*)]$, with the numerical tangent $d_b$ from Section~\ref{checks}. The diamond marks the cubic. Insets enlarge the nearest samples sixfold horizontally and sixteenfold vertically. Lines guide the eye. On the right each moving disk contains one simple zero in the scaled $u$ plane of \eqref{loop}. Arrows show one positive circuit of the complex control.}\label{cuspfig}
+\end{figure}
+
+At fixed $x=x_*$ write $\Delta b=b-b_*$. One has $P_c=O(\Delta b)$ and $Q_c=(B_*/A)\Delta b+O(\Delta b^2)$. Consequently
+\[
+ -4P_c^3-27Q_c^2=-27(B_*/A)^2\Delta b^2+O(\Delta b^3)<0
+\]
+for either sign of a sufficiently small nonzero real displacement. Both signs produce one real $s$ and a conjugate pair. More generally, scaling $\Delta s$ by a cube root of $\Delta b$ and applying the implicit function theorem at the three simple scaled roots gives
+\[
+ \omega_j-\omega_*=-\ii\kappa_c(-B_*\Delta b/A)^{1/3}\ee^{2\pi\ii j/3}
+ + O(|\Delta b|^{2/3}),\qquad j=0,1,2 .
+\] The region with three real roots opens along the cusp tangent. On a local real loop avoiding the discriminant, real ordering or the signs of imaginary parts label the roots continuously, excluding a three-cycle.
+
+\subsection{A uniform complex loop}
+Fix the exact enclosed geometry. With a complex auxiliary variable $z$, scaled frequency $u$ and $|\zeta|=1$, put
+\begin{equation}\label{loop}
+ s=s_*+zu,\qquad b=b_*+(A/B_*)z^3\zeta,\qquad |u|\le2 .
+\end{equation}
+Since $h$ is fixed, this continues mass squared. Take $\rho_0=10^{-\datum{rho}{5}}$, $d_L=10^{-\datum{dl}{4}}$. On $|z|\le\rho_0$ the proof uses rectangles of component radii $2\rho_0,|A/B_*|\rho_0^3,d_L$ in $s,b,L$. The bounds in \texttt{certify.log} imply, for both slices,
+\[
+ |G(L_*)|<\datum{Gmax}{7}\cdot10^{-6},\qquad
+ \sup|1-G_L|<\datum{GLmax}{0.005},\qquad \sup|F|<\datum{Fmax}{0.028}.
+\]
+Thus $L\mapsto L-G$ preserves and contracts the disk $|L-L_*|\le d_L$. Uniqueness and strictness give a holomorphic angular solution on a neighborhood of the required domain.
+
+In \eqref{loop} the coefficient of $z^3$ in $\widehat F$ is $A(u^3+\zeta)$ and all lower coefficients vanish at the exact center. If $M_F$ bounds $|F|$ on the tested rectangles, Cauchy's estimate at $z=r_0' =10^{-\datum{loopscale}{24}}$ gives
+\[
+ \big|\widehat F-A(r_0')^3(u^3+\zeta)\big|
+ \le M_F\frac{(r_0'/\rho_0)^4}{1-r_0'/\rho_0}
+ <\datum{rem}{7}\cdot10^{-8}|A|(r_0')^3 .
+\]
+On each circle of radius $1/4$ about a root of $u^3=-\zeta$, the model modulus is at least $(\sqrt3-1/4)^2/4>1/4$, and on $|u|=2$ it is at least seven. Rouch\'e gives one simple zero in each small disk and three in total. The disks are disjoint through a full positive turn of $\zeta$, forcing a three-cycle. The respective radii in $b$ are approximately $\datum{Erad}{3.44342}\cdot10^{-71}$ and $\datum{Krad}{1.01987}\cdot10^{-71}$. The rounded entries of Table~\ref{jets} lack the precision to center these loops.
+
+\subsection{Pole order and real excitation}
+Each radial boundary condition selects one line. When the Wronskian vanishes the two lines coincide. Before gauge extraction, the radial Green kernel for \eqref{radial} is proportional to
+\[
+ \frac{R_+(r_<)R_c(r_>)}{D(R_+R_c'-R_+'R_c)},\qquad
+ r_<=\min(r,r'),\quad r_>=\max(r,r').
+\]
+The denominator is constant in the matching radius and differs from the reduced determinant by a nonzero analytic factor. The numerator is not identically zero at the root. The angular projection is analytic with nonzero rank-one value there. Since $s$ is affine in $\omega$ at fixed geometry, the separated pole has exact order three.
+
+Inverting with $\ee^{-\ii\omega t}$ differentiates the exponential twice in the leading residue, producing a nonzero multiple of $t^2\ee^{-\gamma t}$. To see that real data can couple to it, set the initial displacement to zero and take axisymmetric initial velocity. The transformed source after multiplication by $\rho^2$ has velocity weight, up to sign,
+\[
+ -\rho^2 g^{tt}=(r^2+a^2)^2/D-a^2(1-u^2)^2/B .
+\]
+It is nonzero on an open set near the event horizon. The two radial factors and the ground state at $\omega_*$ can be chosen real up to constant factors. Localize a smooth real velocity of one sign in an interior patch where their source product and the weight are nonzero and of constant sign. Its leading pairing is nonzero. This proves Theorem~\ref{cubic} for the separated contribution, without asserting a multiplicity count across other sectors or dominance in late-time data.\hfill$\square$
+
+\section{Finite modes and independent checks}\label{checks}
+
+\subsection{Simple witnesses on the uncharged family}
+For $f=1$ the complex inclusion \eqref{inc} applied to $(F,G)$ in $(s,L)$ gives \datum{simple}{72} simple witnesses at \datum{nodes}{13} distinct parameter triples $(x,c,b)$. At every root $G_L\ne0$, so invertibility of the joint derivative implies a simple reduced zero. For the seed index $\ell$ we impose parity $(-1)^{\ell-|m|}$. The labels dS, PS and NE indicate suggested cosmological, photon-sphere and near-horizon families. Only $m$, parity and the individual eigenpairs are certified here. Interpolation does not exclude exchanges between nodes.
+
+The fixed survey contains \datum{fixed}{17} roots. It includes \datum{nE}{4} at the exact uncharged cubic E, \datum{nD}{8} at D with $(x,c,b)=(\datum{Dx}{0.3},6,\datum{Db}{0.7})$, and \datum{nN}{5} at N with $(x,c,b)=(\datum{Nx}{0.95},3,\datum{Nb}{0.7})$. Another \datum{tracks}{55} roots sample changes of mass and horizon ratios. Inclusions use component radii $10^{-\datum{small}{26}}$ or $10^{-\datum{deep}{40}}$ with all simple-root contraction bounds below $\datum{simpleq}{0.00375}$. Disjoint frequency enclosures distinguish the roots at each input. Table~\ref{sample} and Figure~\ref{modesfig} illustrate how different the mode ratios can be.
+
+\begin{table}[htbp]\centering
+\caption{Selected simple modes. The sign of $\re\omega$ distinguishes a counter-rotating sample at D from a reflected partner. The frequency and ratio columns are rounded.}\label{sample}
+\small
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+Input & Seed family & $m$ & $\re(M\omega)$ & $-\im(M\omega)$ & $\bmde$\\
+\midrule
+E & dS & $0$ & \datum{aR}{0.00000000} & \datum{aI}{0.01971156} & \datum{aB}{0.32664252}\\
+E & PS & $1$ & \datum{bR}{0.36407088} & \datum{bI}{0.01643670} & \datum{bB}{0.27237458}\\
+E & PS & $2$ & \datum{cR}{0.70747062} & \datum{cI}{0.01591553} & \datum{cB}{0.26373811}\\
+\addlinespace
+D & dS & $0$ & \datum{dR}{0.00000000} & \datum{dI}{0.02117410} & \datum{dB}{0.03818302}\\
+D & PS & $-1$ & \datum{eR}{0.19910993} & \datum{eI}{0.08717280} & \datum{eB}{0.15719772}\\
+D & PS & $1$ & \datum{fR}{0.39170456} & \datum{fI}{0.07177344} & \datum{fB}{0.12942823}\\
+\addlinespace
+N & NE & $0$ & \datum{gR}{0.00000000} & \datum{gI}{0.00846151} & \datum{gB}{1.03228698}\\
+N & NE & $1$ & \datum{hR}{0.43844641} & \datum{hI}{0.00423252} & \datum{hB}{0.51635809}\\
+N & NE & $2$ & \datum{iR}{0.86850671} & \datum{iI}{0.00381195} & \datum{iB}{0.46504959}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}
+At the uncharged cubic, $\beta<\datum{cut}{0.263739}$.
+\end{proposition}
+\begin{proof}
+The $m=2$ solve uses the full $x,b$ enclosure of Theorem~\ref{cubic}. For this root the upper endpoint of $\re s\,\kappa_c/\kappa_-$ is strictly below the stated cutoff. Equation~\eqref{gap} gives the claim. The cubic ratio in Table~\ref{physical} exceeds one half.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/ratios.pdf}
+\caption{Individual damping ratios on uncharged backgrounds. The dashed line marks $1/2$. Left, the cubic and the four simple witnesses at E. Middle and right, samples through D and N with $b$ fixed at its common value there. Connecting segments indicate the seed tracks. Numbers beside family labels give $m$. Each point gives an upper bound on the infimum at its own parameters.}\label{modesfig}
+\end{figure}
+
+\subsection{Shooting without the polynomial gauges}
+Two diagnostics test the differential equations independently of the certificate routines. First, an inward DOP853 integration from Frobenius data for the original equations gives absolute normalized residuals below $2\cdot10^{-\datum{shootEP}{14}}$ for the cubics and $2\cdot10^{-\datum{shootAll}{12}}$ for all simple samples. These are floating-point diagnostics.
+
+Second, an independent Taylor solver reconstructs the quartic and its surface gravities. In an inward spatial coordinate it propagates the field $Y$ and flux $Z$ by
+\[
+ E_0Y'=Z,\qquad E_0Z'=-(T+E_0 V_0)Y .
+\]
+It retains the full indicial power, starting the two series with $(1,E_0'(0)\nu)$ for exponent $\nu$, and reverses the right flux at matching. It computes $L(s)$ recursively from the vanishing polar flux at the equator. Thus all derivatives of the raw determinant $W=D(R_+R_c'-R_+'R_c)$ are total derivatives along the angular branch. The calculations use rounded midpoints at \datum{dpsA}{60}, \datum{dpsB}{68} and \datum{dpsC}{80} decimal digits with respective orders \datum{ordA}{222}, \datum{ordB}{241} and \datum{ordC}{285}. At the highest precision the moduli of $W,W_\omega,W_{\omega\omega}$ are all below $8\cdot10^{-\datum{rawerr}{75}}$ in $r_+=1$ units. The third derivatives are approximately $-\datum{Ethird}{353320.152085}\,\ii$ and $-\datum{Kthird}{148607.077493}\,\ii$. Normalizations change these derivatives, whereas the invariant ratios $B_*/A$ agree with the interval calculation to the displayed precision, $\datum{Eratio}{0.0290409322}$ and $\datum{Kratio}{0.0980519080}$.
+
+To cross the real cusp put $d_b=-W_x/W_b$ and $T_b=6(W_{sx}+d_bW_{sb})/W_{sss}$, evaluated after angular elimination. The numerical slopes $d_b$ are $\datum{Eslope}{-14.513142}$ and $\datum{Kslope}{-7.777014}$, respectively. Take $\Delta x=-10^{-\datum{cross}{7}}$. On the tangent $\Delta b=d_b\Delta x$ the leading equation is $(\Delta s)^3+T_b\Delta x\,\Delta s=0$. Adding $(A/B_*)(-T_b\Delta x)^{3/2}$ to $\Delta b$ shifts the scaled polynomial from $v^3-v$ to $v^3-v+1$. The numerical roots in Table~\ref{crossing} exhibit the predicted change.
+
+\begin{table}[htbp]\centering
+\caption{Independent numerical crossing at fixed displaced geometry on each slice. Real $s$ corresponds to purely imaginary physical frequency. These rounded values are diagnostics.}\label{crossing}
+\small
+\begin{tabular}{@{}clrl@{}}
+\toprule
+$f$ & Location & $10^6\Delta b$ & Computed $s$\\
+\midrule
+$1$ & Inside & \datum{Ein}{1.45131420} & $\datum{Eu}{0.830737921},\ \datum{Ev}{0.831497736},\ \datum{Ew}{0.832254615}$\\
+ & Outside & \datum{Eout}{1.46633138} & $\datum{Er}{0.830489470},\ \datum{Ep}{0.832000393}\pm\datum{Ei}{0.000424120}\,\ii$\\
+\addlinespace
+$1/2$ & Inside & \datum{Kin}{0.77770140} & $\datum{Ku}{0.781042355},\ \datum{Kv}{0.781932765},\ \datum{Kw}{0.782819077}$\\
+ & Outside & \datum{Kout}{0.78485131} & $\datum{Kr}{0.780751284},\ \datum{Kp}{0.782521438}\pm\datum{Ki}{0.000496840}\,\ii$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed cubic geometry the numerical tests with $\Delta b=\pm10^{-\datum{massstep}{12}}$ each find only one real root. A separate continuation with \datum{perturn}{12} steps per turn at $|\Delta b|=10^{-\datum{loopstep}{12}}$ visits distinct roots after one and two circuits. After three, both closure errors in $s$ are below $3\cdot10^{-\datum{closure}{53}}$. This larger loop provides an independent numerical check of the permutation. The independent flux solve also recovers the $m=2$ ratio at E to all digits shown in Table~\ref{sample}. The uniform proof concerns the smaller circles of Section~\ref{epsection}.
+
+\subsection{Computational remarks and open problems}
+The symbolic identities, interval proofs, and independent shooting
+checks are implemented using exact algebra and outward-rounded Arb
+ball arithmetic, with the full code and numerical tables provided in
+the supplementary material. Input controls are grouped by exact
+rational value and certified enclosures are tested for pairwise
+disjointness after convergence, ensuring that distinct roots are not
+double-counted.
+
+The strict inequality leaves open which mode realizes the gap. It also leaves open the interior transmission of these particular solutions and generic loss of local finite energy for initial data. Extending the argument to nonlinear strong cosmic censorship or to all charged geometries requires additional analysis. At the cubic points the size of the quadratic residue for a prescribed physical perturbation remains to be determined. The local real discriminant excludes a real three-cycle here, while global continuation through other parts of parameter space is a separate problem.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{HV} P.~Hintz and A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, \arxiv{1512.08004}.
+\bibitem{FM} F.~S.~Miguel, Interior quasinormal modes and strong cosmic censorship, \arxiv{2012.10455}.
+\bibitem{HV2} P.~Hintz and A.~Vasy, The global non-linear stability of the Kerr--de Sitter family of black holes, \arxiv{1606.04014}.
+\bibitem{DERS} O.~J.~C.~Dias, F.~C.~Eperon, H.~S.~Reall and J.~E.~Santos, Strong cosmic censorship in de Sitter space, \arxiv{1801.09694}.
+\bibitem{DDS} A.~Davey, O.~J.~C.~Dias and D.~Sola Gil, Strong cosmic censorship in Kerr--Newman--de Sitter, \arxiv{2404.03724}.
+\bibitem{Dy} S.~Dyatlov, Asymptotic distribution of quasi-normal modes for Kerr--de Sitter black holes, \arxiv{1101.1260}.
+\bibitem{Li} R.~Li, Quantitative local recovery of Kerr--de Sitter parameters from high-frequency equatorial quasinormal modes, \arxiv{2602.15764}.
+\bibitem{BFRZ} J.-F.~Bony, S.~Fujii\'e, T.~Ramond and M.~Zerzeri, Barrier-top resonances for non globally analytic potentials, \arxiv{1610.06384}.
+\bibitem{PV} O.~Petersen and A.~Vasy, Wave equations in the Kerr--de Sitter spacetime. The full subextremal range, \arxiv{2112.01355}.
+\bibitem{PV2} O.~Petersen and A.~Vasy, Stationarity and Fredholm theory in subextremal Kerr--de Sitter spacetimes, \arxiv{2306.09213}.
+\bibitem{CR} J.~P.~Cavalcante, M.~Richartz and B.~Carneiro da Cunha, Ergodic hysteresis of the Kerr black hole spectrum, \arxiv{2511.16640}.
+\bibitem{NO} N.~Nakamoto and N.~Oshita, Exceptional lines and excitation of (nearly) double-pole quasinormal modes. A semi-analytic study in the Nariai black hole, \arxiv{2601.00704}.
+\bibitem{RO} D.~Rossi, N.~Oshita, L.~Gualtieri and E.~Berti, Excitation factors and exceptional points of Kerr--de Sitter quasinormal modes, \arxiv{2609.03009}.
+\bibitem{De} K.~Destounis, Black-hole ringdown at an exceptional point, \arxiv{2611.10661}.
+\end{thebibliography}
+\end{document}

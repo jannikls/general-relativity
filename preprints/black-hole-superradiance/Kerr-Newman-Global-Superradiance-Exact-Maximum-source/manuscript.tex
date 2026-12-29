@@ -1,0 +1,1680 @@
+\PassOptionsToClass{showkeys}{revtex4-2}
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\microtypesetup{stretch=45,shrink=40,step=5}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\setlength{\tabcolsep}{8pt}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={The exact maximum of neutral massive scalar superradiant growth on subextremal Kerr-Newman}}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\gc}{g_{\rm c}}
+\newcommand{\glo}{g_{\rm lo}}
+\newcommand{\ghi}{g_{\rm hi}}
+\newcommand{\rd}{r_{\rm d}}
+\newcommand{\wc}{w_{\rm c}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\emergencystretch=2em
+\makeatletter
+\renewcommand{\frontmatter@keys@format}{%
+  \smallskip\footnotesize\parindent\z@\centering}
+\makeatother
+\begin{document}
+\title{The exact maximum of neutral massive scalar\texorpdfstring{\\}{ }superradiant growth on subextremal Kerr--Newman}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+We determine the maximum amplitude growth of a neutral massive scalar mode over the four-dimensional subextremal Kerr--Newman family, allowing arbitrary positive field mass and all angular and radial modes. A unique Kerr dipole attains the maximum, up to scale and reflection. In inverse black hole mass units the rate is approximately $1.7244040009\times10^{-7}$. We give a computer-assisted proof. A rotated radial estimate, paired exponential weights and a current comparison reduce the unbounded spectrum to two angular sectors. Validated radial transport, including an estimate uniform at zero binding, confines every competitor to one analytic frequency branch. Its growth decreases with charge squared at fixed horizon gap. A separate spin--mass concavity estimate isolates the maximum on the Kerr face. The full three-variable Hessian is indefinite at an interior point of the resulting neighborhood.
+\end{abstract}
+\keywords{Kerr--Newman spacetime, superradiance, Klein--Gordon equation, unstable modes, interval arithmetic}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Neutral massive scalar growth on Kerr--Newman}%
+         {\small\itshape Neutral massive scalar growth on Kerr--Newman}
+\section{The sharp growth rate}\label{intro}
+
+Which black hole and which scalar mass give the fastest growth? Even for a neutral field, a small hole charge can increase growth at fixed spin. The maximum over spins has a different behavior.
+
+Let $M>0$ denote the black hole mass, $a$ the angular momentum per unit mass and $Q$ the charge. We use geometric units. A mode is a nonzero solution
+\[
+ (\Box_g-\mu^2)\psi=0,\qquad
+ \psi=e^{\ii m\phi-\ii\omega t}Z(\cos\theta)R(r),\qquad m\in\mathbb Z,
+\]
+with smooth angular data on the sphere, future ingoing data at the outer horizon and exponential recession at spatial infinity. We optimize the exponent of the field amplitude. A quadratic quantity formed with the complex conjugate has twice that exponent.
+
+\begin{theorem}[Exact maximum and equality case]\label{main}
+For the neutral test field, $q=0$, one has
+\begin{equation}\label{equality}
+ \sup_{\substack{a^2+Q^2<M^2,\ \mu>0\\ \ell\ge |m|,\ \mathrm{all\ radial\ modes}}}
+ M\Im\omega=\gamma_\star
+ =\left.M\Im\omega^\star_{110}\right|_{Q=0}.
+\end{equation}
+The stationary height of Proposition~\ref{heightprop} satisfies
+\begin{equation}\label{height}
+\begin{aligned}
+ 10^7\gamma_\star &> 1.72440400090661477061063485269570695,\\
+ 10^7\gamma_\star &< 1.72440400090661477061063485269570696.
+\end{aligned}
+\end{equation}
+For $a,\Re\omega>0$ the unique maximizing dimensionless controls are
+\[
+ (a_\star/M,Q_\star/M,M\mu_\star)\simeq
+ (0.99663113731224187349,0,0.44890483646644690896).
+\]
+There is one maximizing mode with $\ell=m=1$, up to normalization. Its frequency is simple. The symmetries are $Q\mapsto-Q$, $(a,m)\mapsto(-a,-m)$ and $(m,\omega)\mapsto(-m,-\bar\omega)$.
+\end{theorem}
+
+Only growing solutions need be tested once one positive rate is established. The notation $110$ names the dipole selected by the local frequency enclosure. The final index is conventional. The proof includes all overtones through necessary conditions on a pair of boundary lines and requires no global numbering of complex frequencies. The theorem concerns separated solutions of the linear neutral equation. It leaves out electrically charged fields, backreaction, transient amplification and the extremal boundary problem.
+
+\subsection{Comparison with the literature}
+Detweiler~\cite{Det} analyzed the small mass limit on Kerr. The continued fraction approach to black hole frequencies goes back to Leaver~\cite{Leaver}. Dolan~\cite{D07} found a dipole peak near $1.5\times10^{-7}$ at $a/M=0.99$ and $M\mu\simeq0.42$. His time evolution study~\cite{D13} discusses the frequency-domain maximum near $1.72\times10^{-7}$. See Brito, Cardoso and Pani~\cite{BCP} for the wider context. Shlapentokh-Rothman~\cite{SR} proved the existence of exponentially growing finite-energy solutions for open families of masses on rotating subextremal Kerr. Optimizing over the whole family raises a separate upper-bound problem.
+
+Furuhashi and Nambu~\cite{FN} studied massive scalar instability on Kerr--Newman. Huang, Liu, Zhai and Li~\cite[Sec.~V A]{HL} report the neutral maximum at approximately $(0.997,0,0.45)$ in our controls and describe nonmonotone peak growth with hole charge at fixed spin. Their larger rate for a charged scalar lies outside \eqref{equality}. Baybay and Grosvenor~\cite{BG} study instability regions using a polynomial resonance condition. Here we retain the regular angular eigenvalue and both radial boundary conditions throughout. The contribution is a uniform comparison with the predicted neutral peak and a proof of its equality case.
+
+\subsection{How the comparison works}
+Except when restoring units, we now write $a,Q,r,\mu,\omega$ for $a/M,Q/M,r/M,M\mu,M\omega$. Set
+\[
+ c=Q^2,\quad b=\sqrt{1-a^2-c},\quad p=1+b,\quad p_-=1-b,\quad
+ \omega=\sigma+\ii\gamma.
+\]
+Thus $b$ is half the horizon separation. The threshold for a competitor and two lower comparison levels are
+\begin{equation}\label{threshold}
+ g_0=1.72\,10^{-7},\quad
+ \glo=1.72440400089\,10^{-7},\quad
+ \gc=1.72440400090\,10^{-7}.
+\end{equation}
+Our trial lies strictly above $\gc$. This margin allows the radial estimates to overlap. A punctured neighborhood of the maximizer necessarily contains competing modes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/global_kn_reduction.pdf}
+\caption{Reduction of the comparison at $\gc$. Counts refer to the indicated partitions. The final boxes overlap. A disk entry retains the possible equality case.}
+\label{fig:global}
+\end{figure}
+
+Sections~\ref{separation}--\ref{paired} control all angular indices, including an infinite tail, without restricting the charge beyond subextremality. Sections~\ref{flux}--\ref{firstpass} exclude all but the dipole and remove both arbitrarily long throats and small binding from contention. Sections~\ref{transfer}--\ref{analytic} connect every remaining possibility to a simple analytic root. Sections~\ref{surface} and \ref{optimization} optimize it and prove Theorem~\ref{main}. Section~\ref{arithmetic} specifies the finite verification and its arithmetic assumptions.
+
+The last comparison uses a path that need not stay in any surviving radial box. The root exists on a larger product in $(b,\mu,c)$. At constant $b,\mu$ one can move to $c=0$ within that product. Only then do we need to optimize in two variables. This distinction between coverage of competitors and existence of a comparison path is essential.
+
+\section{Separation and currents}\label{separation}
+\subsection{The exterior operator}
+Use $z=\cos\theta$, $X_\theta=1-z^2$ and set
+\[
+ A=r^2+a^2,\quad \Sigma=A-a^2X_\theta,\quad
+ \rho=r-p,\quad l_r=\rho+2b,\quad \Delta=\rho l_r=A-2r+c.
+\]
+In Boyer--Lindquist coordinates the metric is
+\begin{equation}\label{metric}
+ \dd s^2=-\frac{\Delta}{\Sigma}(\dd t-a X_\theta\dd\phi)^2
+ +\frac{\Sigma}{\Delta}\dd r^2+\frac{\Sigma}{X_\theta}\dd z^2
+ +\frac{X_\theta}{\Sigma}(a\dd t-A\dd\phi)^2 .
+\end{equation}
+The determinant in these coordinates is $-\Sigma^2$. No electromagnetic potential enters the neutral equation. Inverting the two Killing directions gives
+\[
+ \Sigma\Box_g=\partial_r\Delta\partial_r+
+ \partial_z X_\theta\partial_z
+ -\Delta^{-1}(A\partial_t+a\partial_\phi)^2
+ +X_\theta^{-1}(aX_\theta\partial_t+\partial_\phi)^2 .
+\]
+Thus with $K=A\omega-am$ and
+$\cM=\mu^2r^2+\lambda+a^2\omega^2-2am\omega$, the spheroidal and spin-zero Teukolsky equations are
+\begin{align}
+ (T_m+\epsilon z^2)Z&=\lambda Z,\qquad
+ T_m=-\partial_z X_\theta\partial_z+m^2/X_\theta,\quad
+ \epsilon=a^2(\mu^2-\omega^2),\label{angular}\\
+ (\Delta R_r)_r&=(\cM-K^2/\Delta)R .\label{teuk}
+\end{align}
+Smoothness selects the regular pole solutions of \eqref{angular}, including the bounded solution for $m=0$. Equation~\eqref{teuk} has the confluent Heun singularities at the two horizons and infinity. We derive the recurrence in Section~\ref{fraction}.
+
+At the future horizon, changes $\dd t\mapsto\dd t+A\dd r/\Delta$ and $\dd\phi\mapsto\dd\phi+a\dd r/\Delta$ define regular ingoing coordinates. In the original phase convention the radial solution is a regular factor times $\exp(-\ii\int K\dd r/\Delta)$. Its power is $\beta=-\ii K(p)/(2b)$, with $\Re\beta=A(p)\gamma/(2b)>0$. The indicial roots are $\pm\beta$ and the regular recursion at the ingoing root has no vanishing divisor.
+
+At infinity let $k=\sqrt{\mu^2-\omega^2}$ with $\Re k>0$ and $h_\infty=k-\omega^2/k$. Matching constant and inverse radius terms gives the recessive asymptotic
+\begin{equation}\label{recess}
+ R=e^{-kr}r^{-1-h_\infty}(1+O(r^{-1})).
+\end{equation}
+In particular $\Delta\bar R R_r$ vanishes at both ends. Integrals with the pole weight $|R|^2/\Delta$ converge for each $b>0$. No uniform lower bound on $b$ enters this argument.
+
+\begin{lemma}[Recession in the right half-plane]\label{volterra}
+After removal of $e^{-kr}(r-p_-)^{-1-h_\infty}$ the recessive line has a bounded representative for $\Re r>1$ and $|r|$ large, with derivative $O(|r|^{-2})$. When $\sigma,\gamma>0$ it also decays exponentially before removal on $r=p+\ii X$, $X\to+\infty$.
+\end{lemma}
+\begin{proof}
+For the remaining factor $f$ the equation has the form
+$f''-2kf'=a_1 f'+a_2 f$, with $a_j=O(|r|^{-j})$, by direct expansion of \eqref{teuk}. For $u=f'$ use
+\[
+ f(r)=1-\int_0^\infty u(r+t)\dd t,\qquad
+ u(r)=-\int_0^\infty e^{-2kt}(a_1u+a_2 f)(r+t)\dd t .
+\]
+On $|r|>R_0$, $\Re r>1$, horizontal integration preserves the domain. The first map costs at most $\pi/(2|r|)$ times $\sup |r|^2|u|$, since $|r+t|^2\ge |r|^2+t^2$. Substitution in the second gives Lipschitz constant $O(R_0^{-1})/(2\Re k)$ in that norm. Holomorphic iteration therefore gives the stated solution. Reduction of order using $\int\dd r/(\Delta R^2)$ gives a growing exponential on the real axis. Finally $\arg k\in(-\pi/2,0)$ in the indicated quadrant, which proves the assertion on the vertical ray.
+\end{proof}
+
+\subsection{The frequency selected by the current}
+Normalize $\|Z\|_{L^2(-1,1)}=1$, write $\nu=\langle z^2\rangle$, $s_A=1-\nu$ and $\Lambda_A=\langle T_m\rangle$. Integration by parts gives
+\begin{equation}\label{amean}
+ \lambda=\Lambda_A+\epsilon\nu,\qquad
+ \Lambda_A\ge\max\{|m|(|m|+1),m^2/s_A\}.
+\end{equation}
+The second estimate uses the spherical spectrum and Jensen's inequality. Define
+\[
+ H_A=r^2+a^2\nu,\quad \cD=A^2-a^2s_A\Delta,\quad
+ W=\cD/\Delta,\qquad f_A=am(2r-c)/\cD .
+\]
+For two trial frequencies define the symmetric expression
+\[
+ \cB(u,v)=\Lambda_A+\mu^2 H_A-am(u+v)+a^2s_Auv
+ -\frac{(Au-am)(Av-am)}{\Delta}.
+\]
+It is affine in each argument. The coefficient on the right of \eqref{teuk} is $\cB(\omega,\omega)$. Completing the square gives
+\begin{align*}
+ \cB(u,u)&=\cB(f_A,f_A)-W(u-f_A)^2,\\
+ \cB(f_A,f_A)&=\mu^2 H_A+\Lambda_A-m^2/s_A+
+                 H_A^2m^2/(s_A\cD)>0 .
+\end{align*}
+With $J=\Im(\Delta\bar R R_r)$ and $P=\Re(\Delta\bar R R_r)$ the two identities are
+\begin{align}
+ J_r&=2\gamma W(f_A-\sigma)|R|^2,\label{current}\\
+ P_r&=\Delta |R_r|^2+[\cB(\sigma,\sigma)+\gamma^2W]|R|^2.\label{energy}
+\end{align}
+
+\begin{prop}[Superradiant range]\label{range}
+Growth requires $am\ne0$. After the reflections in Theorem~\ref{main}, $a,m>0$ and, with $\Omega=am/A(p)$,
+\[
+ 0<\sigma<\Omega\le m/2,\qquad
+ \gamma^2<\sigma(\Omega-\sigma),\qquad J(r)>0\quad(r>p).
+\]
+In particular $\gamma<m/4$ and $R$ has no interior zero.
+\end{prop}
+\begin{proof}
+In the probability measure proportional to $W|R|^2\dd r$, \eqref{current} makes $\sigma$ the mean of $f_A$ and \eqref{energy} forces $\gamma^2$ below its variance. This excludes $am=0$. For $a,m>0$, $r\cD_r\ge2A^2$ follows by expanding and using $a/r\le1/r\le1$. Since $2r-c\ge r$, $f_A$ decreases strictly from $\Omega$ to zero. Now $f_A^2\le\Omega f_A$ gives the variance bound. The current rises and then falls to zero, proving strict positivity. For $a\le a_0\le1$ we have
+\begin{equation}\label{hzero}
+ p\sigma/m<p\Omega/m=\frac{a/p}{1+(a/p)^2}\le h_0:=\frac{a_0}{1+a_0^2}.
+\end{equation}
+\end{proof}
+
+\begin{lemma}[Upper mass cut]\label{upper}
+Every growing mode satisfies
+\[
+ \mu^2<3\Omega^2,\qquad \mu^2<\Omega^2+\Omega^4/(m+1/4).
+\]
+\end{lemma}
+\begin{proof}
+Shifting the mean square in \eqref{energy} to $\Omega$ gives an integral equal to zero with potential $\cB(\Omega,\Omega)+|\omega-\Omega|^2 W$. The centrifugal terms are at least $(m-a\Omega)^2=p^4\Omega^2/a^2\ge p^2\Omega^2$. The loss is at most $\Omega^2(r+p)^2$, yielding the first inequality. If $\mu\ge\Omega$, the angular contribution $\Lambda_A+a^2(\mu^2-\Omega^2)\nu$ is at least $m(m+1)$, retaining an additional $m$. Use
+\[
+ \frac{(r-p)^2(r+p)^2}{\Delta}\le (r+p)^2-2br,\qquad W\ge r^2 .
+\]
+Completing the derivative square with $(r-p)R/(2\Delta)$ adds at least $1/4$. Thus somewhere
+\[
+ (\mu^2+|\omega-\Omega|^2-\Omega^2)r^2-2\Omega^2r+m+1/4<0 .
+\]
+The discriminant gives the conclusion, which holds directly if $\mu<\Omega$.
+\end{proof}
+
+\section{A lower mass estimate by rotation}\label{rotation}
+The sign of $\mu^2-\sigma^2$ cannot be imposed on a complex mode by interpreting its exponential decay as a real-frequency condition. We need a quantitative substitute, particularly near the Coulomb threshold. Write
+\[
+ x=\sigma/m,\qquad x_-\le x\le x_+,\qquad g\le\gamma\le G .
+\]
+Our objective on such a band is a number $0\le\kappa\le1$ with
+\begin{equation}\label{kappa}
+ \mu^2+\gamma^2\ge\kappa\sigma^2 .
+\end{equation}
+The value zero always works. In this section $g$ denotes a positive lower rate.
+
+\subsection{Identity on the vertical ray}
+Continue $\rho$ to $\ii X$, $X>0$, using the first quadrant. The only other finite singularity is on the negative real axis. The ingoing power gains a constant multiplier, and Lemma~\ref{volterra} justifies integration at infinity. Put
+\begin{gather*}
+ d=2b,\quad A_\pm=2(1\pm b)-c,\quad D_0=am-A_+\sigma,\quad
+ E_0=am-A_-\sigma,\\
+ U_1=\omega^2-\mu^2,\quad U_0=2\omega^2-\mu^2,\qquad
+ C_0=A_+U_0+4\omega^2-\Lambda_A-a^2s_A U_1 .
+\end{gather*}
+A dot here denotes $\partial_{\log X}$. Substituting $\Delta=\ii X(d+\ii X)$ into \eqref{teuk} and dividing the pole terms gives
+\begin{align*}
+ -[(d+\ii X)\dot R]^{\displaystyle\cdot}+V_{\rm v}R&=0,\\
+ V_{\rm v}&=U_1 X^2(d+\ii X)+2U_0X^2-\ii XC_0+P_{\rm v},\\
+ P_{\rm v}&=-\frac{(D_0-\ii A_+\gamma)^2}{d}
+ +\frac{\ii X(E_0-\ii A_-\gamma)^2}{d(d+\ii X)} .
+\end{align*}
+For bounded piecewise smooth multipliers $M_{\rm v}$ used below the integral with respect to $\log X$ of
+\[
+ \Re\{M_{\rm v}[(d+\ii X)|\dot R|^2+V_{\rm v}|R|^2]
+              +\dot M_{\rm v}(d+\ii X)\bar R\dot R\}
+\]
+vanishes. Use $h_{\rm v}=\min(1,X/d)$ and
+$M_{\rm v}=h_{\rm v}(1-\ii d/X)-\ii v(X)$. The first summand has kinetic coefficient $2dh_{\rm v}$. Completing the square costs at most $dh_{\rm v}/4$ times $|R|^2$, by differentiating separately on either side of $d$. The second contributes $vX$ and costs $(d^2+X^2)\dot v^2/(4vX)$ for $v>0$.
+
+Suppose $\Re U_1\ge(1-\kappa)\sigma^2$. By $A_+\sigma<am$, \eqref{amean} and monotonicity on $0<x\le1/2$,
+\[
+ \Re C_0\le\Lambda_{\rm v}\sigma^2,\qquad
+ \Lambda_{\rm v}=\max\{0,4+2/x_+-(1+1/m)/x_+^2\}.
+\]
+Also $4\sigma^2-\Re C_0\ge m$ since $2A_+\sigma^2\le m^2$. Expanding the two potentials identifies which terms can absorb the derivative costs.
+\begin{align}
+ \Re[(1-\ii d/X)V_{\rm v}]
+ &=4\sigma D_0+d(4\sigma^2-\Re C_0)+4(2-c)\gamma^2
+       +2A_+\gamma D_0/X \notag\\
+ &\quad +X(\Im C_0+2\sigma\gamma d^2+2d\Im U_0)\notag\\
+ &\quad +2X^2(\Re U_0+d\Re U_1)-2\sigma\gamma X^3,\label{vreal}\\
+ \Im V_{\rm v}&=X(\Re U_1 X^2+2\sigma\gamma dX+2X\Im U_0-\Re C_0)
+                    +\Im P_{\rm v},\label{vim}\\
+ (d^2+X^2)\Im P_{\rm v}
+ &=2A_+\gamma D_0d+4\gamma[am-2(2-c)\sigma]X^2\notag\\
+ &\quad +(E_0^2-A_-^2\gamma^2)X .\label{vpole}
+\end{align}
+In \eqref{vreal} the linear coefficient is positive and the quadratic coefficient is at least $2(\sigma^2-\gamma^2)$. Equation~\eqref{vpole} bounds the adverse part by $8\sigma\gamma+4\gamma^2/X$, using $A_-\le2$ and $am>(2-c)\sigma$.
+
+\begin{lemma}[Logarithmic ramp]\label{ramp}
+If $s_0=mx_->0$ and $\eta=G/s_0<1/10$, put
+\[
+ X_1=2/(3\eta),\quad X_0=X_1/3,\quad
+ v_0=\frac{[2(1-\eta^2)-4/3]X_0}
+ {\Lambda_{\rm v}+8\eta/X_0+4(\eta/X_0)^2+
+              (1+4/X_0^2)/(s_0\log3)^2}.
+\]
+Then \eqref{kappa} holds with $\kappa=\max(0,1-2\eta/v_0)$.
+\end{lemma}
+\begin{proof}
+It suffices to treat $v_0>2\eta$. Set
+$v=v_0\min(1,\max(0,\log(X/X_0)/\log3))^2$.
+Since $X_0>2\ge d$, the first multiplier has reached its outer expression when $v$ starts to grow. The derivative cost divided by $v_0\sigma^2 X$ is at most the last term of the denominator. The other denominator terms pay for $\Re C_0$ and the pole. Through $X_1$ the first quadratic absorbs all these losses and the negative cubic, since $2\eta X_1=4/3$. Below $X_0$ only the cubic needs payment, with the same factor $h_{\rm v}$ as the quadratic. Beyond $X_1$, $v_0\Re U_1\ge2\eta\sigma^2$ absorbs the cubic. The remaining positive terms contradict the vanishing integral.
+\end{proof}
+
+\begin{lemma}[Large horizon deficit]\label{large}
+Suppose $\Omega-\sigma\ge2\gamma$ and $2G<mx_-$. When $\Lambda_{\rm v}=0$ put $v=1$. Otherwise take any positive $v$ satisfying
+\[
+ v\le\min\left\{\frac12,\frac{4g}{\Lambda_{\rm v}mx_+\min(2,1/x_--2)},
+                  \frac{\sqrt{8g/(mx_+)}}{\Lambda_{\rm v}}\right\}.
+\]
+Then $\kappa=\max(0,1-2G/(vmx_-))$ is admissible.
+\end{lemma}
+\begin{proof}
+Now $E_0\ge D_0\ge2\gamma$, so $\Im P_{\rm v}\ge-8\sigma\gamma h_{\rm v}$. Use constant $v$. The cubic is paid as above when $\kappa>0$. If $\Lambda_{\rm v}=0$ the term $4\sigma D_0h_{\rm v}$ absorbs the pole. Otherwise at least $2\sigma D_0h_{\rm v}$ remains. For $X<d$ this covers $v\Lambda_{\rm v}\sigma^2 X$, since \eqref{hzero} gives $d\le\min(2,1/x_--2)$. For $X\ge d$ add $\sigma^2 X^2$ from the quadratic and use $v\Lambda_{\rm v}\le2\sqrt{D_0/\sigma}$. Again the integrated expression would be positive.
+\end{proof}
+
+\section{Paired Agmon estimates and the angular tail}\label{paired}
+\subsection{A weight for both currents}
+Introduce $\dd\tau=\dd r/\sqrt\Delta$. We first give a sufficient condition for exclusion of an entire band. It uses two real continuous piecewise smooth functions $\Phi,C$ constant near the ends.
+\begin{lemma}\label{agmon}
+With $Y_{\rm t}=\sigma+Ce^{-2\Phi}$, a growing mode is impossible if
+\begin{equation}\label{weight}
+ \cB(\sigma,Y_{\rm t})+\gamma^2W+\tfrac14
+ \ge \Phi_\tau^2+\frac{C_\tau^2 e^{-4\Phi}}{16\gamma^2}
+\end{equation}
+throughout the exterior, apart from the finitely many corners.
+\end{lemma}
+\begin{proof}
+Set $v=e^\Phi R$ in the real weighted identity from \eqref{teuk}. The kinetic term becomes $\Delta|v_r|^2-\Phi_\tau^2|v|^2$. Add the integral of $(CJ)_r/(2\gamma)$. The term containing $J_r$ changes $\cB(\sigma,\sigma)$ to $\cB(\sigma,Y_{\rm t})$ by \eqref{current}. In the derivative square use the real shift $\rho v/(2\Delta)$. Integration by parts leaves
+\[
+ \frac12-\frac{\rho^2}{4\Delta}=\frac14+\frac{b}{2l_r}.
+\]
+An imaginary shift of magnitude $|C_r|e^{-2\Phi}/(4\gamma)$ absorbs the other current term at precisely the second cost in \eqref{weight}. Boundary terms vanish by Section~\ref{separation}. The positive remainder $b/(2l_r)$ gives strictness.
+\end{proof}
+Take $e^{2\Phi}=\sech w$, $C=2g\tanh w$. Then
+\[
+ Y_{\rm t}=\sigma+2g\sinh w,\qquad
+ \Phi_\tau^2+C_\tau^2 e^{-4\Phi}/(16\gamma^2)\le w_\tau^2/4 .
+\]
+The goal is to decrease $w$ from the left value for $Y_{\rm t}=\Omega$ to a right value for $Y_{\rm t}=\theta\sigma$. This turns the multiplier test into a sum of available decreases.
+
+\subsection{Angular lower bounds and labels}
+On a bin with $a\le a_0$ put $D_m=m\sqrt{1-(1-\kappa)a_0^2 x_+^2}$. The real part of \eqref{angular} as a quadratic form dominates $T_{D_m}+m^2-D_m^2$. Indeed the difference uses
+$(1-z^2)^{-1}-1\ge z^2$ and \eqref{kappa}. The regular levels of $T_D$ are $(D+n)(D+n+1)$ for nonnegative integers $n$. Factoring $(1-z^2)^{D/2}$ makes the operator triangular on polynomials with these diagonal entries. Orthogonality in the induced weight and density give all levels. In particular $\Re\lambda\ge m^2+D_m$.
+Since $W\ge H_A$, at $Y_{\rm t}=\sigma$ the part of the left side in \eqref{weight} apart from the product with denominator $\Delta$, divided by $m^2$, is at least
+\begin{equation}\label{reserve}
+ B_0+\kappa(xr)^2,\qquad
+ B_0=(1-a_0x_+)^2+(D_m+1/4)/m^2.
+\end{equation}
+
+For finer bounds first continue the real spheroidal parameter from zero to $\Re\epsilon$ and then vertically to $\epsilon$, working in one parity. Label by the spherical degree $\ell$ at the start. In a multiple cluster allow all continuations. The following comparison applies after a preliminary bound $\gamma\le0.0022$ has been proved without these labels.
+\begin{lemma}\label{angularlabels}
+For $\ell=m+n$ one may replace $D_m$ in \eqref{reserve} by
+\[
+ \ell(\ell+1)-m^2-(m-D_m)(2n+1)
+ -(\lfloor n/2\rfloor+1)w_A,\qquad
+ w_A=2a_0^2mx_+(0.0022).
+\]
+The resulting lower bound increases with $\ell$.
+\end{lemma}
+\begin{proof}
+The real eigenvalues are ordered and simple in each parity by the endpoint Wronskian and self-adjointness. Apply the min--max principle with the preceding comparison. On vertical continuation subtract the imaginary scalar midpoint of the perturbation. Its remaining norm is bounded by $w_A/2$. By a Neumann series the spectrum stays in the disks of that radius about the real levels, up to the scalar translation. The connected components are finite since the unperturbed gaps diverge and the real perturbation is bounded. A separating contour preserves the rank of the enclosed projection. Within a component at most $\lfloor n/2\rfloor$ gaps of width at most $w_A$ can be crossed downwards. A final diameter covers displacement in the lowest disk. The difference of successive bounds is at least $2(\ell+1)-2(m-D_m)-w_A>0$.
+\end{proof}
+Thus a single $\ell=m+2$ test suffices for all higher labels of both parities. The lowest level in either parity also admits the direct real form bound, with no cluster loss.
+
+\subsection{A paired radial coordinate}
+Let $r_0$ satisfy $A(r_0)\sigma=am$, so $r_0>p$. Where $|z_r|<1$ put
+\[
+ z_r=(r-r_0)/\sqrt\Delta,\qquad t=\artanh z_r,\qquad
+ C_*=(r_0-1)/b .
+\]
+Choosing $\tau=0$ at the horizon gives
+\[
+ \tau=\arcosh((r-1)/b)=t+\arcosh(C_*\cosh t).
+\]
+Indeed $\cosh(\tau-t)=C_*\cosh t$. Consequently
+$\tau'(t)+\tau'(-t)=2$ and $\tau'(t)\ge1+\tanh t$ for $t\ge0$. This identity controls the sum of two lengths even when the horizon gap is arbitrarily small.
+
+On a pair $|t|\in[t_-,t_+]$ define
+\[
+ T_*=\sqrt{a_0x_+(1-a_0x_+)},\quad
+ I_*=(e^{2t_+}-1)/2,\quad z_\pm=\tanh t_\pm .
+\]
+We have $xr_0\le T_*$, $xr_0^2\le a_0(1-a_0x_-)$, since $xr_0^2=a(1-ax)$. Also $\sqrt\Delta\le r-1$ gives $r\le r_0+(r_0-1)I_*$. At $w=0$ we can therefore use a common lower bound $P_i$ in units of $m^2$, given by
+\begin{equation}\label{pairP}
+ P_i=B_0-\max_{x_-\le u\le T_*+(T_*-x_-)I_*}
+                    [(u+T_*)^2 z_+^2-\kappa u^2] .
+\end{equation}
+This follows by factoring $A\sigma-am=\sigma(r-r_0)(r+r_0)$. Endpoints and the vertex of a concave quadratic suffice. If the quadratic sign is uncertain, an increasing derivative sign at the right edge together with positivity at zero suffices, or the test is abandoned.
+
+Let $\delta_\Omega$ bound $(\Omega-\sigma)/m$ from above and put
+$h_*=\min(h_0,x_++\delta_\Omega)$. At $Y_{\rm t}=\Omega$ the product in $\cB$ helps everywhere to the left of $r_0$. The remaining lower bound is
+\[
+ B_L=B_0+\kappa x_-^2-a_0\delta_\Omega .
+\]
+On the right the product costs at most
+\[
+ M_i=h_* a_0(1-a_0x_-)[2+(1-x_-/T_*)I_*]^2 z_+ .
+\]
+Indeed $(r-r_0)/l_r\le z_r$, $r+p\le r+r_0$ and $r/r_0\le1+(1-x_-/T_*)I_*$. While $0\le w\le w_L=\arsinh((\Omega-\sigma)/(2g))$, the fraction of this endpoint in the affine potential is
+$\sinh w/\sinh w_L\le e^{w-w_L}$.
+
+On the right, lowering $Y_{\rm t}$ below $\sigma$ improves the potential. A safe terminal value is determined by
+\[
+ \theta=\frac{\kappa B_0}{B_0+\kappa h_0^2},\qquad
+ w_R=\arsinh((1-\theta)\sigma/(2g)).
+\]
+In fact the loss at $w=-w_R$ is at most $\theta x^2(r+p)^2$. Minimizing $\kappa(xr)^2-\theta x^2(r+p)^2$ gives at worst $-B_0$ by \eqref{hzero}. When $\kappa=0$ use $\theta=0$. Thus the left and right terminal weights outside the chosen cells extend to the ends.
+
+\subsection{Adding available decreases}
+The numerical test considers successive pairs starting at $t=0$. To see why this constructs one weight, fix a prefix of admitted pairs. Travel from its left edge toward the center decreasing $w$ from $w_L$, waiting at zero if necessary. On the right keep decreasing until $-w_R$ is reached. The following recursion accounts for the fact that the left starting edge moves when another pair is added.
+
+Set $S_r=0$ initially. In a pair of mesh width $\Delta t$ use
+\[
+ s_i=\min\{B_L,P_i-(a_0\delta_\Omega+M_i)e^{-S_r}\},
+ \qquad d_i=2m\Delta t\sqrt{s_i}.
+\]
+As long as $s_i>0$, the available speed per unit $\tau$ is $2m\sqrt{s_i}$ on both halves. On the left this follows by affinity between the endpoint and zero. On the right the decrease while still positive is at least the previous $S_r$ relative to $w_L$. Increase $S_r$ by $d_i(1+z_-)$. The paired identity supplies $2d_i$ in total when no waiting occurs. Once this test fails stop pairing permanently. A right-only cell may be used if positive progress below zero has already been proved.
+
+Let $R_*$ be a lower bound for that progress, understood up to reaching $w_R$. At entry below zero a further reserve is
+\[
+ G_i=\frac{2g\sinh R_*}{m}
+ \left[2x_-z_-\max\left(4,2+\frac{x_-}{(T_*-x_-)(1+I_*)}\right)
+                 +x_-(1-x_+)\right].
+\]
+Indeed the affine slope uses $A/\sqrt\Delta\ge r^2/(r-1)\ge4$,
+$r-1\le(T_*-x_-)(1+I_*)/x_-$ and $a\ge x$. Omit the fraction if its denominator is uncertain. Use $G_i=0$ before positive progress. Put
+$q_i=2m\Delta t(1+z_-)\sqrt{P_i+G_i}$, requiring a positive radicand. After adjoining the cell, take
+\begin{equation}\label{progress}
+ R_*=\min\left\{\sum q_i,\quad
+ 2\sum d_i-w_L+\sum_{\rm below}[q_i-d_i(1+z_-)]\right\},
+\end{equation}
+where the last sum includes only cells entered with positive progress and $d_i=0$ on unpaired cells.
+
+\begin{lemma}\label{bridge}
+A strict inequality $R_*>w_R$ at any prefix excludes the band.
+\end{lemma}
+\begin{proof}
+If the left side reaches zero by the center, the right side can supply the first sum. Otherwise the paired base gives the second expression before its correction. In a cell entered below zero, the available speed increases from the base speed to $2m\sqrt{P_i+G_i}$. Its length is at least $\Delta t(1+z_-)$, giving the displayed correction. Adding a new left cell only advances the starting position on the right, up to waiting at zero. Induction therefore validates all earlier lower bounds for the longer prefix. Reaching the terminal value early allows the weight to remain constant. These piecewise smooth choices satisfy Lemma~\ref{agmon}.
+\end{proof}
+
+\subsection{Finite angular calculation}
+\begin{prop}\label{sectors}
+At $\gamma\ge g_0$ the surviving possibilities lie in $1\,401$ closed frequency rows with $1\le m\le12$ and $\ell=m$ or $m+1$. Of these rows $406$ have $\ell=m+1$.
+\end{prop}
+\begin{proof}
+First partition $[0,1/2]$ in $x$ into $192$ equal bins for $m=1$ and $96$ for $2\le m\le64$. This gives $6\,240$ tests using the ground estimate \eqref{reserve}. On each bin try the target rate with zero mass reserve. On failure double the target until a successful upper test or $m/4$, then descend by halves to the target. For every band use Lemma~\ref{ramp} when available. For $\Omega-\sigma\le2\gamma$ take $\delta_\Omega\le2G/m$ and $w_L\le\arsinh 1$. For the complementary case also try Lemma~\ref{large}. Both use $\delta_\Omega\le h_0-x_-$. Upper bounds on costs and lower bounds on available decreases are used in \eqref{progress}. Meshes extend to $t=6$ with step $1/192$ for the dipole and $1/96$ otherwise.
+
+The targets for $m\le12$ are in Table~\ref{caps}. The remaining ones are $3\,10^{-7}$ at $13$ and $1.72\,10^{-7}$ thereafter. All pass. At $64$ require the mass-free calculation alone, suppressing the angular and Hardy bonuses and $G_i$. The normalized initial reserves are then independent of $m$. Inductively the decreases grow at least linearly, since the exponential mixing cost cannot increase. For $\alpha\ge0$, $\arsinh(\alpha m)/m$ decreases weakly. This proves the infinite tail.
+
+\begin{table}[ht]
+\centering
+\caption{Necessary spin cuts and initial upper rates after the angular tests. The last column in each group bounds $\gamma$ in units of $10^{-7}$.}
+\label{caps}
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+$m$ & $a>$ & $\ell$ & cap & $m$ & $a>$ & $\ell$ & cap\\
+\midrule
+1 & .10 & 1,2 & 22000 & 7 & .65 & 7 & 500\\
+2 & .20 & 2,3 & 17500 & 8 & .70 & 8 & 200\\
+3 & .30 & 3,4 & 9000 & 9 & .78 & 9 & 100\\
+4 & .40 & 4,5 & 4000 & 10 & .85 & 10 & 30\\
+5 & .50 & 5,6 & 2000 & 11 & .90 & 11 & 15\\
+6 & .60 & 6,7 & 1000 & 12 & .95 & 12 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second pass uses step $1/112$ and four tests for each $m\le13$. Three use $a_0=1$, testing the ground bound, $\ell=m+1$ and $\ell\ge m+2$ with Lemma~\ref{angularlabels} for the last two. The fourth uses the spin cut as $a_0$ for all levels, with $a_0=1$ at $m=13$. In $x/h_0$ the endpoints are zero, $2^{-23}$ through $2^{-7}$ by powers of two, then $j/128$ for $2\le j\le128$. There are $144$ intervals. All low-spin tests and all tests at $m=13$ pass. Of $7\,488$ decisions the failures occur only in the first two full-spin tests. Retain the complete corresponding bins with the first-pass caps. The exact enumeration and record comparison are specified in Section~\ref{arithmetic}.
+\end{proof}
+
+\section{Flux comparison on the remaining sectors}\label{flux}
+The paired estimate allows an angular reduction before any subdivision in the black hole parameters. The next comparison resolves those parameters in coordinates adapted to the horizon deficit. It uses the direction of the radial current and a lower bound on the growth of the modulus of a hypothetical matched solution.
+
+\subsection{Coordinates and the very low frequencies}
+Put
+\begin{equation}\label{scaled}
+ S=a-(2-c)x,\quad s=S/(1-2x),\quad L=2bx/S,\quad
+ B=b/S,\quad f=1-L,\quad H=S/A(p).
+\end{equation}
+Then $D_0=mSf>0$ and $0<L<1$. Since $c\le1-a^2$, $S\le1-2x$. The unit square in $(L,s)$ thus includes every physical possibility after closure. Two useful identities are
+\begin{equation}\label{loss}
+ a=S+x(1+a^2+b^2),\qquad
+ (1-2x)(1-s)-xb^2=(1-2x)(1-a)+x(1-a)^2 .
+\end{equation}
+Iteration of the first from a lower bound on $a$ improves it. The second gives an upper bound by rationalizing the positive root for $1-a$. We intersect with $0\le c=1-b^2-a^2$.
+
+\begin{lemma}
+For the retained dipole with $x\le1/32$, \eqref{kappa} holds with $\kappa=1$.
+\end{lemma}
+\begin{proof}
+Suppose $\Re U_1>0$. Use only the multiplier $-\ii$ on the vertical ray. Its kinetic coefficient is $X$. By \eqref{vim}, $\Im V_{\rm v}\ge X(2-12x^2)+\Im P_{\rm v}$. Here $a>0.1$, $\gamma<0.0022$, $E_0>0.037$ and $A_-\le2$. Thus the last term of \eqref{vpole} is positive. If $a-2(2-c)x<0$ then $a<1/8$, $c<0.4$ and $d>1$. Since $a>(2-c)x$, the pole loss divided by $X$ is at most $4\gamma x/d$. The positive integral is impossible.
+\end{proof}
+
+\subsection{Starting on the ingoing line}
+For the next lemma only, write $\dot R=\Delta R_r$ and put
+\[
+ K_0=am-A\sigma,\quad k_e=K_0-\Delta a[m-a\sigma(1-\nu)]/A,\quad
+ T_\gamma=\gamma A,\quad G_\gamma=2T_\gamma k_e .
+\]
+With $N=|R|^2$ and $P,J$ as before, define
+\begin{align*}
+ M_0&=\Re\lambda+\mu^2 r^2-2am\sigma+a^2(\sigma^2-\gamma^2),
+ & M_1&=M_0-2r\gamma,\\
+ Z_0&=K_0^2-\Delta M_0-T_\gamma^2,
+ & Z_1&=K_0^2-\Delta M_1 .
+\end{align*}
+The equation is $\ddot R=(-Z_0+\ii G_\gamma)R$.
+\begin{lemma}[Initial slope]\label{sign}
+Suppose $\gamma<x/10$, either $m\le8$ or $\kappa\ge1/2$, and
+\begin{equation}\label{signhyp}
+ bx>12\gamma\quad\text{or}\quad (D_0/m)x^2>12\gamma.
+\end{equation}
+Then $P\ge0$ up to and including $K_0=0$.
+\end{lemma}
+\begin{proof}
+Throughout this interval $r\sigma\le m/2$ by $r^2x^2\le ax(1-ax)$. The angular estimate gives
+\[
+ M_0\ge(m-a\sigma)^2+\sqrt{3/4}\,m+\kappa\sigma^2 r^2-\gamma^2 A .
+\]
+Here $\gamma^2A\le0.005$ and $2r\gamma\le0.1$. Thus $M_1\ge(m-a\sigma)^2$ and $6M_0>8r^2\sigma^2$. For the latter use $M_0>m^2/3$ when $m\le8$, and retain the mass term otherwise. Both $Z_i$ decrease, using $(M_1)_r\ge-2\gamma$ and $\Delta/\Delta_r\le r/2$.
+
+While $Z_1\ge0$,
+\[
+ K_0\le D_0\le K_0+m\sqrt\Delta\le3K_0.
+\]
+Indeed $D_0-K_0=(r-p)(r+p)\sigma$ and $\sqrt\Delta\le K_0/(m-a\sigma)$. Also $mK_0\le(m-a\sigma)^2$, by $a-(1+a^2)x\le1-2ax$. Using $a/A\le1/2$ gives $K_0/2\le k_e\le K_0$ and $Z_1\le K_0k_e$.
+Define $U=\dot R-T_\gamma R$, $E=|U|^2+Z_1 N$. From
+$\dot U=-T_\gamma U+(-Z_1+\ii G_\gamma)R$,
+\[
+ (E/J)^{\displaystyle\cdot}
+ =2T_\gamma[-E/J+2k_e+(2Z_1-k_e E/J)N/J]+\dot Z_1 N/J .
+\]
+Its right side is nonpositive at or above the horizon limit $2D_0$. Positivity of $J$ and $|U|^2N\ge J^2$ now give $J/N\le E/J\le2D_0$.
+
+Where $Z_0\ge0$ we have $Z_1\ge0$. With $F=-\dot Z_0 N+2G_\gamma J$,
+\[
+ \ddot P+4Z_0P=F,\qquad
+ \dot F=-\ddot Z_0 N-2\dot Z_0 P+2\dot G_\gamma J+2G_\gamma^2 N .
+\]
+Differentiation, $(\Delta_r)^2\ge4\Delta$ and $A\sigma\le am$ yield
+\begin{align*}
+ -\ddot Z_0&\ge\Delta[4r\sigma K_0\Delta_r+(6M_0-8r^2\sigma^2)\Delta],\\
+ \dot G_\gamma&\ge-4\gamma am(2r-1)\Delta .
+\end{align*}
+Thus while $P\ge0$, a sufficient condition for $\dot F\ge0$ is
+\begin{equation}\label{force}
+ \frac{rt}{2}\frac{K_0}{D_0}
+ +\frac{A^2\gamma D_0}{2am(r-1)^2}\left(\frac{k_e}{D_0}\right)^2
+ \ge 2r-1,\qquad t=\frac{x(r-1)}{\gamma}.
+\end{equation}
+For $t\ge12$ the first term suffices. Otherwise the second alternative in \eqref{signhyp} holds, so $z_*=m(r-1)/D_0\le t/24$. We have
+$K_0/D_0\ge1-z_*$ and $k_e/D_0\ge1-z_*-z_*^2/2$, using $D_0\le m$. When $4\le t\le12$ the first term is at least $5r/3$ and $r<2.2$. For $0<t<4$, $r<1.4$ and $A^2/(2a)\ge3/2$ by minimization. The sum is at least $5t/12+12/t^2>1.8$. This proves \eqref{force}.
+
+Finally $\dot P^2+4Z_0P^2-2FP$ starts at zero in the limit and has derivative $4\dot Z_0P^2-2\dot F P<0$ while $P>0$. The ingoing power gives $P>0$ initially. A first zero would contradict strict decrease. Once $Z_0\le0$ we have $\dot P=|\dot R|^2-Z_0N\ge0$, which also treats a nonpositive initial $Z_0$.
+\end{proof}
+
+\subsection{Logarithmic radius and a second starting test}
+From now on a prime on a radial function denotes $\rho\partial_\rho$. Put
+\[
+ u=\rho/S,\quad T=\rho/l_r,\quad t_r=2r-c,\quad
+ P_r^*=(2\sigma\rho-D_0)/l_r,\quad
+ \delta=(\mu^2+\gamma^2)/\sigma^2-1 .
+\]
+We use $Y=\sqrt{l_r}R$ or its constant rescaling $Y_s=Y/\sqrt S$. Differentiation gives
+\begin{align}
+ Y''&=(V-2\ii\gamma D)Y,\qquad
+ j=\Im(\bar Y Y')=J,\qquad j'=-2\gamma D|Y|^2,\label{logeq}\\
+ V&=T(2-T)/4+T[\Re\lambda+\delta\sigma^2r^2-(\sigma^2-\gamma^2)t_r]
+             -(P_r^*)^2+\gamma^2 t_r^2/l_r^2,\label{V}\\
+ D&=T\sigma(r^2+t_r+a^2\nu)+t_r P_r^*/l_r .\label{D}
+\end{align}
+For $Y_s$ put $j_s=j/S$, so $j_s'=(2\gamma m/H)\cF_s|Y_s|^2$, with $\cF_s=-HD/m$. In $(u,B)$ variables this is
+\begin{align}
+ \cF_s&=(1+2uH)\frac{f-2xu}{(u+2B)^2}
+       -HTx[r^2+2r-c+a^2\nu],\label{source}\\
+ V&\ge \frac{T(2-T)}4+T[\lambda_*+m^2x^2(c-2r-4-(1-\kappa)r^2)]
+     +m^2\frac{4xu-f^2}{(u+2B)^2}.\label{potlow}
+\end{align}
+Here for $\ell=m,m+1$ the parity ground comparison gives
+\[
+ \lambda_*=\ell(\ell+1)-(2(\ell-m)+1)m
+ \left[1-\sqrt{1-(1-\min(\kappa,1))x^2}\right].
+\]
+In \eqref{potlow} one can retain any $\kappa\le1+\delta$, including values above one in the radial term. The pole quotient has at most an interior maximum, so its lower bound uses the endpoints. These formulas follow by expanding $-(2xu-f)^2$ and using $1-f=2Bx$.
+
+Under Lemma~\ref{sign} the initial slope $\Re(Y_s'/Y_s)$ is at least $T/2$ until $K_0=0$. One may also start at $u=e^{-7}$ when $B>0.05$. If the turn intervenes, $K_0^2/(m^2\Delta)\le x^2(r+p)^2T<0.04$ on the short remaining segment by $px\le1/2$. This is less than $(1-ax)^2\ge1/4$, so the real identity preserves the sign.
+
+There is an alternative when the hypotheses fail. Start with
+\begin{equation}\label{mixed}
+ \Re(\bar Y_sY_s')+j_s\sinh w\ge0,\qquad
+ w=\arsinh((\Omega-\sigma)/(2\gamma)).
+\end{equation}
+Indeed adding this multiple of \eqref{current} to \eqref{energy} replaces one frequency factor by $\Omega$. The non-product part of $\cB(\sigma,\Omega)$ is at least $(m-a\sigma)(m-a\Omega)$ by \eqref{amean}. The product helps until the turn. Beyond it the loss in units of $m^2$ is at most $x(\Omega/m)(r+p)^2T$, below $0.04$ on the initial segment just described. For $B\le0.05$, $f\ge0.95$ puts the start before the turn. Waiting with this multiplier is allowed while $\cF_s\ge0$, since then $K_0\ge0$.
+
+Decrease $w$ to zero with $V-2\gamma D\sinh w\ge(w')^2/4$. At equality in \eqref{mixed}, the squared logarithmic derivative contributes $(j_s/|Y_s|^2)^2\cosh^2w$, absorbing $w'\cosh w\,j_s/|Y_s|^2$ by a square. Equivalently a scalar differential inequality for the left side preserves its sign by an integrating factor. After decrease $d_w$ the fraction of initial hyperbolic sine is at most $e^{-d_w}$. Add $m^2f\min(0,\inf\cF_s)e^{-d_w}$ to the lower potential. Twice the square root of the positive result times the mesh length is an admissible decrease. Products of positive Taylor sums through degree nine bound $e^{d_w}$ below. Once zero is reached the real slope is nonnegative.
+
+When \eqref{signhyp} is uncertain but the other hypotheses hold, test both alternatives. On failure of both geometric inequalities,
+$S=2bx+D_0/m\le(24+12/x^2)\gamma$. This extra bound is confined to that alternative.
+
+\subsection{Comparison with two real columns}
+Let $w_1,w_2$ solve the real equation $w''=v_0w$ for successive constant lower bounds $v_0\le V$, starting with $(1,\text{lower slope})$ and $(0,1)$ as value and derivative. While $w_1>0$, set $\zeta=w_2/w_1$ and $U=|Y_s|/w_1$. The Wronskian gives
+\[
+ \zeta'=1/w_1^2,\qquad
+ U_{\zeta\zeta}=(V-v_0)w_1^4 U+j_s^2/U^3,\qquad U_\zeta(0)\ge0 .
+\]
+Hence $U$ is increasing. On a prefix with $j_s\ge J_*>0$, multiply by $2U_\zeta$ and integrate to find
+\begin{equation}\label{convex}
+ U^2\ge U(0)^2+J_*^2\zeta^2/U(0)^2\ge2J_*\zeta .
+\end{equation}
+
+\begin{lemma}[Current exclusion]\label{credits}
+For each cell take an upper bound on $\cF_s$. Accumulate the positive parts with weight $\int w_1^2\dd\log u$ into upper sums $A_k$, and the absolute negative parts with the same weight into lower sums $C_k$. A sufficient contradiction at edge $k$ is
+\begin{equation}\label{credit}
+ C_k>A_k+\min_{0<i<k}
+       \left(C_i+\frac{H}{4mg}\frac{w_1(i)}{w_2(i)}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a split $i$, let $U_*$ denote $U$ at the later of $i$ and the point of maximum current, clipped at $k$. By \eqref{current} every positive source precedes the maximum. All cells counted for negative contributions after $i$ lie beyond it. Integrating backwards from $k$, using $j_s(k)>0$, gives throughout the prefix ending at $i$
+\[
+ j_s\ge(2\gamma m/H)(C_k-C_i-A_k)U_*^2 .
+\]
+In \eqref{credit} this is positive. Use it as $J_*$ in \eqref{convex} and apply $U(i)\le U_*$ to obtain a contradiction. Rounding each credit increment down preserves a lower bound even on the difference of two stored sums.
+\end{proof}
+
+\subsection{Evaluation and census}
+The log mesh begins at $u=e^{-7}$, with at most $26n$ steps of length $h=1/n$, $8\le n\le256$. On a step let $t=v_0h^2$, requiring $|t|\le1$. With $C(t)=\cosh\sqrt t$ and $D_s(t)=\sinh(\sqrt t)/\sqrt t$ entire by series, the two real columns advance by
+\[
+ \begin{pmatrix}C(t)&hD_s(t)\\v_0 hD_s(t)&C(t)\end{pmatrix}.
+\]
+Positive endpoint values imply positivity inside, since an oscillatory step spans at most one radian. With initial data $(w,y)$ the weight is
+\[
+ h\left[w^2\frac{1+D_s(4t)}2+wyhD_s(t)^2+(yh)^2\frac{D_s(4t)-1}{2t}\right].
+\]
+Expand the removable quotient directly. For $C(t),D_s(t),D_s(4t)$ and $3[D_s(4t)-1]/(2t)$ use degree eight and add $3\,10^{-12}$ absolute error. The largest first neglected term is at most $4^9/19!$, with subsequent ratios below $1/100$.
+
+\begin{prop}[Two diagonal sectors]\label{two}
+A competitor at $\gc$ satisfies $\gamma<1.5\,10^{-6}$ and belongs to one of $91$ intervals $i/256\le x\le(i+1)/256$, with parameters given by
+\[
+ \begin{array}{c|c|c|c}
+ (\ell,m)& i & s & \text{count}\\ \hline
+ (1,1)&73,\ldots,126&s>0.44&54\\
+ (2,2)&90,\ldots,126&s>0.62&37 .
+ \end{array}
+\]
+\end{prop}
+\begin{proof}
+Convert the rows of Proposition~\ref{sectors} to units of $1/2048$ exactly. The first two dipole intervals start at $1/2048$ and $1/1024$. Use the paired estimate with $\kappa=1$, first for all spins and then through $a=3/4$. In the second interval larger spins satisfy $S>0.74$, $L<0.006$, covered by the current test. Further preliminary paired bounds may lower caps at small $x$.
+
+For the two lowest diagonals descend through $0.0002,10^{-5},1.5\,10^{-6},\gc$, skipping levels already covered. Test other rows directly at the last level. Use \eqref{potlow} with Lemma~\ref{ramp}, replacing $\Lambda_{\rm v}$ by $4$ and $\log3$ by $1.0986$ when applicable. Subdivide in $L,s,x$ by closed binary splits, to depth at most $22$ for $m=3$ and $17$ otherwise. Each successful test covers the whole rate band. Failure retains the entire row at the last successful cap. This removes $1\,310$ rows, including all $406$ off-diagonals and every remaining $m\ge3$. The $91$ rows left all satisfy the new rate cap. Repeating the test with $s$ restricted from zero through the indicated lower endpoint proves the strict cuts. In particular $x$ here is $\sigma/m$, also on the quadrupole rows.
+\end{proof}
+
+\section{A tail comparison through zero binding}\label{tail}
+The two diagonal sectors still allow infinitely many radial oscillations in principle. Near $\delta=0$, matching at a large radius chosen from a positive lower bound for $\delta$ would lose control. We instead estimate the current required by the entire exterior of an intermediate point.
+
+\subsection{The initial mass band}
+Use $\sigma_{\min}=73/256$ for $m=1$ and $2(90/256)$ for $m=2$. Inserting these in Lemma~\ref{ramp} with $G=1.5\,10^{-6}$, $\Lambda_{\rm v}$ replaced by $4$, gives respectively
+\[
+ \delta>-5.301\,10^{-9},\qquad \delta>-3.488\,10^{-10}.
+\]
+The bound from Lemma~\ref{upper} with $\Omega\le m/2$ gives $\delta<2.690$ and $\delta<1.922$ respectively. We take the common closed band
+\begin{equation}\label{binding}
+ -1.1\,10^{-8}\le\delta\le3 .
+\end{equation}
+The broad comparison \eqref{potlow} uses $\kappa$ just below $1+\inf\delta$. Only $\delta\le0.32$ requires direct radial transport. For this part, the following tighter angular estimate is useful.
+
+\begin{lemma}[First parity eigenvalue]\label{schur}
+When $|\epsilon|<1/2$ and $\ell=m$, let
+\[
+ v_m=\frac1{2m+3},\qquad
+ o_m=v_m\frac{4m+4}{(2m+3)(2m+5)},\qquad G_m=4m+6-2|\epsilon| .
+\]
+Then
+\[
+ |\lambda-m(m+1)-\epsilon v_m|\le o_m|\epsilon|^2/G_m,\qquad
+ |\nu-v_m|\le2\sqrt{o_m}|\epsilon|/G_m .
+\]
+\end{lemma}
+\begin{proof}
+In the orthonormal spherical basis, multiplication by $z$ has lowering coefficient $\sqrt{(j^2-m^2)/(4j^2-1)}$ at degree $j$, by the associated Legendre recurrence. Squaring gives diagonal $v_m$ and squared off-diagonal $o_m$ at degree $m$. The first gap in this parity is $4m+6$. The perturbation norm is at most $|\epsilon|$, so the eigenvalue stays in its own disk and the higher block inverse at it has norm at most $1/G_m$. Solve for the complementary component and substitute into the first row. Its norm is at most $\sqrt{o_m}|\epsilon|/G_m$. Twice this bounds the trace norm distance between the normalized rank-one orthogonal projections, giving the expectation estimate.
+\end{proof}
+
+\subsection{The terminal inequality}
+The Whittaker terms of \eqref{V} in logarithmic radius are $\delta\sigma^2 r^2-2\sigma^2r$. We use their cancellation in a multiplier for the exact potential. Assume
+\[
+ 1\le\rho_0\le40,\qquad P_r^*(\rho_0)\ge0,\qquad b\le0.55,\qquad
+ C_{\rm t}=\Re\lambda+(c-6)\sigma^2+1/4>0 .
+\]
+Write $T_0=T(\rho_0)$ and define
+\[
+ d_{\rm t}=\max(0,\delta),\quad e=\frac{2d_{\rm t}}{1+d_{\rm t}},\quad
+ h=1+e,\qquad \kappa_{\rm t}=hT_0\sqrt{C_{\rm t}},
+\]
+\[
+ \Phi=\frac1{1+(\rho/R_{\rm t})^2},\qquad R_{\rm t}=8192 .
+\]
+In this section $N=|Y|^2$ and $P_Y=\Re(\bar Y Y')$.
+\begin{prop}[Uniform exterior credit]\label{virial}
+On a match in the direct transport band,
+\begin{align}
+ F&=\Phi(|Y'|^2-VN)+hP_Y+\kappa_{\rm t}N,\notag\\
+ F(\rho_0)&\le[d_{\rm t}(1-e)\sigma+0.0011]\!
+               \int_{\rho_0}^\infty DN\dd\log\rho .\label{vir}
+\end{align}
+\end{prop}
+\begin{proof}
+Abbreviate $d_{\rm t}$ by $d$ in this proof. Beyond $\rho_0$,
+\[
+ 0\le P_r^*\le2\sigma T,\quad (P_r^*)'=T(2\sigma-P_r^*)\ge0,\quad
+ T\sigma r^2\le D\le\sigma(\rho+8)^2 .
+\]
+These follow from \eqref{D} and $r=\rho+1+b$. Equation~\eqref{V} gives
+\[
+ V\ge T[C_{\rm t}-2\sigma^2(r-1)+\delta\sigma^2r^2] .
+\]
+In $V-V'$ the geometric term contributes $T^2(3-2T)/4$ and the pole contributes at least $-4\sigma^2T^2$. The terms with $\gamma^2$ are nonnegative, since $t_r/l_r$ decreases and $Tt_r-(Tt_r)'=T^2(2-2b-c)\ge0$. Consequently
+\[
+ V-V'\ge T^2[C_{\rm t}+2b\sigma^2+d\sigma^2r(2(1-b)-r)] .
+\]
+Here $r\ge2(1-b)$ allows replacing negative $\delta$ by zero. Add $eV+d(1-e)\sigma D$, using $D\ge T\sigma(r^2+t_r)$ and $e\delta=ed$. After subtracting $hT^2 C_{\rm t}$ the result is at least
+\[
+ eT(1-T) C_{\rm t}+T\sigma^2
+ [2bT+2e-2db(1-b)r/l_r-d(1-e)c] .
+\]
+This is nonnegative since $r/l_r\le2$, $4b(1-b)\le1$, $c\le1$ and $e\ge d$. In particular the linear Coulomb loss has canceled without division by $d$.
+
+Differentiating $F$ with \eqref{logeq} gives
+\begin{align*}
+ F'={}&(h+\Phi')|Y'|^2+2\kappa_{\rm t}P_Y-4\gamma\Phi D j\\
+ &+[\Phi(hV-V')+(h(1-\Phi)-\Phi')V]N .
+\end{align*}
+Completing the square in the two components of $Y'$ costs
+$(\kappa_{\rm t}^2+4\gamma^2\Phi^2D^2)N/(h+\Phi')$. The sign of the current term here follows from the imaginary forcing $-2\ii\gamma D Y$. Since $\Phi'=-2\Phi(1-\Phi)$, the denominator is at least $1/2$.
+
+For clarity, the following are bounds on the three residual costs after division by $DN$. First,
+$V\ge-T\sigma^2(2r+1.1\,10^{-8}r^2)$ and $(1-\Phi)/r\le1/(2R_{\rm t})$ control the last $V$ term, using $h+2\Phi\le3.5$ and $\sigma\le1$. Second, $\Phi^2 D\le\sigma(R_{\rm t}/2+8)^2$ controls the current. Finally use $\Phi hT^2C_{\rm t}$ against the $\kappa_{\rm t}$ cost. Since
+\[
+ h/(h+\Phi')-\Phi\le5(1-\Phi),\qquad T\ge T_0 ,
+\]
+the remainder is at most $5(1-\Phi)h C_{\rm t}/D$. Here $C_{\rm t}<7$, $h<1.5$, $T>1/3$ and $\sigma>0.28$. The sum is bounded by
+\begin{align*}
+ &4.5[(2R_{\rm t})^{-1}+1.1\,10^{-8}]
+ +8(1.500000001\,10^{-6})^2(R_{\rm t}/2+8)^2\\
+ &\hspace{35mm}+\frac{5(1.5)7(3)}{0.28R_{\rm t}^2}<0.0011 .
+\end{align*}
+We have proved $F'\ge-[d(1-e)\sigma+0.0011]DN$. Recession implies $F(\infty)=0$, giving \eqref{vir}.
+\end{proof}
+
+The finite calculation evaluates the left side in the form
+\[
+ \Phi|Y'+hY/(2\Phi)|^2+
+       [\kappa_{\rm t}-h^2/(4\Phi)-\Phi V]N .
+\]
+The inequality supplies a lower bound for the as yet unintegrated part of the current loss. It can be applied at many edges, with each test using only its own terminal bound.
+
+\section{Validated radial transport and quadrupole exclusion}\label{firstpass}
+\subsection{Uniform horizon data}
+Write $R=\exp(-\ii\int K\dd r/\Delta)F_{\rm h}$, $F_{\rm h}(0)=1$ in the variable $\rho$. The exact equation is
+\begin{equation}\label{phase}
+ (\Delta F_{{\rm h},r})_r-2\ii K F_{{\rm h},r}
+       =(\cM+\ii K_r) F_{\rm h}.
+\end{equation}
+In particular the large real phase of $K/\Delta$ need not be enclosed as an angle. At a positive starting radius $X$ expand in $v=\rho/X$. With $K=\sum K_jv^j$, $\cM+\ii K_r=\sum H_jv^j$ and trial $\sum f_jv^j$, the coefficient rule is
+\begin{align}
+ (j+1)[2b(j+1)-2\ii K_0^{\rm h}]f_{j+1}
+ &=X\left[\sum_{i=0}^2 H_i f_{j-i}-j(j+1)f_j\right]\notag\\
+ &\quad+2\ii\sum_{i=1}^2K_i(j+1-i)f_{j+1-i},\label{frow}
+\end{align}
+where $K_0^{\rm h}=K(p)$, $f_0=1$, and negative indices vanish. In this formula the coefficients $K_j$ refer only to the expansion at $p$. The first pass divides both sides by $S$ and uses $X=Su_0$. The divisor then becomes
+\[
+ (j+1)[2B(j+1)+2A(p)\gamma/S+2\ii D_0/S].
+\]
+The test requires its enclosure to miss zero. We use degrees $10,13$ for $m=1,2$ respectively. The later dipole calculation uses degree $12$ without scaling.
+
+\begin{lemma}[Starting error]\label{start}
+Suppose the exact formal polynomial through degree $n$ has residual in \eqref{phase} bounded by $Ev^n$, and $C$ bounds the sum of absolute coefficients of the right-hand multiplier. If $n(n+1)>C$, the errors in $F_{\rm h},F_{\rm h}'$ are bounded by $\eta v^n,n\eta v^n$ respectively, with
+\[
+ \eta=E/[n(n+1)-C].
+\]
+\end{lemma}
+\begin{proof}
+For the once-integrated quantity $\Delta F_{{\rm h},r}$ the propagation factor from a smaller radius has modulus at most one since $\Im K=A\gamma>0$. A source bounded by $v^n$ thus gives at most $\rho v^n/(n+1)$ there. Dividing by $\Delta\ge\rho^2$ and integrating again costs at most $v^n/[n(n+1)]$. The resulting contraction in the norm weighted by $v^{-n}$ proves both statements. The last three residual rows suffice by the polynomial degrees. The coefficient enclosures contain the exact formal polynomial, including the errors from division.
+\end{proof}
+
+\subsection{An initial bound for the current}
+Divide $J$ by the squared modulus of the exponential in $R$ and call the result $j_{\rm h}$. Equation~\eqref{current} gives
+\[
+ \partial_r j_{\rm h}
+ =\frac{2\gamma A}{\Delta}[(am-A\sigma)|F_{\rm h}|^2-j_{\rm h}]
+ -2\gamma a[m-a\sigma(1-\nu)]|F_{\rm h}|^2 .
+\]
+Its horizon value is $D_0$. From $|F_{\rm h}-1|\le E_1\rho/X$ we obtain the upper solution $D_0(1+E_1/1024)^2$ up to $X/1024$. Above this level an increase to radius $X$ is at most
+\[
+ 14\gamma D_0 A(p+X)(2E_1+E_1^2)/X .
+\]
+Indeed while above the level, the excess in the square bracket is bounded by $D_0(2E_1+E_1^2)\rho/X$. Integrate using $\Delta\ge\rho^2$ and $\log1024<7$. Division by $l_r|F_{\rm h}|^2$ yields a bound on $j/|Y|^2$ without cancellation between phase terms.
+
+\subsection{The factored slope}
+At small $B$ we advance $z_{\rm h}=F_{\rm h}'/F_{\rm h}$ before restoring the phase. Then
+\begin{equation}\label{riccati}
+ z_{\rm h}'=T(\cM+\ii K_r)-(T-2\ii K/l_r)z_{\rm h}-z_{\rm h}^2,\qquad
+ Y'/Y=z_{\rm h}+T/2-\ii K/l_r .
+\end{equation}
+On $u=u_0(1+h_1v)$, $0\le v\le1$, use a quartic $Z$ after multiplying the derivative equation in $v$ by $(1+h_1v)(u+2B)$. Match the first four coefficients at their midpoints. Reinsert the resulting polynomial and sum absolute residual coefficients through degree nine, dividing by $u_0+2B$. The result $E_2$ bounds the defect, including the effect of every rounded coefficient.
+
+For $r_e=|z_{\rm h}-Z|$ the upper differential inequality is
+\[
+ \partial_v r_e\le E_2-
+ \frac{h_1}{1+h_1v}(2\Re Z+T-r_e)r_e .
+\]
+The real part from $-2\ii K/l_r$ in the damping is favorable. Test a radius $R_1>2(r_e(0)+E_2)$, requiring the damping at $R_1$ to be at least $-1/2$. Since $\exp(1/2)<2$, a first exit is impossible. With damping floor $q_1$, take
+$r_e(1)\le r_e(0)e^{-q_1}+E_2\max(1,e^{-q_1})$ before recentering.
+
+For $j/|Y|^2$ the damping lower bound uses $2R_1$ in place of $R_1$, with positive forcing at most $2h_1\gamma\max(0,-\inf D)$. For the initial contribution write $f_1=2\Re Z-2R_1+T(u_0)$ and take $a_1\le\inf f_1$. Then
+\[
+ \int_0^1\frac{h_1 f_1(v)}{1+h_1v}\dd v
+ \ge a_1\log(1+h_1)+\frac{h_1}{1+h_1}\left(\int_0^1 f_1(v)\dd v-a_1\right).
+\]
+For $h_1=1/8,3/16$ the fourth and fifth alternating partial sums enclose the log. Reciprocals of positive cubic lower sums for the exponential bound decay above. Failing any required sign returns the cell for another test or subdivision.
+
+\subsection{Transferring two columns}
+Use logarithmic step $\tau_s=1/16$ or $1/32$. For readability put $h=\tau_s$ here. Enclose the real equation $Y''=VY$ first. For $v_*=\sup|V|$, $q_*=\sup|2\gamma D|$ and $M_*=v_*+q_*$ define
+\[
+ B_*=\frac{|Y|+h|Y'|}{1-M_*h^2/2},\qquad
+ E_*=\frac{q_*B_*}{1-v_* h^2/2}.
+\]
+Both denominators must be positive. Two integrations bound the full solution by $B_*$. Apply the same estimate to the difference from the real transfer to get allowances $h^2 E_*/2,hE_*$ for value and derivative. These estimates apply also to reversed time.
+
+The two real columns use cubic Taylor polynomials with interval fourth derivative remainders. The recursions use $T'=T(1-T)$, $(P_r^*)'=T(2\sigma-P_r^*)$ and \eqref{V}. Explicitly, for a real column $y$,
+\begin{align*}
+ y^{(4)}&=(V''+V^2)y+2V'y',\\
+ (y')^{(4)}&=(V'''+4VV')y+(3V''+V^2)y' .
+\end{align*}
+On the entire step the same two integrations bound $y$, and $|y'(0)|+hv_*\sup|y|$ bounds its derivative. The radial endpoints use ball enclosures for $e^h$.
+
+For the determinant-one real transfer $\left(\begin{smallmatrix}A_s&B_s\\C_s&D_s\end{smallmatrix}\right)$ the slope map is
+$Z_s(z)=(C_s+D_sz)/(A_s+B_sz)$. If $d=|A_s+B_sz|$ and the input radius is $r_e$, the image radius about $Z_s(z)$ is at most
+\[
+ \frac{r_e}{d(d-|B_s|r_e)} .
+\]
+This follows by subtracting fractions before taking absolute values. A proposed center $z_1$ incurs the extra error $|C_s+D_sz-z_1(A_s+B_sz)|/d$. Denote the radius so far by $r_1$. The imaginary forcing adds at most
+\[
+ \frac{hE_*+(|z_1|+r_1)h^2E_*/2}{d-|B_s|r_e-h^2E_*/2}.
+\]
+All lower denominators are checked. While normalizing value to one, divide the upper current, enlarged by any positive forcing, by the square of the last denominator. Omitting losses during normalization is conservative.
+
+At the switch from $u$ to $\rho$, a box of endpoints $[X_-,X_+]$ is brought to the common upper radius. The additional log length lies in $[0,X_+/X_--1]$. For the real slope $v$ and imaginary slope $w$ of $Y$, $v'=V-v^2+w^2$ and $w'=-2\gamma D-2vw$. Require positive $v$ on a trial interval enlarged by $1/4$, $D\ge0$ and total possible change in $v$ less than $1/4$. Thus $0<w\le w_{\rm initial}$ on a match. Substitution of the resulting ranges into the same integral bounds sharpens the enclosure.
+
+In the oscillatory part we use real columns as a moving basis. If the state is $B_0 y$, enclose the real transfer product $P_0=A_{\rm step}B_0$, take $B_1$ to be its midpoint and check $\det B_1>0$. The new coordinates are enclosed by
+\[
+ y+B_1^{-1}[(P_0-B_1)y+\text{forcing error}] .
+\]
+Both components of the residual use the old coordinates. Thus each basis change retains its entire uncertainty.
+
+\subsection{Mass of the transported solution}
+When $D>0$, approximate the vector average of $Y$ on the step by the endpoint trapezoid with error $h^2M_* B_*/12$. Cauchy--Schwarz turns the result into a lower bound for $\int D|Y|^2\dd\log\rho$. More precisely, for a positive monomial of order $k$ in $\rho$, the harmonic mean of its weight is its initial value times
+$kh/(1-e^{-kh})\ge1+kh/2$, interpreted continuously at zero. Apply weighted Cauchy--Schwarz separately to each such term in the polynomial part of \eqref{D}, freezing $T$ at its minimum. Use the interval minimum for the pole term if nonnegative, otherwise revert to the full minimum. When $D$ may be negative, pay the full possible positive source.
+
+Write $j_+$ for an upper bound before deducting verified losses and $I_-$ for a lower bound on the positive integral, possibly enlarged by a terminal estimate. Equation~\eqref{logeq} implies the necessary condition
+\begin{equation}\label{ratio}
+ \gamma\le j_+/(2 I_-)\quad\text{if } I_->0 .
+\end{equation}
+Every partial estimate is valid separately. In particular failure to exclude at the lower rate can still improve the upper cap.
+
+\subsection{A second exterior estimate}
+For the dipole we can propagate backwards from a large radius and compare slopes near $\rho=10$. The following comparison also supplies starting data for the final dipole test.
+\begin{lemma}\label{back}
+Suppose a matched solution has, for $\rho\ge R_0$, $V\ge(\rho/k_1)^2$ and $0<D\le\rho^2$. Then, at every $R\ge R_0$,
+\[
+ \frac{j(R)}{2\gamma |Y(R)|^2}\le k_1 R/2+k_1^2/4 .
+\]
+If also $V+(j/|Y|^2)^2\le(\rho/k_2)^2-\rho/k_2$, then
+\[
+ R/k_1\le-\Re(Y'/Y)(R)\le R/k_2 .
+\]
+\end{lemma}
+\begin{proof}
+The modulus $U=|Y|$ obeys $U''=[V+(j/U^2)^2]U$. Compare $U/U(R)$ on the half-line with $\exp[-(\rho-R)/k_1]$. A positive interior maximum of their difference is impossible, and both vanish at infinity. Integrate \eqref{logeq} using this upper exponential to obtain the first bound. Under the second hypothesis the opposite comparison with scale $k_2$ gives a lower exponential. The common initial values give the derivative inequalities.
+\end{proof}
+
+For the first two passes the entering conditions include $\delta<0.101$, $b\le0.6$ and $\gamma<2\,10^{-6}$. The estimates use the following parameters, with slack in the cuts on binding and frequency.
+\[
+ \begin{array}{c|c|c|c|c}
+ R_0& k_1 & k_2 & \delta> & \sigma>\\ \hline
+ 76&32&4&0.039&0.349\\
+ 150&64&4&0.0198&0.346
+ \end{array}
+\]
+Indeed $T>0.98$, $r/\rho\le1+1.7/\rho$, $0<P_r^*<1$, $0<\Re\lambda<2.5$. With $v=1+1.7/R_0$ and the indicated lower bounds $\delta_-,\sigma_-$,
+\[
+ V/\rho^2\ge0.98\sigma_-^2(\delta_--2v/R_0)-R_0^{-2}>1/k_1^2 .
+\]
+The upper bound is $11/(4R_0^2)+0.101v^2/4+10^{-8}<1/25$. Also $D/\rho^2\le(v+8/R_0)^2/2<1$. Substitution of the first estimate in Lemma~\ref{back} proves the second hypothesis for $k_2=4$.
+
+Reverse the real matrix, changing the sign of the derivative coordinate. For a real slope the fractional map is increasing on its checked positive denominator interval. An imaginary input of magnitude $\phi$ changes its real part by at most $|B_s|\phi^2/d^3$, by subtracting the two fractions. Include the forcing error separately. The two integrations allow the same average estimate on backward steps. To express the result at the matching edge divide a lower integral by the upper squared endpoint amplitude and an upper integral by its positive lower bound. Disjoint real slopes exclude a match. Otherwise the backward current integral can provide a terminal value for \eqref{ratio} in place of \eqref{vir}.
+
+\subsection{The finite cover}
+\begin{prop}\label{leaves}
+Every competitor is a dipole in one of $220\,479$ closed boxes in $(x,L,s,\delta)$. Throughout the physical part of the cover,
+\[
+ b>10^{-5},\quad 0.042<\delta<0.078,\quad
+ 104/256\le x\le116/256,\quad \gamma<2\,10^{-7}.
+\]
+\end{prop}
+\begin{proof}
+Cross each of the $91$ intervals with $16$ equal closed slabs in $L$, \eqref{binding} in $\delta$ and $[0.43999,1]$ or $[0.61999,1]$ in $s$. These cuts overlap Proposition~\ref{two}. The first pass covers the padded rate interval from $\glo$ to $1.500000001\,10^{-6}$. Apply \eqref{loss}, the broad flux test and then direct transport. If a box crosses the large-binding split, separate at $0.30$ when its upper endpoint exceeds $0.32$. Other splits use weighted widths. In every case the two closed children share exactly one split coordinate value. A failed trial alone never excludes a point.
+
+The $1\,456$ initial cells leave $343\,618$ boxes in $34$ dipole bins and none on the quadrupole. Each open box carries the path of its splits and the smallest valid upper cap along the path. For a ratio bound relative to the lower rate below nine, multiply by $1\,724\,405$, round up and add one in units of $10^{-13}$. This covers the actual lower-rate factor. The largest exported integer is $1\,999\,457$. Thus the refinement band $[1.7244,2]\,10^{-7}$ suffices.
+
+Group by frequency bin, initial slab and whether $\delta_{\min}<0.04$. Round hulls out to the grid $2^{-20}$. The refined tests cover $476$ hulls comprising $123\,139$ actual boxes. They include all low-binding groups and both groups outside bins $104$ through $115$. In each remaining bin a separate calculation covers
+\begin{equation}\label{wedge}
+ 0\le L\le0.000125,\qquad 0.78999\le s\le1,\qquad
+ 0.020\le\delta\le0.094 .
+\end{equation}
+All $488$ tests succeed. The last two ranges contain all remaining rows. The wedge calculation keeps the whole $L$ interval during subdivision. No boundary condition is asserted at $b=0$. The factored initial data and their weighted error estimates are applied for every positive $b$ in the closed interval evaluation.
+
+At the shared machine endpoint for $0.000125$, exactly $1\,750$ boxes need clipping. Its integer in units $2^{-64}$ is $2305843009213694$. The $220\,479$ remaining boxes are compared bijectively with the stored rows, using all eight actual binary endpoints, path, slab, bin and cap. The $\delta$ bounds follow directly. Minimizing $Ls(1-2x)/(2x)$ on each row gives the common lower bound $192616583131522/2^{64}>10^{-5}$. Because the original square in \eqref{scaled} preceded any charge restriction, this excludes the entire sufficiently near-extremal wedge for competitors, uniformly in charge.
+\end{proof}
+
+\section{From the residual boxes to a frequency disk}\label{transfer}
+\subsection{Projecting to physical controls}
+For $m=1$ the coordinate $x$ is exactly $\sigma$. Pass from $(x,L,s,\delta)$ to $(x,b,c,\delta)$ using \eqref{scaled} and \eqref{loss}. At fixed $x$, the solution $y=1-a$ of
+\[
+ xy^2+(1-2x)y=z_0,\qquad z_0=(1-2x)(1-s)-xb^2
+\]
+is increasing in $z_0$. At fixed $z_0$ it is increasing in $x$ on $0\le y<1$. Use monotone endpoint substitutions and integer square roots, rounding outwards, then $c=y(2-y)-b^2$. Negative upper bounds may be clamped to zero since only physical points matter. Enlarge the projections to the $2^{-20}$ grid with an extra unit on the gap, charge and binding bounds, clipping at zero charge. Slice at $b=j/32$ and $c=k/16$. Group by $(i,j,k)$ and a binary tag distinguishing small lower binding near $0.05$. The tag only selects a hull. Each fragment keeps its full binding interval.
+
+This gives $216$ hulls. For comparison, Table~\ref{bins} lists the unsliced input counts. The trial for the maximum lies strictly inside the coordinate intervals of row $136\,807$ in zero-based order, in bin $111$.
+\begin{table}[ht]
+\centering
+\caption{Dipole boxes by $i=\lfloor256x_{\min}\rfloor$ before projection. Every box is retained with all its faces.}\label{bins}
+\begin{tabular}{@{}cr@{\qquad}cr@{\qquad}cr@{\qquad}cr@{}}
+\toprule
+$i$&boxes&$i$&boxes&$i$&boxes&$i$&boxes\\
+\midrule
+104&9817&107&18552&110&21168&113&21436\\
+105&11626&108&21336&111&22784&114&19811\\
+106&14657&109&20774&112&22517&115&16001\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Charge coverage]\label{projection}
+Every physical point of every input row is in a tested hull, including any admissible point at $c=0$.
+\end{lemma}
+\begin{proof}
+The padded interval projection independently checks $271\,673$ closed fragments against the hulls. There are $37$ intersections reducing to $[0,0]$ in charge, from $34$ different rows. To resolve these, eliminate $a$ instead and set
+\[
+ W_c(c)=1-b^2-c-[s+(2-2s-c)x]^2 .
+\]
+The bracket is between zero and one on the physical coordinate ranges and $W_c'<0$ because $x<1/2$. For all $34$ rows the exact integer test after clearing denominators gives
+\[
+ 1-b_{\min}^2-[s_{\min}+2(1-s_{\min})x_{\min}]^2<0 .
+\]
+This is an upper bound for $W_c(0)$ throughout the row, so these rows contain no physical point.
+
+For a separate test on every row, bound $Ls(1-2x)/(2x)$ by directed integer division. At fixed $c$ the bracket in $W_c$ increases in $s$ and is affine in $x$. Extremize it at the endpoints and bisect the two monotone outer equations on the charge grid. This calculation covers $266\,660$ fragments using $214$ of the hulls. Both tests verify containment in all four coordinates. The difference in counts reflects different outward enlargements. No original interval or visited search interval has zero width.
+\end{proof}
+
+\subsection{A necessary matching condition}
+Use the widened band $[\glo,\ghi]$, $\ghi=2.00001\,10^{-7}$, with machine endpoints as described in Section~\ref{arithmetic}. In the next equations $g$ denotes its actual lower endpoint. For a match put
+\[
+ U=\Re(R'/R),\quad J_s=(g/\gamma)\Im(R'/R),\quad V_0=V-T(2-T)/4 .
+\]
+By \eqref{logeq} and positivity of $j$, throughout the exterior
+\begin{align}
+ U'&=V_0-TU-U^2+(\gamma J_s/g)^2,\notag\\
+ J_s'&=-2gD-(T+2U)J_s,\qquad J_s>0 .\label{realmodel}
+\end{align}
+At $\rho=12$ compare forward transport of the ingoing line with backward transport of the recessive line. We seek an enclosure for the real difference and an upper bound for the forward minus backward current variable. Both differences must vanish. Keeping a one-sided bound on the forward current avoids resolving an exponentially small difference between phase terms.
+
+Use \eqref{frow} at degree $12$ and \eqref{riccati} to the first edge at or above $\rho=0.5$. During this part put $W_s=l_r\Im(R'/R)$. Then
+\[
+ W_s'=-2U W_s-2\gamma l_rD,\qquad U=\Re z_{\rm h}+\gamma A/l_r .
+\]
+Use the integrating factor $\exp I$, $I=2\int\Re z_{\rm h}\dd\log\rho$. Since $W_s>0$, omit the favorable damping $2\gamma A/l_r$. The positive source is bounded above by
+\[
+ 2\gamma\max(0,-t_r P_r^*)\exp I .
+\]
+Bound the exponent over the step by its endpoint enclosure plus twice the log length times $\sup|\Re z_{\rm h}|$. At the switch divide by $l_r\exp I$ and use $g/\gamma\le1$. This gives the initial upper model for $J_s$.
+
+All hulls satisfy $b\le0.18$, $c\le0.32$, the stated frequency range and $0.042<\delta<0.078$. At $\rho\ge112$, use
+\[
+ \frac r\rho\le1+\frac{1.18}{112},\quad T\ge(1+0.36/112)^{-1},
+ \qquad 0<P_r^*<1,\quad 0<t_r/l_r<3 .
+\]
+Substitution into \eqref{V}--\eqref{D}, using $0<\Re\lambda<2.5$, gives
+\[
+ \rho^2/400<V,\qquad V+10^{-10}\rho^2<(\rho/7)^2-\rho/7,\qquad
+ 0<D<\rho^2 .
+\]
+Lemma~\ref{back} with $k_1=20$ bounds $j/|Y|^2$ by $2\gamma(10\rho+100)$, whose square fits the reserved $10^{-10}\rho^2$. Use $k_2=7$ and subtract $T/2$ from the real slope of $Y$. The backward initial intervals at $112$ are therefore
+\[
+ -16.5\le U\le-5,\qquad 0\le J_s\le0.00072 .
+\]
+
+\subsection{Quadratic dependence on the controls}
+An independent interval for each coefficient in \eqref{realmodel} loses useful correlation between the two ends. Map the four coordinates $(x,b,c,\delta)$ of a cell to $[-1,1]^4$. Represent each real coefficient by a polynomial of total degree at most two and an absolute error. All growth uncertainty is in the error. Write $v_i$ for the constant, $l_i$ for the sum of absolute nonconstant coefficients, $q_i$ for the quadratic part of that sum and $e_i$ for the error. On multiplication the discarded terms and input errors cost at most
+\[
+ |v_1|e_2+|v_2|e_1+(q_1+e_1)(l_2+e_2)+l_1(q_2+e_2).
+\]
+Indeed every discarded product has at least one quadratic factor times a nonconstant one. Double counting some products is safe. We bound roundoff separately. For an approximate quotient $Q$ of $A$ by $B$, use the norm of $A-BQ$ divided by a positive lower bound for $|B|$. For square roots use the analogous residual and a lower bound for the sum of the two roots. The exponential uses its quadratic expansion around the constant with the full cubic remainder.
+
+\subsection{Time polynomials and first exit}
+Each step is $\rho=X+Hv$ for $0\le v\le1$, $h=H/X$. Here $H$ denotes the signed radial increment only. The two positive endpoints are within a factor two, so their floating-point subtraction is exact. Use a degree-eight trial in $v$ with the preceding parameter coefficients. Clear the denominators by multiplying the equation for the $v$ derivative by $(1+hv)l_r$ for \eqref{riccati} or $(1+hv)l_r^2$ for \eqref{realmodel}. The right sides acquire the factors $hl_r$ or $hl_r^2$. Omit the current square in the real trial and bound it separately. The coefficient of order $i$ recursively determines a proposal for the next order since the derivative multiplier has positive constant term.
+
+Evaluate the polynomial residual including every power through $17$ or $18$ respectively. For integrated error on any subinterval a coefficient of degree $i$ costs its norm divided by $i+1$ and the positive minimum of the multiplier. Coefficient rounding is included. For a real trial component $A(v)=\sum A_j v^j$, define $d_{-1}=0$ and $d_j=A_j-hd_{j-1}$. Polynomial division gives
+\begin{equation}\label{integral}
+ \left|\int_0^1\frac{h A(v)}{1+hv}\dd v
+      -h\sum_{j=0}^8\frac{d_j}{j+1}\right|
+ \le\frac{|d_8|h^2}{10\min(1,1+h)} .
+\end{equation}
+For the log increment use $2\artanh(h/(2+h))$ through the fifth power with geometric tail from degree seven.
+
+Let $m_d$ bound below the full signed log integral of $T+2A$ and $d_*$ bound below $H(T+2A)/\rho$ on the step. Let $h_*$ bound $|H|/\rho$ above. In the phase equation $A$ denotes the real part of the trial. For input disk radius $r_0$ and sum of integrated defects $E$, require a proposed radius $B_*>2(r_0+E)$ with $d_*-h_* B_*\ge-0.6$. The argument of \eqref{riccati} gives a uniform enclosure since $e^{0.6}<2$. At the endpoint the error is bounded by
+\[
+ r_0\exp(-m_d+h_*B_*)+E\max(1,\exp(-d_*+h_* B_*)).
+\]
+Use the uniform bound in the phase integral, paying the evaluation error again on recentering.
+
+\begin{lemma}[Two-component enclosure]\label{twocomp}
+For \eqref{realmodel} let $A,B$ be the two trial components with integrated defects $E_A,E_B$. For proposed errors $a_1,b_1$ put $J_{\max}=\sup|B|+b_1$ and
+\[
+ E'_A=E_A+h_*(\ghi J_{\max}/g)^2,\qquad
+ E'_B=E_B+2h_*a_1J_{\max},
+\]
+using the actual padded upper rate. For each component let $r$ be its input error. If $(r+E')\max(1,\exp(-d_*+h_*a_1))$ is strictly less than its proposed radius, both enclosures hold over the whole step. On the forward side the second error may be one-sided above.
+\end{lemma}
+\begin{proof}
+Write $U=A+u$. The real error has damping $T+2A+u$. The current error has damping $T+2A$ and extra source $-2uJ_s$. Before a first exit, $0<J_s\le J_{\max}$ on any match, even with the one-sided convention. Integration of the two scalar inequalities gives the stated bounds, contradicting first exit. This works also for the backward step because the signed increment is inside the damping estimates. At the endpoint the factor on the initial error can be replaced by $\exp(-m_d+h_*a_1)$ by \eqref{integral}.
+\end{proof}
+
+\subsection{The terminal alternatives}
+Introduce the real tube and the moving complex disk
+\begin{align}
+ \cT&=[0.072,0.092]\times[0.4454,0.4524]\times[0,0.002]
+       \quad\text{in }(b,\mu,c),\label{tube}\\
+ \wc(\mu)&=0.434792777+0.888(\mu-0.448905),\qquad
+ |\omega-\wc(\mu)|<\rd=0.00025 .\label{disk}
+\end{align}
+\begin{prop}\label{radial}
+Every competitor has controls in \eqref{tube} and frequency in \eqref{disk}.
+\end{prop}
+\begin{proof}
+Let $A_*$ model the forward minus backward real slope and $B_*$ the corresponding upper model of the scaled current difference. Exclude if the range of $A_*$ misses zero or if an upper bound for $B_*-\alpha A_*$ is negative. Any finite real $\alpha$ works. Taking the ratio of linear binding coefficients often cancels the leading uncertainty. Alternatively, isolate the linear binding term of $A_*=0$, keeping all mixed and squared terms in the residual. Intersect the resulting interval, in its original scale, with the old one. Every actual match survives this contraction. If necessary bisect, retaining the shared face.
+
+To test entry into the disk use $\mu=\sqrt{x^2(1+\delta)-\gamma^2}$ and
+\[
+ x-\wc(\mu)=x(1-0.888\sqrt{1+\delta})-\wc(0)
+             +\frac{0.888\gamma^2}{x\sqrt{1+\delta}+\mu}.
+\]
+An allowance of $10^{-14}$ covers the decimal constants. The real test requires magnitude below $0.00024999$, leaving room for the imaginary part. Independently the real offset increases with $x$ and decreases with $\delta$ on the accepted boxes. For example, with $x_-,\delta_-,\delta_+$ their endpoints and $G=2.00002\,10^{-7}$, one checks
+\[
+ 0.888^2(1+\delta_+)^2<1+\delta_--(G/x_-)^2 .
+\]
+Endpoint evaluation on the larger band $[1.72440400088,2.00002]\,10^{-7}$ verifies every entry with complex offset below $4.655\,10^{-5}$.
+
+There are $2\,515$ trials, $70$ unsuccessful enclosures and $474$ binding contractions. The binary subdivisions satisfy the exact count
+\[
+ 216+1\,323=35+1\,329+175 .
+\]
+The three terms on the right count real separation, current exclusion and disk inclusion respectively. No box remains undecided. The $175$ entries are terminals of a cover by overlapping hulls. This comparison makes no claim that the original boxes are empty of modes.
+\end{proof}
+
+\section{The infinite determinant and its zero count}\label{analytic}
+\subsection{The angular fraction}
+The disk calculation uses $m=\ell=1$. At complex controls take the holomorphic branches $a=\sqrt{1-b^2-c}$ and $k=\sqrt{\mu^2-\omega^2}$ with positive real parts on the prescribed polydisks. Throughout, $|\epsilon|<1/2$. The circle $|\lambda-2|=1$ therefore separates a rank-one spectral projection of \eqref{angular}. The corresponding eigenvalue is holomorphic. For odd $j\ge1$ put
+\[
+ g_j=(j^2-1)/(4j^2-1),\quad
+ d_j=j(j+1)+\epsilon(g_j+g_{j+1}),\qquad
+ q_j=\epsilon^2 g_{j+1}g_{j+2}.
+\]
+The Legendre coefficients used in Lemma~\ref{schur} give the descending Schur substitutions
+\begin{equation}\label{angfrac}
+ v_j=(d_j-\lambda-q_j v_{j+2})^{-1}\quad(j\ge3),\qquad
+ \lambda=d_1-q_1v_3 .
+\end{equation}
+At odd $J\ge3$ the missing tail satisfies $|v_J|\le[J(J+1)-3]^{-1}$ by the resolvent bound at the true $\lambda$, since $|\lambda-2|\le1/2$. Start with an enclosure of that disk and apply \eqref{angfrac} repeatedly, each time starting the complementary resolvent with this bound. Each substitution encloses the same eigenvalue. No convergence assumption about a finite angular matrix is needed.
+
+\subsection{From the Heun equation to the Leaver rows}\label{fraction}
+Define the radial variable and constants
+\begin{gather}
+ z_L=\frac{r-p}{r-p_-},\qquad
+ P_L=\frac{K(p)}{2b},\quad \beta=-\ii P_L,\qquad
+ B_L=1+2\beta,\quad E_L=2(\beta+h_\infty),\notag\\
+ S_L=4bk,\qquad F_L=E_L^2/4+(P_L-2\omega)^2,\notag\\
+ V_L=4P_Lp\omega-\mu^2p^2-\lambda-a^2\omega^2+2am\omega
+                   -B_L(1+h_\infty+S_L/2).\label{levco}
+\end{gather}
+The subscript $L$ in this section refers to the recurrence. The inner horizon combination $P_L-2\omega$ follows from $A(p)-A(p_-)=4b$, also at nonzero charge. Factor the two asymptotics by writing
+\begin{equation}\label{series}
+ R=e^{-kr}z_L^\beta(1-z_L)^{1+h_\infty}\sum_{n\ge0}a_n z_L^n .
+\end{equation}
+Here $a_n$ are series coefficients. For a single factored monomial the logarithmic Euler derivative is
+\[
+ G_n^{\rm E}=n+\beta-\frac{(1+h_\infty)z_L}{1-z_L}
+                         -\frac{2bkz_L}{(1-z_L)^2}.
+\]
+Since $\Delta/(\dd r/\dd z_L)=2bz_L$, dividing the radial derivative term by this monomial gives
+$(1-z_L)^2[(G_n^{\rm E})^2+z_L\partial_{z_L}G_n^{\rm E}]/z_L$.
+Adding $K^2/\Delta-\cM$ cancels the remaining poles at $z_L=1$. The result is
+\[
+ \frac{n(n+B_L-1)}{z_L}-D_n+G_{n+1}z_L,
+ \quad
+ \begin{cases}
+ D_n=2n^2+n(1+B_L+E_L+S_L)-V_L,\\
+ G_n=n(n+E_L)+F_L .
+ \end{cases}
+\]
+Thus with $a_{-1}=0$, $a_0=1$, the equations are
+\begin{equation}\label{rec}
+ \alpha_n a_{n+1}-D_n a_n+G_n a_{n-1}=0,\qquad
+ \alpha_n=(n+1)(n+B_L).
+\end{equation}
+Eliminating successive coefficients from the recessive end yields
+\begin{equation}\label{fractioneq}
+ T_n=\frac{G_n}{D_n-\alpha_nT_{n+1}}\quad(n\ge1),\qquad
+ \cF(\omega)=V_L+B_LT_1 .
+\end{equation}
+Equivalently the zero equation is
+\[
+ 0=V_L+\cfrac{B_L G_1}{D_1-\cfrac{\alpha_1G_2}
+                  {D_2-\cfrac{\alpha_2G_3}{D_3-\cdots}}}.
+\]
+We next specify the end condition on this fraction and justify its equivalence to recession.
+
+\subsection{Invariant disks for all large indices}
+Write $s_L=\sqrt{S_L}$ with $\Re s_L>0$. At an integer $N$ put $X=N^{-1/2}$. The following test works with uniform bounds on a complex parameter box. In the formulas lower estimates are used for real parts and upper estimates for moduli.
+\begin{lemma}[Infinite tail]\label{infinite}
+Set
+\begin{align*}
+ f_0&=|1+B_L|+|B_L|X^2,\quad g_0^*=|E_L|+|F_L|X^2,\\
+ u_0&=|s_L|\,[f_0+(1+f_0X^2)/2]+X|V_L+B_L|,\\
+ y_0&=\Re s_L-|s_L|^2 X/2,\qquad
+ d_0=\Re s_L-X(|E_L+S_L|+Xu_0),\\
+ L_0&=u_0+|s_L(E_L+S_L)|+X|F_L|.
+\end{align*}
+Suppose $y_0>0$ and there is $K_*>0$ such that
+\begin{equation}\label{tailtest}
+ \begin{aligned}
+ l_0&=d_0-XK_*(1+f_0X^2)>0,\qquad K_*(l_0+y_0-X f_0)>L_0,\\
+ 2l_0&>X(g_0^*+f_0+f_0g_0^*X^2).
+ \end{aligned}
+\end{equation}
+There is a unique backward tail of \eqref{fractioneq} in the disks
+\[
+ |T_n-(1-s_L/\sqrt n)|\le K_*/n,\qquad n\ge N .
+\]
+It is holomorphic wherever the tests hold locally uniformly.
+\end{lemma}
+\begin{proof}
+Put $x_n=n^{-1/2}$ and $C_n=1-s_Lx_n$. At the central input $C_{n+1}$, the divisor divided by $n^2$ is
+\[
+ D=1+s_Lx_n+(E_L+S_L)x_n^2+x_n^3 U,\qquad |U|\le u_0 .
+\]
+Indeed $\alpha_n/n^2=1+(1+B_L)x_n^2+B_Lx_n^4$ and $0\le1-(1+x_n^2)^{-1/2}\le x_n^2/2$. Also $|C_n|\le1-y_0x_n$. Cancellation through order two gives
+\[
+ |1+E_Lx_n^2+F_Lx_n^4-C_n D|\le L_0x_n^3.
+\]
+For inputs within $K_* /(n+1)$ of $C_{n+1}$ the normalized divisor has modulus at least $1+l_0x_n$. The image distance to $C_n$ is bounded by
+\[
+ \frac{L_0x_n^3+(1-y_0x_n)(1+f_0x_n^2)K_* x_n^2}{1+l_0x_n}
+ <K_*x_n^2 .
+\]
+The derivative modulus is at most
+\[
+ \frac{(1+f_0x_n^2)(1+g_0^*x_n^2)}{(1+l_0x_n)^2}.
+\]
+By \eqref{tailtest} this is at most $1-\eta x_n$ for some $\eta>0$. The product tends to zero since $\sum x_n$ diverges. Starting arbitrarily far out with the centers gives a locally uniform holomorphic limit, independent of the starting values within the disks.
+\end{proof}
+
+\begin{prop}[Boundary equivalence]\label{equiv}
+At real physical controls with $\gamma>0$, if $\Re B_L>0$, Lemma~\ref{infinite} holds and every intervening divisor in \eqref{fractioneq} is nonzero, a match is equivalent to $\cF(\omega)=0$.
+\end{prop}
+\begin{proof}
+The disk $|z_L|<1$ maps to $\Re r>1$. The ingoing series after factoring has a removable singularity at the horizon and extends throughout this disk by the differential equation. It extends locally across its boundary away from $z_L=1$. If there is a match, Lemma~\ref{volterra} gives boundedness also on approach to $1$ from inside the disk, including tangential approach. Indeed $1-z_L=2b/(r-p_-)$ and $z_L^{-\beta}$ is bounded there. The quotient by the ingoing power is single-valued by regularity at zero. Cauchy's formula now bounds all $a_n$.
+
+Using \eqref{rec}, the defects satisfy
+\[
+ a_{n+1}-T_{n+1}a_n
+ =\frac{D_n-\alpha_n T_{n+1}}{\alpha_n}(a_n-T_n a_{n-1}).
+\]
+The factor is nonzero and its modulus is $1+\Re s_L/\sqrt n+O(1/n)$. Thus a nonzero first defect would grow without bound. The zeroth row forces $\cF=0$. Conversely a zero makes all defects vanish. Products of the $T_n$ are then summable, by their $1-\Re s_L/\sqrt n+O(1/n)$ modulus. The series is bounded along the real ray to $1$. The independent growing exponential from Lemma~\ref{volterra} is impossible, proving recession.
+\end{proof}
+
+\subsection{Complex neighborhoods of the physical tube}
+Introduce normalized variables $(X,Y,Z)$ by
+\begin{equation}\label{standard}
+ (b,\mu,c)=(0.082,0.4489,0.001)+(0.010X,0.0035Y,0.001Z).
+\end{equation}
+The real cube is precisely \eqref{tube}. For $q>1$ let $\mathcal E_q$ denote the filled ellipse with foci $\pm1$ and semiaxes $(q+q^{-1})/2,(q-q^{-1})/2$. In the following calculation the frequency is $\omega=\wc(\mu)+\rd\zeta$, including the complex displacement of the center.
+
+\begin{theorem}[One analytic frequency]\label{one}
+For $(X,Y,Z)$ in
+$\mathcal E_{2.2}\times\mathcal E_{2.8}\times\mathcal E_{21}$,
+the determinant is holomorphic for $|\zeta|\le1$, has modulus greater than $0.01655461$ on the circle, and has exactly one zero inside, counted with multiplicity. Its frequency $w(b,\mu,c)$ is holomorphic on a neighborhood of this product.
+\end{theorem}
+\begin{proof}
+We detail the finite inequalities establishing the strict boundary bound. Take $8,6,1$ strips along the respective real axes. For semiaxes $A_e,D_e$ after physical scaling, the center of strip $i$, numbered from zero in $n$ strips, is displaced from the ellipse center by $vA_e$ with $v=(2i+1-n)/n$. A containing disk has radius
+\begin{equation}\label{strip}
+ \sqrt{(A_e/n)^2+D_e^2[1-(|v|-1/n)_+^2]}+2\,10^{-10} .
+\end{equation}
+Indeed the greatest possible vertical coordinate occurs at the point nearest the center horizontally. For a single strip use $A_e+2\,10^{-10}$. This gives $48$ products of three disks, each tested with the full fourth disk $|\zeta|\le1$.
+
+Represent holomorphic functions on unit polydisks by total-degree polynomials plus uniform absolute error. Write $\|p\|_j$ for the sum of coefficient moduli of degree $j$, $\|p\|=\sum_j\|p\|_j$. On truncation to degree $d$ the discarded product of two polynomials costs
+\[
+ \mathcal L_d(p,q)=\sum_{i+j>d}\|p\|_i\|q\|_j .
+\]
+Add $\|p\|e_q+(\|q\|+e_q)e_p$ for the input errors. For division determine successive quotient coefficients by the triangular convolution. The residual after solving through degree $d$ is bounded by the discarded product plus the input errors. More precisely, for $(p+t)/(q-t)$ with shared uncertainty $|t|\le r$ and polynomial quotient $y$, take error
+\[
+ \frac{e_p+\|y\|e_q+\|1+y\|r+\mathcal L_d(y,q)}
+ {|q(0)|-\sum_{j>0}\|q\|_j-e_q-r}.
+\]
+Require a positive denominator. The shared term follows by subtracting $y(q-t)$ before estimating. Square roots use a residual divided by a positive lower bound for the real part of the sum of the two roots. Require the radicand in the right half-plane. Coefficient radii from ball operations are added to the error when recentering.
+
+Use \eqref{angfrac} with $J=15$ and eight substitutions of the eigenvalue enclosure. Test $|\epsilon|<1/2$, $\Re k,\Re B_L,\Re S_L>0$ throughout. At $N=36\,000$ use Lemma~\ref{infinite}, searching the positive quarter-integers up to $30$ for $K_*$. For backward evaluation write $W_n=T_n-1$. Then
+\begin{equation}\label{stable}
+ W_n=\frac{Q_n}{G_n-Q_n},\qquad
+ Q_n=F_L+V_L+B_L-nS_L+\alpha_n W_{n+1}.
+\end{equation}
+This form cancels the leading terms before interval evaluation. For large indices use scalar disks. If $Q_n,G_n$ have centers $q_*,g_*$ and radii $r_q,r_g$, the centered quotient $y=q_* /(g_*-q_*)$ needs enlargement by
+\[
+ (|1+y|r_q+|y|r_g)/(|g_*-q_*|-r_q-r_g)
+\]
+in addition to its arithmetic radius. At smaller indices the polynomial degree increases according to the index range.
+\[
+ \begin{array}{c|rrrr}
+ n & 35999\text{ to }3000&2999\text{ to }500&499\text{ to }135&134\text{ to }1\\ \hline
+ d&0&1&2&4\\
+ \text{coefficients}&1&5&15&70
+ \end{array}
+\]
+At a degree increase the already incurred error is retained. An omitted old coefficient is never recovered as exact data. Each denominator test is strict. The final row is $V_L+B_L(1+W_1)$.
+
+For the resulting polynomial $p$ let $f_1$ be its pure linear $\zeta$ coefficient. With $e_p$ its uniform remainder, the $256$-bit ball calculation on every product verifies
+\begin{equation}\label{margin}
+ |f_1|-\sum_{\alpha\ne(0,0,0,1)}|p_\alpha|-e_p>0.01655461 .
+\end{equation}
+The smallest margin occurs at index $14$ in the order with the six mass strips varying fastest. The calculation uses absolute coefficient sums across the other three disks. Thus for every fixed control the straight homotopy to $f_1\zeta$ misses zero on $|\zeta|=1$. Rouch\'e's theorem gives count one. Simplicity and the implicit function theorem give local holomorphic roots. They agree on overlaps because the frequency disk for common controls is identical. Strict bounds and compactness give the neighborhood assertion.
+\end{proof}
+
+\begin{cor}\label{nodebound}
+For any trial frequency $v$ inside the disk, the unique frequency satisfies
+\[
+ |v-w|\le\frac{2\rd}{0.015}|\cF(v)|.
+\]
+\end{cor}
+\begin{proof}
+Apply the maximum modulus principle to $(v-w)/\cF(v)$ with its removable singularity filled in. On the boundary use \eqref{margin} and the diameter of the disk.
+\end{proof}
+The use of a simple zero matters here. A small determinant at an approximate frequency alone would supply neither a root count nor an error in the frequency.
+
+\section{Uniform bounds from the tensor samples}\label{surface}
+Let $\Gamma(b,\mu,c)=\Im w(b,\mu,c)$ on the real tube. The moving center is real there. We interpolate only the imaginary part. All complex estimates in this section are made on $w-\wc$, which is holomorphic and bounded by $\rd$ on the product of ellipses.
+
+\subsection{Verification of the samples}
+Use first-kind Chebyshev points in the three coordinates of \eqref{standard}. Write $\mathbf N=(42,32,11)$ and
+\[
+ t_{i,N}=\cos\left(\frac{(2i+1)\pi}{2N}\right),\qquad 0\le i<N.
+\]
+At tensor index $(i,j,k)$, the row numbered $352i+11j+k$ supplies integers $u,v$ and the complex proposal
+\[
+ \omega_{\rm tr}=0.43+10^{-21}u+\ii\,10^{-22}v .
+\]
+Membership in \eqref{disk} is checked before estimating its residual. Use a fresh infinite tail at $N=6200$ on each row. For the finite part of \eqref{fractioneq} the inverse of a circular disk of center $z$ and radius $r<|z|$ has center $\bar z/(|z|^2-r^2)$ and radius $r/(|z|^2-r^2)$. This follows by clearing the denominator in $|1/y-z|\le r$. Apply this to each next divisor, multiply by $G_n$ and include the radius of the newly computed center when taking its midpoint.
+
+\begin{lemma}\label{samples}
+At all $14\,784$ nodes the distance from the proposal to the true frequency is less than $8.80\,10^{-21}$. The error in the transported value
+\[
+ 10^{-20}\left\lfloor(v+50)/100\right\rfloor
+\]
+as an approximation to $\Gamma$ is below $1.327\,10^{-20}$.
+\end{lemma}
+\begin{proof}
+The maximum of the bounds in Corollary~\ref{nodebound}, using the infinite tails just described, is below the first limit. Add to each bound the absolute difference between the transported value and $10^{-22}v$ before taking the maximum. This gives the second limit. The calculation uses $256$-bit balls for the cosines as well as for the determinant. The grid order, every index and each transported integer are checked by decoding the entire table.
+\end{proof}
+
+\subsection{From interpolation to derivatives}
+Write $\mathsf T_n(\cos\theta)=\cos(n\theta)$. For a multi-index $\alpha$ use the product basis $\mathsf T_\alpha$. Let $p$ be the polynomial obtained by solving the three successive interpolation systems in balls and retaining the coefficients of modulus proved greater than $4\,10^{-22}$. All discarded coefficients enter the error estimates. There are $209$ retained terms.
+
+\begin{lemma}[Weighted coefficient error]\label{weights}
+Let $q=(2.2,2.8,21)$, let $w_\alpha=\prod_{j=1}^3\alpha_j^{e_j}$ with $e_j$ nonnegative integers and $0^0=1$, and write $\alpha<\mathbf N$ for coordinatewise strict inequality. If $a_\alpha$ are the interpolated coefficients before discarding, a weighted absolute error bound is
+\begin{align}
+ \mathcal E(w)={}&16\rd\sum_{\alpha\not<\mathbf N}w_\alpha\prod_j q_j^{-\alpha_j}
+      +2\,10^{-20}\sqrt{8\sum_{\alpha<\mathbf N}w_\alpha^2}\notag\\
+ &+\sum_{\alpha\ \mathrm{discarded}}|a_\alpha|w_\alpha .\label{weightserr}
+\end{align}
+Arithmetic uncertainty of the retained coefficients stays in their balls.
+\end{lemma}
+\begin{proof}
+Use $t=(z+z^{-1})/2$ in each variable. Laurent symmetry and Cauchy's estimate on the three circles bound the true coefficients by $8\rd\prod q_j^{-\alpha_j}$. On the real cube taking imaginary parts preserves that bound. On a first-kind grid a cosine aliases to zero or to one signed cosine of no higher degree. This follows by reducing its index modulo $2N$ and reflecting at $N$. The product weight cannot increase. The omitted series and its aliases cost at most twice the weighted tail.
+
+For the node errors use the normalized discrete inner product. The tensor cosines are orthogonal with squared norms at least $1/8$. Thus the sum of squares of the coefficient errors from the data alone is at most $8(2\,10^{-20})^2$ by Lemma~\ref{samples}. Cauchy--Schwarz gives the middle term. The last term is direct.
+\end{proof}
+
+For evaluating the first term, disjointly partition the omitted indices by the first coordinate that reaches its cutoff. Each resulting sum is a product of geometric moments. In one variable, with $p(i)=i^e$ and forward difference $\Delta_f$,
+\[
+ \sum_{i\ge n} i^e z^i
+ =z^n\sum_{j=0}^e\frac{(\Delta_f^j p)(n)z^j}{(1-z)^{j+1}} .
+\]
+This follows by expanding $p(n+i)$ in binomial coefficients. In particular the unweighted alias allowance is
+\begin{equation}\label{alias}
+ 16\rd\prod_j(1-q_j^{-1})^{-1}
+          \left[1-\prod_j(1-q_j^{-N_j})\right]<1.428\,10^{-16}.
+\end{equation}
+The size of the ellipses matters. Replacing all three parameters by $6/5$ in this same expression gives a value between $0.118$ and $0.119$. The bound for the actual grid uses the full complex neighborhoods in Theorem~\ref{one}.
+
+For first derivatives use $|\mathsf T_n'|\le n^2$ on the closed interval. For second derivatives needed near the maximum, the normalized coordinates satisfy $|X|\le0.92$, $|Y|\le0.25$. On $|t|\le d<1$, differentiating the cosine formula gives
+\[
+ |\mathsf T_n'|\le\frac{n}{\sqrt{1-d^2}},\qquad
+ |\mathsf T_n''|\le n^2\left(\frac1{1-d^2}+\frac{d}{(1-d^2)^{3/2}}\right).
+\]
+Use these bounds on the respective axes for mixed and pure second derivatives. Divide each derivative by its physical scale in \eqref{standard}. For example the $b\mu$ error uses weights $\alpha_1\alpha_2$ and factor
+\[
+ [0.010(0.0035)\sqrt{(1-0.92^2)(1-0.25^2)}]^{-1}.
+\]
+Table~\ref{errors} gives the resulting allowances.
+
+\begin{table}[ht]
+\centering
+\caption{Absolute approximation errors in physical gap coordinates. The first four bounds hold on the entire tube. The last three use the interior ranges above.}\label{errors}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+Quantity & weight & error below & Quantity & weight & error below\\
+\midrule
+$\Gamma$ & $1$ & $1.504\,10^{-16}$ &
+ $\Gamma_{bb}$ & $\alpha_1^2$ & $2.119\,10^{-8}$\\
+$\Gamma_b$ & $\alpha_1^2$ & $9.723\,10^{-12}$ &
+ $\Gamma_{b\mu}$ & $\alpha_1\alpha_2$ & $4.514\,10^{-10}$\\
+$\Gamma_\mu$ & $\alpha_2^2$ & $1.879\,10^{-11}$ &
+ $\Gamma_{\mu\mu}$ & $\alpha_2^2$ & $7.203\,10^{-9}$\\
+$\Gamma_c$ & $\alpha_3^2$ & $4.541\,10^{-12}$ &&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For evaluating a differentiated polynomial use
+\[
+ \mathsf T_n'=n\!\!\sum_{j=n-1,n-3,\ldots\,\ge0}(2-\mathbf1_{j=0})\mathsf T_j .
+\]
+This is the finite trigonometric expansion of $\sin(n\theta)/\sin\theta$. For a basis range on a cell, intersect the three-term recurrence enclosure with $[-1,1]$ and a midpoint interval enlarged by $n^2$ times the input radius. Interval evaluation of the retained series followed by addition of \eqref{weightserr} with the appropriate factors encloses the derivative on the whole cell, including all its faces.
+
+\section{The shifted basin and the equality case}\label{optimization}
+Define the physical growth function on the part of its domain in the tube by
+\[
+ \widehat\Gamma(a,\mu,c)=\Gamma(\sqrt{1-a^2-c},\mu,c).
+\]
+Let $k_a=\sqrt{1-a^2}$ be the gap the same spin would have at zero charge. The spin--mass rectangle $\mathcal P$ and the physical product $\mathcal P_3$ are
+\begin{align}
+ \mathcal P&=[\sqrt{1-0.0825^2},\sqrt{1-0.0795^2}]
+                      \times[0.44825,0.44960],\label{peakrect}\\
+ \mathcal P_3&=\mathcal P\times[0,0.001]\qquad\text{in }(a,\mu,c).\notag
+\end{align}
+The rectangle is convex in physical spin and mass. In gap coordinates the product is contained in the larger box
+\begin{equation}\label{larger}
+ \mathcal P_+= [0.0729,0.0825]\times[0.44825,0.44960]\times[0,0.001],
+\end{equation}
+since $0.0795^2-0.001>0.0729^2$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/shifted_3d_basin.pdf}
+\caption{A constant-mass section in gap coordinates. The shaded physical product has curved spin faces. A vertical comparison keeps the gap fixed. The second panel shows the shift of the Kerr rectangle and a corner with positive fixed-spin derivative.}
+\label{fig:peak}
+\end{figure}
+
+\begin{theorem}[Uniform signs]\label{signs}
+Everywhere in $\cT$ one has
+\begin{equation}\label{fixgap}
+ \left.\partial_c\Gamma\right|_{b,\mu}<-3.1572\,10^{-7}.
+\end{equation}
+Everywhere in $\mathcal P_+$, evaluated at the corresponding physical spin,
+\begin{equation}\label{fixspin}
+ \left.\partial_c\widehat\Gamma\right|_{a,\mu}<-5.94\,10^{-8},
+ \qquad D^2_{a,\mu}\widehat\Gamma\big|_c\prec-10^{-7}I_2 .
+\end{equation}
+These inequalities include the boundaries. The differentiation parameter is charge squared.
+\end{theorem}
+\begin{proof}
+The derivative in \eqref{fixgap} is enclosed by keeping the constant term of the differentiated polynomial with its sign and adding the moduli of all other coefficients and the error. This gives an upper bound below $-3.15721\,10^{-7}$.
+
+At fixed spin, $b_c=-1/(2b)$. At fixed charge, $b_a=-a/b$ and $b_{aa}=-1/b-a^2/b^3$. Thus
+\begin{align}
+ v&=\widehat\Gamma_c=\Gamma_c-\Gamma_b/(2b),\notag\\
+ D^2_{a,\mu}\widehat\Gamma&=J_a^{\mathsf T}K_a J_a,\qquad
+ J_a=\diag(-a/b,1),\notag\\
+ K_a&=\begin{pmatrix}
+ \Gamma_{bb}-(1/b+b/a^2)\Gamma_b &\Gamma_{b\mu}\\
+ \Gamma_{b\mu}&\Gamma_{\mu\mu}
+ \end{pmatrix} .\label{congruence}
+\end{align}
+Partition \eqref{larger} uniformly into $12\times6\times4$ closed cells in the stated order. For $K^+=K_a+10^{-7}I_2$, the interval evaluations on all $288$ cells give
+\begin{equation}\label{minors}
+ \max v<-5.9472\,10^{-8},\qquad
+ \max K^+_{11}<-9.38\,10^{-6},\qquad
+ \min\det K^+>2.61\,10^{-10}.
+\end{equation}
+The maxima and minimum here are bounds over the complete union. Sylvester's criterion gives $K_a\prec-10^{-7}I_2$. The least singular value of $J_a$ is one, proving \eqref{fixspin}.
+\end{proof}
+
+\begin{remark}[Two different charge derivatives]\label{corner}
+At $c=0$ the physical derivative with respect to signed $Q$ vanishes by symmetry. A strictly negative derivative in $c$ means a quadratic loss in $Q$. At fixed gap the spin changes according to $a_c=-1/(2a)$. At fixed spin the additional term in \eqref{congruence} can have either sign.
+
+For example, consider the unshifted Kerr rectangle given by
+\[
+ 0.080421875\le k_a\le0.083375,\qquad
+ 0.4483125\le\mu\le0.449625 .
+\]
+At its corner $(b,\mu,c)=(0.083375,0.449625,0)$ the fixed-spin derivative lies in
+\[
+ (8.35733,8.35734)\,10^{-8}.
+\]
+One can check the sign with Table~\ref{errors}, and the narrower interval by the centered derivative below. Thus extending the unshifted rectangle in charge would invalidate \eqref{fixspin}. The shifted rectangle retains the peak and permits both strict signs.
+\end{remark}
+
+\begin{prop}[Indefiniteness in physical coordinates]\label{mixedcurv}
+At the interior point
+\[
+ (a_0,\mu_0,c_0)=(\sqrt{1-0.08249^2},0.44959,0.000001)
+\]
+of $\mathcal P_3$, the full Hessian of $\widehat\Gamma$ in $(a,\mu,c)$ is indefinite. In direction $v_0=(-1/2,-1/80,1)$ its quadratic form lies in
+\begin{equation}\label{positive}
+ (1.17419,1.17421)\,10^{-8}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Restrict to the physical line $(a_0,\mu_0,c_0)+t v_0$. On $|t|\le R=10^{-4}$ the displacement of $b^2$ from $0.08249^2$ is at most
+\[
+ 10^{-6}+|a_0-1|R+R^2/4 .
+\]
+Using the positive square-root branch gives $|b-0.082|<0.002$. The other two coordinates also lie in the inscribed disks of the ellipses. At $t=0,\pm h$, $h=10^{-13}$, use independent tails at $N=27\,000$ and Corollary~\ref{nodebound}. The three root errors are each below $10^{-44}$. For the centered second difference of the imaginary parts the Cauchy remainder is bounded by
+\[
+ 2\rd h^2/[R^4(1-h^2/R^2)] .
+\]
+Indeed the affine center contributes nothing and only even powers from degree four enter. Including this and the three evaluation errors gives \eqref{positive}. Negative directions follow from \eqref{fixspin}. For the derivative in Remark~\ref{corner} use $b(t)=\sqrt{b(0)^2-t}$, $c(t)=t$, the same $R,h$ and the first difference with error $\rd h^2/[R^3(1-h^2/R^2)]$. The analytic continuation across $c=0$ permits this two-sided test.
+\end{proof}
+
+\begin{remark}[Which concavity is used]
+The fixed-charge $2\times2$ spin--mass Hessian is negative definite everywhere on the shifted product. Both first charge-squared derivatives are strictly negative there, and the fixed-gap bound holds on the entire tube. The unused three-variable Hessian is indefinite at the point in Proposition~\ref{mixedcurv}. In particular a claim of joint concavity on the product would be false. The proof uses the first derivative for the charge comparison and strong concavity on the two-dimensional Kerr face.
+\end{remark}
+
+\subsection{Separation on the Kerr face}
+\begin{lemma}\label{face}
+Within $\cT$ at $c=0$, the complement of the interior of $\mathcal P$ has growth less than $\glo-10^{-13}$.
+\end{lemma}
+\begin{proof}
+Use closed rectangles in $(b,\mu)$, starting with the entire face. Accept a rectangle as interior only if all four inequalities corresponding to \eqref{peakrect} are strict on it. For the other rectangles use the center $(b_0,\mu_0)$, half widths $h,k$ and the mean-value upper bound
+\begin{equation}\label{faceval}
+ \Gamma(b_0,\mu_0,0)+h\sup|\Gamma_b|+k\sup|\Gamma_\mu| .
+\end{equation}
+Enclose the value and the derivative suprema by the polynomial with the global errors of Table~\ref{errors}. If the result is below $\glo-10^{-13}$, accept the entire rectangle with that bound. Otherwise halve both sides. The recursion ends with $32$ strictly interior rectangles and $281$ with the value bound. A low rectangle may straddle the boundary. All face points outside the interior are therefore covered by the latter alternative.
+\end{proof}
+
+\subsection{Locating the stationary value}
+A trial for the controls need not be exactly stationary. After the sign and face estimates a gradient error will enter the height estimate quadratically. We specify the rational trial explicitly. Write its frequency as $\sigma_t+\ii\gamma_t$ and its Kerr controls as $a_t,\mu_t$. In the order $\sigma_t,10^7\gamma_t,a_t,\mu_t$ the four numbers are
+\begin{center}
+\begingroup\small
+$\begin{array}{l}
+0.434792777423912776103604694846126741313386237078459564430586196504261588466\\
+1.72440400090661477061063485269570695269060691869389750726762421867862999805\\
+0.996631137312241873487078234275822749356348820376418876692118153472646964561\\
+0.448904836466446908958287175547196155918860058159587057179824657791825271356
+\end{array}$
+\endgroup
+\end{center}
+Let $b_t=\sqrt{1-a_t^2}$. The trial is strictly inside $\mathcal P$, and the frequency is inside \eqref{disk}.
+
+\begin{lemma}[Trial residual and gradient]\label{grad}
+At $(b_t,\mu_t,0)$ the frequency differs from the trial by less than $4.012\,10^{-75}$. The Euclidean norm of the physical spin--mass gradient of $\widehat\Gamma$ at $(a_t,\mu_t,0)$ is less than $9.129\,10^{-54}$.
+\end{lemma}
+\begin{proof}
+Start the infinite tail at $52\,000$ for the central residual and apply Corollary~\ref{nodebound}. The enclosed upper bound is below $4.012\,10^{-75}$. For the gradient take coordinate disks of radius $R=0.002$ in $b,\mu$ about the trial. Their containment follows from the inscribed circles in the corresponding ellipses, since
+\[
+ |b_t-0.082|+R<0.008,\qquad |\mu_t-0.4489|+R<0.004 .
+\]
+Keep the other coordinate and charge fixed. For step $h=10^{-13}$ use displacements $(-3,-2,-1,1,2,3)h$ with weights
+\[
+ (-1,9,-45,45,-9,1)/(60h).
+\]
+The rule differentiates polynomials through degree six exactly. At each displaced point a secant iteration proposes a frequency. A new infinite tail and the disk test then enclose the true frequency within $10^{-59}$ of the proposal. The error from the analytic remainder of $w-\wc$ is at most
+\[
+ \frac{110\rd}{60h}\frac{(3h/R)^7}{1-3h/R}
+\]
+by summing absolute moments from degree seven. The affine center is differentiated exactly. The resulting bound on $|a_t\Gamma_b/b_t|+|\Gamma_\mu|$ is less than $9.129\,10^{-54}$. In particular no exact stationarity assumption enters the calculation.
+\end{proof}
+
+\begin{prop}[Stationary height]\label{heightprop}
+There is exactly one maximizer on the Kerr face of $\cT$. It is the interior stationary point of $\widehat\Gamma(\cdot,\cdot,0)$ in $\mathcal P$. Its physical spin and mass are within Euclidean distance $9.13\,10^{-47}$ of $(a_t,\mu_t)$ and its growth $\gamma_\star$ satisfies \eqref{height}.
+\end{prop}
+\begin{proof}
+Compactness gives a maximum on the face. The trial and Lemma~\ref{grad} give a value above $\gc$, so Lemma~\ref{face} puts every maximum in the interior of $\mathcal P$. By Theorem~\ref{signs}, on this convex physical rectangle the function $F=\widehat\Gamma(\cdot,\cdot,0)$ satisfies
+\[
+ F(y)\le F(x)+\nabla F(x)\cdot(y-x)-\tfrac12\,10^{-7}|y-x|^2 .
+\]
+There is at most one stationary point. Integrating the Hessian along the segment from the trial to that point gives a distance bound $10^7|\nabla F(a_t,\mu_t)|$. Maximizing the right side in $y$ bounds the gain by
+\[
+ \frac{|\nabla F(a_t,\mu_t)|^2}{2\,10^{-7}}<4.167\,10^{-100}.
+\]
+Adding the central residual to the two sides of the comparison places the maximum strictly between the two numbers in \eqref{height}. This proves the asserted location and height.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At the point of Proposition~\ref{heightprop}, the zero of Theorem~\ref{one} has positive imaginary part. Directly from the disk bounds there, $0<\Re w<\mu$ and $\Re w<a/(2p)$. Its angular eigenvalue has the regular dipole line. Proposition~\ref{equiv} supplies the ingoing and recessive radial solution. This proves attainment of the stated trial-improving value by a mode.
+
+Any mode attaining or exceeding this value has $\gamma>\gc$. Reflect it as in Proposition~\ref{range}. Propositions~\ref{sectors}, \ref{two} and \ref{leaves} reduce it to the retained dipole rows. Lemma~\ref{projection} and Proposition~\ref{radial} put it inside the moving disk. By Proposition~\ref{equiv} it must be a zero of the determinant, hence the unique branch in Theorem~\ref{one}.
+
+If $c>0$, move along $(b,\mu,\tilde c)$ from $c$ to zero. This segment stays in $\cT$, with positive $a=\sqrt{1-b^2-\tilde c}$. By \eqref{fixgap} its endpoint has strictly greater growth, contradicting Proposition~\ref{heightprop}. The comparison uses the entire analytic tube, even when intermediate controls have left the original radial cover. At $c=0$ the same proposition forces the unique Kerr controls. Angular simplicity, the one-dimensional radial lines and the simple disk zero leave only normalization and the stated symmetries. Restoring units proves \eqref{equality}.
+\end{proof}
+
+\subsection{A separate fixed-spin example}
+The comparison path increases spin as charge squared decreases. To illustrate why its constraint matters, one can also follow a local maximum in mass outside the tube.
+
+\begin{prop}\label{spin99}
+At $a=0.99$ and $c=0$ there is a strict local dipole maximum in mass near $\mu=0.4208222774164062$ with $\gamma\simeq1.50435005599129\,10^{-7}$. Its growth derivative in $c$ at fixed spin and mass is in
+\[
+ (1.87172,1.87173)\,10^{-6}.
+\]
+The continued local mass maximum has the same initial derivative.
+\end{prop}
+\begin{proof}
+Use \eqref{fractioneq} at $b=\sqrt{1-0.99^2}$, $c=0$, with the trial in the accompanying file \texttt{spin/trial}. We solve for $(\sigma,\gamma,\mu)$ with the real equations
+\[
+ \Re\cF=\Im\cF=0,\qquad \Im(\cF_\mu/\cF_\omega)=0.
+\]
+Use the angular Schur iteration to depth $24$ and an invariant radial tail at $65\,000$. For completeness, a sharper variant of Lemma~\ref{infinite} for this calculation is given below. All data use $480$-bit balls. On the complex polydisk of radius $R=10^{-7}$ around the trial, let $M_F$ bound the determinant modulus. With step $\tau=10^{-24}$ and $v=\tau/R$, centered five-point first and three-point second derivatives have respective errors bounded by
+\[
+ \frac{M_F[8v^5+(2v)^5]}{6\tau(1-2v)},\qquad
+ \frac{2M_Fv^4}{\tau^2(1-v)} .
+\]
+These are geometric sums of Cauchy coefficients. Use polarization along sums of coordinate vectors for mixed derivatives. On a real cube of radius $10^{-40}$ take total displacement $d=3\,10^{-40}$. Inflate the first and second partials by $2M_Fd/(R-d)^2$ and $6M_Fd/(R-d)^3$ respectively, by Cauchy's bounds for the next partials.
+
+The interval linear system with this Jacobian and the center residual has an invertible matrix throughout, and all corrections lie strictly inside the centered cube. Indeed for any displacement in the cube the mean Jacobian along its segment lies in the interval matrix. Multiplication of the negative center residual by the inverse of that mean defines a continuous self-map of the cube. Its fixed point solves the equations, and invertibility of all segment means proves uniqueness there.
+Writing $w_\mu=-\cF_\mu/\cF_\omega$ gives
+\[
+ \Im\frac{-(\cF_{\mu\mu}+2\cF_{\mu\omega} w_\mu+
+                   \cF_{\omega\omega} w_\mu^2)}{\cF_\omega}
+ \in[-147349802973218,-147349802973217]\,10^{-18}.
+\]
+For the fixed-spin derivative we find
+\[
+ 10^{28}\Im\frac{-(\cF_c-\cF_b/(2b))}{\cF_\omega}
+ \in[18717243187268598706856,18717243187268598706857].
+\]
+The determinant and frequency derivative tests give a simple growing mode. The strict negative mass curvature continues the local optimum by the implicit function theorem. Stationarity in mass removes the derivative of the optimizing mass from the first variation.
+\end{proof}
+
+Thus at this spin a small charge increases growth, also after local mass optimization. This supplies a rigorous local sign in the direction of the nonmonotone fixed-spin dependence discussed in \cite{HL}. A local derivative alone does not determine the entire fixed-spin peak curve.
+
+\section{Finite verification and arithmetic assumptions}\label{arithmetic}
+\subsection{Proof data and checks}
+The electronic supplement contains the source, integer trial tables, reference records and the exact dyadic cover. The full command from the extracted directory is
+\begin{center}
+\texttt{python3 -B verify.py}
+\end{center}
+The implementation uses C++20 with FLINT, GMP and MPFR, and Python with SymPy and the FLINT bindings. The shared headers are included. Assertions are required. Optimized Python execution is refused. Each numerical comparison uses either integer arithmetic, ball arithmetic in the sense of Johansson~\cite{Arb}, or the explicit floating-point enclosures below. No previous optimization theorem is required as an input.
+
+\begin{table}[ht]
+\centering
+\caption{Location of the finite inequalities in the supplement. Names in the right column are relative to the indicated directory.}\label{files}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Directory & Test & Principal files\\
+\midrule
+\texttt{angular} & Paired weights & \texttt{global.cpp}, \texttt{sectors.cpp}\\
+\texttt{flux} & Current comparison & \texttt{barrier.cpp}, \texttt{small.cpp}\\
+\texttt{radial} & First pass & \texttt{kn\_exact\_cert.cpp}, \texttt{match.hpp}\\
+\texttt{radial} & Refinement & \texttt{refine.cpp}, \texttt{refined.hpp}\\
+\texttt{peak} & Projection and slopes & \texttt{cover\_check.py}, \texttt{ray.hpp}, \texttt{search.hpp}\\
+\texttt{peak} & Infinite fractions & \texttt{disks.hpp}, \texttt{samples.hpp}\\
+\texttt{checks} & Endpoint transfers & \texttt{trace.py}, \texttt{seams.py}\\
+\texttt{checks} & Complex enclosures & \texttt{disks256.py}, \texttt{nodes256.py}\\
+\texttt{checks} & Geometry and height & \texttt{surface256.py}, \texttt{directions256.py}\\
+\texttt{spin} & Fixed spin & \texttt{fixed.cpp}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The algebra calculations check the metric divergence on arbitrary separated factors, a general monomial in \eqref{series}, both radial differential systems, the forcing identities, the cancellation in \eqref{vir} and the exterior constants. The large searches use deterministic ordering. To see the logical role of their comparisons, consider the following three interfaces.
+
+\begin{enumerate}
+\item For the sector tests the $16$ residue classes modulo $16$ interleave the full frequency partition. Reconstruct the ordered list of every surviving label, rational endpoint, spin cut and cap. Check these fields against the actual input of the flux test. The next list is identified by the original row indices, including its endpoint pair. Every retained row produces all $16$ initial slabs.
+\item In the first radial search a leading binary digit followed by the child choices identifies the path within a slab. At the point of export multiply each floating endpoint by $2^{64}$ and require an exact integer. Check containment in every removed hull or in the wedge bounds, clip at the common endpoint, and match the remaining tuples against the compressed table by deletion from a set. No tuple may occur twice or remain unmatched. The refined calculation separately requires exclusion on each of its input domains.
+\item A dictionary of $416$ dyadics transmits the eight endpoints of every remaining row to the final solver. The even numerators are halved, then multiplied by $2^{-63}$. Decoding and interleaving recovers the original data exactly. Check all fragments as in Lemma~\ref{projection}. The $48$ disk tests also distribute the nodes in residue classes of $308$ each. Check the transported integers independently of the evaluations, so interpolation uses precisely the verified samples.
+\end{enumerate}
+
+At a failed numerical proposal, only a previously proved inequality may be carried forward. The program can subdivide or retain a whole box. A proof of exclusion requires every needed child to pass. In the final search exhaustion with an undecided child invalidates the run. The data checks ensure that success on a smaller list cannot replace coverage. Digests serve to identify the inputs and implementations.
+
+\subsection{Rounding and interval operations}
+Assume IEEE binary64 round-to-nearest, gradual underflow, correctly rounded basic operations and square root, and strict expression order without contraction of multiplication and addition. The computation requires finite relevant intermediates and excludes invalid operations, overflow and zero divisors. With unit roundoff $u=2^{-53}$, widen a rounded scalar endpoint $x$ on each side by at least
+\[
+ 2^{-51}|x|+2^{-1000}.
+\]
+The flux calculation uses $2^{-49}|x|+2^{-900}$. The first pad covers operation and final displacement rounding since $4u(1-u)^2>2u+u^2$. The absolute part dominates subnormal errors. Mixed products test all four endpoint products. Positive reciprocals interchange the endpoints. Square ranges account for zero. Monotone direct evaluations of $T$ in the flux test use $10^{-14}$ absolute padding on a ratio between zero and one, covering the addition and division errors. Exponential meshes are converted from directed ball endpoints.
+
+For the quadratic parameter models use the norm $N=|v|+l+e$ in the notation of Section~\ref{transfer}. The absolute allowances for addition and multiplication are
+\[
+ 2^{-42}(N_1+N_2)+2^{-900},\qquad
+ 2^{-42}N_1N_2+2^{-900}.
+\]
+Each output coefficient has at most four products. The magnitude sums have fewer than $20$ additions and the discarded-product and error paths fewer than $100$ operations. Summing absolute errors before cancellation, even $256u/(1-256u)<2.843\,10^{-14}$ per unit norm leaves room for repeated terms in the discarded-product estimate. A small residual is evaluated with its input magnitudes included. For scalar exponentials on $[-25,25]$ divide by $4096$, use the degree-six series with absolute error $10^{-18}$, then square twelve times with interval operations. The Taylor bound follows from $e^{25/4096}(25/4096)^7/7!<10^{-18}$.
+
+The endpoints in \eqref{threshold} are exact comparison values. The binary literal for $\gc$ is no larger than $\gc$ and exceeds the binary literal for $\glo$. The initial caps are widened upward and intermediate rate targets rounded down. The first-pass cap conversion in Proposition~\ref{leaves} and the larger final upper endpoint overlap the preceding bands. These comparisons are verified as rational inequalities on the actual binary numbers. Thus the small margins between rate thresholds do not presume decimal-exact binary conversion.
+
+\subsection{Two implementations of the analytic test}
+For the calculation with the shared C++ headers we give the more precise tail bound used also in Proposition~\ref{spin99}. Use the notation of Lemma~\ref{infinite} and put
+\[
+ A_1=1+B_L,\quad L_1=E_L+S_L,\quad J_1=-V_L-B_L,\quad m_1=1+f_0X^2 .
+\]
+Alternative bounds replacing $d_0,L_0$ in \eqref{tailtest} are
+\begin{align*}
+ d_1={}&\Re s_L-X\left(|L_1|+|A_1s_L|X+|J_1|X^2
+                 +|B_Ls_L|X^3+m_1|s_L|X/2\right),\\
+ L_2={}&|s_L(L_1-A_1)|+X\bigl(|F_L-J_1+A_1s_L^2|\\
+      &\hspace{20mm}+X(|s_L(J_1-B_L)|+X|B_Ls_L^2|)\bigr)+m_1|s_L|/2 .
+\end{align*}
+To verify them, temporarily replace $C_{n+1}$ by $C_n$ in the normalized divisor. The resulting terms beyond $1+s_Lx_n+L_1x_n^2$ are
+$A_1s_Lx_n^3+J_1x_n^4+B_Ls_Lx_n^5$. Multiply by $1-s_Lx_n$ before bounding the residual. Restoring $C_{n+1}$ costs at most $m_1|s_L|x_n^3/2$, since $|C_n|\le1$. This gives the two displayed expressions. Choose an upper enclosure of $2L_2/(d_1+y_0)$ for $K_*$ and check all strict inequalities again.
+
+The complex calculation in Sections~\ref{analytic}--\ref{optimization} uses fresh tails and matrix interpolation. The C++ computation uses a tail starting at $22\,000$ for the patches and a uniform ratio enclosure saved at row $3500$ for the nodes. This latter radius is justified only by the preceding uniform calculation on the patches. It uses discrete cosine sums, a Bernstein basis on the Kerr face and a fourth-order derivative formula about the trial. The two calculations share the recurrence, the proposals and the ball arithmetic library. Their subdivisions and retained coefficient sets may differ. The stronger numerical signs in Theorem~\ref{signs} use the matrix calculation. The mathematical argument depends on the interval inclusions and the finite coverage tests under the stated arithmetic assumptions.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{BG}
+J.~A.~B. Baybay and K.~T. Grosvenor,
+\href{https://doi.org/10.1103/sfjm-34mx}{Exact regions of superradiant instability of Kerr--Newman black holes and massive scalar fields},
+Phys. Rev. D \textbf{113} (2026), 044073.
+\href{https://arxiv.org/abs/2510.21256}{arXiv:2510.21256}.
+\bibitem{BCP}
+R. Brito, V. Cardoso and P. Pani,
+\href{https://doi.org/10.1007/978-3-030-46622-0}{\emph{Superradiance}},
+Lecture Notes in Physics \textbf{971}, Springer, Cham, 2020.
+\bibitem{Det}
+S. Detweiler,
+\href{https://doi.org/10.1103/PhysRevD.22.2323}{Klein--Gordon equation and rotating black holes},
+Phys. Rev. D \textbf{22} (1980), 2323--2326.
+\bibitem{D07}
+S.~R. Dolan,
+\href{https://doi.org/10.1103/PhysRevD.76.084001}{Instability of the massive Klein--Gordon field on the Kerr spacetime},
+Phys. Rev. D \textbf{76} (2007), 084001.
+\bibitem{D13}
+S.~R. Dolan,
+\href{https://doi.org/10.1103/PhysRevD.87.124026}{Superradiant instabilities of rotating black holes in the time domain},
+Phys. Rev. D \textbf{87} (2013), 124026.
+\bibitem{FN}
+H. Furuhashi and Y. Nambu,
+\href{https://doi.org/10.1143/PTP.112.983}{Instability of massive scalar fields in Kerr--Newman spacetime},
+Prog. Theor. Phys. \textbf{112} (2004), 983--995.
+\bibitem{HL}
+Y. Huang, D.-J. Liu, X.-h. Zhai and X.-z. Li,
+\href{https://doi.org/10.1103/PhysRevD.98.025021}{Instability for massive scalar fields in Kerr--Newman spacetime},
+Phys. Rev. D \textbf{98} (2018), 025021.
+\bibitem{Arb}
+F. Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\bibitem{Leaver}
+E.~W. Leaver,
+\href{https://doi.org/10.1098/rspa.1985.0119}{An analytic representation for the quasi-normal modes of Kerr black holes},
+Proc. R. Soc. Lond. A \textbf{402} (1985), 285--298.
+\bibitem{SR}
+Y. Shlapentokh-Rothman,
+\href{https://doi.org/10.1007/s00220-014-2033-x}{Exponentially growing finite energy solutions for the Klein--Gordon equation on sub-extremal Kerr spacetimes},
+Comm. Math. Phys. \textbf{329} (2014), 859--891.
+\end{thebibliography}
+\end{document}

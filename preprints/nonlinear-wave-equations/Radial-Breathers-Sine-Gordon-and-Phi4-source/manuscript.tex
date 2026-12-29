@@ -1,0 +1,591 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Rigorous Nonexistence of Small Radial Breathers for the 3+1-Dimensional Sine-Gordon and phi4 Equations}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Rf}{\mathcal R}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Rigorous Nonexistence of Small Radial Breathers for the 3+1-Dimensional Sine-Gordon and \texorpdfstring{$\phi^4$}{phi4} Equations}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+We exclude classical, time-even radial breathers of finite energy near the nodeless small-amplitude branch of two scalar wave equations in three space dimensions. The neighborhood is measured in the temporal cosine Wiener norm of the field multiplied by radius, with a separate bound at the center. A solution in this class would force a decaying auxiliary orbit to vanish at the origin. We compute its first nonzero Fourier coefficient there. For sine-Gordon the flat inner problem has zero jump. Its first curvature variation gives an explicit Bessel and Struve expression strictly below $-1$ by an alternating-series estimate. We also obtain the logarithmic and constant terms of the first relative correction. For the shifted quartic well a Volterra equation and rigorous ball arithmetic enclose the flat second-harmonic coefficient to thirty significant digits. Both obstructions are exponentially small in the inverse amplitude. Neither conclusion requires an outgoing radiation law.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Small radial breathers in three dimensions}{\small\itshape Small radial breathers in three dimensions}
+
+\section{The center condition}\label{sec:intro}
+
+A radial breather must satisfy two conditions at opposite ends of a half-line. At infinity every freely oscillating Fourier component of $r\phi$ must be absent for finite energy. At the center every component must vanish for regularity. Near the small-amplitude ground state these conditions agree to every algebraic order. We show that they disagree at an exponentially small scale.
+
+In units of vacuum mass one, consider on $\mathbb R^{1+3}$
+\begin{equation}\label{eq:force}
+ \phi_{tt}-\Delta\phi+\phi=F(\phi),\qquad
+ F(u)=\begin{cases}
+ u-\sin u &\text{(sine-Gordon)},\\
+ 3u^2/2-u^3/2 &\text{(shifted quartic well)}.
+ \end{cases}
+\end{equation}
+The second potential is $u^2(2-u)^2/8$, expanded about zero. Let $Q>0$ denote the regular decaying radial solution of $\Delta Q=Q-Q^3$ in three dimensions. Write
+\[
+ \omega=\sqrt{1-\varepsilon^2},\qquad x=\varepsilon r,\quad r=|\mathbf x|,\qquad
+ \tau=\omega t,\qquad W(x,\tau)=r\phi(r,t).
+\]
+Use $C_n=\cos(n\tau)$, $c_\tau=C_1$ and the Wiener norm $|u|=\sum_{n\ge0}|[u]_n|$ for $u=\sum_{n\ge0}[u]_n C_n$. We also write $u_n=[u]_n$. The constant has weight one. Thus $|uv|\le |u||v|$. A candidate is a classical radial $2\pi/\omega$-periodic solution with data continuous in $H^1\times L^2$, even in time after a choice of origin, and continuous in radius in this cosine algebra.
+
+\begin{theorem}[Sine-Gordon]\label{th:sg}
+Set $U=\sqrt8\,Q$. For each fixed $M>1+\|U\|_\infty$ there are $\eta,\varepsilon_0>0$ such that no candidate for the first force satisfies
+\begin{equation}\label{eq:1}
+ 0<\varepsilon<\varepsilon_0,\qquad
+ \sup_{x>0}|W(x)-xU(x)c_\tau|\le\eta,\qquad
+ \sup_{0<x\le1}|W(x)|/x\le M .
+\end{equation}
+\end{theorem}
+\begin{theorem}[Quartic well]\label{th:well}
+For $U=\sqrt{2/3}\,Q$ the same assertion holds for the second force, with all nonnegative harmonics allowed.
+\end{theorem}
+
+Smallness here refers to a particular branch. On a fixed annulus in $x$ the leading field has size $\varepsilon$ and the physical volume has order $\varepsilon^{-3}$. Its contribution to squared mass therefore has order $\varepsilon^{-1}$. The thresholds are existential. We leave open other branches, including nodal cores, and solutions without the stated time symmetry or center bound. Half-period antisymmetry for sine-Gordon will follow from the hypotheses.
+
+\subsection{The size of the incompatibility}
+
+Write $F(u)=bu^2+cu^3+\cdots$, $\lambda=5b^2/6+3c/4$, $q=Q/\sqrt2$, and $A=\sqrt{2/\lambda}$. Then $\lambda=1/8,3/2$ in the order of Eq.~\eqref{eq:force}, and $U=Q/\sqrt\lambda=Aq$. Let $P$ be the first positive blow-up height of $Q(iy)$ and put $\mu=\varepsilon/P$. The vector $B$ of Sec.~\ref{sec:orbit} measures the failure of the center condition in coordinates differing from the original ones by $I+O(\varepsilon)$ there.
+
+\begin{proposition}[Returned coefficients]\label{prop:main}
+For the auxiliary orbits constructed below,
+\begin{equation}\label{eq:2}
+\begin{aligned}
+ |B_3|_{\rm sine}&=\pi|K_\mu|e^{-\sqrt8 P/\varepsilon}
+  \left[1-\frac{17\sqrt8}{30P}\varepsilon\log(1/\varepsilon)
+              +c_2^{\rm SG}\varepsilon+o(\varepsilon)\right],\\
+ |B_2|_{\rm well}&=\frac{\pi P}{\varepsilon}e^{-\sqrt3 P/\varepsilon}(K_2+o(1)).
+\end{aligned}
+\end{equation}
+The coefficients are normalized as twice the polar coefficient on the positive Borel axis. At $k=\sqrt8$ the flat sine coefficient vanishes and the coefficient of $\mu$ is
+\begin{equation}\label{eq:Kintro}
+ K_\mu=10J_0(k)-4\sqrt2 J_1(k)+\frac3{\sqrt2}\int_0^k J_0(s)\,ds
+ <-\frac{1118}{945}<-1 .
+\end{equation}
+For the well, $K_2=0.00534038035898835463730972080651\ldots$ is positive. Its interval is given in Sec.~\ref{w:flat}. Equation~\eqref{eq:c2} gives $c_2^{\rm SG}$.
+\end{proposition}
+
+The mechanism behind the different powers of $\varepsilon$ is visible in Fig.~\ref{fig:scale}. Both inner problems are flat at leading order. In sine-Gordon the first jump is smaller by $\mu$, exactly compensating the radial factor $P/\varepsilon$. In the well, the constant Fourier component enters the coupling even though the detected wave is the second harmonic.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/return.pdf}
+\caption{\label{fig:scale}Continuation and size of the two center obstructions. (a) The upper singularity lies at $iP$. The approach to $iY$, $Y=P-\kappa\varepsilon$, and return to the center are shown schematically. (b) Leading magnitudes $A_0$ in Eq.~\eqref{eq:2} against inverse amplitude, computed from the enclosed coefficients. The plotted interval illustrates the scales and gives no bound on $\varepsilon_0$.}
+\end{figure}
+
+\subsection{Relation to earlier obstructions}
+
+The exponentially small term in the one-dimensional quartic problem goes back to Segur and Kruskal~\cite{sk,err}. A formal series alone cannot resolve it~\cite{kichen}. The calculations of Fodor, Forg\'acs, Horv\'ath and Mezei~\cite{flat,radial} identify both the dimensional dependence of the radiation and the exceptional flat cancellation for sine-Gordon. Their value $0.6011$ per unit of curvature agrees to three significant digits with $|K_\mu|/2=0.601217811055532\ldots$. The distinction between a lateral imaginary part and a full jump matters also in comparing the well with Ref.~\cite{review}. In real cosine units the magnitude on one side is $\pi K_2/2$. Its conjugate has the opposite sign. A complex Fourier coefficient at a single nonzero frequency would instead carry half the cosine coefficient.
+
+Earlier numerical tests of radial sine-Gordon breathers~\cite{alfimov} address finite energy directly. The quasimonochromatic uniqueness theorem of Mandel~\cite{mandel} restricts the form of the solution. In one space dimension, Kowalczyk, Martel and Mu\~noz~\cite{kmm} exploit oddness in space, and Gomide, Guardia, Seara and Zeng~\cite{ggsz} analyze exponentially small splitting for generic analytic odd nonlinearities. The present well has a quadratic term. In sine-Gordon the exact flat breather forces the leading splitting to vanish. Here the boundary condition at the radial origin gives a way to test each equation even in these circumstances.
+
+\subsection{Proof strategy}
+
+We first establish the strip geometry and the scalar inverse. A finite outer approximation then permits construction of a decaying solution with a modified nonlinear remainder. The real-variable estimates in Sec.~\ref{sec:capture} identify any candidate with this solution and force $B=0$. Only the auxiliary solution has to be continued in complex radius. In Secs.~\ref{w:flat} and \ref{sec:return} we compute the well jump and propagate it back to the center. Sections~\ref{s:flat} and \ref{s:finite} compute the sine variations. The short overlap in Sec.~\ref{sec:match} controls their absolute error through the second variation. Finally Sec.~\ref{sec:log} tests the return against a translated homogeneous solution. This last step separates the logarithm from translation and the logarithm accumulated during propagation.
+
+\input{ground}
+
+\section{Finite outer approximations}\label{sec:jet}
+
+Since $\Delta_r\phi=r^{-1}(r\phi)_{rr}$, the first derivative disappears from the equation for $W$. Upon taking cosine coefficients we obtain
+\begin{equation}\label{eq:3}
+W''+\varepsilon^{-2}\nu W+N(W)=0,\quad
+ \nu_n=n^2\omega^2-1,\qquad N(W)=x\varepsilon^{-3} F(\varepsilon W/x).
+\end{equation}
+We use $\perp$ for all rows except the fundamental. The fast rows include the static row, since its characteristic length is $\varepsilon$ in $x$. A prime here denotes \(x\)-differentiation. The slow row is $1$, the static row is $0$ when present, and the open rows are \(n\ge m\), with \(m=3\) in the odd sector and 2 in the well. Write \(k_n=\sqrt{\nu_n}\) on open rows, \(k=\sqrt{m^2-1}\), \(k_e=k_m\).
+
+\subsection{Order of the choices}
+ Constants without a subscript on estimates before fixing the tail radius below can depend on the forces, the strip and scalar-inverse bounds just stated and \(M\). Here \(J\) is the highest retained power in the radial jet, \(b_0\) the strip cutoff in inner units, \(R_{\rm tail}\) a real radius, and \(R=1-v/L\) the radial factor with \(L=P/\varepsilon\). The change of variables coupling adjacent modes is \(T\), the overlap length \(T_0\), the real part \(\xi=\Re x\), and the first variation \(X\). We reserve \(P\) for the singularity height and \(\mathcal P_j\) for the algebraic fast responses. The choices below are made in order.
+
+\begin{enumerate}
+\item Compute \(K_{\rm quad}\) in Sec.~\ref{w:flat} from the first two well coefficients alone. Fix any even \(J>23\) with \(J+1>8K_{\rm quad}\). The first restriction gives \((J-3)/10>2\). Fix the finite jets and the truncation exponent in Sec.~\ref{sec:match}. Constants with subscript \(J\) may now include all these finite data.
+\item Take \(b_0\) above the bounds in Secs.~\ref{sec:orbit}, \ref{w:flat} and \ref{sec:match} simultaneously. All the upper bounds used to choose it hold on every smaller strip obtained by increasing it. The comparison constants on the real axis need no dependence on that increase.
+\item Start with \(\eta\le1\), choose the real tail radius \(R_{\rm tail}\) from the envelope, then decrease \(\eta\) by the tail, compact and slow tests in Sec.~\ref{sec:capture}. This order avoids choosing a radius from a bound already involving its Gronwall factor.
+\item Choose \(\kappa\ge b_0\) large enough for~\eqref{eq:13} and keep it fixed in the small parameter limit. Choose \(\varepsilon\) last, satisfying all smallness conditions for these fixed data, including \(2\kappa<\varepsilon^{-1/10}\), \(b_0\varepsilon<P/2\). Where a second limit in \(\kappa\) occurs, it is taken after a limsup in \(\varepsilon\). No common positive threshold for all \(\kappa\) is assumed.
+\end{enumerate}
+
+\subsection{Construction of the finite expansion}
+Define
+\[
+ U^o=x\sum_{j=0}^J\varepsilon^j u_{j+1},\qquad u_1=U c_\tau,\qquad
+ u_2=bU^2(1/2-C_2/6).
+\]
+These are formal coefficients for the \emph{field} \(\sum\varepsilon^j u_j\) starting at \(j=1\). They are regular even functions of \(x\), finite cosine polynomials of parity \(j\bmod 2\), real on the real axis. At each order \(j\) use the coefficient of
+\[
+ (1+\partial_\tau^2)\phi=\varepsilon^2(\Delta_x+\partial_\tau^2)\phi+F(\phi)
+\]
+to solve the complementary rows by division by \(1-n^2\). At order three the fundamental imposes the ground-state equation. At each subsequent odd order \(j+2\), the fundamental of \(u_j\) is fixed by \(\mathcal L\). Indeed its direct cubic contribution and the contribution through \(u_{j+1}\) differentiate \(\lambda U^3\), giving \(3Q^2\). No later unknown occurs. In the slow projection the contribution through \(u_{j+1}\) is algebraic, since its dependence on the unknown is only through \(2b u_1 u_j\). This recursion, continued as many extra rows as needed, defines every finite jet. The scalar inverse gives regularity, decay and uniqueness. In particular for the fundamental \(V_{\rm slow}=[u_3]_1\),
+\[
+ V_{\rm slow}/A=fZ+d_3q^3+d_1q,\qquad
+ (f,d_3,d_1)=(-3/2,0,0),\quad(-65/6,-19/18,-8/9).
+\]
+To check the fifth-order projection, write $V=[u_3]_1$. The third harmonic $[u_3]_3$ equals $-U^3/192$ for sine-Gordon and $U^3/16$ for the well. Write $d_5=[u^5]F(u)$. In the fourth-order complementary equation the source is
+\[
+ (\Delta_x+\partial_\tau^2)u_2+b(2u_1u_3+u_2^2)+3cu_1^2u_2 .
+\]
+Divide by $1-n^2$ to obtain $u_4$. Project
+\[
+ b(2u_1u_4+2u_2u_3)+3c(u_1^2u_3+u_1u_2^2)+d_5u_1^5
+\]
+onto $C_1$ and move $3Q^2 V$ to the left. Here $d_5=-1/120$ for the sine and zero for the well. The corresponding fifth-order slow sources are \(-3U^5/512\) and \(19U(U')^2/4-195U^5/32+17U^3/4\). Use \(\mathcal L q^3=-2q^3-6q(q')^2,\ \mathcal L q=-4q^3\). By Eq.~\eqref{eq:outerparts},
+\[
+ Z=(6h^3)^{-1}+h^{-2}[-4\log h/(15P)+C_Z+o(1)] .
+\]
+Consequently \(\ell=-4f/15=2/5,26/9\). The angular checks appear in the accompanying symbolic calculation.
+
+\subsection{Estimates near the singularity}
+All \(u_j\) have expansions in \emph{integer powers with polynomial logs}, starting at \(h^{-j}\) with a log-free coefficient there. Remainders after any fixed order \(p\) are \(O(|h|^{p+1}(1+|\log h|)^C)\) also after any fixed number of Euler derivatives. For the ground state this follows by continuing the \(hq-1\) induction of Sec.~\ref{sec:ground}. The operator is \((h\partial_h-4)(h\partial_h+1)\), the lower terms in the equation for the error carry an extra \(h\), and the free coefficient at 4 is retained. For the higher rows the algebraic recurrence preserves the bounds. For a slow equation multiply by \(h^2\). The principal operator has roots \(-2,3\) with an \(O(h)\) perturbation in value and Euler derivative, and the source starts at \(h^{-j}\). For \(j\ge3\) the leading divisor is nonzero. The Euler kernels give \(O(|h|^{-j})\) for the value and Euler derivative by integration from a fixed small radius and absorption of the perturbation. For clarity, for a root \(\alpha\) solve \((h\partial_h-\alpha)y=g\) by integrating \(h^{-\alpha}g\,dh/h\), adding a multiple of \(h^\alpha\). For a source error of order \(p\) times log powers, integrate from zero when \(p>\alpha\), keeping the homogeneous constant, and from the fixed radius otherwise. Equality costs one log. Diagonalizing the two Euler roots, then reinserting the lower terms improves the source by one power at each step. This proves the asserted expansions with the actual homogeneous constants. On circles of radius \(|h|\) the subtracted first-order system has bounded coefficients in angle, so Gronwall gives the same bounds on the quadrant with the continuous branch of the log. Differentiated bounds follow from the equations. Coefficients on the positive \(h\) axis are real. At infinity the real inverse and then bounded vertical continuation give exponential decay with any fixed rate less than one for each finite jet, since all nonlinear products have extra decay. Pure linear forcing of a higher slow row by the earlier slow row is absent by the use of \(\omega^2=1-\varepsilon^2\).
+
+Let \(\xi =\Re x,\ y=\Im x,\ d=\min(1,|P+ix|)\) in the rectangle
+\(\xi \ge0,\ 0\le y\le P-b_0\varepsilon\) for a sufficiently large fixed \(b_0\).
+Use \(w_*=\varepsilon^J d^{-J-1}e^{-\xi /2}\).
+If \(R^o\) denotes the left side of~\eqref{eq:3} on \(U^o\), then
+\begin{equation}\label{eq:4}
+|R^o_1|\lesssim w_* d^{-2},\qquad
+ |R^o_\perp|\lesssim w_*/(\varepsilon d).
+\end{equation}
+Here \(\perp\) omits only 1. Indeed a missing fast coefficient starts at \(W\)-degree \(J+1\), which costs two powers in the fast equation and at most one in the slow equation. A residual coefficient of degree \(p\) costs \(d^{-p-3}\) near the corner. Analytic Taylor remainders satisfy the same estimates by \(\varepsilon/d\le1/b_0\) and the finite jet bounds, or by Cauchy's inequality in a parameter disk of radius \(c d\) for small fixed \(c\) after clearing the two negative powers. Near zero \(U^o/x\) is regular. Constants in these estimates may depend on \(J\), which is fixed before \(b_0\).
+
+\section{A decaying solution on the right half-strip}\label{sec:orbit}
+
+\begin{lemma}\label{lem:orbit}
+For the stated order of choices there is a real decaying auxiliary solution $W$ whose transformed remainder solves Eq.~\eqref{eq:5} throughout the closed half-strip in the sense of continuous first derivatives and interior holomorphy. It satisfies Eq.~\eqref{eq:6} with a constant independent of all sufficiently large $b_0$.
+\end{lemma}
+
+We construct the modified orbit. The subtraction is required only in the nonlinear \emph{remainder} about the finite jet. This choice permits the same construction for the quadratic force.
+
+Let \(V=N'(U^o)=V_1/\varepsilon+V_2+O(\varepsilon d^{-3})\), multiplication by the displayed coefficients, where \(V_1=2bU c_\tau,\ V_2=2b u_2+3cU^2c_\tau^2\). Put
+\[
+ S_{nj}=-(V_1)_{nj}/(\nu_n-\nu_j)\ (n\ne j),\quad S_{nn}=0,\quad T=I+\varepsilon S .
+\]
+Only neighbors couple and the diagonal of \(V_1\) vanishes. The column sums of \(S,S',S''\) are bounded by constants times \(d^{-1},d^{-2},d^{-3}\), respectively, with exponential decay at infinity. \(T^{-1}\) exists by a norm series. We use \(W=U^o+Tw,\ B=w_{\rm open}(0),\ E=e^{-x^2}\), extending \(B\) by zero in the remaining rows, with \(w_1(0)=w_0(0)=0\) (omit row 0 in the odd sector). Define
+\[
+ \mathcal R(s)=N(U^o+s)-N(U^o)-Vs,\quad z=T(w-EB).
+\]
+In~\eqref{eq:3} replace \(N(W)\) by \(N(U^o)+VTw+\mathcal R(z)\). Dividing the resulting system by \(T\) on the left gives
+\begin{equation}\label{eq:5}
+w''+\nu w/\varepsilon^2+T^{-1}\{(V_2+V_1S+O(\varepsilon d^{-3}))w+
+             2\varepsilon S'w'+R^o+\mathcal R(z)\}=0.
+\end{equation}
+Indeed \([\nu,S]=-V_1\) and the displayed error includes \(\varepsilon S''\). This identity is valid row by row because the commutator is banded. The slow diagonal of \(V_2+V_1S\) is \(3Q^2+O(\varepsilon^2d^{-2})\), since \(S c_\tau =2u_2/U+O(\varepsilon^2/d)\) and the projection differentiates the cubic envelope. Move \(3Q^2 w_1\) to the slow left side.
+
+\subsection{Three inverses}
+Measure the slow value plus \(d|w_1'|\) by \(w_*\), and the other values plus \(\varepsilon|w_\perp'|\) by \(w_*\), taking suprema. Work with holomorphic functions in the interior, continuous with first derivative to the boundary, real on the real axis. Use the same weights on distances in this complete space. Each inverse below solves the linear left side with the negative of the remaining terms.
+
+\textit{Open harmonics.} In an open row use the integral of the right side at \(x+t\) against \(\varepsilon\sin(k_nt/\varepsilon)/k_n,\ 0\le t<\infty\). Thus a source bounded by \(w_*/(\varepsilon d)\) costs a constant in the fast norm. Use \(\int_0^\infty w_*(x+t)/d(x+t)\,dt\le C_J w_*(x)\), by splitting at \(d(x)\) and 1 and using \(|h(x+t)|\ge (|h(x)|+t)/\sqrt2\).
+
+\textit{Static harmonic.} For the static row, solve \(u''-u/\varepsilon^2=f\) with Dirichlet at zero and decay. Its analytic Green formula is
+\[
+ -\frac{\varepsilon}{2}\left[
+ \int_0^x e^{-(x-t)/\varepsilon} f(t)\,dt+
+ \int_x^{x+\infty} e^{-(t-x)/\varepsilon} f(t)\,dt-
+ e^{-x/\varepsilon}\int_0^\infty e^{-t/\varepsilon}f(t)\,dt\right].
+\]
+In the first term go vertically to \(iy\) and then right. Along the vertical, integrating \(w_*/d\) up to \(y\) costs \(C_J w_*(iy)\). The horizontal damping absorbs the ratio to \(w_*(x)\), since \(|h(x)|/|h(iy)|\le 1+\xi /(b_0\varepsilon)\). The same ratio with horizontal offset applies to the horizontal part, whose exponential integral costs \(O_J(\varepsilon)\). Differentiating cancels the endpoint terms. This proves the identical fast bound. A forward horizontal Cauchy solve in this row could amplify errors exponentially.
+
+\textit{Fundamental.} For the slow row use the scalar Dirichlet inverse on the real line followed by vertical continuation. A source \(O(w_*/d^2)\) costs a constant in the slow norm. Away from the corner this follows from the real kernel and bounded vertical propagation. Near it the propagator from unit derivative at \(s\) to \(x\) on that vertical is bounded, including \(d(x)\) times its derivative, by \(C d(s)^3/d(x)^2\). The Euler pair \(h^3,h^{-2}\) gives this bound, and inserting the \(O(1/d)\) perturbation leaves a bounded Volterra kernel after division by this weight. Integration of \(d(s)^{-J}\) from below in height costs at most \(C_J d(x)^{1-J}\). Fixed entrance data grow at most like \(d^{-2}\).
+
+The open integral is holomorphic by locally uniform integration in real offsets. Contour independence in the static formula and the slow analytic ODE give holomorphy there too. Boundary derivatives follow by differentiating the kernels, or by integration by parts on interior rays followed by dominated convergence. Continuous traces suffice for the vertical integrals, by taking interior parallel segments. In particular these inverses require no continuation across \(x=0\).
+
+\subsection{The fixed point}
+Use the sum of slow and fast norms \(l,u\) specified above. For bounds on the sources put
+\(s_1=\sup d^2|f_1|/w_*,\ s_f=\sup\varepsilon d|f_\perp|/w_*\).
+Take \(I_J\ge1\) bounding each of the three inverse estimates. For example, on the open ray split at \(t=d(x)\). Before this point \(d\) is nondecreasing. After it use \(d(x+t)\ge\min(1,t)\), then exponential decay after 1, giving an integral constant at most 4. In the static estimate a backward displacement \(t\) costs at most
+\((1+t/(b_0\varepsilon))^{J+2} e^{t/2-t/\varepsilon}\le e^{-t/(2\varepsilon)}\)
+for \(b_0\ge4(J+2),\ \varepsilon\le1/2\). The vertical integral costs at most \(1+1/(J+1)\) after factoring out the endpoint weight. In the slow estimate the singular integral constant may be taken as
+\(2^{J/2}(1+1/(J-1))\), since a backward vertical step increases squared distance by at least the square of the step while inside the cap. The remaining factors in \(I_J\) are the real kernel norm, the fixed entrance propagator and the Euler perturbation exponential on the fixed cap. None involves the variable endpoint.
+
+Let \(A_J\ge2\) dominate~\eqref{eq:4}, the weighted suprema of \(d^{i+1}S^{(i)}\), \(0\le i\le2\), \(d^jV_j\) for \(j=1,2\), the \(d^3/\varepsilon\)-scaled potential remainder, the slow diagonal error after scaling by \(d^2/\varepsilon^2\), and the algebra bounds of \(F''\) on the radius-two ball. Include \(1/P,\,e^{P^2+2}\), the real jet bounds and the leading field bound \(d|U^o/x|\) therein. These suprema can first be taken with \(\varepsilon/d\) below the fixed Cauchy radius in Sec.~\ref{sec:jet}. For \(b_0\ge 4A_J\), \(\|T^{\pm1}\|\le2,\ \|T^{-1}-I\|\le2A_J\varepsilon/d\).
+With \(K_J=10^6 I_J(1+A_J)^{12}\) (increased below for the real kernels), the output inequalities are
+\[
+\begin{aligned} l_{\rm out}&\le K_J[1+u+l/b_0+\rho(l+u)],\\
+ u_{\rm out}&\le K_J[1+(l+u)/b_0+\rho(l+u)],\end{aligned}
+\quad \rho=R_{\rm ball}(b_0^{1-J}+\varepsilon^{J-2})
+\]
+on \(l+u\le R_{\rm ball}\), and likewise on differences with 1 removed. Indeed multiplication by \(d^{-2}\) costs 1 in the slow source and \(\varepsilon/d\) in the fast source. The large slow diagonal was removed. The term \(\varepsilon S'w'\) costs \(A_J((\varepsilon/d)l+u)\) in slow units. The fast residual contributes to the slow equation only through \(T^{-1}-I\), which cancels its extra \(d/\varepsilon\).
+
+For the last term \(z=T(w-EB)\), \(|B|\le\varepsilon^J(l+u)\) up to the \emph{fixed} factor \(d(0)^{-J-1}\), which must be allowed since \(P<1\). Enlarge \(A_J\) from the start by \((4/P)^{J+4}\). Then \(|z|\le 8 A_J^2 R_{\rm ball} w_*\), also for differences with the radius replaced by the distance. For \(|x|\le P/2\), integrate its derivative along the segment from zero to improve this to
+\(16 A_J^3 R_{\rm ball}\varepsilon^J\min(1,|x|/\varepsilon)\).
+The scaled arguments of \(F''\) lie in the stated ball once \(b_0\) is large and \(\varepsilon\) small. Taylor's integral formula costs at most \(A_J(|z|+|\hat z|)|z-\hat z|/(\varepsilon |x|)\). In slow units on the cap use \(d^2 w_*/\varepsilon\le b_0^{1-J}\), and near zero use \(w_*\ge e^{-1}\varepsilon^J\) and the segment estimate on one factor. The other factor can use the global bound. Fast units cost less. The quotient extends continuously at the origin.
+
+Set \(L_f=8(1+K_J)\), \(R_{\rm ball}=4(1+L_f)K_J\). Impose
+\((1+L_f)K_J(1/b_0+\rho)<1/4\)
+by choosing the cutoff and then the parameter. In \(l+L_fu\) the contraction factor is below \(3/8\) and the constant part below half the radius. Thus
+\begin{equation}\label{eq:6}
+|W-U^o|+\varepsilon|(W-U^o)'|\lesssim_J w_* .
+\end{equation}
+
+This proves Lemma~\ref{lem:orbit}. The real orbit is independent of the strip cutoff by real uniqueness below. Its first derivative at zero is real. At imaginary arguments \(U^o\) is purely imaginary, \(T\) real, and the defect in physical radial variables is \(W(0)=T(0)B\).
+
+\section{Identification of finite-energy candidates}\label{sec:capture}
+
+\begin{lemma}\label{lem:capture}
+For each fixed $M$ in the theorems, if $\eta$ and then $\varepsilon$ are sufficiently small, every candidate obeying Eq.~\eqref{eq:1} agrees on the real axis with the orbit of Lemma~\ref{lem:orbit}. In particular $B=0$.
+\end{lemma}
+
+We detail the real estimates because the term \(W^2/x\) has only one inverse power at infinity. Set \(\|f\|_p=\sup(1+x)|f(x)|\) on the real axis. On the real line the same proof uses a weight \(a_*/(1+x)\), with \(a_*=\varepsilon^J\) or any fixed multiple of \(\varepsilon^{J-1}\). For the linear coefficients replace \(d^{-2}\) by a constant times \(e^{-x/2}\). The convolution cost follows from \((1+x)/(1+t)\le1+|x-t|\). The nonlinear term on \(x\ge1\) costs a constant times \(a_*/(\varepsilon x(1+x))\) relative to the weight. On \([0,1]\) the segment estimate costs at most a constant times \(a_*/\varepsilon^2\). Explicitly the slow inverse uses \(\int_{\mathbb R}(1+|t|)e^{-|t|}dt=4\), the open tail uses \((1+x)\int_x^\infty(1+t)^{-2}dt=1\), and the static inverse satisfies the same bounds after exponential convolution. Normalize the fast derivative by \(\varepsilon\) as before. Thus one may enlarge \(I_J\) by \(20(1+K_{\rm Green})\), and \(A_J\) by the suprema of the real linear coefficients with \(e^{x/2}\) restored, before choosing \(K_J\). The difference inequalities above hold with \(1/b_0\) replaced by \(\varepsilon\) and \(\rho\) by \(a_*R_{\rm ball}/\varepsilon^2\). Only the difference estimate is needed for comparing solutions.
+
+\subsection{Removal of the sine parity assumption}
+For a candidate let \(W^\sharp(\tau)=-W(\tau+\pi)\) and \(d_e=(W-W^\sharp)/2\). Its modes are even, including zero. Oddness of \(F\) gives the homogeneous difference equation with multiplication by the average of \(\varepsilon^{-2}F'(\varepsilon W_s/x)\) over the joining segment. For either endpoint, hence also the segment, \(|W_s|/x\le H_M/(1+x)\), where \(H_M=2(M+1+\sup x|U|)\). When \(\varepsilon H_M\le1\), the cosine series bounds the multiplier by \(2H_M^2/(1+x)^2\). The candidate energy argument immediately below excludes free open waves for this difference as well. In values the rightward open and static Dirichlet kernels each have modulus at most \(2\varepsilon\). Summing inside the integrals yields
+\(\sup|d_e|\le8\varepsilon H_M^2\sup|d_e|\).
+Take \(8\varepsilon H_M^2<1\). Hence only odd modes remain in the sine proof. This argument uses neither candidate continuation nor a derivative bound on its even sector.
+
+\subsection{Consequences of finite energy}
+For a candidate write \(W=a c_\tau +W^{\perp},\ [W^{\perp}]_1=0\). Time-integrated energy and Cauchy--Schwarz with \(\sum(1+n^2)^{-1}<\infty\) give \(\int|W|^2dx<\infty\) for each fixed parameter. The force is integrable. Free open waves are excluded by square integrability, so their values are the rightward integrals of Sec.~\ref{sec:orbit}. They are \(O_\varepsilon(1/x)\) by the tail integral of \(|W|^2/x\). The static and slow free Dirichlet inverses give the same decay by convolution against exponentials, using boundedness and the \(1/x\) factor. Thus all weighted norms used initially are finite, with no uniform bound yet asserted.
+
+\subsection{Uniform control of the fast components}
+We first prove
+\begin{equation}\label{eq:7}
+\|W^{\perp}\|_p\lesssim\varepsilon,\qquad
+ \|a\|_p+\|a'\|_p+\|a''\|_p\lesssim 1 .
+\end{equation}
+Let \(h_0=\sup|W^{\perp}|\le\eta,\ L_{\rm mix}=1+h_0/\varepsilon\). The slow free equation gives the second bound with \(C L_{\rm mix}\) in place of a constant. In the quadratic there is no \(a^2\) projection and \(|W|/x\le C/(1+x)\). For \(f=a^2/x\) one has \(\|f\|_p\le C\) and
+\[
+ f''=2aa''/x+2(a'-a/x)^2/x,\qquad
+ |f''|\le C L_{\rm mix}^2/(1+x)^2.
+\]
+At zero use \(|a'-a/x|\le x\sup |a''|\). The pure \(b f c_\tau^2/\varepsilon\) term in the fast inverse costs \(C\varepsilon+C\varepsilon^2 L_{\rm mix}^2\). Subtract its algebraic solution \(-\varepsilon b f \nu_\perp^{-1} c_\tau^2\) and apply the kernels to its second derivative. Here and below a projection onto fast rows is implicit. This local solution vanishes at zero and decays with its derivative, so the subtraction preserves the inverse conditions. The cubic and higher terms cost \(C\varepsilon\), by the center bound and the integrable \(x^{-2}\) tail.
+
+The remaining quadratic terms in the open inverse cost pointwise
+\(C\int_x^\infty (|a|+|W^{\perp}|)|W^{\perp}|\,dt/t\).
+Here is a common absorption bound, also used for the remainder in~\eqref{eq:8}. For \(\varepsilon<1/4\) all open kernels, including their derivatives multiplied by \(\varepsilon\), are bounded by \(2\varepsilon\), and the static ones by \(2\varepsilon e^{-|x-t|/\varepsilon}\). Thus if \(h\) denotes the fast norm pointwise, \(h_*=\|h\|_p\), a mixed source bounded by \(2|b|(|a|+|W^{\perp}|)h/(\varepsilon x)\) leads to
+\[
+ h(x)\le (D_{\rm in}+K_m\varepsilon h_*)/(1+x)
+     +K_m\int_x^\infty (|a|+|W^{\perp}|)h(t)\,dt/t,
+ \quad K_m=64(1+|b|)(1+H_M).
+\]
+Here \(D_{\rm in}\) bounds all other inverted terms. The static term used \(\int e^{-|x-t|/\varepsilon}(1+|x-t|)dt\le4\varepsilon\). Choose \(R_{\rm tail}\ge1\) so \(\sup_{t\ge R_{\rm tail}}tU(t)\le1/(16K_m)\), then \(2\eta\le1/(16K_m)\). Since \((1+x)\int_x^\infty dt/(t(1+t))\le2\) there, the tail norm costs at most \(2D'\), \(D'=D_{\rm in}+K_m\varepsilon h_*\). For the compact interval the tail integral contributes at most \(D'\) and the compact kernel is bounded by \(2K_m H_M\). Hence with
+\(G=4(1+R_{\rm tail})\exp(2K_m H_M R_{\rm tail})\)
+we have \(h_*\le G D'\). Impose \(G K_m\varepsilon\le1/2\), obtaining \(h_*\le2G D_{\rm in}\). The same proof applies with \(|a|\) alone.
+
+In~\eqref{eq:7} take \(D_{\rm in}=K_a(\varepsilon+(\varepsilon+h_0)^2)\). For explicit dependence one can take \(K_a=10^6(1+H_M+|b|+|c|)^{10}\). Indeed the nonquadratic force is bounded by \(4H_M^3/(1+x)^2\) from its convergent series, and the slow quadratic source by \(3|b|H_M h_0/(\varepsilon(1+x))\). The free convolution in value and derivative costs at most 8, the equation gives the second derivative, and the two terms in \(f''\) above then fit this \(K_a\) after the fast kernel factors. Decrease \(\eta\) so \(4G K_a\eta\le1/2\). Using \((h_0)^2\le\eta h_*\) gives \(h_*\le12G K_a\varepsilon\), proving~\eqref{eq:7}.
+
+\subsection{Comparison with the finite expansion}
+We next compare with the finite jet \(a_o c_\tau +W^{\perp}_o=U^o\). Write
+\(D_*=\|a-a_o\|_p+\|W^{\perp}-W^{\perp}_o\|_p/\varepsilon\).
+Subtracting the slow free equations as above bounds the weighted first and second slow derivative differences by \(C(D_*+\varepsilon^J)=:D_+\), including the residual~\eqref{eq:4}. In particular \(|a-a_o|\le C D_+\min(x,1)/(1+x)\). Define the two algebraic fast terms
+\[
+ \mathcal P_1(a)=-\nu_\perp^{-1}b c_\tau^2 a^2/x,\qquad
+ \mathcal P_2(a)=-\nu_\perp^{-1}\Pi_\perp(2ba c_\tau \mathcal P_1(a)/x+c a^3 c_\tau^3/x^2).
+\]
+We claim for \(\Delta\) denoting candidate minus jet,
+\begin{equation}\label{eq:8}
+\|\Delta W^{\perp}-\varepsilon\Delta \mathcal P_1-\varepsilon^2\Delta \mathcal P_2\|_p
+ \ \le C\{\varepsilon^J+\varepsilon^2(1+|\log\varepsilon|)D_+\}.
+\end{equation}
+Here are details. The second derivatives of both polynomial differences are bounded by \(C D_+/(1+x)^2\), by the identity for \(f''\) and its cubic version with terms \(3(a/x)^2a''\) and \(6(a/x)(a'-a/x)^2/x\). Their inverse cost after multiplication by the indicated powers is \(O(\varepsilon^2D_+)\). The diagonal terms cancel the pure slow quadratic and cubic differences and the mixed product with the algebraic first fast term. In \(2ba c_\tau W^{\perp}/(\varepsilon x)\) the remaining difference contains \(a\) times the unknown remainder in~\eqref{eq:8}, handled by the same tail absorption and compact Volterra argument as in~\eqref{eq:7}. The other terms use
+\(|W^{\perp}_o-\varepsilon \mathcal P_1(a_o)|\le C\varepsilon^2\min(x,1)e^{-x/2}\) and the \(\varepsilon^2\Delta \mathcal P_2\) estimate. They cost \(O(\varepsilon^2D_+)\) after inversion. In \(b\Delta((W^{\perp})^2)/(\varepsilon x)\) use \(|W^{\perp}|+|W^{\perp}_o|\le C\min(x,\varepsilon/(1+x))\) and \(|\Delta W^{\perp}|\le\varepsilon D_* /(1+x)\). Its source on \([0,1]\) costs \(C D_*\min(1,\varepsilon/x)\), and on the tail \(C\varepsilon D_* /(1+x)^2\). Inverting gives the logarithm in~\eqref{eq:8}. Mixed cubic differences cost at most this much by the same bounds and bounded \(|W|/x\), and terms of order five and above have the additional \(\varepsilon^2\). More explicitly, let \(B_a\ge2\) dominate the constants of~\eqref{eq:7}, the analogous jet bounds including \(W^{\perp}_o/\varepsilon\), the real residual bounds with \((1+x)^2\) restored, the force coefficients, \(H_M\), and \(K_{\rm Green}\). Increase \(D_+\) to \(10^4 B_a^6(D_*+\varepsilon^J)\) using the derivative convolution estimate. The mixed cubic difference after removing the pure slow term is bounded by expanding in \(\Delta W^{\perp},\Delta a\). Terms with \(\Delta W^{\perp}\) have two bounded field quotients. Terms with \(\Delta a\) have one \(W^{\perp}/x\) or \(W^{\perp}_o/x\) and \(|\Delta a|/x\le 2D_+/(1+x)\). These and the squared fast term are bounded by
+\[
+ 100 B_a^5 D_+\,m_\varepsilon(x),\quad
+ m_\varepsilon=\begin{cases}\min(1,\varepsilon/x)&x\le1,\\
+ 4\varepsilon/(1+x)^2&x>1.\end{cases}
+\]
+The term \(2b\Delta(a c_\tau W^{\perp})/(\varepsilon x)\) after subtraction contributes \(2ba c_\tau\) times the unknown remainder divided by \(\varepsilon x\), plus \(2b c_\tau[\varepsilon^2 a\Delta \mathcal P_2+\Delta a(W^{\perp}_o-\varepsilon \mathcal P_1(a_o))]/(\varepsilon x)\). The latter is \(O(B_a^6\varepsilon D_+/(1+x)^2)\). The differentiated polynomial errors have the same bound, using \(|a'-a/x|\le x\sup|a''|\) and its difference at zero. Higher sine terms cost \(O(B_a^6\varepsilon^2D_+/(1+x)^2)\) for \(\varepsilon B_a<1\).
+
+Write \(\Lambda=1+|\log\varepsilon|\). The compact integral of \(m_\varepsilon\) is \(\varepsilon\Lambda\). Its rightward integral in weighted sup costs at most \(8\varepsilon\Lambda\). For static or slow exponential convolution, move the weight inside using \(1+|x-t|\), integrate the compact part directly and use \(\int_{\mathbb R}(1+|s|)e^{-|s|}ds=4\) on the tail. This costs at most \(24\varepsilon\Lambda\) before kernel factors. The fast residual in~\eqref{eq:4} costs \(O(B_a\varepsilon^J)\). Thus \(D_{\rm in}=10^6 B_a^{10}(\varepsilon^J+\varepsilon^2\Lambda D_+)\) suffices for~\eqref{eq:8}, and the preceding \(2G\) bound applies. It also bounds the \(\varepsilon\)-scaled derivative of the remainder by direct differentiation of the same inverse formulas, with a further factor \(2+8G K_m(1+H_M)(1+R_{\rm tail})\).
+
+\subsection{Closing the slow equation}
+Consequently the slow difference equation has nonlinear source
+\(\lambda(a^3-a_o^3)/x^2\) up to an error whose free or linearized slow inverse in weighted value and derivative costs
+\(C[\varepsilon^{J-1}+\varepsilon(1+|\log\varepsilon|)D_+]\).
+Indeed substitute~\eqref{eq:8} in the mixed quadratic, using \(|a|/x\) bounded, and use the same integrable bound for \(\Delta((W^{\perp})^2)/(\varepsilon x)\). The \(\nu_2\) divisor in \(\mathcal P_1\) changes the cubic coefficient by \(O(\varepsilon^2)\). After subtracting \(3Q^2\Delta a\), the remaining multiplier costs \(o_{\eta,\varepsilon}(1)\) under the slow kernel by \(C\min(1,(\eta+\varepsilon)/x)\) on \([0,1]\) and \(C(\eta+\varepsilon)/x^2\) outside. Also~\eqref{eq:8} bounds \(\|\Delta W^{\perp}\|_p/\varepsilon\) by \(C\|\Delta a\|_p\) plus the preceding inverse error, using \(|a+a_o|/x\le C\). In detail set \(d_a=\eta+B_a\varepsilon\le1\). The compact integral of \(\min(1,d_a/x)\) equals \(d_a(1+|\log d_a|)\). Thus with \(K_s=10^{18}(1+G)^2 B_a^{32}\), the two inequalities just obtained, first using the slow estimate to bound \(\Delta \mathcal P_1\) in the fast estimate, give
+\[
+ D_*\le K_s\{\varepsilon^{J-1}
+       +[\varepsilon\Lambda+d_a(1+|\log d_a|)]D_*\}.
+\]
+The estimate uses at most \(10^4B_a^6\) for \(D_+\), \(2G\,10^6B_a^{10}\) for~\eqref{eq:8}, \(24 B_a\) for convolution and at most \(10^5 B_a^{10}\) for all remaining polynomial multipliers. First make \(K_s\,2\eta(1+|\log(2\eta)|)<1/4\), then \(B_a\varepsilon\le\eta,\ K_s\varepsilon\Lambda<1/4\). This gives \(D_*\le2K_s\varepsilon^{J-1}\).
+
+Now \(w=T^{-1}(W-U^o)\) has \(B=0\), weighted value and slow derivative \(O(\varepsilon^{J-1})\) and weighted fast derivative times \(\varepsilon\) of the same order. For the latter differentiate the fast difference kernels, using~\eqref{eq:4} and the force differences just bounded. The slow derivative after applying \(T^{-1}\) uses its \(O(\varepsilon)\) off-diagonal entries. Thus this \(w\) satisfies the real fixed point equations~\eqref{eq:5}, since the transformed open values decay and all forces are integrable. The real Lipschitz estimates of Sec.~\ref{sec:orbit} still contract on a ball of radius \(C\varepsilon^{J-1}\), since the nonlinear loss is at worst two powers. Comparing directly with the auxiliary solution there proves identity. This proves Lemma~\ref{lem:capture}. In particular every candidate forces \(B=0\). No standing solution or control of a nonlinear outgoing map is needed.
+
+\subsection{The radial equation near the upper singularity}\label{sec:corner}
+
+Put \(v=(P+ix)/\varepsilon,\ L=P/\varepsilon,\ R=1-v/L,\ \psi=\varepsilon W/(iP)\). In the corner write \(\varphi=\psi/R\) for the physical field. In the unmodified problem its exact equation is
+\begin{equation}\label{eq:9}
+[\partial_v^2+1+(1-\varepsilon^2)\partial_\tau^2]\varphi
+       = F(\varphi)+2\mu\varphi'/R .
+\end{equation}
+Primes now refer to \(v\). The radial factor disappears in the equation for \(\psi\), with force \(R F(\psi/R)\). Thus the inner width in physical \(r\) is of order one, \(r=iP/\varepsilon-iv\). The width in \(x\) is of order \(\varepsilon\). A physical displacement of order \(\varepsilon\) would give a different, degenerate balance. Every sine coefficient contributes at fixed \(v\). The curvature term starts one order later. On compact inner sets the modification in Sec.~\ref{sec:orbit} costs \(O(\varepsilon^{J+1})\) or smaller in the scaled equation, by \(|B|=O(\varepsilon^J)\) and bounded field.
+
+
+\input{well}
+
+\section{Return along the imaginary axis}\label{sec:return}
+
+On \(\kappa\le v\le L\) let \(D^I=\Im\psi\) and \(\beta=-\varepsilon B/P\). At \(L\) one has \(D^I=T(0)\beta,\ (D^I)'=0\), from reality at the center. In particular the slow and static terminal values have norm at most \(C\varepsilon|\beta|\). The imaginary source \(f\) of
+\[
+ (D^I_n)''-\nu_n D^I_n=f_n
+\]
+can be written
+\begin{equation}\label{eq:12}
+f=\mathcal V D^I+\mathcal E\beta,\qquad
+ \mathcal V=2b\,\varepsilon U(iy) c_\tau +O(v^{-2}),\quad
+ \|\mathcal E\|\le C/v^2,\qquad y=P-\varepsilon v.
+\end{equation}
+To verify, put \(\psi^o=\varepsilon U^o/(iP)\), real here, and \(\widetilde\psi=\psi-iET\beta\). The force is \(R F(\widetilde\psi/R)+iF'(\psi^o/R)ET\beta\). Take the imaginary difference quotient of the first term along the straight segment from the conjugate, as a multiplication operator \(V_a\), so \(\mathcal V=V_a,\ \mathcal E=(F'(\psi^o/R)-V_a)ET\). This is regular up to the center because the subtracted variable vanishes there. By~\eqref{eq:6}, the center derivative estimate on \(z\) and the jet, \(\widetilde\psi/R=\varepsilon U(iy)c_\tau+O(v^{-2})\) and likewise for \(\psi^o/R\). This proves~\eqref{eq:12}, also when \(b=0\).
+
+Use \(\|u\|=\sup e^{k_e(v-\kappa)}|u(v)|\) on this segment. Denote by \(A_0\) the norm of the target component, by \(A_c\) the norm of all other components, and by \(A_s=A_0+A_c\) their sum. Then \(e^{k_e(L-\kappa)}|\beta|\le C A_s\). In open rows use Dirichlet at \(\kappa\) and Neumann at \(L\). The homogeneous solution is
+\[
+ D^I_n(\kappa)\cosh(k_n(L-v))/\cosh(k_n(L-\kappa)).
+\]
+The Green kernel before weighting is bounded by \(2e^{-k_n|v-t|}/k_n\). In the static and slow rows integrate backward from \(L\), with the weighted sine kernels bounded by \((t-v)e^{-k_e(t-v)}\). Thus every complementary row has a uniformly integrable weighted kernel with exponential decay, since \(k_{m+1}-k_e\) is bounded below (use the next allowed index). At the target the weighted kernel is merely bounded. The diagonal projection of \(c_\tau C_m\) onto \(C_m\) vanishes. Consequently for constants independent of large \(\kappa\),
+\begin{equation}\label{eq:13}
+\begin{aligned}
+ e^{k_e(v-\kappa)}|D^I_{\ne m}(v)|
+ &\le C e^{-c(v-\kappa)}|D^I_{\rm open}(\kappa)|
+   +C\{1/v+\varepsilon e^{-c(L-v)}\} A_s,\\
+ \|D^I_m-D^I_{m,\rm hom}\|
+ &\le C\int_\kappa^L\{A_s/t^2+
+             e^{k_e(t-\kappa)}|D^I_{\ne m}(t)|/t\}\,dt .
+\end{aligned}
+\end{equation}
+The \(1/v\) follows by convolution against the exponential kernel, splitting at \(v/2\). The first inequality inserted in the second gives \(A_s\le C|D^I_{\rm open}(\kappa)|\) and target error \(O(A_s/\kappa)\), with a harmless \(O(|D^I_{\rm open}(\kappa)|/\kappa)\) if the target is zero. In the sine case the \(1/v\) in the first estimate improves to \(1/v^2\) and the terminal low term is zero. These estimates use the spectral gap for adjacent rows before taking the long integral. Integrating a bare \(1/v\) bound in the target would fail.
+
+\subsection{Conclusion for the quartic well}
+For the well multiply the terminal formula by \(e^{kL}\). At fixed \(\kappa\), \(k_e=k+O(\varepsilon^2)\) and the target cosh ratio after removing free attenuation tends to 2. Formula~\eqref{w:limit} gives the signed limit \(\pi K_2\) for \(e^{kL}\beta_2\) up to a limsup error \(O((1+\log^2\kappa)/\kappa)\), since \(T(0)=I+O(\varepsilon)\). The real defect is independent of \(\kappa\). Letting \(\kappa\) grow proves the well formula in~\eqref{eq:2} and Theorem~\ref{th:well} by Sec.~\ref{sec:capture}.
+
+
+\input{sine}
+
+\section{Absolute matching through the logarithmic translation}\label{sec:match}
+
+The zeroth-order inner limit vanishes in the imaginary part. An \(o(\mu)\) error at fixed height could still obscure the relative logarithm in~\eqref{eq:2}. We give the extra order here. Fix a sufficiently large \(b_0\), put \(T_0=\varepsilon^{-1/10}\), \(\Lambda=1+|\log\varepsilon|\), and take \(v=t+is,\ b_0\le t\le T_0,\ 0\le s\le T_0\). Write
+\[
+ \delta=\mu\ell\log\varepsilon,\qquad z_0=v-\delta,\qquad
+ \varphi_a=\Phi(z_0)+\mu X(z_0)+\mu^2 Y_2(z_0),
+\]
+where $Y_2$ solves Eq.~\eqref{s:y2}. Translation of \(v\) by \(\delta\) in the coefficient \(2\mu/(1-\mu v)\) changes it by \(O(\mu^3\Lambda)\) here.
+
+We justify the normalization and existence used in this ansatz.
+
+\subsection{Matching the formal coefficients}
+In the outer field term \(\varepsilon^j u_j\) substitute \(h=\varepsilon v\). Retain powers \(h^{-j},h^{1-j},h^{2-j}\) and their logs. These give the formal inverse-\(v\) series at degrees \(0,1,2\) in \(\mu\), treating \(\log\varepsilon\) as a parameter. Each coefficient of each \(v\) power receives only finitely many contributions. Indeed within a fixed degree the exponent is that degree minus the outer index, and products at a fixed total index have finitely many partitions. Equation~\eqref{eq:9} follows formally by the chain rule, since differentiation of the logs is included. Only odd indices \(j\) occur. Degree zero gives \(\Phi\). Degree one has leading \(A c_\tau/3\) and its inverse-square fundamental is \(A[\ell\log(\varepsilon v)+fPC_Z]\) by Sec.~\ref{sec:jet}. Hence this series is exactly \(X-\ell\log\varepsilon\,\Phi'\). Complementary divisions and the slow indicial roots \(-2,3\) give uniqueness with this one free constant fixed, also for polynomials in \(\log v\) by triangular division.
+
+With the log parameter set to zero the degree-two series defines the formal \(Y_2\) in~\eqref{s:y2}, starting at most at \(v^1\). At general log parameter the translated ansatz gives exactly that outer series through degree two. Indeed both solve the same triangular equations, and at degree two their difference solves the homogeneous linearized equation with odd powers of \(v\) bounded above by 1. Its leading fast coefficient must vanish by the nonzero fast divisors. Its slow coefficient at exponent \(p\) must satisfy \(p(p-1)=6\) by the \(6/v^2\) diagonal, also for the highest log degree. Neither root is allowed. This explains why there is no unidentified logarithmic change of the radiating amplitude at this order.
+\subsection{Construction of the second variation}
+Work in the Banach algebra \(|u|_{[a]}=\sum(1+n)^a |u_n|\), \(a=0,1,2\), using \(1+n+j\le(1+n)(1+j)\). The potential \(V_\Phi=8v^2c_\tau^2/(v^2+c_\tau^2)^2\) obeys \(|v|^2|V_\Phi|_{[2]}\le 8\cdot5/(1-5/|v|^2)^2\le64\) for \(|v|\ge5\), since \(|c_\tau^2|_{[2]}=(1+9)/2=5\). The source in~\eqref{s:y2} has two weights, including its \(\Phi_{\tau\tau}\) term by direct convergent expansion. For \(X\) the fast rows of~\eqref{s:borel} on the inclined ray gain two weights by \(\sup_{n\ge3}(1+n)^2/|t^2+1-n^2|\le C_\alpha\). Near the origin the same estimate bounds the Taylor remainder after division, and the convolution has exponential integrability in the unweighted norm. Differentiating the Laplace integral inserts powers of \(t\), absorbed on a slightly smaller damping margin. This proves each fixed differentiated expansion with both weights.
+
+Set \(p=J+1024\). Keep all terms of the formal solution down through \(v^{-p-5}\). By the formal equations the residual is bounded in the two-weight norm by \(B_p |v|^{-p-3}\) for a fixed \(B_p\), absorbing the finitely many log powers with the spare powers of \(v\). Invert on \(v+i[0,\infty)\) with the slow twice-integrated kernel and fast sine kernels. For a force bounded by \(B |v|^{-p-2}\), in the \(|v|^p\) norm the slow value costs \(B/p\), by the integral of \(s(1+s^2)^{-(p+2)/2}\). The fast value costs \(2B/b_0\) and both derivatives together at most \(4B/b_0\). These estimates commute with the two weights. In the sum of value and derivative norms the feedback costs at most \(64(1/p+6/b_0)\), below \(1/2\) for \(b_0\ge2048\). The correction norm is at most \(2B_p(1/p+6/b_0)/b_0\). The integrals are holomorphic by local domination and have continuous traces. This constructs \(Y_2\) with the required expansion and \(|Y_2|_{[2]}+|Y_2'|_{[2]}\le K_Y |v|\), since the top term is a constant multiple of \(v c_\tau\). Its slow second derivative and any fixed fast projection follow from~\eqref{s:y2}. For a Taylor estimate of the full first derivative in unweighted norm,~\eqref{s:y2} directly controls \(Y_2''\).
+
+\subsection{Estimates on the overlap}
+On \(s=T_0,\ |v|\asymp T_0\) the value and first \(s\)-derivative error between the actual field and \(\varphi_a\) is at most
+\[
+ C\Lambda^C(T_0^{-J}+\varepsilon^3 T_0^2).
+\]
+Indeed~\eqref{eq:6} costs \(O(T_0^{-J-1})\) in field units for value and derivative. In each retained outer row the first discarded term costs \(O(\varepsilon^3 |v|^{3-j}\Lambda^C)\) after scaling. The unmatched inverse powers in the three inner series cost at most \(O(T_0^{-J}\Lambda^C)\) using \(\varepsilon T_0\le1\). Taylor expanding the shift costs at most \(O(\varepsilon^3\Lambda^C T_0^2)\) in the remainder. The same inequalities hold after one derivative by the Euler bounds and the construction of the three inner functions.
+
+On the entire rectangle the residual of \(\varphi_a\) in~\eqref{eq:9} is bounded by \(C\varepsilon^3\Lambda^C(1+|v|)\). For example the omitted geometric term of the radial derivative is \(O(\mu^3 |v|^2\Phi')\), and the quadratic cross term costs \(C\mu^3|\sin\Phi||X Y_2|\). The frequency error uses the two angular derivatives just established. The actual modification costs \(O(\varepsilon^{J+1})\). Multiply both comparison fields by \(R\) to eliminate the first derivative, and include the actual temporal frequencies in the free operator. The error \(e=\psi-R\varphi_a\) has slow principal operator \(\partial_v^2-6/v^2\), fast sine kernels in \(s\), and source differences bounded by
+\[
+ C(|v|^{-4}+\varepsilon\Lambda^C/|v|+\varepsilon^2\Lambda^C)|e_1|
+       +C|v|^{-2}|e_{\rm open}|
+\]
+in row 1 and \(C|v|^{-2}|e|\) on the fast rows. For the slow coefficient use \(\varphi=A c_\tau/v+O(v^{-3})+O(\varepsilon)\) in norm from~\eqref{eq:6} and the finite jet, the analogous bound with logs for the ansatz, and \([A^2 c_\tau^3/2]_1=6\). In these size estimates inverse powers of complex arguments mean inverse powers of their moduli.
+
+\subsection{Propagation of the absolute error}
+To make absorption quantitative use \(r_v=|v|\) and choose an integer \(a_J\) above the log degrees in the finite remainders and their products, including three powers for translation. Take \(K_o\ge2\) bounding the constants just obtained in the top, residual and difference inequalities with \(\Lambda^C\) replaced by \(\Lambda^{a_J}\). These constants use only the previously fixed \(J,p\), jet and inverse bounds, the coefficient norms and \(K_Y\), all valid uniformly above a fixed lower cutoff. In the fast coupling use \(r_v^2|\varphi|^2+r_v^2|\varphi_a|^2\le K_o\), by taking \(\varepsilon T_0\Lambda^{a_J}\) small. The top bound applies also with one weight on fast \emph{values}. Indeed \(k_n\ge n/2\) on open modes and \(T=I\) for sine, so the open inverse of Sec.~\ref{sec:orbit} gains that weight with factor at most 4. The top derivatives only need the unweighted estimate. Define
+\[
+ d_e^*=\sup r_v^2|e|,\quad
+ h_o=K_o\Lambda^{a_J}(T_0^{-J}+\varepsilon^3 T_0^2),\quad
+ h_f=20(1+K_o)h_o.
+\]
+Use variation of constants in the vertical variable \(s\) at fixed real part. Since \(r_{v+iu}^2\ge r_v^2+u^2\), the fast sine and cosine kernels and \(\int_0^\infty(1+z^2)^{-2}dz<1\) give
+\[
+ |e_{\rm open}|_{[1]}+|\partial_s e_{\rm open}|
+ \le h_f+8K_o d_e^*/r_v^3.
+\]
+Here the integrated free residual costs at most \(3 K_o\varepsilon^3\Lambda^{a_J}T_0^2\) before kernel factors. For the slow row the Green function of \(\partial_v^2-6/v^2\) is, up to orientation,
+\((v^3 w^{-2}-w^3 v^{-2})/5\) for source point \(w\). Its value plus \(r_v\) times derivative costs at most \(2|w|^3/r_v^2\). The two homogeneous columns for initial value and derivative cost at most \(4|w|^2/r_v^2, 2|w|^3/r_v^2\). Use
+\(\int |w|^{-3}du\le r_v^{-2}\), \(\int |w|^{-2}du\le2/r_v\) along the segment and \(|w|\le2T_0\). Thus the slow weighted sum of value and scaled derivative costs at most
+\[
+ 40T_0^3h_o+64K_o\varepsilon^3\Lambda^{a_J}T_0^5
+ +4K_oT_0^2h_f+
+ [2K_o(b_0^{-2}+\varepsilon T_0\Lambda^{a_J}
+ +2\varepsilon^2T_0^2\Lambda^{a_J})+32K_o^2/b_0]d_e^* .
+\]
+Add the fast weighted cost \(4T_0^2 h_f+8K_o d_e^*/b_0\). It suffices to take \(b_0\ge512 K_o^2\), then \(8K_o\varepsilon T_0\Lambda^{a_J}<1/8\). All constants for this test come from the earlier \emph{uniform} half-strip bounds, so this last enlargement of the cutoff requires no re-selection of \(J\). Absorbing gives
+\begin{equation}\label{eq:19}
+d_e^*\le 10^4(1+K_o)^4\Lambda^{a_J}(T_0^{3-J}+\varepsilon^3 T_0^5)=o(\varepsilon^2).
+\end{equation}
+The same accuracy holds for the derivative at each fixed \(v=\kappa\) and for the one-weight fast value there.
+
+The exponent $1/10$ in the overlap makes both $T_0^{3-J}$ and $\varepsilon^3T_0^5$ smaller than $\varepsilon^2$ by a power. This margin absorbs the fixed logarithmic losses.
+
+\section{The sine-Gordon logarithm on return}\label{sec:log}
+
+Fix \(\kappa\ge b_0\) large enough for~\eqref{eq:13}. For the sine \(T=I\) in~\eqref{eq:5}. By~\eqref{eq:19}, since \(\Phi\) is real on the positive real axis,
+\[
+ (D^I,(D^I)')(\kappa)
+    =\mu(\Im X,\Im X')(\kappa-\delta)+O_\kappa(\mu^2).
+\]
+This includes multiplication by \(R\) and its derivative. Use~\eqref{eq:13} with this data. In what follows constants may depend on \(\kappa\). With \(u=e^{kv}D^I/\mu\) one has \(|u|\le C\) because \(k-k_e=O(\varepsilon^2)\). In particular \(|\beta|\le C\mu e^{-kL}\). Moreover
+\begin{equation}\label{eq:20}
+|u_{\ne3}|+|u'_{\ne3}|\le C/v^2+C e^{-c(v-\kappa)},\qquad
+ |u_3'|\le C(v^{-2}+\varepsilon^2+e^{-c(L-v)}).
+\end{equation}
+For the complement differentiate the Green formulas. The homogeneous open term uses one angular weight at \(\kappa\), available with size \(O_\kappa(\mu)\) from the fast estimate of Sec.~\ref{sec:match} by the sine divisor (its derivative estimate uses the same weighted initial value). For the target, solve the equation for \(u_3'\) backward with kernel \(e^{-2k(t-v)}\), using \((D^I)'(L)=0\),~\eqref{eq:12} and the bounded frequency correction. This proves~\eqref{eq:20}.
+
+\subsection{The potential along the return path}
+An integrated estimate, in the multiplication norm, is
+\begin{equation}\label{eq:21}
+\mathcal V(v)=(1-\cos\Phi(v-\delta))
+               +\frac{\mu A^2}{3v}c_\tau^2+E_v,\qquad
+ \int_\kappa^L\|E_v\|\,dv=O(\mu).
+\end{equation}
+For \([\kappa,T_0]\) use~\eqref{eq:19}. The subtracted field in~\eqref{eq:12} differs from the field there by \(O(\varepsilon |B|)\). The real first increment is \(\mu(A c_\tau/3+O((1+\log v)/v^2))\). In the imaginary difference quotient the imaginary increment enters quadratically, by symmetry of the averaging segment. Multiplying the real increment by \(\sin\Phi(v-\delta)=A c_\tau/v+O(v^{-3}+|\delta|/v^2)\) gives the displayed term. The errors have integral bounded by
+\(C[\mu+\mu^2 T_0\Lambda^C+\mu|\delta|]\), using the growth bound on \(Y_2\).
+
+For \(T_0\le v\le c_0/\varepsilon\) with \(c_0\) small fixed, use~\eqref{eq:6} and the same finite jet directly. Its leading powers at all retained indices give the Laurent series of \(\Phi\) to \(O(v^{-J-1})\). The next row of powers gives
+\[
+ \widetilde\psi/R=\Phi(v-\delta)+\mu A c_\tau/3+
+ O\left(\mu(1+\log v)/v^2+\varepsilon^2(v+v^{-1}\Lambda^C)
+                 +v^{-J-1}\right).
+\]
+The \(j=1\) row uses just \(q=1/h+1/(3P)+O(h)\), without a log loss. For \(j\ge3\) the cost at the second power is bounded by \(C\varepsilon^2 v^{2-j}\Lambda^C\), and higher powers are absorbed by the same estimate, using the boundedness of \(|h|^\alpha|\log h|^p\) for any \(\alpha>0\). The first-power translation is the formal identity of Sec.~\ref{sec:match}, with truncation of \(X\) and \(\Phi'\) justified by their asymptotics. Taylor remainders of the shift are included. Thus the error in the potential is integrable with cost \(O(\mu)\), since the extra factor is \(O(1/v)\), \(\varepsilon^2\int^{c_0/\varepsilon}dv=O(\varepsilon)\) and \(T_0^{-J}\ll\varepsilon\). On the rest of the interval each displayed term in~\eqref{eq:21} is \(O(\varepsilon^2)\) by~\eqref{eq:12} in the odd sector. To bound each integral separately set \(T_s=T_0\) and \(h_s=c_0/\varepsilon\), \(0<c_0<P/2\) inside the fixed expansion cap. Let \(K_v\ge2\) dominate the constants of~\eqref{eq:19} after removing its displayed factors, the shifted \(\Phi,X,Y_2\) bounds, the Taylor constants through order three on the fixed ball, \(P^{\pm1}\), \(c_0^{-1}\),~\eqref{eq:12} and the finite cap remainders. These are independent of \(\kappa\ge b_0\), except for the exponentially small subtraction, for which a fixed-\(\kappa\) constant is allowed. With \(A_v=10^5 K_v^{10}\), increasing \(a_J\) to include products, direct integration gives
+\[
+\begin{array}{c|l}
+ \text{range}& \int\|E_v\|\,dv\ \text{bounded by}\\ \hline
+ [\kappa,T_s]& A_v[\mu(1+\log\kappa)/\kappa^2+\mu|\delta|/\kappa+
+ \mu^2 T_s\Lambda^{a_J}+d_e^*/\kappa^2]\\
+ {}[T_s,h_s]& A_v[\mu(1+\log T_s)/T_s^2+\mu|\delta|/T_s+
+ \varepsilon^2(h_s+\Lambda^{a_J}/T_s)+T_s^{-J}]\\
+ {}[h_s,L]& A_v\varepsilon^2 L .
+\end{array}
+\]
+The first two lines use \(\int_z^\infty(1+\log v)v^{-3}dv\le(1+\log z)/z^2\) for \(z\ge1\). Quadratic increments cost at most a constant times \(\mu^2\) on the cap since \(\varepsilon v\le c_0\). The subtraction on the first range is eventually below \(\mu^2\) for fixed \(\kappa\) by~\eqref{eq:20}. This proves~\eqref{eq:21}.
+
+\subsection{The translated Wronskian}
+Test against the exact growing solution, putting
+\[
+ W_c(v)=\mu^{-1}\mathcal W(J_+(v-\delta),D^I(v)).
+\]
+From~\eqref{eq:20} and the explicit \(J_+\),
+\begin{equation}\label{eq:22}
+W_c(v)=-2k e^{-k\delta}u_3(v)
+        +O(1/v+\varepsilon^2+e^{-c(L-v)}).
+\end{equation}
+In computing the derivative of \(W_c\), the zeroth-order potential cancels exactly. The change in frequency costs \(O(\varepsilon^2)\) per unit length, by moving the two angular derivatives to the explicit test function. The \(\mathcal E\beta\) term costs \(O(\int_\kappa^L v^{-2}e^{-k(L-v)}dv)=O(\varepsilon^2)\) in total. By~\eqref{eq:21},~\eqref{eq:20}, and \(2\langle C_3,c_\tau^2 C_3\rangle=1/2\), we obtain
+\[
+ W_c'=\frac{8\mu}{3v}e^{-k\delta}u_3+e_1(v)
+     =-\frac{4\mu}{3kv} W_c+e_2(v),\qquad
+ \int_\kappa^L(|e_1|+|e_2|)\,dv=O(\mu).
+\]
+All pairings can first be differentiated with finite mode tests and then passed to the limit by the absolutely summable angular derivatives of the rational test. At \(\kappa\), Sec.~\ref{s:flat} gives \(W_c=-\pi k K_\mu+O(\mu)\). At \(L\) the derivative of the unweighted imaginary part vanishes, giving \(W_c(L)=-k e^{k(L-\delta)}\beta_3/\mu+O(1/L)\). Integrating the scalar equation yields
+\[
+ \beta_3=\pi K_\mu\mu e^{-kL}
+ \left[1-\left(k\ell+\frac{4}{3k}\right)\mu\log(1/\varepsilon)
+                           +O(\mu)\right].
+\]
+Here the translation contributes \(e^{k\delta}\), and \(\mu^2\log^2\varepsilon=o(\mu)\). Since \(B=-P\beta/\varepsilon\), this already gives the obstruction, independently of the following refinement.
+
+\subsection{The constant term}
+
+Let \(W_*=-\pi k K_\mu\) and \(a_g=4/(3k)\). At fixed \(\kappa\),~\eqref{eq:19} expands the actual Wronskian to
+\[
+ W_c(\kappa)=W_*+\mu\,\mathcal W(J_+,\Im(Y_2-vX))(\kappa)+o_\kappa(\mu).
+\]
+The first-order pairing is exactly constant at the translated point. In the second term the difference between \(v\) and \(v-\delta\) is \(o(1)\), including the derivative of the radial factor. From Eq.~\eqref{s:transfer}, the second term divided by \(\mu W_*\) is
+\[
+ D_{\rm in}^{\rm SG}-a_g\log\kappa+o_{\kappa\to\infty}(1),\qquad
+ D_{\rm in}^{\rm SG}=\frac{F_*-L_0(\log k+\gamma_E)}{kK_\mu}+kfPC_Z .
+\]
+Here \(L_0=(K_\mu/2)(2\ell k^2+8/3)\) and \(F_*\) is the explicit finite part in Eq.~\eqref{s:sum}. This order of limits avoids multiplying the absolute error of~\eqref{eq:19} by a growing exponential at the top.
+
+For clarity we extract the integrated potential to little-oh accuracy. In the following error notation \(o_\kappa(\varepsilon)\) is for fixed \(\kappa\), while \(O(\varepsilon/\kappa)\) has constant independent of large \(\kappa\). The bounds on \(u\) and~\eqref{eq:20} may be taken uniform in this iterated sense. In fact~\eqref{s:jump} and its differentiated angular version bound \(e^{k\kappa}|\Im X(\kappa)|_{[1]}\) uniformly. On the first cut one obtains this weight by dividing~\eqref{s:borel} on rows \(n\ge5\) away from their thresholds, using the bounded numerator estimate and the factor \(O(n^{-2})\). Thus the initial error from~\eqref{eq:19} can be taken below 1 after normalization by decreasing \(\varepsilon\) at each \(\kappa\). Equations~\eqref{eq:13} and~\eqref{eq:20} now have fixed constants. In particular~\eqref{eq:21} gives a uniform integrated cost \(O(\mu\Lambda)\).
+
+Put \(V_d=[(\mathcal V-V_\Phi(v-\delta))C_3]_3\). On \([\kappa,T_s]\) the first integral bound gives
+\[
+ \int V_d=\tfrac83\mu\log(T_s/\kappa)+O(\mu(1+\log\kappa)/\kappa^2)+o_\kappa(\mu).
+\]
+On \([T_s,h_s]\) subtract the full leading outer field \(A\varepsilon q(iy)c_\tau\) before estimating the higher rows. The difference of the remaining field and \(\Phi(v)-A c_\tau/v\) is bounded by
+\(K_v^3[\varepsilon\Lambda^{a_J}/v^2+v^{-J-1}]\)
+by the \(j\ge3\) rows. The two leading fields differ by \(O(\varepsilon)\) and their common sizes are \(O(v^{-1})\). In the difference of cosine potentials, subtract the difference of the two leading squares divided by two. The resulting error is
+\(O(\varepsilon\Lambda^{a_J}v^{-3}+v^{-J-2})\)
+by Taylor's formula, including the shift of \(\Phi\). Its integral is \(o(\varepsilon)\). The estimate applies on the entire conjugation segment in~\eqref{eq:12}. On \([h_s,L]\) the real jet and subtracted remainder give the physical field \(A\varepsilon q(iy)c_\tau+O(\varepsilon^3)\) uniformly, using the segment estimate at the center. The diagonal is consequently
+\[
+ V_d=4(\varepsilon^2 q(iy)^2-v^{-2})+\text{an error of integral }o(\varepsilon)
+ \quad(T_s\le v\le L).
+\]
+Since \(J_q=\lim_{h\downarrow0}[\int_0^{P-h}q(iy)^2dy-1/h+2\log h/(3P)]\), combining both intervals gives
+\[
+ \int_\kappa^L V_d\,dv=
+ 4\varepsilon J_q+4\mu-\tfrac83\mu\log(\varepsilon\kappa)
+ +O(\mu/\kappa)+o_\kappa(\mu).
+\]
+The full multiplier difference is bounded on these ranges by a uniform constant times \(\mu/v+\varepsilon^2\), plus an error of integral \(O(\mu/\kappa)+o_\kappa(\mu)\), by the same subtraction.
+
+In \(W_c'\) keep the target frequency correction \(-9\varepsilon^2\). Projecting the potential and replacing the leading factor \(e^{-k\delta}u_3\) by \(-W_c/(2k)\) costs \(O(\mu/\kappa)+o_\kappa(\mu)\) in integral. Indeed multiply the preceding multiplier bound and \(\varepsilon^2\) by the errors in~\eqref{eq:20},~\eqref{eq:22}, using \(\int_\kappa^L dv/v^2\le1/\kappa\) and splitting the terminal exponential at \(L/2\). Angular frequency errors off target cost \(O(\varepsilon^2\log L)\) by the explicit test. The term containing \(\beta\) is \(O(\varepsilon^2)\). Thus the propagation factor to first order is
+\(1-(\int V_d-9\varepsilon P)/(2k)\) with the stated errors, since \(\mu^2\Lambda^2=o(\mu)\). At the terminal point
+\[
+ W_c(L)=-k e^{k(L-\delta)}(\beta_3/\mu)(1-2\mu/k)+O(\mu^2)
+\]
+by differentiation of \(J_+\). The terminal factor cancels the \(-2\mu/k\) arising from \(4\mu\) in the integral. The \(\log\kappa\) terms cancel as well. After division by \(\varepsilon\), take the limsup at fixed \(\kappa\) and then let \(\kappa\) tend to infinity. This proves~\eqref{eq:2} with
+\begin{equation}\label{eq:c2}
+ \boxed{c_2^{\rm SG}=
+ \frac{F_*-L_0(\log k+\gamma_E)}{PkK_\mu}
+ -\frac{3k C_Z}{2}+\frac{9P-4J_q}{2k}.}
+\end{equation}
+Since $K_\mu<-1$, the first line of Eq.~\eqref{eq:2} precludes $B=0$ for all sufficiently small $\varepsilon$. This contradicts the conclusion of Sec.~\ref{sec:capture} for a candidate. Together with the result for the well in Sec.~\ref{sec:return}, this completes the proof of Proposition~\ref{prop:main} and Theorems~\ref{th:sg} and \ref{th:well}.
+
+
+\section{Numerical enclosures and scope}\label{sec:values}
+
+The terms in Eq.~\eqref{eq:c2} have comparable size and different signs. Figure~\ref{fig:series} shows their cancellation alongside the convergence of the elementary expansion of $K_\mu$. Substitution of the outward enclosures for $P,C_Z,J_q,K_\mu,F_*$ into Eq.~\eqref{eq:c2}, with the full precision kept until the sum, gives
+\begin{equation}
+\begin{gathered}
+ 10^{64} c_2^{\rm SG}\in [N,N+1],\\
+ N=-3124981964902386287594760778232401310161780922719419939248501586 .
+\end{gathered}
+\end{equation}
+The coefficient of $\varepsilon\log(1/\varepsilon)$ is $-2.66160576450142784680641864343667\ldots$. Translation alone would omit $-4/(3kP)$ from this coefficient. That term comes from the diagonal part of the return potential. In particular a calculation translating only the flat sine jump would start from zero.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/coefficients.pdf}
+\caption{\label{fig:series}Two cancellations in sine-Gordon. (a) Distance of the partial sum $S_j$ through $j$ in Eq.~\eqref{s:alternate} from the independent Bessel enclosure. Open symbols denote upper bounds and filled symbols lower bounds. (b) Contributions to Eq.~\eqref{eq:c2} in their order of appearance, with the sum below. The interval widths are smaller than the plotting resolution.}
+\end{figure}
+
+For the well, the half jump in Sec.~\ref{w:flat} is within the uncertainty of $0.00838866\pm10^{-7}$ in Eq.~(2.198) of Ref.~\cite{review}. The absolute difference from that central value is $1.01484135\times10^{-8}$ to the indicated precision. The comparison tests the normalization. The precision of $K_2$ comes from the enclosure, and both integration methods use the same low-order recurrence.
+
+The analytic sign proof in Sec.~\ref{s:flat} does not use a numerical evaluation of a special function. The full argument also uses the ground-state estimates of Sec.~\ref{sec:ground}. The accompanying sources include the scalar shooting and local residual tests, both well integrations, the sine series and the interval reduction. The stored records give endpoints as integers with a common decimal exponent. A separate rational calculation checks the reduction. Replaying a finite computation checks the indicated numerical inequalities. The analytic tail estimates and the passage to the limit are mathematical parts of the proof.
+
+The defects in Eq.~\eqref{eq:2} belong to a decaying auxiliary boundary problem. A time evolution with outgoing waves prescribes different data. Converting either defect into an energy flux or a lifetime would require control of that evolution. The dimension dependence of the first sine variation also leaves open the radial center problem in two space dimensions.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\bibliographystyle{apsrev4-2}
+\nocite{*}
+\bibliography{references}
+\end{document}

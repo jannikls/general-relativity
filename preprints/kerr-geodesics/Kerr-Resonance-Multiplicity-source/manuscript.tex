@@ -1,0 +1,846 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\PassOptionsToPackage{stretch=25}{microtype}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{array,graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{bookmarksnumbered,pdfdisplaydoctitle,
+  pdftitle={Global resonance multiplicity and critical spin thresholds for bound Kerr geodesics},
+  pdfauthor={Jannik Schilling}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+% Keep the section, result, equation and table locators of the original paper.
+\def\thesection{\arabic{section}}
+\def\thesubsection{\thesection.\arabic{subsection}}
+\makeatletter
+\let\p@subsection\@empty
+\def\NAT@cmprs{\z@}
+\makeatother
+\renewcommand{\thetable}{\arabic{table}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathsf K}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\F}{\mathcal F}
+\newcommand{\af}{a_{\mathrm f}}
+\newcommand{\ac}{a_{\mathrm c}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+% Retain the script operators of short symbols in copied PDF text.
+\newcommand{\scripted}[1]{%
+  \pdfliteral direct {/Span << /ActualText (\pdfescapestring{\detokenize{#1}}) >> BDC}%
+  #1\pdfliteral direct {EMC}}
+\DeclareMathOperator{\agm}{AGM}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\tabcolsep}{8pt}
+\newcommand{\datatablespacing}{\renewcommand{\arraystretch}{1.10}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Global resonance multiplicity and critical spin thresholds for bound Kerr geodesics}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+Fix the spin, specific energy and axial angular momentum of a bound timelike geodesic in subextremal Kerr spacetime. On each connected regular family, the radial-to-polar frequency ratio has at most two stationary points as a function of the Carter constant. Each ratio has at most three preimages. We prove both bounds by a computer-assisted argument and attain them at the resonance $2:5$. The ratio increases strictly on polar and retrograde families and, for all orientations, through spin $\af=0.9933035877\ldots$. The infimum for a stationary inflection is $\ac=0.9967180127\ldots$, algebraic of degree $36$. Neither infimum is attained. Their limiting orbits are respectively parabolic equatorial and circular equatorial. A continuous branch of ordinary $2:5$ cusps gives open sets of threefold resonances at every spin between $0.9971709367\ldots$ and $0.9984994409\ldots$. We also give an example in which the stable spherical endpoint fails to maximize the ratio.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Kerr resonance multiplicity and critical spins}%
+         {\small\itshape Kerr resonance multiplicity and critical spins}
+
+\section{Introduction}
+
+A radial-to-polar resonance in Kerr spacetime fixes one relation among the three integrals of timelike geodesic motion. At fixed black-hole spin $a$, its projection onto the plane of specific energy $E$ and axial angular momentum $L=L_z$ need not be one-to-one. The missing coordinate is the Carter constant $Q$. We ask how many times the graph of
+\[
+             Q\longmapsto \nu(a,E,L,Q)=\Omega_r/\Omega_\theta
+\]
+can meet a horizontal line. A preimage counts one invariant torus, irrespective of the initial phases. Throughout, the connected family is exterior and future directed, $0\le a<1$, $0<E<1$, and both oscillations have nonzero amplitude. A prime denotes differentiation in $Q$ with $a,E,L$ held fixed, except on functions of a single displayed argument.
+
+\begin{theorem}[Multiplicity and onset]\label{th:main}
+On each such family, $\nu'$ has at most two distinct zeros and each value of $\nu$ has at most three distinct preimages. Both bounds are sharp. If there are two zeros, $\nu'<0$ between them. At any multiple zero of $\nu'$ one has $\nu'''>0$.
+
+There are two sharp lower spin thresholds, with the ratio allowed to vary.
+\begin{itemize}
+\item For $a\le\af$, $\nu'>0$ everywhere. The infimum of spins admitting $\nu'=0$ is $\af$, even if $\nu''\ne0$ is required.
+\item For $a\le\ac$, $\nu'=\nu''=0$ is impossible. The infimum for this simultaneous vanishing is $\ac$, even if an ordinary cusp of the resonance projection is required.
+\end{itemize}
+The two infima and their isolating systems are given in Section~\ref{sec:spin}.
+\end{theorem}
+
+A simple stationary point is called a fold of the one-variable graph. For the cusp assertion we additionally require two independent controls. At fixed spin the differentials of $\nu$ and $\nu_Q$ with respect to $(E,L)$ must be independent at the stationary inflection. Section~\ref{sub:paths} gives the corresponding local projection. The theorem concerns the number of distinct solutions, including tangencies.
+
+\subsection{Relation to earlier work}
+The separation of the geodesic equations and the elliptic description of the periods are classical \cite{Carter,Schmidt,FH}. Brink, Geyer and Hinderer \cite{BGHshort,BGH} projected resonant surfaces onto the $(E,L)$ plane and studied rotation curves at fixed integrals. Xue \cite[Theorem~4.5 and Fig.~8]{Xue} explicitly used $Q$ as the independent variable in a twist analysis on an open set. Our question concerns a uniform bound, including parameters where twist vanishes. The example in Section~\ref{sub:end} also qualifies the endpoint interpretation following Eq.~(55) of \cite{BGH}.
+
+Monotone rotation curves on Kerr sections enter diagnostics of deviations from integrability \cite{LGA,CLA}. A change from $Q$ to a simple exterior radial turn preserves a reversal, since that turn is strictly monotone in $Q$. The same holds for the equatorial Weyl radius $\sqrt{\Delta}$. Even a completely integrable system can thus have isolated reversals. These yield no plateau of finite width. Generic twist loss and local cusp geometry have been studied in dynamical systems \cite{DMS,Whitney}. Here the issue is the global count on the Kerr domain.
+
+There are several other ways of counting resonances. Isofrequency pairing \cite{WBS} matches a vector of frequencies while allowing the integrals to change. Ramond's Table~S1 \cite{Ramond} lists resonant tori selected also by spin transport. A common resonance label in such a list imposes no common $(E,L)$. Finally, an inspiral varies all three integrals. Section~\ref{sec:checks} distinguishes the derivative along a flux vector from the derivative used in this paper.
+
+\subsection{Strategy}
+The elliptic modulus of the radial motion decreases strictly, but its prefactor can oppose that change. We first bound the competition by elementary inequalities. In the region left over, the central step is to exclude a nonnegative local maximum of a scaled logarithmic slope \emph{between any two of its zeros}. To do so one needs estimates on the whole intervening interval. We prove their persistence by following the inner roots. A polynomial differential system then allows a finite interval cover, including arbitrarily small root gaps. Finally we maximize $1-a^2$ subject to slope conditions. Only two boundary systems survive, one elliptic and one algebraic.
+
+\section{Periods and two rational examples}\label{sec:periods}
+
+\subsection{Exterior wells}
+Use units $G=c=M=1$, unit rest mass, and Boyer--Lindquist coordinates. Write
+\[
+\begin{gathered}
+ w=1-E^2,\quad A=a^2w,\quad J=L^2+A+Q,\quad C=(L-aE)^2+Q,\\
+ \delta=1-a^2,\qquad \Delta=(r-1)^2-\delta,\qquad P(r)=E(r^2+a^2)-aL .
+\end{gathered}
+\]
+In Mino time $\dd\lambda=\dd\tau/(r^2+a^2\cos^2\theta)$, with $\tau$ proper time and $\zeta=\cos\theta$, separation gives
+\begin{equation}\label{eq:kerr}
+\begin{aligned}
+ (\dd r/\dd\lambda)^2&=R(r)=P(r)^2-\Delta(r^2+C)
+ =-wr^4+2r^3-Jr^2+2Cr-a^2Q,\\
+ (\dd\zeta/\dd\lambda)^2&=A\zeta^4-J\zeta^2+Q .
+\end{aligned}
+\end{equation}
+Here $Q=p_\theta^2+\zeta^2(A+L^2/\sin^2\theta)>0$ for the motion considered. We take the well $[m,u_1]$ with simple outer turns and $P>0$ there, the future orientation in the exterior Carter frame. Write $r_\pm=1\pm\sqrt\delta$. The four roots satisfy
+\[
+ u_1>m>g\ge r_+>1> b\ge0,\qquad b\le r_- .
+\]
+Indeed $R$ is negative just below $m$, nonnegative at the horizons and nonpositive at zero. A horizon zero is simple since $R_r=-\Delta_r(r^2+C)$ there. At $a=0$ the last root is zero. The degree now forces simplicity and the indicated ordering. Implicit differentiation gives
+\begin{equation}\label{eq:root}
+ r_i'=\frac{\Delta(r_i)}{R_r(r_i)},\qquad
+ r_i''=\frac{4(r_i-1)r_i'-R_{rr}(r_i)(r_i')^2}{R_r(r_i)} .
+\end{equation}
+The first derivatives have signs $-,+,{\le}0,{\ge}0$ in descending root order.
+
+Put
+\[
+ s=g+b,\quad X=1-ws/2=w(u_1+m)/2,\quad Y=wu_1m,\quad
+ D=J-3Xs,\quad S=X^2-wY .
+\]
+The root sum gives $w<2/3$, $X>1/2$. Coefficient comparison gives
+\begin{equation}\label{eq:vieta}
+ J=Y+2Xs+wgb,\quad C=Ys/2+Xgb,\quad a^2Q=Ygb,
+ \qquad S=w^2(u_1-m)^2/4 .
+\end{equation}
+The quantities $D\pm\sqrt S(g-b)$ equal $w(u_1-g)(m-b)$ and $w(u_1-b)(m-g)$, respectively. Thus $D>0$ and $J>3Xs>3/2>2A$. For $L=0$ this gives $Q>A$, so the polar polynomial has simple turns at $\zeta=\pm1$ in the regular continuation through the axis. Otherwise its value at $1$ is $-L^2<0$.
+
+On a maximal family the upper endpoint is $u_1=m$. Indeed the roots are bounded by $2/w$, hence $J$ is bounded, the middle gap grows, and the inner gap is at least $r_+-r_-$. Continuation of simple roots then gives the assertion. At the lower end either $Q=0$ or $m=g$, possibly both. The future sign cannot change in the well by \eqref{eq:kerr}.
+
+\subsection{A common period function}
+Set
+\[
+ H(x)={}_2F_1(1/4,3/4;1;x),\quad h(x)=H'(x)/H(x),\qquad
+ v=\frac{S(g-b)^2}{D^2},\qquad t=\frac{4AQ}{J^2}.
+\]
+Both arguments belong to $[0,1)$. For the full Mino periods one has
+\begin{equation}\label{eq:periods}
+ T_r=\frac{2\pi}{\sqrt D}H(v),\qquad T_\theta=\frac{2\pi}{\sqrt J}H(t),
+ \qquad \nu=\frac{T_\theta}{T_r}=\sqrt{\frac DJ}\frac{H(t)}{H(v)} .
+\end{equation}
+The common conversion of the frequencies to coordinate time cancels. In particular $2:5$ means two radial and five full polar cycles per common return, with no constraint on the azimuth.
+
+For a derivation, let $\K(\mu)=\int_0^{\pi/2}(1-\mu\sin^2\phi)^{-1/2}\dd\phi$ use the parameter convention. The substitution
+\[
+ \sin^2\phi=\frac{(u_1-g)(r-m)}{(u_1-m)(r-g)},\qquad
+ \mu=\frac{(u_1-m)(g-b)}{(u_1-g)(m-b)}
+\]
+gives $T_r=4\K(\mu)/\sqrt{D+\sqrt S(g-b)}$. This is the integral over a cycle of $(D+\sqrt S(g-b)\cos\psi)^{-1/2}$. Its even binomial terms give $H$ with
+\begin{equation}\label{eq:coef}
+ c_i=[x^i]H(x),\qquad c_0=1,\qquad
+ c_{i+1}/c_i=(4i+1)(4i+3)/(16(i+1)^2).
+\end{equation}
+For $d_\theta=\sqrt{J^2-4AQ}$ and $k_\theta=(J+d_\theta)/2$, the substitution $\zeta=\sqrt{Q/k_\theta}\sin\phi$ gives $4\K(AQ/\scripted{k_\theta^2})/\sqrt{k_\theta}$. By the arithmetic--geometric mean identity this equals the integral of $(J+2\sqrt{AQ}\cos\psi)^{-1/2}$ over a cycle. Indeed a single mean step on $\sqrt{J\pm2\sqrt{AQ}}$ gives $\sqrt{k_\theta},\sqrt{d_\theta}$. This proves \eqref{eq:periods} and also yields
+\begin{equation}\label{eq:agm}
+ \nu=\frac{\agm(\sqrt{D+\sqrt S(g-b)},\sqrt{D-\sqrt S(g-b)})}
+ {\agm(\sqrt{k_\theta},\sqrt{d_\theta})}.
+\end{equation}
+
+The four partials of $\log\mu$ have signs $+,-,+,-$ in $(u_1,m,g,b)$. Equation~\eqref{eq:root} gives $\mu'<0$, hence $v'<0$ by $\mu=2\sqrt v/(1+\sqrt v)$. In particular the radial argument has no internal critical point. The slope is
+\begin{equation}\label{eq:slope}
+ \F=(\log\nu)'=\frac{D'}{2D}-\frac1{2J}+t'h(t)-v'h(v).
+\end{equation}
+
+\subsection{Rational Picard--Fuchs equations}
+The recurrence \eqref{eq:coef} implies
+$x(1-x)H''+(1-2x)H'-3H/16=0$. For $T=2\pi H(x)/\sqrt{d_0}$, set $c=d_0'/(2d_0)$. Substitution gives $T''+\mathfrak p T'+\mathfrak q T=0$ with
+\[
+ \mathfrak p=2c+\frac{(1-2x)x'}{x(1-x)}-\frac{x''}{x'},\qquad
+ \mathfrak q=c'+\mathfrak p c-c^2-\frac{3(x')^2}{16x(1-x)} .
+\]
+For the radial period define
+\begin{equation}\label{eq:invariants}
+\begin{aligned}
+ I&=J^2-12C+12AQ=D^2(1+3v),\\
+ \B&=J^3-18JC-36JAQ+54wC^2+54a^2Q=D^3(1-9v),\\
+ Z&=I^3-\B^2=27D^6v(1-v)^2,\quad
+ K_0=2I\B'-3\B I'=27D^5 v'(v-1)>0 .
+\end{aligned}
+\end{equation}
+The right sides follow by \eqref{eq:vieta}. Inserting them into the preceding coefficients with $(d_0,x)=(D,v)$ gives, for $e=I'/(4I)$,
+\[
+ \mathfrak p_r=Z'/Z-K_0'/K_0,\qquad
+ \mathfrak q_r=e'+\mathfrak p_r e-e^2-\frac{5\scripted{K_0^2}}{144I^2Z}.
+\]
+For $(d_0,x)=(J,t)$ put $x_0=L^2+A$, $D_\theta=Q(x_0-Q)(J^2-4AQ)$. Direct cancellation gives
+\[
+\begin{aligned}
+ D_\theta\mathfrak p_\theta&=4AQ^2-8AQx_0-2Q^3+Q^2x_0+4Qx_0^2+x_0^3,\\
+ 4D_\theta\mathfrak q_\theta&=-AQ-3Ax_0-Q^2+3Qx_0+2x_0^2 .
+\end{aligned}
+\]
+At $Q=x_0$ use the analytic period, and at $A=0$ use $T_\theta=2\pi/\sqrt J$. The rational equations remove root derivatives. For the global sign test we shall instead differentiate the invariants in variables regular at small gaps.
+
+\subsection{Three preimages on one regular family}\label{sub:triple}
+Take the exact labels
+\[
+                   (a,E,L)=(0.998,0.889,1.867893).
+\]
+Throughout $0.005\le Q\le0.17$ the roots stay, in descending order, in
+\[
+ (7,8),\quad (1.15,1.25),\quad (1.064,1.08),\quad (0,0.1).
+\]
+Indeed $R$ has opposite signs at the two ends of each bracket, as is checked at the two extreme $Q$ values and extended by affinity. Also $r_+<1.064$ and $P(1.15)>0$. The polar motion is regular. Thus the four evaluations below belong to a single family.
+\[
+\begin{array}{c@{\qquad}r@{\quad}r}
+ \toprule
+ Q&\multicolumn{2}{c}{\text{Bounds for }10^{11}\nu}\\
+ \midrule
+ 0.005&39999699064&39999699065\\
+ 0.04 &40000179739&40000179740\\
+ 0.12 &39999302208&39999302209\\
+ 0.17 &40000589658&40000589659\\
+ \bottomrule
+\end{array}
+\]
+To reproduce the inequalities, bisect each root bracket $40$ times and bound the squared arguments in \eqref{eq:agm} by the corresponding root differences. Round square roots outwards on a lattice of spacing $10^{-24}$ by integer square root. Run five mean steps separately on the lower and upper pairs, bounding the limit by the lesser lower and greater upper iterate. Each step is increasing in both arguments. Taking opposite bounds in the quotient gives the table.
+
+The signs relative to $2/5$ are $-,+,-,+$. Thus there are at least three solutions. An independent rational test brackets one within $10^{-14}$ of each of
+\begin{equation}\label{eq:three}
+ 0.0161785003011532,\qquad 0.0606079417702757,\qquad 0.1579705003058784 .
+\end{equation}
+It evaluates $2\K(\mu)/\pi$ by its positive series through index $900$, bounding the remaining sum by the last term times $\mu/(1-\mu)$, and likewise for the polar parameter. Section~\ref{sec:global} proves that these three exhaust the level on this family. Rolle's theorem between successive crossings then forces both stationary points, and the same count excludes a stationary crossing.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.96\linewidth]{figures/rotation.pdf}
+\caption{The rotation curve at the labels of Section~\ref{sub:triple}. The ordinate measures detuning in millionths. The line joins midpoints of rational enclosures. The marked crossings come from the separate sign brackets \eqref{eq:three}.}\label{fig:three}
+\end{figure}
+
+\subsection{The spherical endpoint}\label{sub:end}
+The existence of a reversal alone leaves open whether the upper endpoint maximizes the ratio. Consider instead
+\[
+                     (a,E,L)=(0.998,0.792,1.74).
+\]
+Set $Q_*(r)=P(r)^2/\Delta(r)-r^2-(L-aE)^2$. On
+$(2.13170070198,2.13170070199)$ the endpoint signs of $R_r(r,Q_*(r))$ are $+,-$. At a zero $\rho$ the value $Q_s=Q_*(\rho)$ lies in $(0.05974997,0.05974999)$ and
+\[
+ D_s=-R_{rr}(\rho,Q_s)/2=6w\rho^2-6\rho+J(Q_s)>0 .
+\]
+For $0.01\le Q<Q_s$ the signs at $0,r_+,1.8,\rho,3$ are $-,+,-,+,-$. In particular $P(r_+)<0<P(1.8)$ and $R(\rho,Q)=\Delta(\rho)(Q_s-Q)$. This proves regularity up to the stable double turn.
+
+At the limit the fourth power of the numerator in \eqref{eq:agm} is $D_s^2$, and the fourth power of the denominator is at least $k_\theta d_\theta$. At $Q=0.01$ the analogous bounds in the other direction are $D^2-S(g-b)^2$ from below and $J^2$ from above. Rational substitution with root brackets yields
+\[
+       \nu(0.01)>0.4912>0.4909>\lim_{Q\uparrow Q_s}\nu(Q).
+\]
+The series check strengthens the outer bounds to $0.4918912327$ and $0.4908580523$, respectively. The zero-eccentricity prescription following Eq.~(55) of \cite{BGH} therefore need not locate the maximum. The example concerns the inference about the ratio alone. It leaves the inner-root relation in that equation unchanged.
+
+\section{Elementary monotonicity}\label{sec:elementary}
+
+\begin{theorem}\label{th:sign}
+One has $\nu'>0$ if $s\ge2$, if $Q\ge J/2$, or if
+\begin{equation}\label{eq:exclude}
+                  g(3g-4)+(3g-2)b\ge0 .
+\end{equation}
+In particular the conclusion holds for $L\le0$ at every subextremal spin, and for all orientations when $a\le\sqrt8/3$.
+\end{theorem}
+\begin{proof}
+Write $y_s=Xs$, $\beta=1-ws>0$ and $K_i=w(u_1-i)(m-i)$ for $i=b,g$. Set $K=K_b$ and $l=g-b$. Then $y_s'=\beta s'$, $K-K_g=2\beta l$ and
+\begin{equation}\label{eq:sprime}
+ s'=\frac{\Delta(b)/K-\Delta(g)/K_g}{l}
+    =\frac{2-s}{K}-\frac{2\beta\Delta(g)}{K K_g}\le\frac{2-s}{K}.
+\end{equation}
+The scale contribution to \eqref{eq:slope} is $3(y_s-Jy_s')/(2JD)$ and $-v'h(v)>0$. The polar contribution is nonnegative for $Q\le J/2$. Otherwise, by \eqref{eq:coef},
+\[
+ (i+1)c_{i+1}-ic_i=\frac{3c_i}{16(i+1)},\qquad
+ 0<h(t)\le\frac{3}{16(1-t)},\qquad
+ |t'h(t)|\le\frac{3A}{4J^2(1-t)} .
+\]
+When $3y_s\ge4A$, $1-t\ge D/J$. It then suffices that $y_s-Jy_s'>A/2$.
+
+For $s\ge2$ we have $y_s'\le0$, $y_s>1$ and $A<2/3$. Conversely, if $1<s<2$ then
+\[
+ C-J=Y(s-2)/2+(X-w)gb-2Xs\le X(s^2/4-2s)<-7/8 .
+\]
+This excludes $L\le0$, for which $C-J=a^2E^2-2aEL-A\ge-A$.
+
+Suppose $s<2$ and $Q\ge J/2$. Put $\chi=b/(2-g)<1$. Since $a^2\ge g(2-g)$, \eqref{eq:vieta} gives $J\le2\chi Y$. Hence $\chi>1/2$, $Y>2Xs$, $s>1+\chi>3/2$, and $K=Y-2Xb+wb^2>Y/2$. Consequently
+\[
+ Jy_s'/X\le(\beta/X)J(2-s)/K<4\chi(1-\chi)\le1 .
+\]
+Here $X>w\ge A$ by $u_1+m>2$. Thus $y_s-Jy_s'>X/2>A/2$ and $3y_s>4A$.
+
+In the remaining case use $J=K+2X(g+2b)+wbl$ and $K>2\beta l$. They give
+\[
+ \beta J/K<\beta+X(g+2b)/l+wb/2=X(2g+b)/l-wg/2 .
+\]
+By \eqref{eq:sprime}, $y_s-Jy_s'>0$ if $sl-(2-s)(2g+b)\ge0$, precisely \eqref{eq:exclude}. Finally $g\ge r_+\ge4/3$ when $a\le\sqrt8/3$.
+\end{proof}
+
+\subsection{Dimensionless gaps}
+For the stronger exclusion and the global count we use the same coordinates. Define
+\begin{equation}\label{eq:chart}
+\begin{gathered}
+ p=\frac{g-1}{l},\quad x=\frac l{m-b},\quad y=\frac l{u_1-b},
+ \quad d=1-\frac{x+y}2,\quad z=xy,\\
+ q=1-v,\qquad \alpha=(1-x)(1-y)=d^2q,\qquad z=1-2d+\alpha .
+\end{gathered}
+\end{equation}
+Indeed $0<y<x<1$ and $v=(x-y)^2/(4d^2)$. By \eqref{eq:vieta},
+\begin{equation}\label{eq:compact}
+\begin{aligned}
+ l&=(1-b)/(1-p),& s&=2b+l,& \Pi&=4bz+l(z+2-2d),\\
+ K&=2l^2/\Pi,& w&=2z/\Pi,& Y&=K+2bX-wb^2,\\
+ D&=Kd,& K_g&=K\alpha,& J&=Kd+3sX .
+\end{aligned}
+\end{equation}
+Since $\Pi X=2bz+2l(1-d)$, $s\ge l$ and $z\le(1-d)^2$,
+\begin{equation}\label{eq:bounds}
+       f:=D/J\le\frac{d}{3-2d},\qquad
+       w\le\frac{2}{4b+l(1+2/(1-d))}.
+\end{equation}
+Define the scaled slope and the derivative along a fixed family by
+\[
+              \D=D\partial_Q,\qquad F=D\F,\quad G=\D F .
+\]
+Introduce the shape ratio $\sigma$ and the auxiliary variables
+\[
+ \eta=\delta/l^2,\quad n=(p^2-\eta)/\alpha\ge0,\quad
+ \sigma=p/(dq),\quad T=\eta/(d^2q^2),\quad N=n/q=\sigma^2-T .
+\]
+By \eqref{eq:root}, $K g'=-ln$, $Kb'=l(1-2p+\alpha n)$. The following polynomials will be used throughout.
+\begin{equation}\label{eq:ju}
+\begin{aligned}
+ j&=d^2+(1-\alpha)\{2d\sigma+(1-\alpha)N\},\qquad k=2zdT,\\
+ B&=D'=(3qj-1)/2,\qquad u=\D q/q\\
+ &=1+d(4d-2)-3\alpha+2\sigma[1+qd\{-3+d(3-4d+3dq)\}]\\
+ &\hspace{12mm}+N[4+q\{-3-4d+\alpha(6-4d+d^2(4-3q))\}] .
+\end{aligned}
+\end{equation}
+In particular $u>0$ by $v'<0$. To verify the expressions, use $2\beta l/K=1-\alpha$ for $B=1-3\beta s'$. Then $I'=2J-12+12A=D[2B(4-3q)-3qu]$. The coefficient of $\xi^2$ in
+\begin{equation}\label{eq:scaledR}
+ \frac{R(1+l\xi)}{Kl^2}=(p-\xi)(1-p+\xi)
+ \big[1-2(1-d)(1-p+\xi)+z(1-p+\xi)^2\big]
+\end{equation}
+is $-(J-6+6w)/K$. Substitution gives $u$ in \eqref{eq:ju}. Write $\Y_i=(q\partial_q)^i[qh(1-q)]$, $i=0,1,2$. Then
+\begin{equation}\label{eq:F}
+ F=B/2+\ell+u\Y_0,\qquad
+ \ell=\D\log T_\theta=f[-1/2+4(A/J)(1-2Q/J)h(t)] .
+\end{equation}
+
+\begin{theorem}[Rational exclusion]\label{th:bern}
+If $F\le0$ then $p<1173/10000$. In particular $\nu'>0$ for all orientations up to and including
+\[
+                 a=\sqrt{76540000/77915929}=0.9911310967757745\ldots .
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:sign} implies $1<s<2$, $Q<J/2$, $g<4/3$ and $p<(3g-2)/(6g)<1/4$ at any such point. The coefficient of $v^i$ in $(16-13v)H'(v)-3H(v)$ is $3i^2c_i/(i+1)$. Since $v>0$, \eqref{eq:bounds} and \eqref{eq:F} give the strict estimate
+\[
+ F>\mathcal R=\frac{3qj-1}{4}-\frac{d}{2(3-2d)}+\frac{3qu}{3+13q}.
+\]
+This expression is affine in $p,N$. It suffices to check its two values at $N=0$, $p=1173/10000,1/4$, and its $N$ coefficient. Substitute \eqref{eq:chart} and clear the positive denominators. Apart from positive constants their factors are $1+x+y$, $d$ and $12d^2+52(1-x)(1-y)$.
+
+Here are reproducible details of the finite sign check. For a numerator $\sum a_{ij}x^iy^j$ of bidegree $(\scripted{m_0},n_0)$ form
+\[
+ b_{kh}=\sum_{i\le k,\,j\le h} a_{ij}
+ \frac{\binom{k}{i}\binom{h}{j}}{\binom{\scripted{m_0}}{i}\binom{n_0}{j}} .
+\]
+By binomial expansion these are the coefficients in the nonnegative tensor Bernstein basis on the unit square. Accept a patch if all coefficients are nonnegative. Otherwise repeatedly average adjacent entries along the second axis, take the two outer diagonals as the half-patch arrays, and transpose each before recursing. This is the binomial subdivision formula at the midpoint. The three numerator tests close in $24,1,1$ leaves, respectively, using only exact rationals. Thus $\mathcal R\ge0$ on the proposed strip. Finally $\sqrt\delta\le pl\le p/(1-p)$ gives the spin bound.
+\end{proof}
+
+\section{The global count}\label{sec:global}
+
+\subsection{Reconstructing the spin}
+The gap coordinates remove the large apastron from the calculation. They also allow us to recover the spin without subtracting two nearly equal radial turns. Define
+\[
+\begin{aligned}
+ W&=\alpha+2p(d-\alpha)+p^2z,\\
+ R_1&=(1-2p)W+2p(1-p)(d-\alpha+pz),\\
+ S_*&=Kp(1-p)W-\scripted{K^2}R_1^2/(16E^2),\qquad
+ B_*=1+C+lKR_1/(4E^2).
+\end{aligned}
+\]
+The constant and linear coefficients in \eqref{eq:scaledR} are $p(1-p)W$ and $-R_1$. Since $4EP(1)=-KlR_1-2\delta$, matching the constant terms gives $B_*\eta+l^2\eta^2/(4E^2)=S_*$. When $p<1/2$ we have $B_*>0$ and necessarily $S_*\ge0$. Hence
+\begin{equation}\label{eq:eta}
+ \eta=\frac{2S_*}{B_*+\sqrt{B_*^2+l^2S_*/E^2}},\qquad
+ Q=\frac{Yb(b+l)}{1-\delta}.
+\end{equation}
+We use this reconstruction only for $a>0$. For small $dq$ the expressions for $W,R_1$ can be divided by $\alpha$ and those for $S_*,\eta$ by $(dq)^2$, cancelling before evaluation. For large $\sigma$ one divides instead by $p$ and $p^2$, respectively.
+
+Conversely, take $E=\sqrt{1-w}$, $a=\sqrt{1-\delta}$ and solve for $L$ using $P(1)$. Form $P^2-\Delta(r^2+C)$ using $C$ from \eqref{eq:vieta}. It agrees with the reconstructed quartic in the leading two coefficients and the coefficient of $r$. Agreement of value and derivative at $1$ annihilates the remaining constant and quadratic difference. The constant identity then gives $C=(L-aE)^2+Q$ and the quadratic one recovers $J$. Near the limiting shapes used below the formulas are smooth, including $z=0$ (escape) and $q=1$ (a double outer turn).
+
+\subsection{An interval containing all possible maxima}
+The following lemma is needed because a pointwise test at zeros alone gives no control over intermediate maxima.
+\begin{lemma}[Persistence]\label{lem:persist}
+Every point with $F\le0$, and the entire closed interval between any two zeros in one family, satisfies
+\begin{equation}\label{eq:box}
+       s<2,\qquad Q<J/2,\qquad d<93/128,\qquad p<17/128 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $F\le0$. By \eqref{eq:F}, $B\le f$, so
+\[
+ 1-f\le\tfrac32(1-\alpha)(1-2p)\le3(1-d)(1-2p).
+\]
+If $d\ge29/32$, \eqref{eq:bounds} implies $p\le(1-d)/(3-2d)\le3/38$ and $Kd\ge3sX(1/[3(1-d)]-1)>23/6$. Yet $S_*\ge0$, $R_1\ge(1-2p)W$ and $W\ge2d-1$ imply
+\[
+ K\le16p/[(1-2p)^2(2d-1)]<23/10 .
+\]
+For $93/128\le d\le29/32$, a closed interval subdivision excludes $F\le0$ on $0\le q,b\le1$, $0\le p\le1/4$. It requires $z\ge0$ and $16p(1-p)W\ge K R_1^2$. To bound $F$ from below it uses $\ell\ge-f/2$, omits the nonnegative $n$ term in $B$ and omits the $N$ term in $u$ only when its coefficient is nonnegative. The contribution involving $\sigma$ may be evaluated with $\Y_0/q=h(1-q)$. Crucially the initial interval for $f$ is
+$[0,\sup d/(3-2d)]$. Its upper end may be lowered using $f=Kd/(Kd+3sX)$. The two upper bounds give no positive lower bound. The code asserts nonemptiness after intersection. Section~\ref{sec:checks} gives the enclosure rules and complete traversal counts. The remaining endpoint bound on $p$ follows from Theorem~\ref{th:bern}.
+
+Now propagate $s<2$ from the left zero by an integrating factor in \eqref{eq:sprime}, and $J-2Q>0$ from the right zero by $(J-2Q)'=-1$. Thus $p<1/2$ throughout. Write $\partial=K\partial_Q$ and $b_*=1-2p+\alpha n$. Differentiation gives
+\begin{equation}\label{eq:prop}
+\begin{aligned}
+ K'&=1+(1-\alpha)n-4(1-d)b_*,\qquad \partial d=B-dK',\\
+ \partial\alpha&=4\alpha(1-d)+p[2+(8d-10)\alpha]
+                   +n[4d-6\alpha+(6-4d)\alpha^2],\\
+ \partial p&=p b_*-(1-p)n,\qquad
+ \partial n=n[-2p/\alpha+2(n+b_*)-\partial\alpha/\alpha] .
+\end{aligned}
+\end{equation}
+For example differentiate $K=J-2X(g+2b)-wbl$. At $d=93/128$ the interval $2d-1\le\alpha\le d^2$ follows from $z\ge0$, $q\le1$. The minimum Bernstein coefficients of $\partial d$ there at $n=0$, $p=0,1/2$, and of its $n$ coefficient are respectively
+\[
+          1015/4096,\quad 35/128,\quad 54612495/134217728
+\]
+All are positive. A trajectory below this barrier at both ends cannot return through it from above.
+
+We now have $d<3/4$, so $\partial\alpha>0$. Indeed the term independent of $n$ is positive at $p=0,1/2$, and the coefficient of $n$ is nonnegative for $d\le2/3$ by $\alpha\le d^2$. For $2/3\le d\le3/4$ this coefficient decreases in $\alpha$ and at $d^2$ is at least $d[-1/2+3(2/3)^3]>0$. At an interior critical point of $p$ we have $n=p b_* /(1-p)>0$ and $p/\alpha\ge n+b_*$ since $\alpha n\le p^2$. Thus $\partial n<0$, and
+\[
+             \partial^2p=(p\alpha-1+p)\partial n+pn\partial\alpha>0 .
+\]
+This excludes interior maxima of $p$. Its endpoint bounds therefore persist.
+\end{proof}
+
+\subsection{A regular vector field}
+In this subsection a dot means $\D$. The derivatives required by the sign test involve no inverse powers of $q$. They satisfy
+\begin{equation}\label{eq:field}
+\begin{aligned}
+ \dot q&=qu,\qquad \dot k=(-B-2u)k,\qquad
+ \dot j=j[(4-6q)j-3u+2]+4k,\\
+ \dot u&=j\{j[16+q(27q/2-30)]+(3q/2-8)u+4-3q\}\\
+       &\quad +(16-12q)k+u(3/2-u)-1/2 .
+\end{aligned}
+\end{equation}
+Indeed $k=2w\delta/(Dq^2)$. Put $I_1=I'/D=2B(4-3q)-3qu$ and $\B_1=\B'/D^2=3B(9q-8)+9qu$. Twice differentiating \eqref{eq:invariants} gives
+\[
+       \dot I_1+BI_1=2,\qquad \dot{\B}_1+2B\B_1=3I_1+54kq^2 .
+\]
+Here $\B''=3I'+108w\delta$. The determinant for $\dot j,\dot u$ is $81q^3/2>0$. Substitution and cancellation give \eqref{eq:field}, including near the separatrix.
+
+Let $i=A/J$, $c=Q/J$ and write $\tau_n=J^n\partial_Q^nt$ for the three factors
+\[
+   \tau_1=4i(1-2c),\qquad \tau_2=8i(3c-2),\qquad \tau_3=24i(3-4c).
+\]
+With $h$ and its argument derivatives evaluated at $t$, set
+\[
+ M=f^2[1/2+\tau_2h+\tau_1^2h'],\qquad
+ O=f^3[-1+\tau_3h+3\tau_1\tau_2h'+\tau_1^3h''] .
+\]
+Then \eqref{eq:F} yields
+\begin{equation}\label{eq:G}
+\begin{aligned}
+ \dot\ell&=B\ell+M,\qquad \ddot\ell=\dot B\ell+B(\dot\ell+2M)+O,\\
+ G&=\dot B/2+\dot\ell+\dot u\Y_0+u^2\Y_1,\\
+ \dot G&=\ddot B/2+\ddot\ell+\ddot u\Y_0+3u\dot u\Y_1+u^3\Y_2 .
+\end{aligned}
+\end{equation}
+The second derivatives of $B,u$ follow by applying \eqref{eq:field} once more.
+
+\begin{lemma}[Computer-assisted sign test]\label{lem:cover}
+For regular inputs satisfying \eqref{eq:box},
+\begin{equation}\label{eq:key}
+                   F\ge0,\quad G=0\quad\Longrightarrow\quad \dot G>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the two exhaustive tests. Their arithmetic is detailed in Section~\ref{sec:checks}. In each, a failed sufficient test leads to further subdivision. Constraints on the original variables are used only to enclose the regular inputs within a box.
+
+For $\sigma\le1$, the subdivision starts on $[0,93/128]\times[0,1]^3$ in $(d,q,\sigma,b)$, with $p=dq\sigma$. It uses \eqref{eq:compact}--\eqref{eq:eta} and the rescaling following \eqref{eq:eta}. It discards infeasible boxes and proves one of $F<0$, $0\notin G$, $\dot G>0$ on the others, where the middle test refers to the interval range. Under $F\ge0$ a positive lower bound for $-B/2-\ell$ divided by an upper bound for $u$ gives a lower bound for $\Y_0$. An additional upper test on $G$ uses $\Y_1\le\Y_0^2$. After depth $17$ a second evaluation with affine forms can certify the same alternatives.
+
+For $\sigma\ge1$ put $v_*=1/\sigma$, $Z_*=v_*^2$. The initial box is $[0,93/128]\times[0,1]^3\times[0,17/128]$ in $(d,q,v_*,b,p)$ with $dq=pv_*$. Here the stronger conclusion $G<0$ holds when $F\ge0$. Denote multiplication by $Z_*$ by a bar and set $U_*=Z_*^2\dot u$, $P_b=Z_*^2\dot B/q$. By \eqref{eq:field}, these are polynomial expressions in the scaled quantities. We have
+\[
+ Z_*^2G=qP_b/2+Z_*(\bar B\ell+Z_*M)+U_*\Y_0+\bar u^2\Y_1 .
+\]
+For $1/4-\ell>0$, set $K_+=\max(0,\bar B\ell+Z_*M)/(1/4-\ell)$. Since $Z_*(1/4-\ell)\le3q\bar j/4+\bar u\Y_0$ when $F\ge0$,
+\[
+ Z_*^2G\le q(P_b/2+3\bar jK_+/4)
+            +\Y_0(U_*+\bar u^2\Y_0+\bar u K_+).
+\]
+If the second coefficient is negative, divide by $q>0$ and use a lower bound on $h(1-q)$. This test works even on boxes touching $q=v_*=0$. No assertion at the artificial singular face is needed. The two traversals close with no unresolved boxes.
+\end{proof}
+
+\begin{proof}[Proof of the multiplicity assertions of Theorem~\ref{th:main}]
+If $F$ has two zeros and a nonnegative value strictly between them, the closed interval has an interior nonnegative maximum, including the case of a tie at zero. Lemma~\ref{lem:persist} places this maximum in \eqref{eq:box}. There $G=0$ and $\dot G=D^2F''\le0$, contradicting Lemma~\ref{lem:cover}. Thus $F<0$ between any two zeros. A third zero is impossible, and Rolle's theorem gives the preimage bound. At a multiple zero the same lemmas give $\nu'''=\nu\dot G/D^3>0$. In particular such a zero is exactly double and cannot coexist with another zero. Section~\ref{sub:triple} proves sharpness.
+\end{proof}
+
+\section{The two limiting spins}\label{sec:spin}
+
+\subsection{Boundary systems and isolation}
+We first construct two candidate extrema and then prove that neither can be improved. On $b=0$ take $l=g=1/(1-p)$, $C=Kl/2$, $Q=0$ and
+\begin{equation}\label{eq:equator}
+ a=\sqrt{J-wC}-E\sqrt C,\quad L=\sqrt C+aE,\quad
+ \ell=f(3A/(4J)-1/2).
+\end{equation}
+These equations follow from $L-aE=\sqrt C$ and $J=L^2+wa^2$. The alternative $L-aE=-\sqrt C$ gives $a=E\sqrt C\pm\sqrt{J-wC}$, outside $(0,1)$ on the rectangles below because $J>C$ and $J-wC>2$ there. Both inequalities are checked by direct interval evaluation.
+
+For the \emph{fold}, put $q=(2d-1)/d^2$, hence $z=w=0$, $E=1$, $K=l/(1-d)$, $m=l/[2(1-d)]$. Define $\af$ by \eqref{eq:equator} at the solution of
+\begin{equation}\label{eq:fold}
+               F=0,\qquad F_p\delta_d-F_d\delta_p=0 .
+\end{equation}
+The partials are taken \emph{after} imposing the parabolic substitution. Although $u_1$ diverges, \eqref{eq:periods} is analytic in the continued variables because $D>0$, $q>0$ and the inner roots remain simple.
+
+For the \emph{cusp}, put $q=1$, $z=(1-d)^2$, $u_1=m=l/(1-d)$. Define $\ac$ by \eqref{eq:equator} at the solution of
+\begin{equation}\label{eq:cusp}
+                        F=0,\qquad G=0 .
+\end{equation}
+Here $G$ is evaluated by \eqref{eq:G} with the original fixed-label derivative. At the circle $\Y_0=3/16$, $\Y_1=9/512$ and $M=f^2(1/2-3i+87i^2/32)$, from $h'(0)=87/512$. The extension to the circle is analytic in the labels by the formula for $S$ in terms of the two simple inner roots, $S=(X-wg)(X-wb)-wD$.
+
+\begin{lemma}[Isolation]\label{lem:iso}
+Each system has exactly one solution in its respective closed rectangle,
+\[
+\begin{array}{c@{\qquad}cc}
+ \toprule
+ &d&p\\
+ \midrule
+ \eqref{eq:fold}&[0.625699,0.625901]&[0.104899,0.105051]\\
+ \eqref{eq:cusp}&[0.35149,0.35251]&[0.08149,0.08251]\\
+ \bottomrule
+\end{array}
+\]
+The Jacobians are nonsingular. The following centers, each with absolute error less than $4\cdot10^{-127}$, specify the spin enclosures. Successive lines of digits are concatenated.
+\begin{center}
+\normalfont\small
+\begin{tabular}{r@{\quad}r}
+$\af$ & 0.993303587720509327251032452757542416029726\\
+ & 276422041983710788677138847028152406247546\\
+ & 027798831663407129851802185930563767751696\\[4pt]
+$\ac$ & 0.996718012742990679723420438874466501520027\\
+ & 020111758251874044671277063752267942591164\\
+ & 073277642123068221982174986930021097544061
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+For each pair of equations $\Phi$ we use $620$-bit Arb arithmetic and two-variable derivatives through order two. It encloses derivatives of $H$ by the shifted hypergeometric functions at the two argument endpoints, using positivity of the series. Newton iteration supplies a center $c_*$ and a fixed approximate inverse $C_*$. On the square of radius $10^{-145}$ in the maximum norm it verifies
+\[
+ \|\mathrm{Id}-C_*\Phi'\|_\infty<0.01,\qquad
+ \|C_*\Phi(c_*)\|_\infty<10^{-146}.
+\]
+Thus $x\mapsto x-C_*\Phi(x)$ contracts the square into itself and $C_*$ is invertible. With the same matrix the first norm is below $0.95$ on the entire corresponding rectangle, using $4$ and $244$ tiles respectively. Integrating along the segment between two putative zeros proves uniqueness. Direct ball comparison to the decimal centers yields the stated errors.
+\end{proof}
+
+\subsection{An algebraic specification of the cusp}
+\begin{proposition}\label{prop:degree}
+The spin $\ac$ has degree $36$ over $\mathbb Q$.
+\end{proposition}
+\begin{proof}
+Set $H_c=1+2/(1-d)$, $\rho=m$ and $T_c=1-a/\sqrt\rho$. Then
+\[
+ g=\frac{2\rho}{H_c-1},\quad w=\frac{H_c-1}{H_c\rho},\quad
+ J=\frac{(H_c+3)\rho}{H_c},\quad C=\frac{\rho^2}{H_c}.
+\]
+From \eqref{eq:equator}, $\rho=1+2T_c+H_cT_c^2$. Write $h_c=H_c$ for brevity. The first equation of \eqref{eq:cusp} reduces to
+\begin{equation}\label{eq:quadratic}
+\begin{aligned}
+ 0={}&(13h_c^4+3h_c^3-49h_c^2-51h_c+180)T_c^2\\
+ &-2(h_c-3)(5h_c^3+5h_c^2+3h_c-45)T_c
+ +(h_c-3)^2(h_c^2+15).
+\end{aligned}
+\end{equation}
+Both equations are rational in $(H_c,T_c)$ with denominators nonzero at the isolated solution. The following resultant construction specifies the polynomial without large coefficients. Use reduced integer numerator and denominator pairs with positive leading denominator coefficient. Let $P_1,P_2$ be the numerators of $F,G$ and take $P_H$ to be the primitive part of
+\[
+           \operatorname{Res}_{T_c}(P_1,P_2)/(H_c^2-9)^8 .
+\]
+Exact algebraic computation gives an irreducible polynomial of degree $18$ with one root in $(4,5)$. This interval contains the isolated $H_c$. The pseudo-remainder of $P_2$ by $P_1$ in $T_c$ is linear, $u_1^*T_c+u_0^*$, with $\gcd(u_1^*,P_H)=1$. Set $\tau_*=-u_0^*/u_1^*$ in $\mathbb Q[H_c]/(P_H)$. Substitution annihilates both numerators. With brackets denoting the representative of degree below $18$, define
+\[
+ P_V(V)=\operatorname{prim}\operatorname{Res}_{H_c}
+ \left(P_H,V-[(1-\tau_*)^2(1+2\tau_*+H_c\tau_*^2)]\right).
+\]
+The code checks irreducibility of $P_V(X^2)$ of degree $36$ and counts exactly one root of $P_V$ in $(0.99344,0.99345)$. By Lemma~\ref{lem:iso} this root is $\ac^2$. The coefficients are given in Table~\ref{tab:poly}. The isolating interval and the positive square root select the physical spin.
+\end{proof}
+
+\subsection{Global exclusion}
+To minimize spin, maximize $\delta$ on a compact relaxation. For the fold use $F\le0$, for the cusp $F=G=0$. The examples in Lemma~\ref{lem:iso} exceed the respective lower cutoffs $0.0133$ and $0.00655$ for $\delta$, including their nearest binary64 representations. Below these cutoffs no maximizer is possible. Lemma~\ref{lem:persist} restricts all physical candidates to \eqref{eq:box}. On $\sigma\ge1$ the tail test in Lemma~\ref{lem:cover} excludes cusps. A second traversal excludes $F\le0$ at the fold cutoff, using $\Y_0\ge3q/16$ and, for $q=pv_*/d$,
+\[
+             Z_* F/v_*\ge v_*(\ell-1/4)+(p/d)(3\bar j/4+3\bar u/16).
+\]
+The bound $\delta\le[p/(1-p)]^2$ forces $p>0.074$. Since $p\le dq$ on the remaining region, we may use the closed box
+\begin{equation}\label{eq:optbox}
+ (d,q,p,b)\in[1/16,93/128]\times[5/64,1]\times[35/512,17/128]\times[0,1].
+\end{equation}
+Impose $z\ge0$, $p\le dq$, $S_*\ge0$, $0\le\eta\le p^2$, $Q/J\le1/2$, $u\ge0$, the spin cutoff and the indicated slope conditions. These constraints include the boundary examples. They keep $lp\ge\sqrt\delta$ away from zero, hence $\Pi>0$. By \eqref{eq:compact}--\eqref{eq:bounds}, $w\le2/3$, $X>1/2$ (use $\Pi-2zs=l[2(1-d)-z]>0$), $Y>0$ and $J>3/2$. Consequently $0\le t<1$. The relaxation is compact and contains every remaining physical candidate, even though a relaxed point need not be physical.
+
+\begin{lemma}[Computer-assisted localization]\label{lem:opt}
+A maximum on the fold relaxation satisfies $b=z=0$ and \eqref{eq:fold} in the first rectangle of Lemma~\ref{lem:iso}. A maximum on the cusp relaxation satisfies $b=0$, $q=1$ and \eqref{eq:cusp} in the second rectangle.
+\end{lemma}
+\begin{proof}
+The global branch-and-bound traversal first applies interval feasibility tests and a lower bound for $F$ from \eqref{eq:F}. On smaller boxes it encloses values and first partials of $(F,G,\delta)$. The mean-value enclosure is based at $(d_{\rm lo},q_{\rm hi},p_{\rm mid},b_{\rm mid})$. To reach a feasible target first increase $d$ and then decrease $q$, adjusting $p,b$ independently. Since $z_d=-2(1-dq)<0$ and $z_q=d^2>0$, the path stays at $z\ge0$. This justifies clipping the value of $z$ while retaining its polynomial derivatives. A box with no such target is immaterial. The derivative evaluation leaves $S_*$ untruncated and checks the domains of the required quotients, square roots and table arguments. For fixed multipliers $\lambda,\mu$, the mean-value upper bound of $\delta-\lambda F-\mu G$ also bounds feasible $\delta$ if $\lambda\ge0,\mu=0$ in the fold case, or without sign restrictions in the cusp case.
+
+Before applying necessary extremum tests, the code checks slack in the auxiliary inequalities apart from possible $b=0$, $z=0$, $q=1$. The spin cutoff cannot maximize. For a fold, $\delta_p>0$ requires $F=0$ since $p$ could otherwise increase. The test verifies $F_p>0$, allowing elimination of $p$. Set $\lambda=\delta_p/F_p$, $\mu=0$. For a cusp eliminate $(p,d)$ after excluding zero from the determinant of their Jacobian in $(F,G)$. Solve
+\[
+             (\delta_p,\delta_d)=\lambda(F_p,F_d)+\mu(G_p,G_d).
+\]
+In each case the constrained derivatives along the remaining coordinates are $K_i^*=\delta_i-\lambda F_i-\mu G_i$. Here the multipliers are pointwise values, enclosed over the box. A strictly signed derivative along a free coordinate excludes an extremum.
+
+For a fold the remaining boxes have $q<1$, $K_b^*<0$, $K_q^*<0$. A maximum requires $b=z=0$. Even at $z=0$ the tangent condition
+\[
+                K_d^*+2(1-dq)K_q^*/d^2=0
+\]
+is necessary by differentiating $q=(2d-1)/d^2$. It also holds at a free interior maximum. With $p$ eliminated this is exactly \eqref{eq:fold}. For a cusp the test establishes $z>0$ \emph{before} using the free $b$ derivative, since changing $b$ may change the eliminated $d$. The remaining boxes have $K_b^*<0$, $K_q^*>0$, forcing $b=0$, $q=1$. The terminal tests place all surviving $(d,p)$ boxes strictly inside the respective rectangles. The traversal counts appear in Table~\ref{tab:cover}.
+\end{proof}
+
+\subsection{Approach by regular motion}
+\begin{proof}[Proof of the spin assertions of Theorem~\ref{th:main}]
+By Lemmas~\ref{lem:iso} and \ref{lem:opt}, the maxima are unique in the respective relaxations. Regular high-spin tori have $b,z>0$ and $q<1$. Hence neither maximum is attained on the regular domain. In particular $F\le0$ is excluded at and below $\af$.
+
+Both boundary solutions have $m>g>r_+$, $P(m)>0$ and $F_p>0$ by the point enclosures. At the parabolic solution the full fixed-label derivative satisfies $G>0.146$. Keep $d$ fixed, increase $z,b$ slightly from zero and solve $F=0$ for $p$ with $q=(z+2d-1)/d^2$. This gives simple folds. At the circle increase $1-q,b$ slightly and solve $F=G=0$ for $(d,p)$ using the nonsingular Jacobian. In either construction $x,y=1-d\pm d\sqrt{1-q}$ become distinct in $(0,1)$ and $w,Q>0$. Reconstruction by \eqref{eq:eta} gives regular exterior wells with the future sign, and simple polar turns. The circle is stable because $-R_{rr}(m)/2=D>0$ there.
+
+At the circular solution the determinant of $(\delta,F,\nu)$ with respect to $(d,p,q)$ at $b=0$ lies in $(-0.00466,-0.00464)$, with $q$ independent and $z=1-2d+d^2q$. This point check uses \eqref{eq:F} and \eqref{eq:periods}. Rank persists along the regular approach. Since $\delta$ depends only on $a$ and both $Q$ partials of $F,\nu$ vanish at these solutions, the chain rule gives independent $(E,L)$ differentials of $\nu,\nu_Q$ at fixed spin. The positive cubic derivative from Lemma~\ref{lem:cover} gives ordinary cusps. These approaches establish both infima.
+\end{proof}
+
+\subsection{Certified continuation at a prescribed ratio}\label{sub:paths}
+A free-ratio onset need not locate the first cusp at a prescribed resonance. We give an interval of spins for which the triple occurs at exactly $2:5$.
+\begin{theorem}\label{th:branch}
+There are two continuous paths of stationary inflections with strictly increasing spin. The first, at $\nu=2/5$, runs from the equatorial limit $B_0$ through $B_1$ to the escape limit $B_2$ in Table~\ref{tab:points}. The second runs from the minimizing circle $C_0$ to $B_1$ with varying ratio. Every regular point of the paths is an ordinary cusp. For each spin strictly between the spins of $B_0$ and $B_2$ an open set of $(E,L)$ has exactly three regular $2:5$ preimages on one connected family.
+\end{theorem}
+
+\begin{table}[tb]
+\caption{Continuation data. Each rounded entry differs from its enclosed value by less than $5\cdot10^{-18}$. Zeros, unit energy, the spin at $B_1$ and the ratios $2/5$ are exact.}\label{tab:points}
+\centering\small
+\datatablespacing
+\begin{tabular}{crrr}
+\toprule
+ & $a$ & $E$ & $\nu$\\
+\midrule
+$C_0$ &0.99671801274299068&0.74210532315216617&0.39157575735142406\\
+$B_0$ &0.99717093670447627&0.79649323704871142&$2/5$\\
+$B_1$ &0.998&0.88998105641860405&$2/5$\\
+$B_2$ &0.99849944093115230&1&$2/5$\\
+\midrule
+ & $L$ & $Q$ & Limit or orbit\\
+\midrule
+$C_0$ &1.57128104001316838&0&circular\\
+$B_0$ &1.68486500502949068&0&equatorial\\
+$B_1$ &1.86993524790412146&0.07983925085170991&regular\\
+$B_2$ &2.08995889992003218&0.22237603327204768&escape\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/cusps.pdf}
+\caption{Two projections of the certified paths. Open circles denote boundary data and the diamond is $B_1$. Lines join enclosed panel endpoints. The two paths meet at the same labels, as checked by an inclusion in the fixed-ratio tube.}\label{fig:paths}
+\end{figure}
+
+\begin{proof}
+Use the \emph{unscaled} $\F$ of \eqref{eq:slope} and rows
+\[
+             (\nu-2/5,\ \F,\ \F',\ S).
+\]
+At $C_0$ solve the last three rows with $Q=0$. The resulting $(d,p)$ lies in the cusp rectangle, identifying $C_0$ by uniqueness. For $B_0,B_1,B_2$ solve the first three rows fixing, respectively, $Q=0$, $a=0.998$, $E=1$. On the fixed-ratio path interpolate $E$ affinely between its exact endpoints and solve the first three rows for $(a,L,Q)$. On the other path interpolate $(E,Q)$ between $C_0,B_1$ and solve rows two and three for $(a,L)$. Write $\lambda_*\in[0,1]$ for each interpolation parameter and put $U=\nu_E\nu_{QL}-\nu_L\nu_{QE}$. The uniform enclosures below are integers in units of $10^{-6}$, rounded outwards.
+\begin{equation}\label{eq:panels}
+\begin{array}{crr}
+\toprule
+ & B_0\ \text{to}\ B_2 & C_0\ \text{to}\ B_1\\
+\midrule
+ \nu_{QQQ}&[83796,368695]&[181279,619390]\\
+ U&[-630868,-222955]&[-888811,-401856]\\
+ S&[107299,1000001]&[-17,405788]\\
+ \dd a/\dd\lambda_* &[599,2518]&[483,2631]\\
+ \dd Q/\dd\lambda_* &[131724,323541]&[79839,79840]\\
+ \dd S/\dd\lambda_* &[486950,1400739]&[242212,603956]\\
+\bottomrule
+\end{array}
+\end{equation}
+Section~\ref{sub:validate} proves the enclosures and the matching of the paths. The derivative bounds use Cramer's rule on the implicit equations. Both paths start with $Q=0$. The second starts with $S=0$, so positivity of its derivative supplies the amplitude test even in the first panel. The remaining physical signs and $\nu_L>0$ are checked throughout.
+
+At a regular point fix the attained spin and ratio and write $L=\mathcal L(E,Q)$ on that level. Then
+\[
+ \mathcal L_Q=\mathcal L_{QQ}=0,\qquad
+ \mathcal L_{QQQ}=-\nu_{QQQ}/\nu_L,\qquad
+ \mathcal L_{QE}=U/\nu_L^2 .
+\]
+Both latter quantities are negative. Thus $\mathcal L_Q$ has a nondegenerate local maximum passing transversely through zero as $E$ varies. For slightly smaller $E$ there are two simple extrema, and each intermediate $L$ sufficiently near the cusp gives three solutions. This follows also by scaling the displacement in $Q$ by the square root of the energy decrease in the cubic Taylor expansion. All three lie in a product neighborhood of regular labels. Theorem~\ref{th:main} excludes any further preimage on that family. Strict spin increase and continuity give the assertion at every intervening spin.
+\end{proof}
+
+\section{Verification and scope}\label{sec:checks}
+
+\subsection{Enclosing the period functions}
+We justify the monotonicity used to turn point enclosures into ranges. In the variable $v=1-q$ write $\Y_0=\sum e_i v^i$. The numerator $(1-v)H'(v)$ has coefficients $b_i=3c_i/[16(i+1)]$. For $i>0$ subtract the convolution identity at $i-1$ multiplied by $r_i=c_i/c_{i-1}$ from that at $i$. This gives
+\[
+ e_i=b_i-r_ib_{i-1}+\sum_{j=1}^{i-1}e_j(r_i c_{i-1-j}-c_{i-j}).
+\]
+The first difference is negative and $r_i$ increases. Induction gives $e_i<0$ for $i>0$. The identity $H\sum_{j>0}(-e_j)v^j=e_0H-(1-v)H'$ bounds $-e_i$ by $e_0c_i$, proving convergence on $|v|<1$. Since $\Y_0>0$ on $[0,1)$, $\sum_{j>0}(-e_j)\le e_0$. Thus $h=\Y_0/(1-v)$ has nonnegative coefficients. It follows that $h,h',h''$ and $-\partial_v\Y_0,-\partial_v^2\Y_0$ are nondecreasing. The Gauss equation gives
+\begin{equation}\label{eq:Y}
+ \Y_1=\Y_0^2+\frac{q(\Y_0-3/16)}{1-q},\qquad
+ \Y_2=2\Y_0\Y_1+\frac q{1-q}
+       \left(\Y_1+\frac{\Y_0-3/16}{1-q}\right).
+\end{equation}
+In particular $0\le\Y_1\le\Y_0^2$ by the sign just proved and $\Y_0\le3/16$.
+
+The lookup tables are generated in $170$-bit Arb arithmetic \cite{Arb}. It encloses each value by $[n,n+2]2^{-41}$, checking both endpoints. On $0\le v\le7/8$ the mesh has step $1/4096$ and six columns for $h,h',h'',\Y_0,-\partial_v\Y_0,-\partial_v^2\Y_0$. The outer grid endpoints enclose each whole cell by monotonicity. For $2^{-41}\le q\le1/8$ a second table encloses $\Y_0$ with $128$ subdivisions per octave. Below this mesh use zero and the upper bound at $2^{-41}$. The small-$q$ calculation uses \eqref{eq:Y}, the other one direct chain differentiation. All $26412$ grid entries are regenerated. The grid indices use exact binary scaling and integer rounding. In an octave, subtracting $128$ from the rescaled value in $[128,256]$ is exact.
+
+\subsection{Interval arithmetic and exhaustion}
+The C++ programs bisect a closed input box, keeping the common face in both children. The choice of axis affects work only. Every leaf either satisfies an exclusion, certifies the required sign, or, for the optimization, passes a localization test. An unresolved box at the depth cap stops the run with an error. For crude bounds near small denominators one can take $K\le l/(1-d)<6$ on \eqref{eq:box}, $K<20$ in the large-$d$ strip, and $w\le2/3$ by \eqref{eq:bounds}. A table evaluation is used only within its domain.
+
+\begin{table}[tb]
+\centering
+\caption{Exhaustion of the closed boxes. Counts include internal nodes. Depth is the deepest split, starting at zero. The first two traversals share a cumulative counter of $372450$. The first is a redundant check.}\label{tab:cover}
+\datatablespacing
+\begin{tabular}{lrr}
+\toprule
+Test & Nodes & Depth recorded\\
+\midrule
+Supplementary $p$ strip &8291& --\\
+Large $d$ strip alone &364159& --\\
+$\sigma\ge1$, derivative &447729&33\\
+$\sigma\ge1$, fold cutoff &611&19\\
+$\sigma\le1$, derivative &1158749&33\\
+Fold optimization &168151&68\\
+Cusp optimization &219173&46\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The interval arithmetic uses IEEE~754 binary64 arithmetic in round-to-nearest mode with gradual underflow and correctly rounded basic operations and square root. Each interval endpoint operation, reciprocal and square root is widened on both sides by $2^{-51}m+10^{-80}$, where $m$ is the larger absolute rounded endpoint. With $\epsilon=2^{-53}$ a normal result has error at most $\epsilon m/(1-\epsilon)$. The padding of $4\epsilon m$ covers that error, its own rounding and the final rounding of the widened endpoint. The absolute floor dominates subnormal errors. Reciprocal intervals exclude zero, and all operands are checked for finiteness and domain bounds.
+
+For the second evaluation at depth exceeding $17$, affine forms use
+$x=m_x+a_x\cdot\xi+[-R_x,R_x]$, $|\xi_i|\le1$, with four independent input coordinates. Table ranges are uncorrelated remainders. Addition adds radii and multiplication keeps the constant and linear terms, bounding the residual by
+\[
+ |m_x|R_y+|m_y|R_x+(\|a_x\|_1+R_x)(\|a_y\|_1+R_y).
+\]
+For $c+t>0$ the reciprocal remainder about $c>0$ is $t^2/[c^2(c+t)]$, and the square-root tangent error lies between $-t^2/[8\inf(c+t)^{3/2}]$ and zero. These bounds use interval arithmetic. A failed domain test returns to subdivision.
+
+A linear norm plus radius costs at most four additions and is inflated by $1+2^{-48}$. Each retained product coefficient costs at most two products and one sum. Its absolute rounding error is bounded by $((1+\epsilon)^3-1)$ times the sum of the absolute contributing monomials, apart from underflow. Summing over coefficients is covered by $2^{-46}$ times the product of the full norms. Addition uses $2^{-46}$ times the sum of constant-plus-linear norms. The nonnegative error expressions use fewer than $32$ operations along a path and are inflated by $1+2^{-46}$. The allowance $10^{-70}$ covers underflow at the checked magnitudes below $10^{90}$. These allowances are applied at each operation.
+
+\subsection{Uniform validation of the paths}\label{sub:validate}
+The continuation uses $200$-bit Arb balls and $64$ panels per path, $128$ in total. We give details because solving a sequence of point problems would leave gaps in the conclusion of Theorem~\ref{th:branch}.
+
+\paragraph{Predictors and tubes}
+On each equal panel use a degree-eight interpolant at nine equally spaced nodes for the free labels and the two inner roots. Extend each internal edge by $1/200$ of a panel, rescaling the enlarged panel to $[-1,1]$. The controlled labels are affine with enclosed endpoints. In $(a,E,L,Q)$ order the free-label radii are $10^{-10}$ times the corresponding entries of $(0.01,1,0.2,1)$ on the fixed path and $(0.05,1,1,1)$ on the other. Point tests use $10^{-32}$ in place of $10^{-10}$ with the second weights except at escape. Polynomial products are truncated after degree eight by adding the sum of absolute higher coefficient bounds symmetrically to the constant ball. The range is bounded by the constant ball plus the absolute bounds of the remaining terms.
+
+\paragraph{Root and period derivatives}
+For an inner-root predictor $r_0$, take $\rho_*=1000\sup|R(r_0)|+10^{-42}$. On $r_0+[-\rho_*,\rho_*]$ verify $0\notin R_r$ and $|-R(r_0)/R_r|<\rho_*$. The scalar interval Newton inclusion gives a unique root for each input. Apply this both on the predictor and the full tube. In both tests $1<g<1.12$, $-0.2<b<0.3$, $M_g=X-wg>0$, $D,J>0$ and $D-M_g(g-b)>0$. As $\scripted{M_g^2}-S=w[D-M_g(g-b)]$, the remaining two roots, when real and $w>0$, lie above $g$. At $w=0$ the remaining finite root exceeds $g$ by $[D-M_g(g-b)]/2$. These signs identify the implicit branches. The code also checks $0<a<1$, $E>0$, $L>aE$, $g>r_+$ and $P(g)>0$.
+
+Use Taylor coefficients through degree three in a formal increment of $Q$. Each inner-root coefficient of positive order is minus the corresponding residual coefficient with that unknown set to zero, divided by the constant $R_r$. Other partials use $-R_x/R_r$ for $x=a,E,L$. The chain rule in \eqref{eq:periods} now gives the residuals and Jacobians. At a solution $\nu_{QQQ}=\nu\F''$ and $U=\nu\det\partial(\nu,\F)/\partial(E,L)$.
+
+For an inverse about $c$ the geometric remainder is $(1-x/c)^9/x$. For the square root use the binomial polynomial with a ninth-order remainder coefficient bounded by the absolute next coefficient divided by $1-\sup|x/c-1|$. Both require $\sup|x/c-1|<1$. For $a_i(x)=H^{(i)}(x)/i!$ through $i=4$, expand about $c$ with coefficients $\binom{i+j}{i}a_{i+j}(c)$. Positivity of the series gives the ninth-order coefficient bound $\binom{i+9}{i}a_{i+9}(\sup|x|)$ when $\sup|x|<1$, including for slightly negative continued arguments. Arb evaluates the shifted functions.
+
+\paragraph{Inclusion and gluing}
+For the selected rows $\Phi$, predictor $p_*$, interval Jacobian $J_*$ on the tube, and approximate inverse $C_*$ at the center, the check in every free coordinate is
+\[
+ \sup|(C_*\Phi(p_*))_i|+\sum_j r_j\sup|(\mathrm{Id}-C_*J_*)_{ij}|<0.49r_i .
+\]
+Here $r_i$ are the respective radii. Suprema are bounded after polynomial multiplication. This gives a contraction into the inner $49$ percent of each box in a weighted maximum norm. The derivative estimate ensures invertibility, so the fixed point solves the equations and varies locally analytically. At each joint the centers differ by less than a quarter radius in every coordinate. Thus the solution is inside both uniqueness boxes and the branches agree on the overlap by continuation. Analogous inclusions link both endpoints. Evaluating the fixed-path predictor at the enclosed energy of $B_1$ places the full $B_1$ enclosure inside its uniqueness box. This proves the intersection and completes the validation of \eqref{eq:panels}.
+
+\subsection{Computational implementation}
+% Verification environment recorded in code/logs/verification.log
+% Python 3.12, SymPy 1.14, python-flint 0.9
+All rational witnesses, symbolic polynomial reductions, branch-and-bound covers, boundary enclosures, and certified path continuations are implemented using exact rational arithmetic and outward-rounded Arb ball arithmetic~\cite{Arb}, and are provided in the accompanying supplementary archive.
+
+
+\begin{table}[!ht]
+\centering
+\caption{Integer coefficients of $P_V(V)=\sum_{j=0}^{18}c_j^*V^j$ in Proposition~\ref{prop:degree}. The minimal polynomial up to rational scaling is $P_V(a^2)$.}\label{tab:poly}
+\small
+\begin{tabular}{r@{\qquad}>{$}r<{$}}
+\toprule
+$j$ & \multicolumn{1}{r}{$c_j^*$}\\
+\midrule
+18 & 876038275103813044368467558151163490913001849100000000\\
+17 & -9564885832910605906354333107604955463282000387587000000\\
+16 & 43917900025707319811570113420624919337416614753306740000\\
+15 & -107422280665165140353171181851372178426167152039332850300\\
+14 & 143310019026535835031606786433429268731378024294584102661\\
+13 & -82798721406053313383547013285609840253943048484677921166\\
+12 & -24254239297890875789897078685743875997725337049219052833\\
+11 & 53016245403596482843348975009059960601020367716272312782\\
+10 & -726012968848678812518236411353409641718042953995862573\\
+ 9 & -29867318477430106190749531270202404651758190246885804068\\
+ 8 & 12087683581137147577713998611074040346715586345028876522\\
+ 7 & 4685330949005763865760840646257179896323306968165023960\\
+ 6 & -3316534700853980067790220774883762893647012509650904145\\
+ 5 & -500795136324365959610401809831931139362312611865750350\\
+ 4 & 696853054926466745492564090737348684817089780819485375\\
+ 3 & -140997226240646134591733934081042888230927539785334250\\
+ 2 & 1722468490809893986001546953166385160194965250636625\\
+ 1 & -7081907256938986737554309972317165695149905280000\\
+ 0 & 9121330707959504331969745556637462615695360000\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\subsection{Radiative drift and open problems}
+Write $-\mathcal P_E,-\mathcal P_L,-\mathcal P_Q$ for the rates of change of the specific integrals in slow time $(\mu_{\rm p}/M)t_{\rm BL}/M$, where $\mu_{\rm p}$ is the small mass. At a fold or cusp the $Q$ term drops out of the total derivative. When $\mathcal P_E\nu_L\ne0$, tangency requires
+\[
+                   \mathcal P_L/\mathcal P_E=-\nu_E/\nu_L .
+\]
+A separate numerical calculation of torus-averaged fluxes \cite{fluxdata} found no such tangency in $52$ sampled folds and cusps. At $B_1$ the computed loss ratio is approximately $2.55990$ and the critical ratio is $2.08062$. The resulting drift is about $-0.08070$. It is also negative at all three tori in \eqref{eq:three}, despite the alternating partial slopes. The archive recomputes these diagnostics from the supplied infinity and horizon fluxes. The data combine both channels of a frequency-domain Teukolsky calculation. The mode sums are truncated and have no certified tail bound. Resonant phase dependence \cite{FHR}, unsampled orbits and the transition to plunge limit any inference about inspirals.
+
+It remains to determine the topology of the full cusp locus and the infimum of spin at a given rational ratio. The paths in Figure~\ref{fig:paths} do not exclude detached components. The extremal geometry requires separate treatment. A further question is whether radiative evolution can cross one reduced resonance repeatedly at different energies.
+
+
+\begingroup
+\hyphenpenalty=10000
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\endgroup
+
+\begin{thebibliography}{99}
+\normalsize\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{Carter} B.~Carter, Global structure of the Kerr family of gravitational fields,
+\href{https://doi.org/10.1103/PhysRev.174.1559}{Phys. Rev. \textbf{174}, 1559 (1968)}.
+\bibitem{Schmidt} W.~Schmidt, Celestial mechanics in Kerr spacetime,
+Class. Quantum Grav. \textbf{19}, 2743 (2002), \arx{gr-qc/0202090}.
+\bibitem{FH} R.~Fujita and W.~Hikida, Analytical solutions of bound timelike geodesic orbits in Kerr spacetime,
+Class. Quantum Grav. \textbf{26}, 135002 (2009), \arx{0906.1420}.
+\bibitem{BGHshort} J.~Brink, M.~Geyer and T.~Hinderer, Orbital resonances around black holes,
+\arx{1304.0330} (2013), Phys. Rev. Lett. \textbf{114}, 081102 (2015).
+\bibitem{BGH} J.~Brink, M.~Geyer and T.~Hinderer, The astrophysics of resonant orbits in the Kerr metric,
+Phys. Rev. D \textbf{91}, 083001 (2015), \arx{1501.07728}.
+\bibitem{Xue} J.~Xue, KAM and geodesic dynamics of blackholes, \arx{2012.03046} (2020).
+\bibitem{LGA} G.~Lukes-Gerakopoulos, T.~A.~Apostolatos and G.~Contopoulos, An observable signature of a background deviating from Kerr, \arx{1003.3120} (2010).
+\bibitem{CLA} G.~Contopoulos, G.~Lukes-Gerakopoulos and T.~A.~Apostolatos, Orbits in a non-Kerr dynamical system, \arx{1108.5057} (2011).
+\bibitem{DMS} H.~R.~Dullin, J.~D.~Meiss and D.~Sterling, Generic twistless bifurcations, \arx{chao-dyn/9901025} (1999).
+\bibitem{Whitney} H.~Whitney, On singularities of mappings of Euclidean spaces. I. Mappings of the plane into the plane, Ann. of Math. \textbf{62}, 374--410 (1955).
+\bibitem{WBS} N.~Warburton, L.~Barack and N.~Sago, Isofrequency pairing of geodesic orbits in Kerr geometry, Phys. Rev. D \textbf{87}, 084012 (2013), \arx{1301.3918}.
+\bibitem{Ramond} P.~Ramond, On the existence of constants of motion for multipolar test-body dynamics, \arx{2611.31200} (2026), Supplemental Material, Table~S1.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \arx{1611.02831} (2016).
+\bibitem{fluxdata} Supplementary data to this article, \emph{Torus-averaged fluxes on the Kerr resonance locus}, computed with \href{https://github.com/znasipak/pybhpt}{pybhpt}.
+\bibitem{FHR} \'E.~\'E.~Flanagan, S.~A.~Hughes and U.~Ruangsri, Resonantly enhanced and diminished strong-field gravitational-wave fluxes, \arx{1208.3906} (2012, revised 2014).
+\end{thebibliography}
+\end{document}

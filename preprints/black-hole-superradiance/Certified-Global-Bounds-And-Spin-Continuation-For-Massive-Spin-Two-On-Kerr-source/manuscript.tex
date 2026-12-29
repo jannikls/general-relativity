@@ -1,0 +1,716 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Certified global bounds and spin continuation for massive spin two on Kerr},pdfsubject={Growth of massive tensor modes on subextremal black holes}}
+\ifdefined\pdfcompresslevel\pdfcompresslevel=6\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\filename}[1]{{\fontencoding{OT1}\fontfamily{cmtt}\selectfont #1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\caprate}{\gamma_{\mathrm{cap}}}
+\newcommand{\disclosurespacing}{\hyphenpenalty=10000
+\spaceskip=0.31em plus 0.22em minus 0.045em\relax}
+\begin{document}
+\title{Certified global bounds and spin continuation for massive spin two on Kerr}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+How fast can a massive tensor mode grow outside a black hole? We bound $M\im\omega$ strictly below $0.58722640$ on every subextremal Kerr exterior for smooth ingoing modes with exponential decay, without assuming separation. A pointwise obstruction places the best bound from the same constant-shift current within $5\times10^{-8}$ of this ceiling. On Schwarzschild we exclude every nonspherical growing mode by continuation in the mass and isolate the unique maximizing mass of the monopole. Its growth is $0.046153553068045324\ldots$. We continue this peak as a strict local maximum in mass on the axisymmetric Gregory--Laflamme branch. Its height increases strictly with squared spin and tends to $0.074199157305536367\ldots$. We enclose the limiting height and mass in intervals of width $10^{-41}$. The unrestricted global maximum on rotating Kerr remains open.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Massive spin two on Kerr}{\small\itshape Massive spin two on Kerr}
+
+\section{Growth rates and the scope of the bounds}\label{sec:problem}
+
+A massive spin-two field can grow even on a black hole with zero angular momentum. Rotation then raises two distinct questions. How large can the growth rate of any mode be, and what happens to the fastest Schwarzschild mode as the hole spins up? The first question calls for a bound that allows arbitrary mixing of tensor components. The second requires following a particular stationary point of a dispersion relation as the horizon becomes degenerate.
+
+Let $M$ be the black-hole mass and $a=J_{\rm BH}/M^2$ the dimensionless spin. We put $M=1$ throughout the proofs, so that $\mu$ and $\omega$ stand for $M\mu$ and $M\omega$ in physical units. Write
+\begin{equation}
+ s=a^2,\qquad b=\sqrt{1-s},\qquad r_\pm=1\pm b,\qquad
+ \kappa_+=\frac{b}{2(1+b)},\qquad \gamma=\im\omega .
+ \label{eq:scales}
+\end{equation}
+We use signature $(-,+,+,+)$ and the time and azimuthal factor $\exp(-i\omega t+im\phi)$.
+
+\begin{definition}\label{def:mode}
+For $0\le a<1$, $\mu>0$ and integral $m$, a growing mode is a nonzero symmetric tensor with $\gamma>0$ satisfying the massive Fierz--Pauli equations
+\begin{equation}
+ (\Box-\mu^2)h_{ij}+2R_{ikjl}h^{kl}=0,\qquad
+ \nabla^i h_{ij}=0,\qquad h^i{}_i=0 .
+ \label{eq:fp}
+\end{equation}
+It is smooth in future-ingoing coordinates through the outer horizon, regular on both axes, and decays exponentially up to powers at spatial infinity together with its first derivatives. The amplitude may depend jointly on radius and latitude.
+\end{definition}
+
+\begin{theorem}[Uniform Kerr bound]\label{th:energy}
+Every mode of Definition~\ref{def:mode}, including nonseparable modes, satisfies
+\begin{equation}
+ M\im\omega<\caprate=0.58722640 .
+ \label{eq:ceiling}
+\end{equation}
+For the local inequality of Sec.~\ref{sec:energy}, every positive constant mass shift requires a growth constant greater than $0.58722635$. The worst horizon powers on Boyer--Lindquist slices suffice for integration when $\gamma>2\kappa_+$, where $2\kappa_+\le 1/2$.
+\end{theorem}
+
+\begin{theorem}[Schwarzschild maximum]\label{th:sphere}
+At $a=0$ the maximum over all positive masses, all $\ell\ge0$, both parities and all radial modes occurs at a unique mass on the spherical ground state. Its height and mass begin
+\begin{align}
+ \gamma_*(0)&=0.0461535530680453243412375809838825669249289632802741\ldots ,\notag\\
+ \mu_*(0)&=0.17685086686363202127169639825067460329\ldots .
+ \label{eq:schw}
+\end{align}
+There is no growing nonspherical mode. The mass subdivision in Sec.~\ref{sec:mono} leaves zero unresolved intervals.
+\end{theorem}
+
+\begin{theorem}[Continuation of the axisymmetric peak]\label{th:spin}
+The spherical peak continues for all $0<a<1$ as a branch of strict local mass maxima of purely growing Gregory--Laflamme modes with $m=0$. Along this branch
+\begin{equation}
+ 0.0105\le\frac{\dd\gamma_*}{\dd s}\le0.1279 .
+ \label{eq:slope}
+\end{equation}
+The derivative with respect to $a$ is positive for $a>0$ and vanishes at $a=0$. The one-sided limits $\gamma_\infty,\mu_\infty$ at $a\to1^-$ satisfy
+\begin{equation}
+ \begin{aligned}
+ \gamma_\infty &\in 10^{-41}[N_\gamma,N_\gamma+1],&
+ N_\gamma&=7419915730553636728800887013863108665340,\\
+ \mu_\infty &\in 10^{-41}[N_\mu,N_\mu+1],&
+ N_\mu&=40073336473154910586920996688204028722297 .
+ \end{aligned}
+ \label{eq:limit}
+\end{equation}
+\end{theorem}
+
+In particular the limiting mass is $0.400733364731549105\ldots$. The limiting height is the supremum along this continuation. For the supremum $\Gamma$ over Definition~\ref{def:mode}, allowing spin and mass to vary, the conclusions give
+\begin{equation}
+                  \gamma_\infty\le\Gamma\le\caprate .
+\end{equation}
+Strictness for each mode need not persist on taking a supremum. The lower bound comes from a mode carrying no azimuthal angular momentum. It gives no positive lower bound for a supremum restricted to superradiant extraction. Other local maxima on the rotating dispersion surface could have greater height. We make no assertion of a smooth eigenfield at exact extremality.
+
+\subsection{Relation to earlier work}
+
+Gregory and Laflamme \cite{gl} discovered the black-string instability and computed its dispersion curve. The string Fourier momentum plays the role of the mass here. Babichev and Fabbri \cite{bf} identified the corresponding instability of bi-Schwarzschild solutions. Brito, Cardoso and Pani \cite{bcp} derived the spherical master equation, plotted the growth against mass and studied slow rotation. Babichev and Brito \cite{bb} review the spherical instability and the distinct superradiant mechanism. Kudoh \cite{kudoh} treated stability outside the exceptional spherical sector, and Collingbourne \cite{coll} proved existence of growing string modes by variational methods.
+
+Our exclusion of nonspherical growth uses a separate continuation argument. Its treatment of the kinetic energy is related to the canonical-energy framework of Hollands and Wald \cite{hw}. The Euclidean negative direction of Gross, Perry and Yaffe \cite{gpy} provides the context for the static obstruction. We give the boundary estimates and the angular sign argument explicitly.
+
+Dias, Lingetti, Pani and Santos \cite{dlps} computed rotating superradiant modes. Dias and Santos \cite{ds} separated the rotating tensor system, plotted the axisymmetric growing surface in Fig.~S1 and compared four branches at common spin and mass in Fig.~3. A zero-frequency threshold and a maximum of growth select different masses. Their Supplemental Material, Sec.~S7, discusses angular completeness at fixed frequency and azimuthal number, allowing finite Jordan chains. Gray, Skoup\'y and Witzany \cite{gsw} gave a direct scalar and vector reconstruction and left general rotating completeness open. Neither a completeness assumption nor a comparison among finitely many branches enters Theorem~\ref{th:energy}. Our quantitative results concern uniform control, isolation of the Schwarzschild optimizer and certification of the rising local peak throughout the spin interval.
+
+\section{A constrained tensor current}\label{sec:energy}
+
+\subsection{Pointwise estimate}
+
+Let $\Sigma=r^2+a^2\cos^2\theta$, $\Delta=r^2-2r+a^2$ and $\cA=(r^2+a^2)^2-a^2\Delta\sin^2\theta$. The lapse and angular velocity of the normal are $\alpha=\sqrt{\Sigma\Delta/\cA}$ and $\Omega=2ar/\cA$. Complete $e_0=N=(\partial_t+\Omega\partial_\phi)/\alpha$ by spatial unit vectors in increasing $r,\theta,\phi$. The positive fibre metric $G=(g^{-1}+2N\otimes N)^{\otimes2}$ gives the Euclidean sum of component squares in this frame. We use its dot product on the real and imaginary parts separately and add the resulting forms.
+
+For a constant $d>0$ put $q=\mu^2+d^2$, $U_i=\nabla_{e_i}h$, $X_i=U_i$ for $0\le i\le3$ and $X_4=\sqrt q\,h$. Define
+\begin{equation}
+ T_{ij}=U_i\cdot U_j-\tfrac{1}{2}g_{ij}(U_k\cdot U^k+q h\cdot h),\qquad
+ J^i=-\alpha T^i{}_j N^j,\qquad J^t=\tfrac{1}{2}\sum_{j=0}^4 |X_j|^2 .
+ \label{eq:current}
+\end{equation}
+The contracted derivative index is Lorentzian. For $k=1,2,3$ let $P_k$ exchange the time and $k$ components and annihilate the others. Write $D_k X=P_k X+X P_k$ and $(\cR X)_{ij}=R_{ikjl}X^{kl}$ with both raises Lorentzian. Set
+\[
+ L_k=e_k\alpha,\qquad Z_k=\tfrac{1}{2}\sqrt{g_{\phi\phi}}\,e_k\Omega\qquad(k=1,2).
+\]
+The acceleration components of $\alpha\nabla N$ are $L_k$ and its spatial components are the two symmetric pairs $K_{k3}=K_{3k}=Z_k$. Differentiating $G$ along a boost contributes twice the corresponding $D_k$ in the pairing. In the product rule for $J$ the derivative of the lapse cancels the time-space deformation. Using Eq.~\eqref{eq:fp} and the covector commutator $[\nabla_i,\nabla_0]v_a=-R^c{}_{ai0}v_c$ gives
+\begin{equation}
+\begin{aligned}
+ \nabla_iJ^i={}&
+ \sum_{k=1}^2\bigg[L_k\sum_{j=0}^4 X_j\cdot D_kX_j
+ -2Z_k(U_3\cdot U_k+U_3\cdot D_kU_0+U_k\cdot D_3U_0)\bigg]\\
+ &+\frac{\alpha}{\sqrt q}\bigg[U_0\cdot(d^2 X_4+2\cR X_4)
+ +2\sum_{i=1}^3(U_i)_{ab}R^c{}_{ai0}(X_4)_{cb}\bigg].
+\end{aligned}
+\label{eq:div}
+\end{equation}
+
+\begin{lemma}\label{lem:point}
+With $d=1.101896$ and the pointwise trace and divergence constraints, $\nabla_i J^i<2\caprate J^t$ wherever $J^t>0$.
+\end{lemma}
+
+\begin{proof}
+Each symmetric matrix has nine independent entries after substituting $X_{33}=X_{00}-X_{11}-X_{22}$ for its last diagonal entry. Eliminate the time row of $U_0$ by $(U_0)_{0j}=\sum_{i=1}^3(U_i)_{ij}$. This leaves $41$ real coordinates. Denote by $G_0$ the Gram matrix of $\sum|X_j|^2$. The dependence on mass in Eq.~\eqref{eq:div} is entirely in the multiplier $d/\sqrt q$ of the last line relative to its value at $\mu=0$. Reversing $X_4$ preserves the constraints and $G_0$ and changes the sign of just that line. Convex interpolation therefore suffices for every $\mu>0$ once the zero-mass inequality holds.
+
+We give the parameterization used to verify this last inequality. Set
+\begin{equation}
+ \begin{gathered}
+ u=1/r,\qquad k=au,\qquad z=\sqrt\Delta/r=(1-k)t,\\
+ X=k\cos\theta,\quad W=k\sin\theta,\quad S=1+X^2,\quad A=S(1+k^2)+2uW^2 .
+ \end{gathered}
+\end{equation}
+Here $t$ is an interpolation coordinate. The cube in $(k,t,1-2\theta/\pi)$ covers the northern exterior since $2u=1+k^2-z^2$ and $u\ge k$. Reflection covers the other hemisphere. Both $S$ and $A$ are at least one. With $l=u^2/(S A^{3/2})$, direct differentiation gives
+\begin{align}
+ L_1&=l[(1+k^2)^2(1-X^2)-4uW^2],&
+ Z_1&=-lWz[3+k^2+X^2(1-k^2)],\notag\\
+ L_2&=-2lzXW(1+k^2),& Z_2&=2lW^2Xz^2 .
+\end{align}
+In the principal frame the curvature on pairs $(01,02,03,23,31,12)$ is
+\begin{equation}
+ \begin{pmatrix} E P & H P\\ H P&-E P\end{pmatrix},\qquad
+ P=\diag(-2,1,1),\qquad
+ E=\frac{u^3(1-3X^2)}{S^3},\qquad H=\frac{u^3 X(X^2-3)}{S^3}.
+\end{equation}
+The azimuthal boost has hyperbolic sine $v=-Wz/\sqrt A$ and cosine $(1+k^2)/\sqrt A$. Acting on both bivector indices introduces the triple $B_v=(1,v^2,v\sqrt{1+v^2})$. Consequently twice the divergence at zero mass has matrix $\sum_{j=1}^{11}f_j M_j$ with coefficients
+\begin{equation}
+ (f_j)=(d\alpha,L_1,Z_1,L_2,Z_2,(\alpha E/d)B_v,(\alpha H/d)B_v).
+ \label{eq:coeff}
+\end{equation}
+The algebraic calculation constructs the lower triangles in \filename{energy.inc} and checks them by a second polarization on all basis pairs, keeping both ordered shear contributions. It also checks the independent curvature entries directly from the metric.
+
+For each generator we verify $-c_jG_0<M_j<c_jG_0$ with
+\[
+ 100(c_j)=(101,401,540,401,540,820,1300,1280,660,1280,1300).
+\]
+On a box of half-widths $r_i$, interpolation successively in the three coordinates has error in the Gram norm at most
+\begin{equation}
+ \epsilon=\tfrac{1}{2}\sum_{i,j}r_i^2c_j\sup_{\rm box}|\partial_i^2 f_j|.
+\end{equation}
+Indeed, each interpolation is a positive average of norm one, so the one-variable errors add. Interval derivatives enclose the suprema. At every vertex we require $(2\caprate-\epsilon)G_0-\sum f_j M_j$ positive definite. The starting partition has $16\times4\times2=128$ cells. Bisection of inconclusive boxes gives $868$ certified leaves.
+
+For clarity, the integer test used at each vertex scales by $2^{34}$, rounds each coefficient within one integer unit and subtracts the row sums of the resulting absolute errors from the diagonal. The maximum row sum across the absolute generators is $352$, with scaled coefficients bounded by $2^{42}$. For a positive pivot, the Schur correction uses a signed $128$-bit product and division toward zero. Each updated entry incurs error below one unit. A further diagonal subtraction by at least the active dimension on the affected rows dominates this error. A zero pivot-column entry requires no correction in that row. The minimum characterization of the Schur complement preserves the lower bound. Size checks precede narrowing and multiplication. Strict positivity of all final pivots thus proves the asserted inequality.
+\end{proof}
+
+\subsection{The obstruction and the horizon integral}
+
+\begin{proof}[Proof of Theorem~\ref{th:energy}]
+Consider the equatorial limit $k=u=0.5851005964749818$, $z=1-k$. The integer vector specified in the function \filename{cap::witness} obeys the local constraints by construction. Contracting Eq.~\eqref{eq:coeff} with this fixed vector gives a Rayleigh quotient of the form
+\begin{equation}
+ \frac{C+Dd+F/d}{2G},\qquad D,F,G>0,\qquad
+ \min_{d>0}\frac{C+Dd+F/d}{2G}=\frac{C+2\sqrt{DF}}{2G}>0.58722635 .
+ \label{eq:witness}
+\end{equation}
+Here $G$ is the value of the Gram form. After multiplication by $A^{3/2}$ the numerator coefficients are rational. Independent integer square-root enclosures place the minimum between $0.587226359454270390$ and $0.587226359454270391$. Taking $t\uparrow1$ at fixed $k$ and $\mu\downarrow0$ approaches this point from the allowed domain. The obstruction concerns the current alone. Realizing the test vector as a global solution would be a different problem.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/ceiling.pdf}
+\caption{\label{fig:ceiling}The Boyer--Lindquist (BL) estimate needs growth above twice the surface gravity in the contradiction argument. The open marker shows its largest threshold. The lower scale resolves the gap between a pointwise obstruction for all constant shifts and the proved uniform bound.}
+\end{figure}
+
+Suppose now that a mode has $\gamma\ge\caprate$. The directions $W_+=\sqrt\Delta(N+e_1)$ and $W_-=(N-e_1)/\sqrt\Delta$ are bounded in an ingoing chart. For the latter, rationalize the differences of $\sqrt{\cA}$ with $r^2+a^2$ and $2r$ to extract a factor of $\Delta$. The radial flux satisfies
+\begin{equation}
+ 4\sqrt{\cA}\,J^r=-|\nabla_{W_+}h|_G^2+\Delta^2|\nabla_{W_-}h|_G^2 .
+\end{equation}
+With $x=r-r_+$ and fixed subextremal spin, the tortoise coordinate is $(2\kappa_+)^{-1}\log x+O(1)$. Smooth ingoing data thus carry squared weight $O(x^{\gamma/\kappa_+})$ at fixed BL time. Each covariant tensor slot costs at most $\Delta^{-1/2}$ before squaring. In the flux the derivative directions are bounded, whereas in the density the derivative costs one more squared power. Hence
+\begin{equation}
+ J^r=O(x^{\gamma/\kappa_+-2}),\qquad J^t=O(x^{\gamma/\kappa_+-3}) .
+ \label{eq:weights}
+\end{equation}
+Both vanishing of the flux and integrability of the density follow for $\gamma>2\kappa_+=b/(1+b)$. At Schwarzschild equality with $1/2$ allows a logarithmic divergence in the estimate. This limitation of the slice argument imposes no extra boundary condition on slower modes.
+
+Regular Cartesian frames at the poles give zero flux in the limit of shrinking axis tubes on each truncated shell. Decay removes the outer surface. With $\dd V=\Sigma\,\dd r\,\dd(\cos\theta)\,\dd\phi$ in increasing integration coordinates, stationarity and Lemma~\ref{lem:point} give
+\begin{equation}
+ 2\gamma\int J^t\,\dd V=\int\nabla_iJ^i\,\dd V<2\caprate\int J^t\,\dd V .
+\end{equation}
+The density is positive on an open set. This contradicts the assumed growth.
+\end{proof}
+
+\section{Exclusion of nonspherical Schwarzschild growth}\label{sec:angular}
+
+Fix one angular representation and parity. Throughout this section $c=-i\omega$, $B=\mu^2$, $f=1-2/r$, $N=\sqrt f$ and $L=\ell(\ell+1)$. We work first with the full symmetric-tensor wave equation in Eq.~\eqref{eq:fp}. This allows us to vary the mass without choosing an analytic basis of constrained data. We shall show that any instability in a nonspherical sector would have to persist to arbitrarily large mass.
+
+\subsection{Reality of a growing frequency parameter}
+
+\begin{lemma}\label{lem:real}
+A growing ingoing decaying solution of the full tensor equation on Schwarzschild is transverse and traceless and has $c$ real.
+\end{lemma}
+
+\begin{proof}
+On a Ricci-flat metric, contraction and the differential Bianchi identity give the massive scalar equation for the trace and the massive vector equation for the divergence. The divergence of that vector again satisfies the scalar equation. After this last scalar vanishes, the vector satisfies Proca. The scalar and Proca Killing energies on spacelike slices crossing the future horizon are positive, with nonnegative flux into the hole. They are finite by regularity and decay, using the radial equation for further derivatives at infinity. On stationary translates any nonzero energy would grow by $\exp(2\re c\,t)$. Applying the argument to both real parts and imaginary parts eliminates all subsidiary fields.
+
+Lift the transverse traceless tensor with factor $e^{i\mu z}$ and zero $z$ slots to the Schwarzschild string of period $2\pi/\mu$. The result solves the linearized vacuum equations. Use the time-symmetric slice with metric $q=\dd\rho^2+r^2\dd\Omega^2+\dd z^2$, where $\rho$ is proper distance from the throat and $N=\rho/4+O(\rho^3)$. Let $D$ denote its connection. Write $H,\beta,n,K$ for the variations of the spatial metric, shift covector, lapse and extrinsic curvature. The constraint and evolution equations in our sign convention are
+\begin{align}
+ 2NK_{ij}&=cH_{ij}-2D_{(i}\beta_{j)},&
+ cK&=\delta(D^2N-N\Ric[q]),\notag\\
+ \delta R[q]&=0,&
+ D^i(K_{ij}-q_{ij}\tr K)&=0,
+ \label{eq:adm}
+\end{align}
+where $D^2$ denotes the Hessian.
+
+Assume $\im c\ne0$. At the future horizon in advanced time $v$, the gauge increments of $h_{vv}$ and $h_{vA}$ are $2(c-1/4)\xi^r$ and $c\xi_A+\partial_A\xi^r$, respectively, with $A$ tangent to the cross section including $z$. Both pivots are invertible. Set those entries to zero on the horizon by an ingoing smooth gauge change cut off near it. Write $p=4\re c>0$. Since $\dd r=N\dd\rho$, $\dd v=\dd t+\dd\rho/N$ and $r_*=4\log\rho+O(1)$, the resulting fields satisfy
+\begin{equation}
+ H=O(\rho^p),\quad DH,K=O(\rho^{p-1}),\quad n,\beta=O(\rho^{p+1}).
+ \label{eq:gauge}
+\end{equation}
+
+Take a further normal displacement $\chi$ solving $\Delta_q\chi=-\tr K$ with zero value at the throat and decay at infinity. In the fixed harmonic the Dirichlet operator $-\Delta_q$ has potential $\mu^2+L/r^2$ in measure $r^2\dd\rho$. Integration excludes a kernel. The regular Dirichlet solution and the decaying solution give a Green integral. The source is integrable at the throat, so $\chi=O(\rho)$, $\chi'=O(1)$ and $\chi''=O(1+\rho^{p-1})$. At infinity the convolution decays exponentially up to powers. The displacement fixes $H$ and adds $D^2\chi-\chi\Ric$ to $K$, $c\chi$ to $n$ and $\chi\,\dd N-N\,\dd\chi$ to $\beta$. The new $K$ has zero trace and divergence. It is $O(1+\rho^{p-1})$, and $n,\beta$ are $O(\rho)$ with bounded first derivatives. This gauge is needed only on the open exterior with the stated limits.
+
+Pair the evolution of $K$ with $\bar H$ and use the first equation and momentum constraint in Eq.~\eqref{eq:adm}. The pairing on the left becomes
+\begin{equation}
+                       \frac{2c}{\bar c}\int N|K|^2\,\dd V_q .
+ \label{eq:kinetic}
+\end{equation}
+The right pairing is real. Indeed the bulk derivatives of $\int N R[q]\,\dd V_q$ with respect to the covariant metric and lapse are $D^2 N-q\Delta_q N-N\,\mathrm{Ein}[q]$ and $R[q]$, both zero at the background. Their variations reduce to $\delta(D^2N-N\Ric)$ and zero because $\delta R=0$ and tracing the evolution gives $\delta\Delta_q N=0$. The polarized second variation is symmetric. On truncated slices the boundary terms have factors $NH\,DH$, $DN\,H^2$, $n\,DH$, $Dn\,H$ or $\bar\beta K$. The first two vanish as $O(\rho^{2p})$ and the others as $O(\rho^p+\rho)$. The worst weighted square integral has integrand of order $\rho^{2p-1}$.
+
+If $K=0$, a spatial gauge change generated by $\beta/c$ removes $H$ and the shift. The remaining lapse satisfies $D^2n=n\Ric$, whose $zz$ entry is $-\mu^2 n=0$. A pure gauge field in the original zero-$z$-slot gauge vanishes, since its $zz$ and then $zi$ entries force all components of the generator to vanish, including the time component. Thus the integral in Eq.~\eqref{eq:kinetic} is positive. Reality of $c/\bar c$ with $\re c>0$ contradicts $\im c\ne0$. The real value $c=1/4$ never requires the first gauge pivot.
+\end{proof}
+
+\subsection{Static data and the Euclidean form}
+
+\begin{lemma}\label{lem:static}
+For $L\ge2$ there is no nonzero static transverse traceless solution smooth at the future horizon and decaying at infinity.
+\end{lemma}
+
+\begin{proof}
+In ingoing coordinates denote the horizon values of $h_{vv},h_{vr},h_{vA},\partial_r h_{vv}$ by $A,B_0,C_A,A_1$, using a sphere index on $C$. With the unit-sphere connection $\nabla$, the $vv$ and $vA$ rows and the divergence constraint give
+\begin{equation}
+ \begin{aligned}
+ A_1+B_0/2&=-(1+2B+L/2)A,\\
+ [B+(L-2)/4]C&=\nabla A,\qquad
+ A_1+B_0/2=-A-\nabla\cdot C/4 .
+ \end{aligned}
+ \label{eq:horizon}
+\end{equation}
+The vector rough eigenvalue is $1-L$ for either parity. In $\cos\theta$ at the equator the ordinary second partial sum on that covector component adds one copy of the component to the rough Laplacian. This connection term is retained in the symbolic evaluation. The middle equation gives a nonpositive pairing of $\nabla\cdot C$ with $A$, whereas the other two give $\nabla\cdot C=4(2B+L/2)A$. Hence $A=C=0$ and $A_1=-B_0/2$.
+
+In static coordinates $h_{tr}=h_{vr}+h_{vv}/f=O(f)$ and $h_{tA}=O(f)$. For the stationary shift on the string put $\eta_i=-h_{ti}/N^2$. The momentum constraint with $\beta=-N^2\eta$, $D^2N=N\Ric$ and $\Delta_qN=0$ becomes
+\begin{equation}
+                    D_i\{N^3(\dd\eta)^{ij}\}=0 .
+\end{equation}
+The boundary pairing against $\bar\eta$ vanishes by these orders. Thus $\dd\eta=0$, and $\eta_z=0$ with nonzero Fourier momentum gives $\eta=0$. Rotate to Euclidean time of period $8\pi$. The orthonormal time and radial diagonal entries both tend to $B_0$ with difference $O(\rho^2)$. The radial-angular entries are $\rho$ times smooth functions of $\rho^2$. These are the smooth polar-plane conditions at the bolt. The resulting Euclidean tensor has eigenvalue $-B<0$ for $-\nabla^2-2\cR$.
+
+To exclude this eigenvalue write $a_0,b_0,c_0$ for the coefficients of a normalized scalar harmonic $Y$ in the time diagonal, radial diagonal and sphere trace $c_0\delta_{AB}$ of a radially parallel orthonormal frame. Let $d$ multiply the mixed radial-sphere harmonic $V=\nabla Y/\sqrt L$ and $e$ the negative normalized trace-free Hessian $T$. The dipole lacks $T$. For odd parity retain only $d,e$ with the rotated vector and its trace-free symmetrized derivative. Real components suffice by polarization.
+
+The radial derivative term in measure $\dd r$ is $r^2 f$ times the squared derivative norm with weights $(1,1,2,2,1)$. Putting $q_0=a_0^2+b_0^2+2c_0^2$, the rest of the form is
+\begin{equation}
+\begin{aligned}
+ &Lq_0+2(L-1)d^2+(L-4)e^2+f[4(b_0-c_0)^2+10d^2+2e^2]\\
+ &\quad -8\sqrt{Lf}(b_0-c_0)d+8\sqrt{(L-2)f/2}\,de\\
+ &\quad +\frac{(1-f)^2}{2f}[(a_0-b_0)^2+d^2]
+ -(1-f)[4(a_0-c_0)(b_0-c_0)+2d^2-2e^2].
+\end{aligned}
+\label{eq:angularform}
+\end{equation}
+For example, in units of $1/r$ the sphere connection adds $-2\sqrt f\,d V_A$ to the radial diagonal derivative, $\sqrt f[(b_0-c_0)\delta_{AB}Y-eT_{AB}]$ to the mixed derivative and $\sqrt f\,d(\delta_{AB}V_C+\delta_{AC}V_B)$ to the sphere block derivative with index $A$. Commuting derivatives on the unit sphere gives $\|\nabla V\|^2=L-1$, trace-free symmetrized norm squared $(L-2)/2$ and $\|\nabla T\|^2=L-4$ after angular integration. For the rotated vector the antisymmetric part replaces the trace contribution and scalar cross terms disappear. The odd matrix is a principal restriction. The last line of Eq.~\eqref{eq:angularform} comes from the time connection and sectional curvatures.
+
+For each component $u$ complete the radial square with a positive $P$. The integrand becomes $r^2 f P^2|(u/P)'|^2$ plus the potential shift $-(r^2 fP')'/P$ times $|u|^2$, up to a boundary derivative. For $L\ge6$ take $P=r^{-1}$ throughout. After completion set $x=f/(1-f)>0$, $z=L-6$ and substitute $\sqrt{Lf}\,d$ and $\sqrt{2L(L-2)}\,e$ for the two mixed and trace-free amplitudes. All five leading minors have numerator and denominator with positive nonzero coefficients in $x,z$ and nonvanishing constant terms in $z$. The exact polynomial check includes $z=0$.
+
+For $L=2$ take $P=r^{-2}$ except for the mixed component, where $P=\sqrt f\,r^{-2}$. Its boundary term still vanishes because the physical mixed component is $O(\rho)$. The first three leading minors after rescaling are
+\begin{equation}
+ \frac{8x+1}{2x(x+1)},\qquad
+ \frac{2(8x^2+7x+1)}{x(x+1)^2},\qquad
+ \frac{32(6x+1)}{(x+1)^3}.
+\end{equation}
+The full matrix annihilates $(1,1,-1,1)$, so the final Schur complement vanishes. The form is nonnegative in every nonspherical sector. This contradicts the negative eigenvalue.
+\end{proof}
+
+\subsection{Continuity at the horizon and at infinity}
+
+In ingoing coordinates divide by $e^{cv}$ and expand the full tensor system at $t=r-2$. Let $w$ count lower $v$ slots minus lower $r$ slots. The leading second derivative has coefficient $f$ and the leading first derivative has diagonal entries $2c+(1-w)/2$, since $g^{vr}=1$, $f'(2)=1/2$ and $\Gamma^\lambda_{v\nu}|_+=\diag(1/4,-1/4,0,0)$. At order $n\ge1$ the divisors are
+\begin{equation}
+                         \tfrac{1}{2} n(n+4c-w).
+ \label{eq:indicial}
+\end{equation}
+The only exception in $\re c>0$ has $w=2$, $n=1$, $c=1/4$. The horizon $vv$ equation reads
+\begin{equation}
+ (2c-1/2)A_1+(c-B-1/2-L/4)A+(c-1/4)B_0=0 .
+\end{equation}
+The coefficient of $A$ is strictly negative at the exception. Take $A_1$ as free coordinate in place of $A$ nearby. The other rows at this order are invertible, and odd parity lacks the exceptional row. Thus the ingoing space is locally holomorphic in $c$ and the mass and has dimension equal to the number of amplitudes.
+
+For compactness through $c=0$ normalize the combined norm of coefficients of orders $0,1,2$ to one. For $n\ge3$ the inverse divisors have modulus at most $6/n^2$ on $\re c\ge0$. After extracting the simple leading zero, the coefficients are analytic in a common disk on compact parameter sets. Differentiated monomials cost at most $n^2$. The remaining recurrence therefore has a majorant
+\begin{equation}
+             |a_n|\le C\sum_{j=1}^n R^{-j}|a_{n-j}|.
+\end{equation}
+Choosing $K$ with $C/(KR-1)<1$ bounds the coefficients by a common multiple of $K^n$. A flat remainder vanishes because the first-order regular singular system for $(h,t h')$ has at most polynomial backward growth. Limits of normalized data thus give nonzero smooth solutions even at resonances.
+
+At infinity the static orthonormal system tends to constant two-dimensional blocks with exponents $\pm\lambda$, $\lambda=\sqrt{B+c^2}$, $\re\lambda>0$. This branch exists locally also near $c=0$ at positive mass. Prescribe the stable projection at large $R$, integrate the stable block forward and the unstable block backward from infinity. With weight $e^{\delta(r-R)}$, $0<\delta<\inf\re\lambda$, the norm of the integral operator for the $O(1/r)$ remainder is bounded by a constant times
+\[
+ R^{-1}\big[(\re\lambda-\delta)^{-1}+(\re\lambda+\delta)^{-1}\big].
+\]
+The uniformly convergent Neumann series for sufficiently large $R$ supplies a holomorphic decaying space of half the dimension of the Cauchy data.
+
+\subsection{The large-mass end}
+
+\begin{lemma}\label{lem:large}
+For a fixed harmonic and parity, growing modes cannot have arbitrarily large mass.
+\end{lemma}
+\begin{proof}
+Suppose $\mu_j\to\infty$ admits such modes. Lemma~\ref{lem:real} and the Schwarzschild case of Theorem~\ref{th:energy} give a subsequence $c_j\to c_\infty\in[0,\caprate]$ real. Put $R=\mu_j^2(r-2)$, leave $v$ unchanged and scale the metric by $\mu_j^2$. The new equation has mass one. In $\dd v,\dd R$ and angular coframes scaled by $\mu_j$, the coefficients on fixed $R$ intervals tend to those of the flat product
+\begin{equation}
+               -\tfrac R2\,\dd v^2+2\,\dd v\,\dd R+\dd X_1^2+\dd X_2^2
+\end{equation}
+with no transverse derivatives. Indeed the lapse squared in these coordinates is $R/(2+R/\mu_j^2)$ and the sphere radius is $\mu_j(2+R/\mu_j^2)$. Intrinsic differentiation of a fixed harmonic costs $O(\mu_j^{-1})$, the logarithmic radial derivative of the radius is $O(\mu_j^{-2})$ and the scaled curvature is $O(\mu_j^{-2})$. These coefficient limits hold holomorphically on a fixed disk at zero. The same low-order normalization in $R$ and ordinary propagation give a nonzero smooth limit on compact sets.
+
+We need control beyond each such set. In a stationary static orthonormal frame put $u=\sum|h_{ab}|^2$. The spatial connection $D$ preserves this norm by time symmetry. Let $A=D\log N$ and $T=c_j/N+\mathcal B_A$, where the boost action on the two slots satisfies $\|\mathcal B_A\|\le2|A|$. The timelike Hessian contributes $-T^2+D_A$ because the normal has acceleration $A$. Pairing the equation with $h$ gives the real identity
+\begin{equation}
+ \tfrac{1}{2}(\Delta_{\rm sp}+A\cdot D)u
+ =|Dh|^2+\mu_j^2u+\re\langle h,(T^2-2\cR)h\rangle .
+ \label{eq:drift}
+\end{equation}
+At an interior nonzero maximum the drift vanishes and the Laplacian is nonpositive. Since $|DN|=1/r^2$ and static curvature is bounded,
+\begin{equation}
+ \mu_j^2\le (|c_j|+2/r^2)^2/f+2\|\cR\|\le C/f
+\end{equation}
+with $C$ independent of $j$. For $R_0>3C$ and large $j$, $\mu_j^2 f(2+R_0/\mu_j^2)>C$. Decay bounds the whole region $R\ge R_0$ by the supremum at its inner sphere on the same static slice.
+
+At fixed $R_0$ the scaled static frame is bounded relative to the normalized ingoing one. The finite harmonic dimension gives uniform angular bounds. To compare different radii at fixed advanced time, the mode factor also contributes the exponential of $c_j$ times a tortoise-coordinate difference. At each fixed $R\ge R_0$ this difference tends in modulus to $2\log(R/R_0)$, so only a power of $R$ can be lost on taking the limit.
+
+Put $V=e^{v/4}$, $U=-8R/V$. The two-metric becomes $-\dd U\,\dd V$. In this parallel coframe each component is $V^{4c_\infty-w}F(R)$, now with $w$ counting $V$ minus $U$ slots. At $V=1$ the transformation is smooth at zero. We have
+\begin{equation}
+ R F''+(1+4c_\infty-w)F'-2F=0,\qquad
+ n(n+4c_\infty-w)F_n=2F_{n-1}.
+\end{equation}
+A zero divisor forces the lower series to vanish. For a nonzero solution all sufficiently late coefficients are nonzero with common phase and successive ratios asymptotic to $2/n^2$. The entire series grows faster than every power on the positive ray, by retaining a term of arbitrary degree beyond the finite prefix. The static bound permits only powers at $V=1$, since frame conversion uses powers of $\sqrt R$. This contradicts nonzero normalization.
+\end{proof}
+
+\begin{proposition}\label{prop:exclude}
+At every positive mass, both parities of each $\ell\ge1$ are free of growing modes.
+\end{proposition}
+\begin{proof}
+Matching the two half-dimensional spaces gives local holomorphic determinants on $\re c>0$ with nonvanishing transition factors. Identical vanishing would extend throughout this connected domain and contradict Theorem~\ref{th:energy} at large real $c$. Lemma~\ref{lem:real} eliminates extraneous growing roots. The argument principle preserves total multiplicity near each isolated zero under small changes of mass. Existence of a growing mode is therefore open in positive mass.
+
+It is relatively closed as well. Along masses tending to a positive mass, reality and the ceiling give a convergent frequency subsequence. Low-order normalization, propagation and continuity of the decaying data yield a nonzero smooth limit, still transverse and traceless. Lemma~\ref{lem:static} precludes $c=0$. Connectedness and Lemma~\ref{lem:large} now force the set to be empty. This argument applies separately to each representation, so it requires no uniform cutoff in $\ell$.
+\end{proof}
+
+\section{Global optimization of the monopole}\label{sec:mono}
+
+\subsection{Reduction and the static threshold}
+
+For $L=0$ use the master equation of Brito, Cardoso and Pani \cite{bcp}, with $\dd r_*/\dd r=1/f$ and $B=\mu^2$. Write $D=2+Br^3$. The equation is
+\begin{equation}
+ H_\mu y=-c^2 y,\qquad H_\mu=-\partial_{r_*}^2+fU,\qquad
+ U=\frac{2}{r^3}+B+\frac{24(1-r)B+6r^3(r-4)B^2}{D^2}.
+ \label{eq:master}
+\end{equation}
+The bounded real potential defines a self-adjoint Schr\"odinger problem on the line. The lowest negative eigenvalue gives the largest growth, including the comparison with every overtone.
+
+For explicit boundary control, suppress the exponential and write the diagonal slots as $fH_0,H_2/f,r^2 K,r^2\sin^2\theta\,K$ and $h_{tr}=-cJ$. One reconstruction uses
+\begin{align}
+ J/2&=\left(\frac{1-r}{fr^3}+\frac{3Br}{D}\right)y+\frac{y'}{r},\notag\\
+ K/2&=\left(\frac f{r^3}-\frac{B(6r+Br^3-10)}{2rD}\right)y-\frac{fy'}{r^2},\notag\\
+ H_0&=-fJ'-2(r-1)J/r^2,\qquad H_2=H_0-2K .
+ \label{eq:reconstruct}
+\end{align}
+Here the prime denotes $\partial_r$. The determinant of $(J/2,K/2)$ against $(y,y')$ is $D/(2r^5)$. For $c>0$ the combination $-r^4(K-f h_{tr}/(cr))/D$ recovers $y$ and excludes an outgoing contribution for ingoing smooth tensor data. Substitution of Eq.~\eqref{eq:master} checks all tensor rows. At the horizon set $y=e^{cr_*}u$ with
+\begin{equation}
+             f u''+(f'+2c)u'-Uu=0,\qquad u(2)=1 .
+ \label{eq:regular}
+\end{equation}
+The horizon recursion fixes $u'(2)=U(2)/(1/2+2c)$ and cancels the apparent ingoing residues. The forward map is regular also for a bounded static left solution.
+
+A static resonance decaying at infinity gives a Euclidean diagonal eigenvector of eigenvalue $-B$. For the projection $p$ of the orthonormal diagonal onto $(1,1,-1,-1)/2$, the Euclidean form is bounded below by
+\begin{equation}
+                2\int_0^1\left(f|p_f|^2-\frac{4|p|^2}{1-f}\right)\dd f .
+\end{equation}
+Indeed, projection decreases the radial derivative norm and the orthogonal curvature terms and connection squares are nonnegative. On $p(1/3)=0$ complete the square on either side with $P=(1-f)(1-3f)$, which satisfies $(fP')'+4P/(1-f)=0$ in $f$. The interior boundary term vanishes by the imposed zero, the throat term by its factor $f$ and the outer term by decay. Nonnegativity on this codimension-one subspace and orthogonality exclude two distinct negative static eigenvalues.
+
+A first zero of the bounded static left solution gives a negative compact test. Truncate at the zero, cut off over a long interval on the left at arbitrarily small cost and vary at the zero against the nonzero endpoint derivative. Conversely a positive solution with positive exit slope on a positive tail stays positive and factors the form into a square. Both alternatives are open. A positive left solution decreasing throughout such a tail would decay, giving the missing transition. For large mass the potential is nonnegative, since the negative corrections on $[2,4]$ are uniformly bounded and for $r\ge4$ the negative correction is at worst $-3/r^2$. The two static shots in Table~\ref{tab:shoot} bracket the transition. A negative test at the transition would persist above it. This proves stability at and above the unique threshold, which lies below $0.44$.
+
+\subsection{Mass cover and the central comparison}
+
+Denote the full finite decimals in \filename{spherical.inc} by $m_{\rm t}$ for the static trial mass and $m_0,g_0$ for the central mass and growth. They begin with $0.43808020101692008255\ldots$ and the respective prefixes in Eq.~\eqref{eq:schw}. Retaining their full lengths is essential for interpreting the radii. Set $\delta=10^{-55}$, $\epsilon=10^{-112}$ and $c_\pm=g_0\pm\epsilon$.
+
+\begin{table}[tb]
+\caption{\label{tab:shoot}The six point integrations of Eq.~\eqref{eq:regular}. Each sign holds both for $u$ and for the rescaled slope $fu'+cu$ at the exit radius. The positive shots include a positivity test over the path.}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Mass & Growth parameter & Exit radius & Sign\\
+\midrule
+$m_{\rm t}-\delta$ & $0$ & $180$ & $-$\\
+$m_{\rm t}+\delta$ & $0$ & $180$ & $+$\\
+$m_0$ & $c_-$ & $790$ & $-$\\
+$m_0$ & $c_+$ & $790$ & $+$\\
+$m_0-\delta$ & $c_-$ & $790$ & $+$\\
+$m_0+\delta$ & $c_-$ & $790$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The point solver and mass sweep clear Eq.~\eqref{eq:regular} by $r^3D^2$. On each scaled radial step write the resulting equation as $P u''+Q u'+W u=0$ in the unit step variable. If $\nu=1$ on the first step and $0$ thereafter, the coefficient of order $n-2+\nu$ gives
+\begin{equation}
+ [n(n-1)P_\nu+\nu n Q_0]u_n
+ =-\sum_{j=1}^n[(n-j)(n-j-1)P_{j+\nu}+(n-j)Q_{j+\nu-1}+W_{j+\nu-2}]u_{n-j}.
+\end{equation}
+Missing indices mean zero. Degree nine permits lag eleven on ordinary steps. Beyond the truncation order $N$, bounding the lag coefficients relative to the pivot and summing with weights $3^j$ for points or $2^j$ for the sweep gives a sum below one. Induction bounds $|u_{N+j}|$ by $E\,2^{-j}$ or better, with $E$ the weighted last block. Thus the omitted value and derivative at the step end cost at most $E$ and $(N+2)E$. The sweep evolves degree-four mass Taylor polynomials on a unit disk with an absolute coefficient sum for discarded terms. The tail allowance covers both the retained coefficient balls and this sum.
+
+For $0<\mu\le0.001$ the Bernstein test for $fU+(0.045)^2$ covers $[2,40]$. For $r\ge4$ the inequality $24z/(2+z)^2\le3$ with $z=Br^3$ gives $U\ge-3/r^2$, so $(0.045)^2>3/40^2$ controls the tail. On $[0.001,0.44]$ outside $|\mu-m_0|<10^{-4}$, the two subdivisions close with $57$ and $42$ terminal intervals. At $c_-$ each proves positivity to $40$ and $\partial_{r_*}y+k y>0$ there with $k=0$ or $0.12$. The bounds just given or $U\ge B-24/(Br^5)$ imply $fU+c_-^2\ge k^2$ thereafter. Comparison with $e^{-kr_*}$ preserves positivity. The positive solution factors the shifted quadratic form, excluding a greater height on these intervals.
+
+At $r=40$ let $k$ now denote minus the logarithmic $r_*$ derivative of the right decaying solution. On the complex mass disk of radius $0.009$ about $m_0$ the backward Riccati integral preserves $|k-0.18|\le0.05$. Indeed, writing $k=0.18+z$ gives a backward kernel of rate $0.36$ with forcing $fU+c^2-(0.18)^2-z^2$. The solver verifies $\sup|fU+c^2-(0.18)^2|+(0.05)^2<0.018$ for $r\ge40$. The contraction factor is at most $0.10/0.36$.
+
+Define the real mismatch at the match by
+\begin{equation}
+                         F(\mu,c)=fu'+cu+ku .
+\end{equation}
+For $|c-g_0|\le10^{-48}$ use left mass radius $\rho=0.0002$ and restrict to its inner half. The omitted coefficients in the first two normalized derivatives cost at most ten times their absolute sum since $\binom in 2^{n-i}\le10$ for $i\ge5$, $n\le2$. Cauchy's estimate bounds the right derivative coefficients of orders $n=1,2$ by $0.05[\rho/(0.009-\rho)]^n$ in the scaled variable. Combining them in the product $ku$ gives a strictly positive quadratic Taylor coefficient for $F$ throughout the window. This test needs only the indicated center sign of $u$ at the match. The unused path-positivity flag on the larger disk can be zero.
+
+\begin{proof}[Proof of Theorem~\ref{th:sphere}]
+At $m_0$ the two dynamic shots bound the ground-state height between $c_-$ and $c_+$. At $c_-$ the three mismatches at $m_0-\delta,m_0,m_0+\delta$ have signs $+,-,+$, respectively. These signs follow by constancy of the Wronskian against the positive right decaying solution on the tail. Strict convexity permits only two zeros at this level. The ground-state height, extended by zero when the negative spectrum is empty, is continuous by the variational principle and continuity of the potential in uniform norm locally in positive mass. With the exterior exclusions this confines every maximizer to $|\mu-m_0|<\delta$.
+
+A Bernstein bound gives $|\partial_\mu(fU)|<50$ on $0.17\le\mu\le0.18$ throughout the exterior. The variational change in the squared height is therefore at most $50\delta$. Dividing by the sum of the two heights and using the point shots yields
+\begin{equation}
+              |\gamma_*(0)-g_0|<2\cdot10^{-52},\qquad
+              |\mu_*(0)-m_0|<10^{-55}.
+ \label{eq:radii}
+\end{equation}
+For the last printed digit in Eq.~\eqref{eq:schw}, the lower shot gives $\gamma_*(0)>c_-$. The sum of the heights exceeds $2(0.045)$, so $\gamma_*(0)-g_0<\epsilon+50\delta/[2(0.045)]<6\cdot10^{-53}$. The maximal height lies within the convexity range. Two maximizing masses would give zero mismatch at both ends and strictly negative mismatch in between at that height. A left zero would produce a negative shifted test by truncation and variation. Otherwise glue the positive left solution to the decaying right one with matching values at $40$. The shifted form is the common positive value times the left derivative minus the right derivative, hence a positive multiple of $F$. Either case contradicts maximality. This proves uniqueness. Proposition~\ref{prop:exclude} completes the comparison over angular degrees.
+\end{proof}
+
+\section{A regular matching problem for the rotating branch}\label{sec:charts}
+
+We next follow the spherical optimizer. Two apparent singularities of a scalar radial equation can lie outside the horizon. We retain a component of the intermediate vector on each side of the match. The resulting two lines of Cauchy data can be compared even when a scalar amplitude vanishes.
+
+\subsection{Separation and tensor recovery}
+
+We use the conventions of Dias and Santos \cite{ds} and Gray, Skoup\'y and Witzany \cite{gsw}. Write $g=-i\omega$, $H=i\beta$ for the scalar separation parameter, $e$ for the second parameter, $am-a^2\omega=iQ$ and $T=gr^2-Q$. Put $B=\mu^2$ and
+\begin{equation}
+ p_\pm=1\pm Hr,\qquad d_\pm=p_\pm^2+e,\qquad
+ V_\pm=\frac{p_\pm(\pm F'+TF/\Delta)-HF}{d_\pm}.
+\end{equation}
+The spectral equation and separation dictionary read
+\begin{align}
+ \cF&=H[g(e+1)(e-2)+QH^2(e+2)-H(e+1)+a^2H^3]-2Be(e+1)=0,\notag\\
+ \Lambda&=2+6g/H-(1-3e)B/H^2,\qquad
+ \lambda_{\rm DS}=-2/H+4g/B,\qquad \nu=-\Lambda+a^2g^2+2gQ .
+ \label{eq:dictionary}
+\end{align}
+In this substitution the quintic of Ref.~\cite{ds} becomes $-48B^2\cF/H^5$. For the radial residuals
+\begin{align}
+ \mathcal N&=(\Delta F')'-(T^2/\Delta+Br^2+\Lambda)F-2H\Delta(V_++V_-),\notag\\
+ \mathcal M&=[\Delta(V_--V_+)]'+T(V_++V_-)-2(B-2gH)F/H^2,
+\end{align}
+direct differentiation gives $d_+d_-\mathcal M+2(p_+p_-+e)\mathcal N=4\cF F/H^2$. The angular equation uses the continued variable $-ia\cos\theta$ in place of $r$ with the background mass term removed from $\Delta$. We use $\mathcal N=0$ and its angular counterpart only on the indicated chart.
+
+Here is the algebraic verification of tensor recovery. Rescale lengths by $H\ne0$, writing $x=Hr$, $y=-iHa\cos\theta$, $j=H^2a^2$, $G=g/H$, $\widetilde Q=HQ$, $\widetilde M=HM$ in the generic identity. In Carter coordinates the principal legs for $u=x,y$ are
+\begin{equation}
+ E_{u,\pm}=\frac{u^2\partial_\tau+\partial_\psi}{D_u}\pm\partial_u,\qquad
+ D_x=x^2-2\widetilde M x+j,\qquad D_y=y^2+j.
+\end{equation}
+The two nonzero metric pairs are $-2(x^2-y^2)/D_x$ and $2(x^2-y^2)/D_y$. With the Killing factor implicit, the first term of each leg acts on separated amplitudes by $(Gu^2-\widetilde Q)/D_u$. For $p_A=1\pm u$ and scalar $\Phi=F S$ including the mode factor, the construction is
+\begin{equation}
+ V_A=\frac{p_A E_A\Phi-\Phi}{p_A^2+e},\qquad
+ h_{AB}=\frac{2(\nabla_A V_B+\nabla_B V_A)}{p_A+p_B}.
+ \label{eq:vector}
+\end{equation}
+
+The exact calculation eliminates $B/H^2$ using Eq.~\eqref{eq:dictionary} on $e(e+1)\ne0$. It works over the rational function field in $(x,y,\widetilde M,j,G,\widetilde Q,e)$. The mixed commutators vanish, and the same-coordinate bracket is twice the derivative of the common Killing part. The Koszul connection is checked for metric compatibility and zero torsion. Each differentiation reduces second derivatives using the scalar equations, leaving coefficients of $FS,F'S,FS',F'S'$. For each of these four products the trace, all four divergences and all ten independent entries of
+\begin{equation}
+             \nabla^k(\nabla_i h_{jk}+\nabla_j h_{ik}-\nabla_k h_{ij})+(B/H^2)h_{ij}
+\end{equation}
+have zero polynomial numerators. The first term is twice the linearized Ricci tensor for a trace-free field. Commuting derivatives recovers Eq.~\eqref{eq:fp} in scaled units. Four independent coordinate tests on rational data also check the explicit Riemann coupling on each Cauchy product. This local calculation requires separate regularity and nonvanishing arguments.
+
+\subsection{Three compact intervals}
+
+From now on $m=0$, $g=\gamma>0$, $H>0$, $e<-1$ and $j=sH^2$. The spectral equation eliminates the field mass by
+\begin{equation}
+ U=\mu^2/H^2=\frac{G(e+1)(e-2)-jG(e+2)-(e+1)+j}{2(e+1)e},
+ \qquad \Lambda=2+6G-(1-3e)U .
+ \label{eq:mass}
+\end{equation}
+For $t=1-\cos\theta$, $w=1-t$, $z=t(2-t)$, $X=-jw^2$ and $C=(1+X+e)^2-4X$, the angular logarithmic derivative $Y=S_t/S$ satisfies
+\begin{equation}
+\begin{aligned}
+ zC Y'={}&[-G^2jz+Ujw^2-\Lambda]C-4jz[G(1-X+e)-(1+X+e)]\\
+         &+[4jzw(e-1+X)-2wC]Y-zC Y^2 .
+\end{aligned}
+\label{eq:ang}
+\end{equation}
+Here $C>0$. Use the bounded solution at zero. Its value $A=Y(1)$ is the angular residual. At a zero, even reflection provides the regular solution at the other pole.
+
+For the radial equations set $p=1+x$, $q=1-x$, $d=p^2+e$, $c=q^2+e$, $D=x^2-2Hx+j$, $T=G(x^2+j)$. The letter $c$ now denotes a denominator. With $Z=D[p(F_x+TF/D)-F]/d$, the scalar equation is equivalent off its divisors to
+\begin{equation}
+ \frac{\dd}{\dd x}\binom{F}{Z}=
+ \begin{pmatrix}
+ 1/p-T/D & d/(pD)\\
+ U(x-1)+B_1/c & -2q/c+T/D
+ \end{pmatrix}\binom{F}{Z} ,
+ \label{eq:system}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+ (1+e)B_1={}&2H(1+e)-(1+e)x+jx-2j\\
+ &+G[e^2(x+2)-ejx-ex+4e-2jx+2j-2x+2].
+\end{aligned}
+\end{equation}
+There is no division by $d$ in Eq.~\eqref{eq:system}. On the left set $x=L+(R-L)t$ and use $u=F/Z$ from $x_+=H(1+b)$ to $R$. On the right reflect the radial coordinate, setting $x=-R/t$ and replacing $H$ by $-H$ in $D,B_1$ while keeping $G,U,j$ fixed. The second component now uses the opposite radial leg. Use $v=F/(tZ)$ from $t=0$ to $1$. At the common radius the determinant of the two Cauchy lines vanishes precisely when
+\begin{equation}
+               B_r=dqv+cpu+(2D-2Tpq)uv=0 ,
+ \label{eq:match}
+\end{equation}
+with coefficients evaluated in the positive chart at $R$. This condition needs no division by $F$.
+
+The interval tests verify $0<L<x_+<R$, $R>1$, $D(R)>0$, $d(R)>0$, $c(L),c(R)<0$ and $U>0$. Convexity keeps $c$ negative on the left. On the reflected right the analogous denominator is positive and the linear factor is negative. At the left end the bounded ratio equals $d/(2Tp)$. The leading logarithmic derivative of $Z$ is $T/D$, selecting the ingoing power. The bounded right ratio at zero is the negative root of
+\begin{equation}
+             -1/R-2Gv+RUv^2=0,\qquad v=-\frac{1}{R(G+\sqrt{G^2+U})}.
+\end{equation}
+The logarithmic derivative of $Z$ in the physical increasing variable $Hr$ tends to $-\sqrt{U+G^2}$. These two choices give the required physical ends.
+
+\subsection{Regularity at the exceptional frequencies}\label{sec:cross}
+
+The regular variable $Z$ supplies the vector on the potentially singular radial leg. The reflected system does the same at the other apparent pole. At the horizon remove $\exp\int T/D\,\dd x$ from $F,Z$, denoting the residuals by hats. The equations become
+\begin{equation}
+ D\widehat F'=(D/p-2T)\widehat F+(d/p)\widehat Z,\qquad
+ \widehat Z'=[U(x-1)+B_1/c]\widehat F-2q\widehat Z/c .
+ \label{eq:hats}
+\end{equation}
+The second equation is ordinary there. In the smooth ingoing frame with radial legs $DE_{x,+},E_{x,-}$, the radial components of the vector, apart from the angular factor, are $\widehat Z$ and $(-q\widehat F'-\widehat F)/c$. In particular the derivative of the exponential cancels the singular term on the second leg.
+
+Two possible exceptions in the curvature reconstruction of Ref.~\cite{ds}, Eq.~(S45), occur on this branch. At $\gamma=n_0\kappa_+$ for $n_0=1,2$ the order-$n$ divisor of the first equation in Eq.~\eqref{eq:hats} is
+\begin{equation}
+           nD'(x_+)+2T(x_+)=2Hb(n+n_0)>0\qquad(n\ge0).
+\end{equation}
+Thus the direct reconstruction remains regular. The enclosures from Sec.~\ref{sec:cert} give the respective brackets in $s$
+\begin{equation}
+ [0.972363075,0.972363152],\qquad [0.993717911,0.993717928].
+ \label{eq:cross}
+\end{equation}
+At each pair of endpoints evaluate the growth polynomial allowing $10^{-10}$ error and test $4g^2-(1-s)(n_0-2g)^2$ by rational arithmetic. The signs go from negative to positive. Each crossing is unique since the height increases and the surface gravity decreases.
+
+The remaining divisions in Eq.~\eqref{eq:vector} are removable on the branch. On an affine leg $E_Ap_A=1$ gives $(E_AV_A)/p_A=(E_A^2\Phi-2V_A)/(p_A^2+e)$ at a possible diagonal division. In the mixed formula of Ref.~\cite{gsw}, Appendix~A, clearing the quadratic factors gives a numerator vanishing identically at $p_B=-p_A$. On the real section the relevant zero is at $Hr=2$ on the equator, where the radial denominator is $1+e\ne0$. At an axis the solution is analytic in $1\mp\cos\theta$, the angular projectors combine into a smooth two-plane action and the angular denominators never vanish. Exponential decay survives the rational differentiations. Finally the twisted divergence recovers the intermediate vector for positive mass and Eq.~(17) of Ref.~\cite{gsw} recovers the scalar. A zero tensor would contradict the choice of nonzero Cauchy data.
+
+\section{Certification through the double-horizon limit}\label{sec:cert}
+
+\subsection{Comparison at a moving singular end}
+
+All three ratio equations have the form $P Y'=f+lY+c_2Y^2$ on compact intervals, with $P>0$ in the physical interior and $P=0$ at the starting end. In the left chart this end moves inside the computational interval. Its zero becomes double at $s=1$. We bound the solution by its differential defect in a fixed spatial coordinate, avoiding division by the surface gravity.
+
+\begin{lemma}\label{lem:wall}
+Let $y$ be a polynomial trial, $r=f+(l+c_2y)y-Py'$, $l_0=l+2c_2y$ and $w>0$ a smooth weight. Put $W=\max w$, $C=\|c_2\|_\infty$ and
+\begin{equation}
+ m_j=\inf\{Pw'+(jP'-l_0)w\}\qquad (j=0,1,2).
+\end{equation}
+If $E_0>0$ satisfies
+\begin{equation}
+ E_0(m_0-CWE_0)>W\|r\|_\infty,\qquad m_0>2CWE_0 ,
+ \label{eq:walls}
+\end{equation}
+there is a unique bounded solution between $y\pm E_0w/W$ at a simple or double starting zero. In particular its absolute error is at most $E_0$.
+\end{lemma}
+\begin{proof}
+The first inequality makes the vector field point strictly inward on both walls. At the start the algebraic equation has a root between them, with negative linearization throughout the enclosure. Start just inside the physical interval and pass to a limit on compact interior intervals. For two bounded solutions the absolute difference divided by $w$ contracts with exponent at most
+\begin{equation}
+                 -\int\frac{m_0-2CWE_0}{Pw}\,\dd t .
+\end{equation}
+The integral diverges from either type of starting zero, proving uniqueness. At a simple zero the selected branch is analytic by regular singular recursion, with divisors $nP'-l-2c_2Y>0$. At a double zero the negative algebraic linearization determines successive coefficients to every finite order. A residual of order $N+1$ gives an error of the same order by comparison against a large multiple of that power close to the start. Taking extra orders offsets the loss of at most two powers per spatial derivative in the equation.
+\end{proof}
+
+We use $w=1+t,(1+t)^3,1$ in angular, left and right order. The left estimates cover even the unused portion $L\le x<x_+$. At each fixed subextremal parameter the simple-end analytic solution extends locally across its own start. Differentiating at fixed $x$ gives bounded derivatives there, initially without a uniform bound. For $E=Y-y$ and Taylor coefficients with factorial divisors, the exact error equation for a parameter multi-index $\eta$ is
+\begin{equation}
+ P_0 E'_\eta=(r+l_0E+c_2E^2)_\eta-
+              \sum_{0<\xi\le\eta}P_\xi E'_{\eta-\xi}.
+ \label{eq:var}
+\end{equation}
+Here $P_0$ denotes the constant parameter coefficient. The final sum accounts for motion of the singular end.
+
+For a linear source bounded by $F$, the same comparison with $j$ spatial derivatives gives the absolute bound $WF/(m_j-2CWE_0)$ when the denominator is positive. We detail the order of application because the second parameter derivatives need spatial derivatives of the first ones. First bound $E'$ and $E''$ using the respective sources
+\begin{align}
+ &r'+l_0'E+c_2'E^2,\notag\\
+ &r''+l_0''E+c_2''E^2+(2l_0'+4c_2'E-P'')E'+2c_2(E')^2 .
+\end{align}
+For a first parameter coefficient put $F_i=r_i+(l_0)_i E+(c_2)_i E^2-P_i E'$. The source for $E_i'$ is $F_i'+(l_0'+2c_2'E+2c_2E')E_i$. Finally move $(l_0+2c_2E)E_{ij}$ to the linear part of Eq.~\eqref{eq:var} and bound the remaining second coefficients, including $-P_{ij}E'$ and every ordered $-P_iE_j'$. The program uses absolute coefficient sums and increases the divided estimates by one percent.
+
+On any compact interior interval the equation bounds the derivatives of the uniformly bounded coefficients. Subsequence limits as $s\uparrow1$ solve the triangular limiting system. The divergent contraction integral gives uniqueness at each successive order. Applying compactness with $(H,e,g)$ varying on compact neighborhoods gives local uniform convergence at the match. Integration along short parameter segments identifies the limits with derivatives there. Only one-sided convergence of the matching data is used. Analytic continuation in spin across the degenerate horizon is unnecessary.
+
+\subsection{The critical equations and interval inclusion}
+
+Use $A$ for the angular residual and $B$ for $B_r$ in Eq.~\eqref{eq:match}. Each spin interval has a polynomial predictor for $(H,e,g)$ in $\sigma=(s-s_0)/\rho$, $|\sigma|\le1$. In transverse coordinates $(\delta_1,\delta_2,\delta_3)$ add
+\begin{equation}
+                 (\delta_1+k\delta_2,\delta_2,\delta_3)
+\end{equation}
+to the predicted triple. The tilt $k$ approximately removes angular variation in the second direction at the midpoint. The fourth coordinate varies $s$ independently of the predictor. Keep $L,R,k$ fixed in each interval test. Subscripts now denote partial derivatives in these coordinates.
+
+With $\mathcal D=A_1B_3-A_3B_1$ solve the three equations
+\begin{equation}
+             A=B=A_1B_2-A_2B_1=0 .
+ \label{eq:critical}
+\end{equation}
+The checks include $A_1\ne0$ and $\mathcal D\ne0$. At a root the first two equations define the dispersion surface locally in $(e,s)$, and the last sets $g_e=0$. Put $Z=-(A_2/A_1)\partial_1+\partial_2$ with coefficients frozen at that root. Implicit differentiation gives
+\begin{equation}
+ \frac{\dd\gamma_*}{\dd s}=\frac{B_1 A_4-A_1 B_4}{\mathcal D},\qquad
+ g_{ee}=\frac{B_1 Z^2 A-A_1 Z^2 B}{\mathcal D},\qquad
+ 2\mu\mu_e=Z(H^2 U) .
+ \label{eq:signs}
+\end{equation}
+The checks give positive slope, $g_{ee}\le-0.000391$ and $\mu_e\ne0$. Thus the second mass derivative at the stationary point is $g_{ee}/\mu_e^2<0$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/continuation.pdf}
+\caption{\label{fig:spin}The filled point is the global Schwarzschild maximum. The navy curve follows the growth predictors for the continued strict local mass maxima. The open point marks the limiting root. At right, the burgundy and navy steps give the lower and upper bounds on the derivative with respect to squared spin over each closed interval. The positive lower bounds certify monotonicity independently of the plotted curve.}
+\end{figure}
+
+For reproducibility we describe the interval operations. A Chebyshev polynomial in $2t-1$ is stored by its symmetric Laurent coefficients, so $y=a_0+2\sum_{j>0}a_j T_j(2t-1)$. Products include reflected negative indices. An approximate linear solve constructs a trial, and the full differential defect of that trial enters Eq.~\eqref{eq:walls}. To lower-bound each damping function evaluate the cosine polynomial through degree $64$ on a uniform angular grid of spacing $h$. Subtract $h^2/8$ times the absolute second-derivative sum and the entire discarded tail. Interval coefficients include variation across the parameter range.
+
+The spin polynomial arithmetic retains powers through degree eleven with an interval coefficient of $\sigma^{12}$ enclosing the remainder. Multiplication bounds each excess power on $[-1,1]$. Division cancels the first twelve coefficients before dividing the remaining residual by the denominator range. Each coefficient contains the Taylor algebra through total degree two in the four parameters. For transverse radii
+\begin{equation}
+              (4\cdot10^{-10},10^{-8},10^{-10})
+ \label{eq:width}
+\end{equation}
+a further directional derivative on the box bounds variation of the second defect coefficients of the quadratic trial. The mean value theorem then bounds the first and zeroth orders, including spatial derivatives. Corresponding variations are subtracted from the damping margins. Forming the determinant residual before taking the range in $\sigma$ retains its cancellations.
+
+For fixed $s$ let $\mathcal H$ denote the vector in Eq.~\eqref{eq:critical} and $J$ the interval enclosure of its Jacobian in the transverse box. The interval solve encloses $-J^{-1}\mathcal H(0)$ strictly in the inner half of that box and verifies nonsingularity for every enclosed matrix. For each displacement $v$, the mean Jacobian along $[0,v]$ belongs to $J$. Its inverse applied to $-\mathcal H(0)$ defines a continuous self-map of the box. A fixed point is a root, and the mean Jacobian between any two roots proves uniqueness.
+
+\subsection{Joins and identification of the endpoints}
+
+The $131$ closed slabs in \filename{tube.inc} tile $[0,1]$ in $s$. At each of the $130$ joins the preceding inner half lies inside the following full box. Indeed the center offsets in $e$ and $g$ are below $4\cdot10^{-9}$ and $4\cdot10^{-11}$. In the tilted first coordinate the offset including the change of tilt on the old inner half is below $1.9\cdot10^{-10}$. Adding the corresponding half-widths gives strict containment in Eq.~\eqref{eq:width}. Midpoint tilts depend on arithmetic precision. The joins and both anchors are repeated at the same $96$-bit precision as the slabs in addition to the $120$-bit comparison. Changing the matching radius multiplies the local determinant by a smooth nonvanishing factor. At a zero the critical equation is invariant under that change.
+
+\begin{proof}[Proof of Theorem~\ref{th:spin}]
+At $s=0$ take
+\begin{equation}
+        H=\frac{\mu^2}{2g},\qquad e=\frac{\mu^2-2H^2-6gH}{3\mu^2}.
+\end{equation}
+Then $\Lambda=0$ and the even angular solution is constant. The monopole polarization is unique \cite{gsw}. Recovery of the scalar makes the map between the two-dimensional scalar and monopole Cauchy spaces injective and hence an isomorphism. The ingoing and outgoing powers differ by nonintegral $4g$ at this anchor. Rational differentiation cannot exchange them, nor exchange exponential signs at infinity. Thus the optimizer of Theorem~\ref{th:sphere} satisfies both residuals and the stationary equation. Its enclosures in Eq.~\eqref{eq:radii} put it in the first uniqueness box.
+
+Each inclusion continues this root locally. Containment at the joins identifies adjacent roots, and the two crossings in Sec.~\ref{sec:cross} preserve the ingoing reconstruction. Taking the extrema of the interval slope bounds gives Eq.~\eqref{eq:slope}. The chain rule gives $\dd\gamma_*/\dd a=2a\,\dd\gamma_*/\dd s$. Equation~\eqref{eq:signs} establishes strict local maximality in mass throughout.
+
+The last slab reaches $s=1$. At this endpoint a separate $265$-bit solve uses polynomial lengths $95,675,240$ in angular, left and right order. In a box of radius $10^{-40}$ all three interval corrections are smaller than $10^{-43}$. The root lies in the final uniqueness box. The bounded-solution convergence of Lemma~\ref{lem:wall} and its variational estimates identify it with the one-sided limit. Evaluating $g$ and $H\sqrt U$ there gives Eq.~\eqref{eq:limit}.
+\end{proof}
+
+\section{Verification and remaining scope}\label{sec:scope}
+
+The global energy estimate and the continued peak answer different parts of the growth problem. Figure~\ref{fig:ceiling} shows that changing a single constant in the current has little room to lower the ceiling. Figure~\ref{fig:spin} shows where the lower bound comes from. A sharp rotating answer would require control of competing mass extrema and other polarizations. Even a uniform ceiling below $0.15$ remains open.
+
+Running \filename{python3 -B verify.py} checks the file inventory, the numerical records and rational tests. Adding \filename{-{}-full} regenerates the Bernstein input, the exact tensor and spectral algebra, the native interval calculations in two builds, and the joins at slab precision. The $34$ numerical parts are compared individually. The software checks the algebra and interval bounds. The gauge, compactness, continuation and limiting arguments rely on the proofs above.
+
+\begingroup
+\disclosurespacing
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\endgroup
+
+\begin{thebibliography}{11}
+% The references are inline. No additional BibTeX list is needed.
+\makeatletter\let\auto@bib@innerbib\@empty\makeatother
+\bibitem{gl} R. Gregory and R. Laflamme, Black strings and $p$-branes are unstable, \href{https://doi.org/10.1103/PhysRevLett.70.2837}{Phys. Rev. Lett. \textbf{70}, 2837 (1993)}.
+\bibitem{bf} E. Babichev and A. Fabbri, Instability of black holes in massive gravity, \href{https://arxiv.org/abs/1304.5992}{Class. Quantum Grav. \textbf{30}, 152001 (2013)}.
+\bibitem{bcp} R. Brito, V. Cardoso and P. Pani, Massive spin-2 fields on black hole spacetimes. Instability of the Schwarzschild and Kerr solutions and bounds on the graviton mass, \href{https://arxiv.org/abs/1304.6725}{Phys. Rev. D \textbf{88}, 023514 (2013)}.
+\bibitem{bb} E. Babichev and R. Brito, Black holes in massive gravity, \href{https://arxiv.org/abs/1503.07529}{Class. Quantum Grav. \textbf{32}, 154001 (2015)}.
+\bibitem{kudoh} H. Kudoh, Origin of black string instability, \href{https://arxiv.org/abs/hep-th/0602001}{Phys. Rev. D \textbf{73}, 104034 (2006)}.
+\bibitem{coll} S. C. Collingbourne, The Gregory--Laflamme instability of the Schwarzschild black string exterior, \href{https://arxiv.org/abs/2007.08441}{arXiv:2007.08441} (2020).
+\bibitem{hw} S. Hollands and R. M. Wald, Stability of black holes and black branes, \href{https://arxiv.org/abs/1201.0463}{Commun. Math. Phys. \textbf{321}, 629 (2013)}.
+\bibitem{gpy} D. J. Gross, M. J. Perry and L. G. Yaffe, Instability of flat space at finite temperature, \href{https://doi.org/10.1103/PhysRevD.25.330}{Phys. Rev. D \textbf{25}, 330 (1982)}.
+\bibitem{dlps} O. J. C. Dias, G. Lingetti, P. Pani and J. E. Santos, Black hole superradiant instability for massive spin-2 fields, \href{https://arxiv.org/abs/2304.01265}{Phys. Rev. D \textbf{108}, L041502 (2023)}.
+\bibitem{ds} O. J. C. Dias and J. E. Santos, Separation of variables for massive spin-2 fields on the Kerr black hole, \href{https://arxiv.org/abs/2610.40780v1}{arXiv:2610.40780v1} (2026).
+\bibitem{gsw} F. Gray, V. Skoup\'y and V. Witzany, Direct separation of spin-2 fields in Kerr-NUT-(A)dS spacetimes, \href{https://arxiv.org/abs/2612.02213}{arXiv:2612.02213} (2026).
+\end{thebibliography}
+\end{document}

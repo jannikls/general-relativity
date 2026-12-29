@@ -1,0 +1,55 @@
+\section{The slow quadrupole and threshold tuning}\label{sec:matching}
+
+The spectral strip proved above ends before the location of a known damped pair. For this section only we use the local polar enclosure of Ref.~\cite{pair}, in the same mean length units as Eq.~\eqref{eq:spheredisk}. For a fixed real quadrupole harmonic choose the representative with positive imaginary part. Allowing for decimal display, the inputs are
+\begin{align}
+ |\Re\lambda_2+0.01738770603643023870699218418|&<3.72\cdot10^{-24},
+ \nonumber\\
+ |\Im\lambda_2-0.53740225446868554184575001600|&<3.72\cdot10^{-24}.
+ \label{eq:pairdisk}
+\end{align}
+Indeed the local disk has radius less than $3.71\cdot10^{-24}$ about the unrounded quotient in that reference. In similarity units $-0.004768<\rho\Re\lambda_2<-0.004767$. Theorem~\ref{th:low} does not imply the existence or the ordering of this pair. Only its specified enclosure is used below.
+
+\begin{corollary}[Conditional envelope comparison]\label{cor:envelope}
+Fix the entrance phase, a side of the threshold and a choice of Floquet coordinates for the spherical growing mode and this conjugate pair. Write $\varepsilon=|p-p_\star|$ for the tuning parameter distance and $T=\rho(\tau-\tau_{\rm in})$ for elapsed mean length time. At $T=0$ assume coefficients $C\varepsilon+o(\varepsilon)$ and $B+o(1)$ for the growing and positive-frequency coordinates, respectively, with $CB\ne0$. Let the growing coordinate reach a fixed small modulus $A_{\rm exit}>0$. At this time the real quadrupole coordinate satisfies
+\begin{align}
+ A_2&=C_2\varepsilon^\alpha\cos(\omega\log\varepsilon+\varphi)+o(\varepsilon^\alpha),
+ \label{eq:cosine}\\
+ \alpha&=-\Re\lambda_2/\lambda_0,\qquad
+ \omega=|\Im\lambda_2|/\lambda_0,\nonumber
+\end{align}
+where $C_2>0$ and $\varphi$ are independent of $\varepsilon$. For fifteen additional decades of tuning the asymptotic envelope ratio is $10^{-15\alpha}\simeq0.798849955$.
+\end{corollary}
+
+\begin{proof}
+Solving the growing-coordinate modulus equation gives
+\[
+ T=-\frac{\log\varepsilon}{\lambda_0}
+    +\frac{\log(A_{\rm exit}/|C|)}{\lambda_0}+o(1).
+\]
+Take the real part of $(B+o(1))e^{\lambda_2T}$, absorbing the constant time shift and the choice of real-coordinate normalization in $C_2,\varphi$. This gives Eq.~\eqref{eq:cosine}. For each ratio the extremes are bounded by division of opposite endpoints of positive intervals in Eqs.~\eqref{eq:spheredisk} and \eqref{eq:pairdisk}. Interval evaluation then gives
+\begin{equation}
+ 0.006502<\alpha<0.006503,\qquad 0.20096<\omega<0.20098,\qquad
+ 0.798<10^{-15\alpha}<0.800 .
+\end{equation}
+Keeping the full input precision gives $\alpha\simeq0.006502319$ and $\omega\simeq0.200967332$. The ratio of leading envelopes at $10^{-15}\varepsilon$ and $\varepsilon$ follows by cancellation of $C_2$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/tuning.pdf}
+\caption{\label{fig:tuning}Linear matching with the initial phase chosen at a maximum of the cosine. For $D$ additional tuning decades the dashed curves are $\pm10^{-\alpha D}$. The solid curve includes $\cos(\omega D\log 10)$. The right endpoint shows the envelope ratio, independent of the chosen phase.}
+\end{figure}
+
+The phase changes by $15\omega\log 10\simeq6.94$ radians while the envelope falls by about $20.1\%$ (Fig.~\ref{fig:tuning}). An individual real sample can increase. A spacetime observable can also contain a periodic factor evaluated at the moving exit phase. Even a nonvanishing entrance coefficient would be insufficient without a limit, since $e^{i\log\varepsilon}$ would shift the logarithmic frequency. This calculation concerns a prescribed linear superposition and requires no spectral projection on the full evolution space.
+
+The precision discussion on p.~4 of the preprint of Choptuik \emph{et al.}~\cite{CHLP} motivates the comparison over fifteen decades. A precision limit on an initial parameter does not specify the duration of a linear regime. The calculation illustrates how difficult it can be to resolve weak damping. It gives no explanation for the reported bifurcations and no nonlinear universality statement.
+
+\section{Verification and scope of the computation}\label{sec:repro}
+
+The estimates use the exact geometric equations and three kinds of numerical witnesses. The knot matrices propose currents. The signed endpoint matrices propose a finite evolution. The polar weights and local inverses propose a right inverse. A proposed witness is accepted only after the indicated inequalities have been checked. The numerical tests use FLINT integers, Arb and ACB balls~\cite{Joh}, and bounded integer operations with explicit range checks. In particular no error budget for a floating-point matrix product enters a low-degree exclusion.
+
+The accompanying distribution separates the verification of the archived evidence from regeneration of large products. Running \emph{python3 -B verify.py} in the extracted code directory checks the inventory and the numerical records. The sign evaluations, the interval reconstruction of the transfer in Eq.~\eqref{eq:transfer} and the finite column products have separate records. The verifier reconstructs contour and cyclic inequalities, endpoint norms, slab costs with jumps, and coverage of the column sets. It enforces trace integral errors below $10^{-13}$, every slab cost below $5.05\cdot10^{-10}$, and the two finite polar maxima below $0.970$. The largest finite polar bound is $0.969985315$. The code also checks the scalar consequences of the spectral enclosures. The original background table is available as ancillary material to Ref.~\cite{RT}. To repeat the transfer from its source, supply that file as described in the distribution.
+
+The archived calculation contains $362$ task records, including $228$ comparisons of optimized and instrumented numerical outputs. In each comparison both builds use the same candidate data. Fresh floating-point solves can produce different time polynomials, which can change the integer residuals. Compare the trial digests before comparing residuals across machines, and verify all costs anew. The processor, SciPy build and BLAS dispatch are relevant to regeneration. Agreement of paired builds is a consistency check. The mathematical test is the bound for the actual candidate, including its endpoint mismatch.
+
+The arguments about regularity, the constraint quotient and the infinite-dimensional remainders remain analytic parts of the proof. Neither the existence computation of Ref.~\cite{RT} nor the independent local inverse proof for Eq.~\eqref{eq:pairdisk} is repeated here. In particular the trace estimate and both high-degree inequalities are independent of the location of the damped pair.

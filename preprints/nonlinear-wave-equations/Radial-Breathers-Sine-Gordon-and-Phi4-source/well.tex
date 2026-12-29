@@ -1,0 +1,433 @@
+\section{The flat jump for the shifted well}\label{w:flat}
+
+For the well, the first open harmonic has a jump at zero curvature.
+To reach its Borel singularity at $\sqrt3$ we must go beyond the disk
+bounded by the static divisors at $\pm i$. We must also identify which
+sum of the formal solution arises from the radial construction. An
+asymptotic expansion on a single vertical line would leave a static
+homogeneous solution undetermined.
+
+\subsection{Translation and the Borel equation}
+
+Here $b=3/2$, $c=-1/2$, $A=2/\sqrt3$ and $k=\sqrt3$. We seek a solution of
+\[
+ (\partial_v^2+1+\partial_\tau^2)\Phi=b\Phi^2+c\Phi^3,\qquad
+ \Phi\sim\sum_{j\ge1}a_j v^{-j},\qquad
+ a_1=A c_\tau,\quad a_2=1-C_2/3 .
+\]
+The complementary part of $a_2$ follows by division by $1-n^2$.
+Translating $v$ shifts its fundamental coefficient, which we set to
+zero as in the outer expansion. For $j\ge2$ the recursion is
+\[
+ (1+\partial_\tau^2)a_j
+ =b\sum_{p+q=j}a_pa_q+c\sum_{p+q+l=j}a_pa_qa_l
+ -(j-2)(j-1)a_{j-2},
+\]
+where all summation indices are positive and $a_0=0$.
+The first solvability condition gives $2A=\lambda A^3$.
+At odd $j\ge3$, solve provisionally with $[a_j]_1=0$ through the
+complementary part of degree $j+1$. Adding $\delta c_\tau$ to $a_j$
+adds $2bA\delta(1/2-C_2/6)$ to that complementary part.
+The change in the nonlinear fundamental at $j+2$ is thus
+$3\lambda A^2\delta=6\delta$. The divisor for the missing coefficient is
+$j(j+1)-6$. This gives a unique recursion with modes of parity $j$ in
+$a_j$.
+
+Write $H=\mathcal B\Phi$ with $\mathcal B(v^{-j-1})=t^j/j!$.
+The variable $t$ in this section denotes Borel distance. Angular
+multiplication enters the convolution
+$(f*g)(t)=\int_0^t f(x)g(t-x)\,dx$. The transformed system is
+\begin{equation}
+ D_n(t)=t^2+1-n^2,\qquad Q_B=H*H,\qquad
+ DH=bQ_B+cH*Q_B,\qquad M_B=2bH+3cQ_B .
+ \label{w:borel}
+\end{equation}
+We use the bilinear period mean $\langle f,g\rangle=(2\pi)^{-1}
+\int_0^{2\pi}fg\,d\tau$ and $e=2C_2$, so $\langle e,f\rangle=[f]_2$.
+Set $a=k/2$. In Sec.~\ref{w:bounds} we prove convergence in a disk of
+radius strictly greater than $a$ for $H$ and for the adjoint defined
+below. Neither convergence assertion will require any information
+from $t$ near $k$.
+
+\subsection{Continuation up to the resonance}
+
+For $a\le t\le k$ at most one convolution argument can exceed $a$.
+Use a superscript $-$ for restriction to $[0,a]$ followed by zero
+extension. Define $G$ to equal $H^-*H^-$ on $[a,k]$ and zero to the left.
+Partition of the quadratic and cubic integrals gives
+\begin{align}
+ C_b&=bG+cH^-*Q_B^-+cH^-*G,\nonumber\\
+ D(t)H(t)&=C_b(t)+\int_a^t M_B(t-x)H(x)\,dx .
+ \label{w:upper}
+\end{align}
+For example $G(t)=\int_{t-a}^a H(x)H(t-x)\,dx$. The analytic germs on
+the upper interval use the indicated moving endpoints, continuing
+the low functions in oriented integrals. In particular $C_b$ is
+regular at $k$. On any compact initial segment ending before $k$ the
+divided Volterra equation has a convergent iteration, since the
+$j$-fold integral contributes a simplex factor $1/j!$.
+
+\begin{lemma}\label{w:pole}
+On both sides of the short cut to the right of $k$, and in the slit
+neighborhood reached from the left,
+\begin{equation}
+ H(t)=\frac{\mathcal N\,C_2}{2k(t-k)}
+           +O\!\left(1+\log^2|t-k|\right),\qquad
+ \mathcal N=\lim_{t\uparrow k}[D(t)H(t)]_2 .
+ \label{w:sing}
+\end{equation}
+The estimate holds in the angular norm.
+\end{lemma}
+
+\begin{proof}
+Put $Y=DH$ and let $\Pi$ project onto $C_2$. We have
+$D^{-1}=\Pi/(2k(t-k))+R_D(t)$ with $R_D$ analytic and bounded in
+operator norm. On differentiating Eq.~\eqref{w:upper}, the singular
+local term is $A_0Y/(t-k)$ with $A_0=M_B(0)\Pi/(2k)$. Since $M_B(0)$
+multiplies by $2bA c_\tau$, we have $\Pi A_0=A_0^2=0$.
+Continue first around an arc of radius $r_0$ about $k$, then radially
+inwards. With $r=|t-k|$, the remaining derivative is bounded by
+\[
+ C\left(1+|Y(r)|+\int_r^{r_0}|Y(s)|\,\frac{ds}{s}\right).
+\]
+Indeed the history integral has kernel $M_B'(t-x)D^{-1}(x)$,
+and the part of the path away from the endpoint contributes a bounded
+source. Along the radius the evolution for the singular term is
+$I+A_0\log(r/s)$. In the norm
+$\sup_{\eta\le r\le r_0}r^\delta|Y(r)|$, $0<\delta<1$, the integral
+operator for the remaining terms costs at most $C_\delta r_0$,
+uniformly in $\eta$. This follows by bounding the inner history by
+$s^{-\delta}/\delta$ times the norm and using boundedness of
+$(r/s)^\delta(1+\log(s/r))$. Shrink the radial portion as necessary,
+keeping the earlier path in the source. Thus $Y=O(r^{-\delta})$.
+Reinsertion and integrability of $s^{-\delta}(1+|\log s|)$ give
+$Y=O(1+|\log r|)$. Projecting eliminates the singular local term, so
+$|\Pi Y'|=O(1+|\log r|^2)$. Integration on radii and on arcs of
+length $O(r)$ gives a common projected limit with error
+$O(r(1+|\log r|^2))$. Division by $D$ proves the assertion.
+\end{proof}
+
+The regular adjoint on $0\le z\le a$ solves
+\begin{equation}
+ D(k-z)L_b(z)=M_B(z)e+(M_B*L_b)(z).
+ \label{w:adj}
+\end{equation}
+Its target forcing at zero vanishes by the same angular identity.
+Pair Eq.~\eqref{w:upper} with $L_b(k-t)$ and integrate over $[a,k]$.
+On exchanging the order of integration, Eq.~\eqref{w:adj} cancels the
+history term, leaving $\int_a^k\langle e,M_B(k-t)H(t)\rangle\,dt$.
+The apparent pole here gains a factor $k-t$ on projection. In the
+double integral the available integration length supplies this factor.
+Lemma~\ref{w:pole} therefore justifies the exchange and the endpoint
+limit in the target row. We obtain
+\begin{equation}
+ kK_2=\mathcal N
+ =\langle e,C_b(k)\rangle+\int_a^k\langle L_b(k-t),C_b(t)\rangle\,dt .
+ \label{w:adjint}
+\end{equation}
+Thus $K_2$ is twice the coefficient of $(t-k)^{-1}$ in $[H]_2$.
+Only regular functions of low arguments enter the right side.
+
+\subsection{A certificate for the infinite series}\label{w:bounds}
+
+\begin{proposition}\label{w:certificate}
+The normalized germs in Eqs.~\eqref{w:borel} and \eqref{w:adj} are
+analytic past the closed disk of radius $a$. The jump coefficient satisfies
+\begin{equation}
+ 5340380358988354637309720806511
+ \ \le\ 10^{33}K_2\ \le\
+ 5340380358988354637309720806513 .
+ \label{w:K}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Here are the finite tests and the error estimates that turn them into
+a proof. All finite inequalities use outward enclosures in FLINT/Arb
+arithmetic~\cite{Johansson}. In the series estimates $[X]_j^{\rm ser}=X_j$
+denotes the coefficient of $(t/a)^j$ or $(z/a)^j$, a vector of angular
+coefficients.
+Take the sum of angular norms over degrees and put $s=a^2$. Multiplication
+by convolution sends degrees $i,j$ to $i+j+1$ with weight
+\[
+ \beta_{ij}=\frac{a\,i!j!}{(i+j+1)!}\le\frac{a}{i+j+1},\qquad
+ E_N(X,Y)=
+ \sum_{\substack{0\le i,j<N\\i+j+1\ge N}}
+ \beta_{ij}|X_i|\,|Y_j|.
+\]
+The second quantity bounds the tail produced by two finite prefixes.
+Each stored angular vector consists of midpoint coefficients for modes
+$0$ through $32$ and a single norm error. If $p,q$ bound the midpoint
+norms and $\delta_p,\delta_q$ the errors, a product costs
+$\delta_p(q+\delta_q)+p\delta_q$ in addition to the folded cosine
+terms discarded above the cutoff. The entire norm bound is charged for
+any product skipped. All arithmetic radii are added to the error when
+passing to midpoints.
+
+\emph{Forward series.}
+Use $N=748$ degrees, starting at zero, with $H_0=A c_\tau$. For $n\ne1$
+move $t^2 H$ to the right and divide by $1-n^2$. For even $j\ge2$
+compute degree $j+1$ provisionally as in the Laurent recursion. The
+fundamental forcing at degree $j+2$ is divided by
+$s[1-6/((j+1)(j+2))]$ to recover $[H_j]_1$, after which degree
+$j+1$ is recomputed. The factorials in the Borel transform account
+for the two extra factors in this divisor. The last such $j$ is
+$N-2$, so all required nonlinear products use degrees below $N$.
+
+Let $h,q_B$ bound the prefix norms of $H,Q_B$ below $N$.
+For a tail of $H$ of norm at most $\theta=10^{-39}$, the bounds on the
+tails of $Q_B$ and of the right side of Eq.~\eqref{w:borel} are
+\begin{align*}
+ d_Q&=E_N(H,H)+(a/N)\theta(2h+\theta),\\
+ d_F&=b d_Q+|c|\{E_N(H,Q_B)+(a/N)[h d_Q+\theta(q_B+d_Q)]\}.
+\end{align*}
+The corresponding Lipschitz bounds are
+$l_Q=2a(h+\theta)/N$ and
+$l_F=b l_Q+|c|(a/N)[q_B+d_Q+(h+\theta)l_Q]$.
+Shift the fundamental forcing down two degrees and divide by $s$.
+On its complement use the inverse norm bound one and include the
+last two prefix coefficients shifted into the tail. The verified tests are
+\begin{align*}
+ s(\theta+|H_{N-2}|+|H_{N-1}|)+(1+1/s)d_F&<\theta,\\
+ s+(1+1/s)l_F&<1 .
+\end{align*}
+Thus the tail map is a contraction on the closed ball with the prescribed
+parity. The lower equations are unchanged.
+
+\emph{Adjoint series.}
+Use $p=N-1$ degrees of $L_b$ and write $W_b=M_B e+M_B*L_b$.
+Off mode two, the coefficient of degree $j$ of $D_n(k-z)^{-1}$ has
+absolute value at most $(j+1)(4/5)^j/3$. Indeed the constant denominator
+has magnitude at least $3$, and each geometric ratio is at most $4/5$.
+The nearest higher threshold gives $a/(\sqrt8-k)<4/5$. The fundamental
+gives $1/2$ and mode zero gives $a/2$. Consequently the error from a
+sequence of residual bounds $r_j$ is propagated by two successive
+geometric sums, first on $r_j/3$, both with ratio $4/5$. Here the
+residual uses the midpoint polynomial in the diagonal operator and
+includes the error of $W_b$ once. After computing these complementary
+entries at degree $j$, the target equation is
+\[
+ -2ka[(L_b)_j]_2+s[(L_b)_{j-1}]_2=[(W_b)_{j+1}]_2
+\]
+with missing indices set to zero. The right side is independent of
+$[(L_b)_j]_2$ since $\Pi M_B(0)\Pi=0$.
+
+On the full coefficient space the inverse off mode two has norm at
+most $2$. Factoring the two roots gives reciprocal product bounds
+with denominators $(2-a)^2$, $s$, and at least
+$(\sqrt8-k-a)(\sqrt8+k-a)$ for the higher modes, each greater than
+$1/2$. On mode two the inverse after shifting costs $(2ka-s)^{-1}$.
+Let $u,l$ bound the prefix norms of $M_B,L_b$ below $p$, and
+$\zeta=10^{-36}$. Form
+\begin{align*}
+ d_M&=|(M_B)_p|+2b\theta+3|c|d_Q,\\
+ d_W&=2d_M+E_p(M_B,L_b)+(a/p)[d_M l+(u+d_M)\zeta],\\
+ d_D&=2ka|(L_b)_{p-1}|+s(|(L_b)_{p-2}|+|(L_b)_{p-1}|).
+\end{align*}
+These bound the multiplier tail, the source tail and the shifted
+prefix from the diagonal operator. The adjoint tests are
+\begin{align*}
+ 2(d_W+d_D)+(d_W+s|(L_b)_{p-1}|)/(2ka-s)&<\zeta,\\
+ (2+1/(2ka-s))(u+d_M)a/p&<1 .
+\end{align*}
+They give a second contraction. The strict inequalities persist for
+a small increase of the series radius, by continuity of the finite
+prefix bounds, convolution weights and inverse estimates with $k$
+held fixed. This proves both convergence assertions.
+
+\emph{Integration.}
+Set $V_b=bL_b+c(eH+H*L_b)$. Since $G(k)=(H^-*Q_B^-)(k)=0$,
+expanding Eq.~\eqref{w:adjint} gives
+\[
+ \mathcal N=\int_{\substack{0\le x,y\le a\\0\le z=k-x-y\le a}}
+ \left(\langle V_b(z),H(x)H(y)\rangle+
+ c\langle L_b(z),H(x)Q_B(y)\rangle\right)dx\,dy .
+\]
+In particular the term $ceH$ accounts for the endpoint convolution
+in $C_b(k)$. With $d_H=\theta+|H_p|$ the omitted part of $V_b$
+from degree $p$ on costs at most
+\[
+ b\zeta+|c|\{2d_H+E_p(H,L_b)+(a/p)[d_H l+(h+\theta)\zeta]\}.
+\]
+Put $(x,y,z)=a(1-u_1,1-u_2,1-u_3)$, where $u_i\ge0$ and
+$u_1+u_2+u_3=1$. The Jacobian is $s$. For each variable use
+\[
+ (1-u)^j=\sum_{i=0}^j(2-\delta_{i0})4^{-j}
+ \binom{2j}{j-i}T_i(1-2u)
+\]
+by the cosine power identity. The weights sum to one. Keeping
+$i\le151$, charge all omitted weights times the respective midpoint
+norms, the coefficient errors and the infinite tails. Since
+$|T_i|\le1$ on this interval these are uniform errors. In a product,
+replace one factor at a time, bounding the other two by their norms
+including errors. Multiply this bound by $s/2$ for the integration.
+For the retained polynomials the exact simplex moment is
+\[
+ \int_{u_1,u_2\ge0,\ u_1+u_2\le1}u_1^i u_2^j u_3^l\,du_1\,du_2
+ =\frac{i!j!l!}{(i+j+l+2)!}.
+\]
+The angular mean is exact on the retained products by a periodic
+rule with $98$ points, exceeding the maximum frequency $96$.
+The series and compression use $276$ bits and the moments $1504$ bits.
+The resulting ball divided by $k$, with outward decimal endpoints,
+gives Eq.~\eqref{w:K}.
+\end{proof}
+
+\subsection{A second integration of the regular formula}
+
+A check on the change to simplex coordinates is available by evaluating
+Eq.~\eqref{w:adjint} directly. The two integrations share the Borel
+recursion and the adjoint. For this calculation the angular cutoff is
+$38$, $N=1080$, the compression degree is $224$, and the two precisions
+are $352$ and $4608$ bits. The forward test uses radius $ar$,
+$r=1+1/N$, with $r^N<3$. Thus replace $a,s$ in the shift and tail
+weights by $ar,sr^2$, multiply prefix bounds by $3$ and bound each
+prefix contribution $E_N$ by $9$ times its original value, since
+$r^{i+j+1}<9$. The tail bounds at $a$ for $H,Q_B,M_B$ from degree
+$N$ on are $10^{-55},10^{-50},10^{-49}$, respectively. For the
+adjoint use $\zeta=10^{-46}$, $d_M=|(M_B)_p|+10^{-49}$, and bound
+the source tail of $M_B e$ by $|[M_B e]^{\rm ser}_p|+2\cdot10^{-49}$.
+
+With $z=(k-t)/a$, set $f(z)=H(a(1-z))$, $q_b(z)=Q_B(a(1-z))$,
+$R_0 f(z)=f(1-z)$ and $f\star g=a(f*g)$ in the variable $z$. Then
+\[
+ G(k-az)=g_b(z)=(f\star f)(z),\qquad
+ C_b(k-az)=b g_b+c(f\star q_b)+c R_0((R_0f)\star(R_0g_b)).
+\]
+The final convolution has its two inputs on opposite half intervals,
+which accounts for the reversal. Polynomial convolution uses
+$\beta_{ij}$ and integration on $[0,1]$ uses $1/(j+1)$ for degree
+$j$. The periodic rule now has $160$ points for degrees through
+$4\cdot38$. Let $h,q_B,l$ bound the three compressed functions
+$H,Q_B,L_b$ including the respective errors $e_h,e_q,e_l$. Then
+\begin{align*}
+ g&=ah^2,\qquad e_g=2ah e_h,\qquad c_b=bg+|c|ah(q_B+g),\\
+ e_c&=b e_g+|c|a[e_h(q_B+g)+h(e_q+e_g)] .
+\end{align*}
+The error $2e_c+a(l e_c+e_l c_b)$ is checked below $10^{-34}$
+before division by $k$. This gives the containing interval
+\[
+ 534038035898835463730972080651
+ \ \le\ 10^{32}K_2\ \le\
+ 534038035898835463730972080652 .
+\]
+For the twice-residue and the real cosine half jump, Eq.~\eqref{w:K} gives
+\begin{align*}
+ K_2&=0.00534038035898835463730972080651\ldots,\\
+ \pi K_2/2&=0.00838864985158651883384036714716\ldots .
+\end{align*}
+
+\subsection{Lateral sums and their difference}
+
+For $0<\alpha<\pi/2$ define
+\[
+ \Phi_\pm(v)=\int_0^{e^{\pm i\alpha}\infty}e^{-vt}H(t)\,dt .
+\]
+The low germ continues along either ray to arbitrary finite distance.
+Indeed, given a segment of length $l$, extend to any length less than
+$2l$ by partition at $l$ as in Eq.~\eqref{w:upper}. The remaining
+equation is linear and its inverse diagonal is bounded away from the
+origin on compact portions of the ray. The simplex estimate gives
+convergence. A fixed splitting point and locally varying integration
+endpoints give holomorphic continuation, with uniqueness on overlaps
+under small rotations.
+
+For convergence at infinity, let $X$ be the integral of
+$e^{-\sigma |t|}|H(t)|\,|dt|$ up to any finite distance beyond a small
+fixed $l$, and $X_0$ its part up to $l$. The inverse diagonal is
+uniformly bounded by $C_l$ beyond $l$ on the fixed ray. Hence
+$X\le X_0+C_l(bX^2+|c|X^3)$ by convolution. For sufficiently large
+$\sigma$, $X_0$ is small enough to exclude $X=2X_0$, so continuity
+bounds $X$ uniformly. Spare exponential damping permits differentiation,
+and Eq.~\eqref{w:borel} controls the second angular derivative. The
+Laplace integrals therefore solve the limiting equation. For $\Phi_-$
+the damping rate in the closed first quadrant is at least
+$\min(\cos\alpha,\sin\alpha)|v|$. Taylor expansion in a small disk
+and exponential decay outside it give the normalized expansion with
+differentiated remainders uniformly there.
+
+For large positive $v$ take $\alpha$ small and cut both contours at
+$\Re t=k+\eta$ inside the neighborhood of Lemma~\ref{w:pole}. The
+omitted parts and short end connectors cost $O(e^{-(k+\eta)v})$ by
+the weighted bound. Deform the finite paths to a common segment and
+opposite sides of the cut. In $\Phi_- -\Phi_+$ the small circle has
+positive orientation, so the pole contributes $i\pi K_2 e^{-kv}C_2$.
+The remainder integrates to $O(e^{-kv}(1+\log^2 v)/v)$ by
+Eq.~\eqref{w:sing}. By conjugation the imaginary part of the lower
+sum is the difference divided by $2i$.
+
+\subsection{Which sum is selected by the radial solution?}
+
+On compact subsets of $\Re v\ge b_0$, $\Im v\ge0$, the scaled
+functions $\psi$ are equicontinuous by the strip estimate and the finite
+expansion. They are also precompact in angular norm. Indeed the
+open-row inverse for $w$ gains a factor $O(1/n)$ in the value, so the
+sum over $n>N$ is bounded by $O(1/N)$ times the integrated source
+bound. The banded change $T$ preserves this estimate up to an index
+shift, and $U^o$ has finite support. Any sequence with
+$\varepsilon\to0$ thus admits a locally uniformly converging
+subsequence. Its limit solves the flat equation mode by mode. The
+derivatives in each mode converge by the equation and local value
+convergence, including one-sided traces, and Fatou's inequality gives
+the summed derivative bound.
+
+The first $J$ terms of each limit are the same as those of $\Phi_-$,
+with error $O_J(|v|^{-J-1})$ in value and first derivative. Indeed
+$\varepsilon w_*$ tends to $|v|^{-J-1}$, and only the log-free
+leading singular powers of the finite outer coefficients survive.
+Taking those powers in the outer equations gives exactly the Laurent
+recursion above. Parity fixes the translation at degree two.
+
+To establish uniqueness, let $u$ be the difference of the limit and
+$\Phi_-$. Write $D_0=\operatorname{diag}(1-n^2)$ in this argument.
+On a sufficiently remote quadrant $\Re v\ge b_{\rm in}\ge b_0$,
+$\Im v\ge0$, the remainder after $A c_\tau/v$ for either function is
+bounded by $a_{\rm quad}/|v|^2$, $a_{\rm quad}=1+|a_2|$.
+Thus $u''+D_0 u=(M_1/v+E_2)u$ with
+\[
+ M_1=2bA c_\tau,\qquad m_1=2bA,\qquad
+ \|E_2\|\le m_2/|v|^2,\qquad
+ m_2=2b a_{\rm quad}+3|c|(A+a_{\rm quad})^2 .
+\]
+Set $u=(I+S_*/v)z$, where $(S_*)_{nj}=(M_1)_{nj}/(j^2-n^2)$ off
+the diagonal and zero on it. Its column norm is at most $m_1$.
+For $|v|\ge2(1+m_1)$ the inverse costs at most two. The commutator
+$[D_0,S_*]=M_1$ cancels the first-order coupling. The remaining terms
+before inversion are $M_1 S_* z/v^2$, $E_2(I+S_*/v)z$ and the two
+derivatives of the change, $2S_* z'/v^2-2S_* z/v^3$. Hence
+\begin{equation}
+ |z''+D_0 z|\le K_{\rm quad}|v|^{-2}(|z|+|z'|),\qquad
+ K_{\rm quad}=2(1+m_1^2+2m_2+4m_1).
+ \label{w:quad}
+\end{equation}
+The computation is valid rowwise. In particular the banded change
+does not require a bound on the angular derivatives at a boundary
+point. Only the starting point of the quadrant can depend on $J$
+in this estimate.
+
+Let $Z_*=\sup |v|^{J+1}(|z|+|z'|)<\infty$ there. Integrate the static
+row toward positive real infinity, where its homogeneous solutions
+oscillate. On the imaginary ray the solution $e^{iv}$ would decay and
+escape this test. Integrate the open rows toward positive imaginary
+infinity, where their frequencies are $\sqrt{n^2-1}$. On these chosen
+rays the value and derivative kernels are bounded by one and decay
+of the data excludes the homogeneous oscillations. Integrate the
+fundamental twice toward positive imaginary infinity, excluding both
+affine constants. Along either ray a displacement $s$ increases the
+squared distance by at least $s^2$. After weighting, a single integral
+costs at most $2/|v|$ and the double integral costs
+$\int_0^\infty s(1+s^2)^{-(J+3)/2}\,ds=1/(J+1)$.
+Summing on the two rays separately gives
+\[
+ Z_*\le K_{\rm quad}\left(\frac1{J+1}+\frac{10}{b_{\rm in}}\right)Z_* .
+\]
+With $J+1>8K_{\rm quad}$ and $b_{\rm in}>80K_{\rm quad}$ this forces
+$Z_*=0$. Holomorphic uniqueness and continuity extend the identity
+through the common domain. All subsequential limits agree. For
+each sufficiently large fixed real $\kappa$ we have proved
+\begin{equation}
+ \lim_{\varepsilon\to0}\Im\psi(\kappa)
+ =\frac{\pi K_2}{2}e^{-k\kappa}C_2+
+ O\!\left(e^{-k\kappa}\frac{1+\log^2\kappa}{\kappa}\right).
+ \label{w:limit}
+\end{equation}

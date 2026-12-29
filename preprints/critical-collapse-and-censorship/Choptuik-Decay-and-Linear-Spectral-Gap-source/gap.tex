@@ -1,0 +1,184 @@
+\section{Growth of the gap with angular degree}\label{sec:gap}
+
+The trace norm in Theorem~\ref{th:decay} has fixed order. Here we permit the order to grow with $\ell$ and test a smooth mode over one full echo. The two constructions have different advantages. A scalar Laplace transformation gives an effective estimate at moderate order. A connection common to all channels gives control at arbitrarily large orders.
+
+\begin{theorem}[Angular gap]\label{th:gap}
+Let a physical Floquet mode be smooth through the past cone with the smooth regular factors at the center specified in Sec.~\ref{sec:traces}. Its similarity exponent satisfies
+\begin{align}
+ -\Re s&>0.37800954 &&\text{for axial modes with }\ell\ge1000,\label{eq:finitegap}\\
+ -\Re s&>0.08\left\lfloor\ell/10^{15}\right\rfloor
+ &&\text{for either parity with }\ell\ge10^{21}.\label{eq:lineargap}
+\end{align}
+\end{theorem}
+In particular the lower bound in Eq.~\eqref{eq:lineargap} has a positive asymptotic slope. The large onset is a sufficient condition for the estimates in this proof. No optimality is intended.
+
+\subsection{The dilation test}
+
+For $c_*=e^{4\pi\mu}$, dilation of $(a,b)$ by $c_*$ decreases $\tau$ by $4\pi$ at fixed $x$. Each undifferentiated wave then has real scaling degree $\nu=(\rho-\Re s)/\mu$, up to a common phase. A null derivative lowers the degree by one. For a profile of definite signed half-echo parity the same test works with $e^{2\pi\mu}$ if the flux is unchanged by the assigned signs. Using the full echo avoids any assumption on these signs.
+
+Suppose that $I(b)=\int_0^b F_b\,\dd a\ge0$ satisfies Eq.~\eqref{eq:fluxder} with nonnegative bulk and cone terms and vanishing center term. If $I(c_*b)=c_*^\gamma I(b)$ with $\gamma\le0$, monotonicity forces equality for every $b$. Thus the bulk integral vanishes, also at $\gamma=0$. Each current below is chosen so that vanishing of the bulk implies vanishing of the physical mode.
+
+\subsection{Five axial transforms}
+
+Let $P_0$ be the axial potential in Eq.~\eqref{eq:axial} and start with $W_0=v$, $W_1=v_a$. Set $R_0=1$ and, for $j\ge1$, put
+\begin{equation}\label{eq:laplace}
+ R_j=\prod_{i<j}P_i,\qquad
+ W_{j+1}=(\partial_a-\partial_a\log R_j)W_j,\qquad
+ P_j=P_{j-1}+\partial_{ab}\log R_j .
+\end{equation}
+In differentiating with respect to $b$, the coefficient of $W_{j-1}$ is
+$-P_{j-1,a}+P_{j-1}\partial_a\log(R_j/R_{j-1})=0$.
+Consequently $(W_{j+1})_b=-P_jW_j$ by induction. With $P_j=L f_j/d^2$, $A_j=d(\log P_j)_a$, the regular formulas of Sec.~\ref{sec:currents} become
+\begin{equation}\label{eq:lapreg}
+ f_0=G+3q(J-G),\qquad f_{j+1}=f_j+q\sum_{i=0}^j\mathfrak m(f_i),
+ \qquad A_j=2-x(E_0+\partial_x)\log f_j .
+\end{equation}
+Here $f_0$ denotes the axial seed locally. At $x=0$ the terms $\mathfrak m(f_i)$ are $-2$, whence $f_j=1-j(j+1)/L$ there.
+
+For $\kappa>1$ take $F=a^\kappa(P_N|W_N|^2,|W_{N+1}|^2)$. The cross terms cancel as in Eq.~\eqref{eq:axsign}, with the new bracket
+\begin{equation}\label{eq:bracket}
+ \mathcal S_N=2x\kappa+(1-x)\left(A_N+2\sum_{i<N} A_i\right).
+\end{equation}
+Assume that $f_0,\ldots,f_N$ and $\mathcal S_N$ are positive. Since $W_j=O(d^{\ell+1-j})$, the center flux is $O(d^{2\ell-2N})$ and vanishes for $\ell>N$. The cone weight kills the other endpoint. The integrated degree is $\gamma=\kappa+2\nu-2N-1$. If it is nonpositive, the bulk forces $W_N=0$ in the interior. Successive $b$ derivatives then force $v=0$. Thus necessarily
+\begin{equation}\label{eq:gain}
+ -\Re s>(2N+1-\kappa)\mu/2-\rho .
+\end{equation}
+
+\begin{table}[tb]
+\caption{\label{tab:lap}Axial tests on $0\le q\le10^{-6}$. The middle columns give lower bounds for the bracket, rounded down to integer millionths. The last column rounds the right side of Eq.~\eqref{eq:gain} down. The first weight was tested through the fourth transform.}
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$N$ & $\mathcal S_N$ at $1.73$ & Chosen $\kappa$ & $\mathcal S_N$ at chosen weight & Damping bound\\
+\midrule
+$2$ & $0.400669$  & $1.73$ & $0.400669$ & $0.00100168$\\
+$3$ & $-0.065459$ & $1.90$ & $0.089086$ & $0.15500266$\\
+$4$ & $-0.536778$ & $2.50$ & $0.166461$ & $0.27281761$\\
+$5$ & \textemdash & $3.25$ & $0.380179$ & $0.37800954$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Certificate for the finite chain.}
+Enclose the whole reciprocal interval $[0,10^{-6}]$ in a single ball. It contains $1/(\ell(\ell+1))$ for every $\ell\ge1000$. On $i/24\le r\le(i+1)/24$, $0\le i<24$, take $1+\lfloor6400/(24+i)^2\rfloor$ equal radial parts in $r$ and use the exact images of their endpoints in $x$. The $151$ intervals times $128$ phases give $19\,328$ cells. Use the enclosure procedure of Sec.~\ref{sec:signs} with $42$ frequencies, $160$ radial terms, absolute bounds at order $17$, and precision of $340$ bits for the radial recurrence and $144$ bits for the cell arithmetic.
+
+At each logarithm check positivity of the constant ball both at the center of the cell and over the whole cell. If $\mathcal E$ multiplies each homogeneous term in the displacements by its degree, solve $f\mathcal E\log f=\mathcal E f$ in increasing order. The coefficient at degree $k>0$ has divisor $kf(0)$ in these local coordinates. Each $\mathfrak m$ uses two derivatives and the final $A_j$ uses one. Starting with degree $12$ for the original test through $N=4$, or $14$ for the new test through $N=5$, leaves order three for the Taylor remainder of the bracket. Use midpoint coefficients below that order and the full cell bounds at that order. Taking the smallest outward lower endpoint gives Table~\ref{tab:lap}.
+
+A negative lower endpoint alone would be inconclusive. At weight $1.73$ the evaluations at the cell centers have strictly negative \emph{upper} endpoints on $98$ and $858$ cells for $N=3,4$ respectively. Figure~\ref{fig:currents} shows the change after increasing the weight. The last line of Table~\ref{tab:lap}, with Eq.~\eqref{eq:rates}, proves Eq.~\eqref{eq:finitegap}. It is the order of the transform that equals five.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/currents.pdf}
+\caption{\label{fig:currents}Lower bounds on radial groups of cells. (a,b) The bracket $\mathcal S_N$ in the region of sign loss. Dashed curves use the original $\kappa$, solid curves the revised one. (c) The left side of the second inequality in Eq.~\eqref{eq:escape}, on a logarithmic vertical scale over the full segment. The dashed line marks $0.68$. Each step includes all phases in its group.}
+\end{figure}
+
+\subsection{A hierarchy independent of the angular eigenvalue}
+
+We now take $P=G/d^2$ for both parities, $\mathcal Z=\log P$, $A=d\mathcal Z_a$ and $B=d\mathcal Z_b$. For axial waves use the single channel $c=0$ with $M^{1,0}=3(J-G)/d^2$. The recurrence \eqref{eq:jetrec} is then common to both problems. The preceding cells at $q=0$ give
+\begin{equation}\label{eq:escape}
+ G>0.99,\qquad \min(A,2A)+\frac{z}{r+0.01}>0.68 .
+\end{equation}
+Indeed the recorded lower endpoints in millionths are $999713$ and $685694$. Only the two endpoints of the affine function $t\mapsto tA$ on $[1,2]$ are required.
+
+\begin{lemma}[Growth of the commutators]\label{lem:paths}
+For $1\le j\le n$, $0\le k<j$ and $m=j-k$, the coefficients of Eq.~\eqref{eq:jetrec} obey
+\begin{equation}\label{eq:commbound}
+ |d^{m+1}M^{j,k}_{ch}|\le10^8 n^2(6\cdot10^5 n)^{m-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On complex polydiscs of radius $10^{-3}$ in $(x,\sigma)$ about the real strip the four frame fields and their reflections have modulus below $5$ by Eq.~\eqref{eq:transfer}. On the half-radius discs their first derivatives have modulus at most $10^4$. To avoid complex logarithms, denote radial reflection by a check. Direct substitution gives
+\begin{align*}
+ A&=2+2x(\check b_0-\check c_0)/\mu,&
+ B&=-2+2x(b_0-c_0)/\mu,\\
+ dV_a&=-1-x\check b_0/\mu,& dV_b&=1-x b_0/\mu,\\
+ d\phi_a&=x\check f_0/\mu,&d\phi_b&=x f_0/\mu .
+\end{align*}
+Here $f_0$ again denotes the fourth frame field. Since $1/\mu<6$ and $|x|<1.01$, we have $|A|,|B|<300$, $|G|,|J|<10^4$ and $|dV_i|,|d\phi_i|<40$. For $i=a,b$ the regular expressions for $d^2X_i$ are
+$-x[x(F+F_\sigma+(x\pm1)F_x)+C F]/\mu$ with $(F,C)=(\check f_0,A),(f_0,B)$ respectively. Their moduli are at most
+\[
+ 6.1\big[1.01(5+10^4+2.01\cdot10^4)+300\cdot5\big]<3\cdot10^5 .
+\]
+Thus $|d^2M^{1,0}_{ch}|<10^7$ and $|d^2\mathcal Z_{ab}|<10^5$ by the mixed identity preceding Eq.~\eqref{eq:coupled}.
+
+In the recurrence, copying a coefficient preserves the distance $j-k$. A differentiated term increases it by one. On an entry regularized at distance $l$, this latter operation is
+\[
+ -x\big[\partial_\sigma+(x+1)\partial_x\big]+(l+1)+(h-c-l)A .
+\]
+For a contribution ending at distance $m$, exactly $m-1$ such operations occur after its initial insertion. Reduce the radius by $0.0004/m$ at each one. The operator norm between the successive sup norms is less than $10^5 m$ by Cauchy's inequality, including the displayed multiplication terms. A copy costs one. The total size at insertion, summing the initial matrix and the commutators $(j+2c)\mathcal Z_{ab}$, is at most $10^8n^2$. From each insertion there are at most $\binom{n}{m-1}$ paths. For $m\ge2$ use $\binom{n}{m-1}\le(en/(m-1))^{m-1}$ and $em/(m-1)<6$. For $m=1$ there are only copies. This proves Eq.~\eqref{eq:commbound}.
+\end{proof}
+
+\subsection{A positive current at growing order}
+
+Take $n=\lfloor\ell/10^{15}\rfloor$, $t_n=10^{13}n$, $\eta=1/10$ and $\epsilon=1/100$. In the range of Eq.~\eqref{eq:lineargap}, $n\ge10^6$ and $L/t_n^2\ge10^4$. Use the common weights
+\begin{align}
+ \mathcal W_n&=P^n z^{\eta n}(a+\epsilon b)^n,&
+ Y_{jc}&=\mathcal W_n^{1/2}(t_n\sqrt P)^{-j}v_{jc},\nonumber\\
+ F_a&=\frac{L}{t_n^2}\sum_{0\le j<n,c}|Y_{jc}|^2,&
+ F_b&=\sum_{1\le j\le n,c}|Y_{jc}|^2 .
+ \label{eq:growingcurrent}
+\end{align}
+In $d\operatorname{div}F$ the adjacent terms cancel since their coefficients are $(L/t_n^2)t_n\sqrt G$ and $-L\sqrt G/t_n$. The diagonal contributions multiplying the summands in $F_a,F_b$ are
+\begin{align}
+ C_{jc}&=(n+j+2c)A-\eta n+\frac{nz}{r+\epsilon},\nonumber\\
+ D_{jc}&=(n-j-2c)B+\eta n r+\frac{n\epsilon z}{r+\epsilon}.
+\end{align}
+Indeed $P^{n-j}$ supplies $(n-j)(A,B)$, the connections add $(2(c+j)A,-2cB)$ and $z^{\eta n}$ supplies $(-\eta n,\eta nr)$. By Eq.~\eqref{eq:escape}, $C_{jc}/n>0.68-0.1-600/n>0.57$. At the top,
+$D_{nc}/n\ge1/101-600/n>0.009$ since $\eta r+\epsilon z/(r+\epsilon)\ge(r+z)/101$. Elsewhere $D_{jc}\ge-600n$. At every intermediate level the first contribution is multiplied by at least $10^4$. Thus every combined diagonal exceeds $0.009n$.
+
+The remaining strictly lower triangular entries in $d\partial_bY$ have moduli bounded by Eq.~\eqref{eq:commbound} divided by $(t_n\sqrt G)^m$. At any distance there are at most three channels in each row or column. Both absolute sums are bounded by
+\[
+ 3\cdot10^8 n^2\,\frac{2}{t_n}
+ \left(1-\frac{1.2\cdot10^6 n}{t_n}\right)^{-1}<10^{-4}n .
+\]
+By the row and column norm inequality the matrix plus its adjoint therefore costs at most $2\cdot10^{-4}n$. Strict positivity follows on all levels, including level zero.
+
+At the center each flux is $O(d^{2\ell+2-2n+\eta n})$ for fixed $b$, with integrable divergence. At $a=0$ the weights are regular and $F_a\ge0$. The integrated real degree is $1-n+2\nu$. The dilation test forces this to be positive for a nonzero mode, since zero bulk now kills every $v_{0c}$. Consequently
+\[
+ -\Re s>(n-1)\mu/2-\rho>0.08n ,
+\]
+where the second inequality follows from Eq.~\eqref{eq:rates} at $n=10^6$ and increases in margin thereafter. This proves Theorem~\ref{th:gap}. The argument uses only finitely many derivatives for each degree, but their number is unbounded across degrees.
+
+\subsection{An independent continuation of the scalar transforms}
+
+The preceding proof leaves open a technical question about the scalar argument. Can the actual potentials in Eq.~\eqref{eq:laplace} stay positive through an unbounded number of transforms? The following estimate answers this question at a much smaller slope. It illustrates the reason for counting first derivatives in the coupled proof.
+
+\begin{proposition}\label{prop:scalar}
+For $\ell\ge10^{60}$ let $N=\lfloor\ell/10^{59}\rfloor$. The axial transforms through order $N$ have positive potentials. With $\kappa=N+1/2$ they give $-\Re s>(N+1/2)\mu/2-\rho$.
+\end{proposition}
+\begin{proof}
+Put $\lambda_*=1/\sqrt L$. Replace the second-order update in Eq.~\eqref{eq:lapreg} by two successive steps
+\[
+ b_{j+1}=b_j+\lambda_*\mathfrak m(f_j),\qquad
+ f_{j+1}=f_j+\lambda_* b_{j+1},\qquad b_0=0 .
+\]
+Here $b_j$ is local to this recursion. Carry $f_x,f_\sigma$ as separate components, updating them in the second step by the derivatives of the same increment. Each step now uses at most one derivative of a component of the state.
+
+At each real center majorize the absolute Taylor coefficients in the two displacements by the coefficients of a series in their sum $s'$. Thus a term of total degree $k$ carries the corresponding binomial factors. Write $\preceq$ for this comparison and put
+\[
+ R_*=10^{-30},\qquad D_*=10^{-13},\qquad
+ H(y)=\sum_{k\ge0}\frac{(y/R_*)^k}{(k+1)^2},\qquad
+ U_*(s',t)=D_*H(s'+10^{27}t).
+\]
+Subtract the central values of $(G,G_x,G_\sigma,0)$ from the four components. On the polydisc of radius $0.00025$ the bounds of Lemma~\ref{lem:paths} and Cauchy's estimate bound $G,J$ and their first derivatives by $10^8$. Thus the initial discrepancies at degree zero are bounded by $10^9/L$ and at degrees $k\ge1$ by $10^9(4000)^k$. Both fit $U_*(s',0)$, as one sees first at $k=1$ and then by ratios.
+
+Split the convolution defining $H^2$ at its midpoint. On each half one denominator is at least $(k+1)^2/4$, so summation gives $H^2\preceq16H$. Hence $HH'\preceq8H'$ and $H\preceq4R_*H'$. Use $H,H'$ at the translated argument. If the four discrepancies fit $U_*$, expansion about $G_{\rm center}>0.99$ gives
+\[
+ 1/f\preceq 1/0.99+2D_*H,\qquad
+ \partial_i\log f\preceq10^9H,\qquad
+ \partial_{ik}\log f\preceq16D_*H'+10^{20}H .
+\]
+For the first bound sum the geometric tail with ratio $16D_*/0.99$. For the others use $f_i\preceq10^8+D_*H$, $f_{ik}\preceq D_*H'$ and $f_{ik}/f-f_i f_k/f^2$. Multiplication by $x$ on either $H$ or $H'$ costs at most two, since multiplication by a displacement costs at most $4R_*$. Expanding
+\[
+ \mathfrak m(f)=-2+x^2\left[\partial_{\sigma\sigma}
+ +2x\partial_{x\sigma}+(x^2-1)\partial_{xx}
+ +\partial_\sigma+2x\partial_x\right]\log f
+\]
+gives the majorant $10^5D_*H'+10^{24}H\preceq10^{27}D_*H'$. The update of $f$ and its first derivatives has the same bound on its rate. Since the higher translation coefficients are positive, each step is dominated by $t\mapsto t+\lambda_*$. This induction on germs uses a nonzero central denominator throughout.
+
+The total displacement is at most $2N\lambda_*10^{27}\le0.02R_*$. As $H(0.02R_*)<2$, the potential seed and both first derivatives change by at most $2D_*$ at every real center. In particular $f_j>0.98$ and
+\[
+ |A_j-A|\le3.1\left(2D_*/0.98+2D_*10^8/0.98^2\right)<0.001.
+\]
+For $r>0$ divide Eq.~\eqref{eq:bracket} by $(1-x)(2N+1)$. The result is a weighted mean of the $A_j$ plus $z/(2r)$, exceeding $0.34-0.001$ by the $2A$ inequality in Eq.~\eqref{eq:escape}. At $r=0$ the undivided bracket is $2\kappa$. Equation~\eqref{eq:gain} gives the assertion.
+\end{proof}

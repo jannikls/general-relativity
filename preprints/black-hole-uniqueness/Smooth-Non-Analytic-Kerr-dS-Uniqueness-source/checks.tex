@@ -1,0 +1,47 @@
+\section{Algebraic and numerical checks}\label{app:checks}
+
+The checks in this appendix test normalization, signs and cancellation. The classification argument is analytic. In particular its radius of proximity does not come from fitting sample data.
+
+\subsection{Polynomial identities and formal scope}
+
+One may check the curvature commutator in Eq.~\eqref{w:wave} by writing each chirality in a cyclic orthogonal basis with a general symmetric trace-free matrix. The two matrices give ten independent coefficients over the complex numbers. Adjoining $h$ gives eleven variables. Since the difference is homogeneous quadratic, checking each coordinate direction and each sum of two different coordinate directions suffices. The resulting $66$ substitutions test all $36$ pair entries. A separate symbolic expansion treats opposite chiralities as independent and checks the Bianchi substitution for the current and its real commutator. Integer polynomial calculations for Appendix~\ref{id:pd} distinguish the two possible signs of the NUT term.
+
+The companion contains $82$ named theorems in Lean~4.37.1. They include directional jet identities, projected wave and Bianchi algebra, the change of Killing basis, scaled Gram limits, the invariant boundary formula, a compact maximum argument, sphere integrals and algebraic reconstruction. Their hypotheses specify the input identities and inequalities. The spacetime derivation of those inputs, the continuation estimates, existence of a circle and the global isometry remain mathematical arguments in this paper. The declarations use only propositional extensionality, classical choice and quotient soundness in the recorded axiom reports.
+
+\subsection{Testing the equation away from type D}
+
+In a coordinate calculation, fourth-order Taylor series in the two transverse coordinates give the metric connection, the six-pair curvature operator and the second derivatives of the simple eigenvalue. Differentiating $v$ itself gives an independent value of $\Box v$. At $160$ working decimal digits the largest sampled value of
+\[
+ \frac{|\Box v+Vv|}{|\Box v|+|Vv|}
+\]
+was below $1.931\times10^{-125}$ in the $23$ tests with nontrivial denominator. Either fixed local sign of $f$ gives this same quotient.
+
+A separate calculation differentiates a moving orthonormal frame. It diagonalizes the odd block and computes $f$ from the even line. Of $52$ points, $46$ have three distinct eigenvalues, including Curzon--Chazy, twisting positive-$\Lambda$ Kasner and distorted Schwarzschild examples. The other six are type D controls, where the check uses curvature and the current directly. On the type I samples the maximum of $|V+\Box v/v|$ was below $4.77\times10^{-70}$ at $140$ working digits and $4.49\times10^{-100}$ at $170$ digits. At the lower precision the maximum of $|\Box v+Vv|$ was below $4.11\times10^{-93}$. Reversing the sign of the mixed term in Eq.~\eqref{w:scalar} raised even the smallest of these absolute wave residuals above $1.41\times10^{-23}$. The target for the identities was $10^{-60}$. These are floating-point diagnostics on local metrics.
+
+\subsection{Unequal rates at a distorted horizon}
+
+For the example in Fig.~\ref{fig:corner}, take $q=0.028$, $X=\cosh s$, $Y=\cos d$, $Z'=XY$, $\rho^2=(X^2-1)(1-Y^2)$ and
+\[
+ u=q\big((Z')^2-\rho^2/2\big),\qquad
+ \gamma=-2qX(1-Y^2)+q^2\rho^2\big(\rho^2/4-2(Z')^2\big).
+\]
+Here $s$ and $d$ are regular radial parameters at the horizon and north axis of the local vacuum metric
+\[
+ -e^{2u}\frac{X-1}{X+1}dt^2+
+ (X+1)^2e^{-2u}\left[e^{2\gamma}\big((\dd s)^2+(\dd d)^2\big)+\sin^2d\,d\phi^2\right].
+\]
+Here $h=0$ and $\kappa=e^{2q}/4$. The leading terms of the metric give the following limit for the Gram matrix of the divided generators,
+\[
+ \operatorname{Gram}\left(\frac{\partial_t}{\kappa s},\frac{\partial_\phi}{d}\right)
+ \longrightarrow 4e^{-2q}\operatorname{diag}(-1,1).
+\]
+The unit boost and rotation contractions therefore predict
+\[
+ H=-\frac{\operatorname{Re}V}{s^{-2}+d^{-2}}\ \longrightarrow\ e^{2q}.
+\]
+At $\max(s,d)=10^{-3}$ the largest sampled error in this coefficient is below $4.70\times10^{-7}$. This is a finite-distance effect. The diagonal orbit block in this example leaves the general mixed term to be estimated as in Lemma~\ref{w:sign}.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/corner.pdf}
+\caption{\label{fig:corner}A quadrupole distortion at $33$ type I points. The integer $j$ fixes $\max(s,d)=10^{-j}$ and $k$ fixes $s/d=10^k$. Points show (a) $|H-e^{2q}|$ and (b) $|f|$ on logarithmic scales. Lines join samples at the same outer radius. The splitting remains nonzero even where the potential is already well approximated by its leading term.}
+\end{figure}

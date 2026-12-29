@@ -1,0 +1,648 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={A sharp mass threshold for linear strong cosmic censorship in Reissner-Nordstrom-de Sitter},pdfsubject={Massive scalar resonances and Cauchy horizon transmission}}
+\newcommand{\Hloc}{H^1_{\mathrm{loc}}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\mass}{\mathfrak m}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\BL}{t_{\mathrm{BL}}}
+\newcommand{\I}{\mathrm i}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\epsilon}
+\newcommand{\RN}{Reissner--Nordstr\"om--de Sitter}
+\newcommand{\KN}{Kerr--Newman--de Sitter}
+\begin{document}
+\title{A sharp mass threshold for linear strong cosmic censorship\texorpdfstring{\\}{ }in \RN}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+A small positive mass turns the constant scalar solution into a slowly decaying monopole. We determine when this mode ceases to obstruct finite local energy at the Cauchy horizon of a fixed four-dimensional \RN{} black hole. For horizon radii $63/64$, $1$ and $3$, the critical mass is $M\mu_{\crit}=0.04866362891174061294\ldots$ in event-radius units. Generic smooth compactly supported one-sided data fail to have finite local energy for every positive mass through equality. Above the crossing, all such data have finite local energy through $M\mu=M\sqrt{0.009}$. The computer-assisted proof excludes competing poles for all angular momenta and unbounded real frequency, and bounds the interior transmission away from zero. It uses an exterior resonance expansion as analytic input. We also continue the axisymmetric mode on three curves of black hole parameters. The full rotating gap remains open. Separate double-null simulations quantify the sensitivity of finite-time mass inflation to grid refinement.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Massive scalar transmission at the Cauchy horizon}%
+         {\small\itshape Massive scalar transmission at the Cauchy horizon}
+
+\section{The mass threshold}\label{sec:main}
+
+A mode which decays exponentially outside a black hole can have an infinite transverse energy inside it. The comparison is between two rates in the same time coordinate. An exterior mode with frequency $\omega$ decays at rate $g=-\Im\omega$. At the right Cauchy horizon the change to a regular coordinate amplifies its ingoing derivative at a rate set by the inner surface gravity $\kappa_-$. Write
+\begin{equation}
+ z=\I\omega=g+\I t,\qquad \beta=g/\kappa_-,\qquad s=\mu^2,\qquad \mass=M\mu .
+ \label{eq:index}
+\end{equation}
+Here $t$ is a real frequency. We denote time by $\BL$ and use the convention $e^{-\I\omega\BL}$. A transmitted mode of positive decay rate has locally square-integrable transverse derivative precisely for $\beta>1/2$. This observation leaves two spectral questions. Does the mode enter the singular component with nonzero amplitude? Can another angular momentum or another frequency give a slower decay?
+
+We answer both questions for a neutral, minimally coupled scalar $(\Box_g-\mu^2)\phi=0$ on one fixed, near-extremal \RN{} (RN--dS) metric. The event radius is the unit of length. We use the linear $\Hloc$ formulation of strong cosmic censorship, in which the obstruction is failure of local finite scalar energy.
+
+\begin{definition}[One-sided data]
+Take smooth Cauchy pairs supported in a fixed compact radial interval with nonempty interior in the static exterior, with unrestricted smooth angular dependence. Set the input from the opposite event horizon to zero. Generic means open and dense in the smooth topology at fixed support.
+\end{definition}
+
+\begin{theorem}[Static transition]\label{th:static}
+Let $r_-=63/64$, $r_+=1$, $r_c=3$ and $0<s\leq 0.009$. There is a unique mass $\mass_*=M\mu_{\crit}$ at which a resonance lies on $g=\kappa_-/2$. In the scalar normalization of Eq.~\eqref{eq:trans},
+\begin{align}
+ \mass_* &=0.04866362891174061294\ldots, &
+ T(\omega_{\crit})&=1.02521859223081717043\ldots\label{eq:main}
+\end{align}
+For $0<\mass\leq\mass_*$ the only pole in $0\leq g\leq\kappa_-/2$ is a simple, purely imaginary frequency in the spherical sector. Generic one-sided solutions fail to be in $\Hloc$ at the right Cauchy horizon. The divergence at equality is logarithmic.
+
+For $\mass_*<\mass\leq M\sqrt{0.009}=0.083776968047\ldots$, the infimum of $\beta$ over the entire spectrum is strictly above $1/2$ at each fixed mass. Every one-sided solution as above extends in $\Hloc$ across the right Cauchy horizon.
+\end{theorem}
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=.94\linewidth]{figures/threshold.pdf}
+\caption{\label{fig:threshold}The closed half-index strip on the static metric. The open circle denotes the massless constant. The filled endpoint belongs to the divergent case. Interior points use midpoints of the enclosures of $s/g$ in the eight index panels containing $a=0$. The line guides the eye. The empty region extends through the indicated upper mass for every real frequency.}
+\end{figure}
+
+The exact boundary in Fig.~\ref{fig:threshold} is the zero of an exterior Wronskian at $z=\kappa_-/2$. The printed digits in Eq.~\eqref{eq:main} truncate enclosures of width $10^{-44}$. Monotonicity decides the side of the zero even arbitrarily close to it. The massless constant has vanishing derivative and is excluded from the theorem.
+
+The spectral criterion and the competition of de Sitter, photon-sphere and near-extremal families appear in the work of Cardoso \emph{et al.}~\cite{cardoso}. Hintz and Vasy~\cite{hv} derived Cauchy horizon regularity from exterior decay. We use their exterior estimates in Sec.~\ref{sec:energy}. Our additional inputs are a classification in the closed strip and a lower bound for transmission. The proof combines a local calculation at the moving pole with two global exclusions. One uses positivity on a circle in a complex radial coordinate. The other deforms the radial interval near the trapped null orbit. Together they avoid a cutoff in angular momentum or real frequency.
+
+For \KN{} (KN--dS) we study one branch with azimuthal number $m=0$. The rotating massless problem has been studied over a much wider set of geometries~\cite{davey}. For the massive field we give continuous bounds along three parameter curves and classify the angular ground state in a bounded frequency rectangle. We specify the remaining gaps in Sec.~\ref{sec:limits}. The nonlinear evolutions in Sec.~\ref{sec:nonlinear} use different metrics as initial backgrounds.
+
+\section{Separation and transmission}\label{sec:sep}
+
+Write $b=1-\eps$, $p=1$, $c=3$ for the inner, event and cosmological radii and $d=-4-b$ for the fourth root. The rotation parameter is $a$. Coefficient comparison gives
+\begin{align}
+ L&=\Lambda/3=(a^2+d^2-4b-3)^{-1},&
+ M&=-L[3b+d(4b+3)]/2,\qquad Q^2=-3Lbd-a^2, \nonumber\\
+ A(r)&=r^2+a^2,&
+ \Delta&=A(1-Lr^2)-2Mr+Q^2=-L\!\!\prod_{h\in\{b,p,c,d\}}\!(r-h).
+ \label{eq:roots}
+\end{align}
+With $x=\cos\theta$, $Z=1-x^2$, $Y=1+La^2x^2$, $\Xi=1+La^2$, $\rho^2=r^2+a^2x^2$, our metric is
+\begin{equation}
+ \dd s_{\rm geom}^2=-\frac{\Delta}{\rho^2}
+ \left(\dd\BL-\frac{aZ}{\Xi}\dd\varphi\right)^2
+ +\frac{ZY}{\rho^2}\left(a\,\dd\BL-\frac{A}{\Xi}\dd\varphi\right)^2
+ +\rho^2\left(\frac{\dd r^2}{\Delta}+\frac{\dd x^2}{ZY}\right).
+\end{equation}
+The density in these coordinates is $\rho^2/\Xi$. Applying the divergence formula to $e^{-\I\omega\BL+\I m\varphi}R(r)B(x)$ yields
+\begin{align}
+ (\Delta R')'+\left[\frac{(A\omega-a\Xi m)^2}{\Delta}-sr^2-\lambda\right]R&=0,\label{eq:radial}\\
+ -(ZY B')'+\left[sa^2x^2+\frac{(aZ\omega-\Xi m)^2}{ZY}\right]B&=\lambda B .\label{eq:angular}
+\end{align}
+The angular field is smooth at the poles. For $a=0$ the eigenvalues are $j=\ell(\ell+1)$ for integers $\ell\geq0$. The static radial equation then has no dependence on $m$.
+
+Define the tortoise variable by $X'=A/\Delta$ using real logarithms of absolute distances to the roots, and $\kappa_h=|\Delta'(h)|/(2A(h))$, with $\kappa_-=\kappa_b$. For $m=0$ write $R=e^{\sigma zX}f$. The quadratic frequency term cancels, giving
+\begin{equation}
+ (\Delta f')'+2\sigma zAf'+(\sigma zA'-sr^2-\lambda)f=0 .
+ \label{eq:gauge}
+\end{equation}
+Let $I_h$ and $O_h$ be the solutions with $\sigma=-1$ and $+1$, respectively, with analytic factor $f(h)=1$. At a repeated exponent choose the log-free solution. A quasinormal mode is ingoing at $p$ and outgoing at $c$. The ingoing event solution continues across $p$ by keeping $f$ regular in the advanced chart. Put $W(U,V)=\Delta(UV'-U'V)$. Constancy of the Wronskian gives
+\begin{equation}
+ \F=W(I_p,O_c),\qquad
+ T=\frac{W(I_p,O_b)}{W(I_b,O_b)},\qquad W(I_b,O_b)=2zA(b).
+ \label{eq:trans}
+\end{equation}
+The last identity follows by going to $b$ from the interior. We may set $X=0$ at the matching point. An additive shift cancels between the same-sign waves in the coefficient $T$. This fixes the normalization for $R$ itself. The coefficient is an amplitude and can exceed unity.
+
+Near $b$, $X=-\log(r-b)/(2\kappa_-)+O(1)$. Write $v=\BL+X$, $u=\BL-X$ and $V_-=-e^{-\kappa_- v}$. The $O_b$ component is smooth at fixed $u$. The $I_b$ component has factor $(-V_-)^{z/\kappa_-}$ times a smooth factor with nonzero limit. For $z\ne0$ and $T\ne0$, its transverse energy therefore contains the integral
+\begin{equation}
+ \int_0^\delta y^{2\beta-2}\,\dd y .
+ \label{eq:power}
+\end{equation}
+A proof for smooth data must also show that the coefficient of this mode is generically nonzero and that the remainder has finite energy.
+
+\section{Continuation from the constant solution}\label{sec:continue}
+
+\begin{theorem}[Transmitted branch]\label{th:branch}
+Fix $p=1$, $c=3$. On each geometry interval in Table~\ref{tab:tiles} the axisymmetric angular ground state issuing from the constant continues for $0\leq\beta\leq1/2$. The branch is locally real analytic, with one-sided restrictions at the endpoints. It satisfies $\dd s/\dd g>0$ and $T>1$, including the removable limit at zero. Each positive-mass zero on it is simple in this separated problem. The crossing at $\beta=1/2$ is transverse.
+\end{theorem}
+
+\begin{table}[tb]
+\caption{\label{tab:tiles}Each mesh pairs one geometry coordinate with $\beta$. The last three columns are lower endpoints, rounded down, for the slope, transmission and transmission restricted to the crossing. An edge is counted once and tested from both sides.}
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Geometry interval & Mesh & Edges & $\dd s/\dd g$ & $T$ & $T_*$\\
+\midrule
+$a\in[0,0.45],\ \eps=1/64$ & $256\times8$ & 3832 & 1.03565946 & 1.01075105 & 1.019702747\\
+$\eps\in[1/256,1/16],\ a=0$ & $1024\times8$ & 15352 & 0.56687744 & 1.00114890 & 1.003591790\\
+$\eps\in[1/256,1/16],\ a=3/8$ & $1024\times16$ & 31728 & 0.73408211 & 1.00220932 & 1.003302261\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A regular parameter at zero}
+
+At $z=g>0$ use the unknowns $u_s=s/g$, $l=\lambda/g$ and flux $q=\Delta f'/g$. The radial system becomes
+\begin{equation}
+ \Delta f'=gq,\qquad
+ \Delta q'=-2\sigma gAq+\Delta(u_s r^2+l-\sigma A')f .
+ \label{eq:scaled}
+\end{equation}
+For $q_\theta=ZY B'/g$ the even angular problem gives
+\begin{equation}
+ ZY^2 B'=gYq_\theta,\qquad
+ ZY^2 q_\theta'=-ZY\big[Y(l-a^2x^2u_s)+a^2Zg\big]B .
+\end{equation}
+Start each pair at $(1,0)$. Take as residuals the determinant of $(f,q+\sigma Af)$ at $r=3/2$, event column first, and $q_\theta(0)$ starting at $x=1$. At $a=0$ use $l$ for the second residual. The same scaled radial columns at $(p+b)/2$ give the quotient in Eq.~\eqref{eq:trans}. Each column has had its physical flux divided by $g$.
+
+At $g=0$ the two residuals reduce to
+\begin{equation}
+ A(p)+A(c)-\int_p^c(u_s r^2+l)\,\dd r,\qquad l-a^2u_s/3 .
+ \label{eq:limit}
+\end{equation}
+Thus $u_s=(A(p)+A(c))/J_0$, $l=a^2u_s/3$ with $J_0=\int_p^c(r^2+a^2/3)\,\dd r$. The Jacobian determinant is $-J_0$. This removes the degeneracy of the unscaled equations. At real $g$ the angular operator is self-adjoint. Comparison with the Legendre form places its second eigenvalue at or above $2-a^2g^2>1$. The computed eigenvalue is below $1$, so the polar solution with zero equatorial flux is the ground state.
+
+\subsection{Convergent local propagation}
+
+We give details of the computation since a residual of small magnitude at isolated frequencies would leave both existence and connectedness undecided. In a unit step variable write both systems as $D y'=H y$ with polynomial coefficients. Use first derivatives with respect to $(u_s,l,g)$ and the scalar norm $|w|+2^{-10}\sum|\partial w|$. Sum this norm over vector entries. The product rule gives submultiplicativity. At a singular start put $e=1$, elsewhere $e=0$. The coefficient of order $n$ obeys
+\begin{equation}
+ \sum_{j=0}^{\min(n,9)}
+ \big[(n-j)D_{j+e}\mathrm{Id}-H_{j+e-1}\big]y_{n-j}=0 ,
+ \label{eq:taylor}
+\end{equation}
+where missing coefficients vanish. The degrees of $D,H$ are at most six and eight. The leading block is triangular at a singular start because the forcing in the second row has zero constant term. Solve that row first. Every division checks that its divisor excludes zero. For the interior use $r=1+\eps\xi$ and retain the close factors as $\eps\xi$ and $\eps(1+\xi)$ to preserve the starting zero exactly.
+
+For $n\geq48$ divide Eq.~\eqref{eq:taylor} by $n$. Divide the sum of all higher $|D_i|$, $i>e$, and all matrix coefficient entry norms weighted by $1/48$, by $|D_e|$. The resulting upper bound $\rho_0$ must be below unity. Including a term from the current unknown in this estimate is valid since moving a cost $b_0$ to the left gives $(a_0-b_0)/(d_0-b_0)\leq a_0/d_0$ for $0\leq b_0\leq a_0<d_0$. The next block of nine norms has maximum at most $\rho_0$ times the preceding maximum. If the last nine norms sum to $E$, the omitted tail is bounded by $9E/(1-\rho_0)$, multiplied by $1024$ for derivatives. We use 256-bit ball arithmetic and require the unscaled tail estimate below $10^{-13}$ by order $220$.
+
+\subsection{Existence, uniqueness and common edges}
+
+Let $H_*$ denote the pair of residuals, $x_*=(u_s,l)$ and $g_0=\kappa_-\,\mathrm{mid}(\beta)$ on a given rectangle. Two Newton updates at the midpoint geometry choose a center $c_0$ for a box of radii $1/16$ and $1/128$. Keeping the geometry interval valued, enclose $H_*(c_0,g_0)$ by $H_0$, the full unknown Jacobian by $\mathcal J$ and the $g$ derivative by $\mathcal D$. We require $\det\mathcal J$ to exclude zero and the image
+\begin{equation}
+ c_0-\mathcal J^{-1}H_0-\mathcal J^{-1}\mathcal D\,
+ \kappa_-\big(\beta-\mathrm{mid}(\beta)\big)
+ \label{eq:newton}
+\end{equation}
+to lie within three quarters of both radii. The inverse uses the explicit determinant formula.
+
+For any fixed parameters, integrate the $g$ derivative first at the center and then the unknown Jacobian along the segment to a candidate point. The interval matrices contain these averages. Using the actual averages in Eq.~\eqref{eq:newton} gives a continuous self-map of the closed box. A Brouwer fixed point solves the equations. The averaged Jacobian along a segment between any two solutions is invertible, giving uniqueness. Implicit differentiation gives the slope $u_s+g\,\dd u_s/\dd g$. Its positivity and the nonzero angular pivot imply simplicity at fixed $s>0$ by elimination of $l$. The interior determinant ratio is enclosed on the resulting solution box. Restricting the parameter difference to the upper face of the last index panel also encloses the crossing.
+
+For two neighboring rectangles put the entire root enclosure of each inside the other's uniqueness box on their common edge. For a coordinate of radius $r_0$, root interval $[l_0,h_0]$ and adjacent center $[c_-,c_+]$, the available distance is
+\begin{equation}
+ r_0-\max\{|l_0-c_+|,|h_0-c_-|\}.
+\end{equation}
+Using outward endpoints in units of $10^{-8}$ gives a minimum of $0.00599868$ over $50912$ shared edges of $26624$ closed rectangles. We also check every overlapping pair of index panels at the two intersections of the geometry curves. Uniqueness identifies the branches there. At zero frequency Eq.~\eqref{eq:limit} identifies the starting solution. The analytic implicit function theorem and Table~\ref{tab:tiles} now prove Theorem~\ref{th:branch}. The mesh certifies three one-dimensional families in geometry space. It gives no coverage of their convex hull.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.96\linewidth]{figures/branches.pdf}
+\caption{\label{fig:curves}The half-index mass of the transmitted branch. Lines join midpoint values of the last-face enclosures, and dots mark the independently tightened intervals of Table~\ref{tab:anchors}. The two shared geometries occur at $256\eps=4$. The rotating curves describe a single separated mode.}
+\end{figure}
+
+\begin{table}[tb]
+\caption{\label{tab:anchors}Half-index crossings in event-radius units. Entries in the last two columns are truncated. At each geometry the complete interval endpoints for both quantities are adjacent multiples of $10^{-44}$.}
+\centering
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$a$ & $\eps$ & $M\mu_*$ & $T_*$\\
+\midrule
+$0$ & $1/64$ & 0.04866362891174061294 & 1.02521859223081717043\\
+$3/8$ & $1/64$ & 0.04535886271664694494 & 1.02249023438318397295\\
+$0$ & $1/256$ & 0.02434503370665060147 & 1.00619198320792388835\\
+$3/8$ & $1/256$ & 0.02271484010050381214 & 1.00554877085305549337\\
+$0$ & $1/16$ & 0.09743827461853781987 & 1.11099151827023088146\\
+$3/8$ & $1/16$ & 0.09045621228086596954 & 1.09660479588486551935\\
+$0.45$ & $1/64$ & 0.04408954175626676377 & 1.02150336769711301207\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the seven geometries in Fig.~\ref{fig:curves} we tighten the calculation at $g=\kappa_-/2$ using 448 bits, tail tolerance $10^{-65}$ and order ceiling $600$. A final interval Newton inclusion with radii $10^{-49}$ gives the enclosures in Table~\ref{tab:anchors}. The root belongs to the previously proved uniqueness box in every case.
+
+\section{Covering the static strip}\label{sec:strip}
+
+For the next two sections fix $a=0$, $b=63/64$. Write $D_0=\Delta/r^2$ and $\psi=rR$. Equation~\eqref{eq:radial} becomes
+\begin{equation}
+ \psi_{XX}=\big[z^2+D_0(j/r^2+s+D_0'/r)\big]\psi .
+ \label{eq:wave}
+\end{equation}
+If $g<0$, the outgoing conditions give exponentially decaying ends in $X$. Integration by parts gives the spatial quadratic form
+\begin{equation}
+ \int_{\mathbb R}\big(|\psi_X-D_0\psi/r|^2+D_0(j/r^2+s)|\psi|^2\big)\,\dd X .
+\end{equation}
+It is nonnegative, whereas $-z^2$ is nonreal or negative for $g<0$. Conjugation reduces what remains to $t\geq0$. Use the slightly wider strip
+\begin{equation}
+ 0\leq g\leq G=0.0028,\qquad
+ \kappa_-/2=0.002708453875\ldots<G<\min(\kappa_p,\kappa_c,\kappa_-).
+ \label{eq:G}
+\end{equation}
+The strict upper bounds exclude nonzero integral indicial differences at the exterior ends. Frobenius theory therefore identifies smooth outgoing projections with the regular factors of Eq.~\eqref{eq:gauge}.
+
+\begin{proposition}[Static exclusions]\label{prop:exclude}
+For $0\leq s\leq0.009$ every resonance in Eq.~\eqref{eq:G} has $j=0$ and $|t|\leq1/8$.
+\end{proposition}
+
+We prove the proposition in two steps. The circle estimate covers $j>0$ with $t\leq1/12$ or $j>320t^2$. The remaining positive harmonics have $t>1/12$ and $2\leq j\leq320t^2$. A single deformation covers this sector and $j=0$, $t>1/8$.
+
+\subsection{An infinite quadratic form}\label{sec:circle}
+
+In this subsection use the local notation
+\begin{align}
+ C&=(1-d)/2,\quad x=C(3-r)/(r-d),\quad D=C(3-b)/(b-d),\quad
+ \rho=\sqrt D,\nonumber\\
+ A_p&=1/(2\kappa_p),\quad B=1/(2\kappa_c),\quad H=1/(2\kappa_-),\quad E=A_p-H,\nonumber\\
+ U&=DA_p-H,\qquad N=(1+D)B+U,\quad h=[2L(b-d)]^{-1},\quad q=18Lh-D/C .
+\end{align}
+The points $c,p,b,d,\infty$ map to $0,1,D,\infty,-C$. With $P=x(1-x)(D-x)$, set
+\begin{equation}
+ R=(C+x)x^{-Bz}(1-x)^{-A_p z}(D-x)^{Hz}F(x),\quad w=-\frac{B}{x}+\frac{A_p}{1-x}-\frac{H}{D-x}.
+\end{equation}
+For an outgoing solution $F$ is regular at both $0$ and $1$. Loops around those points generate the monodromy in the punctured disk $|x|<D$, so $F$ is single valued there and extends holomorphically to the disk. Since $1<\rho<D<C$, all polynomially weighted series on $|x|=\rho$ converge absolutely.
+
+In the pulled-back equation $\Delta/r_x^2=P/h$ and $(\log|\Delta/r_x|)'=P'/P-2/(C+x)$. Substitution gives $Pw=-BD+Nx-(B+E)x^2$ and $Pw^2-hr^4/\Delta=-4B(U-Ex)$. The resulting equation is
+\begin{equation}
+ (PF')'+2zPwF'+[x-q-hj+z(Pw)'-4Bz^2(U-Ex)+h(2L-s)r^2]F=0 .
+ \label{eq:circle}
+\end{equation}
+Set $v_n=\rho^n[x^n]F$. Pair the negative left-hand side with $F$ in normalized circle measure and take the real part. Before the final multiplication term the real diagonal and the two entries connecting $n-1,n$ are
+\begin{align}
+ d_n&=(1+D)n(n+1)+q+hj-(2n+1)Ng+4BU(g^2-t^2),\nonumber\\
+ e_n^-&=-\rho n(n-2Bz),\qquad e_n^+=-\rho(n-2Bz)(n-2Ez).
+\end{align}
+Indeed, applying the differential expression to $x^n$ leaves just three consecutive powers. Put $I=\rho(2B+E)$, $J=2\rho BE$, $F_2=DE^2$ and $R_n=\rho n^2-Ign+Jg^2$. The Hermitian entry $(e_n^-+\overline{e_n^+})/2$ has real part $-R_n+Jt^2$ and squared imaginary part $F_2(n-4Bg)^2t^2$.
+
+\subsection{Boundary rows and the angular exclusion}
+
+The first row has only one neighbor. To control it we keep two squares in the estimate of the multiplier. On $x=\rho\zeta$, $|\zeta|=1$, put $\eta=\rho/C$, $X_1=|1-\zeta|^2$, $Z_1=|1+\eta\zeta|^2$. Then
+\begin{equation}
+ |r|^2=\frac{(3+d\eta)^2-3d\eta X_1}{Z_1},\qquad
+ (\Im r)^2=\frac{(3-d)^2\eta^2 X_1(4-X_1)}{4Z_1^2}.
+\end{equation}
+The secant of $2Lh|r|^2$ on $[0,4]$ has intercept below $a_1=0.166$ and slope $K<k=2.036$. Its excess over the function is $K\eta X_1(4-X_1)/Z_1$. With $c_1=0.68$, $c_2=0.54$, the bounds $K\eta>c_1$ and $h(2L-0.009)(3-d)^2\eta^2/2>c_2$ give
+\begin{equation}
+ h(2L-s)\Re(r^2)\leq a_1+kX_1-|1-\zeta^2|^2(c_1/Z_1+c_2/Z_1^2).
+\end{equation}
+Here we used $\Re(r^2)=|r|^2-2(\Im r)^2$ and discarded a favorable $hs|r|^2$. The negative multiplier shifts the diagonal by $-a_1-2k$ and each edge by $k$. Applying Parseval to $(1-\zeta^2)F(\rho\zeta)/(1+\eta\zeta)^i$ and keeping degrees zero and one adds at least
+\begin{equation}
+ \sum_{i=1}^2 c_i\big(|v_0|^2+|v_1-i\eta v_0|^2\big),
+ \label{eq:squares}
+\end{equation}
+where $i$ is the integer summation index.
+
+For $n\geq2$, set $L_n=R_n-k$ and $\delta_0=0.45$. The inequalities
+\begin{equation}
+ L_n/n^2\geq\rho-IG/2-k/4>\delta_0,\qquad
+ 4BG<1,\qquad 2\delta_0 J>F_2+J^2/(4\cdot144)
+\end{equation}
+show by squaring that the edge modulus is at most $L_n$ for $t\leq1/12$. For arbitrary $t$, separate $Jt^2$ and use $\sqrt{x^2+y^2}\leq x+y^2/(2x)$ for $x>0$. The cost is at most $L_n+50t^2$ since $J+F_2/(2\delta_0)<50$.
+
+On the first edge, Eq.~\eqref{eq:squares} changes the real part to $k-R_1-(c_1+2c_2)\eta+Jt^2$. The part independent of $t$ lies between $0.4$ and $0.5$. Since $J+F_2/0.8<52$, its modulus is at most $0.5+52t^2$. Charge this bound to rows zero and one with factors $3/4$ and $4/3$ by Young's inequality. Each other edge costs its modulus on both adjacent rows.
+
+Write $b_t=0$ for $t\leq1/12$ and $b_t=50$ otherwise. Subtracting the two ordinary edge bounds, and using $0<4BU<90$, leaves at least
+\begin{equation}
+ hj+(\rho-1)^2 n(n+1)+q-\rho-a_1-(2n+1)(N-I)g-2Jg^2-(90+2b_t)t^2 .
+\end{equation}
+The constant $q-\rho-a_1-(N-I)G-2JG^2$ exceeds $-0.02$. Completing the square costs at most $(N-I)^2G^2/(\rho-1)^2<0.30$. For $n=1$ the linear loss is below $0.01$. In this row restore $L_1>-1.10$ and one $b_t t^2$ charge, add $c_1+c_2>1.2$, then subtract the actual first-edge charge. Row zero uses $q-NG-a_1-2k+c_1(1+\eta^2)+c_2(1+4\eta^2)-3/8>-2.1$. The row lower bounds are thus
+\begin{align}
+ n=0:\quad &hj-2.1-129t^2,\nonumber\\
+ n=1:\quad &hj-0.03-1.10+1.2-2/3-(90+208/3+b_t)t^2,\nonumber\\
+ n\geq2:\quad &hj-0.32-(90+2b_t)t^2 .
+ \label{eq:rows}
+\end{align}
+All finite decimals in these estimates denote rationals. The scalar inequalities are checked twice at 256 bits, including the two boundary rows. Since $h>1.5$, for $j\geq2$ and $t\leq1/12$ the smallest coarse lower bound is $1/240$. For $t>1/12$ and $j>320t^2$, discreteness forces $j\geq6$. Every frequency cost is below $210t^2$, so a common bound is $6(1.5-210/320)-2.1=2.9625$. Positivity contradicts Eq.~\eqref{eq:circle} unless $F=0$. This argument includes all Taylor coefficients and arbitrarily large angular momentum.
+
+\subsection{A radial deformation through the trapped point}\label{sec:spiral}
+
+To finish Proposition~\ref{prop:exclude}, let $y=-1/r$. Then $\dd y/\dd X=f(y)$ and the potential in Eq.~\eqref{eq:wave} is $f(j+W)$, where
+\begin{equation}
+ f=y^2+2My^3+Q^2y^4-L,\qquad
+ W=(s-2L)/y^2-2My-2Q^2y^2 .
+\end{equation}
+The unique exterior maximum of $f$ is at $y_0=(-3M+\sqrt{9M^2-8Q^2})/(4Q^2)$. On the left and right halves take $h=-1$ and $h=-1/3$, respectively. Set $u_0=y_0-h$, $w=(y-h)/u_0$. Thus $w=1$ at the maximum on either side. Use the deformation
+\begin{align}
+ a_0&=11/50,\qquad e=a_0(1+a_0^2),\qquad \phi=(a_0+e)\log w+e(1-w),\nonumber\\
+ Y&=h+u_0w e^{\I\phi},\qquad D=\dd Y/\dd y=e^{\I\phi}\big(1+\I[a_0+e(1-w)]\big).
+ \label{eq:spiral}
+\end{align}
+Both the position and tangent agree at the join. Multiply the angle by a parameter in $[0,1]$ to deform compact subarcs. The right disk misses zero and every other singularity. The left disk can meet the inner root only at $w=(1/b-1)/u_0$, where $|\phi|<2<\pi$ excludes the required negative direction. All other singularities lie outside. In the two end disks continue the Frobenius powers on the logarithmic cover. Both $\psi$ and $v_1=\psi_X$ are $O(w^{((a_0+e)t-g)/(2\kappa_h^{\rm end})})$, where $\kappa_h^{\rm end}$ is the surface gravity of the corresponding horizon. The exponent is positive for $t\geq1/12$.
+
+Set $P_0=a_0+\I$, $J=wD/f(Y)$, $B_0=(3/5)u_0(w-1)w$ and take the current
+\begin{equation}
+ \mathcal H=\Re(P_0v_1\bar\psi)+t B_0|\psi|^2 .
+\end{equation}
+Along increasing $y$, $w\psi_y=Jv_1$ and $w(v_1)_y=[Jz^2+wD(j+W(Y))]\psi$. Put $\tau=1/t$, $k=j/t^2$ and $A_0=\Re(P_0\bar J)$. Completing the square gives
+\begin{align}
+ w\mathcal H_y&=A_0|v_1+tB_0\bar J\psi/A_0|^2+t^2\mathcal C|\psi|^2,\nonumber\\
+ \mathcal C&=-\Re(P_0J)-B_0^2|J|^2/A_0+k w\Re(P_0D)\nonumber\\
+ &\quad+\tau[-2g\Im(P_0J)+(3/5)w(2w-1)]
+ +\tau^2[g^2\Re(P_0J)+w\Re(P_0DW(Y))] .
+ \label{eq:current}
+\end{align}
+
+We check $A_0>0$ and $\mathcal C>0$ for $0\leq s\leq0.01$ on the remaining sector. Its cover is $0<\tau\leq8$, $0\leq k\leq320$, together with $8\leq\tau\leq12$, $2\tau^2\leq k\leq320$. Indeed the monopole is already set aside for $\tau\geq8$, and positive $j$ is at least two. The upper angular edge is included. Since $\mathcal C$ is affine in $k$, test only the two endpoints in each range. On substitution the expression is quadratic in $\tau$. For $x+y\tau+z_2\tau^2$ on $[l,r]$ the Bernstein coefficients are its endpoint values and $x+(l+r)y/2+lr z_2$. Their positivity suffices by the nonnegative partition of unity. Subdivide when needed.
+
+Two endpoint details matter. At $w=0$ the product form $f(Y)=Q^2\prod_{\xi\in\{b,p,c,d\}}(Y+1/\xi)$ cancels the factor $we^{\I\phi}$ exactly in $J$. The first closed cell allows the full sine and cosine ranges. At $w=1$, $D=1+\I a_0$ and $D_w=\I a_0(1+\I a_0)-\I e$. Both $\Re(P_0D)$ and its first derivative vanish. As $f'(y_0)=0$, the same holds for $\Re(P_0J)$. On the final cell enclose half the second derivative of each of $-\Re(P_0J)$ and $w\Re(P_0D)$ using second-order Taylor arithmetic. Subtract the penalty divided by $(w-1)^2$ from the former bound. Both coefficients are strictly positive. The linear coefficient in $\tau$ and its sum with twelve times the quadratic coefficient are positive there as well. This proves strict positivity even at the join for every finite $t$ in the sector.
+
+The two halves require $1297$ and $2755$ accepted subintervals at 160 bits. A nontrivial solution cannot have both traces zero at a regular point. Equation~\eqref{eq:current} thus forces a continuous current to increase strictly between two zero limits. This proves Proposition~\ref{prop:exclude}.
+
+\section{Counting the moving pole}\label{sec:small}
+
+We now consider $0\leq g\leq G$, $|t|\leq1/8$, $0\leq s\leq0.009$ at $\eps=1/64$, for $a=0$ and $a=3/8$. The second calculation is confined to the axisymmetric angular ground state.
+
+\subsection{The angular eigenvalue}
+
+For $a=0$ use $\lambda=0$. In the rotating problem the operator $-\partial_x ZY\partial_x$ has constant ground state and gap at least two in measure $\dd x/2$. The perturbation $a^2(sx^2-z^2 Z/Y)$ has norm at most $\delta=a^2(s+|z|^2)<0.01$. The resolvent Neumann series on the unit circle preserves a rank-one spectral projection by homotopy. Normality of the unperturbed operator puts $|\lambda|\leq\delta$. Normalize the eigenvector as $1+w$ with $w$ of mean zero. Inverting on the complement gives $\norm{w}\leq\delta/(2-2\delta)$, hence
+\begin{equation}
+ \big|\lambda-a^2(s/3-z^2\langle Z/Y\rangle)\big|
+ \leq\delta^2/(2-2\delta),\qquad
+ 2/(3\Xi)\leq\langle Z/Y\rangle\leq2/3 .
+\end{equation}
+Differentiation using the symmetric bilinear pairing without conjugation costs at most $(1+\norm w^2)/(1-\norm w^2)<2$ times the perturbation derivative norm. We use $|\lambda_z|\leq4a^2|z|$ and $|\lambda_s|\leq2a^2$.
+
+\subsection{Two horizon series}
+
+Use the inward sign $\sigma=+1$ for $(r_0,o,r_1,r_2)=(p,b,c,d)$ and $-1$ for $(c,d,p,b)$. This sign is opposite to the exponent sign in Eq.~\eqref{eq:gauge}. With $r_m=3/2$, put
+\begin{align}
+ K&=(r_1-o)/(r_1-r_0),& D&=K(r_2-r_0)/(r_2-o),& x&=K(r_m-r_0)/(r_m-o),\nonumber\\
+ y&=x/D,& v&=x/K,& \rho&=(r_0-o)v .
+\end{align}
+The chart $r=r_0+\rho\xi/(1-v\xi)$ reaches the match at $\xi=1$ with $0<y<x<1$ and $|v|<1$. Set $R=e^{-\sigma zX}f$, $q=\sigma\Delta f_r$. For $\xi$ derivatives we have
+\begin{align}
+ \xi f'&=Uq,\qquad \xi q'=2zT_0(\xi)q+Vf, \nonumber\\
+ U&=\xi\sigma r'/\Delta,\qquad T_0(\xi)=AU,\qquad
+ V=\xi\sigma r'(sr^2+\lambda+2\sigma zr).
+ \label{eq:chart}
+\end{align}
+The pair starts at $(1,0)$ and gives physical column $(f,\sigma(q-zAf))$ at the match. Write $U_i=1/|\Delta'(r_i)|$, $T_i^*=A(r_i)U_i$. Partial fractions yield
+\begin{equation}
+ U=U_0+u_a\frac{\xi}{1-x\xi}
+        +u_b\frac{\xi^2}{(1-x\xi)(1-y\xi)},\quad
+ u_a=U_1x-U_2y,\quad u_b=U_2y(x-y).
+\end{equation}
+Replacing $U_i$ by $T_i^*$ gives the expansion of $T_0(\xi)$ with coefficients $t_a,t_b$. Moreover
+\begin{align}
+ V&=\sum_{i=0}^2 H_i\frac{\xi^{i+1}}{(1-v\xi)^{i+2}},\nonumber\\
+ (H_0,H_1,H_2)&=|\rho|(sr_0^2+\lambda+2\sigma zr_0,\ 2\rho(sr_0+\sigma z),\ s\rho^2).
+\end{align}
+The coefficient of $q_n$ is $n-2zT_0^*$, after which the equation for $f_n$ divides by $n$.
+
+\subsection{Tail control at the match}
+
+Use the norm $|u|+|\partial u|/256$ for a value and one derivative. After order $N$ denote the sums of future coefficient norms by $F_+,Q_+$ and put $n=N+1$. The two nonconstant factors multiplying $q$ have outputs $R_i=q_{i-1}+xR_{i-1}$, $B_i=R_{i-1}+yB_{i-1}$ starting at zero. Their future sums are bounded by $r_0'+r'Q_+$ and $b_0'+b'Q_+$, where
+\begin{equation}
+ r_0'=\frac{\norm{q_N}+x\norm{R_N}}{1-x},\quad
+ b_0'=\frac{\norm{R_N}+r_0'+y\norm{B_N}}{1-y},\quad
+ r'=\frac1{1-x},\quad b'=\frac{r'}{1-y}.
+\end{equation}
+For $Vf$ keep the four filter states $h_i$ at order $N$. Each step multiplies each old state by $v$ and adds, in order, the preceding $f$ coefficient, the new first state, the old second state and the old third state. With $a_v=(1-|v|)^{-1}$ the sums at zero future input are bounded by
+\begin{align}
+ p_0&=a_v(|v|\norm{h_0}+\norm{f_N}),\qquad p_1=a_v(|v|\norm{h_1}+p_0),\nonumber\\
+ p_i&=a_v(|v|\norm{h_i}+\norm{h_{i-1}}+p_{i-1}),\qquad i=2,3 .
+\end{align}
+Thus $W=\sum_{i=0}^2\norm{H_i}p_{i+1}$ bounds the stored contribution, while $V_*=\sum_{i=0}^2\norm{H_i}a_v^{i+2}$ bounds the gain on $F_+$. Summation of Eq.~\eqref{eq:chart} gives
+\begin{align}
+ nF_+&\leq |u_a|r_0'+|u_b|b_0'+(U_0+|u_a|r'+|u_b|b')Q_+,\nonumber\\
+ (n-\norm{2zT_0^*})Q_+&\leq W+V_*F_+
+ +2\norm z\big[|t_a|(r_0'+r'Q_+)+|t_b|(b_0'+b'Q_+)\big].
+\end{align}
+We require a positive remaining denominator on substitution. The inequalities hold first for every finite partial tail, uniformly in its length. Monotone convergence justifies their use for the full series. The orders are $550$ or $680$, with derivative errors enlarged by $256$.
+
+\subsection{Signs and strict separation}\label{sec:sign}
+
+Take the determinant $\F$ of the physical columns, including the angular response. Start with $256$ equal slabs of $0\leq t\leq1/8$. Recursively subdivide in $g,t,s$ until one of the following prescribed tests succeeds. For upper frequency endpoint strictly below $1/128$ require $\Re\F_z>0$, and on the face $t=0$ also $\F_s<0$. Otherwise require the complex image to exclude zero. Both tests include cell boundaries. At 160 bits there are $1500$ accepted static cells and $1567$ rotating cells.
+
+At fixed $g,s$ the derivative region begins at zero. Indeed $1/128$ is an original mesh boundary. In the slab touching it from below, every lower child split away from the top face must use the derivative test. Only a child retaining that face can stop with the direct test. Subdivision in other variables preserves this ordering. Since $\F$ is real at $t=0$ and $\partial_t\Im\F=\Re\F_z$, the derivative region contains no zero at positive $t$. All other positive frequencies in the rectangle are excluded directly.
+
+On the real $z$ axis $\F_g>0$ and $\F_s<0$. For $g>0$ the zeros of the scaled radial determinant are exactly those of $\F$. Theorem~\ref{th:branch} supplies the unique simple zero through equality. For $s>s_*$, $\F(\kappa_-/2,s)<0$, so no zero lies below or on the boundary. Continuity even gives a $g_s\in(\kappa_-/2,G]$ with no zero through $g_s$ for each such mass. Proposition~\ref{prop:exclude} reaches $G$ uniformly in all other static sectors. This yields a strict gap for each mass above the crossing without requiring any uniform distance from $\mass_*$.
+
+\section{Passage to local energy}\label{sec:energy}
+
+\subsection{Exterior input}
+
+We use the exterior resonance expansion for smooth compact sources in a stationary time smooth across the future event horizon. The needed statement is a finite-strip expansion up to a fixed collar across that horizon, with smooth exponentially decaying remainder on compact spatial subsets away from the inner horizon. We use the high-energy estimates and contour shift of Hintz and Vasy~\cite{hv}, in particular Propositions 2.12 and 2.17 and their proofs. The small positive mass clause of their Theorem 2.24 gives no numerical upper endpoint for our interval. We explain where the mass enters the argument.
+
+In semiclassical normalization the real scalar potential contributes at order $h_{\rm sc}^2$. The characteristic set, Hamilton flow, radial thresholds and subprincipal term at trapping are unchanged. Linearizing the critical null equation $(\dd y/\dd\BL)^2=f^2(1-f/f(y_0))$ gives
+\begin{equation}
+ \nu_{\rm trap}=\sqrt{-f(y_0)f''(y_0)/2},\qquad \nu_{\rm trap}/2-G>0.05132 .
+\end{equation}
+Thus the normally hyperbolic estimate has a strict margin. At bounded frequency analytic Fredholm continuation on the extended exterior allows the zeroth-order potential. The pole information comes from Proposition~\ref{prop:exclude} and Sec.~\ref{sec:sign}. Any nonzero exterior resonant state has a nonzero spherical harmonic projection. At a simple regular singular end a flat radial solution vanishes, ruling out an additional smooth state confined to the crossing collar. The simple zero in the spherical determinant gives a simple resolvent pole by the radial Green formula.
+
+A time cutoff puts the Cauchy problem in the compact source formulation. Smooth data absorb polynomial frequency losses in the contour shift. For $s\leq s_*$ remove the simple pole and choose $\kappa_-/2<\alpha<G$. For $s>s_*$ take $\kappa_-/2<\alpha<g_s$. In either case $\alpha<\kappa_-$. At a fixed interior $X=X_0$, the remainder with all derivatives decays as $O(e^{-\alpha\BL})$ for large $\BL$. The collar can be continued any fixed finite distance inside by smooth hyperbolic propagation. These exterior analytic estimates are inputs to the proof, separate from the ball calculations.
+
+\subsection{Interior estimate}
+
+Let $\psi$ now denote the remainder multiplied by $r$. In the interior $X$ is an evolution variable and
+\begin{equation}
+ \psi_{XX}-\psi_{\BL\BL}+B(X)(-\Delta_{\mathbb S^2})\psi+C(X)\psi=0,\quad
+ B=-D_0/r^2,\quad C=-D_0(s+D_0'/r).
+\end{equation}
+For $X_0$ sufficiently large, $B>0$, $B'\leq0$ and $B+|C|=O(e^{-2\kappa_-X})$. For $U$ bounded below integrate $(|\psi_X|^2+|\psi_{\BL}|^2+B|\nabla_\Omega\psi|^2)/2$ on $\BL\geq X+U$ and the sphere, calling the result $E(X)$. The boundary flux density is $-(|\psi_X+\psi_{\BL}|^2+B|\nabla_\Omega\psi|^2)/2$. Consequently
+\begin{equation}
+ (\sqrt E)'\lesssim |C|\norm{\psi}_2,\qquad
+ \norm{\psi(X)}_2\leq\norm{\psi(X_0)}_2+\sqrt 2\int_{X_0}^X\sqrt{E(Y)}\,\dd Y .
+\end{equation}
+Gronwall's inequality with integrable coefficient $(1+X-X_0)|C|$ yields
+\begin{equation}
+ \sqrt E+(1+X-X_0)^{-1}\norm\psi_2\lesssim e^{-\alpha U}.
+\end{equation}
+Commute time derivatives and rotations, and apply Sobolev embedding on translated half-lines times the sphere. At $U=\BL-X$ the pointwise bounds have at most this linear loss. At fixed $v$ integrate $\partial_u\partial_v\psi$ from $X_0$. Since $u=v-2X$, the source integral is bounded by a constant times
+\begin{equation}
+ e^{-\alpha v}\int_{X_0}^\infty(1+X-X_0)e^{-2(\kappa_--\alpha)X}\,\dd X .
+\end{equation}
+The initial $\partial_v\psi$ is already $O(e^{-\alpha v})$. On every bounded $u$ interval the transverse energy therefore costs at most a constant times $\int^\infty e^{(\kappa_--2\alpha)v}\,\dd v<\infty$. Tangential terms have at worst polynomial growth against $e^{-\kappa_-v}\dd v$. Division by $r$ is regular. Local Sobolev extension across the smooth boundary gives the claimed $\Hloc$ regularity of the remainder.
+
+\subsection{Generic excitation and equality}
+
+For the monopole, take Laplace variable $p_L$ and initial pair $(f_0,f_1)$ for $r\phi_{00}$. With the event solution on the left and cosmological solution $y_c$ on the right, the radial Green kernel is their product divided by their Wronskian up to sign. This formula continues from $\Re p_L>0$ by the horizon series. At $p_L=-g$ the event amplitude of the residue is proportional by a nonzero factor to
+\begin{equation}
+ \int y_c(p_L,X)(p_L f_0+f_1)\,\dd X .
+\end{equation}
+The free velocity can pair nontrivially with $y_c$, which cannot vanish on an interval. This continuous functional has a closed hyperplane as its kernel. Off the hyperplane, $T>1$ and Eq.~\eqref{eq:power} give a divergent derivative for $\beta\leq1/2$, logarithmically at equality. The monopole is constant in angle, so the obstruction occurs on every open angular patch. A finite-energy remainder cannot cancel it. Above the crossing only the remainder occurs. This finishes the proof of Theorem~\ref{th:static}.
+
+\section{Rotation and the near-extremal limit}\label{sec:limits}
+
+\begin{corollary}[Bounded rotating test]
+At $a=3/8$, $\eps=1/64$, $0<s\leq0.009$, restrict to $m=0$, the angular ground state, $|\Re\omega|\leq1/8$ and $0\leq g\leq\kappa_-/2$. The unique transmitted pole through $M\mu_*=0.04535886271664694494\ldots$ leaves this rectangle as the mass increases past that value.
+\end{corollary}
+\begin{proof}
+Use the rotating signs in Sec.~\ref{sec:sign} with the second row of Table~\ref{tab:anchors}.
+\end{proof}
+
+The full rotating all-mode spectral gap remains open. Higher angular states, nonzero $m$ and the rest of the real frequency axis require additional estimates. The shifted frequencies in Eq.~\eqref{eq:radial} differ at the two horizons, and the static energy argument fails in the superradiant range.
+
+A geometric diagnostic illustrates the issue. For an equatorial null orbit let $q=\Xi L_z/E_{\rm geo}-a$ in terms of its angular momentum and energy. The radial polynomial divided by energy squared is $(r^2-aq)^2-\Delta q^2$. Setting it and its derivative to zero and linearizing in $\BL$ gives
+\begin{align}
+ 4\Delta+4\sigma a\sqrt\Delta-r\Delta'&=0,\qquad q=r^2/(a+\sigma\sqrt\Delta),\nonumber\\
+ \nu_{\rm orb}&=\frac{\sqrt{6r^2-2aq-\Delta''q^2/2}}{q(\sigma A/\sqrt\Delta+a)} .
+\end{align}
+For $a=0.45$ and $\eps=1/64$, bracketing the co-rotating root by opposite signs gives $\nu_{\rm orb}/(2\kappa_-)=0.492475393299\ldots$. This geodesic number alone implies neither existence nor transmission of a resonance.
+
+\subsection{Scaling on the crossing branch}
+
+At fixed $a$ on the slices considered here, the solution near the constant has
+\begin{equation}
+ \frac{M\mu_*}{\sqrt{\kappa_-}}=
+ \frac{16}{18+a^2}\sqrt{\frac{10+2a^2}{2(26/3+2a^2/3)}}+
+ O(\eps|\log\eps|),\qquad T_*=1+O(\eps) .
+ \label{eq:asymptotic}
+\end{equation}
+To see this, let $u_s,l$ vary in a bounded complex neighborhood of the limiting solution. For $\beta$ in a slightly enlarged neighborhood of $[0,1/2]$, $g=O(\eps)$. Near the event horizon write $h=r-1$. The transport coefficient $2gA/\Delta$ in Eq.~\eqref{eq:scaled} is bounded in absolute value by $C\eps/[h(h+\eps)]$ and by $\nu/h$ with $\nu<1$ on a sufficiently small fixed interval. Indeed the residue at $h=0$ tends to $\beta$, and the remaining smooth factors vary uniformly little. The propagator from $k$ to $h$ is bounded by $(h/k)^\nu$. Regularity removes the homogeneous constant, giving
+\begin{equation}
+ |q(h)|\lesssim h\sup_{[0,h]}|f|,\qquad
+ |f(h)-1|\lesssim\eps\log(1+h/\eps)\sup_{[0,h]}|f| .
+\end{equation}
+Absorb the small factor and integrate the transport equation once more. The error in the integrated limiting forcing is $O(\eps|\log\eps|)$. The cosmological end remains uniformly simple and the angular problem is regular in parameters. Cauchy estimates on smaller neighborhoods give the same convergence for derivatives. The invertible linear system in Eq.~\eqref{eq:limit} now gives a unique nearby branch by contraction. At the crossing $s_*=\kappa_- u_s/2$ and $M\to16/(18+a^2)$, proving the first formula.
+
+On each interior half measure distance from the starting horizon in units of $\eps$. In that coordinate the singular transport term has the same strict exponent margin and the forcing is $O(\eps)$. Hence $q=O(\eps)$ and $f=1+O(\eps)$ at the match. The two signed columns tend to $(1,\pm A(p))$ with this error, giving the transmission limit. This argument gives no explicit overlap with the interval computation, which stops at $\eps=1/256$.
+
+\begin{remark}
+Hintz~\cite{hintz} proves convergence of the rescaled spectrum in bounded disks in Theorem 1.1. His Conjecture 1.5 asks for convergence on a shallow half-plane at fixed Klein--Gordon parameter as the inner radius tends to the event radius. Theorem~\ref{th:static} controls all real frequencies at a single geometry. Equation~\eqref{eq:asymptotic} follows one mode with a mass tending to zero. Uniform control of the other poles in this limit and Conjecture 1.5 remain open.
+\end{remark}
+
+\section{A separate characteristic problem}\label{sec:nonlinear}
+
+The comparison below concerns prescribed nonlinear data. We set $M=1$, $Q=0.94$, $\Lambda=0$ or $0.018$ and use the six field masses in Table~\ref{tab:grids}. These backgrounds differ from the metric of Theorem~\ref{th:static}. Write the metric as $-F\,\dd u\,\dd v+r^2\dd\Omega^2$ and set $S=\log F$, $\nu=r_u$, $\lambda=r_v$, $G_1=\phi_u$, $P=\phi_v$. For Maxwell component $QF/(2r^2)$ and the scalar normalization fixed by the null constraints, the equations and renormalized mass are
+\begin{align}
+ (r\nu)_v=(r\lambda)_u&=-F[1-Q^2/r^2-(\Lambda+s\phi^2)r^2]/4=:D,\nonumber\\
+ S_{uv}&=[2\nu\lambda+F(1-2Q^2/r^2)/2]/r^2-2G_1P,\nonumber\\
+ (rP)_u&=-\lambda G_1-srF\phi/4,\qquad
+ (rG_1+\nu\phi)_v=(r_{uv}-srF/4)\phi,\nonumber\\
+ C_i&=r_{ii}-S_i r_i+r\phi_i^2=0,\qquad i=u,v,\label{eq:null}\\
+ \varpi&=\tfrac r2(1+Q^2/r^2-\Lambda r^2/3+4\nu\lambda/F),\qquad
+ \varpi_v=r^2(s\phi^2\lambda/2-2\nu P^2/F).\nonumber
+\end{align}
+The mixed equations give $\partial_j(r C_i)=0$ for the other null direction $j$. For driven data prescribe $\phi(0,v)=0.06v^{-5/6}\cos(\mu v)$ starting at $v=12$. The oscillatory power is motivated by massive-field asymptotics in asymptotically flat settings~\cite{tails}. The single cosine, its use at zero mass and its use for positive $\Lambda$ are model choices. We do not derive these data from exterior decay.
+
+\subsection{An interior ray with prescribed lapse}
+
+Take $0\leq u\leq1$, $\sigma=\log(1.035)$, $U=e^{\sigma u}-1$, $J=U_u$ and $k=0.12$. At $u=0$ put $F=0.002\sigma e^{-k(v-12)}$ and integrate $r_{vv}+kr_v=-rP^2$ from $r=r_-$, $\lambda=-10^{-5}$. On $v=12$ prescribe
+\begin{equation}
+ r=r_--U,\qquad
+ \phi=\phi(0,12)+0.035U/0.36,\qquad
+ S_u=\sigma-rJ(0.035/0.36)^2 .
+\end{equation}
+These choices solve the initial constraints.
+
+\begin{proposition}[Prescribed interior data]\label{prop:prescribed}
+For the stated masses, $r\to R(u)>0.55$, $\nu\to N(u)<0$ and $Fe^{kv}\to H(u)>0$ as $v\to\infty$ on this strip. For fixed $\mu>0$, set $p_0=5/6$, $C=-0.06\mu R(0)$ and
+\begin{equation}
+ K(v)=\frac{1}{2k}-\frac{1}{2}\Re\frac{e^{2\I\mu v}}{k+2\I\mu}.
+\end{equation}
+Then uniformly in $u$,
+\begin{equation}
+ \varpi=\frac{-2N(u)C^2}{H(u)} e^{kv} v^{-2p_0}[K(v)+o(1)] .
+ \label{eq:masslaw}
+\end{equation}
+At $\mu=0$ the same formula holds with $p_0=11/6$, $C=-0.05R(0)$ and $K=1/k$.
+\end{proposition}
+
+\begin{proof}
+Both inner radii lie between $0.65$ and $0.66$ by substitution in the horizon polynomial. Along $u=0$, $\int_{12}^\infty P^2\,\dd v$ is bounded above by
+\[
+ 2(0.06)^2\big(0.25+25/(36\cdot144)\big)(3/2)12^{-2/3}<0.00054 .
+\]
+The integrating factor in the initial constraint bounds the total radial decrease by $(10^{-5}+0.66\cdot0.00054)/k<0.004$, preserving positivity. On a finite rectangle assume
+\[
+ 0.55\leq r\leq0.75,\quad |\nu|\leq0.06,\quad |\phi|\leq0.1,\quad
+ |G_1|\leq0.03,\quad |S_u|\leq0.5 .
+\]
+These bounds hold strictly at $v=12$. They imply $F\leq0.000114 e^{-k(v-12)}$, $\int F\,\dd v<0.00096$ and $\int |D|\,\dd v<0.00048$ since the absolute bracket in $D$ is below two. Integrating $(r\nu)_v$ gives $r\nu<-0.020$ and $|\nu|<0.051$, hence $0.59<r<0.66$. Integration of $(r\lambda)_u$ gives $\int|\lambda|\,\dd v<0.007$, whence $\int|r_{uv}|\,\dd v<0.0017$.
+
+Set $B=rG_1+\nu\phi$. Initially $|G_1|<0.0035$, $|\nu|<0.036$ and $|\phi|<0.012$, giving $|B|<0.0031$. Its variation in $v$ is at most $0.1(0.0017+0.25\cdot0.75\cdot0.00096/4)<0.00018$. Thus $|B|<0.0036$, $|G_1|<0.018$ and $|\phi|<0.026$. To control the lapse integrate
+\[
+ G_1P=(B/r)\partial_v\phi-(\nu/(2r))\partial_v(\phi^2)
+\]
+by parts. The absolute suprema of $B/r,\nu/r$ are below $0.007,0.11$ and their variations below $0.0005,0.005$, respectively. The resulting bound on $|\int 2G_1P\,\dd v|$ is $0.006$. The remaining terms of $S_{uv}$ cost less than $0.014$ in absolute integral, giving $|S_u|<0.056$. This improves every assumed bound. The companion rational calculation verifies the constants. Local iteration of the mixed integral equations now continues to each finite $v$, since integration in $u$ also controls $P,\lambda,S_v$.
+
+The bounds on the tails are uniform since $|\lambda|$ and $|r_{uv}|$ are dominated by a constant times $|\lambda(0,v)|+e^{-kv}$. Thus $r,\nu,B$ converge uniformly. The equation for $\phi_u$ gives convergence of $\phi$ from its boundary value, and the integration by parts gives convergence of $S_u$. This proves the asserted lapse limit. Exponential convolution on the initial ray yields $\lambda(0,v)=O(v^{-2p_0})$, which transfers to the strip. Integrating $(rP)_u$ therefore gives $rP=Cv^{-p_0}\sin(\mu v)+o(v^{-p_0})$, with the sine replaced by one at zero mass.
+
+Finally the constraint integrates to
+\begin{equation}
+ \lambda(u,v)=F(u,v)\left[\frac{\lambda(u,12)}{F(u,12)}
+ -\int_{12}^v\frac{rP^2}{F}(u,w)\,\dd w\right].
+\end{equation}
+The part with $w<v/2$ is exponentially negligible. On the remainder put $\tau=v-w$. After extracting the power of $v$ the kernel is bounded by a constant times $e^{-k\tau}$. Keeping the moving phase gives $\int_0^\infty e^{-k\tau}\sin^2(\mu(v-\tau))\,\dd\tau=K(v)$, bounded below by a positive constant for fixed $\mu>0$. At zero the integral is $1/k$. Hence $r\lambda=-C^2v^{-2p_0}(K+o(1))$. Substitution gives Eq.~\eqref{eq:masslaw}.
+\end{proof}
+
+\subsection{Finite grids and refinement}
+
+For the event-horizon model we instead prescribe $F(0,v)=2\sigma\delta e^{\kappa_p(v-12)}$, $\delta=0.1e^{-50\kappa_p}$ and $\sigma=\log(1+0.36/\delta)$. Use $U=\delta(e^{\sigma u}-1)$ on the initial transverse ray with starting radius $r(0,12)$. Solve the initial null constraint backwards from $r=r_p$, $\lambda=0$ at $v=190$, retaining a buffer beyond the endpoint $v=62$. Controls have vanishing scalar and seed.
+
+The simulation advances $(\nu,G_1,S_u)$ by fourth-order Runge--Kutta in $v$, reconstructing the other fields by cubic prefix quadrature in $u$ at each stage. The event grids start at $512\times1600$ and the interior grids at $32\times1872$. We double both directions twice in each of $26$ configurations. Twelve further event grids include the two controls and additional resolution where the mass changes most. The total is $90$ grids. Both centered constraint monitors decrease under refinement. We normalize $|C_u|$ by $1+|r_{uu}|+|S_u\nu|+rG_1^2$ and use $|C_v|$ directly.
+
+\begin{table}[tb]
+\caption{\label{tab:grids}Empirical terminal masses at $(u,v)=(1,62)$ on the finest available driven event grids. The two right columns give the fitted slope of $\log\varpi(1,v)$ over the last half of the same run. The two backgrounds have $M=1$.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\mu$ & $\varpi$ (RN) & $\varpi$ (RN--dS) & Slope (RN) & Slope (RN--dS)\\
+\midrule
+0 & 9395.08 & 15068.38 & 0.3664 & 0.3895\\
+0.03 & 32656.16 & 52710.75 & 0.4395 & 0.4632\\
+0.04866 & 638.55 & 985.81 & 0.2635 & 0.2852\\
+0.1 & 16402.77 & 26999.51 & 0.4810 & 0.5040\\
+0.25 & 692457.86 & 1094869.04 & 0.6204 & 0.6406\\
+0.5 & 1179367.88 & 1690524.23 & 0.6208 & 0.6375\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.95\linewidth]{figures/refinement.pdf}
+\caption{\label{fig:refine}Driven event data at $\mu=0.04866$. Panel (a) uses the primary $2048\times6400$ grids. Panel (b) shows the terminal mass at the four highest resolutions. The traces in (a) end at the second point of each sequence in (b). Both mesh sizes halve at every step.}
+\end{figure}
+
+The largest sensitivity occurs at $\mu=0.04866$ in Fig.~\ref{fig:refine}. The changes from $1024$ to $2048$ subdivisions in $u$, divided by the $2048$ result, are $42.61\%$ for RN and $48.82\%$ for RN--dS. After extending to $8192\times25600$, the last changes relative to the preceding $4096$ results are $0.172\%$ and $0.197\%$. Across all driven event cases the last change relative to the preceding grid is below $0.22\%$. The two refined control mass drifts are below $1.6\times10^{-8}$. These comparisons give empirical convergence diagnostics for Table~\ref{tab:grids}. They provide no rigorous discretization error bounds.
+
+On the interior grids we reach $v=480$ and fit $\log\varpi+2p_0\log v-\log K$ over $246\leq v\leq480$. The twelve slopes range from $0.11971$ to $0.12014$ after rounding. Agreement with $k=0.12$ tests Eq.~\eqref{eq:masslaw} under the imposed lapse. The sampled terminal ray stays above radius $0.62$. These evolutions establish neither a generic nonlinear censorship transition nor a spacelike Kasner transition.
+
+\section{Reproducibility and scope}\label{sec:repro}
+
+The accompanying archive separates exact algebra, ball enclosures and floating-point diagnostics. It includes the C++ sources, the shared arithmetic headers, job lists, per-job digests, output intervals and the grid records. The interval calculations use FLINT with Arb arithmetic~\cite{arb}. The continuation records store the two center intervals, two solution intervals, slope and transmission. The final index panels also store $\mass_*$, $\mass_*/\sqrt{\kappa_-}$ and $T_*$. Integer endpoint pairs share the indicated decimal exponent.
+
+The release and sanitizer builds gave identical bytes for all $2531$ jobs. The independent angular calculation tests $11$ algebraic identities and $70$ strict scalar margins. A further $20$ identities cover the local charts, current and polynomial bounds. The four-dimensional derivation and related reductions include $74$ symbolic checks. The offline verification recomputes the adjacency and refinement tests and checks each archived output against both build records. A fresh compiled replay evaluates the interval inequalities themselves. The analytic passage from those inequalities to a theorem, including the exterior resonance expansion, requires the arguments given above.
+
+\clearpage
+\begingroup
+\raggedright
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{cardoso} V. Cardoso, J. L. Costa, K. Destounis, P. Hintz, and A. Jansen,
+Quasinormal modes and strong cosmic censorship,
+\href{https://arxiv.org/abs/1711.10502}{Phys. Rev. Lett. \textbf{120}, 031103 (2018)}.
+
+\bibitem{hv} P. Hintz and A. Vasy,
+Analysis of linear waves near the Cauchy horizon of cosmological black holes,
+\href{https://arxiv.org/abs/1512.08004}{J. Math. Phys. \textbf{58}, 081509 (2017)}.
+
+\bibitem{davey} A. Davey, O. J. C. Dias, and D. Sola Gil,
+Strong cosmic censorship in Kerr--Newman--de Sitter,
+\href{https://arxiv.org/abs/2404.03724}{arXiv:2404.03724} (2024).
+
+\bibitem{hintz} P. Hintz,
+Quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter spacetimes, preprint
+\href{https://arxiv.org/abs/2504.01734}{arXiv:2504.01734} (2025).
+
+\bibitem{tails} F. Pasqualotto, Y. Shlapentokh-Rothman, and M. Van de Moortel,
+The asymptotics of massive fields on stationary spherically symmetric black holes for all angular momenta,
+\href{https://arxiv.org/abs/2303.17767}{arXiv:2303.17767} (2023).
+
+\bibitem{arb} F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic,
+\href{https://arxiv.org/abs/1611.02831}{IEEE Trans. Comput. \textbf{66}, 1281 (2017)}.
+\end{thebibliography}
+\end{document}

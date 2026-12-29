@@ -1,0 +1,426 @@
+\section{Complex singularities of the two profiles}\label{sec:strips}
+
+Choose either shot and omit its index. We use $Q=Q_j$, $S=S_j$ and $P=P_j$ throughout the obstruction argument. The bounds $0.18<P<0.61$ and $0.9<\nu=\pi K_3/2<1$ suffice once the individual strips and the local estimates have been established. The first step is to locate the singularity on the imaginary radius.
+
+\subsection{Blow-up and a sector estimate}
+
+Let $q(y)=Q(iy)$. The recurrence \eqref{eq:recurrence} with sign $-1$ (order 170, 512 bits) checks regularity with $q>1$ to a point where $2000<q<3000,\ y>0.12$ and $|w|<16$ for $w=q'/q-q/\sqrt2$. Since
+\[
+ w'=-(3w+2/y)q/\sqrt2-w^2-2w/y-1,
+\]
+the vector field points inward at both endpoints and $q$ increases. While $q$ is finite the bound on $w$ controls $q'$, and $(1/q)'=-1/\sqrt2-w/q$ stays bounded away from zero on the negative side. Thus the solution ends at finite blow-up. On the interval after any cone point $y$ the error in this derivative is at most $16/q(y)$. Integration gives
+\[
+ P\in y+1/(q(y)/\sqrt2+[-16,16]).
+\]
+Applying this at $q>10^{18}$ gives Table~\ref{tab:profiles}. The first cone point has $P-y>1/32768$. For $0<d=P-y\le1/32768$, the enclosure gives $|q-\sqrt2/d|\le16\sqrt2<23$. Using $q'=q^2/\sqrt2+wq$ gives the second bound
+\[
+ d|q'-\sqrt2/d^2|
+ \le23(2\sqrt2+23d)/\sqrt2+16(\sqrt2+23d)<70.
+\]
+
+Put $h=P+ix,\ d=|h|,\ A=\sqrt{8/3}$. On the quarter-circle $h=d\zeta,\ |\zeta|=1,\ 0\le\arg\zeta\le\pi/2$, $V=dQ(iP-id\zeta)$ satisfies
+\[
+ V''=V^3+2d V'/(P-d\zeta)-d^2 V .
+\]
+Subtract $\sqrt2/\zeta$, linearizing its cube. The Euler pair $\zeta^3,\zeta^{-2}$ has Wronskian of magnitude 5. Initial errors $23d,70d$ propagate to at most $153d$ in each component (the sum of absolute coefficients is at most $51d$). The unit-derivative kernel at a source point $\eta$ is $(\zeta^3\eta^{-2}-\zeta^{-2}\eta^3)/5$. It and its $\zeta$ derivative are bounded by 1. In a $400d$ tube on each component, $|V|,|V'|\le2$, and the residual is bounded by
+\[
+ 4d/0.17+2d^2+(3\sqrt2+400d)(400d)^2<50d .
+\]
+Arc length below 2 closes the tube. Thus uniformly there
+\begin{equation}
+ |S-A/h|\le500,\quad |S_x+iA/h^2|\le500/d,\quad
+ |1-3Q^2+6/h^2|\le4000/d.
+ \label{eq:p2}
+\end{equation}
+This is a sector argument and needs no meromorphicity.
+
+\subsection{Covering the rest of the strip}
+
+For $b_0=1/65536$, the remaining rectangle $0\le\Re x\le16,\ 0\le\Im x\le P$, outside $0\le\Re x\le b_0,\ 0\le P-\Im x\le b_0$, is covered by Taylor disks. The bounds are shown in Fig.~\ref{fig:strip}. The enclosures give $|Q|<10^7,\ |Q'|<10^{14}$. Each trajectory starts at the real germ, moves along the real axis and then vertically, except near zero where the first disk is used directly. 
+
+The initial disk has radius $1/16$ and $M<16$, covering the lower left through $1/64$ in both coordinates, including the half-spacing margins for centers left of $1/64$. The test $x+\Delta/2<1/64$ puts their lower boxes within distance $\sqrt2/64$ of zero. The disk majorants are checked explicitly there with $r=\sqrt2/(64B_0)$. 
+
+The real centers have 32 subintervals on $[0,b_0]$ and on each dyadic interval through $1/8$, then 96, 96, 224 subintervals ending at $1/2,2,16$. The 865 columns per profile have nondecreasing spacings. In a vertical step of height $B_0/4$ and horizontal half-width $\Delta/2$, the farthest corner ratio $r=\sqrt{(B_0/4)^2+(\Delta/2)^2}/B_0<0.95$. Sum the majorants $M/(1-r)$ and $M/(B_0(1-r)^2)$. For the complex recurrence we use Eq.~\eqref{eq:taylortest} with $M^2$ in place of $3M^2$, since the variation is absent. Starting from radius $1/2$ away from zero, halve until the test passes, taking $M$ to be an upper bound for $1.02(|Q|+B_0|Q'|+0.001)$. Use $256$ bits and order $76$, increased to $164$ for the initial diagonal step. The heights used exceed the respective $P$, or $P-b_0$ for columns left of $b_0$. The total for the two branches is $1730$ columns and $71986$ vertical steps. 
+
+Vertical strips agree on their overlaps by analytic uniqueness from the bottom. The arc patches agree with the axis and with this continuation, first below the corner and then along overlapping arcs. The two descriptions overlap since $\sqrt2 b_0<1/32768$.
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/strip.pdf}
+\caption{\label{fig:strip}Bounds over the complex columns for (a) the ground profile and (b) the first nodal profile. The solid and dashed traces give the logarithms of the upper bounds for $|S_j|$ and $|S_j'|$, obtained by multiplying the bounds for $Q_j,Q_j'$ by $2/\sqrt3$. The column index is equally spaced. The upper axis gives selected real centers on the nonuniform grid.}
+\end{figure}
+
+The tail in Sec.~\ref{sec:rays} completes the strip. Reflection and conjugation cover both signs. This verifies the nodal strip without any Fourier-positivity assumption.
+
+\section{A decaying field with a free center value}\label{sec:gaussian}
+
+From now on $0<\varepsilon\le\varepsilon_0$. The goal is to construct a field in which decay is built in and to measure the remaining error at zero.
+
+Use the full complex cosine Wiener algebra of absolutely summable coefficients, with multiplication given by the cosine product formula. Write $\mathcal A$ for its closed odd-index subspace, with $|f|=\sum_{n\ge1,\ n\ {\rm odd}}|f_n|$ for $f=\sum f_n\cos n\tau$. This subspace is closed under triple products, with $|fgh|\le |f||g||h|$. Throughout the proof a high mode has odd index $n\ge3$, and $\|\cdot\|_\infty$ denotes the spatial supremum of the Wiener norm. Write $W_*=xS\cos\tau$, omitting the index $j$. On the real axis $|W_*|\le10^3\min(x,1)$ by Sec.~\ref{sec:shots}.
+
+\subsection{The linearized fundamental}
+
+On the real half-line the bounded Dirichlet inverse $G$ of $-\partial_x^2+1-3Q^2$ has value plus first derivative norm at most $F^2$ on unit bounded inputs. On $[0,16]$ a zero-data particular solution and the unit-slope solution have separate bounds $17e^{1202\cdot16}<F^{1/2}$ by Gronwall. The latter is $xp$, where $p$ is the variation from Sec.~\ref{sec:taylorshots}. On the tail $3Q^2<10^{-11}$ by the scalar tail estimate. With prescribed value $v$ at 16 the massive Dirichlet formula gives sup at most $2(|v|+1)$, derivative at most $4(|v|+1)$ by differentiating the kernel, and Robin value bounded by $1+2\cdot10^{-11}(|v|+1)$. The coefficient of $v$ in that Robin value is bounded by $2\cdot10^{-11}$ by subtraction. Matching the two sides gives a scalar equation for the initial slope with divisor of magnitude at least $2\cdot10^5-2\cdot10^{-11}10^6>10^5$. Its right side is at most $4F^{1/2}$. This proves existence, uniqueness and the claimed inverse bound.
+
+\subsection{The Gaussian subtraction}
+
+Set $Z=W_*+a\cos\tau+h$, with $h$ high, $E(x)=e^{-x^2}$ and $\lambda_n=\sqrt{n^2(1-\varepsilon^2)-1}/\varepsilon$ for $n\ge3$. The fixed point map is
+\begin{equation}
+ a\mapsto G\{[N(Z)-N(W_*)]_1-3Q^2a\},\qquad
+ h\mapsto H(Z)-E H(Z)(0),
+ \label{eq:p3}
+\end{equation}
+where $N(Z)=Z^3/x^2$ and $H$ is \eqref{eq:C3}. At a fixed point write $B=H(Z)(0)$, $W=Z+EB$. Thus $B$ has only high coefficients, $Z(0)=0$, $W(0)=B$, and $W$ solves the mode equations with source $N(W-EB)$. Indeed the fundamental coefficient of $3S^2a\cos^3\tau$ is $3Q^2a$.
+
+For continuous corrections vanishing at zero take the closed ball
+\begin{equation}
+ \|a/\rho_\varepsilon\|_\infty+L\|h/\rho_\varepsilon\|_\infty\le d_0,\qquad
+ L=F^4,\qquad d_0=F^8\varepsilon^2 .
+ \label{eq:ball}
+\end{equation}
+On this complete ball $|Z|\le C\min(x,1)$, $C=10^4$, since $d_0/\varepsilon<1$. Source differences cost $3C^2\min(1,x^{-2})$ pointwise. After linear subtraction the low-input coefficient costs at most $6C d_0/\varepsilon$ by factoring $Z^2-W_*^2$ on the segment between inputs. Dirichlet vanishing lets the $C^1$ estimate control the weighted norm. In a high mode, extend the sine kernel by zero before its lower limit. Its difference from $E(x)$ times the kernel at zero is at most $2/\lambda_n$ and has Lipschitz constant at most 2 in $x$, including at the join. It vanishes at zero. Thus $4\varepsilon\rho_\varepsilon(x)$ bounds its absolute value. Integrating $\min(1,x^{-2})$ costs 2. A contraction factor is
+\[
+ F^2(6Cd_0/\varepsilon+3C^2/L)+24LC^2\varepsilon <1/4 .
+\]
+At the center of the ball, $a=h=0$, the low output vanishes. For $N(W_*)$ the sup plus total variation is below $10^{26}$ by the split used in \eqref{eq:C4}, since on the core $|(xS)'|<10^4$ and the tail derivative is bounded by the kernel formula. Integration by parts in \eqref{eq:C3} bounds the value by the variation-plus-sup times $\lambda_n^{-2}$ and the derivative by the variation times $\lambda_n^{-1}$. Subtracting the Gaussian and using vanishing at zero gives weighted output below $10^{28}L\varepsilon^2<d_0/2$. This proves existence and uniqueness on the ball. Conjugation leaves the real-axis problem and the ball invariant, so uniqueness gives real values there. In particular $|B|\le F^9\varepsilon^2$ by \eqref{eq:C3}, using its $O(\varepsilon)$ difference cost and the preceding integration by parts. Any physical candidate satisfying \eqref{eq:C1} belongs to this ball by $(1+L)F^2<F^8$. It satisfies \eqref{eq:p3} by uniqueness of the low inverse and by \eqref{eq:C3}, with $B=0$.
+
+For later use the same pointwise estimates, together with the differentiated kernels, give on the real axis
+\begin{equation}
+     |(Z-W_*)'|\le F^{10}\varepsilon.
+ \label{eq:p4}
+\end{equation}
+For $a'$ use the $C^1$ bound on $G$. For $h'$ the leading cube costs at most $10^{26}\varepsilon$, the difference at most $6C^2d_0$ under the cosine kernel, and the subtraction at most $|B|$.
+
+\section{Continuation along horizontal rays}\label{sec:rays}
+
+All high kernels below are evaluated at real horizontal offsets. In particular no analytic norm in time is being assumed. Work at $0\le\Im x\le P$, retaining $N(Z)=Z^3/x^2$ and $Z=W-e^{-x^2}B$.
+
+\subsection{Decay and analytic continuation on the tail}
+
+On the real tail $x=16+t$ take the given low value at 16, the Dirichlet formula from there, and \eqref{eq:C3}. In $\sup e^t |W|$ the ball of radius $10^{-3}$ is invariant and contractive. Indeed the boundary data are below $10^{-5}$, the Gaussian term is bounded by $2F^9\varepsilon^2e^{-t}$, and $|Z|\le0.002e^{-t}$ on the ball. For input bounded by $e^{-3t}$, the sum of the low and high kernel costs in this norm is at most 2, by $e^tG_1(t,v)\le e^v/2$ and $|\sin/\lambda|\le1$. Source constants are $0.002^3/256$ and $3(0.002)^2/256$. In the unweighted ball the low Dirichlet kernel has integral at most 1. For the high part use $\varepsilon\int_0^\infty(16+t)^{-2}dt=\varepsilon/16\le 1/256$, giving the same combined bound. The real solution is in that unweighted ball by Sec.~\ref{sec:gaussian} and the scalar tail estimate, so uniqueness identifies the weighted fixed point. The same applies to the low scalar profile. On this tail $|W_*'|\le0.01e^{-t}$ by the derivative formula or the decaying representation below, hence sup plus the integrated variation of $N(W_*)$ from $t$ is at most $e^{-3t}$. Integration by parts in $H(W_*)$ and subtraction give
+$\sup e^t |W-W_*|\le F^{10}\varepsilon^2$.
+
+Solving the low equation for its asymptotic coefficient yields the horizontal representation
+\begin{equation}
+ W_1(x)=a_\varepsilon e^{16-x}
+             -\int_0^\infty\sinh t\ N_1(Z)(x+t)\,dt.
+ \label{eq:p5}
+\end{equation}
+Indeed the integral with the negative sign has the required second-order equation and decays cubically. Determine $a_\varepsilon$ at 16. Thus $|a_\varepsilon|,|a_*|<10^{-4}$, $|a_\varepsilon-a_*|\le F^{11}\varepsilon^2$. The same ball and costs above apply to \eqref{eq:p5} and \eqref{eq:C3} on the complex tail with $t=\Re x-16$ in the weight, since $\int_0^\infty\cosh v\,e^{-3v}dv<1$. The scalar continuation has the same derivative and variation bounds directly by \eqref{eq:p5}. Holomorphic iteration, subtraction, and integration by parts on the leading high terms give
+\begin{equation}
+ |W-W_*|+|(W_1-W_{*,1})'|\le F^{12}\varepsilon^2 e^{-t},\qquad
+ |W_h'|\le F^{12}\varepsilon e^{-t}.
+ \label{eq:p6}
+\end{equation}
+The scalar formula also identifies the continuation in Sec.~\ref{sec:strips} by agreement on the real axis.
+
+\subsection{The continuation lemma}
+
+\begin{raylemma}[Ray continuation]\label{lem:A}
+
+Fix $\varepsilon>0$. Consider a compact union $K$ of horizontal segments in $a\le\Re x\le16,\ 0\le\Im x\le P$, $a>0$, each extending to its right edge at 16. Use the tail just constructed and the same $a_\varepsilon,B$ on every ray. Suppose bounded a priori conditions on the field are started strictly on the initial pieces and improve strictly wherever the solution satisfies them on the pieces already reached. One can grow each segment leftward from its right edge, or continue whole rectangular families by increasing the height from a known bottom edge. In the latter case the improvement may use the entire rectangle below the current height. Conditions here are closed inequalities on continuous values and first derivatives, with a uniform strict margin on each compact family after improvement. Then \eqref{eq:p5}, \eqref{eq:C3} determine a unique field on the union so reached. It satisfies the improved estimates, is holomorphic on the interior and $C^1$ on $K$, in $\mathcal A$. The same assertion holds with $\Re x=0$ allowed when the rays stay a positive distance from the origin. No loss depending on $a$ enters the improved estimates.
+
+\end{raylemma}
+\begin{proof}
+Throughout this proof the complex parameter changes the base point of a ray. All propagation times are real.
+
+\emph{Step 1. Backward solution on a segment.} Put $\mu_1=1,\ \mu_n=\lambda_n$ for the high indices. The data norm is
+\[
+ |(u,p)|_{\mathcal P}=\sum_n(|u_n|+|p_n|/\mu_n),
+ \qquad p=u'.
+\]
+For $W''_1-W_1=-N_1,\ W_n''+\lambda_n^2W_n=-N_n$, the matrices taking free data $(u_n,p_n/\mu_n)$ at $x+t$ to $x$ are
+\[
+ \begin{pmatrix}\cosh t&-\sinh t\\-\sinh t&\cosh t\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\cos\lambda_nt&-\sin\lambda_nt\\
+                 \sin\lambda_nt&\cos\lambda_nt\end{pmatrix}.
+\]
+Add the integral from 0 to $t$ of the second column at offset $v$ times $N_n(x+v)/\mu_n$. The operator norms are at most $e^t$ and 2. Strong continuity follows by truncating the summable series. On a bounded tube separated from $x=0$, $(W-EB)^3/x^2$ is locally Lipschitz from the data space to $\mathcal A$, since only the value occurs. The formula is a contraction on a short interval for data in a fixed bounded set, mapping a sufficiently large ball into itself by these matrix bounds. It gives the same solution as \eqref{eq:p5}, \eqref{eq:C3} by splitting those integrals at the data point and using the addition formulas. Conversely a continuous value solution has the required derivatives. In the whole-ray formulas differentiating at the lower endpoint replaces the integral kernels by $+\cosh t$ and $+\cos(\lambda_nt)$, and negates the low free term. This is legitimate by first using the absolute horizontal coordinate as integration variable and then returning to offsets. Both kernels are integrably dominated against the source in $\mathcal A$, by tail decay. In particular the first derivative exists even in the undivided Wiener norm. Finite-interval solutions agreeing on the tail are unique by the integral difference inequality with a bounded Volterra kernel.
+
+\emph{Step 2. Analytic shift.} For an existing ray $x=\xi+iy,\ c\le\xi<\infty$, use the space of continuous $\mathcal A$-valued functions with norm
+\[
+ \sup_{\xi\ge c} e^{(\xi-16)_+}|V(\xi)|.
+\]
+Define $\Phi_s V$ by \eqref{eq:p5}, \eqref{eq:C3}, replacing $x$ by $\xi+iy+s$ and $N(Z)(x+t)$ by
+\[
+ \frac{(V(\xi+t)-E(\xi+iy+s+t)B)^3}{(\xi+iy+s+t)^2}.
+\]
+In particular the high kernel stays $-\sin(\lambda_n t)/\lambda_n$. For $|s|$ sufficiently small this is an analytic map of $s,V$. Indeed the denominators are separated from zero, the Gaussian and its shift derivatives decay on the tail, and the cubic tail weight dominates the low kernel. On a smaller shift disk the coefficient expansions converge uniformly in the weighted operator bounds, by the scalar Cauchy estimates. The differentiated-kernel formulas in step 1 are analytic maps into the same space.
+
+At $s=0$ write $L_0=D_V\Phi_0$ at the solution. To solve $(I-L_0)u=f$, first solve on $[16,\infty)$ by tail contraction. Its solution contributes known data to the remaining linear equation. On $[c,16]$ the unknown part has the form
+\[
+ (Lu)(\xi)=\int_\xi^{16}K(\xi,t)u(t)\,dt,\qquad
+ \|K(\xi,t)\|\le M<\infty .
+\]
+This follows from the kernel bounds and the derivative $3Z^2/x^2$. Ordered integration gives $\|L^j\|\le M^j(16-c)^j/j!$. Thus the Neumann series converges for every finite $M$, and the two solutions agree at 16 by their equations there. This constructs a bounded inverse on the whole space. The analytic implicit function theorem gives a holomorphic $V_s$ solving $V_s=\Phi_s V_s$. In detail one may iterate $V\mapsto V-(I-L_0)^{-1}(V-\Phi_s V)$ near the original field. Its derivative in $V$ vanishes at the base point, so small parameter and field balls give a uniform contraction into that field ball. The uniform limit of the holomorphic iterates supplies the asserted dependence.
+
+\emph{Step 3. Agreement.} For real $s$ one has $V_s(\xi)=V_0(\xi+s)$ wherever both are defined. Both solve the same integral equations there, including the same free exponential and subtraction. On a sufficiently far tail any two such decaying solutions agree by contraction, since the cubic Lipschitz coefficient there tends to zero exponentially. Backward uniqueness then gives equality all the way to the common left endpoint. More generally, if two shifted rays contain a common point, their rightward continuations from it solve these identical equations. The same proof identifies them. Thus $W(\xi+iy+s)=V_s(\xi)$ defines consistent holomorphic germs, including at the endpoints. Their complex derivatives are the horizontal derivatives in step 1. This argument requires no estimates for trigonometric kernels at nonreal offsets.
+
+\emph{Step 4. Continuation.} Fix the distance from zero for now. On bounded value tubes the tail norm, the coupling from the tail, the compact kernel bound $M$, and the first two derivatives of the shifted maps are uniformly bounded. The inverse in step 2 has a uniform bound from the tail contraction and $e^{16M}$. The explicit contraction there therefore permits a common positive shift radius. Bounds on first derivatives needed for the data space follow also from step 1 on any ray with bounded values. A solution cannot terminate at a finite left endpoint with bounded field, since either the short-interval construction or the uniform shift extends it. For a family of entire segments the common shift radius extends the family in height. At a proposed supremum of admissible leftward lengths or heights, shift from sufficiently near that supremum to include it. Agreement on overlaps and continuity preserve the weak inequalities there. Their strict improvement on the closed pieces leaves room to extend a little further, unless the prescribed end has been reached. This is the open--closed argument, applied successively when the left cutoff changes. All existence radii may depend on $a,\varepsilon$, whereas the a priori improvements used below are uniform in $a$. On nested cutoffs uniqueness gives exactly the same field on overlaps.
+\end{proof}
+
+\subsection{Compact part of the strip}
+
+In the compact covered region of Sec.~\ref{sec:strips} on each ray to 16, bootstrap
+$|Z(x)|\le 3\cdot10^7|x|$. There $|S|<2\cdot10^7,\ |S'|<2\cdot10^{14}$. The leading high source $x S^3\cos^3\tau$ has sup plus integrated absolute derivative below $10^{33}$ on the whole remaining ray, by the product rule and \eqref{eq:p6}. Integrate by parts once on this term, including for the high derivative. The remaining integrand difference costs $3(3\cdot10^7)^2(|W-W_*|+2|B|)$. With the low $\sinh,\cosh$ and high kernels bounded by $10^7$ on the length 16, the inequality for $m=|W-W_*|$ is
+\[
+ m(x)\le F^{14}\varepsilon^2+10^{24}\int_{\Re x}^{16}m(t+i\Im x)\,dt .
+\]
+The same right side bounds the low derivative difference, and adding $10^{34}\varepsilon$ bounds the high derivative. Tail inputs in this estimate are bounded using \eqref{eq:p6} and the two decaying factors in each difference. Gronwall costs at most $e^{16\cdot10^{24}}$, so, including Gaussian subtraction and its derivative,
+\begin{equation}
+ |W-W_*|+|Z-W_*|+|(W_1-W_{*,1})'|\le D\varepsilon^2,\qquad
+ |Z'-W_*'|+|W'-W_*'|\le D\varepsilon.
+ \label{eq:p7}
+\end{equation}
+We now apply Lemma~\ref{lem:A}. For $0<a<b_0$ start on $[a,16]$ at height zero. The initial inequality for $|Z|/|x|$ holds strictly by Sec.~\ref{sec:gaussian}. Extend the whole segment upward, stopping first at $P-b_0$. On any admitted subrectangle, integrate \eqref{eq:p4} from zero on the real axis, using $Z(0)=W_*(0)=0$, and then integrate \eqref{eq:p7} vertically. At $x=\xi+iy$ one obtains
+\[
+ |Z(x)-W_*(x)|\le F^{10}\varepsilon\,\xi + D\varepsilon\,y
+                     \le 2D\varepsilon |x|.
+\]
+Together with $|S|<2\cdot10^7$ this improves the bootstrap strictly. From $P-b_0$ to $P$ keep only $[b_0,16]$ and repeat, using the full vertical path below each point. Thus \eqref{eq:p7} holds throughout the covered region for every $a>0$. At each fixed $0<y\le P-b_0$, $|x|\ge y$ along the entire ray, so the uniform value bounds and Lemma~\ref{lem:A} extend it through $iy$ as $a\downarrow0$. The origin needs a trace argument.
+
+\subsection{The trace at the corner}
+
+\begin{raylemma}[Corner trace]\label{lem:B}
+
+Suppose the Gaussian solution is continued from Sec.~\ref{sec:gaussian} to a punctured closed first-quadrant quarter-disc at zero as above. Assume there $|Z(x)|\le C_*|x|,\ |Z'(x)|\le C_*$ for a finite constant $C_*$. Suppose the remaining portion of $i[0,Y]$ is reached by the horizontal continuations of Lemma~\ref{lem:A}. Then $W$ is $C^1$ up to the origin and
+\[
+ y\longmapsto W(iy)\in C^1([0,Y],\mathcal A)\cap C^2((0,Y],\mathcal A).
+\]
+The real part of the fundamental has zero value and zero $y$-derivative at zero. The real part of each high coefficient has zero $y$-derivative there.
+
+\end{raylemma}
+\begin{proof}
+The assumptions hold for a sufficiently small quarter-disc by \eqref{eq:p7}, the regularity of $W_*$, and the preceding quotient estimate. Write $f(x)=N(Z)(x)$ with $f(0)=0$. Then $|f(x)|\le C_*^3|x|$ near zero and $W(x)=Z(x)+E(x)B\to B$. The differentiated offset formulas of Lemma~\ref{lem:A} give
+\[
+ \begin{aligned}
+ W'_1(x)&=-a_\varepsilon e^{16-x}+\int_0^\infty\cosh t\,f_1(x+t)\,dt,\\
+ W'_n(x)&=\int_0^\infty \cos(\lambda_nt)\,f_n(x+t)\,dt\qquad (n\ge3).
+ \end{aligned}
+\]
+As $x\to0$ in the quarter-disc, $f(x+t)\to f(t)$ in $\mathcal A$ for each $t>0$. The small-$t$ bound follows from the estimate on $f$, intermediate offsets stay in a compact part of the covered region, and for large $t$ the tail is $O(e^{-3t})$ uniformly. Even after multiplying by $\cosh t$ these give an integrable majorant. The diagonal cosine multipliers on the other modes have norm at most one. Dominated convergence in $\mathcal A$ gives a single limit of $W'$, equal to the real-axis derivative $W'(0)$. Integrating along the segment from $\delta x$ to $x$ and sending $\delta\downarrow0$ yields $W(x)=B+xW'(0)+o(|x|)$. The partial derivatives thus extend continuously to the corner. In particular $Z(iy)/y\to i Z'(0)$.
+
+Away from zero Lemma~\ref{lem:A} gives holomorphic neighborhoods, also at the upper endpoint. The trace is twice continuously differentiable there. Writing $V_n(y)=W_n(iy)$ the mode equations become
+\[
+ V_1''+V_1=f_1(iy),\qquad V_n''-\lambda_n^2 V_n=f_n(iy)\quad(n\ge3).
+\]
+The real construction has $W'(0)$ real, so $\Re V'_n(0)=\Re(iW'_n(0))=0$ for every $n$. Also $V(0)=B$ has no fundamental coefficient.
+\end{proof}
+
+The local conclusion already applies on the lower part of the strip. We next approach the singularity down to the overlap scale. Section~\ref{sec:inner} will supply the remaining part of the trace used in Sec.~\ref{sec:return}.
+
+\subsection{Outer part of the corner}
+
+Let $T=\varepsilon^{-1/4}\ge D^{32}$, $b_0=1/65536$, and take the square $0\le\Re x\le b_0,\ 0\le P-\Im x\le b_0$. On it $|x|>0.17,\ d=|P+ix|\le1/32768$. Use first only $d\ge\varepsilon T$. Along the ray $d_t=|h+it|\ge\max(d,t)$. In particular
+\begin{equation}
+ \int_0^\infty d_t^{-j}\,dt\le (1+1/(j-1))d^{1-j}\quad(j>1).
+ \label{eq:p8}
+\end{equation}
+The low operator after own-mode linearization is $\partial_x^2-1+3Q^2$. For data at a point on the right with distance $d_t$, the Euler pair $h^3,h^{-2}$ bounds the propagator for the norm $|u|+d|u'|$ by $5(d_t/d)^2$ on value plus $d_t$-scaled derivative. Indeed, writing the homogeneous solution as $c_+(h/h_t)^3+c_-(h/h_t)^{-2}$, $h_t=h+it$, gives $5c_+=2u_t-ih_tu'_t,\ 5c_-=3u_t+ih_tu'_t$ for the terminal data $u_t,u'_t$. Bound the norm by $(4|c_+|+3|c_-|)(d_t/d)^2$. For derivative data alone this gives the kernel bound $2d_t^3/d^2$. Multiply by $d^2$ and insert the remainder in \eqref{eq:p2}. The error kernel then costs at most $2d_t^3(4000/d_t)|u_t|\le8000d_t^2(|u_t|+d_t|u'_t|)$. Gronwall costs at most $e^{8000b_0}$. We may use 6 and 3 in place of 5 and 2, respectively.
+
+Set $a=W_1-W_{*,1}$, and take suprema on the segment from a variable left endpoint to the right edge,
+\[
+ l=\sup d^3(|a|+d|a'|)/\varepsilon^2,\qquad
+ u=\sup d^3\sum_{n\ge3}(|W_n|+|W_n'|/\lambda_n)/\varepsilon^2 .
+\]
+At the edge both are bounded by $3D$ using \eqref{eq:p7}. With $R=l+u\le D^4$, $|W_*|\le2/d,\ |W_*'|\le4/d^2,\ |Z|\le3/d$ by \eqref{eq:p2}, and
+$|Z-W_*|\le(R+2D)\varepsilon^2 d^{-3}$.
+On every such segment one has
+\begin{equation}
+ \begin{aligned}
+ u&\le10^{10}(D+(R+2D)/T),\\
+ l&\le10^{10}(D+u+(R+2D)^2/T^2).
+ \end{aligned}
+ \label{eq:p9}
+\end{equation}
+For the first, the high free propagation costs at most twice the edge data. On the finite segment the leading source and derivative are bounded by $10^4d^{-3},10^5d^{-4}$ by \eqref{eq:p2} and the product rule. Integration by parts including both endpoints gives a bound $10^6\varepsilon^2d^{-3}$ for the value plus divided derivative. The difference source costs at most $10^3(R+2D)\varepsilon^2d^{-5}$ before integration with high kernel bound $2\varepsilon$. For the second, the low residual after linearization is at most
+\[
+ 10^3 (u+2D)\varepsilon^2 d^{-5}
+       +10^3(R+2D)^2\varepsilon^4d^{-7}.
+\]
+This follows by expanding the cube and using $1/|x|^2<35$. Apply the kernel $3d_t^3/d^2$ and \eqref{eq:p8}. This proves \eqref{eq:p9}. Substitution of the first estimate in the second improves $R\le D^4$ strictly. Lemma~\ref{lem:A}, starting from the edge $\Re x=b_0$ on each horizontal segment, now reaches its endpoint at $d=\varepsilon T$ or $\Re x=0$, whichever occurs first.
+
+\section{The normalized limiting field}\label{sec:limiting}
+
+We first solve on infinite vertical half-lines in the inner variable. Put $v=\alpha+is$, $s\ge0$, $\alpha\ge10^6$, $d=|v|$ in this section. The lower directional sum $\Psi(v)$ solves
+\[
+ (\partial_v^2+1+\partial_\tau^2)\Psi=\Psi^3 .
+\]
+More precisely, we use the analytic continuation of that sum from large positive $v$. Write $p=A\cos\tau/v$, $a=\Psi_1-A/v$, $h=\Psi_{\mathrm{hi}}$, $k_n^0=\sqrt{n^2-1}$. Define
+\[
+ l=\sup d^3(|a|+d|\partial_s a|),\qquad
+ u=\sup d^3\sum_{n\ge3}(|h_n|+|\partial_s h_n|/k_n^0).
+\]
+We claim $l\le10^5,\ u\le100$. Solve from $s=\infty$. Use the sine kernel in high modes and the Euler inverse for $\partial_s^2+6/v^2$ in the low mode, subtracting its own linear term. Both are integrals to the right, with no free term for these corrections. The leading low term solves its projected equation because $(3/4)A^2=2$. More explicitly, on the low correction the source for that operator is $-[(\Psi^3-p^3)]_1+6a/v^2$. For data vanishing at a finite right endpoint use the Euler propagator of Sec.~\ref{sec:rays} with $h=v$ and integrate the source, then let that endpoint tend to infinity. The $O(d^{-5})$ source bound below makes the integral absolutely convergent. In the correction space both homogeneous powers $v^3,v^{-2}$ are excluded. This fixes the translation of the leading term. In a high mode use \eqref{eq:C3} with $x=s$, $\lambda_n=k_n^0$, and source $[\Psi^3]_n$.
+
+Use the closed box $l\le10^5,\ u\le100$, so $R=l+u\le100100$. Take continuous modewise Cauchy pairs with the indicated divided derivatives, as in Lemma~\ref{lem:A}. The weighted supremum norm gives a complete space, and the integral outputs identify the second components with the derivatives at a fixed point. On this box $|\Psi|<2/d$. On $p^3$ the high integral including divided derivative costs at most $20d^{-3}$, by one integration by parts with $|p^3|\le5d^{-3},\ |(p^3)'|\le15d^{-4}$, \eqref{eq:p8} and $(k_3^0)^2=8$. The difference from this cube costs $12R d^{-5}$. In the low residual the linear high cost is $8u d^{-5}$, and the quadratic and higher cost is at most $7R^2d^{-7}$. Thus
+\[
+ u_{\rm new}\le20+24R/\alpha,\qquad
+ l_{\rm new}\le32u+28R^2/\alpha^2 .
+\]
+The second uses $2d_t^3/d^2$ for the combined Euler norm. For differences replace $R^2$ by $2R$ times the norm of the difference from the product rule, taking the box maximum for $R$. In $l+500u$ the cost is bounded by $32/500+56R/\alpha^2+500\cdot24/\alpha<1/4$. The maps are strictly invariant. Also
+\begin{equation}
+ \sum_{n\ge3} n|\Psi_n|\le 32/d^2
+ \label{eq:p10}
+\end{equation}
+by the high formula without integration by parts and $n/k_n^0<2$.
+
+\subsection{Identification with the lower Borel sum}
+
+Here $H(t)$ denotes the normalized Borel transform of Theorem~\ref{th:jump}, distinct from the high-mode integral in \eqref{eq:C3}. Its even analytic germ has $H(0)=A\cos\tau$, and
+\[
+ (t^2+1-n^2)H_n=[H*H*H]_n
+\]
+with unnormalized convolution in $t$. On $t=e^{-i\pi/4}r$ the bounds of Theorem~\ref{th:jump} give
+\[
+ |H(t)-H(0)|\le 2r^2\quad(0\le r\le0.01),\qquad
+ \int_0^\infty e^{-1000r}|H(t)|\,dr<0.004 .
+\]
+Since $\Re(tv)\ge rd/\sqrt2$, the integral $\int e^{-vt}H(t)\,dt$ on this ray and all needed derivatives converge at the heights of Sec.~\ref{sec:limiting}. It solves the equation by convolution factorization. Subtract the integral of the constant germ, which is $p$. On the initial segment the error is bounded by $4(\sqrt2)^3/d^3$ and its $s$ derivative by $48/d^4$, by integration of $2r^2$ and $2r^3$. On the remainder both errors are at most $0.006 e^{-0.006d}<d^{-4}$, using $d\ge10^6$, $1/\sqrt2-1000/d>0.6$, and monotonicity of $r^j e^{-0.6dr}$ for $r\ge0.01,\ j=0,1$. These estimates put the Laplace solution strictly inside the contraction box. It obeys the same integral equations since the high free waves do not decay and the Euler homogeneous powers violate the low remainder bound. Uniqueness identifies it with $\Psi$ throughout the stated region.
+
+\section{From the asymptotic jump to a fixed height}\label{sec:transport}
+
+The Laplace sum has been selected on a specific side of the singularity. To use its asymptotic jump at a prescribed finite height, we need an estimate independent of how late the asymptotic regime starts.
+
+Along the real $v$-axis let $J=\Im\Psi$, $\nu=\pi|K_3|/2$, $e_3=\cos(3\tau)$. The input from Theorem~\ref{th:jump} is exactly
+\[
+ \lim_{v\to\infty} e^{kv} J(v)=\sigma\nu e_3,\qquad \sigma\in\{-1,1\}
+\]
+in cosine norm, with $\sigma=+1$ for the stated lower-ray convention. Only its magnitude will matter. Here $K_3=2\lim_{t\uparrow k}(t-k)H_3(t)$ and the full difference has multiplier $i\pi K_3$. Both profiles have the same $A/v$, the same translated-coordinate normalization excluding $v^{-2}$, and the identical limiting equation. This proves equality of the two leading constants. The cubic adjoint calculation in Theorem~\ref{th:jump}, including its infinite-dimensional bounds, gives $0.9<\nu<1$.
+
+Take $\kappa=10^8$, $a_0=\kappa/8$ and the weight $m(v)=\nu e^{-kv}+e^{-4(v-a_0)}$ for $v\ge a_0$. The limit ensures $M=\sup |J|/m<\infty$. The source is bounded by $12|J|/v^2$ by Sec.~\ref{sec:limiting}. Solve the low equation twice from infinity, the third from infinity with prescribed leading coefficient, and higher modes by the decaying Dirichlet Green kernel from $a_0$. The third integral has kernel $\sinh(k(t-v))/k$ for $t\ge v$. The limit prescribes its free coefficient since the weighted source is integrable. The higher free term has norm at most $(2/a_0)e^{-\sqrt{24}(v-a_0)}$. For either summand of the weight the integral costs together are at most
+\[
+ q_J=\frac{12}{k^2a_0^2}+\frac{12}{k a_0}
+       +\frac{24}{\sqrt{24}(\sqrt{24}-4)a_0^2}<10^{-6}.
+\]
+Indeed the low kernel is $t-v$, the third costs at most $e^{k(t-v)}/k$, and the higher kernel is bounded by $e^{-\sqrt{24}|v-t|}/\sqrt{24}$. It follows that $M\le(1+2/a_0)/(1-q_J)<2$. At $\kappa$, $e^{-4(\kappa-a_0)+k\kappa}<10^{-10}$, hence
+\begin{equation}
+ |e^{k\kappa}J(\kappa)-\sigma\nu e_3|<10^{-5}.
+ \label{eq:p11}
+\end{equation}
+The second term in the weight is essential here. The leading jump does not prescribe the coefficients of the faster decaying homogeneous modes.
+
+\section{Matching on a finite inner segment}\label{sec:inner}
+
+Return to $T=\varepsilon^{-1/4}$. For every $\kappa\le\alpha\le T$ take the segment
+\[
+ \begin{gathered}
+ v=\alpha+is,\qquad 0\le s\le T,\qquad d=|v|,\qquad x=iP-i\varepsilon v,\\
+ R=x/(iP),\qquad X=\varepsilon W(x)/(iP),\qquad \beta=\varepsilon e^{-x^2}B/(iP).
+ \end{gathered}
+\]
+Here $d$ is in inner units. The outer distance is $\varepsilon d$. Define $\Psi_\varepsilon(\alpha)=X(0)$ on this segment. We prove
+\begin{equation}
+ \boxed{|\Psi_\varepsilon(\alpha)-\Psi(\alpha)|
+       \le E_{\mathrm{in}}(\varepsilon,\alpha)
+       =D^6\varepsilon^{1/8}/\alpha^2.}
+ \label{eq:p12}
+\end{equation}
+The bound would also hold with $2D^6$ for the corresponding scaled $Z$.
+
+At the right endpoint $s=T$, $T\le d\le2T$. The corner estimate \eqref{eq:p9} holds since $\varepsilon T\le b_0$. Multiplying it by $\varepsilon/P$ gives $D^4/(P T^3)$ in value, scaled low derivative and high derivative divided by $k_n=\varepsilon\lambda_n$. The scaled leading field is $R\varepsilon S\cos\tau$. By \eqref{eq:p2} its error from $p$ including $d$ times the derivative is at most $10^4\varepsilon$. In fact $R A/v=A/v-\varepsilon A/P$ and $|R'|=\varepsilon/P$. Add the Sec.~\ref{sec:limiting} bounds with $k_n^0/k_n\le2$. Thus $\Delta=X-\Psi$ has terminal norm
+\begin{equation}
+ |\Delta|+d|\partial_s\Delta_1|+
+           \sum_{n\ge3}|\partial_s\Delta_n|/k_n\le D^5/T^3.
+ \label{eq:p13}
+\end{equation}
+
+In the variable $s$ the exact equations are
+\[
+ X_1''-\varepsilon^2 X_1=-[R^{-2}(X-\beta)^3]_1,\qquad
+ X_n''+k_n^2 X_n=-[R^{-2}(X-\beta)^3]_n.
+\]
+Use the Euler operator of Sec.~\ref{sec:limiting} on the low difference and the actual frequencies on the high differences. On a partial segment use $m$ for the following error norm, independently of the earlier period multiplier. Put
+\[
+ m=\sup d^2(|\Delta_1|+d|\partial_s\Delta_1|)
+                   +\sup d^{5/2}|\Delta_{\mathrm{hi}}|.
+\]
+Bootstrap $m\le D^6/\sqrt T<1$. Then $|X|\le3/d,\ |\beta|\le12F^9\varepsilon^3\le\varepsilon,\ |1-R^{-2}|\le40\varepsilon d$. The source bounds for low and for high (summed after division by $k_n$) are respectively
+\begin{equation}
+ \begin{aligned}
+ f_l&\le 8m d^{-9/2}+3\cdot10^6 m d^{-6}
+                   +10m^2d^{-5}+10^5\varepsilon d^{-2},\\
+ f_h&\le 30m d^{-4}+10^5\varepsilon d^{-2}.
+ \end{aligned}
+ \label{eq:p14}
+\end{equation}
+Indeed linearization at $p$ cancels the low diagonal and costs $8/d^2$ on the high input. Replacing the derivative of the cube at $p$ by that at $\Psi$ costs $3(2+A)100100/d^4$. The quadratic remainder costs $(3|\Psi|+|\Delta|)|\Delta|^2$. For high modes use $1/k_n\le1$ and the unsplit difference. The change of cubic coefficient and $\beta$ cost at most $40\varepsilon d(4/d)^3+48\varepsilon/d^2$. The low mass term costs $3\varepsilon^2/d$, and the high frequency change costs $\sum \varepsilon^2 n^2|\Psi_n|/k_n\le64\varepsilon^2/d^2$ by \eqref{eq:p10}. This last estimate avoids a frequency-dependent phase error on the long segment.
+
+Multiplying the propagated terminal terms by the weights in $m$ costs at most $40D^5/\sqrt T$ by \eqref{eq:p13} and the Euler pair. For the integrals use $2\int d_t^3 f_l\,dt$ for the low part and $d^{5/2}\int f_h\,dt$ for the high part. From \eqref{eq:p8}, $\int d_t^{-3/2}\,dt\le3d^{-1/2}$. Since $d_t\le2T$ on the segment, the low integral is bounded by
+\[
+ 48m/\sqrt\kappa+9\cdot10^6 m/\kappa^2+40m^2/\kappa+4\cdot10^5\varepsilon T^2.
+\]
+The high integral is bounded by $40m/\sqrt\kappa+4\sqrt2\cdot10^5\varepsilon T^{3/2}$.
+Rounding up yields
+\[
+ m\le 40D^5/\sqrt T+10^7\varepsilon T^2+
+ \left(\frac{108}{\sqrt\kappa}+\frac{12\cdot10^6}{\kappa^2}
+                   +\frac{40}{\kappa}\right)m .
+\]
+In the last term use $m^2\le m$. The coefficient in parentheses is below $1/50$ and $\varepsilon T^2=T^{-2}$. The estimate strictly improves the bootstrap. The bootstrap controls the value of $W$ for fixed $\varepsilon$ throughout each segment and controls the low derivative. Lemma~\ref{lem:A} therefore reaches $s=0$, proving \eqref{eq:p12} and supplying the remaining axis trace of Lemma~\ref{lem:B}. In particular
+\begin{equation}
+ e^{k\kappa}D^6\varepsilon^{1/8}\le e^{k\kappa}D^{-10}<10^{-10}.
+ \label{eq:p15}
+\end{equation}
+This bound is uniform throughout the wedge.
+
+\section{Return to the center on the imaginary radius}\label{sec:return}
+
+Use $Y=P-\kappa\varepsilon,\ D_r(y)=\Re W(iy),\ a(y)=|Z(iy)|/y$ on $[0,Y]$, with the continuous limit at zero. The integrated quotient estimate following \eqref{eq:p7} and the trace in Lemma~\ref{lem:B} give $a\le3\cdot10^7$ off the corner. On the corner $a\le3/(P-y)$. In fact for $P-y\ge\varepsilon T$, use $A+500b_0+6(D^4+2D)/T^2<3$ from \eqref{eq:p2} and \eqref{eq:p9}. For $\kappa\varepsilon\le P-y\le\varepsilon T$, \eqref{eq:p12} and Sec.~\ref{sec:limiting} give
+\[
+ (P-y)a(y)\le\frac{A+100100/\kappa^2+
+       D^6/(\kappa\sqrt T)+T\varepsilon}{1-\varepsilon T/0.18}<3 .
+\]
+These two estimates cover every height used by the boundary problem.
+
+By Lemma~\ref{lem:B} the low equation for $D_r$ has operator $\partial_y^2+1$ with both initial data zero, and the high equations have $\partial_y^2-\lambda_n^2$ with derivative zero at zero and assigned top values. The absolute real source is bounded by
+$3a^2(|D_r|+e^{y^2}|B|)$ upon subtracting the cube at $-\overline Z$. Let $M_b=\sup e^{\lambda_3(Y-y)}|D_r(y)|$. Since $B=D_r(0)$, $e^{P^2}<2$, the weighted source is at most $9a^2 M_b$. 
+
+The homogeneous solution in a high mode is $D_{r,n}(Y)\cosh(\lambda_n y)/\cosh(\lambda_n Y)$. The absolute value of the mixed Green kernel satisfies
+\[
+ \frac{\cosh(\lambda_n\min(y,t))\sinh(\lambda_n(Y-\max(y,t)))}
+      {\lambda_n\cosh(\lambda_nY)}
+ \le 2 e^{-\lambda_n|y-t|}/\lambda_n .
+\]
+The forward low kernel is bounded by $y-t$ for $t\le y$. With $\lambda_3\ge2.8/\varepsilon$ the full weighted operator cost is bounded by
+\begin{equation}
+ \boxed{q_b(\varepsilon,\kappa)=
+ \frac{18}{2.8}\left(9\cdot10^{14}\varepsilon+9/\kappa\right)
+ +\frac{9}{2.8^2}\left(9\cdot10^{14}\varepsilon^2+9/\kappa^2\right)<10^{-6}.}
+ \label{eq:p16}
+\end{equation}
+Indeed the ratio of the weights at $y,t$ is $e^{\lambda_3(t-y)}$. For high modes this cancels at most the kernel decay, leaving cost $18\lambda_3^{-1}\int_0^Y a^2$, with $\int_0^Y a^2\le 9\cdot10^{14}+9/(\kappa\varepsilon)$ since $Y<1$. For the low mode $\int_0^\infty u e^{-\lambda_3u}du=\lambda_3^{-2}$ gives cost $9\lambda_3^{-2}\sup a^2$. Thus $M_b\le2|D_{r,\mathrm{hi}}(Y)|/(1-q_b)$. With
+\[
+ V=\varepsilon e^{kP/\varepsilon-\lambda_3Y} D_{r,\mathrm{hi}}(Y),\quad
+ {\mathcal T}_n=e^{\lambda_3Y}/\cosh(\lambda_nY),\quad L_0=\pi P|K_3|,
+\]
+evaluation of the high formula at zero gives
+\begin{equation}
+ \left|\varepsilon e^{kP/\varepsilon}B-{\mathcal T}V\right|
+ \le\frac{2q_b}{1-q_b}|V| .
+ \label{eq:p17}
+\end{equation}
+Indeed the homogeneous part equals ${\mathcal T}V$ and the inhomogeneous part costs at most $q_b M_b$ in weighted norm before scaling. By \eqref{eq:p11}--\eqref{eq:p15} and $\varepsilon D_r(Y)=-P\Im\Psi_\varepsilon(\kappa)$,
+\[
+ \min_\pm |V\pm L_0 e_3/2|<L_0/100 .
+\]
+The phase correction is $(k-k_3)Y/\varepsilon\in[0,2\varepsilon]$ since $k^2-k_3^2=9\varepsilon^2$, and the exponential factor is below $1.001$. Also $Y>0.17,\ {\mathcal T}_3>1.99$. Thus the scaled third component has absolute value at least
+\[
+ \left(1.99\cdot0.49-\frac{2q_b}{1-q_b}\,0.51\right)L_0>\tfrac12 L_0 .
+\]
+This proves \eqref{eq:p1} and hence Theorem~\ref{th:obstruction}.
+
+\begin{proof}[Conclusion of Theorems~\ref{th:sub} and \ref{th:wedge}]
+A nonzero candidate in Theorem~\ref{th:sub} satisfies \eqref{eq:C1}. By Sec.~\ref{sec:gaussian} it is the Gaussian fixed point of the selected branch with $B=0$. This contradicts \eqref{eq:p1}, since $K_3>0$ and $P>0$. For $m=1$ the multiplier condition follows from $\varepsilon_0<F^{-100}$, giving Theorem~\ref{th:wedge}.
+\end{proof}
+
+\subsection{An auxiliary standing-wave subtraction}
+
+The exclusion above uses only the Gaussian problem. For comparison at the level of integral equations, replace $E$ in \eqref{eq:p3} by the diagonal $E^{\mathrm{st}}_n(x)=\cos(\lambda_n x)$ and write $B^{\mathrm{st}}=H(Z^{\mathrm{st}})(0)$. The subtracted kernel still has size $2/\lambda_n$, Lipschitz bound 2 and zero value at zero. Integration by parts on the leading cube gives the same center estimate, since differentiating this new subtraction costs $\lambda_n$ against the $\lambda_n^{-2}$ gain. Thus \eqref{eq:p3} has a fixed point in the same ball. Comparing the two maps in the \emph{unweighted} value metric with the same $L$ gives contraction cost below $1/4$ between the two fields, by the same pointwise bounds. Changing only the subtraction at $Z$ costs at most $2L|B|$. Hence
+\[
+ \|Z^{\mathrm{st}}-Z\|_\infty\le4L|B|,\qquad
+ |B^{\mathrm{st}}-B|\le24LC^2|B|/\lambda_3.
+\]
+The last step uses \eqref{eq:C3} and $\int_0^\infty\min(1,x^{-2})dx=2$. The arithmetic check in Appendix~\ref{app:cert} includes the extra cost $24LC^2/\lambda_3<10^{-6}$ added to $q_b$ in the numerator of \eqref{eq:p17}, using $|B|\le M_be^{-\lambda_3Y}$. Even this larger cost leaves the factor greater than $1/2$. The modewise cosine tail is $-B_n^{\mathrm{st}}$ because \eqref{eq:C3} tends to zero. This observation concerns Fourier coefficients of the auxiliary integral system only. No PDE regularity assertion about standing waves enters the result.

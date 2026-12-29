@@ -1,0 +1,677 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Certified four-dimensional Hawking Page times and the scalar spin-up threshold},pdfsubject={Greybody factors, entropy flux and linear spin evolution}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\glin}{g_{\mathrm{lin}}}
+\newcommand{\DL}{D_{\mathrm{light}}}
+\newcommand{\NL}{N_{\mathrm{lin}}}
+\newcommand{\crit}{N_{\mathrm{crit}}}
+\newcommand{\sca}{f_{\mathrm{scalar}}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\BH}{S_{\mathrm{BH}}}
+\begin{document}
+\title{Certified four-dimensional Hawking Page times and the scalar spin-up threshold}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+A Schwarzschild black hole radiating only photons and gravitons reaches the entropy crossover at
+$0.538102453159802903\pm3.23\times10^{-19}$ of its lifetime in the initially pure Page model.
+We enclose the energy and entropy fluxes for four free massless fields, including all frequencies and angular momenta.
+The proof bounds the incoming amplitude on complex frequency ellipses, controls the entropy logarithm on smaller disks and sums the omitted modes by real barrier comparison.
+A separate estimate on the outgoing Green function makes the integrated first variation of the torque absolutely convergent.
+In the linearized spin equation for three Weyl fields, photons, gravitons and additional real scalars, the first repelling integer count is $32$.
+At dimensionless spin $0.999$, eight restricted scalar modes alone exceed the total energy coefficient tabulated by Taylor, Chambers and Hiscock by $19.76\%$.
+The crossover depends on the entropy prescription. The spin result leaves nonlinear attraction open.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Hawking radiation, Page times and the scalar spin-up threshold}%
+         {\small\itshape Hawking radiation, Page times and the scalar spin-up threshold}
+
+\section{Three questions about the emitted flux}\label{intro}
+
+A very weakly occupied mode carries entropy of order $-n\log n$ at mean occupation $n$. An error estimate for energy alone can therefore miss the dominant uncertainty in the entropy. A second difficulty appears if the hole rotates slowly. A mode and its azimuthal partner cancel in the torque at zero spin, yet their first variations add. At large spin even a partial sum can be informative, since the energy carried to infinity is positive on both sides of the superradiant threshold. We use these three features to test the precision of calculations of Hawking emission \cite{hawking,pageone,pagetwo}.
+
+Use Planck units, $w=M\omega_{\rm phys}$ and dimensionless spin $a=J_{\rm BH}/M^2$. Thus $a$ is the usual Kerr length divided by $M$. Define the rates by
+\begin{equation}
+ f=-M^2\frac{\dd M}{\dd t},\qquad H=M\frac{\dd S_{\rm rad}}{\dd t},\qquad
+ ag=-M\frac{\dd J_{\rm BH}}{\dd t}.
+ \label{defrates}
+\end{equation}
+Here $S_{\rm rad}$ is the coarse entropy of independent outgoing oscillators. We use stationary asymptotically flat spectra at the instantaneous mass and spin. We neglect interactions, particle masses and corrections to the emission law from the changing geometry.
+
+\begin{definition}[Field content and entropy rule]\label{models}
+In order of increasing spin, a field means one real scalar, one Weyl field including its antiparticle, a photon or a graviton. The numbers of states are $(1,2,2,2)$. We write a spectrum as a vector of field counts in this order. The light spectrum adds three Weyl fields to photons and gravitons. The full massless Standard Model (SM) has four real scalars, $45$ Weyl fields and $12$ gauge vectors, with no right-handed neutrinos. For an initially pure hole use the smaller of $S_{\rm rad}$ and $\BH=4\pi M^2$ \cite{pageentropy}. The Page fraction $P$ is the time of equality divided by the evaporation time, continuing this model to zero mass.
+\end{definition}
+
+\begin{theorem}[Schwarzschild crossover]\label{page}
+At $a=0$ the four single-field energy and entropy integrals converge. For each mixture below there is one crossing. The displayed uncertainties are absolute upper bounds in the stated model.
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{1.2em}}c@{}}
+\toprule
+Spectrum & Field counts & $P$ \\
+\midrule
+Photon and graviton & $(0,0,1,1)$ & $0.538102453159802903\pm3.23\times10^{-19}$\\
+Light & $(0,3,1,1)$ & $0.514023904188760223\pm2.75\times10^{-19}$\\
+Full SM and graviton & $(4,45,12,1)$ & $0.510261893987743576\pm4.48\times10^{-19}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{theorem}[Integrated linear response]\label{spin}
+Let $\glin$ be the integral and sum of the first variations of the individual angular fluxes at zero spin, and put $D_h=g_{{\rm lin},h}-2f_h(0)$ for physical spin $h$. These first variations are absolutely summable after integration. For the light spectrum with $N$ additional real scalars the linear equation is
+\begin{equation}
+ \frac{\dd a}{\dd t}=-\frac{a}{M^3}(\DL+ND_0),\qquad
+ \NL=-\DL/D_0\in[31.17573910256,\,31.17574606000].
+ \label{balance}
+\end{equation}
+Zero spin is locally attracting for integer $0\le N\le31$ and repelling for $N\ge32$. Thus $\crit=32$ in the integrated $\ord(a)$ equations.
+\end{theorem}
+
+\begin{theorem}[High-spin exclusion]\label{kerr}
+For one real massless scalar,
+\begin{equation}
+ \sca(0.999)\ge0.0003143670651616420698 .
+ \label{bound}
+\end{equation}
+This lower bound exceeds the value $2.625\times10^{-4}$ in Table I of Taylor, Chambers and Hiscock \cite{tch} by $19.76\%$ to two decimal places.
+\end{theorem}
+
+Page obtained about $0.5381$ for the first crossover \cite{pageentropy}. Perez-Gonzalez studied mass thresholds and rotation in primordial black hole evaporation \cite{perez}. Chambers, Hiscock and Taylor identified the role of scalars in spin evolution \cite{cht,tch}, including the integer $32$ in Ref.~\cite{tch}. To our knowledge these are the first certified Schwarzschild Page fractions at 18--19 digit precision with bounds on both frequency tails, every angular momentum and the nonlinear entropy integral. Each interval fixes the rounding to eighteen decimal places. The extra digits quantify integration error for fixed spectra. The choice of state and entropy rule can change the crossing independently of that error.
+
+The proof proceeds from the scattering normalization in Sec.~\ref{scatter} to the finite integrals in Secs.~\ref{real} and \ref{complex}. Sections~\ref{barrier} and \ref{variation} control the omitted terms. Section~\ref{results} assembles the three conclusions. In particular, Theorem~\ref{spin} does not exchange the small-spin limit with the full Kerr mode integral. The existence of finite-spin equilibria and global nonlinear attraction remain open here.
+
+\section{From scattering data to the entropy crossing}\label{scatter}
+\subsection{Flux and entropy conventions}
+
+In the radial problem scale lengths by $M$ and put
+\begin{align}
+ p&=1+\sqrt{1-a^2},\quad q=2-p,\quad d=p-q,\quad
+ U=r^2+a^2,\quad \Delta=(r-p)(r-q),\nonumber\\
+ \Omega&=\frac{a}{2p},\qquad T=\frac{d}{8\pi p},\qquad
+ K=wU-am,\quad k=K(p)=2p(w-m\Omega),\quad K_0=wa^2-am .
+ \label{geometry}
+\end{align}
+For azimuthal number $m$ and angular momentum $\ell\ge h$, let $\Gamma$ denote the signed absorption probability. Take $\eta=1$ for bosons and $\eta=-1$ for fermions. With $\mu=m\Omega$ the single-state formulas are
+\begin{align}
+ n&=\frac{\Gamma}{\exp[(w-\mu)/T]-\eta},&
+ S(n)&=\eta(1+\eta n)\log(1+\eta n)-n\log n,\label{osc}\\
+ (f,H,ag)&=\sum_{h,\ell,m,\mathrm{states}}\int_0^\infty
+        (wn,S(n),mn)\,\frac{\dd w}{2\pi} .\label{flux}
+\end{align}
+Each species is repeated according to its field count. The logarithm is taken before summing over states. At $a=0$ the $m$ sum contributes $2\ell+1$. For the linearized torque, let a dot denote differentiation at zero in $u=am$ for fixed $w$. The first variation in $a$ of $mn$ is $m^2\dot n$. Summation replaces the spherical multiplicity by $(2\ell+1)L/3$ with $L=\ell(\ell+1)$. The monopole carries no torque.
+
+For constant $f,H>0$ at zero spin and initial mass $M_{\rm i}$, write $b=M^2/M_{\rm i}^2$ and $\mathcal R=H/(8\pi f)$. Integration of Eq.~\eqref{defrates} gives
+\begin{equation}
+ t_{\rm evap}=\frac{M_{\rm i}^3}{3f},\quad
+ \frac{t}{t_{\rm evap}}=1-b^{3/2},\quad
+ \frac{S_{\rm rad}}{4\pi M_{\rm i}^2}=\mathcal R(1-b),\quad
+ P=1-\left(\frac{H}{H+8\pi f}\right)^{3/2}.
+ \label{crossing}
+\end{equation}
+Indeed, $\mathcal R(1-b)$ meets $b$ once, at $b=\mathcal R/(1+\mathcal R)$. For interval evaluation the last expression increases with $f$ and decreases with $H$. A common multiplicative error in both fluxes would cancel. Figure~\ref{figspectra} shows the spectra and crossings. We also compare absolute powers.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/spectra.pdf}
+\caption{\label{figspectra}Left, spectral power per field at zero spin, computed from the central scattering polynomials on the retained bands. Right, the crossings of the two entropy curves in units of lifetime. The point widths greatly exceed the interval widths. The bounds in Theorem~\ref{page} include all omitted frequencies and partial waves.}
+\end{figure}
+
+\subsection{The incoming coefficient}
+
+We take as physical inputs the separated Teukolsky equation and the flux convention for its radiative modes \cite{teuk,star}. Write $s=-h$, $c=aw$, $\lambda=E+c^2-2mc$, and use time and azimuthal dependence $\exp(\ii m\phi-\ii wt)$. The angular operator for $E$ is the diagonal $L-s(s+1)$ perturbed by $2csX-c^2X^2$, with $X$ multiplication by $\cos\theta$. Since $X_{\ell\ell}=-ms/L$ for $L>0$,
+\begin{equation}
+ \dot\lambda=-2w(1+h^2/L),\qquad \dot K_0=-1 .
+ \label{tangent}
+\end{equation}
+For the rotating scalar in Theorem~\ref{kerr} we need the bottom of the parity block $\ell=m,m+2,\ldots$. The adjacent entries of $X$ satisfy $X_{i-1,i}^2=(i^2-m^2)/(4i^2-1)$. Squaring gives a tridiagonal matrix within the block. The finite trial vector has first entry one and is extended by zeros. The residual includes the first exterior row. By the spectral theorem its $1$-norm bounds the distance from the trial eigenvalue to the spectrum. The min--max shifts lie in $[-c^2,0]$, so checking that the entire residual interval lies below $(m+2)(m+3)-c^2$ identifies the level.
+
+The radial equation reads
+\begin{equation}
+ \Delta R_s''+(1+s)\Delta'R_s'
+ +\left(\frac{K^2-\ii s\Delta'K}{\Delta}+4\ii swr-\lambda\right)R_s=0 .
+ \label{master}
+\end{equation}
+Set $\Phi'=K/\Delta$, $B=2s+1$. For the ingoing wave write $R_s=\Delta^{-s}e^{-\ii\Phi}y$, $y(p)=1$. For the outgoing wave write $R_s=e^{\ii\Phi}r^{-B}z$, $z\sim1$. Both reduced equations have the form $\Delta Y''+P_1Y'+QY=0$, with respective coefficients
+\begin{align}
+ P_y&=(1-s)\Delta'-2\ii K,& Q_y&=(4s-2)\ii wr-\lambda-2s,\nonumber\\
+ P_z&=(1+s)\Delta'+2\ii K-2B\Delta/r,&
+ Q_z&=-\lambda+F_0/r+B(B+1)a^2/r^2 ,
+ \label{gauges}
+\end{align}
+where $F_0=-2B(s+1+\ii K_0)$. At infinity the incoming part of the horizon solution is $I e^{-\ii\Phi}/r$. Evaluating the constant $\Delta^{1+s}$ times the Wronskian at infinity and at the matching radius gives
+\begin{equation}
+ I=\frac{y[\Delta z'+(s\Delta'-B\Delta/r+2\ii K)z]-\Delta y'z}{2\ii w r^B},
+ \qquad \mathcal J=w^{\ell+1+h}I .
+ \label{wronskian}
+\end{equation}
+We interpolate $\mathcal J$, whose scaling exponent is an integer even for the spinor. With $\Gamma=N_h/|I|^2$ the factors in field order are
+\begin{equation}
+ N_0=\frac{k}{w},\quad N_{1/2}=\frac{1+4k^2}{4w^2},\quad
+ N_1=\frac{k(1+k^2)}{w^3},\quad
+ N_2=\frac{k(4+k^2)(1+k^2)}{w^5}.
+ \label{multipliers}
+\end{equation}
+The scalar formula follows from its current at arbitrary subextremal spin. For the other three entries we retain terms through first order only, so $d=2$ suffices. The positive-weight flux factors $1,w/k,4w^3/[k(4+4k^2)]$ acquire the spin-reversal multiplier
+$\prod_{i=0}^{2h-1}[4(h-i)^2+4k^2]/(2w)^{4h}$.
+Section~\ref{barrier} gives a separate check using real currents. Differentiating Eq.~\eqref{wronskian} includes the term $-2\ii yz$ in the numerator derivative. The two logarithmic derivatives needed in Eq.~\eqref{flux} then combine as
+\begin{equation}
+ \dot n=n\left(\frac{\dot N_h}{N_h}-2\Re\frac{\dot{\mathcal J}}{\mathcal J}
+       +2\pi\left[1+\frac{\eta}{e^{8\pi w}-\eta}\right]\right).
+ \label{dott}
+\end{equation}
+Here $\partial_a\Omega(0)=1/4$ and $\partial_a T(0)=0$.
+
+\section{Enclosing a real frequency sample}\label{real}
+
+\begin{lemma}[Finite propagation]\label{finite}
+At a real sample, the horizon series and the two ordinary transfer columns enclose the values and derivatives of $y$ at $R=p+42/w$. The same bounds apply jointly to the first variation when required.
+\end{lemma}
+\begin{proof}
+Expand $y=\sum c_n[(r-r_0)/t]^n$ and set $c_{-1}=0$. With coefficients evaluated at $r_0$ and $P_1=P_y$, $Q=Q_y$, the row is
+\begin{align}
+ 0={}&\Delta(n+1)(n+2)c_{n+2}
+ +t(n+1)(n\Delta'+P_1)c_{n+1}\nonumber\\
+ &+t^2[n(n-1)+nP_1'+Q]c_n
+ +t^3[(n-1)P_1''/2+Q']c_{n-1}.
+ \label{row}
+\end{align}
+At $p$ solve for $c_{n+1}$ from $c_0=1$, with $t=d/5$. Then advance the two initial columns for $(y,ty')$ by steps of $(r_0-p)/4$ clipped at $R$. In the differentiated row the additional terms are $2\ii t(n+1)c_{n+1}-t^2\dot\lambda c_n$.
+
+For $n\ge N\ge48$ divide by $n^2$. In the maximum norm of the value and tangent the last two coefficients cost at most
+\begin{align*}
+ b_N&=t^2[1+|P_1'|/N+(|Q|+|\dot\lambda|)/N^2],\\
+ e_N&=t^3[|P_1''/2|/N+|Q'|/N^2].
+\end{align*}
+At ordinary points add $t(1+1/N)[\Delta'+(|P_1|+2)/N]$ and use divisor $\Delta$. At the horizon use divisor $t[d-(|P_1|+2)/N]$ for the two terms, absorbing the same-index coupling. The test requires a positive divisor and total cost below three quarters of it. These inequalities improve with $N$. Starting with a last-block bound $A$ through degree $i$, successive blocks of at most three coefficients are bounded by $A(3/4)^k$, $k\ge1$. Summing with weights $1$ and $i+3k$ bounds the tails by $10A$ and $(10i+120)A$, respectively. The second bound is for $ty'$. Rescaling after each composition proves the claim.
+\end{proof}
+
+\subsection{The outgoing line}
+
+The inverse-radius expansion need only have a controlled residual. Put $N=80$, $z_N=\sum_{n=0}^N t_n(R/r)^n$, $t_0=1$, with negative indices zero. Substitution in Eq.~\eqref{gauges} gives the numerator
+\begin{align}
+ C_n={}&[n(n+B)-\lambda]t_n
+ +\frac{F_0-2(n-1)n-(n-1)[2(3s+1)+2\ii K_0]}{R}t_{n-1}\nonumber\\
+ &+\frac{a^2(n-2+B)(n-1+B)}{R^2}t_{n-2}.
+ \label{outrec}
+\end{align}
+For $n<N$ put $t_{n+1}=C_n/[2\ii wR(n+1)]$. Set later coefficients to zero. The remaining rows $N,N+1,N+2$ bound the residual by $E(R/r)^N$ where $E$ sums their moduli, including tangent rows when present. The explicit tangent terms in $C_n$ are $-\dot\lambda t_n+2\ii(B+n-1)t_{n-1}/R$.
+
+\begin{lemma}[Volterra correction]\label{volterra}
+Set $\beta=1-2/R$, $A_0=2|1+s|/\beta+2|B|$, and let $\delta$ be one for a tangent calculation and zero otherwise. Define
+\begin{align}
+ U_0&=|\lambda|+|F_0|/R+|B(B+1)|a^2/R^2+
+ \delta(|\dot\lambda|+2|B|/R),\nonumber\\
+ \sigma&=\beta(N+1-A_0)-U_0/N-2\delta/R .
+ \label{margin}
+\end{align}
+With $\beta,\sigma>0$ the errors at $R$ in $z_N,z_N'$ are bounded by $E/(N\sigma),E/(R\sigma)$.
+\end{lemma}
+\begin{proof}
+Use $C=\sup_{r\ge R}r(r/R)^N|e'|$ for the correction, taking the larger component norm. Integration from infinity gives $|e|\le C(R/r)^N/N$. Since $\Delta\ge\beta r^2$ and $2\ii K/\Delta$ is imaginary, the integrating factor transporting a derivative source at $v\ge r$ costs at most $(v/r)^{A_0}$. Integrate the derivative equation inwards. The new norm is bounded by
+\[
+ \frac{E+(U_0/N+2\delta/R)C}{\beta(N+1-A_0)} .
+\]
+The term $2\delta/R$ accounts for the differentiated drift. The same bound with $E=0$ holds for differences. Thus the positive margin proves contraction and $C\le E/\sigma$. An incoming phase proportional to $r^{2s}e^{-2\ii\Phi}$ cannot lie in this correction space. This selects the outgoing solution even when that incoming term decays.
+\end{proof}
+
+\section{Interpolation and integration of the entropy}\label{complex}
+
+There are two distinct analytic continuations. The first bounds the error of interpolating the scattering amplitude. The second bounds quadrature of an explicit function of polynomials. It suffices to compare those polynomials with the physical solutions on the real axis.
+
+\subsection{A Bernstein ellipse for the incoming amplitude}
+
+For a Schwarzschild panel $[l,2l]$ the Bernstein ellipse of parameter $\rho=4$ fits the disk of center $C=3l/2$ and radius $Y=17l/16$. Put $W=C+Y=41l/16$, $w_-=C-Y=7l/16$. Extend only the affine variations in $u$ on $|u|\le1/16$, fixing $p=d=2$, with $\lambda=0$ for the monopole. On a rotating scalar panel $[w_L,w_R]$ use $\rho=3$, its midpoint $C$, and $Y=5(w_R-w_L)/6$. Again put $W=C+Y$, $w_-=C-Y>0$.
+
+For the scalar the angular perturbation has norm at most $W^2<2m+3$, half the parity gap. The Neumann series for the resolvent on the separating circle gives a rank-one analytic projector. Normality of the unperturbed diagonal confines the eigenvalue shift to $W^2$, hence $|\lambda|\le L_*=m(m+1)+2W^2+2mW$. All disk conditions below are checked panel by panel.
+
+\begin{proposition}[Amplitude majorant]\label{ellipse}
+Write $j=2h$. Let $F_{\rm in}$ and $Z$ be the bounds constructed below for the ingoing and outgoing states. On the closed ellipse, $\mathcal J$ is analytic with modulus at most
+\begin{equation}
+ A=4000 F_{\rm in} Z W^{\ell-h}60^j .
+ \label{major}
+\end{equation}
+At zero spin $16A$ also bounds $|\dot{\mathcal J}|$.
+\end{proposition}
+\begin{proof}
+On the ray $x=w(r-p)>0$ match at $X=42$. We have $wr=x+pw$ and $w^2\Delta=x(x+dw)$. Start at a fixed small positive $x$ locally in frequency, within the common Frobenius disk. The variable start $t|w|$ below serves only to estimate growth. The differential equation along the ray has analytic coefficients with nonvanishing denominators. For real $w$ the ray is the original exterior.
+
+\emph{Horizon.} The divisor apart from $n+1$ and the step length is $d(n+1-s)-2\ii k$. In the Schwarzschild family projection perpendicular to $\ii w$ gives the lower bound
+\[ |2(n+1+h)-8\ii w+2\ii u|\ge 2(n+1+h)\sqrt{1-(17/24)^2}-1/8>n+1. \]
+For Kerr the center modulus is $\sqrt{d^2(n+1)^2+16p^2(C-\mu)^2}$. Subtract $4pY$. Either $Y<d/(8p)$ or $4Y<3|C-\mu|$, so the remainder exceeds $d(n+1)/2$.
+
+Let $U_1=4h+2$. In the first family take
+\[
+ t=1/16,\quad \gamma=1,\quad P_*=2(1+h)+8W,\quad
+ Q_*=|L-h(h+1)|+W/4+2U_1W .
+\]
+Here $|u\dot\lambda|\le W/4$. For Kerr take $t=d/10$, $\gamma=d/2$, $P_*=2+4pW$, $Q_*=L_*+2pW$. Starting from $z_{-1}=0,z_0=1$, use the positive majorant for Eq.~\eqref{row}
+\[
+ z_{n+1}=\frac{t[(n^2+P_*n+Q_*)z_n+t(2Wn+U_1W)z_{n-1}]}{\gamma(n+1)^2}.
+\]
+After $128$ the row sum is below $1/2$ by division by $n^2$. Each new pair shrinks by this factor. With weights $n+1$ the remaining sum costs at most $266$ times the last maximum. Thus
+$F_*=\sum_{n=0}^{128}(n+1)z_n+300(z_{127}+z_{128})$
+bounds both $|y|$ and $|xy_x|$ initially.
+
+\emph{Propagation.} Use $(y,xy_x/D_*)$ in log radius with $D_*=\ell+1+h$ or $\sqrt{L_*}+1$, respectively. The first row is $(0,D_*)$ and the second is
+\[
+ \left(-\frac{xQ_y}{(x+dw)D_*},\
+ 1-(1+h)\left(1+\frac{x}{x+dw}\right)
+ +2\ii\left[x+2w+\frac{(2qw-am)w}{x+dw}\right]\right).
+\]
+Differentiating a component of maximal modulus bounds growth by the largest real diagonal plus the absolute off-diagonal in its row. In the first family $|L-h(h+1)|+W/4\le D_*^2$ and $wr=x+2w$. The off-diagonal costs at most $D_*+U_1x/D_*$. The drift costs $4Y+1/4$ since $2|uw/(x+2w)|\le1/16$. In Kerr use $L_*+2pW\le D_*^2$ and split $2qw-am$ at $C$. The varying part uses $|w/(x+dw)|\le1/d$. For the constant part,
+$|\Im(w/(x+dw))|\le xY/(x+dw_-)^2$, whose log-radius integral is at most $Y/(dw_-)$. Hence with $L_x=\log[X/(tw_-)]$ we can take $F_{\rm in}=F_*\exp(\mathcal E)$ where
+\begin{equation}
+ \mathcal E=\begin{cases}
+ (D_*+4Y+1/4)L_x+U_1X/D_* & \text{at zero spin},\\
+ (D_*+4Y+4qY/d)L_x+2X/D_*+2|2qC-am|Y/(dw_-) & \text{in Kerr}.
+ \end{cases}
+ \label{growth}
+\end{equation}
+
+\emph{Infinity.} Write the expansion in $(wr)^{-n}$ and bound each coefficient after division by $X^n$. Since $|wr|\ge x$, use Eq.~\eqref{outrec} with divisor $2(n+1)X$ and bound the three multipliers in descending index order by
+\[
+ n(n+|B|)+\Lambda,\qquad
+ [H_*+2n^2+G_*(n+1)]W/X,\qquad
+ a^2 n^2W^2/X^2 .
+\]
+Use $\Lambda=|L-h(h-1)|+W/4$, $G_*=2|1-3h|+1/8$, $H_*=2|B|(|1-h|+1/16)$ at zero spin. For Kerr take $\Lambda=L_*$ and $G_*=H_*=2+2(W+am)$. Sum the majorized coefficients through $80$ with weights $n+1$ and add twice the sum of the remaining residual rows to obtain $Z$.
+
+Indeed $|w^2\Delta|\ge x^2$, and the constant $2\ii$ in the scaled drift has zero real part. Its phase term divided by $2\ii$ is $1+2w/x-uw/[x(x+2w)]$ in the first case and $1+2w/(x+dw)+kw/[x(x+dw)]$ in the second. Lemma~\ref{volterra} applies along the ray with $\beta=1$, $\delta=0$, potential bound $\Lambda+H_*W/X+2a^2W^2/X^2$, and exponents
+\[
+ 2|1+s|+2|B|+4Y+1,\qquad
+ 4+4W+4p(|C-\mu|+Y)W/X ,
+\]
+respectively. Both margins exceed one. Thus $Z$ covers $|z|$ and $X|z_x|$. The iterations converge locally uniformly, giving analyticity of the outgoing line.
+
+\emph{Matching.} At $X$ the panel bounds imply $42\le|wR|<60$, $|w^2\Delta|<2100$, $|wK(R)|<2700$ and $D_*\le14$. Multiplying the numerator in Eq.~\eqref{wronskian} by $w$ costs in units of $F_{\rm in}Z$ at most
+\[
+ 2100(1+14)/42+2(120+8)+3(2100/42)+5400<8000 .
+\]
+The remaining factor is $w^{\ell-h}(wR)^{j-1}/(2\ii)$. This proves Eq.~\eqref{major}, and Cauchy's estimate on the $u$ circle gives the derivative factor.
+\end{proof}
+
+\subsection{Polynomial storage and the entropy logarithm}
+
+For a function bounded by $A'$ on the ellipse the Chebyshev coefficients satisfy $|c_i|\le2A'\rho^{-i}$ by the Laurent expansion under $t=(z+z^{-1})/2$. At the $N$ roots of $T_N$ a higher cosine aliases to a signed lower cosine or vanishes. Twice the coefficient tail bounds the real interpolation error by $4A'\rho^{-N}/(1-1/\rho)$. In Eq.~\eqref{major} the implementation replaces $4000$ by $10000$, covering the geometric denominator, and includes the factor $16$ for the Schwarzschild family. Its dyadic majorant also stores one extra factor $W$, which is divided out when forming the error. Both real and imaginary coefficients are stored in units of $10^{-32}$. Sum the complex distances from the full transformed sample balls to those stored numbers and round upwards to $10^{-q_c}$ for the recorded exponent $q_c$. Since $|T_i|\le1$ on the real interval, adding this to the interpolation allowance gives a uniform real error $E$. Use $E_D$ for the analogous tangent error.
+
+\begin{lemma}[Quadrature on a subinterval]\label{gauss}
+Suppose the acceptance conditions below hold on a leaf of the adaptive bisection. The average of each analytic polynomial-based integrand differs from its $40$-point Gauss--Legendre approximation by at most $8\cdot3^{-80}$ times its disk bound. The additional real-axis errors in Eq.~\eqref{leaf} suffice to integrate the physical modes.
+\end{lemma}
+\begin{proof}
+Map the panel to $[-1,1]$. On a leaf of center $t_0$ and radius $r_0$ expand the stored polynomial $P_J$ about $t_0$. Write $v=|P_J(t_0)|$ and let $u_0$ sum the absolute nonconstant terms at radius $2r_0$. Require $u_0+E<v/4$. The analytic substitute for $|\mathcal J|^2$ is
+$P_J(z)\overline{P_J(\bar z)}$.
+Both factors have modulus between $s_0=v-u_0$ and $v+u_0$ on this disk. Put $\epsilon=E/s_0<1/4$.
+
+In frequency coordinates let the disk have center $w$, radius $b_w<w/2$, and extrema $l=w-b_w$, $H_w=w+b_w$. For zero spin the numerators $N_hw^{2\ell+2+2h}$ in Eq.~\eqref{osc} are
+\[
+ 4w^{2\ell+2},\quad (1+64w^2)w^{2\ell+1}/4,\quad
+ (4+64w^2)w^{2\ell+2},\quad (4+16w^2)(4+64w^2)w^{2\ell+2}.
+\]
+The quadratic factors have positive real part, since $\Re z>|\Im z|$ on the frequency disk. Bound powers below by those of $l$, quadratics by their constant terms, and all factors above using $H_w$. For Kerr use $2p(z-\mu)z^{2\ell+1}$. On one side of synchronism bound the distance by $|w-\mu|\pm b_w$. A lower denominator bound $d_*$ is $e^{(l-\mu)/T}-1$ on the positive side and $1-e^{(H_w-\mu)/T}$ on the negative side. For the fermion also use $1$ when $b_w<T$. An upper bound is $e^{(H_w-\mu)/T}+1$. A Kerr disk touching synchronism must satisfy $|w-\mu|+b_w<T$. There replace the detuning divided by the thermal denominator by $Tt/(e^t-1)$, $t=(z-\mu)/T$. The series gives $|(e^t-1)/t-1|\le e-2$, hence $1/2<|t/(e^t-1)|<4$ including at zero.
+
+With the two polynomial factors these bounds must give
+$0<n_{\rm lo}\le|n_P|\le n_*<0.8$ and $-\log n_{\rm lo}<1800$.
+Choose logarithms real on the real diameter. The frequency power is at most $25$. After cancellation of signs on the negative side, each other factor has argument variation bounded by $\pi$ except the exponential. On the positive side split off $e^t$, leaving $1-\eta e^{-t}$ in the right half-plane. The imaginary exponent costs $b_w/T<32$ at zero spin and less than $6$ on the positive Kerr panels. The two polynomial factors have opposite center phases. Thus $32+32\pi$ suffices for the imaginary part and $|\log n_P|<2080$. The series for $\log(1+\eta n_P)$ now gives $|S(n_P)|\le2100 n_*$. For the tangent let $V_D$ bound the tangent polynomial on the disk. Equation~\eqref{dott}, continued using the two polynomial factors, gives $|\dot n_P|\le n_* M_D$ with
+\[
+ M_D=1/l+200H_w+7(1+1/d_*)+2V_D/s_0 .
+\]
+The first two terms bound the logarithmic derivatives of Eq.~\eqref{multipliers} at $k=4w$.
+
+The disk contains the parameter-three ellipse of the leaf. The Gauss rule is exact through degree $79$. Both the exact average and its positive quadrature have norm one, so twice the Chebyshev tail from degree $80$ costs at most $6\cdot3^{-80}$ times the supremum. The computation allows $8\cdot3^{-80}$ and encloses nodes and weights in balls.
+
+On the real interval $(1-\epsilon)^{-2}-1\le4\epsilon$ controls the relative effect of replacing the inverse square. Between occupations $|S'|$ is bounded by $-\log n_{\rm lo}+4$, since $n\ge n_{\rm lo}/(1+\epsilon)^2$ and the true fermion occupation is at most $1/2$. The remaining tangent quotient error costs at most $2n_*(E_D+\epsilon V_D)/[s_0(1-\epsilon)^3]$. Thus the additional absolute allowances for energy, entropy and tangent are respectively
+\begin{equation}
+ 4\epsilon H_w n_*,\qquad 4\epsilon n_*(-\log n_{\rm lo}+4),\qquad
+ n_*\left[4\epsilon M_D+8(E_D+\epsilon V_D)/s_0\right].
+ \label{leaf}
+\end{equation}
+Multiplication by the leaf length, panel Jacobian and state weights completes the estimate.
+\end{proof}
+
+\section{Real waves and the omitted spectrum}\label{barrier}
+
+A high angular momentum barrier suggests exponential suppression in a Wentzel--Kramers--Brillouin (WKB) treatment. For an upper bound we need control of the prefactor as well. We obtain both from positive transfer matrices, with no asymptotic connection formula at a turning point. General analytic bounds on greybody factors are discussed in Ref.~\cite{visser}.
+
+\subsection{Preserving the current}
+
+Use tortoise coordinate $x$ with $\partial_x=F\partial_r$, $F=1-2/r$. The real Schwarzschild wave satisfies $\psi_{xx}+(w^2-V)\psi=0$. The potentials are
+\begin{equation}
+ V_I=F\left(\frac{L}{r^2}+\frac{2(1-h^2)}{r^3}\right),\qquad
+ V_D=W_D^2+\partial_x W_D,\qquad
+ W_D=K_D\sqrt F/r,\quad K_D=\ell+1/2
+ \label{potentials}
+\end{equation}
+for integer spin and the spinor, respectively. We need the equivalence of currents also through first order.
+
+\begin{lemma}[Real equation to first order]\label{map}
+For integer spin the transmission variation is that of
+\begin{equation}
+ X_{xx}+\left[w^2-V_I-u(4w/r^3+P_h/w)\right]X=0,\quad
+ P_0=P_1=0,\quad P_2=\frac{24F(3r-7)}{Lr^6}.
+ \label{rw}
+\end{equation}
+For the spinor use $\xi=w-u/r^2$, $c_D=1+1/(4L)$, $W_u=\sqrt{(K_D^2-2uc_Dw)F}/r$. The sum of the two spinor components in coordinate $\dd Y/\dd x=\xi/w$ has real potential $\widetilde W^2+\partial_Y\widetilde W$, where $\widetilde W=w W_u/\xi$.
+\end{lemma}
+\begin{proof}
+Here is a finite rational construction of the integer-spin transformation. Write $z=\ii w$, $v=\ii u$, $\chi=z-v/r^2$, and $X=e^{-\ii\Phi}(Ay+B_1y_r)$. A row differentiates by
+\[
+ \mathcal D(A,B_1)=(A_r-B_1Q_y/\Delta,\ A+B_{1,r}-B_1P_y/\Delta).
+\]
+For $h=0$ use $(r,0)$. Otherwise take
+\begin{align*}
+ A&=r^{2h+1}+\sum_{i=2}^{2h}a_ir^i+v\sum_{i=1-h}^{2h}u_ir^i ,\\
+ B_1&=(r-2)\left(\sum_{i=2}^{2h}b_ir^i+v\sum_{i=1-h}^{2h-1}t_ir^i\right).
+\end{align*}
+Set both coefficients of $1,v$ in the following row to zero after clearing denominators. The row is
+\[
+ \left(\mathcal D^2+\frac{F_r-2\chi}{F}\mathcal D+
+ \frac{\chi^2-z^2-F\chi_r-V_I+4zv/r^3-vP_h/z}{F^2}\right)(A,B_1).
+\]
+Use $\lambda=L-h(h-1)+2zv(1+h^2/L)$. The accompanying exact polynomial solve first fixes the zeroth order, then the linear terms. Allowing $P_2=F(Cr+E)/(Lr^6)$ gives $(C,E)=(72,-168)$, in agreement with the axial potential in Ref.~\cite{pani}. A second symbolic substitution checks both residuals and the end factors. In particular $B_1(2)=0$ and
+$k|A(2)|^2/(4w)=N_h+\ord(u^2)$.
+The incoming $y$ behaves as $Ir^{-2h-1}$, so the leading coefficient of $A$ and the degree of $B_1$ preserve $I$. Differentiation preserves the outgoing phase. This proves equality of transmitted flux ratios.
+
+For the spinor write $A_x=-\ii\xi A+W_u B_1$, $B_{1,x}=\ii\xi B_1+W_u A$. The current is $|A|^2-|B_1|^2$. Eliminating $A$ gives drift $-(\log W_u)_x$ and potential term $\xi^2-W_u^2-\ii\xi_x+\ii\xi(\log W_u)_x$. Using $(\log W_u)_x=(3-r)/r^2$ recovers Eq.~\eqref{master} for $B_1$ through first order. On the incoming line $A=(B_{1,x}-\ii\xi B_1)/W_u$ has multipliers $(1-2\ii k)/\sqrt{\lambda}$ at the horizon and $-2\ii w/\sqrt{\lambda}$ at infinity. Their squared ratio is $N_{1/2}$. Changing coordinate and differentiating the sum gives the claimed potential.
+\end{proof}
+
+\subsection{A transfer inequality}
+
+All potentials in Eq.~\eqref{potentials} are positive with one maximum. The sign of $\partial_r V_I$ is that of $-2Lr(r-3)+2(1-h^2)(8-3r)$, a concave quadratic or linear function positive at $2$ and eventually negative. For the spinor,
+\[
+ V_D=\frac{F K_D}{r^2}\left[K_D+\frac{3-r}{\sqrt{r(r-2)}}\right]>0.
+\]
+With $y=\sqrt F$ the derivative sign is $1+4K_Dy-14y^2-12K_Dy^3+21y^4$. Its signs at $0,1/\sqrt3,1$ are positive, negative and nonpositive. Descartes' rule allows at most two positive roots and one lies at or beyond $1$.
+
+\begin{lemma}[Barrier comparison]\label{transfer}
+Suppose $A,B$ are the turning points and $\mathsf T$ transfers $(\psi,\psi_x)$ from $A$ to $B$. Then
+\begin{equation}
+ \Gamma\le\min(1,8w^2/\mathsf T_{21}^2).
+ \label{transferineq}
+\end{equation}
+A lower bound on $\mathsf T_{21}$ follows by retaining any ordered set of disjoint forbidden slabs, using on each slab of tortoise length $H$ a constant $0<c^2\le V-w^2$ and the matrix
+\[
+ \begin{pmatrix}\cosh(cH)&\sinh(cH)/c\\ c\sinh(cH)&\cosh(cH)\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Use unit incidence on the right, with transmission $t$ and reflection $r_c$. The derivative of $|\psi_x|^2+(w^2-V)|\psi|^2$ is $-V_x|\psi|^2$. From each exterior the energy decreases towards the peak. Hence $|\psi_x(A)|\le\sqrt2 w|t|$ and $|\psi_x(B)|\le2w$ since $|r_c|^2+|t|^2=1$. The imaginary part of $\overline{\psi_x(A)}\psi_x(B)$ has modulus $\mathsf T_{21}w|t|^2$ by the current. This proves Eq.~\eqref{transferineq}. The ordered integral series for the first-order system has nonnegative entries in the forbidden region. Decreasing its lower-left entry or replacing any transfer block by the identity decreases the product entrywise. Exponentiating the constant generator gives the displayed matrix.
+\end{proof}
+
+\subsection{Covering frequency and angular momentum}\label{tails}
+
+Write $d_\ell=(2\ell+1)d_h/(2\pi)$, where $d_h$ is the number of states per field. For $\ell<12$ the finite panels cover $[w_0,2.5]$, $w_0=2.5/2^n$, with a separate $n$ in each infrared record. For a bin ending at $w_0$ use the smaller endpoint potential of each radial slab minus $w_0^2$. The mesh starts at $r-2=1/2048$ and increases that offset by the factor $17/16$. The exact tortoise increment is $\Delta r+2\log(17/16)$. Unimodality justifies each positive slab, and stopping the mesh only weakens the comparison.
+
+If $v$ is the retained lower bound on $\mathsf T_{21}$, put $k_0=8T/v^2$, $T=1/(8\pi)$. Below $w_0$,
+$n\le k_0 w$ by $e^{w/T}-1\ge w/T$, and $k_0w_0<1$ is checked. For either statistic $S(n)\le n(2-\log n)$ on this range, with increasing right side. The two integrals before multiplicity are bounded by
+\begin{equation}
+ \frac{k_0 w_0^3}{3},\qquad \frac{k_0 w_0^2}{2}\left[\frac{5}{2}-\log(k_0w_0)\right].
+ \label{ir}
+\end{equation}
+Above $X=2.5$ use $n\le2e^{-w/T}$, giving $2Te^{-X/T}(X+T)$ and $2Te^{-X/T}(3+X/T)$. A common upper sum uses $4i/(2\pi)$ in place of $d_\ell$ for $i=1,\ldots,12$, pairing $\ell=i-1$ with $i-1/2$.
+
+For $12\le\ell<32$ use $100$ bins of width $\ell/500$ followed by the same thermal integrals at $X=\ell/5$. On $[l,H_w]$ take the smallest available upper bound from
+\[
+ 8TH_w/v^2,\qquad
+ (e^{l/T}-1)^{-1},\qquad
+ 8H_w^2/[v^2(e^{l/T}-1)] .
+\]
+Terms with zero denominator are omitted. The first bin requires $v>0$. Each bound used is below one. Multiplying the energy and entropy bounds by the bin width encloses the finite shells.
+
+\begin{proposition}[Infinite angular tail]\label{infinite}
+For $\ell\ge32$ and $0<w\le0.08\ell$ one may take $v=0.036\ell e^\ell$. The remaining sum in each field contributes less than $1.01\times10^{-26}$ to $f$ and $3.79\times10^{-25}$ to $H$.
+\end{proposition}
+\begin{proof}
+On $9/4\le r\le6$ each potential is at least $(\ell^2-1/4)F/r^2$. For the spinor use $K_D(K_D-1)$ and for integer spins use $L+2(1-h^2)/r$. The slab has tortoise width $15/4+2\log16$ and $F/r^2\ge1/54$. Hence
+\[
+ c^2/\ell^2\ge (1-1/4096)/54-0.08^2>0.109^2 .
+\]
+The product of $0.109$ with the width exceeds one. Apply Lemma~\ref{transfer} and $\sinh y\ge e^y/3$ for $y\ge1$. With $w_0=0.08\ell$ take $k_0=250e^{-2\ell}/\ell^2$ in Eq.~\eqref{ir}, and $e^{-w_0/T}\le e^{-2\ell}$ in the thermal integrals starting at $w_0$. Use $d_\ell\le\ell$.
+
+After extracting $e^{-2\ell}$, each positive term has logarithmic derivative at most $9/\ell$. Indeed the power factors for energy and entropy have degree at most two, and $5/2+2\ell+\log(\ell/20)$ has logarithmic derivative at most $1/\ell$. The same bound with $9/\ell$ covers the torque below. The terms decrease continuously with unit-step ratio at most $e^{-2}(33/32)^9<1/5$. Multiplying the first upper bound at $32$ by $5/4$ therefore covers the half-integer series as well. Evaluation gives the stated bounds.
+\end{proof}
+
+\section{Absolute convergence of the linear torque}\label{variation}
+
+The transfer estimate makes $n$ small. To control $\dot n$ we also need the sensitivity of the transmission to a perturbation of the real potential. All derivatives in this section are taken at fixed $w>0$.
+
+\subsection{A short-range variation}
+
+Write $K_*=\ell+1$ and let $B_*'=b_*$ in $x$ with $B_*=0$ at the peak of $V$. Use $b_*=2/r^3$ for integer spin and $b_*=1/r^2$ for the spinor. Set $Y=x-uB_*/w$. The map is increasing near $u=0$ at each fixed frequency. For integer spin multiply $X$ by $\sqrt{Y'}$ to preserve the current. The transformed frequency coefficient is divided by $(Y')^2$ and acquires $-Y'''/[2(Y')^3]+3(Y'')^2/[4(Y')^4]$. The term $2uwb_*$ cancels. At fixed $Y$, expanding $x=Y+uB_*/w+\ord(u^2)$ here and in the spinor equation of Lemma~\ref{map} gives
+\begin{align}
+ \dot V_I&=(2b_*V_I+B_*V_I'-b_*''/2+P_h)/w,\nonumber\\
+ \dot V_D&=(2b_*V_D+B_*V_D'+b_*'W_D)/w
+            -c_D w(2W_D^2+W_D')/K_D^2 .
+ \label{varpot}
+\end{align}
+In particular
+\begin{equation}
+ \|\dot V\|_1\le10K_*^2(w+w^{-1}).
+ \label{lone}
+\end{equation}
+Indeed, $\int V\,\dd x$ equals $L/2+(1-h^2)/4$ or $K_D^2/2$. Integrating by parts on either side of the peak gives $\int|B_*V'|=\int b_*V$. Also $b_*\le1/4$, $\int|b_*'|=1/4$ and $\int|b_*''|<2$ by the single maximum of $|b_*'|$. Use $\int|P_2|\dd x\le24\int_2^\infty(3r+7)r^{-6}\dd r/L<1$, $c_D\le4/3$, $\|W_D\|_\infty=K_D/\sqrt{27}$ and $\int|W_D'|=2K_D/\sqrt{27}$. These estimates prove Eq.~\eqref{lone}. The first-order real potentials admit a differentiable short-range family, for instance $V+u\dot V$ in $Y$. The derivatives decay as inverse powers at infinity and at worst a linear factor times an exponential at the horizon. Differentiation of the fixed-frequency endpoint Volterra equations is legitimate by integrable domination. Endpoint phases introduced by $Y$ drop out of the probabilities.
+
+\begin{lemma}[Diagonal Green estimate]\label{green}
+The outgoing kernel of $\partial_x^2+w^2-V$ with unit derivative jump satisfies
+$w|G(y,y)|\le144K_*^2$ for either real potential in Eq.~\eqref{potentials}.
+\end{lemma}
+\begin{proof}
+Put $H_0=|G(y,y)|$. The jump in current gives $w(|A_-|^2+|A_+|^2)\le H_0$ for the outward amplitudes. Moving from either end towards the peak before reaching the source, the energy in Lemma~\ref{transfer} is at most $2wH_0$. Thus $|G|\le2\sqrt{H_0/w}$ where $V\le w^2/2$, and $|G_x|\le\sqrt{2wH_0}$ through the rest of the allowed region.
+
+For $t=w/K_*$ the set $V\ge w^2/2$ has $r\le\sqrt2/t$ and $F\ge4t^4$, by $V\le K_*^2\sqrt F/r^2$. For the spinor use $K_D^2\sqrt F+K_D(3-r)/r\le K_D^2+K_D/2$. Since $r-2\ge8t^4$, the tortoise length times $t$ is at most $\sqrt2+2t\log[\sqrt2/(8t^5)]\le\sqrt2+10/e<6$ when nonempty.
+
+Approach an allowed source from its own exterior. For a forbidden source, $|G|$ is convex on each source-free part of the barrier by $G_{xx}=(V-w^2)G$. Its one-sided slopes at the source differ by at most one. Convexity from the opposite turning point therefore bounds the slope towards the source by $1+\sqrt{2wH_0}$. Integrating over the central length gives
+\[
+ wH_0\le 2\sqrt{wH_0}+6K_*(1+\sqrt{2wH_0}).
+\]
+The quadratic left side in $\sqrt{wH_0}$ dominates from $12K_*$ onwards.
+\end{proof}
+
+\begin{corollary}[Occupation variation]\label{sens}
+At zero spin each nonzero angular label satisfies
+\begin{equation}
+ |\dot n|\le200000\,K_*^4(1+w^{-2})\,n .
+ \label{sensitivity}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $f_-,f_+$ be unit outgoing solutions at the two ends and $\mathcal W$ their Wronskian, nonzero by current conservation. The diagonal kernel is $f_-f_+/\mathcal W$. Differentiate the left equation, take its Wronskian with $f_+$ and integrate. The left boundary term vanishes by normalization, and the right term gives $\dot{\mathcal W}$ because the right normalization is fixed. With $\Gamma=4w^2/|\mathcal W|^2$ in $Y$ this yields
+\[
+ |\partial_u\log\Gamma|\le2\int |G(x,x)\dot V(x)|\,\dd x
+ \le2880K_*^4(1+w^{-2}).
+\]
+The thermal contribution in Eq.~\eqref{dott} costs at most $2\pi+1/(4w)$. Rounding up gives Eq.~\eqref{sensitivity}.
+\end{proof}
+
+\subsection{The singular weight at zero frequency}
+
+The bound $n\le k_0w$ alone would give a divergent integral against $w^{-2}$. The monopole drops out. In a finite spinor first bin use $n\le8w^2/v^2$, giving $8w_0(1+w_0^2/3)/v^2$ for the integral of $(1+w^{-2})n$. In the other first bins put $R_0=10+4K_*/w_0$. The slabs used at $w_0$ end below $R_0$ since $V\le K_*^2/r^2$. On $[R_0,1/(2w)]$ when nonempty, $V-w^2\ge3/(4r^2)$, also for the infinite spinor tail by $K_D(K_D-1)$. In the transfer system parametrized by $r$ the factor $\dd x/\dd r\ge1$ increases both off-diagonals. Starting from $(0,v)$, the comparison equation has solution
+\[
+ \frac{vR_0}{2}\left[(r/R_0)^{3/2}-(r/R_0)^{-1/2}\right].
+\]
+At the right endpoint its derivative exceeds $(v/2)(2wR_0)^{-1/2}$. Hence $n\le k_0w\min(1,8wR_0)$ below $1/(2R_0)$. Splitting there gives
+\begin{equation}
+ \int_0^{w_0}(1+w^{-2})n\,\dd w
+ \le k_0[w_0^2/2+\log(2R_0w_0)+4].
+ \label{torqueir}
+\end{equation}
+On the other bins and the thermal tail take the decreasing weight at the lower end. Multiply by $200000\,d_\ell LK_*^4/3$. For the infinite sum this prefactor is bounded by a polynomial of degree seven. In Eq.~\eqref{torqueir} the quadratic is offset by $\ell^{-2}$ in $k_0$, and $\log(20w_0+8K_*)$ has logarithmic derivative below $1/\ell$. The ratio estimate of Proposition~\ref{infinite} applies. This proves absolute convergence for the integrated first variation.
+
+\section{Assembly of the bounds}\label{results}
+
+\subsection{Absolute rates and the Page fractions}
+
+\begin{table}[tb]
+\caption{\label{rates}Schwarzschild coefficients and integrated angular response. Both endpoints round to the entry shown. The uncertainty of the angular response is larger because the omitted variations are bounded in absolute value.}
+\centering
+\begin{tabular}{@{}l@{\hspace{1.4em}}r@{\hspace{1.4em}}r@{\hspace{1.4em}}r@{}}
+\toprule
+Field & $f$ & $H$ & $\glin$\\
+\midrule
+Real scalar & 0.0000743868693845098 & 0.003467133607504729 & 0.000088857\\
+Weyl & 0.0000818330542436301 & 0.003371141792923669 & 0.000616091\\
+Photon & 0.0000336385478557755 & 0.001268365954077437 & 0.000479373\\
+Graviton & 0.0000038367399249595 & 0.000130000878620740 & 0.000106254\\
+\midrule
+Photon and graviton & 0.0000374752877807350 & 0.001398366832698177 & 0.000585626\\
+Light & 0.0002829744505116253 & 0.011511792211469183 & 0.002433899\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{page}]
+The finite calculation uses $492$ Schwarzschild panels. There are $45$ infrared records and $80$ further finite shells. Each species receives the common ultraviolet and infinite angular allowances. The largest total omitted contributions over the four species are bounded above by $4.20\times10^{-24}$ in $f$ and $1.556\times10^{-22}$ in $H$. Add these errors one-sidedly, using each field's own bounds. For $\glin$ add the corresponding signed interval centered at zero. Table~\ref{rates} gives the common rounding.
+
+For the first two mixtures the outward intervals obtained from Eq.~\eqref{crossing} are
+\begin{align*}
+ P_{\gamma+{\rm grav}}&\in[0.538102453159802902678,\,0.538102453159802903087],\\
+ P_{\rm light}&\in[0.514023904188760222726,\,0.514023904188760222807].
+\end{align*}
+For the last mixture sum the four unrounded species intervals with weights $(4,45,12,1)$. Evaluating the opposite corners for $f,H$ gives
+\[
+ P_{{\rm SM}+{\rm grav}}\in[0.51026189398774357556,\,0.51026189398774357558].
+\]
+Equation~\eqref{crossing} now gives the claimed bounds and uniqueness.
+\end{proof}
+
+As a check on absolute normalization we integrated the zero-spin rows of archived BlackHawk tables from a modified distribution \cite{bh,archive}. These legacy data predate the revised Kerr calculation \cite{newbh}. For $x=2M\omega_{\rm phys}$ and the tabulated per-state spectrum $Q_h$ including its thermal factor, use
+$f_h=d_h\int xQ_h(x)\,\dd x/(8\pi)$.
+On $[u,v]$ with endpoint values $b,c$ the linear interpolant contributes
+$(v-u)[(2u+v)b+(u+2v)c]/6$ before the prefactor. Below $0.01$ integrate the fitted power, and above $5$ integrate the oscillatory exponential fit. The fit beyond $55$ is bounded by replacing its sinusoid by its amplitude. Table~\ref{compare} also gives the original logarithmic left sum. Only the integrated interpolant agrees to within $0.051\%$ for every field. This comparison tests conventions at zero spin and contributes no interval bound.
+
+\begin{table}[tb]
+\caption{\label{compare}BlackHawk normalization check. The middle columns give $10^5 f$ using two integration rules for the same legacy data. The excess is relative to the unrounded Schwarzschild power.}
+\centering
+\begin{tabular}{@{}l@{\hspace{1.4em}}r@{\hspace{1.4em}}r@{\hspace{1.4em}}r@{}}
+\toprule
+Field & Left sum ($1000$ points) & Integrated table & Table excess\\
+\midrule
+Real scalar & 7.528867 & 7.442417 & $0.05015\%$\\
+Weyl & 8.281052 & 8.185992 & $0.03283\%$\\
+Photon & 3.404526 & 3.365472 & $0.04808\%$\\
+Graviton & 0.388302 & 0.383862 & $0.04906\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Where zero spin changes stability}
+
+\begin{proof}[Proof of Theorem~\ref{spin}]
+Equations~\eqref{dott}, \eqref{sensitivity} and \eqref{torqueir} and the angular sum justify the definition of $\glin$. Differentiating $J_{\rm BH}/M^2$ in time gives $\dd a/\dd t=a(2f-g)/M^3$. Thus a scalar with $D_0<0$ favors spin-up because loss of mass raises the dimensionless spin faster than loss of angular momentum lowers it. In the notation $h_{\rm TCH}=g/f-2$ of Ref.~\cite{tch}, $g$ already includes division by spin, so $D=f h_{\rm TCH}$ in the linear model.
+
+The unrounded rates give $\DL>0>D_0$ and Eq.~\eqref{balance}. Direct interval addition yields
+\begin{align}
+ 10^5(\DL+31D_0)&\in[1.05297201977,\,1.05301355809],\nonumber\\
+ 10^5(\DL+32D_0)&\in[-4.93870543909,\,-4.93866306015].
+ \label{integers}
+\end{align}
+For the fixed spectrum, integration gives $a/a_0=(M/M_{\rm i})^{(\DL+ND_0)/f}$ for $a_0\ne0$. Since mass decreases, the sign test and monotonicity in $N$ prove the assertion. Figure~\ref{figbalance} shows the change of sign. Exactly zero spin remains zero.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/balance.pdf}
+\caption{\label{figbalance}The linear coefficient $D=\DL+ND_0$ falls with scalar count. A positive value damps the spin. The separate scale on the right resolves the enclosure for the continuous zero. Only integer counts are physical here.}
+\end{figure}
+
+Absolute summability of the variations at one spin gives no dominating function for the full difference quotients at nearby spins. Identifying the coefficient with the derivative of the integrated nonlinear flux would require that additional step. A global statement would also require control away from zero.
+
+\subsection{A positive restricted sum at high spin}
+
+\begin{proof}[Proof of Theorem~\ref{kerr}]
+For $a=0.999$ take $\ell=m=1,\ldots,8$. For each mode integrate only over $[0.35m\Omega,m\Omega+0.04]$. Below synchronism use detuning magnitudes starting at zero, then $0.01$ and successive doublings clipped at the lower frequency endpoint. Above synchronism use offsets $0,0.01,0.02,0.04$. This gives $89$ panels. Each integrand $wn$ is nonnegative by Eqs.~\eqref{osc} and \eqref{multipliers}. The negative sign of the absorption probability below synchronism cancels the negative Bose denominator. At synchronism the quotient has the removable value used in Lemma~\ref{gauss}.
+
+Write $F_m$ for the cumulative restricted energy through mode $m$. The outward endpoints give
+\begin{align*}
+ F_4&\le0.0002570421135721540168,\\
+ F_5&\ge0.0002866381230336749083,\\
+ F_8&\ge0.0003143670651616420698 .
+\end{align*}
+Taylor, Chambers and Hiscock (1998) use $Z=|r_c|^2-1=-\Gamma$, the factor $-Z$ in the energy integral, and the same $\dd w/(2\pi)$ measure for one scalar \cite{tch}. Only their angular rate carries the extra spin divisor. Thus the fifth mode already rules out their Table I total (Fig.~\ref{figpartial}). Dividing the eighth lower endpoint by $2.625\times10^{-4}$ and subtracting one gives the quoted relative excess. All omitted energy can only increase the result.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/partial.pdf}
+\caption{\label{figpartial}Cumulative lower endpoints for the scalar at $a=0.999$. Each step adds one prograde mode on its restricted frequency band. The dashed line marks the full scalar power reported in Table I of Ref.~\cite{tch}.}
+\end{figure}
+
+The exclusion does not determine the historical source of the discrepancy. Nor does it give an upper bound on the total. For angular momentum the factor $m$ changes sign, so dropping counter-rotating modes cannot prove the analogous lower bound.
+
+\section{Reproducibility and scope}\label{reproduce}
+
+The accompanying archive contains the radial solver, interval arithmetic wrappers, the two symbolic calculations and the integer endpoints. The finite integrations use $93955$ scattering samples and $251240$ Gauss nodes in all. Arithmetic uses FLINT with Arb balls \cite{arb}. The proof assumes correct arithmetic, implementation of the stated physical inputs and execution of the compiled programs. No radiation state beyond the specified occupation and entropy prescription is inferred.
+
+In the data, $j=2h$ and the second angular index is $2\ell$. A polynomial block gives the error exponent and complex integer coefficients in increasing Chebyshev order. An interval record $[i,j]\,\mathrm{e}{-p}$ means $10^{-p}[i,j]$. The species columns are $f,H,\mathcal R,P,\glin,\glin/f$. The offline check reconstructs the summed input, verifies its coverage and recomputes the conclusions with rational bounds. Recomputing the underlying point enclosures requires the separate scattering replay. Additional scalar geometry records in the stream have no role in the three theorems.
+
+The precision of the Schwarzschild result separates numerical uncertainty from the effects of changing particle content. The two Kerr conclusions use different information. At zero spin the signed torque requires a variation estimate over the full spectrum. At high spin positivity makes a narrow set of frequencies sufficient for an exclusion. Neither argument establishes an evaporating quantum extremal surface or a nonlinear Kerr Page curve.
+
+\clearpage
+\begingroup
+\hyphenpenalty=10000
+\emergencystretch=1.5em
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{hawking} S. W. Hawking, Particle creation by black holes,
+\href{https://doi.org/10.1007/BF02345020}{Commun. Math. Phys. \textbf{43}, 199 (1975)}.
+\bibitem{pageone} D. N. Page, Particle emission rates from a black hole. I. Massless particles from an uncharged, nonrotating hole,
+\href{https://doi.org/10.1103/PhysRevD.13.198}{Phys. Rev. D \textbf{13}, 198 (1976)}.
+\bibitem{pagetwo} D. N. Page, Particle emission rates from a black hole. II. Massless particles from a rotating hole,
+\href{https://doi.org/10.1103/PhysRevD.14.3260}{Phys. Rev. D \textbf{14}, 3260 (1976)}.
+\bibitem{pageentropy} D. N. Page, Time dependence of Hawking radiation entropy,
+\href{https://arxiv.org/abs/1301.4995}{arXiv:1301.4995} (2013).
+\bibitem{tch} B. E. Taylor, C. M. Chambers, and W. A. Hiscock, Evaporation of a Kerr black hole by emission of scalar and higher spin particles,
+\href{https://doi.org/10.1103/PhysRevD.58.044012}{Phys. Rev. D \textbf{58}, 044012 (1998)},
+\href{https://arxiv.org/pdf/gr-qc/9801044}{arXiv:gr-qc/9801044}.
+\bibitem{perez} Y. F. Perez-Gonzalez, Page time of primordial black holes in the Standard Model and beyond,
+\href{https://arxiv.org/abs/2502.04430}{arXiv:2502.04430} (2025).
+\bibitem{cht} C. M. Chambers, W. A. Hiscock, and B. Taylor, Spinning down a black hole with scalar fields,
+\href{https://doi.org/10.1103/PhysRevLett.78.3249}{Phys. Rev. Lett. \textbf{78}, 3249 (1997)}.
+\bibitem{teuk} S. A. Teukolsky, Perturbations of a rotating black hole. I. Fundamental equations for gravitational, electromagnetic, and neutrino-field perturbations,
+\href{https://doi.org/10.1086/152444}{Astrophys. J. \textbf{185}, 635 (1973)}.
+\bibitem{star} R. Teixeira da Costa and M. Casals, The Teukolsky--Starobinsky constants, facts and fictions,
+\href{https://arxiv.org/abs/2102.06734}{arXiv:2102.06734} (2021).
+\bibitem{visser} P. Boonserm and M. Visser, Bounding the greybody factors for Schwarzschild black holes,
+\href{https://doi.org/10.1103/PhysRevD.78.101502}{Phys. Rev. D \textbf{78}, 101502 (2008)}.
+\bibitem{pani} P. Pani, Advanced methods in black-hole perturbation theory,
+\href{https://arxiv.org/abs/1305.6759}{arXiv:1305.6759} (2013).
+\bibitem{bh} A. Arbey and J. Auffinger, BlackHawk, a public code for calculating the Hawking evaporation spectra of any black hole distribution,
+\href{https://doi.org/10.1140/epjc/s10052-019-7161-1}{Eur. Phys. J. C \textbf{79}, 693 (2019)}.
+\bibitem{archive} cewasiuk, archived BlackHawk tables and fits, modified distribution,
+\href{https://github.com/cewasiuk/Spin-and-Charge-BH-Evolution/tree/0bd531eb948bd11549535a563b55f0d23671589b/scripts/greybody_scripts/fM}{Spin-and-Charge-BH-Evolution, revision 0bd531e}.
+\bibitem{newbh} A. Arbey, M. Calz\`a, L. Malacher, D. Pedrotti, and Y. F. Perez-Gonzalez, BlackHawk v3.0, Hawking radiation from regular black holes,
+\href{https://arxiv.org/abs/2606.06355}{arXiv:2606.06355} (2026).
+\bibitem{arb} F. Johansson, Arb, efficient arbitrary-precision midpoint-radius interval arithmetic,
+\href{https://arxiv.org/abs/1611.02831}{IEEE Trans. Comput. \textbf{66}, 1281 (2017)}.
+\end{thebibliography}
+\end{document}

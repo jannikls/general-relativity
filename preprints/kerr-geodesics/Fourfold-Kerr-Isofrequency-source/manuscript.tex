@@ -1,0 +1,733 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdftitle={Fourfold isofrequency and a swallowtail singularity of bound Kerr geodesics},
+ pdfauthor={Jannik Schilling}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Om}{\boldsymbol{\Omega}}
+\newcommand{\Up}{\boldsymbol{\Upsilon}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\journaldoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\centerpair}[4]{$#1_{#2}$ & \textrm{#3}\\ & \textrm{#4}\\[3pt]}
+\renewcommand{\ttdefault}{lmtt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+% BEGIN VERIFIED NUMBERS
+\def\Spin{0.99999}
+\def\Target{0.002699949069,\,0.122881800387,\,0.397185344945}
+\def\ElementRows{%
+$1$ & $1.3976365880$ & $0.0409067754$ & $0.8524212885$ & $1.28\times10^{-4}$ \\
+$2$ & $1.4210552194$ & $0.0599999919$ & $0.8500000011$ & $2.48\times10^{-5}$ \\
+$3$ & $1.4324346785$ & $0.0689908389$ & $0.8488058374$ & $1.23\times10^{-5}$ \\
+$4$ & $2.0023688932$ & $0.4930808792$ & $0.7879627118$ & $7.67\times10^{-14}$ \\%
+}
+\def\ConstantRows{%
+$1$ & $0.781503490$ & $1.556575565$ & $1.017991982$ & $15.590526$ & $+$ \\
+$2$ & $0.783921012$ & $1.560811759$ & $1.042642692$ & $15.660966$ & $-$ \\
+$3$ & $0.785125770$ & $1.562924052$ & $1.054950365$ & $15.696099$ & $+$ \\
+$4$ & $0.858888994$ & $1.692834035$ & $1.849242355$ & $17.880947$ & $-$ \\%
+}
+\def\CenterRows{%
+\centerpair{p}{1}{1.397636587991111963205070934929876004012742072326144895159323366652713218308724}{0920293839806567492391777236298658593148398700229638613849020987630465790235}
+\centerpair{e}{1}{0.040906775361217409387598151167452135707568587955777364962154999154395003018009}{373249172769213148328928784098344769647942729852680142011642264583296288263984}
+\centerpair{x}{1}{0.852421288461019916837073894894507631910943498285968369904769542832808629064726}{95674678865670906465168117771927625675414850716521275185420236674673759877159}
+\centerpair{p}{2}{1.421055219391914808327677178506973419240624272752084280270657721347282856132427}{7889841545541097860339911735329716184956714434556497512305653589891123337112}
+\centerpair{e}{2}{0.059999991884853159516420288505530364714573373734143725849555302519405907762673}{530692726131096242184738860775522365248046379765700418915055539812107387019713}
+\centerpair{x}{2}{0.850000001065809175472051818973723902920404772520219817679622984592832825252905}{00954884472212826627585134788486946837188235401987946023438409834481963328115}
+\centerpair{p}{3}{1.432434678531456534770894749700350264868745252651631829162475084586843644596883}{7848811277490088791726774259532496683383990964435628694384348483267658650678}
+\centerpair{e}{3}{0.068990838929791708979296102021743974627732667411011987352402418080559198818518}{184835662774413616723785630263976830625649232330260273406131417025443815383011}
+\centerpair{x}{3}{0.848805837407744660142949010052812512050905350766632913122181766795058436249408}{69560582242563423595798438147752552867277673106021972590835526527000155076665}
+\centerpair{p}{4}{2.002368893184393713704228648483651770300566399291864338069785232864989349854749}{0027342932509666741741689665517040074535847874085104530429544659696232169672}
+\centerpair{e}{4}{0.493080879208740390124663798711511367415640797242733161078693663724728848056381}{26940578872230901527017833620504514288493390121234182700070961250136256342454}
+\centerpair{x}{4}{0.787962711808632032049405613730289608680273569089146016100304126787753090327390}{05243828548346372083492429261394297064291597836867046089693357388876962501648}%
+}
+\def\SmallGap{7.67\times10^{-14}}
+\def\Spurious{7.49\times10^{-8}}
+\def\PSep{4.75\times10^{-14}}
+\def\MidDepth{-3.51\times10^{-28}}
+\def\SingularRows{%
+$p$ & $1.419481116860$ & $1.723793008963$ \\
+$e$ & $0.056473486818$ & $0.134930932481$ \\
+$x$ & $0.850000000000$ & $0.805775535139$ \\
+$\Omega_r$ & $0.002717647$ & $0.004088777$ \\
+$n_e$ & $20.297981$ & $416.630129$ \\
+$\det H$ & $9.31171\times10^{-8}$ & $8.59219\times10^{-9}$ \\
+$\det D_{\rm solve}S$ & $-68934.1400$ & $-50971.8594$ \\%
+}
+\def\CuspBend{22.18919}
+\def\Fourth{-7.97533}
+\def\Third{1.09317}
+\def\Crossings{(0.040,0.041),\quad (0.059,0.060),\quad (0.068,0.069),\quad (0.490,0.495)}
+\def\SpinCount{19}
+\def\MinSpin{0.01}
+\def\MaxSpin{0.9999999}
+\def\ECount{14}
+\def\XCount{23}
+\def\RayCount{6118}
+\def\PointCount{201894}
+\def\ChangeCount{2821}
+\def\FoldCount{1061}
+\def\WbsMax{3.1\times10^{-13}}
+\def\DirectMax{2\times10^{-54}}
+\def\ReverseMax{7\times10^{-62}}
+% END VERIFIED NUMBERS
+\begin{document}
+\title{Fourfold isofrequency and a swallowtail singularity of bound Kerr geodesics}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+Four distinct eccentric, inclined, timelike geodesic tori of one Kerr black hole can
+share all three fundamental frequencies measured in Boyer--Lindquist time.
+At spin $a/M=\Spin$ we prove this for every frequency triple in a closed cube of
+radius $10^{-108}$ in units of $M^{-1}$, including rationally independent triples.
+Interval arithmetic isolates four regular preimages with different energies.
+For one of them the radial turning points bounding the potential barrier differ by
+only $\SmallGap\,M$. Rounding the constants of motion to binary64 at fixed spin
+removes the barrier. We separately certify a cusp and a swallowtail of the
+three-dimensional frequency map at this spin. An analytic bound on frame dragging
+shows that regular bound orbits with opposite nonzero axial angular momenta
+cannot share a signed azimuthal frequency.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Fourfold isofrequency in Kerr spacetime}%
+         {\small\itshape Fourfold isofrequency in Kerr spacetime}
+
+\section{Introduction}
+The spectrum of a bound Kerr geodesic is organized by the rates of radial
+oscillation, polar oscillation and azimuthal winding. A natural inverse problem
+is to recover the constants of motion from those rates when the black hole mass
+and spin are known. Warburton, Barack and Sago (WBS) demonstrated that this
+inversion can give two answers~\cite{wbs}. Their Table~II lists three pairs of
+inclined orbits. All three pairs have the same azimuthal rate, but the radial and
+polar rates distinguish one pair from another.
+
+Kunst, Perlick and L\"ammerzahl asked whether three or more orbits could have
+identical frequencies with the parameters of the dynamical system held
+fixed~\cite[p.~11 of the preprint]{kpl}. We give a positive answer in vacuum
+Kerr. In units $G=c=M=1$, fix $a=\Spin$ and take the exact target in radial,
+polar and signed azimuthal order
+\begin{equation}
+ \Om_*=(\Target).
+ \label{eq:target}
+\end{equation}
+Each of four disjoint regions of orbit space maps onto a set containing a neighborhood of
+$\Om_*$. Three of the orbits cluster at low eccentricity. The fourth reaches
+a much larger apocenter while spending enough time near pericenter to reproduce
+the same secular rates. The size of the certified neighborhood reflects our choice of proof boxes. The full region of fourfold multiplicity could be much larger.
+
+The choice of clock matters. Van de Meent studied invertibility for Mino-time
+frequencies, with a Schwarzschild reduction and numerical evidence in rotating
+Kerr~\cite[Appendix B]{vdm}. Our four Mino-time triples are distinct. Division
+by an orbit-dependent conversion factor makes them coincide. We also identify
+two separate critical points of the coordinate-time map and establish a global
+restriction on its inverse branches from the sign of the mean azimuthal rate.
+
+\lead{What is counted}
+A preimage denotes an invariant torus labeled by the specific energy $E$,
+axial angular momentum $L_z$ and Carter constant $Q$. Initial phases do not
+count as separate solutions. At resonance an individual trajectory need not
+fill the torus. The angular frequencies still describe the two oscillation
+periods and the mean of the unwrapped longitude. In particular, agreement of
+frequency ratios alone would leave the absolute time scale undetermined.
+
+\section{The frequency map}
+\label{sec:map}
+Write $L=L_z$, $b=1-E^2$, $u=\cos\theta$, $\Sigma=r^2+a^2u^2$,
+$\Delta=r^2-2r+a^2$ and $P=E(r^2+a^2)-aL$. For unit rest mass, let a prime
+denote differentiation in Mino time, $\dd\tau=\Sigma\,\dd\lambda$, where $\tau$
+is proper time. Separation gives~\cite{schmidt,mino,fh}
+\begin{align}
+ (r')^2 &= R(r)=P^2-\Delta[r^2+(L-aE)^2+Q], &
+ (u')^2 &=(1-u^2)(Q-a^2bu^2)-L^2u^2, \label{eq:pot}\\
+ \phi' &=\frac{L}{1-u^2}+\frac{a(2Er-aL)}{\Delta}, &
+ t' &= E(r^2+2r+a^2u^2)+\frac{2r(2Er-aL)}{\Delta}. \label{eq:killing}
+\end{align}
+We unwrap $\phi$. Angle brackets denote secular Mino-time means. With
+$\Upsilon_r,\Upsilon_\theta$ equal to $2\pi$ divided by the respective periods,
+$\Upsilon_\phi=\mean{\phi'}$ and $\Gamma=\mean{t'}$, the map of interest is
+$\Phi_a:(E,L,Q)\mapsto\Om=\Up/\Gamma$. Each cyclic rate in
+Eq.~\eqref{eq:killing} is a sum of single-variable functions. Thus the mean is
+independent of the relative phase even on a resonant torus.
+
+\lead{Turning points}
+Use $y=(p,e,x)$ with semilatus rectum $p$, eccentricity $e$ and
+$x=\sgn(L)\sin\theta_{\min}$ for the northern turning angle. Put $z=1-x^2$,
+$L=x\ell$, $\ell>0$, $W=\ell^2+a^2b$ and $Q=zW$. For $A=p/(1-e)$ and
+$B=p/(1+e)$ the radial factorization is
+$R=b(A-r)(r-B)(r-C)(r-D)$, with $A>B>C>D$ in the interior used here.
+At $r=A,B$ the equation $R=0$ reads $fE^2-2gE\ell-h_0\ell^2=d_0$, where
+\begin{equation}
+ (f,g,h_0,d_0)=\big((r^2+a^2)T+2ra^2x^2,\ 2rax,\ T-2r,\ \Delta T\big),
+ \qquad T=r^2+a^2z .
+\end{equation}
+Divide by $E^2$ and eliminate $1/E^2$ to obtain a quadratic for $\ell/E$.
+We solve on the physical branch specified in Appendix~\ref{app:centers}, then
+use $C+D=2/b-A-B$ and $CD=a^2Q/(ABb)$.
+
+\lead{Complete integrals}
+Use the parameter $m$ in $K,\EE,\Pi$ and define
+\begin{equation}
+ \Pi(n,m)=\int_0^{\pi/2}\frac{\dd v}{(1-n\sin^2v)\sqrt{1-m\sin^2v}} .
+ \label{eq:pi}
+\end{equation}
+This is the FLINT convention~\cite{flint}. Fujita and Hikida use a plus sign
+and modulus $k$~\cite[Eqs.~(17)--(18)]{fh}, giving $n=-c$ and $m=k^2$ for
+their characteristic $c$. Set
+\[
+ t_\theta=\frac{a^2bz}{W},\qquad h=\frac{A-B}{A-C},\qquad
+ m=h\,\frac{C-D}{B-D},\qquad U(n)=\frac{\Pi(n,m)}{K(m)}.
+\]
+Substitute $u=\sqrt z\sin\psi$ and $r=C+(B-C)/(1-h\sin^2\chi)$ in
+Eq.~\eqref{eq:pot}. For example, the outward radial leg satisfies
+\[
+ \frac{\dd r}{\sqrt{R(r)}}=\frac{2\,\dd\chi}
+ {\sqrt{b(A-C)(B-D)}\sqrt{1-m\sin^2\chi}},
+ \qquad 0\le\chi\le\pi/2 .
+\]
+The radial half-period and polar quarter-period then give
+\begin{equation}
+ \Upsilon_r=\frac{\pi\sqrt{b(A-C)(B-D)}}{2K(m)},\qquad
+ \Upsilon_\theta=\frac{\pi\sqrt W}{2K(t_\theta)},\qquad
+ Z=\mean{u^2}=\frac{z}{t_\theta}\left(1-\frac{\EE(t_\theta)}{K(t_\theta)}\right).
+\end{equation}
+The moments needed for $t'$ follow by differentiating in $h$ at fixed $m$,
+\begin{align}
+ \bar r &= C+(B-C)U(h),\nonumber\\
+ \overline{r^2} &= C^2+2C(B-C)U(h)+(B-C)^2[U(h)+hU'(h)] .
+ \label{eq:moments}
+\end{align}
+
+For $q=r_\pm=1\pm\sqrt{1-a^2}$ let $n_q=h(C-q)/(B-q)$. The simple poles give
+\begin{equation}
+ F_q=(2Eq-aL)\mean{\frac{1}{r-q}}
+ =\frac{2Eq-aL}{B-q}\left[1-(h-n_q)\frac{U(n_q)-1}{n_q}\right].
+\end{equation}
+Partial fractions in Eq.~\eqref{eq:killing}, with $F_\pm=F_{r_\pm}$, now give
+\begin{align}
+ \Upsilon_\phi&= L\,\frac{\Pi(z,t_\theta)}{K(t_\theta)}
+       +a\frac{F_+-F_-}{r_+-r_-},\nonumber\\
+ \Gamma &= E(\overline{r^2}+2\bar r+a^2 Z+4)
+       +2\frac{r_+F_+-r_-F_-}{r_+-r_-}. \label{eq:gamma}
+\end{align}
+The constant $4E$ comes from polynomial division. These two-pole formulas
+assume $|a|<1$. The certificates use nonzero amplitudes throughout.
+
+\lead{Convention and benchmark checks}
+The identity $\Pi(3/4,0)=\pi$ detects a characteristic sign error.
+We also compare all sixteen third-kind evaluations at the four centers with
+$R_F(0,1-m,1)+nR_J(0,1-m,1,1-n)/3$ in Carlson notation. For Orbit~4, direct
+quadrature with $\tan v=\tan w/\sqrt{1-n}$ resolves the endpoint layer.
+For the six WBS orbits~\cite[Table II]{wbs} at $a=0.7$ we use the sine of the
+tabulated angle, invariant under equatorial reflection. All eighteen components
+round to the published values, including $\Omega_\phi=0.14$. The maximum
+relative discrepancy from the printed frequencies is below $\WbsMax$.
+
+\section{Four regular inverse branches}
+\label{sec:four}
+\begin{theorem}\label{th:four}
+For $a=\Spin$, every $\omega$ with $\|\omega-\Om_*\|_\infty\le10^{-108}$
+has at least four distinct regular preimages under $\Phi_a$. They describe
+future-directed bound exterior timelike orbits with $L>0$, $Q>0$ and different
+energies. In each of the four closed boxes of radius $10^{-100}$ in $y$ centered
+at the decimals in Appendix~\ref{app:centers} there is exactly one such solution.
+\end{theorem}
+
+\begin{table}[htbp]
+\caption{Four preimages of Eq.~\eqref{eq:target}. Numeric entries are rounded
+from enclosures. $B-C$ is a radial root gap and $J_3=\det D_{(E,L,Q)}\Phi_a$.
+Use the box centers for computation.}\label{tab:orbits}
+\small\centering
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Orbit & $p$ & $e$ & $x$ & $B-C$\\\midrule
+\ElementRows
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrc@{}}
+\toprule
+Orbit & $E$ & $L_z$ & $Q$ & $\Gamma$ & $\sgn J_3$\\\midrule
+\ConstantRows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent The exact center $\Om_*$ is rational and hence resonant. A specific
+nonresonant target in the same cube is
+\begin{equation}
+ \omega_{\rm nr}=\Om_*+10^{-109}(\sqrt{2},\sqrt{3},\sqrt{5}).
+\end{equation}
+The independent square classes of the three primes allow each radical sign to
+be reversed separately. Subtracting the conjugates of any rational linear relation
+forces all coefficients to vanish. More generally the resonances lie on a countable
+union of planes of zero volume.
+
+\lead{Finding the four crossings}
+We hold $\Omega_r,\Omega_\theta$ at their target values, solve for $p,x$ as $e$
+varies and measure $\Delta\Omega_\phi=\Omega_\phi-\Omega_{\phi *}$.
+Continuation yields sign changes in
+\[
+ \Crossings .
+\]
+\newpage
+Near the separatrix we solve $B=C$ for $p_{\rm sep}(e,x)$ and correct in
+$(\log(p-p_{\rm sep}),e,x)$. The logarithm resolves the smallest positive
+offsets. Figure~\ref{fig:cross} shows the sign changes. The continuation supplies
+seeds for the independent box tests.
+\par
+\begin{figure}[!hb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/crossings.pdf}
+\caption{Azimuthal residual along the two-frequency contour at $a=\Spin$.
+The curve interpolates continuation samples. Dots mark the four separately
+certified zeros. The inset expands the vertical scale by a factor of $10^3$ and
+resolves the three low-eccentricity crossings.}\label{fig:cross}
+\end{figure}
+\newpage
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/elements.pdf}
+\caption{Distinct orbits on one frequency fiber. Left, energy against
+eccentricity, with the first three orbits enlarged. Right, the allowed radial
+bands $[B,A]$ from pericenter (open) to apocenter (filled). Orbit~4 has almost
+the same pericenter as the others despite its much larger radial excursion.}
+\label{fig:bands}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:four}]
+Let $H=D_y(E,L,Q)$, $J=D_y\Om$ and $d=\det J$. Then $J_3=d/\det H$ wherever
+$H$ is invertible. For each exact decimal center $c$ take
+$X=c+[-R_0,R_0]^3$ with $R_0=10^{-100}$. We enclose the formulas of
+Sec.~\ref{sec:map} on $X$ using Arb balls~\cite{arb}. The tests give
+\begin{gather}
+ p>0,\quad 0<e,x<1,\quad 0<E<1,\quad L,Q>0,\quad
+ A>B>C>r_+>1>D>0,\nonumber\\
+ P(B)>0,\qquad \Gamma>0,\qquad \det H\ne0,\qquad d\ne0 .
+ \label{eq:domain}
+\end{gather}
+The simple turning points bound a radial well and a polar oscillation.
+$P$ increases throughout the well, so the velocity is future directed in the
+exterior Carter frame. The energy intervals are strictly ordered.
+
+We propagate derivatives by forward automatic differentiation, nesting the
+construction for higher orders. On the boxes the parameters and characteristics
+in Eq.~\eqref{eq:pi} lie in $(0,1)$, with $m\ne n$. All denominators and
+square roots used in differentiation are regular. With the other argument
+held fixed, the rules are
+\begin{align}
+ K_m &= \frac{\EE/(1-m)-K}{2m}, & \EE_m&=\frac{\EE-K}{2m},\nonumber\\
+ \Pi_n &= \frac{n\EE+(m-n)K+(n^2-m)\Pi}{2(m-n)(n-1)n}, &
+ \Pi_m &= \frac{\Pi-\EE/(1-m)}{2(n-m)} .
+ \label{eq:diff}
+\end{align}
+These identities follow by differentiating the defining integrals and integrating
+total derivatives with vanishing endpoint terms. The real parts of complex ball
+evaluations enclose the real integrals on this domain.
+
+Let $Y=J(c)^{-1}$, itself enclosed by ball inversion. Using the induced maximum
+row-sum norm, rigorous interval evaluation obtains in each box
+\begin{gather}
+ q=\sup_{y\in X}\|I-YJ(y)\|_\infty<10^{-59},\qquad
+ \eta=\|Y(\Om(c)-\Om_*)\|_\infty<10^{-150},\nonumber\\
+ \eta+10^{-108}\|Y\|_\infty < R_0/4 . \label{eq:bounds}
+\end{gather}
+For any target $\omega$ in the asserted cube, $T_\omega(y)=y-Y(\Om(y)-\omega)$
+is $q$-Lipschitz on $X$ and
+$\|T_\omega(y)-c\|_\infty\le qR_0+\eta+10^{-108}\|Y\|_\infty<R_0$.
+Banach's theorem gives a unique fixed point there. Invertibility of $Y$ makes
+it a solution, and Eq.~\eqref{eq:domain} makes it regular. The energy ordering
+distinguishes all four tori independently of the initial phases.
+\end{proof}
+
+\lead{Second enclosure}
+An independent implementation starts at apocenter with
+$r=D+(A-D)/(1-n\sin^2\chi)$, $n=(B-A)/(B-D)<0$. It eliminates the constants by
+a different quadratic reduction, evaluates Carlson integrals directly and
+propagates one derivative column at a time by truncated series. A fixed dyadic
+approximate inverse with determinant bounded away from zero gives a second
+contraction on each box with the target cube included in the residual. Both
+calculations use outward-rounded ball arithmetic~\cite{arb}.
+
+\lead{Conditioning}
+The largest bound on $q$ occurs in the fourth box, whereas the largest inverse
+norm bound occurs in the second (Appendix~\ref{app:bounds}). These diagnostics
+measure different effects. The first controls the change in the preconditioned
+derivative over a box. The second controls the linear response to perturbing the
+target. Neither measures the conditioning of the radial roots as functions of
+the constants of motion.
+
+\subsection*{Why the fourth orbit is easy to lose}
+For Orbit~4 the two middle roots nearly coincide, even though the pericenter
+lies well outside the horizon. The root gap and the distance in semilatus
+rectum to the separatrix are different measures. We obtain
+\begin{equation}
+ B-C\simeq\SmallGap,\qquad
+ p-p_{\rm sep}(e,x)\simeq\PSep .
+\end{equation}
+The first value follows from the interval certificate. The second comes from a
+numerical solution of $\partial_r R(B)=0$ at the same $e,x$. To see why this
+orbit is sensitive, take $r_m=(B+C)/2$. The barrier depth depends
+\emph{quadratically} on the gap,
+\begin{equation}
+ R(r_m)=-\tfrac14 b(A-r_m)(r_m-D)(B-C)^2\simeq\MidDepth .
+ \label{eq:depth}
+\end{equation}
+The size of the gap alone therefore understates the precision needed to
+reconstruct it from the coefficients of the radial potential.
+
+\begin{remark}[Binary64 input]
+Take the high-precision constants of the four orbits (Appendix~\ref{app:centers}) and regard each decimal
+as an exact rational. Isolating the real roots of the resulting quartic gives
+four simple roots. Keep $a=\Spin$ exact and round only $E,L,Q$ to the nearest
+binary64 values. The new quartic has \emph{only two real roots}. Rounding $a$
+as well restores four, with a spurious middle gap of $\Spurious$. The interval
+enclosures of $E,L,Q$ lie strictly inside the same rounding cells as the
+tabulated inputs. These counts use exact rational polynomial arithmetic after
+conversion. A double-precision search in the constants of motion can thus lose
+the fourth orbit before any numerical root solver starts.
+\end{remark}
+
+\subsection*{Independent integration of the spacetime geodesic}
+We evolve the four Boyer--Lindquist coordinates and their Mino velocities
+$v^\mu$ using the metric. In this nonaffine parameter the equations are
+\begin{equation}
+ (v^\mu)'=g^{\mu\nu}\left(\tfrac12\partial_\nu g_{\alpha\beta}
+ v^\alpha v^\beta-g'_{\nu\beta}v^\beta\right)
+ +\frac{\Sigma'}{\Sigma}v^\mu .
+ \label{eq:ode}
+\end{equation}
+At pericenter on the equator we set $r'=0$, $\theta'=\sqrt Q$ and determine
+$t',\phi'$ from the Killing momenta. Neither separated potential drives the
+evolution. The first apocenter at $\lambda_A$ and a directed polar return at
+$\Lambda_\theta$ give $\Upsilon_r=\pi/\lambda_A$ and
+$\Upsilon_\theta=2\pi/\Lambda_\theta$.
+
+A finite radial half-cycle generally ends partway through a polar cycle. For
+each cyclic coordinate we subtract the integrated polar contribution over
+$[0,\lambda_A]$ before dividing by $\lambda_A$, then restore its mean over
+$[0,\Lambda_\theta]$. The passive integrands are $aL-a^2E\sin^2\theta$
+and $L/\sin^2\theta-aE$. This uses additive separation only in the measurement.
+
+An order-48 Taylor integrator at Mino steps $0.030$ and $0.024$ gives maximum
+relative discrepancy below $\DirectMax$ across both frequency triples,
+$\Gamma$ and the recovered apocenter for all four solutions. A second,
+order-56 implementation starts at apocenter in $u=\cos\theta$ and uses the
+first polar extremum and first pericenter. At steps $0.023$ and $0.019$ the
+corresponding discrepancy is below $\ReverseMax$. These comparisons test the
+dynamics and time conversion numerically. They carry no rigorous truncation
+error estimate.
+
+The last digits in the two runs need not track the Taylor order. In the first
+calculation the event times and integrated means are passed to the frequency
+comparison through a finite decimal output format. For Orbits~1--3 the
+reported errors reach that precision. Orbit~4, for which the acceleration
+at pericenter is particularly small, shows a larger step dependence.
+
+\section{Cusp and swallowtail of the full map}
+\label{sec:morin}
+\begin{proposition}
+At $a=\Spin$, the map $\Phi_a$ has a corank-one cusp and a corank-one
+swallowtail, at distinct frequency values.
+\end{proposition}
+\begin{proof}
+With $J,H,d$ as above, put
+\[
+ n=\nabla_y\Omega_r\times\nabla_y\Omega_\theta,\qquad
+ V=(n/n_e)\cdot\nabla_y .
+\]
+When $n_e\ne0$, $(w_1,w_2,e)=(\Omega_r,\Omega_\theta,e)$ is a chart with
+Jacobian determinant $n_e$. In these coordinates the third output $g$ satisfies
+\begin{equation}
+ V=\partial_e|_{w_1,w_2},\qquad f=g_e=V\Omega_\phi=d/n_e .
+ \label{eq:kernel}
+\end{equation}
+On $d=0$ the rank is two and $Hn/n_e$ spans the kernel in constants coordinates.
+Successive applications of $V$ differentiate its coefficients as well.
+
+The Morin criterion~\cite[Theorem A.1]{suy} requires vanishing of the first $k$
+derivatives $g_e,\ldots,\partial_e^k g$, a nonzero next derivative and rank $k$
+of the differential of the vanishing list. One may replace $f$ by $d=n_e f$,
+since the successive lists differ by an invertible triangular transformation
+at a common zero. We certify the zeros by the contraction argument of
+Sec.~\ref{sec:four}, applied to each system $S$ below with $q<1/2$ and
+$\eta$ less than a quarter of its box radius. Both boxes pass the physical
+tests in Eq.~\eqref{eq:domain} with the regularity test $d\ne0$ omitted.
+
+\lead{Cusp}
+Fix $x=0.85$ and solve $S=(d,Vd)=0$ in $(p,e)$ with radius $10^{-92}$.
+The nonzero slice determinant in Table~\ref{tab:sing} proves full row rank
+also in three dimensions. At the root $V^2d\simeq\CuspBend$ and
+$g_{eee}=V^2d/n_e\simeq\Third$. This is the cubic case.
+
+\lead{Swallowtail}
+Solve $S=(f,Vf,V^2f)=0$ in $(p,e,x)$ with radius $10^{-118}$.
+Here $g_{eeee}=V^3 f\simeq\Fourth$. The last column of $D_{(w_1,w_2,e)}S$
+is $(0,0,g_{eeee})^{\mathsf T}$ at the solution. Invertibility therefore forces
+the two transverse derivatives of $(g_e,g_{ee})$ to have rank two. This
+establishes the unfolding condition in addition to the quartic order.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{Rounded enclosures at the two singularities. The subscript
+$\mathrm{solve}$ denotes the variables of the respective contracted systems.
+The radial frequencies alone separate these critical values from each other
+and from Eq.~\eqref{eq:target}.}\label{tab:sing}
+\centering\small
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Quantity & Cusp & Swallowtail \\\midrule
+\SingularRows
+\bottomrule
+\end{tabular*}
+\end{table}
+The swallowtail admits the local form $(s,t,v)\mapsto(s,t,v^4+sv^2+tv)$
+up to smooth coordinate changes. For $s<0$, $t=0$, a level strictly between
+$-s^2/4$ and zero has four regular preimages. This local observation does
+not identify those branches globally with the four in Table~\ref{tab:orbits}.
+
+\section{The sign of the azimuthal frequency}
+Teo gives the sign rule for spherical timelike orbits after Eq.~(5.14)
+of Ref.~\cite{teo}, crediting Wilkins~\cite{wilkins}. For eccentric motion we
+bound the dragging term uniformly over the entire radial excursion.
+\begin{theorem}\label{th:sign}
+For $|a|\le1$, consider a future-directed bound timelike geodesic in the exterior
+with $0<E<1$, $L\ne0$ and regular radial oscillation. Equatorial motion is
+allowed. Then $\sgn\Omega_\phi=\sgn\Upsilon_\phi=\sgn L$.
+\end{theorem}
+\begin{proof}
+Reflection $(a,L,\phi)\mapsto(-a,-L,-\phi)$ reduces the proof to $a\ge0$.
+Exterior $t$ is a time function, hence $\Gamma>0$. At $a=0$ the result is
+immediate. For $L>0$, future orientation implies $P>0$ by contraction with
+the future timelike vector $(r^2+a^2)\partial_t+a\partial_\phi$. If $L\ge aE$,
+then $\phi'=L/(1-u^2)-aE+aP/\Delta>0$. Otherwise
+$2Er-aL>E(2r-a^2)>0$ and Eq.~\eqref{eq:killing} suffices.
+
+Suppose $L<0$. At $r=B$ we have $R=0$ and $\partial_rR\ge0$. With
+$w=P/E\ge H_r=r^2+a^2$, differentiation gives
+\[
+ 2r\Delta w-(r-1)w^2\ge r\Delta^2/E^2>r\Delta^2 .
+\]
+The left side decreases for $w\ge H_r$ since
+$r\Delta-(r-1)H_r=a^2-r^2<0$. Substituting $H_r$ and simplifying yields
+\[
+ 0<H_r^2-4r^3\le(r^2+1)^2-4r^3=(r-1)(r^3-3r^2-r-1).
+\]
+The cubic is convex on $[1,10/3]$ with endpoint values $-4$ and $-17/27$.
+Thus $B>10/3$.
+
+There is a forbidden interval immediately below $B$. Since $Q\ge0$,
+$R(0)=-a^2Q\le0$ and $R(r_+)=P(r_+)^2>0$, the remaining two roots satisfy
+$B>C>r_+\ge1$ and $0\le D<r_+$. Write $s_1,s_2$ for the elementary symmetric
+sums of degrees one and two of $A,B,C,D$. Comparing coefficients gives
+$b=2/s_1$ and
+\begin{equation}
+ \ell^2=b[s_2-a^2(1+z)]\ge\frac{2(s_2-2)}{s_1}
+ \ge\frac{2(B^2+2B-2)}{2B+1}>\frac{284}{69}>4 .
+\end{equation}
+Indeed, the derivative of $(s_2-2)/s_1$ in any root is
+$(2+\sum_i r_i^2+\sum_{i<j}r_i r_j)/s_1^2>0$, with sums over the other three.
+This permits comparison with $(B,B,1,0)$.
+
+On $0\le\psi\le\pi/2$, both $(1-z\sin^2\psi)^{-1}$ and the polar weight
+$(1-t_\theta\sin^2\psi)^{-1/2}$ increase weakly. Their covariance is
+nonnegative by averaging the product of their differences at two independent
+uniform phases. The weighted mean of the first factor is therefore at least
+its uniform mean $1/|x|$, found by substituting $\tan\psi$. The polar
+contribution to $\Upsilon_\phi$ is at most $-\ell$. The dragging term obeys
+\[
+ 0\le\frac{a(2Er+a|L|)}{\Delta}\le
+ \frac{2}{r-2}+\frac{\ell}{r(r-2)}<\frac32+\frac{9\ell}{40}<\ell ,
+\]
+using $r\ge B>10/3$ and $\ell>2$. This proves strict negativity.
+\end{proof}
+The conclusion concerns signed winding. At $L=0$ an orbit can meet the axis,
+where continuation of longitude requires a convention. In particular the
+bound on the polar term for $L<0$ survives approach to the axis. Substitution
+of $L=0$ under that integral would miss a finite winding contribution.
+
+\section{Survey and implications}
+\lead{Ordinary folds}
+We screened $\SpinCount$ positive spins from $\MinSpin$ to $\MaxSpin$,
+using $\ECount$ eccentricities, $\XCount$ signed inclinations and $33$
+geometrically spaced offsets in $p$ from $10^{-5}$ to $40$ above a numerical
+separatrix. The $\PointCount$ samples on $\RayCount$ fixed-$(a,e,x)$ rays
+gave $\ChangeCount$ detected sign changes of $d$, at most one per ray.
+The direction $V$ in Eq.~\eqref{eq:kernel} moves between rays. A single
+crossing on a radial scan is thus compatible with many inverses along a
+two-frequency contour. Such scans can also miss narrow sheets, tangencies
+and near-separatrix features.
+
+For a subset of candidates we fix the decimal values of $a,e,x$ and refine
+$p_0$ numerically. With $I=p_0+[-10^{-66},10^{-66}]$ the scalar interval Newton
+test is
+\begin{equation}
+ 0\notin\partial_p d(I),\qquad
+ p_0-\frac{d(p_0)}{\partial_p d(I)}\subset\operatorname{int}I .
+\end{equation}
+On the enclosing intervals we check the physical domain, $n_e\ne0$,
+$\det H\ne0$ and $Vd\ne0$. This certifies $\FoldCount$ ordinary folds
+across all $\SpinCount$ spins. The result is a collection of point
+certificates. No covering of the critical surface is assumed.
+
+\lead{Changing clocks}
+We found $\det D_y\Up>0$ numerically at every screened point and proved
+strict positivity on every certified fold interval. Table~\ref{tab:orbits}
+also shows why measuring the same orbits in Mino time lifts the degeneracy.
+Since $\Up_i=\Gamma_i\Om_*$ for orbit $i$ and the four $\Gamma_i$ are
+strictly ordered, the four vectors lie at different points on the same ray.
+These observations leave global Mino-time injectivity open.
+
+\lead{Implications for extreme mass-ratio inspirals}
+At geodesic order a mode with integers $(n,k,m)$ has angular frequency
+$n\Omega_r+k\Omega_\theta+m\Omega_\phi$~\cite{dh}. Thus at fixed black hole
+parameters even a complete assignment of line frequencies can leave at least
+four candidate orbits. The radial ranges in Fig.~\ref{fig:bands} suggest looking
+at the distribution of power among harmonics. Mode amplitudes, phases and the
+evolution of the frequencies under radiation reaction need not agree. Inferring
+a waveform degeneracy for LISA would require a dissipative model, a measure
+of the time spent near these branches and a detector-level comparison.
+
+\lead{Scope}
+Regularity gives persistence of the four solutions for some open interval of
+spins around $\Spin$ by the implicit function theorem. The sharp upper bound
+at positive spin, the onset spins for three and four branches, and the extent
+of the region with four inverses remain open. At zero spin, spherical symmetry
+already makes the unquotiented map independent of inclination at fixed $p,e$
+and fixed sign of $L$. The energy separation here precludes that explanation.
+
+One way to see the effect of the change of time is to differentiate
+$\Om=\Up/\Gamma$. Wherever $D_y\Up$ is invertible, the matrix determinant
+lemma gives
+\[
+ d=\frac{\det D_y\Up}{\Gamma^3}
+ \left[1-(\nabla_y\Gamma)^{\mathsf T}(D_y\Up)^{-1}\Om\right].
+\]
+The scalar factor in brackets vanishes at every certified fold, where the three Mino frequencies remain good local coordinates.
+
+\lead{Computational implementation}
+All rigorous interval enclosures are evaluated in arbitrary-precision
+midpoint-radius ball arithmetic using Arb~\cite{arb}. The source code,
+input coordinates, and certified enclosures are provided in the
+accompanying supplementary archive.
+
+\begingroup
+\let\paragraph\textbf
+\hyphenpenalty=10000
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\endgroup
+
+\clearpage
+\appendix
+\section{Exact centers and choice of branch}
+\label{app:centers}
+The following are exact \emph{centers} for Theorem~\ref{th:four}. Concatenate
+the two lines in each entry without a space. For each orbit the three entries
+specify a closed cube of radius $10^{-100}$ in the maximum norm, in the order
+$(p,e,x)$. Only the enclosed solutions are asserted to realize the prescribed target.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rl@{}}
+\toprule
+& Decimal center coordinates\\\midrule
+\CenterRows
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, let $(f,g,h_0,d_0)$ denote the row at $B$ of Sec.~\ref{sec:map}
+and let $(F,G,H_0,D_0)$ be the divided difference of that row between $A$ and
+$B$. Set
+\[
+ \alpha=H_0d_0-h_0D_0,\qquad \beta=Gd_0-gD_0,\qquad
+ \gamma=Fd_0-fD_0 .
+\]
+Elimination gives $\alpha k^2+2\beta k-\gamma=0$, $k=\ell/E$.
+On the proof boxes the implementation uses
+\[
+ k=\frac{\gamma}{\beta-\sqrt{\beta^2+\alpha\gamma}},\qquad
+ E=\sqrt{\frac{d_0}{f-2gk-h_0k^2}} .
+\]
+The root ordering and orientation tests are essential to this choice.
+
+\section{Numerical bounds by orbit}
+\label{app:bounds}
+Table~\ref{tab:bounds} gives conservative upper bounds from the primary
+contraction and the integration tests. The two error columns maximize over
+both step sizes, the six frequencies, $\Gamma$ and the opposite turning radius.
+Only the first three columns after the orbit index are interval bounds.
+
+\begin{table}[!hbt]
+\caption{Upper bounds for Eq.~\eqref{eq:bounds} and observed maximum
+relative errors starting at $B$ or $A$.}\label{tab:bounds}
+\small\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule
+Orbit & $q$ & $\eta$ & $\|Y\|_\infty$ & From $B$ & From $A$\\\midrule
+% BEGIN BOUNDS
+$1$ & $3.71\times10^{-77}$ & $2.14\times10^{-155}$ & $28245$ & $3.41\times10^{-65}$ & $4.44\times10^{-83}$ \\
+$2$ & $7.42\times10^{-74}$ & $2.41\times10^{-155}$ & $115325$ & $1.70\times10^{-65}$ & $6.50\times10^{-82}$ \\
+$3$ & $2.69\times10^{-74}$ & $4.43\times10^{-155}$ & $88189$ & $2.55\times10^{-65}$ & $1.98\times10^{-81}$ \\
+$4$ & $3.90\times10^{-61}$ & $3.00\times10^{-155}$ & $959$ & $1.56\times10^{-54}$ & $6.80\times10^{-62}$ \\
+% END BOUNDS
+\bottomrule
+\end{tabular*}
+\end{table}
+The two implementations also differ in how they recover periods. The second
+starts with $u=0$, $u'=\sqrt Q$. If $\lambda_q$ is the first polar maximum
+and $\lambda_B$ the first radial minimum, it uses
+$\Upsilon_\theta=\pi/(2\lambda_q)$ and $\Upsilon_r=\pi/\lambda_B$.
+Replacing the radial-leg means of $u^2$ and $u^2/(1-u^2)$ by the corresponding
+polar quarter-cycle means corrects $t/\lambda_B$ and $\phi/\lambda_B$
+with coefficients $a^2E$ and $L$, respectively.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1pt}
+\bibitem{wbs} N. Warburton, L. Barack and N. Sago, Isofrequency pairing of geodesic orbits in Kerr geometry,
+\journaldoi{10.1103/PhysRevD.87.084012}{Phys. Rev. D \textbf{87}, 084012 (2013)}.
+\bibitem{kpl} D. Kunst, V. Perlick and C. L\"ammerzahl, Isofrequency pairing of spinning particles in Schwarzschild--de Sitter spacetime,
+\journaldoi{10.1103/PhysRevD.92.024029}{Phys. Rev. D \textbf{92}, 024029 (2015)}, \arxiv{1505.05728}.
+\bibitem{vdm} M. van de Meent, Conditions for sustained orbital resonances in extreme mass ratio inspirals,
+\journaldoi{10.1103/PhysRevD.89.084033}{Phys. Rev. D \textbf{89}, 084033 (2014)}.
+\bibitem{schmidt} W. Schmidt, Celestial mechanics in Kerr spacetime,
+\journaldoi{10.1088/0264-9381/19/10/314}{Class. Quantum Grav. \textbf{19}, 2743 (2002)}.
+\bibitem{mino} Y. Mino, Perturbative approach to an orbital evolution around a supermassive black hole,
+\journaldoi{10.1103/PhysRevD.67.084027}{Phys. Rev. D \textbf{67}, 084027 (2003)}.
+\bibitem{fh} R. Fujita and W. Hikida, Analytical solutions of bound timelike geodesic orbits in Kerr spacetime,
+\journaldoi{10.1088/0264-9381/26/13/135002}{Class. Quantum Grav. \textbf{26}, 135002 (2009)}.
+\bibitem{flint} The FLINT team, \href{https://flintlib.org/doc/acb_elliptic/acb_elliptic_pi.html}{FLINT documentation, \texttt{acb\_elliptic\_pi}}.
+\bibitem{arb} F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic,
+\journaldoi{10.1109/TC.2017.2690633}{IEEE Trans. Comput. \textbf{66}, 1281 (2017)}, \arxiv{1611.02831}.
+\bibitem{suy} K. Saji, M. Umehara and K. Yamada, $A_k$ singularities of wave fronts,
+\journaldoi{10.1017/S0305004108001977}{Math. Proc. Cambridge Philos. Soc. \textbf{146}, 731 (2009)}, \arxiv{0804.0701}.
+\bibitem{teo} E. Teo, Spherical orbits around a Kerr black hole,
+\journaldoi{10.1007/s10714-020-02782-z}{Gen. Relativ. Gravit. \textbf{53}, 10 (2021)}, \arxiv{2007.04022} (2020).
+\bibitem{wilkins} D. C. Wilkins, Bound geodesics in the Kerr metric,
+\journaldoi{10.1103/PhysRevD.5.814}{Phys. Rev. D \textbf{5}, 814 (1972)}.
+\bibitem{dh} S. Drasco and S. A. Hughes, Rotating black hole orbit functionals in the frequency domain,
+\journaldoi{10.1103/PhysRevD.69.044015}{Phys. Rev. D \textbf{69}, 044015 (2004)}.
+\end{thebibliography}
+\end{document}

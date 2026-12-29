@@ -1,0 +1,161 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Nonexistence of Small-Amplitude Radial Breathers for the Focusing Cubic Klein--Gordon Equation in Three Space Dimensions}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{raylemma}{Lemma}
+\renewcommand{\theraylemma}{\Alph{raylemma}}
+% Specify the effective APS initials and junior-suffix flags explicitly.
+\makeatletter
+\def\@bibdataout@aps{\immediate\write\@bibdataout{%
+  @CONTROL{apsrev42Control,author="48",editor="1",pages="1",title="0",year="1"}}%
+  \if@filesw\immediate\write\@auxout{\string\citation{apsrev42Control}}\fi}
+\makeatother
+\begin{document}
+\title{Nonexistence of Small-Amplitude Radial Breathers for the Focusing Cubic Klein--Gordon Equation in Three Space Dimensions}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+We prove that a real classical radial finite-energy solution of the focusing cubic Klein--Gordon equation in three space dimensions vanishes if it has period $2\pi/\omega$, $0<\varepsilon=\sqrt{1-\omega^2}\le 10^{-128\cdot10^{30}}$, and $\|\phi\|_\infty\le23.7\varepsilon$. The conclusion extends to a supplied period $2\pi m/\omega$ for every positive integer $m$ with $m\varepsilon\le F^{-100}$, where $F=10^{200000}$. We derive the time symmetries and classify the possible cores without an energy ceiling or a prescribed spatial shape. Interval estimates for the radial shooting problem leave the ground state and the first nodal state. For each, the third harmonic selected by decay at infinity fails the condition at the center. A common Stokes constant $K_3\simeq0.6066890650061021$ controls this exponentially small defect. We enclose the constant by a regular integral on a triangle and transport the jump to the center by a boundary value problem on the imaginary radius.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Radial breathers for the cubic Klein--Gordon equation}{\small\itshape Radial breathers for the cubic Klein--Gordon equation}
+
+\section{Period, amplitude and the condition at the center}\label{sec:main}
+
+A periodic radial field must satisfy two spatial conditions. Its oscillatory harmonics must decay at infinity, and the product of the field with the radius must vanish at the center. Close to the mass frequency, the discrepancy between these conditions can be smaller than every power of the amplitude. We give a lower bound for the discrepancy after first determining which profiles a periodic field could follow.
+
+Consider the real equation
+\begin{equation}
+ \phi_{tt}-\Delta\phi+\phi=\phi^3,\qquad
+ (t,\mathbf r)\in\mathbb R\times\mathbb R^3,\qquad r=|\mathbf r|.
+ \label{eq:kg}
+\end{equation}
+Throughout, a solution is classical and radial, with data in $H^1(\mathbb R^3)\times L^2(\mathbb R^3)$ at one time. The norm $\|\phi\|_\infty$ is taken over all space and time. Let $0<\omega<1$ and define
+\begin{equation}
+ \varepsilon=\sqrt{1-\omega^2},\qquad F=10^{200000},\qquad
+ D=10^{10^{30}},\qquad
+ \varepsilon_0=D^{-128}=10^{-128\cdot10^{30}} .
+ \label{eq:scale}
+\end{equation}
+
+\begin{theorem}[Radial wedge]\label{th:wedge}
+If $2\pi/\omega$ is a period of a solution of Eq.~\eqref{eq:kg} and
+\[
+ 0<\varepsilon\le\varepsilon_0,\qquad \|\phi\|_\infty\le23.7\varepsilon ,
+\]
+then $\phi=0$. The period need not be minimal.
+\end{theorem}
+
+For the more general statement put $x=\varepsilon r$, $W=r\phi$, $\rho_\varepsilon(x)=\min(1,x/\varepsilon)$. Use $|\,\cdot\,|$ for the sum of absolute temporal Fourier coefficients. In Sec.~\ref{sec:shots} we construct two decaying solutions $Q_j$, positive at the origin, of
+\begin{equation}
+ Q''+2Q'/x=Q-Q^3,\qquad Q'(0)=0,\qquad S_j=2Q_j/\sqrt3 .
+ \label{eq:shots}
+\end{equation}
+The index $j=0,1$ counts zeros in $x>0$. We call the corresponding $S_j$ the ground and first nodal profiles.
+
+\begin{theorem}[Classification and subharmonics]\label{th:sub}
+Suppose $2\pi m/\omega$ is a period, $m$ is a positive integer,
+$m\varepsilon\le F^{-100}$ and $\|\phi\|_\infty\le23.7\varepsilon$.
+Then $\phi(t+\pi/\omega,r)=-\phi(t,r)$. A nonzero field would have minimal period $2\pi/\omega$ and, after a time translation, would be even in $\tau=\omega t$. For one $j\in\{0,1\}$ it would satisfy
+\[
+ \sup_{x>0}\frac{|W-xS_j(x)\cos\tau|}{\rho_\varepsilon(x)}
+ \le F^2\varepsilon^2,\qquad
+ \sup_{0<x\le1}|W|/x\le32 .
+\]
+Under the additional condition $0<\varepsilon\le\varepsilon_0$ every such solution vanishes.
+\end{theorem}
+
+A minimal period dividing any supplied period is therefore included. For $1\le m\le M$ a single sufficient threshold is $\min(\varepsilon_0,F^{-100}/M)$. The restriction on $m\varepsilon$ controls the spectral gaps on both sides of the distinguished harmonic. We make no assertion for unrestricted multipliers, unbounded amplitude-to-detuning ratios or nonradial fields. The proof makes no attempt to optimize the extremely small frequency window.
+
+\subsection{The obstruction}
+
+For each profile let $P_j$ denote the first positive $y$ at which $Q_j(iy)$ becomes singular. In Sec.~\ref{sec:strips} and the tail construction of Sec.~\ref{sec:rays} we show that $P_j$ is the half-width of its horizontal strip of analyticity. For the high odd indices $n\ge3$, spatial decay fixes the sine integral $H_n$ in Eq.~\eqref{eq:C3}. We allow its value at zero to be nonzero and subtract this value times $e^{-x^2}$ inside the nonlinearity. The subtraction makes the quotient by $x^2$ regular at the level needed here.
+
+\begin{theorem}[Third harmonic at the center]\label{th:obstruction}
+Let $0<\varepsilon\le\varepsilon_0$ and $j\in\{0,1\}$. The Gaussian integral problem \eqref{eq:p3} with core $W_*=xS_j\cos\tau$ has a unique fixed point $Z$ in the ball \eqref{eq:ball}. Its defect $B=H(Z)(0)$ satisfies
+\begin{equation}
+ \boxed{\displaystyle |B_3|\ \ge\ \frac{\pi P_j K_3}{2\varepsilon}
+                    \exp\!\left(-\frac{\sqrt8\,P_j}{\varepsilon}\right).}
+ \label{eq:p1}
+\end{equation}
+Both branches have the same positive constant $K_3$.
+\end{theorem}
+
+In real cosine normalization $K_3$ is twice the coefficient of $1/(t-k)$ in the polar and logarithmic expansion \eqref{eq:J2} of the third Borel mode, with $k=\sqrt8$. The logarithmic term is nonzero. Table~\ref{tab:profiles} records enclosures. Throughout the exponential we retain the exact $P_j$. Rounding this number before division by $\varepsilon$ would destroy relative control.
+
+\begin{table}[tb]
+\caption{\label{tab:profiles}Enclosures for the two radial profiles and their common inner constant. Each entry is a lower endpoint. Add one unit in its last decimal place for the upper endpoint.}
+\centering
+\begin{tabular}{cll}
+\toprule
+$j$ & Quantity & Lower endpoint\\
+\midrule
+$0$ & $S_0(0)$ & $5.0083838892289681206754446821372065387033$\\
+$1$ & $S_1(0)$ & $16.2854165053794333102251443035109490704773$\\
+$0$ & $P_0$ & $0.6021836111366176356315177175946$\\
+$1$ & $P_1$ & $0.1828078850256281007766729716960$\\
+$0,1$ & $K_3$ & $0.6066890650061020938680800986980$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Structure of the proof}
+
+The first problem is to exclude additional frequencies and distant radial excursions. A decreasing radial Hamiltonian controls a weighted quartic integral. This yields a uniform bound on $W$ and lets us remove the complement of the odd multiples of $m$ by a contraction. Uniqueness first at infinity and then back to the origin fixes a time reflection. The fundamental now solves a weakly forced shooting problem. On $[1,29.05]$ we certify a strictly negative energy outside two small windows. The quartic integral bounds the radius of a possible return from the tail, and dissipation then rules out such a return. Matching through the two windows proves the classification.
+
+The second problem is one of relative accuracy. A power-law bound on the real axis cannot resolve Eq.~\eqref{eq:p1}. We continue the decaying field along horizontal rays, using only real propagation times. Lemmas~\ref{lem:A} and \ref{lem:B} justify the continuation and the Cauchy data at the corner. At distance $\varepsilon T$ from $iP_j$, where $T=\varepsilon^{-1/4}$, we compare with a single normalized limiting solution. Appendix~\ref{app:stokes} computes its jump. We transport that jump from infinity to a fixed inner height $\kappa=10^8$, allowing all faster decaying free modes. A weighted boundary estimate on the imaginary radius returns the discrepancy to zero. A regular physical field would have $B=0$.
+
+\subsection{Relation to earlier work}
+
+Segur and Kruskal~\cite{SK} identified the obstruction beyond all algebraic orders in the one-dimensional $\phi^4$ model. Fodor, Forg\'acs, Horv\'ath and Mezei~\cite{Fodor} analyzed radiation from oscillons in two and three dimensions by singularity matching and Borel summation. The exponential scale and its dimensional prefactor have precedents in that analysis. The observable here is a boundary value of a decaying auxiliary field. Its lower bound alone gives no dynamical lifetime or radiation law. Manton and Mohammadi~\cite{MM} study the momentum flux of small one-dimensional oscillons.
+
+In one dimension Kowalczyk, Martel and Mu\~noz~\cite{KMM} prove local decay for small odd data. Odd extension of $r\phi$ produces a spatially varying cubic coefficient $1/r^2$. The small-energy analyses of Kowalczyk and Martel~\cite{KM,KMdec} describe breather sequences, including a quadratic-cubic expansion near the constant solution of the double well. Here the mass integral of a fixed scaled profile is
+\[
+ \int_{\mathbb R^3}|\varepsilon U(\varepsilon\mathbf r)|^2\,d^3\mathbf r
+ =\varepsilon^{-1}\int_{\mathbb R^3}|U(\mathbf x)|^2\,d^3\mathbf x .
+\]
+Small amplitude is compatible with large energy. Results on radiation damping or dispersion for equations with a potential~\cite{SW,BC,Fan} involve different spectral assumptions. The free linearization of Eq.~\eqref{eq:kg} has no discrete internal oscillator.
+
+Gomide, Guardia, Seara and Zeng~\cite{GGSZ} treat single-bump breathers in one space dimension for generic analytic odd nonlinearities over the full positive frequency range. Generic nonvanishing alone does not settle the pure cubic. Appendix~\ref{app:stokes}, Sec.~\ref{sec:normalization}, identifies the normalization of the inner coefficient in that work. We use no one-dimensional nonexistence theorem in the radial proof. For a different validated Stokes calculation at a Hopf--zero singularity see Baldom\'a et al.~\cite{BCGS}.
+
+Scheider~\cite{Scheider} constructs weakly localized radial periodic fields near stationary solutions. A nonzero oscillatory inverse-radius term precludes finite mass and would invalidate the elimination of free waves below. For validated elliptic shooting, Cohen, Li and Schlag~\cite{CLS} locate the second excited state in $[29.090,29.174]$ in the coordinate $Q(0)$. Our sweep ends below that range. We construct the brackets needed here directly and estimate the effect of the forcing on the entire admissible interval.
+
+\input{classification}
+\input{obstruction}
+\appendix
+\input{stokes}
+\input{certificates}
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliography{references}
+\end{document}

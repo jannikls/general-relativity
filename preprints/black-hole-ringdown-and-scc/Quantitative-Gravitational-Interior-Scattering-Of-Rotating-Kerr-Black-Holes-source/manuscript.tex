@@ -1,0 +1,518 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Quantitative gravitational interior scattering of rotating Kerr black holes}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Rf}{\mathcal R}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\title{Quantitative gravitational interior scattering of rotating Kerr black holes}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 28, 2026}
+\begin{abstract}
+At zero frequency an axisymmetric gravitational mode resonates at both horizons of a rotating Kerr black hole. We compute the transmission through this double resonance by varying the frequency before taking the static limit. For quadrupoles and octupoles the resulting moduli are $M/r_-$ and $M/r_+$ for spin weights $-2$ and $+2$, respectively. Both exceed $1/2$ throughout the strictly rotating subextremal family. For nonzero azimuthal number the zero-frequency modulus is unity. At synchronization with the inner horizon we bound a different pair of connection coefficients by a conserved current, interval estimates and a small-rotation argument. We also obtain their scaled near-extremal limits. Separate axisymmetric vacuum calculations test the characteristic equations on finite domains ending by $v=7.2M$. We identify sufficient late-time optical estimates for Hawking mass growth that remain unverified by these evolutions.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Gravitational scattering in the Kerr interior}{\small\itshape Gravitational scattering in the Kerr interior}
+
+\section{Transmission between the horizons}\label{sec:main}
+
+A mode incident at the event horizon can be expanded in two local solutions at the inner horizon. For an axisymmetric wave the distinction between static and traveling data matters even at zero frequency. The regular static solution crosses the interior without exciting its singular companion. Yet a pole in a traveling basis contributes a finite term to the transmitted wave. We compute this term and compare it with the connection at the inner rotation frequency.
+
+Let $r_\pm=M\pm\sqrt{M^2-a^2}$, $\Omega_-=a/(2Mr_-)$, $t=|a|/r_+$ and $W_0=1+|m|/(2t)$. Normalize each radial power to have leading coefficient one as in Sec.~\ref{sec:radial}. Write $\Tr_s$ for the ingoing-to-ingoing coefficient and $T_s$ for the coefficient of the smaller inner power at $\omega=m\Omega_-$. Subscripts $-$ and $+$ on coefficients denote $s=-2$ and $s=+2$.
+
+\begin{theorem}[Interior connection]\label{th:main}
+Let $0<|a|/M<1$, $\ell\in\{2,3\}$, $|m|\le\ell$ and $s=\pm2$. The transmission continued from nonresonant frequencies satisfies
+\begin{equation}
+ |\Tr_s(0)|=
+ \begin{cases}
+ 1 & m\ne0,\\
+ M/r_- & m=0,\quad s=-2,\\
+ M/r_+ & m=0,\quad s=+2
+ \end{cases}
+ \quad >\frac12 .\label{eq:mod}
+\end{equation}
+At $m=0$ the exactly static connection is triangular, with zero mixing from the regular into the smaller branch. Equations~\eqref{eq:static} and \eqref{eq:travel} give the static and scaled traveling matrices.
+
+For $m\ne0$ at inner synchronization, both smaller-power coefficients obey
+\begin{equation}
+ (|T_-|,|T_+|)>
+ \begin{cases}
+ (C_- W_0^{-150},C_+ W_0^{-153}) & 0<t\le1/32,\\
+ (B_-,B_+) & 1/32\le t<1 ,
+ \end{cases}\label{eq:bound}
+\end{equation}
+component by component, with the strictly positive constants in Table~\ref{tab:bounds}. Both bounds hold at the common endpoint. The scaled near-extremal limits are given by the Gamma functions in Eq.~\eqref{eq:gamma}.
+\end{theorem}
+
+\begin{table}[tb]
+\caption{\label{tab:bounds}Common lower estimates for both angular degrees, rounded down to 40 significant digits. The first pair multiplies the indicated powers in Eq.~\eqref{eq:bound}. The digits specify conservative bounds. They give no estimate of the distance to the true infima.}
+\centering
+\begin{tabular}{cl}
+\toprule
+Coefficient & Lower estimate used in the theorem\\
+\midrule
+$C_-$ & $1.457634978984025744452192110108173250017\times10^{-846}$\\
+$C_+$ & $1.917276999641034650197029795625182081717\times10^{-848}$\\
+$B_-$ & $7.884815006481973840143385828485097787316\times10^{-390}$\\
+$B_+$ & $1.670874145533998279077689454214411804460\times10^{-396}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/transmission.pdf}
+\caption{\label{fig:trans}Two frequencies in the same compact spin coordinate. (a) The dashed line gives the nonaxisymmetric result. The axisymmetric curves approach unity at $t=1$ and the upper one diverges as $t\downarrow0$. The dotted line marks $1/2$. (b) Each step shows the smallest certified synchronized bound for that spin weight over the allowed nonzero $m$ in one closed interval. The two traces nearly coincide on this scale. The small-spin estimates are given separately in Table~\ref{tab:bounds}. (c) Limiting moduli on a logarithmic scale for $am>0$. In (c) open red symbols denote positive spin weight.}
+\end{figure}
+
+Sbierski~\cite{Sbierski}, Secs.~6.2.3--6.2.4, already obtains unit modulus and zero reflection for nonzero $m$ in his positive-spin convention. Proposition~6.27 gives continuation at the double resonance. The identity after (6.47), before Proposition~6.48, implies $|\mathfrak T(0)|^2\ge r_-/r_+$ for his right incident wave. Footnote~18 leaves the actual presence of a reflection pole undecided. We evaluate its residue in a specified basis and compute the two axisymmetric values. Figure~\ref{fig:trans} separates this calculation from the nonaxisymmetric synchronized estimates. The latter concern an outgoing smaller power at negative spin and an ingoing smaller power at positive spin.
+
+\section{Radial equation and normalization}\label{sec:radial}
+
+Set $M=1$ henceforth, measuring lengths in units of $M$ and frequencies in units of $M^{-1}$. In Boyer--Lindquist coordinates use dependence $e^{-i\omega t_{\rm BL}+im\phi}$ for $\psi_0$ and $\rho_{\rm NP}^{-4}\psi_4$, where $\rho_{\rm NP}=-1/(r-ia\cos\theta)$. Write
+\begin{equation}
+ d=r_+-r_-,\quad x=(r-r_-)/d,\quad p=x(x-1),\quad
+ \Delta=d^2p,\quad k=\big[(r^2+a^2)\omega-am\big]/d .
+\end{equation}
+In the separated Teukolsky equation put $R=e^{i\Phi}f$ with $\Phi'=k/p$ and primes in $x$. Cancellation of the squared radial momentum leaves
+\begin{equation}
+ L_s f=p f''+[(s+1)p'+2ik]f'+[(4s+2)i\omega r-\lambda_s]f=0 .
+ \label{eq:radial}
+\end{equation}
+Here $c=a\omega$, $\lambda_s=A_s(c)+c^2-2mc$. The angular eigenfunction is regular at the poles and solves, with $y=\cos\theta$,
+\begin{equation}
+ \frac{\dd}{\dd y}\left[(1-y^2)\frac{\dd S}{\dd y}\right]
+ +\left[c^2y^2-2csy+s+A_s-\frac{(m+sy)^2}{1-y^2}\right]S=0 .
+\end{equation}
+Thus $A_s(0)=\ell(\ell+1)-s(s+1)$ and reflection gives $\lambda_{+2}=\lambda_{-2}-4$. At fixed $m$ the regular eigenvalues are simple. A bounded analytic perturbation gives analytic branches near real $c$, even in $c$ for $m=0$ by reflection. The symbolic calculation takes the linearized vacuum Newman--Penrose identities as input. It checks the Kerr tetrad, curvature projections and separated operators.
+
+Use real logarithms of $x$ and $1-x$ on the open interval. At $x=1$ let $F_s,E_s$ have respective powers $0,-s-2ik(1)$ in $1-x$. At $x=0$ let $O_s,I_s$ have powers $0,-s+2ik(0)$ in $x$. Outside resonance the analytic factors equal one at the corresponding endpoint. Thus
+\begin{equation}
+ \binom{F_s}{E_s}=\mathsf C_s\binom{O_s}{I_s},\qquad
+ \mathsf C_s=\frac{1}{W(O_s,I_s)}
+ \begin{pmatrix}W(F_s,I_s)&W(O_s,F_s)\\ W(E_s,I_s)&W(O_s,E_s)\end{pmatrix},
+ \qquad W(f,g)=fg'-f'g .
+ \label{eq:waves}
+\end{equation}
+The second row is $(\Rf_s,\Tr_s)$. These are amplitudes of $f$ with no additional energy-flux factors. The positive-spin change to the regular ingoing gauge multiplies by $[x(1-x)]^2 e^{2i\Phi}$, up to endpoint phase normalization. The phases have unit modulus for real frequencies.
+
+\section{The static solution and the traveling limit}\label{sec:zero}
+
+\subsection{Nonaxisymmetric incidence}
+
+At $\omega=0$ and $m\ne0$, $k=-am/d$ is a nonzero constant. Removing both ingoing powers gives Gauss's equation and
+\begin{equation}
+ E_s=x^{-s+2ik}(1-x)^{-s-2ik}
+ {}_2F_1(-\ell-s,\ell-s+1;1-s-2ik;1-x).
+\end{equation}
+The polynomial terminates at $n=\ell+s$. Its value at $x=0$ gives
+\begin{equation}
+ \Tr_s(0)=\frac{(-\ell-2ik)_n}{(1-s-2ik)_n},\qquad \Rf_s(0)=0 ,
+\end{equation}
+by the terminating binomial identity, with $(u)_n$ the rising factorial. Reversing the denominator pairs each factor with minus its conjugate, including the empty-product case. The analytic polynomial after stripping the powers cannot contribute the other indicial exponent. This proves the nonaxisymmetric part of Eq.~\eqref{eq:mod}.
+
+\subsection{The two static bases}
+
+At a resonant inner end set $j=\min(0,-s)$ and choose
+\begin{equation}
+ Y_s=x^{j+2}(1+\ord(x)),\qquad
+ Z_s=x^j(1+z_1x+0x^2+\ord(x^3))+h_sY_s\log x .
+ \label{eq:basis}
+\end{equation}
+The zero fixes the freedom to add $Y_s$. At $m=\omega=0$ use reflection for the event basis. With $e=(-1)^\ell$ one finds
+\begin{equation}
+ \binom{Z_s(1-x)}{Y_s(1-x)}
+ =\begin{pmatrix}-e&\beta_{\ell s}\\0&e\end{pmatrix}
+ \binom{Z_s(x)}{Y_s(x)},\qquad
+ \begin{array}{c rr r}
+ \ell&\beta_{\ell,-2}&\beta_{\ell,+2}&h_s\\ \hline
+ 2&36&14&-12\\
+ 3&-260&-214&-60
+ \end{array}
+ \label{eq:static}
+\end{equation}
+Indeed, put $u=1-x$, $Q_2=1$, $Q_3=1-2x$. Then $Y_+=Q_\ell$, $Y_-=p^2Q_\ell$. The respective positive-spin companions for the two degrees are
+\begin{align}
+ Z_{+,2}&=x^{-2}+6/x-u^{-2}-6/u-12\log(x/u)+7,\\
+ Z_{+,3}&=x^{-2}+12/x+u^{-2}+12/u-60Q_3\log(x/u)-120+107Q_3 .
+\end{align}
+Multiplication of $Z_{+,\ell}+[2(\ell(\ell+1)-2)+3]Q_\ell$ by $p^2$ gives $Z_{-,\ell}$. Substitution verifies Eq.~\eqref{eq:radial} and reflection gives Eq.~\eqref{eq:static}. In particular the regular event branch has exactly zero coefficient of $Z_s$ at the inner horizon.
+
+\subsection{First variation at the double resonance}
+
+Take $m=0$ and write $z=i\omega$, $b_\pm=4r_\pm/d$, $D=(r^2+a^2)/d$, $Y=p^2Q_\ell$, $\lambda=\ell(\ell+1)-2$ and $h=-\lambda(\lambda+2)/2$. For negative spin the two ingoing powers are $2-b_+z$ and $2+b_-z$. Their solutions are analytic in $z$ at interior points and reduce to $eY,Y$. The analytic-in-$x$ column $O_-$ has a pole. Its first two coefficients after unity are
+\begin{equation}
+ c_1=\frac{\lambda_{-2}(z)+6zr_-}{1+b_-z},\qquad
+ c_2=\frac{(-2-2zr_- -\lambda_{-2}(z))c_1-6zd}{-2b_-z}.
+ \label{eq:pole}
+\end{equation}
+The residue of $O_-$ is $-hY/b_-$. Indeed, all later divisors stay away from zero and continuation of the residue solves the same regular-branch recurrence. After clearing the pole, the series converge locally uniformly on interior compact sets. This follows by geometric comparison inside the unit disk, since the ratios of the two recurrence multipliers in unscaled powers tend uniformly to one and zero, respectively. The column $O_--c_2I_-$ is regular in $z$ and at zero has unit constant term. Its Wronskian with $I_-$ stays nonzero. Expanding $E_-$ in this basis gives $\Rf_-=zR_1+\ord(z^2)$ and a regular-column coefficient tending to $e$.
+
+To compute $R_1$, differentiate $E_-$ at zero and call the result $U$. Evenness of the angular eigenvalue gives
+\begin{equation}
+ L_-(0)U=-e(2DY'-6rY),\qquad
+ \left(\frac{W(U,Y)}p\right)'=e(2DY'-6rY)Y/p^2 .
+\end{equation}
+The quotient tends to zero at the event end by the differentiated ingoing power. At the inner end the constant term of $U$ is $R_1$, so the limit is $-2R_1$. Integration by parts leaves $(-8rp^2+2Dp'p)Q_\ell^2$. In $\xi=x-1/2$ one has $r=1+d\xi$, $p'=2\xi$ and odd part $2\xi$ for $D$. The even part of the integrand is therefore $2pQ_\ell^2$. Undoing the column subtraction gives
+\begin{equation}
+ R_1=e\int_0^1pQ_\ell^2\,\dd x=\frac{2e}{h},\qquad
+ \Tr_-(0)=e+R_1h/b_-=e/r_- .
+ \label{eq:variation}
+\end{equation}
+
+Four differentiations intertwine the equations, $\partial_x^4L_-=L_+\partial_x^4$. For $P(\eta)=\eta(\eta-1)(\eta-2)(\eta-3)$ the ingoing factors are $P(2-b_+z)$ and $P(2+b_-z)$. The differentiated outgoing branch remains analytic in $x$ off resonance. Using $Y^{(4)}(0)=-2h$ and $P'(2)=-2$ gives
+\begin{equation}
+ \Tr_+(0)=-\frac{b_-}{b_+}\Tr_-(0)=-e/r_+,\qquad
+ \lim_{z\to0}z\Rf_+(z)=\frac{2eh}{b_+b_-}=H .
+\end{equation}
+For completeness, let $D_-(z)=\operatorname{diag}(z,1)$ and $D_+(z)=\operatorname{diag}(1,z)$. In the row order of Eq.~\eqref{eq:waves} the full limiting matrices are
+\begin{equation}
+ \lim_{z\to0} D_s(z)\mathsf C_s(z) D_s(z)^{-1}
+ =\begin{cases}
+ \begin{pmatrix}-e/r_+&-H\\ R_1&e/r_-\end{pmatrix} &s=-2,\\[6pt]
+ \begin{pmatrix}e/r_-&-R_1\\ H&-e/r_+\end{pmatrix} &s=+2.
+ \end{cases}\label{eq:travel}
+\end{equation}
+In fact the spin flip $f\mapsto p^{-2}e^{-2i\Phi}\overline f$ at real frequency interchanges the ingoing and outgoing labels at each end. Choose $\Phi=\omega[dx+(2r_+/d)\log(1-x)-(2r_-/d)\log x]$. Restoring unit powers then only introduces a phase tending to one. Conjugation sends $z$ to $-z$, giving both first rows from the opposite second rows. Each limiting determinant is $-1$. The pole concerns the basis, and a zero in the spectral data can cancel it. Restoring $M$, $r_+<2M$ proves the strict inequality in Eq.~\eqref{eq:mod}.
+
+\section{Synchronization with the inner horizon}\label{sec:sync}
+
+Now take $m\ne0$, $\omega=ma/(2r_-)$ and $w=|\omega|$. Then $k=\omega x(2r_-+dx)$ and $\Phi=\omega dx+2\omega\log(1-x)$ up to a constant. Write $E_s=T_sZ_s+A_s^{\rm fin}Y_s$ using Eq.~\eqref{eq:basis}. The event power at negative spin is $\eta=2-4i\omega$. In this section $\lambda=\lambda_{-2}$ at the synchronized frequency.
+
+\subsection{Flux identity and the smaller power}
+
+At the obstructed second index the equation gives
+\begin{equation}
+ -2h_-=(\lambda+2+2i\omega r_-)(\lambda+6i\omega r_-)+6i\omega d,\qquad h_+=\overline{h_-}.
+\end{equation}
+Set $q=\omega^2r_-^2=c(m-c)$. Expansion gives
+\begin{equation}
+ 4|h_-|^2=\lambda^2(\lambda+2)^2+8\lambda(5\lambda+6)q
+ +96\lambda c^2+144q^2+144\omega^2 .
+ \label{eq:star}
+\end{equation}
+The first four terms give the nonnegative angular Teukolsky--Starobinsky constant $\mathfrak B_2$ for the regular eigenmode. In Teixeira da Costa and Casals~\cite{CostaCasals}, Eqs.~(2.3) and (2.10), Lemmas 2.9--2.11 and 3.3--3.5, take $\nu=c$, $\Lambda=A_{-2}-2+c^2$ and $\mathcal L=\lambda_{-2}$. Hence $2|h_-|\ge12w$. We use the sign only on eigenmodes.
+
+For two negative-spin solutions define the conserved sesquilinear form
+\begin{equation}
+ J(f,g)=p^{-1}W(e^{i\Phi}f,p^2e^{-i\Phi}\overline{g^{(4)}}).
+ \label{eq:current}
+\end{equation}
+The intertwiner and conjugate spin flip put both arguments of the Wronskian in the same Boyer--Lindquist equation. Abel's identity removes the factor $p$. At the event end the powers give $J(E_-,E_-)=-\eta\overline{P(\eta)}$. At the inner end both entries for $Y_-$ vanish quadratically, so $J(Y_-,Y_-)=0$. This excludes $T_-=0$. Four derivatives of $x^2\log x$ give $-2x^{-2}$, whence
+\begin{equation}
+ P(\eta)T_+=-2h_-T_-\ne0 .
+ \label{eq:cross}
+\end{equation}
+Take $E=E_-$, $Z=Z_-$. When $|T_-|\le1$, expand $J(E-T_-Z,E-T_-Z)=0$ and use $|T_-|^2\le |T_-|$ to get
+\begin{equation}
+ |T_-|\ge \frac{4w(4+16w^2)(1+16w^2)}
+ {|J(E,Z)|+|J(Z,E)|+|J(Z,Z)|}.
+ \label{eq:lower}
+\end{equation}
+The lower estimates below are smaller than unity, so the other case is immediate. The positive-spin estimate follows by multiplying the negative-spin bound by $12w/|P(\eta)|$.
+
+\subsection{Scaled limit at rapid rotation}
+
+The coordinate $t$ gives
+\begin{equation}
+ |a|=\frac{2t}{1+t^2},\qquad r_-=\frac{2t^2}{1+t^2},\qquad
+ d=\frac{2(1-t^2)}{1+t^2},\qquad w=\frac{|m|}{2t}.
+ \label{eq:compact}
+\end{equation}
+Take $a,m>0$ first. As $t\uparrow1$, $\omega,c\to m/2$, $r\to1$ and $k\to mx$. In this scaling the equation and the angular branch extend analytically in $t$. The normalized endpoint series at an interior point do also, since their recurrences converge locally uniformly and the inner Wronskian stays nonzero. In $y=1-x$ remove the limiting factor $y^{2-2im}$. The resulting Gauss equation has parameters
+\begin{equation}
+ c_*=3-2im,\qquad A,B=\tfrac12\left(1-2im\pm\sqrt{9+4\lambda-4m^2}\right),
+\end{equation}
+where $\lambda$ now takes its limiting value. The excess $c_*-A-B=2$ permits summation at unity. With Eq.~\eqref{eq:cross} this gives
+\begin{align}
+ T_-&=\frac{\Gamma(c_*)}{\Gamma(c_*-A)\Gamma(c_*-B)}+\ord(1-t),\nonumber\\
+ T_+&=\frac{(\lambda+2+im)(\lambda+3im)}{P(2-2im)}T_-+\ord(1-t).
+ \label{eq:gamma}
+\end{align}
+Reversing the sign of $am$ conjugates the result with $m$ replaced by its magnitude in the positive-orientation formula. Angular reflection accounts for the simultaneous sign reversal of $m,c$. This limit keeps the scaled interval fixed. Prescribing data on an extremal horizon would be a different boundary problem.
+
+\section{Uniform lower estimates}\label{sec:cert}
+
+The frequency grows without bound as $t\downarrow0$. We first give the local recurrence used at both ends, then estimate this high-frequency region separately. For $|c|\le3$ the angular min--max estimate gives $|\lambda|\le10+4|c|+2c^2+2|mc|\le58$. We use the looser envelope $|\lambda|\le60$ throughout.
+
+\subsection{Recurrence and infinite tails}
+
+In the local variable $y=x$ or $1-x$ write the coefficients of the first derivative and the potential as $b_0+b_1y+b_2y^2$ and $q_0+q_1y$, including the derivative orientation. For
+$y^\rho\sum_{n\ge0}(a_n+l_n\log y)(2y)^n$ put
+\begin{align}
+ \nu&=-1-b_0,\quad D(j)=j(j+\nu),\quad F(j)=j(j-1+b_1)+q_0,\quad G(j)=b_2j+q_1,\nonumber\\
+ R(a)&=F(j-1)a_{n-1}/2+G(j-2)a_{n-2}/4,\qquad j=n+\rho .
+\end{align}
+Start with $(a_0,l_0)=(1,0)$ and zero negative indices. Equating logarithmic and ordinary coefficients gives
+\begin{align}
+ D(j)l_n&=R(l),\nonumber\\
+ D(j)a_n&=R(a)+(2j-3+b_1)l_{n-1}/2+b_2 l_{n-2}/4-(2j+\nu)l_n .
+ \label{eq:rec}
+\end{align}
+For $Z_s$ at $n=2$ set $a_2=0$ and solve for $l_2=h_s/4$. The other solutions start at their own indicial roots. Match at $1/2$, reversing the sign of the event derivative.
+
+Let the first omitted index be $N\ge400$. Put $z_*=1/N$, $u=1+(|\rho|+3)z_*$, $\delta=1-2z_*$. Define
+\begin{align}
+ f_*&=\frac{u(u+|b_1|z_*)+|q_0|z_*^2}{2}
+       +\frac{|b_2|uz_*+|q_1|z_*^2}{4},\qquad B_*=\frac{f_*}{\delta},\nonumber\\
+ A_*&=\frac{f_*+z_*[(2u+|b_1|z_*)/2+|b_2|z_*/4+(2u+|\nu|z_*)B_*]}{\delta}.
+ \label{eq:tail}
+\end{align}
+For all powers used here $|D(j)|\ge n(n-2)$ when $n\ge N$. Divide Eq.~\eqref{eq:rec} by $n^2$, bound the shifted powers by $nu$ and apply the logarithmic estimate first. The next logarithmic and ordinary entries cost at most $B_*$ and $A_*$ times the previous two-vector maximum. The calculation requires $A_*<3/4$. Thus the pair starting at $N+2j$ costs at most $(3/4)^{j+1}$ times the last retained maximum.
+
+At the midpoint the sum of each component costs at most six such maxima. For one derivative the internal linear weight costs at most $6(N+|\rho|)+48$, below $10(N+4+|\rho|)$. Apply the exponent factor and the derivative scale after inflation. For the interval calculation $\Re\rho\ge0$. At order $k\le5$ a weight
+$2^k\prod_{i=1}^k(n+|\rho|+i)$ covers the falling factorial and its exponent derivative, since each factor has an extra unit and $|\log(1/2)|<1$. Successive weighted pairs contract by at most $(3/4)(1+2/N)^5<0.8$. Thus a factor of $20$ on the weight at $N+2$ covers both components of the infinite remainder.
+
+\subsection{Small rotation}
+
+For $0<t\le1/32$, $w\ge16$. Write $W_0=1+w$, $x_*=(1024W_0)^{-1}$ and $x_e=1-1/1024$. The aim is to propagate the event solution with a loss polynomial in $W_0$. An absolute estimate on all coefficients of the original first-order system would retain an unnecessarily large oscillatory term.
+
+Up to a constant phase set $E=p^2e^{-2i\Phi}g$. The regular event solution $g$ of the conjugate positive-spin equation has unit leading modulus. In unscaled powers of $1-x$ its divisor has modulus $n|n+2-4i\omega|$. The two numerators are bounded by $n(n+6+8w)+64+20w$ and $4wn+20w$ for $n\ge1$. Dividing the constant and frequency terms separately using $n(n+2)$ and $4wn$ bounds each ratio by $128$. Since $128(512^{-1}+512^{-2})<1$, induction gives $512^n$ as a coefficient bound. Consequently $|g(x_e)|\le2$ and $|g'(x_e)|\le2048$.
+
+Put $B=5r/[x(2r_-+dx)]$, $H_g=p(g'+Bg)$. The identity $2kB=10\omega r$ gives
+\begin{align}
+ g'&=H_g/p-Bg,\nonumber\\
+ H_g'&=\left[(-2p'+2ik)/p+B\right]H_g
+ +(\lambda-4+3p'B+pB'-pB^2)g .
+\end{align}
+The imaginary diagonal drops out of both directional modulus estimates. With $|B|\le5/x$ and $|B'|\le10/x^2$, the absolute row sums after this removal are at most $130/|p|$. The second row, multiplied by $|p|$, costs at most $2+5+64/4+15+10+25$. The initial maximum norm is below $32$. Integrating $1/|p|$ costs at most $\log(1024^2W_0)$, so at $x_*$ both components are bounded by $g_0 W_0^{130}$, $g_0=32\cdot1024^{260}$. There $|k|\le2wx_*$, and the formula for $E$ bounds $|E|,|E'|$ by $16g_0 W_0^{130}$.
+
+For $Z$ the ordinary and logarithmic coefficients in unscaled powers are bounded by $(512W_0)^n$. At the first two indices use $z_1=\lambda+6i\omega r_-$ and $h_-$. For $n\ge3$ one has $|D(n)|\ge n^2/3$, $|F(n-1)|\le11W_0n^2$ and $|G(n-2)|\le8W_0n$. The logarithmic step therefore costs at most $41W_0$. In the ordinary step the multiplier $|2n-2|/|D(n)|\le2$ and the differentiated source costs less than $7W_0$, giving a total below $200W_0$. The induction follows. Summing at ratio $1/2$ with $|\log x_*|<8W_0$ gives $\max(|Z|,|Z'|)<10^5W_0^2$.
+
+Write the equation as $pf''+bf'+Qf=0$. At $x_*$ use
+\begin{equation}
+ |1/p|\le2048W_0,\quad |b|\le2,\quad |b'|\le10W_0,\quad
+ |b''|\le8W_0,\quad |Q|\le72W_0,\quad |Q'|\le12W_0 .
+\end{equation}
+Differentiating zero through three times costs at most $10^6W_0^2$ per step relative to the preceding maximum. Through order five the respective bounds are $e_0 W_0^{138}$ and $z_0 W_0^{10}$, with $e_0=10^{30}g_0$, $z_0=10^{32}$. In the expanded current the three coefficients are $p,2p'-2ik,-p$. The denominator of Eq.~\eqref{eq:lower} is thus bounded by $18(2e_0z_0+z_0^2)W_0^{150}$. With $n=2|m|\le4w$, the constant for negative spin can be taken strictly below
+\begin{equation}
+ \frac{n(4+n^2)(1+n^2)}{18(2e_0z_0+z_0^2)} .
+\end{equation}
+For positive spin use $12w\ge4W_0$ and $|P(\eta)|\le4\sqrt{20}\cdot17W_0^4$. Dividing the constant by $17\sqrt{20}$ and increasing the exponent by three suffices. The weakest constants occur at $|m|=1$.
+
+\subsection{Closed intervals and angular enclosures}
+
+For $i=1,\ldots,31$ use $i/32\le t\le(i+1)/32$. Monotonicity in Eq.~\eqref{eq:compact} encloses $r_-,d,w$ and $|c|=|m|/(1+t^2)$ by endpoint hulls. Positive majorants for Eq.~\eqref{eq:rec} with $7200$ terms at $256$ bits and the above tails bound all derivatives of $E,Z$ through order five. For the event divisor we use $n|n-2+4i\omega|\le n|n+2-4i\omega|$. With $f_j,g_j$ bounds for derivatives at the midpoint, $p=-1/4$ and $p'=0$ give
+\begin{equation}
+ |J(f,g)|\le [f_0(g_5+16w g_4)+f_1g_4]/4 .
+\end{equation}
+Use the lower endpoint of the frequency range in the numerator of Eq.~\eqref{eq:lower} and the upper one for the denominator estimates. Normalize each positive lower endpoint in decimal, subtract two units in the last place and round down. Taking the minima over all $93$ interval and azimuthal pairs gives $B_\pm$ in Table~\ref{tab:bounds}. The last interval includes $t=1$ only by continuation of the scaled coefficients. An independent calculation at $220$ bits keeps real and imaginary offsets together, uses the exact event divisor at the lower frequency and bounds the tail from $N=3000$. All $186$ resulting lower estimates exceed the corresponding tabulated interval estimates. Together with the small-rotation argument this proves Eq.~\eqref{eq:bound} and completes Theorem~\ref{th:main}.
+
+For point evaluations use the negative-spin spherical basis starting at $j_0=\max(2,|m|)$. Multiplication by $\cos\theta$ has matrix $X$ of norm at most one with diagonal $2m/[j(j+1)]$ and adjacent link
+\begin{equation}
+ X_{j-1,j}=\sqrt{\frac{(j^2-4)(j^2-m^2)}{j^2(4j^2-1)}} .
+\end{equation}
+The angular operator is $\operatorname{diag}(j(j+1)-2)-4cX-c^2X^2$. Square before compression to retain the first excluded link on the last diagonal. The perturbation norm is at most $21$. For trial energies in $[-32,40]$ the tail after $260$ rows has gap at least $262\cdot263-63$. The positive Schur correction subtracted on the last two rows has norm at most $21^2/(262\cdot263-63)<10$. A second calculation with $36$ rows uses $21^2/(38\cdot39-63)<1$.
+
+Bisection and determinant Newton steps propose a center. At radius $2^{-1300}$ reverse elimination gives count $\ell-j_0$ below the lower endpoint after subtracting the upper shift and $\ell-j_0+1$ below the unshifted upper endpoint. These bound the infinite counts from above and below, respectively. All pivot balls exclude zero. Forward elimination checks a wider bracket of radius $10^{-30}$.
+
+The point computations use $1856$ bits. They include $160$ signed synchronized rows, with conjugation for negative $m$, and $36$ traveling checks at $\omega=10^{-54}$ down to $a=0.001$. The latter agree with the transmission and scaled reflection limits within $10^{-40}$ in absolute value. For all five positive-$m$ modes in Fig.~\ref{fig:trans}, the Gamma and two-end Frobenius evaluations of each limiting coefficient differ by less than $10^{-80}$ before decimal serialization. These comparisons test the normalizations independently of the continuous bounds.
+
+\section{A finite axisymmetric vacuum experiment}\label{sec:vac}
+
+The radial result concerns linear waves on a fixed background. To examine which geometric quantities a nonlinear calculation can resolve, we separately integrate the vacuum equations on two finite characteristic rectangles. This experiment imposes axial symmetry, so it cannot test the nonaxisymmetric transmission mechanism. Both polarizations and both angular shifts are retained.
+
+\subsection{Data on two null sheets}
+
+In signature $(-+++)$ take
+\begin{equation}
+ \dd s^2=-2F\,\dd u\,\dd v+
+ h_{AB}(\dd x^A+b^A\dd u)(\dd x^B+b^B\dd u),\qquad (x^2,x^3)=(\theta,\phi).
+\end{equation}
+The six fields depend on $u,v,\theta$. The data also have equatorial reflection symmetry. Inversion gives $g^{uu}=g^{vv}=0$, and $L=\partial_v$, $N=\partial_u-b^A\partial_A$ satisfy $g(L,N)=-F$. We use $N$ also for the grid size when it appears as an integer.
+
+Start from a Kerr horizon cut in ingoing coordinates $(V,r,\theta,\phi_*)$. Set $C=2r_+$, $S=r_+^2+a^2\cos^2\theta$, $\kappa_+=(r_+-1)/C$. At zero amplitude the outgoing sheet follows $\partial_V+(a/C)\partial_{\phi_*}$. For a pulse the sheet models a settling horizon. No global exterior is constructed to identify it as an event horizon. Set $F(0,v)=e^{\kappa_+v}$, $F(u,0)=1$ and $b^A(u,0)=0$. On $u=0$ prescribe
+\begin{align}
+ h&=\rho^2\operatorname{diag}\left(S e^{2q},C^2\sin^2\theta\,e^{-2q}/S\right),\nonumber\\
+ q&=A\sin^2\theta\,f(v),\qquad f(v)=(1+v/5)^{-b}-e^{-1.5v}\cos(4v),\\
+ \rho''&=\kappa_+\rho'-(q')^2\rho,\qquad
+ (\rho,\rho')(96)=(1,0) .\label{eq:optical}
+\end{align}
+Here the primes denote $v$ derivatives. The expansion is $2\rho'/\rho$ and the shear eigenvalues are $\pm q'$, giving Eq.~\eqref{eq:optical} by vacuum Raychaudhuri. The power $b=7$ is placed in the conformal metric. For $b=6$ the shear has a $v^{-7}$ tail in the formal untruncated profile. In a parallel screen the trace-free tidal eigenvalue is $-q''+(\kappa_+-2\rho'/\rho)q'$ up to curvature sign. These profiles prescribe radiation. The damped oscillation is illustrative and has no fitted quasinormal frequency.
+
+A direct estimate protects this boundary against a zero of $\rho$. Up to a first zero in backward integration, $0\le\rho\le1$ and
+\begin{equation}
+ \rho'(v)=\int_v^{96}e^{-\kappa_+(t-v)}q'(t)^2\rho(t)\,\dd t\ge0,\qquad
+ 1-\rho(v)\le A^2\int_0^\infty t|f'(t)|^2\,\dd t .
+\end{equation}
+The weighted norm of the differentiated power is $\sqrt{b/[2(2b+1)]}<1/2$. For the damped term Cauchy--Schwarz gives $\sqrt{18.25}/3$. Thus $1-\rho\le0.45^2(1/2+\sqrt{18.25}/3)^2<0.76$, ruling out a first zero on this sheet alone.
+
+On $v=0$ trace transverse Kerr rays with initial covariant momenta $p_V=-1$, $p_\theta=p_\phi=0$. Along each ray set $C_r=r^2+a^2$, $\Sigma=r^2+a^2\cos^2\theta$, $Y=a^2\sin^2\theta+p_\theta^2$. The ingoing root and evolution are
+\begin{align}
+ p_r&=Y/(C_r+\sqrt{C_r^2-\Delta Y}),\nonumber\\
+ \Sigma\,\partial_u(r,\theta,V,\phi_*,p_\theta)
+ &=(\Delta p_r-C_r,p_\theta,-a^2\sin^2\theta+C_rp_r,a(p_r-1),-a^2\sin\theta\cos\theta).
+\end{align}
+Multiply the pulled-back cut metric by $\rho(0,\theta_{\rm label})^2$ along each generator. This preserves affine Raychaudhuri and matches the corner since $q(0)=0$. At the corner $F_{,A}=0$, and we assign the Kerr values
+\begin{equation}
+ h_{AB}\partial_v b^B=2g(N,\nabla_A L)
+ =\left(-S_{,\theta}/S,\ \left.(C/S)\partial_r(g_{\phi V}+(a/C)g_{\phi\phi})\right|_{r_+}\right).
+\end{equation}
+For a pulse these are free corner data. Convergence of the transverse geometry to a prescribed Kerr solution at late time is an additional condition.
+
+\subsection{Evolution and independent diagnostics}
+
+The calculation forms the Christoffel symbols directly from the metric and contracts the Riemann tensor. A constant angular coordinate shift linear in $u$ sets the shift to zero at each evaluation point while preserving its derivatives. This replaces $\partial_u$ by $\partial_u-b^A_{\rm point}\partial_A$. The mixed derivatives are transformed back after solving for them. On the incoming boundary $R_{uA}=0$ evolves $\partial_v b^A$ along $u$. At fixed $u$, $R_{vA}=0$ determines $\partial_v^2 b^A$, then $R_{AB}=R_{Nv}=0$ determine the mixed derivatives of $h,F$.
+
+Three-node Lobatto quadrature over cell pairs with five fixed-point corrections advances the $v$ systems. Classical fourth-order Runge--Kutta advances $u$. The rays use half steps and Eq.~\eqref{eq:optical} uses four substeps per $v$ cell. First derivatives use five-point stencils including one-sided boundary formulas. At $N$ midpoint latitudes over $(0,\pi)$ use eighth-order differences and parity at the poles. For positive $v$ project the $u$ derivatives of the round-frame trace and lapse onto cosines through $3N/8$. The two trace-free components use $\sin^2\theta\cos(k\theta)$ through $k=3N/8-2$. The latter projection enforces the spin-two polar zero. Unprojected tests developed grid-scale polar instabilities. The projected scheme has no established continuum stability estimate.
+
+A second computation reconstructs the full metric and differences it with fourth-order centered stencils, including mixed second derivatives, without substituting evolution equations. In an orthonormal frame with timelike $n=(N+L)/\sqrt{2F}$ we measure $2G(n,n)$, the Euclidean norm of $G(n,e_i)$ for the spatial legs, $R(L,L)/F$, $R(N,N)/F$ and the Euclidean norm of all Ricci components. For the Kretschmann scalar $K=R_{abcd}R^{abcd}$ we contract with Lorentzian signs, so $K$ can be negative. The cut observables are
+\begin{equation}
+ R=\sqrt{|\mathcal S|/(4\pi)},\qquad
+ m_H=\frac{R}{2}\left(1+\frac{1}{8\pi}\int_{\mathcal S}
+ \frac{\theta_L\theta_N}{F}\,\dd S\right).
+ \label{eq:hawking}
+\end{equation}
+Here $\theta_L,\theta_N$ are the expansions along the indicated null normals. For $X^\mu=h^{AB}\Gamma^\mu_{AB}$ the normal contraction gives $\theta_L\theta_N/F=F X^u X^v$. We use midpoint quadrature in angle. The Hawking mass belongs to the entire cut, whereas $(\det h/\sin^2\theta)^{1/4}$ is a local coordinate-dependent diagnostic.
+
+\subsection{Three-grid comparisons}\label{sec:results}
+
+For each of $a/M=0.30,0.70,0.95$ take $N=16,32,64$ intervals in $u$. In the metric-tail family $(U,V_{\max})=(0.1,2.4)$ with $2N$ intervals in $v$ and $A=0,0.01,0.05,0.15,0.30,0.45$. In the shear-tail family $(U,V_{\max})=(0.025,7.2)$ with $6N$ intervals in $v$ and $A=0,0.15,0.45$. The second rectangle is shallower in $u$. The two series cannot be joined into one trajectory.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/refinement.pdf}
+\caption{\label{fig:grid}Refinement of the $2+1$ dimensional vacuum evolution. For each of the $27$ configurations the pair of symbols gives $p_{\min}=\min_j\log_2(E_{j,N}/E_{j,2N})$ over the five root-mean-square residuals. Every symbol lies above zero. The rows below each panel give the amplitude multiplied by $100$ and the dimensionless spin. These orders describe finite-grid changes on two prescribed rectangles.}
+\end{figure}
+
+For each residual $j$, $E_{j,N}$ is the unweighted root mean square (RMS) on $49N$ points at $u/U,v/V_{\max}\in\{1,\ldots,7\}/8$ and every polar midpoint. All five RMS values fall on both refinements for all $27$ configurations in the $81$ evolutions (Fig.~\ref{fig:grid}). The minimum orders in Table~\ref{tab:rms} describe the finer step. The largest fine-grid pointwise Ricci norm is about $0.234$. Large coarse errors at high spin and the spread of orders preclude a uniform asymptotic accuracy claim.
+
+\begin{table}[tb]
+\caption{\label{tab:rms}Largest RMS residual in each family at $N=64$ and smallest observed order from $N=32$ to $64$ across both families. The maxima can occur at different amplitudes and spins.}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Residual & Metric tail & Shear tail & Minimum order\\
+\midrule
+Hamiltonian & $0.00656$ & $0.0161$ & $2.43$\\
+Momentum & $0.000665$ & $0.00786$ & $2.89$\\
+Raychaudhuri along $L$ & $0.0000824$ & $0.00000394$ & $1.70$\\
+Raychaudhuri along $N$ & $0.000381$ & $0.0156$ & $3.78$\\
+Full Ricci & $0.00470$ & $0.0159$ & $2.48$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $A=0$ extrapolate $K$ to $v=0$ from grid indices $2$ through $6$ with weights $(15,-40,45,-24,5)$. Compare with $48\Re[(r+ia\cos\theta)^{-6}]$ on the traced rays at $u/U=2/8,4/8,7/8$ and every angular node. The maximum absolute error decreases on both refinements in all six controls and is below $0.00744$ on the finest grid. This checks an invariant on the initial sheet only.
+
+\begin{table}[tb]
+\caption{\label{tab:cuts}Shear-tail data at the last saved cut, $u=0.021875$, $v=6.3$, $N=64$. The two curvature columns refer to the same cut. A polar extrapolation from the two nearest half-angle nodes uses weights $(9,-1)/8$.}
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$a/M$ & $A$ & $R$ & $m_H$ & $K$ at pole & $K$ at equator\\
+\midrule
+$0.30$ & $0$ & $1.8710$ & $0.9864$ & $0.630$ & $1.215$\\
+$0.30$ & $0.45$ & $1.8788$ & $0.9684$ & $0.520$ & $1.190$\\
+$0.70$ & $0$ & $1.7689$ & $0.9162$ & $-1.161$ & $2.682$\\
+$0.70$ & $0.45$ & $1.7695$ & $0.9014$ & $-1.315$ & $2.486$\\
+$0.95$ & $0$ & $1.5735$ & $0.7984$ & $-2.302$ & $13.024$\\
+$0.95$ & $0.45$ & $1.5639$ & $0.7935$ & $-2.349$ & $10.690$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There is substantial angular variation even in the Kerr controls (Table~\ref{tab:cuts}). At the highest spin the strong pulse lowers the sampled equatorial $K$. Across all saved cuts the largest absolute medium-to-fine changes in $R,m_H,K_{\rm pole},K_{\rm equator}$ are about $0.000309$, $0.000200$, $1.131$ and $0.196$, respectively. The polar spread warrants particular caution. These are resolution diagnostics without rigorous error bars.
+
+The smallest sampled fine-grid local area scale is about $1.353$. Saved fine-grid cut masses range from about $0.50702$ to $0.98833$. The evolution reaches $v=7.2M$ at most on the prescribed outgoing sheet. The separate optical integration starts at $v=96M$ to supply boundary data. There is no sequence approaching a Cauchy horizon or zero area. These runs give no evidence for a divergent late-time mass law.
+
+\section{Conditional late-time implications}\label{sec:mass}
+
+A nonzero analytic transmission and its reciprocal act by bounded multiplication on a sufficiently small localized frequency interval in each integer Sobolev order. This follows by the product rule. A lower bound on the incident data and control of the other incoming component are still needed. The same issue arises for the geometry. A prescribed shear on one boundary cannot determine a late-time shear coefficient on another.
+
+\begin{proposition}[Conditional optical law]\label{prop:mass}
+Suppose a smooth vacuum outgoing sheet with regular compact cuts persists to all finite $v$ in the gauge of Sec.~\ref{sec:vac}. Assume in fixed smooth angular labels, uniformly on the cuts as $v\to\infty$,
+\begin{equation}
+ e^{\kappa v}F\to F_0>0,\quad
+ \partial_v\log F\to-\kappa,\quad
+ \theta_L\to0,\quad \theta_N\to-b_0,\quad
+ v^{2p}|\widehat\chi_L|^2\to c_0 ,
+ \label{eq:assume}
+\end{equation}
+where $\kappa>0$, $p>1/2$, and $\widehat\chi_L$ is the trace-free null second fundamental form. Let the limits be continuous with $b_0,c_0\ge0$ and $b_0c_0>0$ on an open patch. Then the limiting area density is positive and
+\begin{equation}
+ \lim_{v\to\infty} e^{-\kappa v}v^{2p}m_H
+ =\frac{R_\infty}{16\pi\kappa}
+   \int_{\mathcal S_\infty}\frac{b_0c_0}{F_0}\,\dd S_\infty>0 .
+ \label{eq:mass}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The vacuum Raychaudhuri equation in these labels reads
+\begin{equation}
+ \partial_v\theta_L+\alpha\theta_L=-|\widehat\chi_L|^2,\qquad
+ \alpha=-\partial_v\log F+\theta_L/2 .
+\end{equation}
+Eventually $\alpha\ge\kappa/2$ uniformly. In variation of constants the initial term and the integral through $v/2$ are exponentially suppressed after multiplication by $v^{2p}$. On the rest set the lag to $s$. For $s\le v/2$ the power ratio is bounded by $2^{2p}$, and the integrating factor is at most $e^{-\kappa s/2}$. The rescaled integrand tends uniformly in angle at each fixed lag to $e^{-\kappa s}c_0$. Dominated convergence gives $v^{2p}\theta_L\to-c_0/\kappa$. Since $2p>1$, the equation $\partial_v\log\sqrt{\det h}=\theta_L$ yields a positive finite limiting density in regular angular charts. Compactness bounds $1/F_0$. Rescaling Eq.~\eqref{eq:hawking} removes the bare radius term and gives Eq.~\eqref{eq:mass}. The integrand is positive on a patch of positive measure.
+\end{proof}
+
+If these hypotheses hold uniformly on an interval of sheets and the angular metric stays bounded and uniformly nondegenerate, the trace identity $2\theta_L=h^{AB}\partial_v h_{AB}$ implies a lower bound of order $v^{-4p}$ on the sum of squared angular metric derivatives on a smaller patch. Setting $V=-e^{-\kappa v}$ gives there
+\begin{equation}
+ \int \sum_{A,B}|\partial_V h_{AB}|^2\,\dd V\,\dd u\,\dd^2\theta
+ \ \gtrsim\ \frac{1}{\kappa}\int^\infty e^{\kappa v}v^{-4p}\,\dd v=\infty .
+\end{equation}
+This coordinate calculation presupposes control of the shift and a continuous nondegenerate chart before it can obstruct metric $H^1_{\rm loc}$ extension in that chart. It gives no obstruction under arbitrary changes of extension.
+
+\subsection{Comparison with interior instability results}
+
+Ma and Zhang~\cite{MaExterior,MaScalar} treat exterior Teukolsky decay and scalar interior asymptotics, respectively. Their scalar interior conclusion does not transfer directly to a vacuum metric. Gurriaran~\cite{GurPlus,GurMinus} distinguishes oscillatory growth of the spin $+2$ field from the higher-order asymptotics of the regular spin $-2$ field. The latter coefficient alone cannot establish divergence of a nonlinear curvature invariant.
+
+Dafermos and Luk~\cite{DafermosLuk} establish continuous stability of a portion of the Kerr Cauchy horizon under suitable interior hypotheses. Gurriaran~\cite{GurNonlinear}, Theorem~1.5.1 and Remark~1.5.3, uses a precise interior Price-law ansatz with a nonzero nonaxisymmetric contribution for blow-up. Axial symmetry removes this contribution from our experiment. Luk and Sbierski~\cite{LukSbierski}, Theorem~1.2 and Sec.~4.1, assume characteristic closeness and decay, a weighted averaged quadrupolar lower bound on dynamical spin $+2$ radiation and additional faster upper estimates. Their weak null boundary admits continuous extension and has a Lipschitz obstruction. This excludes $C^2$ in the same class but does not itself exclude $H^1_{\rm loc}$.
+
+Cameron and Sbierski, Theorem 1.1 and \S3.3 assume spherical symmetry, positive continuous limiting radius and lapse, and transverse area-radius derivative blow-up in the sense of (1). For \(s>1\) their obstruction concerns strongly spherically symmetric \(C^0\cap W^{1,s}_{\rm loc}\) extensions with the specified endpoint and local \(C^0\) equivalence of the quotient embedding. The equivalence condition matters in general. Their applications in \S4 use additional rigidity. This result gives no unrestricted vacuum Kerr obstruction.~\cite{CameronSbierski}
+
+\section{Conclusions}
+
+The static connection and the low-frequency connection answer different questions. In Eq.~\eqref{eq:variation} a first-order reflected amplitude multiplies a simple pole. Their product accounts for the difference between the static parity coefficient and the continued transmission. At inner synchronization a conserved current rules out a vanishing smaller power, while the two endpoint calculations give quantitative control for every strictly rotating subextremal spin.
+
+The finite vacuum domains test refinement and cut geometry. Establishing Eq.~\eqref{eq:assume} would require transporting the shear, controlling the transverse expansion and proving the lapse estimates in a common foliation. Nonlinear mass inflation, Cauchy-horizon inextendibility for these data and a transition to a Kasner regime remain open here. A Kasner test would first require identifying a spacelike boundary geometrically and measuring scaling in proper time.
+
+\subsection{Reproducibility}
+
+The accompanying code contains the symbolic identities, interval calculations, evolution equations and saved data. Independent metric differences supply the residuals. The offline checks reconstruct the refinement table from $1701$ cuts and the residual records, test the two spin connections and compare the stored interval estimates with a second majorant. Replaying the compiled calculations and regenerating the Ricci expressions are separate operations. The analytic passage to the limit in Proposition~\ref{prop:mass} uses uniform hypotheses that no finite-grid calculation verifies.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\begin{thebibliography}{10}
+\bibitem{Sbierski} J. Sbierski, Instability of the Kerr Cauchy horizon under linearised gravitational perturbations, \arx{2201.12295}.
+\bibitem{CostaCasals} R. Teixeira da Costa and M. Casals, The Teukolsky--Starobinsky constants: facts and fictions, \arx{2102.06734}.
+\bibitem{MaExterior} S. Ma and L. Zhang, Sharp decay for Teukolsky equation in Kerr spacetimes, \arx{2111.04489}.
+\bibitem{MaScalar} S. Ma and L. Zhang, Precise late-time asymptotics of scalar field in the interior of a subextreme Kerr black hole and its application in Strong Cosmic Censorship conjecture, \arx{2208.08702}.
+\bibitem{GurPlus} S. Gurriaran, Precise asymptotics of the spin $+2$ Teukolsky field in the Kerr black hole interior, \arx{2409.02670}.
+\bibitem{GurMinus} S. Gurriaran, Generic linearized curvature singularity at the perturbed Kerr Cauchy horizon, \arx{2503.24114}.
+\bibitem{DafermosLuk} M. Dafermos and J. Luk, The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon, \arx{1710.01722}.
+\bibitem{GurNonlinear} S. Gurriaran, Non-linear instability of the Kerr Cauchy horizon near $i_+$, \arx{2603.17911}.
+\bibitem{LukSbierski} J. Luk and J. Sbierski, The formation of a weak null singularity in the interior of generic rotating black holes, \arx{2604.04877}.
+\bibitem{CameronSbierski} P. Cameron and J. Sbierski, Spherically symmetric inextendibility of weak null singularities with Christoffel symbols in $L^s_{\rm loc}$, \arx{2609.05167}.
+\end{thebibliography}
+\end{document}

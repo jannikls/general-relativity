@@ -1,0 +1,18 @@
+\input{style}
+\foreach \offset/\freq/\expo/\tone/\label in {0/7/3/sea/a,219/9/7/rust/b}{
+\begin{scope}[shift={(\offset,0)}]
+\node[anchor=west] at (9,158) {\textbf{(\label)}\quad $10^{\expo}\,E_{[\freq]}$};
+\foreach \j in {0,2,4,6}{
+\draw[ruleline] (24,{34+18*\j}) -- (201,{34+18*\j});
+\node[anchor=east] at (19,{34+18*\j}) {$\j$};}
+\draw[axis] (24,146) -- (24,34) -- (201,34);
+\foreach \j/\k in {0/0,1/{1/64},2/{1/32},4/{1/16}}{
+\draw[axis] ({24+43*\j},34) -- ++(0,-3);
+\node at ({24+43*\j},22) {$\k$};}
+\node at (110,7) {Slow time $\tau$};
+\end{scope}}
+\input{samples}
+\node[sea] at (101,113) {Quadratic onset};
+\node[rust] at (315,113) {Quartic onset};
+\end{tikzpicture}
+\end{document}

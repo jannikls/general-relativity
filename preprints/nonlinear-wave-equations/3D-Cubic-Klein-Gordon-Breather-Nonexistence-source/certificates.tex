@@ -1,0 +1,44 @@
+\section{Finite inequalities and reproducibility}\label{app:cert}
+
+The arithmetic has three parts. The first encloses families of trajectories for Eq.~\eqref{eq:shots}. The second computes the regular integral in Appendix~\ref{app:stokes}. The last checks the inequalities that turn these enclosures into a uniform contradiction. We describe the interfaces so that each part can be repeated independently.
+
+\subsection{Propagation and coverage}
+
+A strict inequality is accepted only when the two balls are strictly separated at the stated precision. A real ball consists of a midpoint and an outward error radius. A complex enclosure uses one ball for each real component. We evaluate a lower bound with the lower endpoint and an upper bound with the upper endpoint. A decimal pair $[l,h]$ with exponent $-p$ represents the entire interval $[l,h]10^{-p}$. The one-unit enclosures in Tables~\ref{tab:profiles} and \ref{tab:inner} use this convention. The seed decimals in Sec.~\ref{sec:shots} specify inputs, independently of the shorter enclosures for the resulting profiles.
+
+Six real trajectories propagate two endpoint shots and one full bracket per branch. Two imaginary trajectories enter the invariant region in Sec.~\ref{sec:strips}, and two variation calculations supply Eq.~\eqref{eq:variationshots}. For the exclusions and the strip we distribute the ordered initial intervals and columns by their index modulo $48$. Within each group the order is increasing. For the shooting calculation each interval has a binary tree, traversed left child first. Dropping the leading digit $1$ in a leaf address leaves $h$ digits with binary value $l$, representing the relative interval $[l2^{-h},(l+1)2^{-h}]$ in the ideal subdivision. We check that successive intervals meet and exhaust each tree from zero to one. The point shared at a numerical split is the very same dyadic midpoint in both children. This last fact ensures actual coverage independently of any rounding in the ideal address check.
+
+The $2128$ terminal records give the initial index, address, endpoints, test radius and upper bound for $4E$. Their latest test radius is below $22.802$ and every upper bound is below $-10^{-18}$. The $1730$ strip records give branch, index, center, spacing, step count, final height, maximum radius ratio and bounds on $Q,Q'$. For each of the $865$ centers per branch the checker reconstructs the rational coordinates and compares the height with $0.602183612$ or $0.182807886$, subtracting $1/65536$ on the shortened columns. It checks all three majorants. The propagation algorithm separately verifies the lower left box using the initial disk.
+
+\subsection{Constants and powers of the detuning}
+
+The triangle calculation gives $\mathcal N$, $\mathcal N/(2k)$, $K_3$ and $\nu$ before the radial heights enter. Figure~\ref{fig:jump} shows how the compression affects the enclosure. The serial calculation reads the trajectory summaries and these four intervals, checks normalization, and uses $512$-bit ball arithmetic for the remaining bounds.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/jump.pdf}
+\caption{\label{fig:jump}(a) Width of the enclosure for $K_3$ as the Chebyshev degree increases from $5$ to $90$ at fixed Taylor order $260$. The points use the interval before rounding for Table~\ref{tab:inner}. (b) Write $L_j$ for the right side of Eq.~\eqref{eq:p1}. The ordinate is $-\sqrt8 P_j(\varepsilon_0/\varepsilon)$, plotted against $\varepsilon_0/\varepsilon$. This logarithmic scale displays the two slopes without evaluating the exponentially small defect.}
+\end{figure}
+
+\begin{table}[tb]
+\caption{\label{tab:costs}Outward decimal bounds. The last line includes the optional change of subtraction. The first six lines are upper bounds.}
+\centering
+\begin{tabular}{lll}
+\toprule
+Estimate & Location & Bound\\
+\midrule
+Axis derivative error times distance & Sec.~\ref{sec:strips} & $<68.651$\\
+Residual divided by distance on the arc & Sec.~\ref{sec:strips} & $<44.306$\\
+Euler propagation factor & Sec.~\ref{sec:rays} & $<5.650$\\
+Coefficient of the finite inner error & Sec.~\ref{sec:inner} & $<0.010801$\\
+Limiting jump contraction $q_J$ & Sec.~\ref{sec:transport} & $<3.395\cdot10^{-7}$\\
+Boundary operator $q_b$ & Eq.~\eqref{eq:p16} & $<5.786\cdot10^{-7}$\\
+Lower multiplier on $\pi P K_3$ & Sec.~\ref{sec:return} & $>0.975$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The large exponent in $D$ is an exact integer. The computations use factored powers of $\varepsilon$ and $T$ throughout. For instance, dividing the inner estimate by $1/\sqrt T$ leaves free terms $40D^5+10^7 T^{-3/2}$. These are largest at the smallest allowed $T$. Likewise $D^4/T^2$, $\varepsilon T$ and $1/\sqrt T$ increase with $\varepsilon$. The error bounds in Eqs.~\eqref{eq:p16} and \eqref{eq:p17} involve only nonnegative powers after estimation. We may therefore check the classification at $m\varepsilon=F^{-100}$ as an upper bound, and the obstruction at $\varepsilon=\varepsilon_0$. Table~\ref{tab:costs} summarizes the margins. No subtraction of a rounded $\omega$ from unity occurs.
+
+\subsection{Arithmetic checks}
+
+The accompanying C++ programs use FLINT with Arb. The recorded calculations compare the output streams of two compilers using the same arithmetic library. A separate rational check reconstructs the streams from the tabulated records, verifies their digests and repeats the partition tests. Tightening in turn the arc, axis, Euler and return thresholds to $44.30509$, $68.65006$, $5.64916$ and $5.7857\cdot10^{-7}$ must cause a failure at the corresponding comparison. These tests exercise the finite inequalities. The analytical reduction to them remains a mathematical argument subject to review.

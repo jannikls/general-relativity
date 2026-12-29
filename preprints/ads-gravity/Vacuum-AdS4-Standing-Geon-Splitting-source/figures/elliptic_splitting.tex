@@ -1,0 +1,32 @@
+\input{style}
+\node[anchor=west] at (8,158) {\textbf{(a)}\quad Scaled displacement $q$};
+\node[anchor=west] at (282,158) {\textbf{(b)}\quad Orbit in $(q,Y)$};
+\foreach \val in {-1,0,1}{
+\draw[ruleline] (24,{81+40*\val}) -- (256,{81+40*\val});
+\node[anchor=east] at (19,{81+40*\val}) {$\val$};}
+\draw[axis] (24,142) -- (24,34);
+\draw[axis] (24,81) -- (256,81);
+\foreach \j/\v in {1/{\pi/2},2/\pi,3/{3\pi/2},4/{2\pi}}{
+\draw[axis] ({24+57*\j},81) -- ++(0,-3);
+\node at ({24+57*\j},22) {$\v$};}
+\node at (137,7) {Phase $\sigma$};
+\draw[rust,line width=1.15pt,dashed] (24,81) -- (78.43,141);
+\node[rust,anchor=west] at (82,139) {Cubic drift};
+\draw[sea,line width=1.2pt] plot[domain=0:360,samples=121] ({24+0.63333333*\x},{81+40*sin(\x)});
+\fill[sea] (81,121) circle[radius=2.3pt];
+\fill[sea] (195,41) circle[radius=2.3pt];
+\node[sea] at (186,107) {Resolved pair};
+\draw[axis,->] (281,81) -- (423,81) node[right=1.5pt] {$q$};
+\draw[axis,->] (352,20) -- (352,144) node[right=1.5pt] {$Y$};
+\draw[sea,line width=1.2pt] (352,81) circle[radius=53pt];
+\foreach \a in {45,225}{
+\begin{scope}[shift={(352,81)},rotate=\a]
+\fill[sea] (53,-5) -- (49,4) -- (57,4) -- cycle;
+\end{scope}}
+\fill[sea] (352,134) circle[radius=2.3pt];
+\node[anchor=east] at (341,141) {Start};
+\fill[sea] (405,81) circle[radius=2.3pt];
+\node at (416,65) {$1$};
+\node at (352,7) {$q^2+Y^2=1$};
+\end{tikzpicture}
+\end{document}
