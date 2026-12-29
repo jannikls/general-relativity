@@ -1,0 +1,95 @@
+personal jannik-21093 1.5.3
+app ap-W78MEOV00sbfKRmjyMbWSq
+BEGIN release
+input 8e53fc656172bf3535506f7a259174d88e41eebf72f5c96312b6a0d15baf870d aretakis_r2_cert.cpp
+input 9dc4bc8a19bc90180c8730ea70f31f1462751b1569ab051ff4f9852b7c396815 aretakis_r2_raw.py
+input baaaf4e3298903b0803094f96ef83bb60553b57576512783834467e729d04478 diagnostics.py
+input 6f109ef39227f999b61a68b7ea70045bf98d3314c146e6fa5b112ccfaf3683c8 include/grproof/arb_core.hpp
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+release x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26YBVMTVGE0NZAA8R8QKR
+sympy 1.14.0 flint 0.9.0
+g++ -std=c++20 -pthread -Iinclude -O2  aretakis_r2_cert.cpp -o fixed -lflint -lmpfr -lgmp
+g++ -std=c++20 -pthread -Iinclude -O2 -DSEARCH aretakis_r2_cert.cpp -o search -lflint -lmpfr -lgmp
+output 69a4e51f9559bd604e14bf1fa490c6b080193e034d02d2c23dceae6d71ac5e63 witness.txt
+output 9f123772f3d4cb13675014c2df638f9772f8873e3abf9a196083904c1255d060 cert.txt
+output b08581bfc7f368a5de6ec2c0e3d5da5c2139f5f5df8b74f2090471399b7c13f8 symbolic.log
+output 8673e8daa3c7f62e51c9268fdc8e71fe0dd0588e1ddb209ca794874762356aea connection.py
+output e5814c59897f9b50b7843fbc12796fb1b62686131c25f529a25536d90400703b catalog.csv
+PASS release
+BEGIN sanitize
+input 8e53fc656172bf3535506f7a259174d88e41eebf72f5c96312b6a0d15baf870d aretakis_r2_cert.cpp
+input 9dc4bc8a19bc90180c8730ea70f31f1462751b1569ab051ff4f9852b7c396815 aretakis_r2_raw.py
+input baaaf4e3298903b0803094f96ef83bb60553b57576512783834467e729d04478 diagnostics.py
+input 6f109ef39227f999b61a68b7ea70045bf98d3314c146e6fa5b112ccfaf3683c8 include/grproof/arb_core.hpp
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+sanitize x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26ZAGYE5TVJTWAVDN4XXR
+sympy 1.14.0 flint 0.9.0
+g++ -std=c++20 -pthread -Iinclude -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -ftrapv -no-pie  aretakis_r2_cert.cpp -o fixed -lflint -lmpfr -lgmp
+g++ -std=c++20 -pthread -Iinclude -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -ftrapv -no-pie -DSEARCH aretakis_r2_cert.cpp -o search -lflint -lmpfr -lgmp
+stock Python LD_PRELOAD /usr/lib/gcc/x86_64-linux-gnu/13/libasan.so:/usr/lib/gcc/x86_64-linux-gnu/13/libubsan.so PYTHONMALLOC=malloc detect_leaks=0:halt_on_error=1
+output 69a4e51f9559bd604e14bf1fa490c6b080193e034d02d2c23dceae6d71ac5e63 witness.txt
+output 9f123772f3d4cb13675014c2df638f9772f8873e3abf9a196083904c1255d060 cert.txt
+output b08581bfc7f368a5de6ec2c0e3d5da5c2139f5f5df8b74f2090471399b7c13f8 symbolic.log
+output 8673e8daa3c7f62e51c9268fdc8e71fe0dd0588e1ddb209ca794874762356aea connection.py
+output e5814c59897f9b50b7843fbc12796fb1b62686131c25f529a25536d90400703b catalog.csv
+PASS sanitize
+BEGIN mutations
+input 8e53fc656172bf3535506f7a259174d88e41eebf72f5c96312b6a0d15baf870d aretakis_r2_cert.cpp
+input 9dc4bc8a19bc90180c8730ea70f31f1462751b1569ab051ff4f9852b7c396815 aretakis_r2_raw.py
+input baaaf4e3298903b0803094f96ef83bb60553b57576512783834467e729d04478 diagnostics.py
+input 6f109ef39227f999b61a68b7ea70045bf98d3314c146e6fa5b112ccfaf3683c8 include/grproof/arb_core.hpp
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+input 69a4e51f9559bd604e14bf1fa490c6b080193e034d02d2c23dceae6d71ac5e63 witness.txt
+mutations x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26Z8F0F6NET4TZYXFQKAR
+sympy 1.14.0 flint 0.9.0
+g++ -std=c++20 -pthread -Iinclude -O2  aretakis_r2_cert.cpp -o fixed -lflint -lmpfr -lgmp
+aretakis_r2_cert.cpp penalize?sq(norm)/gap => penalize?gap
+g++ -std=c++20 -pthread -Iinclude -O2  schur.cpp -o bad -lflint -lmpfr -lgmp
+REJECT ./bad left inertia 1 left inertia
+REJECT ./fixed right inertia 1 right inertia
+aretakis_r2_raw.py w-2*y**2/(3*K) => w-y**2/(3*K)
+REJECT python3 -B balance.py ArithmeticError 1 ArithmeticError: rho*(3*K*rho + 2*Y)
+flipped B 2 2 2 sign
+REJECT python3 -B diagnostics.py ArithmeticError: ratio 1 ArithmeticError: ratio
+PASS mutations
+BEGIN independent
+input 9f123772f3d4cb13675014c2df638f9772f8873e3abf9a196083904c1255d060 cert.txt
+input b817fda16629624d1856d74538df33fa69978cd0d7d16a69545fd432d19e24a6 independent.py
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+input 69a4e51f9559bd604e14bf1fa490c6b080193e034d02d2c23dceae6d71ac5e63 witness.txt
+independent x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26ZA0Y7TSGJWH1S9QK6YR
+power series N 108 Gauss nodes 120 decimal precision 160
+25 eigenvalues max witness deviation 4.872885825e-81
+smallest modulus (2, 2, 2) 0.03042406150147714824704146669349809717600571131438436444
+B 315 numbers, maximum error in units of last place 0.49700818755202
+D 50 numbers, maximum error in units of last place 0.49887959010967
+W 810 numbers, maximum error in units of last place 0.48656475823173
+PASS independent 25 roots 90 W 105 B 25 D
+PASS independent
+BEGIN grid0
+input 8673e8daa3c7f62e51c9268fdc8e71fe0dd0588e1ddb209ca794874762356aea connection.py
+input 4d97ad263ead0e3acd77bcda2235ce03e7b46034168a2c7ff4bf14f8506752af evolution.py
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+grid0 x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26ZXSW8DVKFMPAC72NHVR
+numpy 2.5.5 scipy 1.18.1
+output c1d37593e665334bd8f6e23704ce308cca7b04cd2b269f771e6f8ea4cb99b1a3 grid0.csv
+compensated (0.0008122334088288699+0.0010691039621954302j) relative change 0.0 balance 3.859565353219222e-12
+PASS grid0
+BEGIN grid1
+input 8673e8daa3c7f62e51c9268fdc8e71fe0dd0588e1ddb209ca794874762356aea connection.py
+input 4d97ad263ead0e3acd77bcda2235ce03e7b46034168a2c7ff4bf14f8506752af evolution.py
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+grid1 x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26Z8F0F6NET4TZYXFQKAR
+numpy 2.5.5 scipy 1.18.1
+output 9b96d424d51d479bb13f3b6c702a4738476efb48356bc9bd463aa8c78cc313fc grid1.csv
+compensated (0.0008129918995802899+0.00106942323813767j) relative change 0.0 balance 1.268971884560986e-11
+PASS grid1
+BEGIN grid2
+input 8673e8daa3c7f62e51c9268fdc8e71fe0dd0588e1ddb209ca794874762356aea connection.py
+input 4d97ad263ead0e3acd77bcda2235ce03e7b46034168a2c7ff4bf14f8506752af evolution.py
+input 433accd752c3337857b1bcbe83c73ef909540d853dcde3bd348ef8c38c7e1228 remote_job.py
+grid2 x86_64 3.12.1 13.3.0 libflint-dev	3.0.1-3.1build1 ta-01MAY26ZA0Y7TSGJWH1S9QK6YR
+numpy 2.5.5 scipy 1.18.1
+output f32448cf9533fbef36ca2eed48ef88ab41f0b44178fde3919ecaea92dd481331 grid2.csv
+compensated (0.0008130122053603799+0.0010693352842948702j) relative change 0.000238811620997555 balance 2.424044289233068e-11
+PASS grid2
