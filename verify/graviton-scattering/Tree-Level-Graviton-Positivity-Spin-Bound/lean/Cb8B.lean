@@ -1,0 +1,71 @@
+import Waves
+open Cert
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+namespace Cb8B
+def P0 : M :=
+  [
+    [0, 1399595294375342663639040000000000000000000, -164990899712092816514548176416784336384000, 10455607437618501268438687541948621721600, -251857954282514200738412958378410688000, 3152975603811021095950583973154202112, -9010851268933208622304380845812096, 51793374871000000000000000000000],
+    [1107079877850896046938480640000000000000000000, -259695676146834093193898829680018545468416000, 24540642388601060487616083609788322574540800, -784164003694054471710096120138600081561600, 12189862352587987020283982677560294708480, -41314436976120222757351213403135214848, 267850261159380244800000000000000000, 37751868596680000000000000000000],
+    [-102185463827687564980120267581971210896066560000, 19198941566161835034523617042064900342490726400, -915521715826562774213249778109259700108134400, 18847040454353907297352831388182947768185856, -78832277771247198207911812613357211744768, 591334849092020026552052373737295033344, 194796793516819843822304380845812096],
+    [5006373342605112598452216486744172512123053260800, -475036644095884541090478284369331413130139852800, 14566741359367641960810131273836161110417660928, -80123640375296165998052806532025223073635328, 722104783075204485238948431286745904431360, 430773745628406353349348255692685979392],
+    [-92426402966714572196457066460607375527326678220800, 5628014637652975115536946951240223164308296314880, -45747910011280562962565161144188811007512379392, 526465934676082892298912720811822581290499072, 529276519594799350929577811607429423292928],
+    [869581374940951321899789064971405228678003656294400, -13911860884992480350983407295302800529309592043520, 229003135893737393658077390604305135894993959936, 390254019875512925311958831764616345474790400],
+    [-1760203302355486144236633922863733849743897553305600, 54981030234991107137052826937947040201216547164160, 172698779498176394563236056308723402163970736128],
+    [5614379088315765451473867981324620665620831060787200, 42475112094237863430263248445232483695117866106880],
+    [4479537536283112983761810487157313129671162527744000]
+  ]
+def priced := price 1013010639602696185651200000000000000000000 P0
+theorem edge : four P0 (spin 28) 1013010639602696185651200000000000000000000 = true := by decide +kernel
+theorem c5 : batch priced (spin 28) 5 1 4 = true := by decide +kernel
+theorem c9 : batch priced (spin 28) 9 1 4 = true := by decide +kernel
+theorem c13 : batch priced (spin 28) 13 1 4 = true := by decide +kernel
+theorem c17 : batch priced (spin 28) 17 1 4 = true := by decide +kernel
+theorem c21 : batch priced (spin 28) 21 1 4 = true := by decide +kernel
+theorem c25 : batch priced (spin 28) 25 1 3 = true := by decide +kernel
+theorem small (j : ℕ) (hl : 5 ≤ j) (hj : j < 28) : At priced (spin 28) j := by
+  by_cases hk5 : j < 9
+  · have eq : j = 5+1*((j-5)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c5 _ (by omega)
+  by_cases hk9 : j < 13
+  · have eq : j = 9+1*((j-9)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c9 _ (by omega)
+  by_cases hk13 : j < 17
+  · have eq : j = 13+1*((j-13)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c13 _ (by omega)
+  by_cases hk17 : j < 21
+  · have eq : j = 17+1*((j-17)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c17 _ (by omega)
+  by_cases hk21 : j < 25
+  · have eq : j = 21+1*((j-21)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c21 _ (by omega)
+  by_cases hk25 : j < 28
+  · have eq : j = 25+1*((j-25)/1) := by omega
+    rw [eq]
+    exact atBatch _ _ _ _ _ c25 _ (by omega)
+  omega
+def pricedL := child priced false
+def pricedLL := child pricedL false
+def pricedLLL := child pricedLL false
+def pricedLLLL := child pricedLLL false
+theorem goodpricedLLLL : OK pricedLLLL := leaf _ (by decide +kernel)
+def pricedLLLR := child pricedLLL true
+theorem goodpricedLLLR : OK pricedLLLR := leaf _ (by decide +kernel)
+theorem goodpricedLLL : OK pricedLLL := Cert.split _ goodpricedLLLL goodpricedLLLR
+def pricedLLR := child pricedLL true
+theorem goodpricedLLR : OK pricedLLR := leaf _ (by decide +kernel)
+theorem goodpricedLL : OK pricedLL := Cert.split _ goodpricedLLL goodpricedLLR
+def pricedLR := child pricedL true
+theorem goodpricedLR : OK pricedLR := leaf _ (by decide +kernel)
+theorem goodpricedL : OK pricedL := Cert.split _ goodpricedLL goodpricedLR
+def pricedR := child priced true
+theorem goodpricedR : OK pricedR := leaf _ (by decide +kernel)
+theorem goodpriced : OK priced := Cert.split _ goodpricedL goodpricedR
+end Cb8B
+#print axioms Cb8B.goodpriced
+#print axioms Cb8B.small

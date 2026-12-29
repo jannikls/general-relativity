@@ -1,0 +1,90 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Spin-two mode stability and the metric kernel for all subextremal Kerr--de Sitter black holes}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ii}{\mathrm i}
+\theoremstyle{plain}
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+% Specify the effective APS initials and junior-suffix flags explicitly.
+\makeatletter
+\def\@bibdataout@aps{\immediate\write\@bibdataout{%
+  @CONTROL{apsrev42Control,author="48",editor="1",pages="1",title="0",year="1"}}%
+  \if@filesw\immediate\write\@auxout{\string\citation{apsrev42Control}}\fi}
+\makeatother
+\begin{document}
+\title{Spin-two mode stability and the metric kernel\texorpdfstring{\\}{ }for all subextremal Kerr--de Sitter black holes}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 29, 2026}
+\begin{abstract}
+We give an independent, partly machine-checked proof of mode stability for both gravitational Teukolsky equations on every four-dimensional subextremal Kerr--de Sitter exterior. The result includes zero frequency, polynomial time factors and the range $a/M>1$. Padhi previously stated the full theorem and introduced the dual potential and bent phase used here. We preserve simultaneous solvability at the two horizons by a tridiagonal determinant, even when a Frobenius row vanishes. A weight with rational logarithmic derivative and five integer polynomial expansions give the real-frequency signs. Deforming both separated equations at fixed geometry then excludes growth, including at angular collisions. Lean verifies the real-window obstruction for matched traces and additional algebraic steps. Separately, we study the kernel of the extreme curvature map using the linearized type D equations over dual numbers. We specify the geometric inputs to the metric classification and state the nonlinear consequence conditionally on that classification and the analytic theorem of Hintz, Petersen and Vasy.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Mode stability and the Kerr--de Sitter metric kernel}{\small\itshape Mode stability and the Kerr--de Sitter metric kernel}
+
+\section{The two future horizons}\label{sec:intro}
+
+A real mode can carry energy out of one horizon and draw it from the other. The angular velocities of the horizons differ, so a flux computation alone leaves an interval of frequencies. Inside this interval a second obstruction appears. Even after the radial equation has been made real, the potential used to test the outgoing solution can be negative at one end. The proof below compares the two outgoing solutions at the unique zero of an affine momentum. A change of phase near the difficult end makes its boundary term strictly positive.
+
+\begin{mainresult}[Spin-two mode stability]\label{th:mode}
+Fix $M>0$, $\Lambda>0$ and a four-dimensional Kerr--de Sitter exterior with four distinct real radial roots
+$r_n<0\le r_-<r_+<r_c$. For either $s=+2$ or $s=-2$, every solution of the homogeneous Teukolsky equation of the form
+\[
+ e^{-\ii\omega t_*}\sum_{j=0}^{J}t_*^j F_j,\qquad
+ \operatorname{Im}\omega\ge0,
+\]
+with stationary smooth spin components in regular frames at the axes and across both future horizons, vanishes on the exterior and its small product collars. Here $t_*$ agrees with $t$ up to a radial correction. We spell out the positive constant rescaling in Sec.~\ref{sec:metric}. The same conclusion holds after a real constant change of angular frame.
+\end{mainresult}
+
+The spin fields are those of Teukolsky~\cite{Teukolsky}, with the cosmological and frame conventions fixed below. The proof concerns individual modes and requires no expansion of an evolution in resonant states. The sizes of all spectral contours may depend on the background. Repeated roots and zero cosmological constant are excluded.
+
+\subsection{Priority and scope}
+Padhi's preprint of 11 November 2026~\cite{Padhi} already states the full curvature, rotating metric and nonlinear conclusions. His public repository~\cite{PadhiCode} includes the proof scripts and a later manuscript. We use his form of the dual potential, the threshold at the interior zero and the bent phase. Our proof is independent in the sense that it requires none of his computer certificates or theorems as input. The comparison in Appendix~\ref{app:comparison} identifies two local corrections to the printed calculations and quantifies the difference in angular estimates. We make no priority claim for the theorem.
+
+The spectral permutations of Casals and Teixeira da Costa~\cite{CT} give a partial exclusion for positive cosmological constant. Hollands, Ishibashi and Zahn~\cite{HIZ} relate this symmetry to Painlev\'e VI. Hintz~\cite{Hintz} proved the full-range Klein--Gordon result, introducing the two currents and the comparison at their common endpoint. We use his current identity. Giorgi and Grassi~\cite{GG} develop a Seiberg--Witten approach for scalar fields, including five-dimensional de Sitter--Myers--Perry black holes. Perreault~\cite{Perreault} treats fourteen gravitational branches in small parameter boxes about $(a/M,\Lambda M^2)=(1/2,3/50)$ by certified winding. The problem here ranges over all angular levels, and includes the stationary sector.
+
+\subsection{How the argument is organized}
+Lemmas~\ref{lem:separation} and~\ref{lem:exchange} identify the radial boundary problem and change it to a real equation at real frequency. Lemmas~\ref{lem:matched} and~\ref{lem:closure} supply the traces and angular form values used by the sign theorem. Section~\ref{sec:currents} proves that theorem, including the case of zero potential at the right endpoint. Lemmas~\ref{lem:escape}--\ref{lem:complete} complete the complex-frequency argument. The only parameter varied in the degree computation is a coupling in the two pencils. In particular the positions of all radial singularities stay fixed.
+
+A perturbation with both extreme Weyl variations zero can still change the black hole. Section~\ref{sec:metric} therefore begins a separate geometric argument for the ungauged Einstein equation. The stationary calculation uses the Pleba\'nski--Demia\'nski family~\cite{PD} to first order. Its algebraic checks, and the precise reach of the proof assistant, are described separately from the smooth classification. The nonlinear implication in Sec.~\ref{sec:hpv} is conditional. It uses the metric result and the external analysis in Hintz--Petersen--Vasy~\cite{HPV}, extending the setting of Hintz and Vasy~\cite{HV}. No nonlinear estimates enter Theorem~\ref{th:mode}.
+
+\input{separation}
+\input{currents}
+\input{degree}
+\input{kernel}
+\appendix
+\input{comparison}
+\input{corners}
+\input{products}
+\input{anchors}
+\input{formal}
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliography{references}
+\end{document}

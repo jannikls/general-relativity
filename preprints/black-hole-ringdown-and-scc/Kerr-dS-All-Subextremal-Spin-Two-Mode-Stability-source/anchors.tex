@@ -1,0 +1,88 @@
+\section{Checks of the separated equations and the metric calculation}\label{app:anchors}
+
+\subsection{Three radial root searches at fixed separation constant}
+
+A test of the exchange should distinguish a common zero from a small normalization factor. For the two spins in \eqref{eq:sep} and separately for \eqref{eq:dual}, we normalize the leading Frobenius coefficient to one at each end. At an interior point we take the determinant of the two solution columns, with the second row given by the derivative times the divergence coefficient. Each root search uses its own pair of starting frequencies. We compare all three roots and also evaluate the exchanged determinant at both original roots.
+
+Here is the recurrence implemented in \texttt{anchors.py}. Clear the denominators and write the equation in the inward distance $v$ as $\sum_{j=0}^2 p_j(v)\partial_v^j f=0$. Define
+\[
+ D_k(\lambda)=[v^{k+2}]p_2\,\lambda(\lambda-1)
+              +[v^{k+1}]p_1\,\lambda+[v^k]p_0 .
+\]
+For $f=v^\rho\sum_{n\ge0}a_nv^n$, solve
+$D_0(\rho+n)a_n=-\sum_{k=1}^n D_k(\rho+n-k)a_{n-k}$.
+The tests use nonexceptional rows. For the separate issue of vanishing rows, \texttt{resonance.py} verifies the first-row example of Remark~\ref{rem:broken} and the second-row obstruction at zero frequency. The exchanged match is at $(z-1)/\delta=\min(1/2,0.76/\delta)$, so the left series stays inside both $|z-1|<\delta$ and $|z-1|<1$, accounting for the extra pole at $z=0$.
+
+The following values use $m=2$, $L-3(1-\alpha)=6$ and $r_+=1$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(x,c)$ & $a/M$ & Common frequency, rounded & Largest pairwise distance\\
+\midrule
+$(1/4,2)$ & $0.85546$ & $1.0755796541-0.2398240823\ii$ & $<10^{-30}$\\
+$(3/5,9/5)$ & $1.03990$ & $1.0846709232-0.1499939612\ii$ & $<10^{-25}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+We used 34 decimal digits, 200 coefficients for the original equations and 220 for the exchanged equation. The distances compare the roots of these finite calculations. No angular equation was imposed. The frequencies are in the lower half-plane, where zeros give a useful test of the transformation. The test establishes neither error bounds on the exact roots nor a correspondence between local solution spaces.
+
+\subsection{Quasinormal frequencies with angular regularity}
+
+The spherical quadrupole has $L=5$. For $\Lambda M^2=0.02$ both spin signs at $m=0$ give
+\[
+ M\omega\simeq0.3383914276-0.0817564455\ii .
+\]
+The distance to the continued-fraction value $0.33839143-0.08175645\ii$ of Konoplya and Zhidenko~\cite[Sec.~3]{KZ} is less than $10^{-8}$.
+
+For rotation let $M_{\mathrm p}=0.1205$ and $\Lambda_{\mathrm p}=3$ denote parameters in de Sitter units. In terms of the variables of \eqref{eq:roots}, $M_{\mathrm p}=M/\sqrt W$, $a_{\mathrm p}=a/\sqrt W$. Use the frequency $\widehat\omega=\sqrt W\,\omega/X$ conjugate to the rescaled time. We solve the angular and original radial matching conditions jointly for $\omega,L$ on the spin $-2$ quadrupole branch. The four roots are displayed below.
+\begin{center}
+\begin{tabular}{@{}rrc@{}}
+\toprule
+$a_{\mathrm p}$ & $m$ & $\widehat\omega$\\
+\midrule
+$0.0001$ & $ 2$ & $2.41853010-0.59436993\ii$\\
+$0.0001$ & $-2$ & $2.41628758-0.59440058\ii$\\
+$0.05$   & $ 2$ & $3.11981014-0.58249743\ii$\\
+$0.1$    & $ 2$ & $4.54507097-0.51273985\ii$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two azimuthal signs isolate the leading rotational splitting. With unrounded values at $a_{\mathrm p}=10^{-4}$ we find
+\[
+ \frac{M_{\mathrm p}}{4a_{\mathrm p}}
+ \big(\widehat\omega_{2}-\widehat\omega_{-2}\big)
+ \simeq 0.67555745+0.00923355\ii .
+\]
+This differs by less than $10^{-4}$ from the fit $0.67564+0.0092\ii$ to the continued-fraction data of Yoshida, Uchikata and Futamase~\cite{YUF} in Tattersall's dimensionless spin convention~\cite[Eq.~(18) and Table~I]{Tattersall}. The comparison concerns the slope only. The last two rows test reproducibility at finite spin.
+
+We used 120 angular and 310 radial coefficients for the coupled calculation. For each determinant $\mathcal W$, the program requires
+$|\mathcal W(\zeta)/\mathcal W(\zeta+0.05)|<10^{-10}$
+at the computed zero, varying $\zeta=\omega$ for radial matches or $\zeta=L$ for angular matches while holding the other variable fixed. The same test applies to the exchanged radial determinant at each rotating solution. It is a numerical diagnostic with no role in the exclusion proof.
+
+\subsection{The interval cross-check}
+
+The integer positivity argument in Sec.~\ref{sec:currents} is independent of the following FLINT/Arb calculation. At physical coupling compactify by
+\[
+ (1-x,1/c,(o-1)/\delta)=H(E,S,T),\qquad \max(E,S,T)=1 .
+\]
+Fix each of $E,S,T$ in turn at one. The resulting three unit cubes include boundary points for purposes of enclosure. In each cell we test a lower bound for
+\[
+ \frac{N}{c^2m^2}\left[V(o)-\frac{\mathcal U}{2o}-2Z\right]
+\]
+and test the correspondingly scaled $V(Z)$, using a sufficient bend inequality if necessary. The bounds for $m=1,2$ use the respective lower estimates for $L/m^2$
+\[
+ 5-\tfrac{21}{10}\alpha-\tfrac{10}{3}r_*,
+ \qquad
+ \tfrac54+\tfrac3{20}\alpha-\tfrac{10}{3}r_*+\tfrac{10}{63}r_*^2
+\]
+with $r_*=a\omega/m$. The second uses the strengthened Jacobi test following \eqref{eq:angular}. For $m\ge2$ the lower envelopes of both scaled expressions are concave in $1/m$ on $[0,1/2]$. At zero the angular contribution before multiplication by $W/c^2$ is at least $5/126$, using $r_*\le1/2$. This explains the choice of finite tests.
+
+The complete forest has $89\,639$ leaves checked directly and $17\,408$ using the bend test, hence $107\,047$ leaves. Recomputing the subdivisions at 128 and 192 bits gives the same labels at every address. A separate C++ implementation evaluates the prescribed cells, with the strict left test set at $10^{-4}$. At both precisions the smallest computed lower endpoint for the scaled left margin exceeds $0.0001054690$. The geometry, subdivision rules, limiting quotients and coefficient tests are specified in the code archive. Neither leaf arithmetic nor an inference from the cover to a mode theorem is assumed in the Lean argument.
+
+\subsection{Local metric identities and reproduction}
+
+The exact computation in \texttt{dual\_number\_kernel\_check.py} works with rational functions of the two eigenvalue coordinates, parameters and independent jets, adjoining $\varepsilon$ with $\varepsilon^2=0$. Starting in the ordinary adapted chart of Sec.~\ref{sec:stationary}, it checks the mixed derivative pivots and the Ricci reduction, restores acceleration, then tests all curvature pair components. The program also varies the positions of the two axes before evaluating their slopes. These tests assume the chart, the underlying symmetries and the regularity needed to interpret the resulting identities.
+
+The separate program \texttt{stationary\_check.py} expands both polar determinants symbolically and checks the local equations on six rational backgrounds. Four independent infinitesimal directions are retained simultaneously, with all pair products zero. One background has $a=7/10$, $M=2/3$, $\Lambda/3=47/447$, hence $a/M=21/20$. In another check, a $256\times256$ grid of interval boxes in $(x,1/c)$ tests all four choices of horizon slopes in \eqref{eq:kdet} after removing the known vanishing factors. The program certifies $a/M>1$ throughout $26\,163$ of these boxes. No test of the determinant requires a spin comparison. The unscaled determinant loses its lower bound as horizons coalesce.
+
+Run \texttt{python3 -B verify\_all.py} from the directory \texttt{checks} for the algebra, root searches and tree inventory. The options \texttt{--cover}, \texttt{--native} and \texttt{--lean-tables} add subdivision, independent compiled checks and source comparisons, respectively. All calculations run offline after installation of the dependencies.

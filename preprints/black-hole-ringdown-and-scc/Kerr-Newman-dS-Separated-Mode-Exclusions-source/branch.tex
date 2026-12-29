@@ -1,0 +1,107 @@
+\section{A local crossing and a uniform branch}\label{sec:branch}
+
+\subsection{Isolating a transverse zero}
+
+Let \(F=(F_A,F_R)\) and take real and imaginary parts as four real equations. At a fixed spin the unknowns are \(\Re\omega,\Im\omega,\Re\lambda,\Im\lambda\). For a crossing replace the second coordinate with \(a\) and impose \(\omega=\Re\omega-i\kappa_b(a)/2\). The point iterations in \texttt{modes.cpp} choose a center \(x\). Let \(J\) enclose the real Jacobian on the closed sup-norm box of radius \(r=10^{-34}\). A fixed inverse \(Z\) of an approximate midpoint matrix satisfies
+\begin{equation}
+ q=\|I-ZJ\|_\infty<1/4,\qquad d_0=\|ZF(x)\|_\infty/r<1/2.
+ \label{eq:contract}
+\end{equation}
+The map \(x'\to x'-ZF(x')\), with real components understood, contracts strictly into the box. Both \(Z\) and all enclosed Jacobians are invertible. No correctness property of the approximate iteration is needed.
+
+For the derivative enclosure, evaluate a complex wedge before taking its components and bound its modulus by \(B\) on the complexified polydisk of radius \(R=10^{-7}\). The centered difference of step \(t=10^{-22}\) costs at most \(2Bt^2/R^3\) from the odd terms of degree at least three. Each second partial costs at most \(8B/R^2\) by Cauchy's estimate with radius \(R/2\), giving additional variation \(32Br/R^2\) on the real box. For the orbit-spin solve the spin input includes a radius of \(10^{-60}\) about the lower decimal endpoint of that precision. The enclosure of Sec.~\ref{sec:orbit} therefore covers the exact spin in this solve.
+
+The complex columns \(F_\omega,F_\lambda\) obey \(F_{A,\lambda}\ne0,\ \det(F_\omega,F_\lambda)\ne0\) on the root box. Let \(F_a^c\) include the imposed change \(-i\kappa_b'/2\). Subtracting the threshold motion from the implicit derivative gives
+\[
+ \beta'=\frac{1}{\kappa_b}\Im
+ \frac{\det(F_a^c,F_\lambda)}{\det(F_\omega,F_\lambda)} .
+\]
+This sign accounts for the variation of the inner surface gravity. The resulting local zero has
+\[
+ \begin{aligned}
+ 10^{25}a_2&\in[3172461016129466905768732,3172461016129466905768733],\\
+ \beta'(a_2)&\in[-2.35653315,-2.35508896].
+ \end{aligned}
+\]
+Thus on a sufficiently small right neighborhood the index is strictly below half. A separate solve at the exact orbit spin gives
+\[
+ .4822084264359059722389793\le\beta\le .4822084264359059722389794 .
+\]
+A test of the interior connection on each of the ten root boxes uses lower printed endpoints inflated by \(2\cdot10^{-25}\) in event units. It verifies nonzero real detuning at all three horizons, \(b^2>\eta a^2,\ |\mathcal C|>.161\) and \(|I|>3\cdot10^{-7}\). These are isolated enclosures at this stage.
+
+\subsection{A common coordinate system on overlapping disks}
+
+In the narrow interval containing \(\aps\), use one polynomial \(P(a)=(P_1,P_2)\) of degree seven in \(X=1000a-434\) with the exact decimal coefficients in \texttt{branch.cpp}. Those coefficients predict a zero in event units. Scale the corrections by
+\begin{equation}
+ \omega=P_1(a)+u_1,\qquad \lambda=P_2(a)+6u_2 .
+ \label{eq:predictor}
+\end{equation}
+In what follows \(F(a,u),I(a,u)\) include this substitution. For \(j=0,\ldots,24\) use the center and radii
+\[
+ \begin{aligned}
+ a_j&=.434+(2j+1)\,2\cdot10^{-5},&
+ d&=.000020,& r&=.000022,\\
+ R&=.000176,& H&=.00002,& \varepsilon&=10^{-14}.
+ \end{aligned}
+\]
+The real panel is \(|a-a_j|\le d\). We prove a unique zero with \(\|u\|_\infty\le\varepsilon\) throughout \(|a-a_j|\le r\). This extension supplies derivative bounds and overlap.
+
+For \(f=F_A,F_R,I\) enclose \(|f|\le B_f(\rho)\) on the product of \(|a-a_j|\le\rho,\ \|u\|_\infty\le H\), at \(\rho=r,R\), by direct interval evaluation on enclosing rectangles. The Taylor stopping tolerances for the coefficient block in Sec.~\ref{sec:system} are \(10^{-25}\) on thickened parameter boxes, \(10^{-42}\) on exterior samples and \(10^{-32}\) on interior samples. Use \(32\) equally spaced points \(a_j+r\zeta^k\) with \(\zeta=e^{2\pi i/32}\). Enclose the three functions at \(u=0\) and the four partials of \(F\) in \(u\). For the partials, the forward difference of step \(h_0=10^{-15}\) has error at most
+\[
+ B_f(r)\frac{h_0}{H(H-h_0)}
+\]
+by summing the Cauchy bounds of orders at least two.
+
+For any of these seven scalar functions of \(a\), form interval discrete Fourier coefficients \(\hat f_n\), \(0\le n<32\), on that circle. Use \(B=B_f(R)\) for values and \(B_f(R)/H\) for partials. The whole inner disk has enclosure
+\begin{equation}
+ \hat f_0+
+ \left\{z:|z|\le \sum_{n=1}^{31}|\hat f_n|
+            +\frac{2B(r/R)^{32}}{1-r/R}\right\}.
+ \label{eq:alias}
+\end{equation}
+Indeed each Taylor coefficient of degree at least \(32\) in \((a-a_j)/r\) contributes once to a lower coefficient modulo \(32\) in the interpolant. The two monomials differ by at most two on the unit disk, giving the last geometric tail. The interval coefficients include all sample and difference errors.
+
+To cover the Jacobian on the correction box, expand along each complex line through \(u=0\) with direction of unit sup norm. On \(\|u\|_\infty\le2\varepsilon\) the terms beyond first order are bounded by
+\[
+ B_f(r)\frac{4\varepsilon^2}{H(H-2\varepsilon)} .
+\]
+Cauchy's estimate divides this by \(\varepsilon\) for each partial on the smaller ball. Add that error to the derivative enclosures to obtain \(J\). For the interior wedge it suffices to add \(B_I(r)\varepsilon/(H-\varepsilon)\) to the value enclosure.
+
+\subsection{Identification on overlaps and transmission}
+
+For a fixed complex matrix \(M\) per panel obtained from the midpoint Jacobian, the \(25\) enclosures give
+\begin{equation}
+ q=\|I_2-MJ\|_\infty<.003,\quad e_0=\|M F(a,0)\|_\infty/\varepsilon<.002,\qquad
+ |6\partial_\lambda F_A|>1000 .
+ \label{eq:panelcontract}
+\end{equation}
+Thus \(u\to u-MF(a,u)\) is a contraction into the common closed ball. The estimates force nonsingularity of every enclosed Jacobian and of \(M\). The angular equation can locally be solved for \(\lambda\), and the joint zero is simple and holomorphic on the open spin disk. Adjacent disks overlap in a real interval of length \(4\cdot10^{-6}\). Since all disks use exactly the same \(P\) and scaling, the solutions agree on every overlap by uniqueness in the correction ball. The original boxes at \(\aps\) and \(.435\) lie in this ball by rational interval substitution in \eqref{eq:predictor}. Their scaled errors are at most \(252\cdot10^{-20}\) and \(10^{-20}\), respectively.
+
+On the real panels \(|u_1'(a)|\le\varepsilon/(r-d)\) by Cauchy's estimate. Returning to event units,
+\[
+ \beta'=-\frac{\Im(P_1'+u_1')}{\kappa_b}
+       +2a\beta\left(\frac1{b^2+a^2}+L\right).
+\]
+The direct panel hulls for index and slope are
+\[
+ \begin{aligned}
+ .482186837587&\le\beta\le .482233405114,\\
+ .017034105872&\le\beta'\le .017207788901 .
+ \end{aligned}
+\]
+The real parts of all three horizon detunings exclude zero, with the inner sign negative and the exterior signs positive for \(\Re((j^2+w)\omega-2a\Xi)\). At the enclosed roots
+\[
+ |I|\ge .000023331192,\qquad |\mathcal C|\ge .161078726404 .
+\]
+The interior wedge and the exact transfer of Sec.~\ref{sec:map} therefore prove transmission in both signs. This completes the proof of Theorem~\ref{th:branch}.
+
+\subsection{A tighter check by polynomial arithmetic}
+
+There is a useful check on the width of the intervals drawn in Fig.~\ref{fig:branch}. The predictor alone gives the polynomial \(-K\Im P_1\) on \(0\le X\le1\), where \(K=1/\kappa_b\) is polynomial in \(a\). For \(\sum_{j=0}^n c_jX^j\) use the Bernstein coefficients \(\sum_{j=0}^i c_j\binom ij/\binom nj\) for \(0\le i\le n\). Bound the polynomial and its spin derivative by their respective coefficient hulls. Enlarge by \(\varepsilon\max K\) for the value and \(\varepsilon(\max K'+\max K/(r-d))\) for the derivative. The rational computation gives
+\[
+ \begin{aligned}
+ .482201550880&\le\beta\le .482218672509,\\
+ .017078350105&\le\beta'\le .017163107555 .
+ \end{aligned}
+\]
+These bounds use the same validated tube. They check the conversion to damping and slope independently of interval evaluation of the predictor on small panels.

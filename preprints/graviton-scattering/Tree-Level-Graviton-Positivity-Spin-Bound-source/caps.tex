@@ -1,0 +1,86 @@
+\section{Trace, density bounds and angular moments}\label{sec:caps}
+
+We next add assumptions in stages. They illustrate two ways a spectral constraint can change an inference. A density cap removes threshold atoms. An inverse-mass trace restricts transfer tests. Neither determines the light contour.
+
+\subsection{One common measure}
+
+For \(W>0\), suppose the actual wave measures satisfy, as measures on \(0<x\le1\),
+\begin{equation}\label{eq:caps}
+ W\,d\mu_{i,J}\le r_{i,J}x^3\,dx,\qquad
+ r_{A,J}=2(2J+1),\qquad r_{B,J}=2J+1.
+\end{equation}
+This excludes a \(B_4\) atom at \(x=1\) by testing a singleton. For the trace assume, independently,
+\[
+ T=4S\,\E x^{-2}<\infty,\qquad
+ \E[\ind_A x^{-1}]=\E[\ind_B x^{-1}],\qquad S>0.
+\]
+Write \(p=S(1+h)/2,\ m=S(1-h)/2\) in this subsection. Since \(x^{-2}\ge x^{-1}\ge1\) and \(|h|\le\Pr(A)\), balance gives
+\[
+ S\le T/4,\qquad |p-m|=S|h|\le T/8,\qquad \max(p,m)\le3T/16.
+\]
+Together with homogeneous elastic matching at order \(n\) in Table~\ref{tab:values} and \(q>0\), this gives
+\[
+ 9c^2/4<\min\{b_n S,2s_n\min(p,m)\},\qquad 9c^2<b_n T .
+\]
+When only the spectral data are given, these equations can instead define effective parameters. In particular \(\kappa=W/(2\pi S)\) and \(c=\sqrt{4qS/9}\) can always be assigned. This assignment supplies no additional scattering identity.
+
+The joint hypotheses have explicit examples. Take the positive integer spin weights in \texttt{Joint/Example.lean} or \texttt{Example32.lean}, normalize by their sum and give each site the same density \(2\,dx\) on \(1/2<x\le1\). Choose \(W=1/16,\ S=1\) and balanced signs. Then \(2W\le x^3\) on the support. Equal totals of the two sectors give the inverse moment balance, and the trace is \(T=8\). Homogeneity factors the integral of each row into a common radial moment and an integer dot product. The exchange is \(3/4\) times the normalized threshold exchange.
+\begin{center}
+\begin{tabular}{@{}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{}}
+\toprule
+Degree & Sites & Largest \(J\) & Vanishing differences & \(q\) rounded\\
+\midrule
+22 & 43 & 8192 & 131 & 0.272712748\\
+32 & 63 & 65536 & 271 & 0.272712747\\
+\bottomrule
+\end{tabular}
+\end{center}
+The examples check that the combined assumptions are consistent as moment constraints. They have finite inverse trace, so they cannot reproduce the bare Einstein pole on an interval extending down to zero.
+
+\subsection{A bound retaining the shifts}
+
+Define \(D_A=L^2,\ D_B=(L-20)(L-28)\) and \(R_j=W e_{0,j}\).
+\begin{proposition}\label{prop:angular}
+Under \eqref{eq:caps}, assuming absolute integrability of \(D,N_{0,2},N_{0,10}\),
+\begin{equation}\label{eq:budget}
+ W\E D\le18397+1296R_2+200R_{10}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bound the positive part of \(D-1296N_{0,2}-200N_{0,10}\) wave by wave. Up to \(J=35\), let \(d=D\) and \(b=1296N_{0,2}(1)+200\min(0,N_{0,10}(1))\), where \(1\) denotes threshold. Since \(x^{10}\le x^2\), the integrand is at most \(d-bx^2\) before taking positive parts. With \(r=r_{i,J}\) the capped integral of the positive part is at most
+\[
+ \frac r{12}\begin{cases}
+ 3d-2b,&b\le d,\\
+ d^3/b^2,&b>d .
+ \end{cases}
+\]
+The two cases follow by stopping the integral at \(1\) or \(\sqrt{d/b}\). Rounding each of the \(50\) rational prices upwards to a multiple of \(1/10000\) gives a sum \(62128632/10000<6213\).
+
+For \(J\ge36\), set \(C=132648810372\). The three polynomials
+\[
+ L^2-D,\qquad N_{0,2}(1),\qquad
+ 200N_{0,10}(1)-L^{10}/C
+\]
+have nonnegative coefficients in \(L-1332\) in each sector. This finite expansion is checked by the product in Sec.~\ref{sec:rows} and in \texttt{Joint/High.lean}. Thus we may integrate the positive part of \(L^2-L^{10}x^{10}/C\). Cutting at \(t^{10}=C/L^8\) gives, per unit \(r\),
+\[
+ \frac5{28}L^2 t^4\le 5023 L^{-6/5}.
+\]
+Write \(L_j=j(j+1)\), and let \(a=2,1\) for \(A,B\), respectively. The bound telescopes by
+\[
+ a(2j+1)L_j^{-6/5}
+ \le5(L_{j-a}^{-1/5}-L_j^{-1/5}) .
+\]
+Indeed \( (5L_j)^5 L_j-[5L_j+a(2j+1)]^5 L_{j-a}\) has nonnegative coefficients in \(j-36\) for both steps. This is the fifth-power comparison after rearrangement. The two tails therefore cost at most
+\[
+ 25115(L_{34}^{-1/5}+L_{35}^{-1/5})
+ \le25115(243+240)/1000<12184.
+\]
+Adding the bounds and using absolute integrability gives \eqref{eq:budget}.
+\end{proof}
+
+If a separate calculation gives \(W\E D=2\pi\kappa N^3+\delta\), where \(N\) is now the inverse squared screen in gap units, the actual consequence is
+\[
+ 2\pi\kappa N^3\le18397+1296R_2+200R_{10}-\delta.
+\]
+For zero shifts this excludes \(\kappa\ge1/2048,\ N\ge256\) since even replacing \(\pi\) by \(3\) exceeds the budget. The homogeneous differences are coefficients of the very permutation identity affected by changing the light poles. Treating their failure as an independent objection to the same change would count that input twice. Section~\ref{gram:screen} gives a control in which the shifts can be computed.

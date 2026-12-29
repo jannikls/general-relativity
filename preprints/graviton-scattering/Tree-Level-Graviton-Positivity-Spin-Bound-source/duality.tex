@@ -1,0 +1,112 @@
+\section{Sharp elastic supports on a noncompact spin domain}\label{sec:dual}
+
+We give both sides of the finite-order optimization. The upper proof uses a polynomial on the entire real tail of the angular Casimir. For the reverse inequality one must return to physical integer spins. Replacing the tail by a very fine grid would obscure both the upper proof and the loss of attainment.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:values}Sharp support ratios. The decimal entries are rounded to the nearest unit in the last place. The exact values are rational. Each \(J_0\) starts a continuous Casimir tail common to all three columns.}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{}}
+\toprule
+\(n\)&Nulls&\(J_0\)&\(b_n\)&\(s_n\)&\(g_n\)\\
+\midrule
+8&19&28&0.723788257701178&0.727464749096477&0.732783935797914\\
+10&29&28&0.723596299003912&0.727270858254397&0.732600714127678\\
+22&131&56&0.723559806825120&0.727233994859335&0.732565962919298\\
+28&209&68&0.723559805203240&0.727233993220941&0.732565961381306\\
+32&271&86&0.723559805186345&0.727233993203874&0.732565961365298\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dual inequalities and their interpretation}
+
+Let \(c_0\) be one of \(1,\ind_B,\ind_{B_4}\) and write \(\beta\) for the corresponding \(b_n,s_n,g_n\). For each pair \((n,c_0)\) the certificate consists of a rational \(\beta\) and a triangular array of rational multipliers. Its assertion is the pointwise inequality
+\begin{equation}\label{eq:dual}
+ P(x,L)=\beta c_0-K+\sum_{\substack{i<j\\2\le i+j\le n}}\lambda_{ij} N_{ij}\ge0 .
+\end{equation}
+The channel is implicit, and the cost at \(B_4\) is always one. Integrating gives
+\begin{equation}\label{eq:shift}
+ q_{\rm cut}\le\beta\,\E c_0+\sum_{ij}\lambda_{ij}e_{ij}.
+\end{equation}
+The sign of the correction is fixed by \eqref{eq:rows}. A separate change between \(q_{\rm cut}\) and the desired coupling must also be included. With homogeneous differences and \(q>0\), the three ratios are well defined since \(\Pr(B_4)>0\).
+
+For example, the degree-\(32\) side constants are
+\[
+ \begin{split}
+ s_{32}&=\frac{23474449836927012268019762001894807464444672434139617851730131}
+ {32279087688831579653176797454961330155210693642179201969142192},\\[\medskipamount]
+ g_{32}&=\frac{3756418336570864348079392920985359666824001632602481195145577060309774800}
+ {5127754406674795928519544751792230041014045791510228722517007934268377491}.
+ \end{split}
+\]
+The remaining rational data are specified in the companion by the following rule. For symbol \(m=b,s,g\) and order \(n\), read the integers \(J_0,n,e,f,B,D\) following \texttt{Evidence} in the certificate in \texttt{IC}\(m n\). Here \((e,f)\) are the costs on \(A\) and on \(B\) above spin four. The price is \(B/[D(n!)^2]\), and the list \texttt{mult} in \texttt{LC}\(m n\) gives \(D\lambda_{ij}\), by increasing \(i+j\) and then increasing \(i\). For instance the degree-eight unit cost has price \(2074997738335/2866857421707\). The choice of multipliers can be made by numerical search. Their discovery is immaterial to the following verification.
+
+\subsection{Integer verification on the full domain}
+
+Clear \(D(n!)^2\) in \eqref{eq:dual}. For a coefficient at angular order \(k\) form its numerator by multiplying \(1\) successively by \(L-(\ell+a)(\ell+a+1)\), \(0\le a<k\), and scale by \((n!/k!)^2\). This gives an integer polynomial of degree at most \(d\) in \(L\) at each power \(x^d\). At the top degree \(\lambda_{0,n}=0\) in every certificate, so no \(L^n\) remains.
+
+For \(J<J_0\) substitute the integer \(L\) directly. The Bernstein coefficients of \(p(x)=\sum_{j=0}^n p_j x^j\) in degree \(n\), multiplied by \(n!\), are
+\[
+ u_i=\sum_{j=0}^i\binom ij j!(n-j)!\,p_j,\qquad 0\le i\le n .
+\]
+This follows by expanding \(x^j(x+1-x)^{n-j}\). If all controls are nonnegative the polynomial is nonnegative, and if at least one is positive the polynomial is positive throughout the open interval. Otherwise bisect by repeated adjacent sums, with the appropriate powers of two to give a common scale. This is the de Casteljau identity at one half, obtained also by directly substituting \(x/2\) and \((1+x)/2\). Each internal join is checked strictly positive. For the two side costs the polynomial at \(A_0\) is identically zero and is treated separately.
+
+On the remaining domain set
+\[
+ T=J_0(J_0+1),\qquad Y=x(L-T),\qquad r=\frac{Y}{128+Y}.
+\]
+The grade bound permits expansion of the cleared polynomial as \(\sum_{k=0}^{n-1}Y^k H_k(x)\). Multiplication by \((1-r)^{n-1}\) turns it into a polynomial on the square with Bernstein coefficients in \(r\)
+\[
+ \frac{128^k H_k(x)}{\binom{n-1}{k}} .
+\]
+Taking degree-\(n\) controls in \(x\) gives a rectangular array. A common positive factor makes all its entries integers. Bisect alternately in the two coordinates until all entries are nonnegative. For strictness the external check requires each of the three corners other than the lower left to be positive on each final rectangle. This ensures positivity on its interior and on each edge away from the lower left. A possible exceptional corner with positive \(x\) also belongs to the right edge of a cell on its left, which has positive endpoints. This covers \(Y=0\) as well. The original domain excludes \(x=0\), and no atom has \(r=1\).
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:cert}Integer verification. Each pair counts final univariate and rectangular cells together in \(A\) and \(B\), respectively. The last two columns concern the common threshold matrix. Counts refer to the direct Bernstein subdivision in \texttt{planes.py}. The Lean proof can choose a different subdivision.}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{\hspace{1.55em}}r@{}}
+\toprule
+Order & Unit cost & \(B\) cost & \(B_4\) cost & Contacts & Rank with extra column\\
+\midrule
+8&49, 82&48, 82&47, 82&13&14\\
+10&47, 75&45, 75&46, 75&17&18\\
+22&105, 196&103, 181&132, 211&41&42\\
+28&135, 248&140, 264&150, 283&53&54\\
+32&208, 390&237, 431&214, 403&61&62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cert} records the terminating checks. They use no positivity tolerance. At each finite spin the value at \(x=1\) is also computed by summing the power coefficients. The exact zero lists agree across the three costs after setting \(A_0\) aside. At degree \(32\) the \(A\) contacts are the even spins from \(4\) to \(58\), together with \(62,64\). The \(B\) contacts are
+\[
+ 4,\quad 6\text{ through }21,\quad
+ 23,24,26,27,30,31,33,34,38,39,43,44,50,51 .
+\]
+
+\subsection{Why the finite supports are sharp but unattained}\label{sec:contact}
+
+At \(x=1\) write \(a_i\) for the column of a contact, with normalization first and all nulls in the order above. Omit exchange. Let \(e\) be the unit vector in the \((0,n)\) row and \(e_0\) the normalization vector. Set
+\[
+ D_*=[a_1\ \cdots\ a_m\ e].
+\]
+The following finite tests are performed for each row of Table~\ref{tab:cert}.
+\begin{enumerate}
+\item All \(m+1\) columns pivot, and \(D_*w=e_0\) is consistent with every \(w_i>0\), including \(w_e>0\).
+\item The contact exchange \(\sum_i K_i w_i\) equals \(\beta\sum_i c_{0,i}w_i\) for each cost, with sums over genuine contacts.
+\item The threshold column \(a_A(L)\) belongs to the column space at \(J=0,2,\ldots,2n\).
+\end{enumerate}
+Here is one way of reproducing the computation without floating point. Append to each column its own unit coordinate and a final zero. To remove an earlier pivot \(p\) from a column \(v\) using \(u\), replace \(v\) by \(u_pv-v_pu\), then divide by the common gcd. For a test column append zeros and a final one. After the same elimination its original entries must be zero. Dividing the negatives of its auxiliary coordinates by the surviving final entry gives the solution. The function \texttt{face} implements these tests directly from the binomial products. In particular a rank claim here includes consistency in all the unused rows.
+
+Equality in an integrated inequality would force the measure onto the zero set. For either side cost discard \(A_0\) and renormalize first. At positive exchange the remaining mass is nonzero and the ratio unchanged. A genuine measure on the threshold contacts alone would solve the first system with \(w_e=0\), contradicting uniqueness. This gives strictness without a cap.
+
+For the converse, \(a_A(L)\) is a vector polynomial of degree at most \(n\). The \(n+1\) distinct tests in the third step give a polynomial \(u(L)\) with \(D_*u(L)=a_A(L)\) by interpolation. The coefficient at degree \(n\) is \(e/(n!)^2\), so \(u_e\) has leading coefficient \(1/(n!)^2\) and all other entries have degree at most \(n-1\). Choose a sufficiently large even spin \(J\). Place weight \(w_e/u_e(L)\) at that actual threshold wave and use the contact weights
+\[
+ w_i-w_e\,u_i(L)/u_e(L).
+\]
+They are eventually positive, solve every equation exactly and tend to \(w_i\). The additional exchange is \(O(L^{1-n})\). Thus the three ratios approach their asserted limits along one sequence. The top null has a nonzero limiting contribution from a wave whose total mass tends to zero.
+
+\subsection{Filling the projection}
+
+Necessity follows from strictness and \(\Pr(B)\le1-|h|\). For \(0<q<\min\{b_n,s_n(1-|h|)\}\) choose a member of the sequence with exchange \(q'>q\) and \(q'/\Pr'(B)>q/(1-|h|)\). Give it weight \(q/q'\) and put the rest on \(A_0\). The resulting \(A\) probability exceeds \(|h|\), so a common sign mean \(h/\Pr(A)\) on that sector suffices. At \(q=0\), \(A_0\) realizes every allowed sign. This proves the finite part of Theorem~\ref{th:height}. Smoothing by a common dilation before the mixture preserves the needed strict inequalities if the dilation is sufficiently near one. The \(A_0\) remainder can itself be spread freely in mass.

@@ -1,0 +1,182 @@
+\section{Light subtraction and the large-order sign test}\label{ir:sec}
+
+We first give a criterion involving only moments. We then ask whether an optical theorem and a massless crossed cut can supply it. The second question concerns \emph{fixed nonzero coupling}. The elastic square used in the argument is of higher order than a leading tree absorptive input. No physical four-dimensional dressed graviton observable is known to satisfy the full set of assumptions below.
+
+\subsection{An algebraic implication for shifted differences}
+
+Write \(q_{\rm cut}=\mathbb E K\), \(r_n=e_{0,n}=\mathbb E N_{0,n}\) for \(n\ge2\), and \([r]_-=\max(0,-r)\). Take a positive normalized measure with the stated support and sign condition, \(q_{\rm cut}>0\), \(|h|<1\), and finite absolute integrals in these equations. A physical application requires an independent calculation of the \(r_n\) from the low contour \emph{including arcs} in the same prescription. With that qualification, the following condition suffices for unbounded total spin support.
+\begin{equation}\label{ir:liminf}
+ \liminf_{n\to\infty}[r_n]_-^{1/n}<\frac{q_{\rm cut}}{1-|h|}.
+\end{equation}
+Indeed, if \(J\le j_*\) almost everywhere, at every \(n\ge\max(2,j_*)\) the \(A\) contribution to \(N_{0,n}\) vanishes by \eqref{eq:arow}. The \(B\) Jacobi polynomial has degree \(J-4<n\). Thus
+\begin{equation}\label{ir:floor}
+ -r_n=\mathbb E[\mathbf 1_B x^n]
+ \ \ge\ \frac{(\mathbb E[\mathbf 1_B x])^n}{\Pr(B)^{n-1}}
+ \ \ge\ (1-|h|)\left(\frac{q_{\rm cut}}{1-|h|}\right)^n .
+\end{equation}
+The first inequality applies Jensen's inequality conditionally on \(B\), which has positive probability since \(K\le\mathbf 1_B x\). The second uses this pointwise bound and \(\Pr(B)\le1-|h|\). Taking roots contradicts \eqref{ir:liminf}. This implication, with the integrals as hypotheses, is the content of \texttt{QG.Transport.tower}. No analytic continuation or light calculation is formalized by that theorem.
+
+\subsection{Hypotheses for a conditional infrared obstruction}
+
+Set the squared mass threshold to one and \(x=1/s\) on the cut. In this section \(u\) is the Mandelstam transfer, negative in the direct physical interval. The following assumptions refer throughout to one and the same connected opposite-helicity amplitude, with the disconnected identity removed. They must survive removal of any auxiliary regulator in a common choice of external states.
+
+\begin{enumerate}
+\item On a finite open band \(I\) with \(\overline I\subset(1,\infty)\), a finite nonzero positive wave measure \(dW\) dominates the complete optical contribution in the sense
+\[
+ dW_{B,J}\ge c_I(2J+1)\rho_J(s)\,ds,\qquad
+ |T_J(s)|^2\le C_I(1+J)^d\rho_J(s)
+\]
+for fixed \(c_I,C_I>0\), \(d\ge0\). For almost every \(s\) on the band the physical boundary value of \(f(s,u)\) on a common short negative interval agrees with
+\[
+ k(s,u)\sum_{J\ge4}(2J+1)T_J(s)P_{J-4}^{(0,8)}(1+2u/s).
+\]
+Here \(k\) is bounded and holomorphic in \(u\) in a common disk about zero. It can absorb smooth kinematic normalization.
+\item In an open upper half-disk in the complex squared energy \(z\), with diameter in \(I\), \(f(z,u)\) is holomorphic in \(z\) for \(-a<u<0\), with those nontangential boundary values and \(|f(z,u)|\le C|u|^{-p}\) for an integer \(p\ge0\). In the interior this family comes from a holomorphic germ at negative transfer.
+\item On an interior subdisk of positive radius, both lips of a short positive-\(u\) cut are the local continuations of that same germ. In particular a disk of holomorphy around zero extending the germ there would give the physical continuations on both lips for all sufficiently small \(u>0\). For arbitrarily small such \(u\) the difference continues holomorphically in \(z\) on a connected domain from the patch to a nonzero crossed discontinuity at boundary energies \(-u<z<0\).
+\end{enumerate}
+
+In the first input, ordinary elastic unitarity would give \(d=0\) up to conventions. With \(S=1+iT\) the elastic term is included in \(2\Im T_{ii}=\sum_X|T_{Xi}|^2\). An invariant-mass split keeps a hard two-graviton intermediate state above threshold even though each graviton is massless. Removing that square requires a new optical argument. In the last input, agreement of two formulas only on real physical boundaries would leave open the choice of continuation around other singularities.
+
+\begin{theorem}[Conditional no-go for an analytic residual]\label{ir:nogo}
+Under these three assumptions put
+\[
+ D_n(I)=\frac1W\int_{B,\,s\in I}x^n d_n\,dW,\qquad
+ d_n=\binom{J-4}{n}\binom{J+4+n}{n}.
+\]
+Then \(\limsup_{n\to\infty}D_n(I)^{1/n}=+\infty\), allowing infinite moments. In particular \(B\) spin is unbounded on this band.
+
+Suppose in addition that all \(N_{0,n}\), \(n\ge2\), have finite absolute integrals, and that the actual antisymmetrized low contour and arcs match \(r_n=\mathbb E N_{0,n}\) separately at each order. Then the series of matched coefficients has zero radius of convergence. More precisely,
+\begin{equation}\label{ir:sign}
+ \limsup_{n\to\infty}(\max(0,r_n))^{1/n}=+\infty,\qquad
+ \liminf_{n\to\infty}[r_n]_-^{1/n}=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose the upper root growth on the band is finite. Then some \(t>0\) gives
+\begin{equation}\label{ir:positive}
+ \int_{B,\,s\in I} P_{J-4}^{(0,8)}(1+2xt)\,dW<\infty .
+\end{equation}
+Indeed the coefficients of this polynomial in \(t\) are the nonnegative \(x^n d_n\). The root assumption bounds the series tail after integration. Any missing finite prefix is integrable since \(x\) is bounded below on \(I\) and each lower \(d_j\) is bounded by a multiple of \(1+d_n\) for a fixed sufficiently large \(n>j\), by their polynomial degrees and positive leading coefficients. Tonelli's theorem now gives \eqref{ir:positive}.
+
+Put \(m=J-4\), \(v=t/\sup I\). The integrand in \eqref{ir:positive} is bounded below by
+\[
+ \sum_{j=0}^m\binom mj^2 v^j
+ \ \ge\ \frac{(1+\sqrt v)^{2m}}{m+1}
+\]
+by binomial comparison and Cauchy--Schwarz. Thus for some \(\eta>0\),
+\(\int_I\sum_J(2J+1)e^{\eta J}\rho_J(s)\,ds<\infty\).
+Conversely the absolute Jacobi series at complex transfer \(u\) is bounded by
+\[
+ \sum_{j\ge0}\frac{((J+1)^2|u|/s)^j}{(j!)^2}
+ \ \le\ \exp(2(J+1)\sqrt{|u|/s}),
+\]
+using the Casimir product. Choose a common disk of radius \(\delta>0\) within that for \(k\), with \(4\sqrt{\delta/\inf I}<\eta\). The optical inequality and Cauchy--Schwarz give absolute uniform angular convergence there for almost every \(s\). The unused exponential decay absorbs the polynomial loss. Restrict on the diameter to a boundary subset of positive length measure where the exponentially weighted sum is uniformly bounded. This gives one bound for the analytic angular extensions on that subset.
+
+It remains to pass from the energy boundary to the interior \emph{before} invoking crossing. Shrink \(a\) to \(0<a<\delta\). Let \(p_j\) be the real orthonormal polynomials for the weight \((-u)^{2p}\) on \([-a,0]\) and define
+\[
+ F_j(z)=\int_{-a}^0 (-u)^{2p}p_j(u)f(z,u)\,du .
+\]
+Dominated integration gives holomorphy and the boundary values, and Cauchy--Schwarz gives a uniform bound \(C\sqrt a\). On the good boundary subset subtract the angular Taylor polynomial of degree \(j-1\) at zero under this integral. Orthogonality and the uniform disk bound give \(|F_j|\le C'\theta^j\) for a fixed \(\theta<1\). Applying the Poisson upper bound to \(\log|F_j|\) after mapping the half-disk to a disk gives
+\[
+ |F_j(z)|\le C''\theta^{j\omega(z)}
+\]
+where \(\omega(z)\) is the harmonic measure of that boundary subset. The Poisson kernel is strictly positive, so on the closure of a smaller interior patch \(\omega\) has a positive minimum. We take the patch inside the domain of the two continuations.
+
+For completeness, the real interval norm satisfies \(\|p_j\|_\infty\le C_a(1+j)^{2p+1}\). For \(j\ge1\) Markov's inequality leaves at least half the maximum modulus on an interval of length \(a/(4j^2)\). The smallest integral of the weight over such an interval occurs adjacent to zero. Unit weighted norm gives the claim. Expanding in ordinary Chebyshev polynomials on the same interval now gives
+\[
+ |p_j(u)|\le C_a'(1+j)^{2p+2}\lambda^j
+\]
+on the Bernstein ellipse of parameter \(\lambda>1\), by bounding each coefficient by twice the real supremum. Choose \(\lambda\) sufficiently close to one. The series \(\sum_j F_j(z)p_j(u)\) converges normally on the interior patch and in an ellipse extending past zero. Completeness in the weighted space identifies the sum with \(f\) almost everywhere on the negative interval. Holomorphy of the germ there identifies the functions locally. The two positive lips consequently coincide on that energy patch. Uniqueness in \(z\) forces their continued difference to vanish, contradicting the nonzero crossed cut. This proves the claimed growth, and already excludes a finite \(B\) cutoff on \(I\).
+
+For the matching statement, \eqref{eq:arow} gives a nonnegative \(A\) contribution at index \((0,n)\). Writing \(D_n\) for the corresponding positive \(B\) moment over the whole retained spectrum,
+\[
+ r_n=\mathbb E[\mathbf 1_A N_{0,n}]+D_n-\mathbb E[\mathbf 1_B x^n],
+ \qquad 0\le D_n(I)\le D_n\le 1+r_n .
+\]
+The assumed absolute integrals suffice since the subtracted last term is bounded. An unbounded-root subsequence on the band forces an unbounded-root \emph{positive} subsequence of \(r_n\). This proves both assertions in \eqref{ir:sign}.
+\end{proof}
+
+If \(q_{\rm cut}>0\) and \(|h|<1\) also hold, \eqref{ir:sign} implies \eqref{ir:liminf}. The local spin conclusion of Theorem~\ref{ir:nogo} already follows without these extra conditions or derivative matching. The use of the liminf is to constrain what separately calculated light coefficients could be compatible with that cut. The proof does not give existence of those derivatives. In particular a smooth subtraction with zero Taylor radius is logically distinct from analytic subtraction.
+
+\subsection{A sharp soft band and the first moment}
+
+A specific obstacle arises already in the low-energy leading eikonal for a sharp dressing profile. For a longitudinal detector frame Dong~\cite{Dong}, Eqs.~(10)--(11), obtains the impact phase with
+\[
+ G_\omega(b)=\int_\omega^\infty J_0(kb)\frac{dk}{k},\qquad
+ S(b)=\exp(2iGsG_\omega(b)),\qquad \omega>0 .
+\]
+The following conclusion is exact for this kernel at \(Gs\ne0\). With the convention \(\widehat g(q)=\int e^{-iq\cdot b}g(b)\,d^2 b\), radial inversion gives
+\[
+ \widehat G_\omega(q)=2\pi\,\mathbf 1_{\{|q|>\omega\}}/|q|^2 .
+\]
+The right side is square integrable, so inversion may first be done with a finite outer radius and then in \(L^2\). The pointwise integral at \(b>0\) gives the same representative. The bound \(|e^{i\alpha}-1-i\alpha|\le\alpha^2/2\) for real \(\alpha\) now implies
+\(S-1-2iGsG_\omega\in L^1(\mathbb R^2)\). Its transform is continuous. The connected transform retains a jump at \(|q|=\omega\), even after exponentiation.
+
+Suppose a full angular amplitude retains that jump at \(|q|=\sqrt{-u}\), \(0<\omega^2<s\), on a positive-measure retained energy set. Assume there the ordinary optical inequality without polynomial loss and the actual partial-wave expansion through the angle in question. A finite absolute \(K\) moment on a finite band would imply
+\[
+ \sum_J (2J+1)J(J+1)|T_J(s)|^2<\infty
+\]
+almost everywhere there, since \(x\) is bounded below and \(K_B=x(21-L)\). In the unstripped basis the Wigner equation for \(d^J_{44}(z)\) has operator
+\[
+ -\frac{d}{dz}(1-z^2)\frac{d}{dz}+\frac{32(1-z)}{1-z^2}
+\]
+with eigenvalue \(L\). Integration by parts on finite sums and orthogonality bound their derivative norm with weight \(1-z^2\) by a constant times the displayed sum. Completion gives local \(H^1\) on every interior angular interval, hence a continuous representative. Stripping the smooth nonzero interior factor preserves continuity, contradicting the jump. This test assumes the step survives in the full amplitude. The leading eikonal cannot exclude a smoothing layer from corrections outside its regime.
+
+\subsection{A resolved hard channel}\label{ir:hard}
+
+The first angular moment can fail even in a finite leading-order event rate without a sharp soft boundary. In the center of mass let \(n\) be the direction of the positive member of an opposite-helicity pair. Resolve three hard final gravitons with two positive helicities and one negative. Choose a smooth efficiency between zero and one supported on a small neighborhood of the shape below and positive there, depending on energies and mutual angles alone. Order the two positive rays by energy and include identical-particle factors. Keep the energy fractions bounded away from zero and all mutual angles bounded away from both \(0\) and \(\pi\). All global rotations remain free.
+
+Let \(X\) denote the final data including orientation. Incorporate the square root of the efficiency and phase space factors in the transition column \(U(n,X)\). The kernel
+\[
+ {\cal C}(n',n)=\int\langle U(n',X),U(n,X)\rangle\,dX
+\]
+is positive and rotation invariant. It acts diagonally on spin-weight four harmonics with eigenvalues \(\rho_J^{(3)}\ge0\) of multiplicity \(2J+1\).
+
+\begin{proposition}[Resolved Einstein tree response]\label{ir:detector}
+At its first nonzero tree order this response has
+\[
+ \sum_J(2J+1)\rho_J^{(3)}<\infty,\qquad
+ \sum_J(2J+1)J(J+1)\rho_J^{(3)}=\infty .
+\]
+In particular the incoming orbital partial waves have unbounded spin.
+\end{proposition}
+
+\begin{proof}
+Use all-outgoing helicities \((1^-,2^+,3^-,4^+,5^+)\). With the labels \(2,5\) interchanged in the five-point field-theory Kawai--Lewellen--Tye relation of Ref.~\cite{BernKLT}, Eq.~(11), the amplitude up to a common nonzero factor is
+\begin{align*}
+ {\cal M}&=s_{15}s_{34}\,{\cal A}(15342){\cal A}(51432)
+       +s_{13}s_{54}\,{\cal A}(13542){\cal A}(31452),\\
+ {\cal A}(c)&=\frac{\langle13\rangle^4}
+                    {\prod_{ij\ {\rm cyclic\ in}\ c}\langle ij\rangle},
+ \qquad s_{ij}=\epsilon_i\epsilon_j|\langle ij\rangle|^2.
+\end{align*}
+Use positive-energy spinors with \(\epsilon_1=\epsilon_2=-1\), the other signs positive, and \(\langle ij\rangle=\det(\lambda_i,\lambda_j)\). Crossing phases are common. A possible colliding pair may be relabeled into slots \(1,5\), with the negative-helicity numerator kept on the physical negative legs. In the first term the corresponding doubled bracket pole is canceled in modulus by the invariant. The second term has no such pole. Since the selected shapes exclude simultaneous collisions and soft rays, the tree is bounded in modulus and the integrated squared column norm is finite. This proves the trace assertion.
+
+Take incoming energies one and final momenta
+\[
+ k_3=(5/8,1/2,0,-3/8),\quad
+ k_4=(5/8,-1/2,0,-3/8),\quad k_5=(3/4,0,0,3/4).
+\]
+In a smooth helicity frame use the stereographic coordinate \(z=r e^{i\phi}\) centered on ray \(5\) and \(w=\sqrt{2/(1+|z|^2)}\). Spinors with \(k^0+\vec k\cdot\vec\sigma=\lambda\lambda^\dagger\) are
+\[
+ \lambda_1=w(1,z),\quad\lambda_2=w(-\bar z,1),\quad
+ \lambda_3=(1/2,1),\quad\lambda_4=(1/2,-1),\quad
+ \lambda_5=(\sqrt{3/2},0).
+\]
+The products of cyclic denominators are \(-9z^2(1+O(r))\) and \(9+O(r)\). The respective numerators including invariants are \(-48r^2(1+O(r))\) and \(-48+O(r)\). Thus uniformly in azimuth
+\begin{equation}\label{ir:harmonic}
+ {\cal M}=\frac{16}3(e^{-2i\phi}-1)+O(r),\qquad
+ |{\cal M}|^2=\frac{512}9(1-\cos 2\phi)+O(r).
+\end{equation}
+The accompanying rational calculation checks momentum conservation and the two leading harmonics. Their interference makes the limiting modulus nonconstant in every external phase convention. Its variation persists on an open set of shapes by continuity of the leading coefficients.
+
+If the Casimir sum were finite, the columns would have square-integrable angular covariant gradients after integration over \(X\). Indeed, decomposing rotations into the two horizontal generators and the right axial generator of weight four gives the gradient eigenvalue \(J(J+1)-16\). Completion of finite sums and Fubini give \(U(\cdot,X)\in H^1_{\rm loc}\) in a regular frame for almost every \(X\). Its norm \(F=\|U\|\) also belongs to this space since differences of norms are bounded by norms of differences. Center a polar chart at the observed ray \(5\) separately for each such \(X\). Conformal invariance of the two-dimensional Dirichlet integral and Poincar\'e's inequality on each circle imply
+\begin{equation}\label{ir:variance}
+ \int_0^{r_0}\frac{dr}{r}
+ \int_0^{2\pi}|F(r,\phi)-\overline F(r)|^2\,\frac{d\phi}{2\pi}<\infty ,
+\end{equation}
+where the bar is the circle mean. By \eqref{ir:harmonic} the inner integral tends to a strictly positive limit on a set of positive phase space measure. This contradicts \eqref{ir:variance}.
+\end{proof}
+
+At fixed coupling this reasoning would require a positive suboperator of the complete optical sum, a common Hilbert space for unresolved labels independent of \(n\), and persistence of the divergence in \eqref{ir:variance} on a set of positive energy and event measure. A leading perturbative rate gives no lower bound on a resummed response. Even an angular variation multiplied by \(r^\alpha\) for arbitrarily small fixed \(\alpha>0\) can remove this logarithmic divergence. Nor does an event rate by itself furnish the analytic crossing germ. The spin support detected here includes multiparticle orbital angular momentum and entails no claim of elementary higher-spin poles.

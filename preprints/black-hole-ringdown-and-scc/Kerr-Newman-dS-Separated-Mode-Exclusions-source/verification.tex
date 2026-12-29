@@ -1,0 +1,74 @@
+\section{What the computations verify}\label{sec:verification}
+
+\subsection{Separation of analytic and numerical inputs}
+
+The analytic steps include the choice of regular singular data, contour deformations, the link between the differential equations and wedges, the angular projection argument, the mean and residue formulas and the existence of the periodic Riccati solution. The computer-assisted part proves finite inequalities for the specified functions on closed sets. Real and complex balls are evaluated with Arb and Acb in FLINT~\cite{Arb}. Rounding an upper cap in the wrong direction would invalidate its use even if the printed subdivision depths stayed the same. In both \texttt{strip.cpp} and \texttt{phase.cpp}, the minimum in \eqref{eq:cap} is taken by direct comparison of two point upper endpoints.
+
+Table~\ref{tab:sweeps} indexes the computations. A pair means the same input was run in two builds. The release executable uses optimization level two. The other uses level one, address and undefined-behavior sanitizers, signed-overflow traps and disabled recovery. Both disable floating-point contraction. Their standard outputs must agree byte for byte. The linked arithmetic libraries are common to both. Agreement tests the implementation under two compilations and leaves the correctness of the libraries, compiler and source-to-formula correspondence as trust assumptions.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:sweeps}Paired interval jobs grouped by mathematical use. The cross-checks and supplementary calculations are included in the distribution. Precision is in bits.}
+\begin{tabular}{lrr}
+\toprule
+Calculation & Pairs & Precision\\
+\midrule
+Signed angular circle and backward band & 76 & 256\\
+Central, wide and photon-frequency circles & 220 & 256\\
+Local coupled zeros and inner connections & 20 & 256\\
+Scalar model coefficients and supplementary roots & 7 & 256\\
+Static and small-spin auxiliary tests & 274 & 256\\
+\midrule
+Additional circles and both spiral sweeps & 268 & 256\\
+Axis circle and spirals & 16 & 256\\
+Axis shooting and finer overlap & 80 & 256\\
+Orbit and slope & 1 & 352\\
+Prograde strip & 352 & 192\\
+Upper-band comparison & 352 & 192\\
+Coupled branch disks & 25 & 256\\
+\midrule
+Independent real mass bracket & 1 & 256\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full prograde strip has \(2816\) radius cells, \(3233\) damping leaves and \(11096064\) accepted arcs. The redundant upper-band sweep has \(9961472\) arcs. The additional near-synchronism sweep uses \(820736\) arcs. The backward and prograde spirals respectively use \(559111\) and \(967722\) path cells. On the axis the circle and spiral counts are \(131072\) and \(89791\). The direct axis proof stops at \(7/64\). The shooting data also extend to \(1/8\), including a finer independent subdivision of one extra panel above \(15/128\) into \(16\) jobs with \(8192\) accepted cells. These redundant calculations cannot affect which interfaces enter the proof.
+
+\subsection{The limited role of formal verification}
+
+There are \(137\) authored theorem declarations in two separate Lean~\cite{Lean} projects using version \(4.37.1\), with \(85\) in the first and \(52\) in the second. They verify algebraic, order and interval implications used to combine hypotheses. The two projects share a namespace. In particular each contains a different theorem named \texttt{Rotscc.earlier\_strict}, so there are \(136\) distinct qualified names across the two builds. The recorded kernel replays report exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for each declaration. The sources contain no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}.
+
+For example, \texttt{m2\_fixed\_435} derives a comparison with one half \emph{given} membership in a rational interval. The fixed point implications need contraction and displacement bounds. The projected-product and ground-division lemmas assume the appropriate matrices, functions and regularity. The phase obstruction uses a quantization identity and supplied error and clearance inequalities. The order lemmas \texttt{onset\_infimum} and \texttt{coupled\_infimum} require the relevant existence or strip statements as hypotheses. They cannot establish those hypotheses.
+
+The kernel does not construct the Kerr--Newman--de Sitter spectral problem, prove the ODE estimates or validate an Arb enclosure. In particular the existence of the periodic ratio and its connection with a physical determinant are outside the formalization. Theorems~\ref{th:scalar} and~\ref{th:branch} are computer-assisted mathematical arguments, with the separate formal checks limited to this supporting logic.
+
+\subsection{Reproduction}
+
+The companion archive contains the source programs, job arguments, two output streams, source-bound receipts, formal projects and checksum manifests. Its \texttt{README.md} distinguishes checking the archived bytes from repeating the integrations and replaying the proofs. Files in \texttt{r2} supply the preliminary circle bounds, local solves and auxiliary comparisons. Files in \texttt{r3} supply the remaining scalar estimates and uniform branch. The \texttt{geometry} directory gives the independent mass signs, exact orbit isolation and comparison with \eqref{eq:hod}. The tables in the appendix are reproducible from the archived integer endpoints.
+
+\begin{table}[h]
+\centering
+\caption{\label{tab:files}From a mathematical test to its numerical record. Within each directory the same stem identifies the source, argument list, paired outputs and receipt. The two tables called \texttt{base} in the archive have different domains. The axial proof uses the one under \texttt{r3/axis}.}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Test & Directory & Program stems\\
+\midrule
+Divided form and counter-rotation & \texttt{r2} & \texttt{signed}, \texttt{retro}\\
+Synchronism & \texttt{r2} & \texttt{scalar}, \texttt{scalarwide}\\
+Ray weight & \texttt{r2} & \texttt{scalarps}\\
+Residual detuning & \texttt{r3/retro} & \texttt{near}\\
+Two spiral orientations & \texttt{r3/retro} & \texttt{backward}, \texttt{pro}\\
+Axis form and paths & \texttt{r3/axis} & \texttt{circle}, \texttt{spiral}\\
+Axis determinant & \texttt{r3/axis} & \texttt{base}, \texttt{overlap}\\
+Rate and loop inequalities & \texttt{r3} & \texttt{rate}, \texttt{strip}, \texttt{phase}\\
+Double-root derivatives & \texttt{r2} & \texttt{asymptotic}\\
+Local radiative roots & \texttt{r2} & \texttt{modes}, \texttt{connect}\\
+Uniform radiative branch & \texttt{r3/coupled} & \texttt{branch}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A useful order of reproduction is to start with a single orbit cell or a single branch disk. The rate program returns two endpoint pairs and an interval for a lower derivative bound, followed by the number of subintervals. Read a pair \([l,u]\) with trailing exponent \(-d\) as \([l\,10^{-d},u\,10^{-d}]\). On a branch disk the eight interval fields after the identifier are the center, index, slope, absolute spin determinant, absolute interior wedge, contraction norm, scaled residual and absolute scaled angular derivative. The norm fields may have slightly negative lower endpoints from outward rounding. Only their upper bounds enter \eqref{eq:panelcontract}.
+
+The branch calculation and the prograde exclusion require different coverage checks. For the former the correction ball is identical on every spin disk, so overlap and uniqueness suffice. For the latter a count of successful arc tests alone would not prove coverage. The verifier reconstructs each ordered binary subdivision of the damping fraction, checks the starting dyadic endpoint of every leaf and requires the last endpoint to equal one in each radius cell. This accounts for a continuous frequency interval with integer operations.

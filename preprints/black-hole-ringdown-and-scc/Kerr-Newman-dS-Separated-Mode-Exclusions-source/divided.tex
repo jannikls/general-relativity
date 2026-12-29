@@ -1,0 +1,111 @@
+\section{Dividing out the horizon powers}\label{sec:divided}
+
+Throughout this section \(|g|\le G\) and \(s\ge0\). We first establish a uniform angular bound at any real part of frequency. The same calculation gives two low-frequency exclusions. In the circle calculations \(x\) now denotes the radial variable \((3-r)/2\), with the angular dependence entering only through \eqref{eq:angular}. Set
+\[
+ \begin{aligned}
+ D&=(3-b)/2,& C&=(3-d)/2,& \rho&=\sqrt D,& P&=x(1-x)(D-x),\\
+ J&=\frac1{4L(C-x)},& S&=r^2J,&
+ Y_0&=\frac{P'}{2(C-x)}+\frac{P}{4(C-x)^2}.
+ \end{aligned}
+\]
+Thus \(\Delta=16LP(C-x)\). A prime here differentiates in \(x\). The circle \(x=\rho\zeta,\ \zeta=e^{i\vartheta}\) encloses precisely the exterior singularities \(0,1\).
+
+\subsection{The form on one-sided Fourier series}
+
+For a radial polynomial \(p_i\), with \(p_0=A,\ p_1=1\), let \(A_i,B_i,H_i\) be the values of \(p_i/|\Delta'|\) at \(1,3,b\), respectively, with \(\Delta'\) in the original radius. Write
+\[
+ \begin{aligned}
+ E_i&=A_i-H_i,&N_i&=(1+D)B_i+(D-1)A_i+E_i,\\
+ I_i&=\rho(2B_i+E_i),& q_i&=-DB_i+N_i x-(B_i+E_i)x^2 .
+ \end{aligned}
+\]
+Then \(q_i/P=-B_i/x+A_i/(1-x)-H_i/(D-x)\). For \(z_0=z,\ z_1=-i\sigma m\) put \(q=\sum_i z_i q_i\). Divide \(\mathcal R\) by
+\[
+ (C-x)^{-1/2}\prod_{i=0}^1
+ \left[x^{-B_i}(1-x)^{-A_i}(D-x)^{H_i}\right]^{z_i}.
+\]
+The remaining factor \(v\) is holomorphic throughout \(|x|<D\) by \eqref{eq:indicial} and continuation from the interval. Its absolutely convergent Fourier series on the circle has only nonnegative indices. Substitution gives
+\begin{equation}
+ \begin{split}
+ (Pv')'+2qv'+\left(q'+Y_0+\sum_{i,j=0}^1 z_i z_j V_{ij}-J\lambda-sS\right)v&=0,\\
+ V_{ij}=\frac{q_i q_j(C-x)^2-p_i p_j/(64L^2)}{P(C-x)^2}& .
+ \end{split}
+ \label{eq:divided}
+\end{equation}
+At each of \(0,1,D\) the two values \(q_i(C-x)\) are the corresponding \(p_i/(8L)\) with a common sign, by the root derivatives. Hence the numerator is divisible by \(P\) exactly. Division precedes interval evaluation.
+
+Pair the negative equation with \(v\) in normalized circle measure. Take the real part and separate the multiplication operator
+\[
+ x-Y_0-\sum_{i,j}z_i z_j V_{ij}+J\lambda+sS .
+\]
+For \(X=2-2\Re\zeta\) move \(-kX\) to the differential form and \(+kX\) to this multiplier. Collecting powers of \(\zeta\) and symmetrizing the adjacent entries gives diagonal and edge modulus
+\begin{equation}
+ \begin{split}
+ d_n&=(1+D)n(n+1)-(2n+1)N_0g-2k,\\
+ e_n&=|-R_n+k+i\rho n(E_0t-E_1\sigma m)|,\qquad
+ R_n=\rho n^2-I_0gn,\qquad n\ge1 .
+ \end{split}
+ \label{eq:edges}
+\end{equation}
+For instance, the two entries contributing to edge \(n\), with one conjugated, are
+\[
+ -\rho n^2+k+2\rho n\sum_i z_i(B_i+E_i),\qquad
+ -\rho n^2+k+2\rho n\sum_i\bar z_i B_i .
+\]
+Their mean gives the entry in \eqref{eq:edges}. The diagonal formula includes \(n=0\). The subtraction of \(x\) from the differential part compensates for the shift of the constant row. Charge each edge to both adjacent diagonals using \(2|uv|\le |u|^2+|v|^2\).
+
+The signed circle enclosures give \(0<I_0<N_0,\ \rho-I_0G>.96\) and
+\[
+ \rho+(N_0-I_0)G+\big((N_0-I_0)G/(\rho-1)\big)^2<1.44 .
+\]
+Before charging the excesses over \(R_n-k\), the positive rows have balance
+\[
+ (\rho-1)^2 n(n+1)-\rho-(2n+1)(N_0-I_0)g>-1.44
+\]
+by completing the square. For row zero this comparison costs an additional \(k\) because there is just one edge. The estimate holds for \(|g|\le G\).
+
+\subsection{All frequencies and the signed low band}
+
+The program \texttt{signed.cpp} encloses \(256\) spin cells with \(2048\) closed semicircle arcs each, using reflection on the other half. It gives \(\Re J>.88,\ |J|<2,\ \Re S>1,\ |x-Y_0|<6,\ \Re V_{00}<0\) and
+\[
+ |V_{00}|<200,\quad |V_{01}|<40,\quad |V_{11}|<8,\quad
+ |\rho E_0|<4,\quad |\rho E_1\sigma|<.24 .
+\]
+Take \(T=|t|,\ M_1=|m|\) and \(k=0\). Each edge costs at most \((4T+.24M_1)^2/1.92\) beyond \(R_n\) by \(R_n>.96n^2\). Including the multiplier with \(|\lambda-j|\le .90 M_1(T+G)+.19(T^2+G^2)\), the lower bound per unit norm is
+\[
+ .88(j+s)-6-1.44-(4T+.24M_1)^2/.96
+ -200.38(T^2+G^2)-37.8M_1(T+G)-1.62M_1^2 .
+\]
+Using \(37.8GM_1\le .04M_1^2+.08\) shows that a mode must satisfy
+\begin{equation}
+ j+s<9+250T^2+46M_1 T+2M_1^2 .
+ \label{eq:jbound}
+\end{equation}
+
+Now take \(m>0,\ u=t/m\) and \(0\le u\le .05+.03a\). Define
+\[
+ \begin{aligned} B={}&\Re[(1-2cu)J+u^2 V_{00}-2u\sigma V_{01}+\sigma^2V_{11}]
+    \\ &-2G|\Im(uV_{00}-\sigma V_{01})|-2G(\sigma+w|u|)|\Im J|-G^2w\Re J ,\end{aligned}
+\]
+where \(c=\sigma\). By \eqref{eq:angular} the multiplier without the shift dominates \(m^2 B+m\Re J+\Re(x-Y_0)\). Here the \(g^2 V_{00}\) contribution has favorable sign. The same enclosures give
+\[
+ B>.095,\quad B+\Re(J+x-Y_0)>3.52-2.29(1-\cos\vartheta),\quad
+ |\rho(E_0 u-E_1\sigma)|<.24 .
+\]
+Indeed \(B\) is concave in \(u\) on this interval, so both endpoint tests suffice. Use \(k=1.145\). On the first edge \(R_1\) is within \(.19\) of \(k\) (use \(\rho<1.004,\ I_0G<.05\)), so the excess over \(R_1-k\) costs at most \(.38+.24m\). On edges \(n\ge2\) it costs at most \(.24^2 n^2m^2/(2(.96n^2-k))\le .044m^2\). Thus every row has margin at least
+\[
+ 3.52+.095(m^2-1)+.88(m-1)-1.44-1.145-.38-.24m-.088m^2>0.
+\]
+This excludes the entire band, in particular \(t=0\) for either sign of nonzero azimuth by conjugation.
+
+\subsection{The high angular part on the axis}
+
+For \(m=0,\ 0\le g\le G,\ t\ge0\), let \(T=1/12\) in this subsection. The axis circle test on \(64\) cells of \(w\) and \(2048\) arcs per half-turn gives \(N_0G<.05\) and
+\[
+ \Re(1.99J+x-Y_0+V_{00}/144)>3.5-1.2X .
+\]
+Take \(k=1.2\). The first edge is at most \(.24+4t\le R_1-k+.48+4t\). On the others \(R_n-k>.66 n^2\), so the extra expense is at most \(13t^2\) per edge. Directly, row zero costs at most \(2k+.05+.24+4t\). Thus \(2.69+4t+26t^2\) covers all rows. Replacing \(t^2\) by \(T^2\) in its product with \(\Re V_{00}<0\) costs at most \(200(t^2-T^2)_+\) for a lower bound. For \(j\ge1.99\) the resulting form per unit norm is at least
+\[
+ 3.5-2.69-4t-26t^2-400Gt-.38(G^2+t^2)-200(t^2-T^2)_+ + .88(j-1.99).
+\]
+At \(t\le T\) this exceeds \(.19\). For \(t\ge T\) and \(j\ge480t^2\) the substituted lower polynomial is increasing from a larger value. Both regions are therefore empty of modes.

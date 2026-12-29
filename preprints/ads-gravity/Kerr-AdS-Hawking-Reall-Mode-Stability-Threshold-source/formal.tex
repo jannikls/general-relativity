@@ -1,0 +1,168 @@
+\section{Formal verification}\label{sec:lean}
+
+Two implications admit separate checks in Lean. In the first, the input
+consists of stationary angular and radial data for both fields at every
+label. The conclusion is pointwise vanishing. In the second, the input
+consists of differentiating coefficient jets at an ordinary point.
+The conclusion is an invertible transformation of both spin systems
+to the same scalar system. We specify the interfaces because, for
+example, pointwise vanishing after orthogonal projection and the
+existence of a useful projection at complex frequency are different
+mathematical assertions. All declaration names below are relative to
+the public namespace \texttt{KerrAdS}.
+
+\subsection{Stationary data and reconstruction}
+
+In \texttt{separatedA} the parameters satisfy
+$0\le a<1$, $a\le q=R^2$, $R>0$, $m\in\mathbb N$,
+$t=ma(1-a^2)/(q+a^2)$ and $\Lambda\in\mathbb R$.
+A wave comprises two real components and their derivative data.
+The predicate \texttt{SolvesAt} requires actual derivatives in
+$(A v')'=(V+iW)v$ at the indicated interior point.
+The endpoint condition \texttt{Regular} requires continuity of $v$
+and $A v'$ on the closed interval. At a zero of $A$ the product
+has assigned value zero. No continuity of the unweighted derivative
+there is required. The angular input is a solution of (1) with these
+weighted traces, nonzero somewhere in the interior, zero at $-1$ and
+zero at $1$ unless $m=2$. The minus radial input has the analogous
+traces, zero horizon value and the real part of the prescribed potential.
+The imaginary part can be arbitrary, since it cancels in the current.
+
+For the other sign, \texttt{Profile.Ingoing} supplies $f,f',f'',E$
+with the first two derivative identities on $[0,1]$ and a derivative of
+$f''$ at $1$. These derivatives are taken on extensions, available
+from the regular expansions. The function $E$ is continuous and
+nowhere zero on the closed interval. With $T_x=iRt(x^2-1)$ the open
+interval equations are
+\[
+ E'=ET_x/F,\qquad
+ F f''-(2T_x+F')f'+(3T_x'+F''/2-\Lambda)f=0 .
+\]
+The plus field and its derivative data used in the matching conditions
+at zero are defined by
+\[
+ p=\frac{f}{FE},\qquad U=\frac{f'}{E}-(F'+T_x)p,\qquad p'=\frac{U}{F}.
+\]
+Thus the same $f$ enters both the field and the obstruction.
+\texttt{Profile.horizon\_rows} takes the limit of the residual and
+the difference quotient at $1$ to obtain the two horizon equations.
+The angular estimate includes the two dipole Bernstein sums and the
+bound $\Lambda\ge3+a^2$ when $t=0$. The result \texttt{noPole} then
+gives $f(1)=f'(1)=0$. Lean assigns zero to a quotient by zero. The
+substantive endpoint assertion in \texttt{Profile.traces} is that
+$p$ and $Fp'$ extend continuously to those values. The proof uses
+the ratio of difference quotients with $F'(1)\ne0$.
+\texttt{Profile.ode} recovers the interior divergence equation.
+For each square completion Lean differentiates the real current
+$\Re(\bar v A v')-Aj|v|^2$. A continuous extension with equal endpoint
+values and nonnegative interior derivative is constant by the
+mean value theorem. The strict radial term in (4) thus rules out a
+point where either field is nonzero, including when $a=q$.
+
+The structure \texttt{Spectrum} supplies a Hilbert basis indexed by
+$\mathbb Z\times\mathbb N$, the real separation parameters and regular
+angular waves with $m$ equal to the absolute azimuth. A lift taking zero
+to zero realizes each basis vector from its polar factor. Orthonormality
+then implies the required angular nontriviality. For each label,
+\texttt{Projected} supplies the radial data above and identifies the
+two actual inner products with the signed coefficients, conjugating for
+negative azimuth. Both coefficients may vanish. Applying
+\texttt{separatedA} label by label and Parseval to each field gives
+\texttt{projectedA}. Finally, \texttt{pointwiseA} assumes these data
+at every time for bounded continuous representatives on a chart with
+a finite Borel measure positive on every nonempty open set. Injectivity
+of the map into $L^2$ gives pointwise zero there at every time and
+interior radius. In the application the chart omits the poles, where
+continuity in regular frames finishes the argument.
+
+\subsection{The ordinary-point part of Lemma S}
+
+The structure \texttt{Star.Jet} stores the Taylor coefficients
+\[
+ \left(Y,Y',Y''/2,Y'''/6,Y''''/24,\ T,T',T''/2,\ \Lambda\right).
+\]
+The predicate \texttt{Scalar.Moving} requires their derivatives in the
+variable with $\dot z=Y$. For instance the derivative of $Y''/2$
+is $3Y(Y'''/6)$, and the top coefficients and $\Lambda$ have zero
+derivative. At the point in question assume
+\[
+ Y\ne0,\quad\Lambda\ne0,\quad s_r\ne0,\quad s_r^2=C_r,\quad
+ D\ne0,\quad\widehat D\ne0,\quad\det H\ne0 .
+\]
+Here $s_r$ is held constant and $C_r$ is the determinant on cubics.
+The calculation in \texttt{Star} gives the fourth-order jet action
+from its Taylor rows, the adjugate relation and translation invariance
+of the determinant. The modules \texttt{Reduction}, \texttt{Flow}
+and \texttt{SpinFlow} treat the half transformation, reversal and
+their derivatives. In particular the matrix derivative is an
+entrywise derivative of functions, including the inverse factors.
+
+Write $A_-$ and $A_+$ for the two raw matrices on $(v,Yv')$.
+The theorem \texttt{Scalar.Moving.lemmaS} gives transformations
+$X_\pm$ satisfying
+\[
+ \det X_\pm=\Lambda^2,\qquad
+ \dot X_\pm=\mathcal B X_\pm-X_\pm A_\pm,\qquad
+ \mathcal B=
+ \begin{pmatrix}
+ 0&1/\mu\\
+ \mu[T^2+Y(\Lambda+V_0)]&0
+ \end{pmatrix}.
+\]
+Indeed the final diagonal factor changes $(f,\dot f)$ to
+$(f,\mu\dot f)$, with $\mu=\Lambda^2/(D\det H)$.
+The identity \texttt{Scalar.Moving.maps\_solution} applies the product
+rule to solution columns. The coefficient formula uses the averaged
+matrix of Lemma S. For real quartic coefficients, real $\Lambda,s_r$
+and purely imaginary quadratic coefficients,
+\texttt{Scalar.scalar\_real} gives conjugation invariance of
+$\mathcal B,\mu,V_0$. The result \texttt{Scalar.trace\_determinant}
+also verifies the algebraic identity clearing the two inverse trace
+matrices, including vertical scalar jets.
+
+\subsection{Scope and replay}
+
+The derivation from the spacetime equations, the construction of the
+angular basis, the Frobenius and trace inputs and the complex-frequency
+projection are analytic arguments. So are the uniform estimates
+ensuring nondegeneracy in Lemma S, the choice of branch, the horizon
+and boundary correspondence and the preservation of analytic
+multiplicities. Lemmas C and P, the crossing and winding proofs,
+the full equivalence and the numerical certificates lie outside
+the Lean proof.
+
+The two clean Lean 4.37.1 builds each checked
+161 theorems among 305 explicitly named declarations. This count
+includes auxiliary results and witnesses. One witness uses
+$a=0$, $q=1$, $m=2$, $\Lambda=5$, $S=(1+u)^2$ and the zero radial
+pair. The other uses constant $Y=\Lambda=1$, $T=0$.
+There are no proof placeholders or added axioms. For each run the union of the
+axiom reports is \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. All theorem reports agree.
+The sole difference concerns the structure \texttt{Star.Jet},
+for which the Linux transcript lists no axioms and the macOS
+transcript lists these three. Three repetitions on the public
+build gave identical output. Rebuilding the earlier module under
+its original namespace on the same Mac reproduced the empty
+structure report. The generated constructor listed all three
+axioms under both names. Each run rejected
+all 13 separately compiled mutations, including changes to the derivative
+matching, the quotient defining $p$, the trace determinant and the field
+used for the minus projection. These tests measure sensitivity to the
+specified errors.
+
+The transcript \texttt{public.log} records a fresh arm64 macOS build of
+the distributed sources. The earlier x86-64 Linux run appears in
+\texttt{verification.log} with host and directory details removed
+and module names normalized. The file \texttt{digests.tsv} pairs the
+two sets of hashes. The public edition changes the project and namespace
+names, removes one comment label and serializes the mutation driver.
+The two platforms use the same Lean release, pinned dependencies and
+mathlib cache infrastructure.
+
+From the companion archive's \texttt{lean} directory run
+\texttt{python3 -B replay.py} to check both records and the public
+source digests offline. With Git and Elan available, run
+\texttt{python3 -B replay.py -{}-build} for a new kernel check.
+The driver builds in a temporary project, compares every axiom report
+and repeats the mutation tests.

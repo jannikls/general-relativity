@@ -1,0 +1,59 @@
+name: Lean source replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      empty_environment:
+        description: Replay all dependencies in an empty environment as an additional test
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Reserve swap for the polynomial identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          if (( $(awk '/^(MemTotal|SwapTotal):/ {s+=$2} END {print s}' /proc/meminfo) < 23000000 )); then
+            sudo fallocate -l 12G "$RUNNER_TEMP/lean.swap"
+            sudo chmod 600 "$RUNNER_TEMP/lean.swap"
+            sudo mkswap "$RUNNER_TEMP/lean.swap"
+            sudo swapon "$RUNNER_TEMP/lean.swap"
+          fi
+      - name: Install Elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 -o elan-linux.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan-linux.tar.gz" | sha256sum --check
+          tar -xzf elan-linux.tar.gz elan-init
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and inspect the project
+        shell: bash
+        run: bash replay.sh
+      - name: Replay the transitive import closure
+        if: github.event_name == 'workflow_dispatch' && inputs.empty_environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh --verbose KdsNonlinear 2>&1 | tee results/transitive.log
+      - name: Save textual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-audit
+          path: |
+            results/*.log
+            sources.sha256

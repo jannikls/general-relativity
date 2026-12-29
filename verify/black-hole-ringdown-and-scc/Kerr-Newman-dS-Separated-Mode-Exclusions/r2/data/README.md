@@ -1,0 +1,7 @@
+# Algebraic inputs and a numerical comparison
+
+The columns of [intertwiner.tsv](intertwiner.tsv) give the entry, powers of \(r,E,u,v,w,z,l\) and rational coefficient of each monomial in the matrix numerator of the radial spin map. Entries 0 through 3 are in row-major order. [The exact polynomial check](../../r3/coupled/map.py) reconstructs all four entries, tests the intertwining identity for each choice of sign and compares the constant terms with the two C++ implementations. The table has 1153 terms. Exactly 279 remain at \(r=0\).
+
+[centers.txt](centers.txt) is an auxiliary comparison with four previously computed ground continuation centers. The first five fields are a family index, a spin index \(i\), the number of spin steps, a damping index and the damping subdivision parameter. The associated rectangles have spin in \(0.9[i,i+1]/512\) and damping index in \([7,8]/16\). The last two fields enclose the Newton centers for \(s/g\) and \(\lambda_0/g\) on each panel. At the upper face \(g=\kappa_-/2\), the normalized coordinates are \(2s/\kappa_-\) and \(2\lambda_0/\kappa_-\). The two comparison radii are \(1/16\) and \(1/128\). The four centers cover the spin indices of all six supplementary rows in [joint.txt](../results/joint.txt).
+
+Those four reference centers serve only as a consistency check. They lie outside the paired run inventory. The tuned scalar mass in the main exclusion is bracketed separately by the [endpoint signs](../../geometry/ground-release.txt) and the uniqueness tests in the axisymmetric calculation.

@@ -1,0 +1,303 @@
+\section{An all-helicity tree example with nonzero cubic coupling}\label{sec:replacement}
+
+A solution of finitely many packet equations need not be the discontinuity of an analytic amplitude. Here we give a four-point example in which the functions themselves obey crossing. The construction uses a positive Virasoro--Shapiro contribution at closely spaced poles to control an interference at more widely spaced poles. We prove positivity before averaging the squared-mass scale. Both the analytic estimates and the accompanying exact arithmetic in this section are outside Lean.
+
+\subsection{The amplitudes and their pole matrices}
+
+Choose units of squared mass, put \(d=128\), and keep the real coupling \(0<|\gamma|\le10^{-7}\) fixed. For \(1\le R\le2\) write
+\[
+ (y,v,w)=(s,u,t)/R,\qquad b=\gamma R^2,\qquad
+ {\cal P}_a=\prod_{\xi=y,v,w}\frac{\Gamma(1-a\xi)}{\Gamma(1+a\xi)},
+ \qquad X=1-\frac{yv}{1+w}.
+\]
+In the conventions of Ref.~\cite{CLPS}, let
+\((\bar f,\bar g,\bar H)=(R^3 f,R^5g,H/R)/(8\pi G)\)
+for the reduced elastic, single-minus and all-plus functions at scale \(R\). With the string factors of Refs.~\cite{BKZ,CLPS}, take
+\begin{align}
+ \bar f&=(1-b^2)\frac{{\cal P}_d}{yvw}
+ +b^2\left[X^2\frac{{\cal P}_1}{yvw}+\frac2w+\frac1{1+w}
+                        +\frac7{1-w}-\frac4{2-w}\right],\label{rep:f}\\
+ \bar g&=b\,\frac{{\cal P}_1}{yvw},\qquad
+ \bar H=b\left[10yvw+\sum_{\xi=y,v,w}\sum_{a=1}^3 c_a\frac{\xi^4}{a-\xi}\right].
+ \label{rep:g}
+\end{align}
+Allow \(c\) anywhere on the segment from \((20/3,-10/3,0)\) to \((-25/3,80/3,-15)\). Average the \emph{unbarred} functions against the same smooth probability density supported on \([1,2]\) and positive inside.
+
+\begin{proposition}\label{rep:example}
+The averaged amplitudes have a continuous heavy spectrum with \(M^2=1/d\), the tree light terms, positive semidefinite matrices \eqref{gram:matrix} at all spins and vanishing spin-two arcs for compact interior transfer packets. At the second endpoint of the segment, \(h=0\) and for \(|\gamma|=10^{-7}\) one has \(q>1.5\times10^{-23}\). Uniform partial-wave density caps at fixed \(G>0\) fail, as does a linear growth bound for all such packets.
+\end{proposition}
+
+The elastic symmetry in \(y,v\) and the permutation symmetries of \(\bar g,\bar H\) hold termwise. At \(w=-1\), the gamma recurrence gives
+\({\cal P}_1/(1+w)\to1/(yv)\), so the apparent pole in \eqref{rep:f} cancels. At \(w=0\) the term \(2/w\) cancels the extra simple pole from the cross term of \(X^2\). Since \({\cal P}_a=1+2\zeta(3)a^3yvw+\cdots\), the light terms in \((f,g,H)/(8\pi G)\) are
+\[
+ \left(\frac1{stu}+\gamma^2\frac{su}{t},\quad
+ \frac{\gamma}{stu},\quad 10\gamma stu\right).
+\]
+In particular the square is preserved by keeping \(\gamma\) fixed in the average. Expansion of the local parts gives
+\begin{align*}
+ F_*=\frac{g_4}{8\pi G}
+ &=\mathbb E_R R^{-3}\big\{2\zeta(3)[(1-b^2)d^3+b^2]+8b^2\big\},\\
+ hF_*&=\mathbb E_R R^{-3} b\sum_a c_a/a,\qquad
+ q=\frac{\gamma^2}{d F_*}.
+\end{align*}
+The stated lower comparison follows from \(\zeta(3)<1.21\) by ten terms and an integral tail, and \(|b|\le\beta=4\times10^{-7}\). Its size illustrates how far this example lies from the reduced endpoint.
+
+For angular cosine \(z\) put \(\xi=(1-z)/2\) and
+\[
+ V_N(z)=\prod_{j=1}^{N-1}(1-N\xi/j).
+\]
+At a common pole \(y=n\), \(N=dn\), the coefficient of \(1/(n-y)\) in \({\cal P}_d/(yvw)\) is \(V_N^2/n^2\) for \(v=-n\xi\). Indeed the \(y\)-factor contributes \((-1)^{N-1}/[d(N-1)!N!]\), and the other factors give
+\((-1)^N dv(dv+N)\prod_{j=1}^{N-1}(dv+j)^2\).
+Use \(s^4 f(t,u)\), \(t^4 f(s,u)\), \((stu)^2 g\) and \(H\) in the scattering-plane phases for \(A,B,C,D\), respectively. Strip \(8\pi G R^2 n^2\) from the physical coefficients of \(1/(nR-s)\), and divide each partial-wave coefficient by \(2J+1\). Projection then integrates against \(P_J,d^J_{44},d^J_{40},P_J\), respectively, with measure \(d\xi\). Before projection the dense entries are \(V_N^2,d^4_{44} V_N^2,0,0\), of weight \(1-b^2\), and the coarse entries of weights \(b^2,b^2,b,b\) are
+\begin{align}
+ {\cal A}_1&=\left[1-\frac{n^2\xi(1-\xi)}{n+1}\right]^2 V_n^2
+       +7\,\mathbf{1}_{n=1}-16\,\mathbf{1}_{n=2},&
+ {\cal B}_1&=d^4_{44}\left[1-\frac{n^2\xi}{n-1-n\xi}\right]^2 V_n^2,\notag\\
+ {\cal C}_1&=n^2 d^4_{40} V_n^2/\sqrt{70},&
+ {\cal D}_1&=n^2 c_n,\quad c_n=0\ \ (n>3).
+ \label{rep:coarse}
+\end{align}
+Here \(d^4_{44}=(1-\xi)^4\), \(d^4_{40}=\sqrt{70}\,\xi^2(1-\xi)^2\). In \({\cal B}_1\) the bracket is \(2\) at \(n=1\). At \(n\ge2\) its product with \(V_n\) is
+\[
+ \left[1-\frac{(n^2+n)\xi}{n-1}\right]
+     \prod_{j=1}^{n-2}(1-n\xi/j).
+\]
+In particular all coarse contributions stop at \(J=2n+2\). Write \(A_0,B_0\) for the dense projections and \(A_1,B_1,C_1,D_1\) for those of \eqref{rep:coarse}, before applying the weights.
+
+\subsection{Positivity of the dense contribution}
+
+We give the four-dimensional form of the residue argument of Arkani-Hamed, Eberhardt, Huang and Mizera~\cite{AEHM}, Secs.~3 and 4. For every integer \(N\ge1\),
+\begin{equation}\label{rep:pos}
+ V_N(z)=\sum_{l=0}^{N-1}p_l P_l(z),\qquad
+ p_l\ge0,\quad \sum_l p_l=1,\quad p_l=0\ \text{if }N+l\text{ is even}.
+\end{equation}
+The normalization and parity follow by evaluation at one and reflection. To check the sign, extract the coefficient of \(X^{N-1}\) in \((1-X)^{N\xi-1}\) and put \(X=1-e^{-w}\). Thus \(p_l/(2l+1)\) is the residue at zero of
+\[
+ (1-e^{-w})^{-N}\int_0^1 e^{-Nw\xi}P_l(1-2\xi)\,d\xi .
+\]
+Integrating by parts until the polynomial disappears, the two endpoints give equal residues for \(N+l\) odd by \(w\mapsto-w\). The endpoint at zero contributes the factor
+\[
+ \sum_{j=0}^l\frac{(-1)^j(l+j)!}{j!(l-j)!(Nw)^{j+1}}
+ =\frac{l!}{N^{l+1}}\operatorname*{Res}_{v=0}
+ \frac{e^{Nv}w^l}{v^{l+1}(w+v)^{l+1}} .
+\]
+Set \(X=1-e^{-w-v},\,Y=1-e^{-v}\) with the \(Y\) circle inside the \(X\) circle. This change first translates the outer circle by \(v\), leaving the enclosed poles unchanged. Up to the positive constant \(2l!/N^{l+1}\) the iterated residue becomes the coefficient of \(X^{-1}Y^{-1}\) in
+\[
+ \frac{(X-Y)^{l-N}}{(1-X)(1-Y)L(X)L(Y)}
+ \left(\frac{1/L(Y)-1/L(X)}{X-Y}\right)^l,
+ \qquad L(X)=-\log(1-X).
+\]
+The Laurent coefficients are nonnegative. Indeed \(X/L(X)=\int_0^1(1-X)^t dt\) has nonpositive coefficients after the constant. Thus the divided difference has leading term \(1/(XY)\) and nonnegative remaining coefficients. Dividing the integral by \(1-X\) gives the other required signs. This proves \eqref{rep:pos}. Diagonal rotation elements multiply with squared Clebsch--Gordan coefficients, proving dense positivity. This treats every pole \(y=N/d\) with \(d\nmid N\) and all spins beyond the coarse range.
+
+\subsection{The finite calculation}
+
+For \(1\le n\le32\) use the conservative diagonals
+\[
+ a=(1-\beta^2)A_0-\beta^2|A_1|-\beta\max_c |D_1|,\qquad
+ b'=(1-\beta^2)B_0-\beta^2|B_1|.
+\]
+Only spin zero contributes \(D_1\). The ratios \(a/A_0,\ b'/B_0,\ (ab'-2\beta^2 C_1^2)/(A_0B_0)\), on their respective blocks, have positive denominators and are all greater than \(0.8618\). The counts are \(592,1024,528\). The smallest ratio is the first at \(n=3,J=0\), with floor \(242584593192735\) after multiplication by \(2^{48}\).
+
+The program \texttt{replacement/finite.py} checks these statements in rational arithmetic. It forms integer numerator polynomials for the products, squares them and integrates each monomial \(\xi^k\) by division by \(k+1\). It uses
+\[
+ P_m^{(\alpha,\delta)}(1-2\xi)
+ =\sum_{i=0}^m(-1)^i\binom{m+\alpha}{m-i}\binom{m+\alpha+\delta+i}{i}\xi^i.
+\]
+For \(B\) the projection factor is \((1-\xi)^4 P_{J-4}^{(0,8)}(z)\). For \(C\) it is
+\(\sqrt{(J-4)!(J+4)!}\,\xi^2(1-\xi)^2P_{J-4}^{(4,4)}(z)/J!\), whose normalization enters squared. The resulting exact floors agree with the \(448\)-bit interval calculation. The archive uses the rational computation for reproduction.
+
+\subsection{A uniform comparison beyond the finite levels}
+
+For the rest of the proof let \(n\ge33,\ 0\le J\le2n+2,\ J\ne1,3\) and set
+\[
+ H_m=\log(em),\qquad \ell=\log(16n/J),\qquad
+ S=J^2/(n\ell),\qquad S(0)=0.
+\]
+Use \(\ell\) only for \(J>0\), when \(\ell>2\). Let \(m_J\) be the smaller available dense diagonal, using the sole diagonal on a single channel.
+
+\begin{lemma}\label{rep:tail}
+The following are lower bounds on \(nH_n m_J\) and upper bounds on the indicated moduli.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+ & nH_n m_J & nH_n\max(|A_1|,|B_1|) & nH_n|C_1|\\ \midrule
+ S\le440 & 10^{-7} & 13000 & 0.098\\
+ S>440 & 10^{-8}e^{-0.014S}
+ &\multicolumn{2}{c}{10^7(1+S)^7 e^{-0.16S}}\\
+\bottomrule
+\end{array}
+\]
+Only entries that occur are compared.
+\end{lemma}
+
+\begin{proof}
+\emph{Dense lower bounds.}
+Draw a spin \(l\) with law \eqref{rep:pos}, put \(L=l(l+1)\), and define
+\[
+ Z_k=\prod_{i=0}^{k-1}[L-i(i+1)],\qquad
+ a_k=\mathbb E Z_k,\qquad R_i=a_{i+1}/a_i.
+\]
+These products vanish for \(l<k\) and are otherwise positive. Expanding \(V_N(1+2v)\) gives \(a_k=(k!)^2N^k e_k\), with \(e_k\) the elementary symmetric polynomial of the reciprocals \(1,1/2,\ldots,1/(N-1)\). Hence
+\begin{equation}\label{rep:ratios}
+ (i+1)N\log\frac{N}{i+1}\le R_i\le(i+1)NH_N,
+ \qquad R_i/(i+1)\ \text{is nonincreasing}.
+\end{equation}
+Indeed \((i+1)e_{i+1}/e_i\) averages the sum of unused reciprocals with product weights on \(i\)-subsets. It is at least the harmonic sum from \(i+1\) to \(N-1\). Newton's inequalities give monotonicity.
+
+Write \(u=(J+4)/2,\ U=u(u+1)\). If \(K^2\ge12U\) and \(p=\Pr(U\le L\le K^2)\), then
+\begin{equation}\label{rep:bins}
+ m_J\ge p^2/(32K^2).
+\end{equation}
+For even \(0\le q'\le J+4\), partition integers from zero to \(K\) into at most \(2K/(q'+1)\) bins of size at most \(q'+1\). Two independent draws lie in the stated range and in the same bin with probability at least \(p^2(q'+1)/(2K)\). Such spins \(l,m\) meet the triangle and parity rules for \(q'\). Set \(h'=(l+m+q')/2,\ T_j=\binom{2j}{j}\). The Gaunt integral with measure \(dz/2\) is
+\[
+ \int_{-1}^1 P_lP_mP_{q'}\,\frac{dz}{2}
+ =\frac{T_{h'-l}T_{h'-m}T_{h'-q'}}{(2h'+1)T_{h'}}
+ \ge\frac{1}{8(q'+1)K}.
+\]
+In fact \(4^j/\sqrt{4j+1}\le T_j\le4^j/\sqrt{3j+1}\) by successive ratios. The \(h',h'-q'\) factors give at least \(\sqrt3/2\) after removing powers of four, the two other roots cost at most \(2q'+1\), and \(2h'+1\le3K\). Thus each normalized even projection of \(V_N^2\) in this range is at least \(p^2/(16K^2)\). For \(B_0\), expand \(d^J_{44}d^4_{-4,-4}\) against \(P_{q'}\). The weights \(|\langle J,4\,;\,4,-4\mid q',0\rangle|^2\) have exactly half their mass on even \(q'\). Reversing the two magnetic signs gives an orthogonal state, multiplying each coupled component by \((-1)^{J+4-q'}\). This proves \eqref{rep:bins}.
+
+For \(S\le440\) take \(K^2=6R_0\). Then \(U/R_0\le0.46\). For \(J<160\) use \(N\ge4224\) and \(4U\le163\cdot165\). Otherwise \(4U\le1.064J^2\), and
+\(\log N=2\ell+\log(S\ell/2)\ge2\ell\) for \(S\ge1\). For \(S<1\) use \(\ell\le\log N\). By \eqref{rep:ratios}, \(\mathbb E L^2=R_0(R_1+2)\le2.01 R_0^2\), so Paley--Zygmund and the second moment bound give
+\[
+ p\ge(1-0.46)^2/2.01-2.01/36>0.08 .
+\]
+Now \(NH_N/(nH_n)<267\), giving the first lower bound by \eqref{rep:bins}.
+
+For the other regime take the first \(k\ge1\) with \(R=R_{k-1}\ge2U\). Such a \(k\) occurs by \(J+4\), since \(\log(N/(J+4))>4\). Tilt the law by \(Z_k/a_k\). The probability of \(L<U\) is then at most \(U/R\), using \(Z_k\le U Z_{k-1}\) there. The tilted mean is
+\[
+ R_k+k(k+1)\le 2R+k(k+1)\le2.01R
+\]
+since \(k\le2n+6,\ R\ge4kN\). The tilted mass on \([U,6R]\) therefore exceeds \(0.16\). Returning to the original law, \eqref{rep:ratios} gives
+\[
+ p\ge0.16\,\frac{a_k}{(6R)^k}
+ \ge0.16\,\frac{k!}{(6k)^k}\ge \frac1{40}e^{-2.8(k-1)},
+\]
+where \(\log k!\ge k\log k-k+1\). When \(k\ge2\), \(2U>R_0\ge N\log N\) forces \(J\ge200\), so
+\[
+ (k-1)N\log(N/(k-1))<2U\le0.53J^2 .
+\]
+First \(k-1<0.14J^2/N\) since the logarithm exceeds four. This improves the logarithm to \(>2\ell\), giving \(k-1<0.265 S/128\), also true for \(k=1\). In \eqref{rep:bins} take \(K^2=6R\le6kNH_N\), use \(k\le e^{k-1}\) and \(6.6\cdot0.265/128<0.014\).
+
+\emph{Coarse projections on the real interval.}
+Use \(r=n(1-|z|)/2\) of density \(2/n\) on \([0,n/2]\). After reflection let \(V=\prod_{j=1}^{n-1}(1-r/j)\), let \(W\) omit \(j=1\), and put \(T=\max(|V|,|W|)\). On the forward side \(n-1-r\ge0.46n\). On the backward side the apparent denominator of \({\cal B}_1\) cancels against the first factor, giving a bound \((r/n)^4(|V|+n^2|W|)^2\). Thus the first two functions in \eqref{rep:coarse} have modulus at most \(100(1+r)^4T^2\), and the third at most \(r^2|V|^2\). The real projectors are bounded by one.
+
+For \(r<1\) we have \(|V|\le e^{-r\log n}\), \(T\le e^{-r(\log n-1)}\). For \(k=\lfloor r\rfloor\ge1\),
+\[
+ T\le\binom{n-1}{k}^{-1}
+ \le\frac{k}{n-1}2^{1-k},\qquad
+ T\le\frac{k(k-1)}{(n-1)(n-2)}2^{2-k}\quad(k\ge2).
+\]
+Indeed replace \(|j-r|\) by \(k+1-j\) for \(j\le k\) and \(j-k\) otherwise. Omitting \(j=1\) only removes a bound \(k\ge1\). Extract one or two factors from the binomial and use \(\binom ab\ge(a/b)^b\) for \(b>0\). The two sums
+\[
+ \sum_{k\ge2}(k+1)^2 k^2(k-1)^2 4^{2-k}<1033,\qquad
+ \sum_{k\ge1}(k+1)^4 k^2 4^{1-k}<705
+\]
+follow by differentiating a geometric series. Integration, using \(1+r\le2(k+1)\), yields
+\begin{align*}
+ nH_n |C_1|&\le 2H_n\left[\frac1{4\log^3 n}+\frac4{(n-1)^2}
+       +\frac{1033}{(n-1)^2(n-2)^2}\right]<0.098,\\
+ nH_n \max(|A_1|,|B_1|)&\le
+ 200H_n\left[\frac8{\log n-1}+\frac{16\cdot705}{(n-1)^2}\right]<13000 .
+\end{align*}
+Each right side decreases from \(n=33\).
+
+\emph{Large spin and complex rotations.}
+For \(S>440\), choose the imaginary angle \(i\eta\) and shift \(\sigma\) by
+\[
+ \eta=\frac{J}{4n\ell}<0.26,\qquad
+ \frac{n\eta^2}{4}\le\sigma=\frac n2(\cosh\eta-1)
+ \le0.252 n\eta^2\le0.008S,\qquad \sigma/n<0.017 .
+\]
+Lift \eqref{rep:coarse} to rotations \(U\) with \(z=U_{33}\), replacing \(d^4_{4a}\) by \(D^4_{4a}(U)\). The resulting functions are polynomials in the entries after the divisor cancellation. Continue on the right by a rotation of angle \(i\eta\) about a uniformly distributed real axis. Averaging over the axes acts by a scalar on each spin by conjugation invariance. Its trace determines the scalar, so the reciprocal is
+\[
+ \frac{2J+1}{\sum_{j=-J}^J e^{j\eta}}
+ \le [1+(2J+1)\eta] e^{-J\eta}\le2(1+S)e^{-S/4}.
+\]
+Here \(1-e^{-x}\ge x/(1+x)\) for \(x\ge0\). The normalized projection is therefore bounded by this reciprocal times a bound on the absolute Haar mean of the continued function. The projector in this integral is evaluated on the original real group.
+
+Reflect according to the original hemisphere and denote the continued endpoint variable by \(a+it\), retaining \(r\) for the real, unshifted one. Rodrigues' rotation formula gives
+\begin{equation}\label{rep:shift}
+ |a-r|\le\sigma,\qquad |t|\le2\sqrt{\sigma r(1+\sigma/n)},\qquad
+ |a+it|\le1.43(r+\sigma).
+\end{equation}
+Indeed the imaginary term is bounded by \(n\sinh\eta/2\) times the transverse component, at most \(2\sqrt{r/n}\). The last inequality follows by squaring. Also \(|z|\le\cosh\eta\), since the real and imaginary parts of the continued unit vector are orthogonal with lengths bounded by \(\cosh\eta,\sinh\eta\).
+
+Evaluate \(V,W,T\) now at \(a+it\). Each continued function obeys
+\begin{equation}\label{rep:continued}
+ |{\cal F}|\le100(1+r+\sigma)^4 T^2 .
+\end{equation}
+For \({\cal A}_1\) use \eqref{rep:shift} for the nearer factor and \(n+\sigma\) for the farther. For forward \({\cal B}_1\) use \(|n-1-a-it|\ge0.45n\) and \(|D^4_{44}|\le e^{4\eta}<3\). Backward, the scalar before squaring is bounded by \(|V|+n(n+\sigma)|W|\). The highest weight element is the eighth power of a spin-half entry, whence
+\[
+ |D^4_{44}|\le(\sqrt{r/n}+e^{\eta/2}-1)^8
+ \le 25(r+\sigma)^4/n^4 .
+\]
+Here the spinor operator changes in norm by at most \(e^{\eta/2}-1\le1.1\sqrt{\sigma/n}\). For \({\cal C}_1\), \(D^4_{40}/\sqrt{70}\) is \((U_{13}\pm i U_{23})^4/16\) up to phase. The base before the fourth power is bounded by
+\(2\sqrt{r/n}+\sqrt{2}(e^\eta-1)\le2\sqrt{r/n}+3.3\sqrt{\sigma/n}\).
+Cauchy--Schwarz gives \eqref{rep:continued}.
+
+\emph{The region \(r\le256\sigma\).}
+The continued \(z\) lies in the filled ellipse with semiaxes \(\cosh\eta,\sinh\eta\) by the orthogonality above. On its boundary \(z=\cos(\theta+i\eta)\). The Fourier coefficients of \(P_l(\cos\theta)\) are nonnegative by spectral resolution of the rotation in its diagonal matrix element. They are symmetric, so the maximum modulus principle and \eqref{rep:pos} give \(|V|\le V_n(\cosh\eta)\). Also \(|W|\le2V_n(\cosh\eta)\). Divide by the first factor if its modulus is at least \(1/2\), and otherwise all remaining factors have modulus at most one. Integrating \(\log(1+\sigma/x)\) from zero to \(n\) gives
+\[
+ \log\big[V_n(\cosh\eta)^2\big]
+ \le 2\sigma[1+\log(1+n/\sigma)]\le0.087 S.
+\]
+Indeed \(n/\sigma\le e^{2\ell}\ell^2/4\). Since \(\ell\ge2\),
+\(e^{-2\ell}+\ell^2/4\le\ell^2/e\), and the bracket is at most \(2\ell+2\log\ell\le2.74\ell\). Use \(\sigma\le0.252S/(16\ell)\). Moreover \(H_n=1+2\ell+\log(S\ell)-2\log16\le 1+3\ell+S\), so \(H_n\sigma\le S^2\). Combining \eqref{rep:continued}, the measure \(2\,dr/n\), and the reciprocal character, the near contribution multiplied by \(nH_n\) is at most
+\[
+ 409600(1+S)H_n\sigma(1+257\sigma)^4 e^{-0.163S}
+ \le 7\cdot10^6(1+S)^7 e^{-0.163S}.
+\]
+
+\emph{The region \(r>256\sigma\).}
+We prove
+\begin{equation}\label{rep:far}
+ T\le e^2\exp[-r\log(n/r)/8].
+\end{equation}
+If \(a>n/2\), then \(|W|\le|V|\) and we may reflect the full product again. Thus \(a\le n/2\), \(255r/256\le a\le257r/256\), and \(\pi|t|\le0.40a\) by \eqref{rep:shift}. For \(k=\lfloor a\rfloor\ge1\) make the integer distance replacements used on the real interval, retaining the imaginary part. Each of the two sequences of distances incurs a factor at most
+\(\prod_{j\ge1}\sqrt{1+t^2/j^2}\le e^{\pi|t|/2}\)
+by the product formula for the hyperbolic sine. Thus for \(h'=\log(n/r)\ge\log2\),
+\[
+ \log T\le-\log\binom{n-1}{k}+\pi|t|
+ \le -k(h'-0.035)+0.40a,
+\]
+as \(\log[(33/32)(257/256)]<0.035\). When \(k\ge4\), \(k\ge0.8a\), so the bound is at most \(-rh'/8\). For \(1\le k<4\), \(k\ge a/2\) and the loss \((0.035/2+0.40)a\) is less than two. If \(a<1\), using \(\log(1+x)\le x\) for each squared modulus from \(j=2\) onward and charging \(|t|\) for the first factor gives
+\[
+ \log T\le -a(\log n-1)+\tfrac38(a^2+t^2)+|t|.
+\]
+Here \(\sum_{j\ge2}j^{-2}\le3/4\). Substituting \(\log n=h'+\log r\), the loss is at most
+\(1+3[1+(0.4/3)^2]/8+0.4/3+257/(256e)<2\)
+by \(r\log(1/r)\le1/e\). This proves \eqref{rep:far}.
+
+Finally
+\[
+ H_n\int_0^{n/2}(1+2r)^4 e^{-r\log(n/r)/4}\,dr <10^9 .
+\]
+Below \(\sqrt n\) use \(\log(n/r)/4\ge0.09H_n\), then substitute \(t=H_n r\). Above it use \(H_n\le r\) and \(\log(n/r)/4\ge1/6\). The two majorants integrate to
+\(\sum_{k=0}^4\binom4k2^k[k!(100/9)^{k+1}+(k+1)!6^{k+2}]\)
+on the positive line. Hence the far contribution multiplied by \(nH_n\) is at most
+\(400 e^4\,10^9(1+S)e^{-S/4}\). Adding the near estimate proves the second row.
+\end{proof}
+
+All numerical comparisons in the lemma have rational certificates in \texttt{replacement/tail.py}. For example the script encloses \(e^x\) for rational \(x\ge0\) by the Taylor sum through \(m\) and that sum plus \((x^m/m!)\rho/(1-\rho)\), where \(\rho=x/(m+1)<1\). It bounds logarithms by comparison of exponentials and evaluates the geometric sums by finite differences. These checks cover scalar inequalities. The functional estimates and the uniformity in spin are proved above.
+
+For \(S>440\) the coarse-to-dense ratio is bounded by
+\[
+ 10^{15}(1+S)^7e^{-0.146S}<410000,
+\]
+since the expression decreases there. In both regimes Lemma~\ref{rep:tail} gives \(A,B>0.97m_J\) on the available diagonals, \(|C|<0.4m_J\) and \(D=0\). This proves \eqref{gram:matrix} on the tail. Together with the finite calculation it proves positivity at every pole and spin. Positive averaging preserves these inequalities. Every heavy pole \(s=RN/d\) now contributes a smooth density on \([N/d,2N/d]\), locally a finite sum.
+
+\subsection{High-energy behavior and limits of the example}
+
+It remains to justify the arc and cap statements of Proposition~\ref{rep:example}. Fix a spacelike transfer \(-r\), with \(0<r<M^2/4\). At large \(w\) the rational terms of \eqref{rep:f} sum to \(O(w^{-3})\). In \eqref{rep:g}, polynomial division, \(3\sum c_a=10\) and \(\sum a c_a=0\) give \(\bar H=O(1)\). With \(Y=ay,\ V=av\) and \(V=-ar/R\), reflection gives
+\[
+ {\cal P}_a=\frac{\Gamma(1-V)}{\Gamma(1+V)}
+ \frac{Y+V}{Y}\left[\frac{\Gamma(Y+V)}{\Gamma(Y)}\right]^2
+ \frac{\sin\pi(Y+V)}{\sin\pi Y}.
+\]
+Use the crossed variables for the other half-plane. Away from the pole sequences Stirling's estimate bounds the physical gamma contributions by \(O(|s|^{2-2ar/R})\) uniformly in \(R\). When \(w\) is fixed, \(X=O(|s|^2)\) is compensated by the fixed helicity prefactor \(t^4\). When \(y\) or \(v\) is fixed, \(X=O(1)\).
+
+The average gives the same power control near the real axis. For \(0<|\Im s|\le1\) expand the sine ratio into a constant and a multiple of \(\cot\pi Y\). Write the latter as a constant plus a multiple of \(\partial_Y\log(1-e^{\pm 2\pi iY})\), choosing the decaying sign. Integrate by parts in \(R\), using \(1/(\partial_R Y)=O(1/|s|)\). A derivative of the smooth prefactor costs at most an additional \(O(\log |s|)\) in its estimate. The logarithm has bounded \(L^1(dR)\), by changing variables to \(\Re Y\) and majorizing its modulus by a constant plus the absolute logarithm of the distance to the nearest integer. Thus the physical entries are \(o(|s|^2)\) locally uniformly in transfer. Spin sums for these contours can be taken at each energy before mass integration. For any fixed Taylor order \(k\) the elastic forward products in physical transfer have coefficients \(O(H_n^k)\) after the common pole factor is removed, by the harmonic sum in \(V_N\) and the cancelled divisor in \({\cal B}_1\). The corresponding elastic moments converge by \(\sum n^{-3}H_n^k<\infty\).
+
+The stronger linear packet bound fails already in the single-minus entry. At \(t=-r,\ s=r/2+iY,\ u=r/2-iY\), \({\cal P}_1\) is positive and of order \((Y/R)^{-2r/R}\). The prefactor after division by the pole is \(stu=-r(Y^2+r^2/4)\). A nonzero nonnegative smooth packet supported on an interior interval up to \(r_{\max}\) therefore gives magnitude at least a constant times \(|\gamma|Y^{2-2r_{\max}}\).
+
+For the cap, consider \(d\nmid N\) and \(n=N/d\). On \(N\xi\le1/(2H_N)\) the harmonic sum gives \(V_N\ge1/2\). Thus the spin-zero projection of \(V_N^2\) is at least \(1/(8NH_N)\). Its physical residue carries \(8\pi G R^2(1-b^2)n^2\), and the mass average at \(R=s/n\) supplies a Jacobian \(1/n\). Any closed interior interval of scales contributes order \(d\,s\) such levels at large \(s\), each with averaging density bounded below. Together they give a spin-zero density bounded below by a positive constant times \(Gs/\log(e d s)\). This completes the proof of Proposition~\ref{rep:example}. The example concerns leading four-point data and gives no ultraviolet completion.

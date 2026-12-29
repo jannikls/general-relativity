@@ -1,0 +1,384 @@
+\subsection{Certified intersections and an opposite-sign counterexample}\label{sec:enclosures}
+
+The two determinations of the crossing direction have different uses.
+At a single root one can differentiate the complex matching determinant.
+Over an entire spin interval, a difference of the indices in (F3)
+counts the net flux across the real axis. The second calculation
+includes contacts between sampled roots.
+
+\begin{proposition}[Finite azimuths at fixed horizon radius]\label{prop:finite}
+At $R=3/5$ there are distinct stationary points with the enclosures and
+growth derivatives in Table~\ref{tab:crossings}. Each is simple in
+frequency on the indicated angular branch. For $m=10$ the same branch
+$j=0$ meets the level $x_-=-2$ at two listed spins with opposite growth derivatives.
+The total growing multiplicities at the indicated spins and the changes
+between them are those of Table~\ref{tab:checkpoints}.
+\end{proposition}
+
+\begin{table}[tb]
+\caption{\label{tab:crossings}Stationary intersections ordered by spin
+within each azimuth. Each printed $a$, $\lambda=\Lambda-b$ and slope
+encloses its exact value within half a unit of the last place shown.
+The pair $(\pm,n)$ means $x_\pm=n$ in (F2). Positive slopes give entries
+into the growing half-plane as $a$ increases at fixed $R$.}
+\centering
+\small
+\begin{tabular}{@{}r@{\quad}r@{\quad}r@{\quad}r@{\quad}c@{\quad}r@{}}
+\toprule
+$m$ & $j$ & $a$ & $\lambda$ & Level & $\partial_a\Im\nu$\\
+\midrule
+$8$ & $0$ & $0.464407291343$ & $15.568975040$ & $(+,-1)$ & $+3.299089379\times10^{-4}$ \\
+\addlinespace
+$10$ & $0$ & $0.444280435282$ & $28.902120294$ & $(+,-1)$ & $+1.124499628\times10^{-5}$ \\
+$10$ & $0$ & $0.673515876737$ & $1.938673264$ & $(-,-2)$ & $+5.383455405\times10^{-3}$ \\
+$10$ & $0$ & $0.705556936545$ & $-0.175672541$ & $(-,-2)$ & $-1.003640824\times10^{-2}$ \\
+\addlinespace
+$12$ & $0$ & $0.429682535081$ & $45.720196196$ & $(+,-1)$ & $+3.553806498\times10^{-7}$ \\
+$12$ & $0$ & $0.547256444819$ & $21.456292826$ & $(-,-2)$ & $+2.291040724\times10^{-4}$ \\
+$12$ & $0$ & $0.828704620537$ & $-4.951759267$ & $(-,-2)$ & $-2.894649502\times10^{-1}$ \\
+\addlinespace
+$16$ & $0$ & $0.411237920714$ & $89.362704490$ & $(+,-1)$ & $+3.331465710\times10^{-10}$ \\
+$16$ & $0$ & $0.479647622963$ & $61.698663716$ & $(-,-2)$ & $+1.763917778\times10^{-7}$ \\
+$16$ & $1$ & $0.509771213015$ & $78.036515033$ & $(+,-1)$ & $+5.275131341\times10^{-10}$ \\
+$16$ & $0$ & $0.621512240893$ & $22.348360023$ & $(+,-2)$ & $+2.310106228\times10^{-4}$ \\
+$16$ & $1$ & $0.736522360488$ & $23.950246052$ & $(+,-1)$ & $-7.733560577\times10^{-6}$ \\
+$16$ & $0$ & $0.818309219686$ & $-2.857583971$ & $(+,-2)$ & $-3.850166393\times10^{-2}$ \\
+$16$ & $0$ & $0.893016997180$ & $-6.323851387$ & $(-,-2)$ & $-6.250361771\times10^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tb]
+\caption{\label{tab:checkpoints}Counts over all angular indices at the
+specified $m$. Consecutive spins delimit the intervals in the last
+column. Spin numerators in the second column are exact.}
+\centering
+\small
+\begin{tabular}{@{}r@{\quad}l@{\quad}c@{\quad}l@{}}
+\toprule
+$m$ & $100a$ & Growing multiplicity & Entries minus exits\\
+\midrule
+$8$  & $36,90$ & $0,1$ & $+1$\\
+$10$ & $36,50,69,90$ & $0,1,2,1$ & $+1,+1,-1$\\
+$12$ & $36,50,65,90$ & $0,1,2,1$ & $+1,+1,-1$\\
+$16$ & $36,45,50,55,65,76,85,90$ & $0,1,2,3,4,3,2,1$ & $+1,+1,+1,+1,-1,-1,-1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We prove the proposition in the following steps. Each input for a root
+is a box of radius $10^{-65}$ in both real coordinates $(a,\lambda)$
+about the corresponding exact decimal pair in \texttt{interval/roots.txt}.
+Table~\ref{tab:crossings} gives shorter enclosures for reading. Local
+uniqueness refers to the original boxes. For each additional fixed spin
+we first approximate $\lambda$ by scalar Newton iteration on the
+angular determinant, retaining a dyadic midpoint as the trial center.
+Only the subsequent inclusion test is used to infer existence.
+
+\subsection{Two real equations and their complex continuation}
+
+Write $\nu=w+ma$. We evaluate at exact synchronism
+\[
+ \nu=\nu_*(a)=\frac{ma(1+q)}{q+a^2},
+ \qquad w=\nu-ma,\qquad \Lambda=\lambda+b .
+\]
+In forming partial derivatives we first allow $\nu,\lambda,a$ to vary
+independently. For the two polar expansions take $u=e(1-\xi)$ with
+$e=\pm1$ and $0\le\xi\le1$. In this subsection primes denote
+$\xi$ derivatives. For $C=m\Xi-aw(1-u^2)-eB'$ the angular equation is
+\[
+ B^2 S''+BB'S'+\big[B(\Lambda+8awu+3B''/2)-C^2\big]S=0 .
+\]
+Indeed $\partial_u B=-eB'$, so $C=-(U-\partial_u B)$. Let $S_e$ have
+leading coefficient one at the regular exponent $m/2-e$. Since the two
+coordinates have opposite orientations at the equator, the angular
+determinant is $f=(S_+'S_-+S_+S_-')(1)$.
+
+For the radial expansion take $x=1-\xi$, with the horizon at $\xi=0$.
+Put
+\[
+ \begin{aligned}
+ P&=qY=q+bx^2-(q+b+a^2/q)x^3+(a^2/q)x^4,\\
+ W&=iR\big[w-a(m\Xi-aw)x^2/q\big],\qquad \Phi'=W/P .
+ \end{aligned}
+\]
+Set $v_-=Ye^{-\Phi}y$ and $v_+=Y^{-1}e^{-\Phi}p$. In the $\xi$
+coordinate the spin $s$ potential in (1) becomes
+$-(W+sP'/2)^2/P+2sW'+3P''/2-\Lambda$. Indeed
+$\partial_z=-R\partial_\xi$ and $W=-RT$. On putting $k=-s$, the
+logarithmic derivative of the multiplier of $h=y,p$ is
+$(kP'/2-W)/P$. Thus conjugation cancels the square in the potential
+and gives
+\[
+ P h''+\big[(1+k)P'-2W\big]h'
+   +\big[(3+k)P''/2-(1+2k)W'-\Lambda\big]h=0 ,
+ \quad k=2,-2,
+\]
+respectively. We take $y(0)=1$ and clear the exceptional rows of $p$
+as specified below. At $\xi=1$ the identities $Y=1$, $Y'=0$,
+$\Phi'=iw/R$ give the holomorphic radial residual
+\[
+ H=(y'p+yp'-2iwyp/R)(1).
+\]
+In particular $H$ is the determinant up to a nonzero common factor.
+
+At real synchronism $W(0)=0$ and $p$ has order two at the horizon.
+Both physical profiles then vanish to order one, and their equations
+are conjugate. Uniqueness of the higher-power line gives
+$v_+=c\overline{v_-}$ with $c\ne0$. At the boundary the matched
+determinant is therefore proportional to the real part of the product
+of $\overline{v_-}$ with its derivative. The phase derivative there is
+pure imaginary. Thus the real equations for inclusion are
+\[
+ f=0,\qquad g=\Re(\overline{y}y')(1)=0.
+\]
+We use the full system $(f,H)$ for the derivative of the mode.
+In particular, conjugation in the expression for $g$ is used only
+on the real slice.
+
+\subsection{Propagation of values and derivatives}
+
+Each number in the calculation has four coefficients, in the algebra
+\[
+ c_0+\sum_{i=1}^3 c_i\epsilon_i,\qquad
+ \epsilon_i\epsilon_j=0,\qquad
+ \|c\|=|c_0|+\sum_{i=1}^3|c_i| .
+\]
+The three coordinate increments for $(\nu,\lambda,a)$ are
+$\epsilon_i/4096$. Multiplication gives the product rule and
+submultiplicativity of the displayed norm. For $b_c=\sum_{i>0}|c_i|<
+|c_0|$, the inverse has norm at most
+$|c_0|^{-1}+b_c|c_0|^{-2}\le (|c_0|-b_c)^{-1}$ by expansion to first
+order. We conjugate the coefficients when evaluating real derivatives
+of $g$. For $f,H$ the derivatives in real coordinate directions agree
+with the complex partial derivatives by holomorphy.
+
+Write the equation to be integrated as $P h''+Q h'+V h=0$, recycling
+the letters for the coefficient polynomials. Let $P_i,Q_i,V_i$ be
+their Taylor coefficients at the current center $\xi_0$, defined to be
+zero outside their ranges. Their respective degrees are bounded by
+$(8,7,6)$ in angle and $(4,3,2)$ radially. Let $d$ be the vanishing
+order of $P$, namely two at a pole, one at the horizon and zero at an
+ordinary point. For a step of length $\sigma$ use the expansion
+\[
+ h(\xi_0+\sigma v)=\sigma^r v^r\sum_{n\ge0}z_n v^n ,
+\]
+where $r=m/2-e$ for the initial angular step and $r=0$ otherwise.
+Matching the coefficient of degree $n+r+d-2$ gives the recurrence
+$\sum_{j=0}^{\min(9,n)}D_{nj}z_{n-j}=0$ with
+\[
+ \begin{aligned}
+ D_{nj}
+ &=\sigma^j\left[P_{j+d}(n+r-j)(n+r-j-1)
+                  +Q_{j+d-1}(n+r-j)+V_{j+d-2}\right]\\
+ &= A_jn^2+B_j n+C_j .
+ \end{aligned}
+\]
+The degree bounds cover every term in the indicated lag range. An
+ordinary step starts with $z_0=h(\xi_0)$ and $z_1=\sigma h'(\xi_0)$.
+The indicial row at each singular endpoint is identically zero.
+For either angular column and for $y$ put $z_0=1$. For $p$ take
+$d_i=D_{i0}$ and
+\[
+ z_0=d_1d_2,\qquad z_1=-D_{11}d_2,\qquad
+ z_2=D_{21}D_{11}-D_{22}d_1 .
+\]
+Substitution solves both exceptional rows identically. At synchronism
+$D_{n0}=P'(0)n(n-2)$ on this column. The separate tests $d_1\ne0$ and
+$z_2\ne0$ give precisely the selected order two. The factors $\sigma^j$
+in the multipliers ensure that the unscaled initial coefficients do
+not depend on the step size. Each subsequent divisor is tested for
+a nonvanishing ordinary part.
+
+Start with $\sigma=1-\xi_0$ and halve until
+\[
+ \sum_{j=1}^9 2^j\left(\|A_j\|+\frac{\|B_j\|}{128}
+               +\frac{\|C_j\|}{128^2}\right)
+ <
+ |(A_0)_0|-\sum_{i=1}^3 |(A_0)_i|
+     -\frac{\|B_0\|}{128}-\frac{\|C_0\|}{128^2}.
+\]
+For $n\ge128$, division by $n^2$ and the inverse bound show that
+$\sum_{j=1}^9 2^j\|D_{n0}^{-1}D_{nj}\|<1$. After truncation at such an
+$n$, put $E=\sum_{j=0}^9\|z_{n-j}\|$. Then
+$\|z_{n+i}\|\le E2^{-i}$ for $i\ge1$. Indeed the same bound holds
+initially for $-9\le i\le0$, and applying the recurrence to the next
+row proves the induction. Summing and differentiating the majorant
+on $0\le v\le1$ gives errors at most $E$ and $(n+r+2)E$ for the value
+and derivative before multiplication by $\sigma^r$ and $\sigma^{r-1}$.
+These radii are added to each coefficient. The code tests every
+sixteen rows from $128$ onward and stops at $E<10^{-141}$ or at
+$n=576$, with the same rigorous error rule in both cases. The finite
+strict inequalities persist locally in parameter space. Keeping the same
+subdivision there proves normal convergence of the series. Consequently
+the differentiated recurrences enclose actual derivatives throughout
+each real input box.
+
+\subsection{Counting nodes and lifting the radial phase}
+
+The angular coefficients are real on the real slice. On the first step
+remove the positive factor $(\sigma v)^r$ for $v>0$. On a closed
+subinterval of $[0,1]$ evaluate the polynomial by interval Horner
+iteration, with the value error $E$. If zero is not excluded, test the
+derivative of this series using the error $(n+2)E$. A strict derivative
+sign and nonzero endpoint values give one zero for opposite endpoint
+signs and none otherwise. Bisect if necessary. The tests succeeded
+with every cut and the common matching point free of zeros. The two
+counts therefore add at a Wronskian zero.
+
+To justify the label, the two nonregular endpoint powers here are at
+most $-3$. The potential tends to positive infinity at each end and
+controls the squared norm with inverse-distance weight near it, up to a
+bounded form shift. Hence bounded sets in the form norm have uniformly
+small $L^2$ tails, and interior compactness gives compact embedding.
+For a direct reduction to regular Sturm oscillation, exhaust the
+interval by interior closed intervals with Dirichlet conditions. The
+ordered eigenvalues converge from above by the variational principle,
+since interior tests are dense in the form domain. Indeed the derivative
+cost of a cutoff at distance $\epsilon$ is bounded by a constant times
+the inverse-distance integral over the part removed. Extend normalized
+eigenfunctions by zero. The form bound and compactness give, along
+a subsequence, a normalized limiting eigenfunction, with $C^1$
+convergence on interior compact sets by the equation. For each fixed
+index the potential exceeds the approximating eigenvalues sufficiently
+near either pole. A zero there, together with the Dirichlet endpoint,
+would contradict the integral of the equation between these two zeros.
+The limiting regular solution likewise has no zeros sufficiently near
+either end, by its nonzero leading term. On the remaining compact interval
+all limiting zeros are simple. Hence their number is preserved under
+$C^1$ convergence, by strict monotonicity near each and a positive
+lower bound on the absolute value away from them. For completeness, on any such regular interval let $S$ start at
+the left endpoint with $S=0$, $BS'=1$. Write
+$(S,BS')=r(\sin\theta,\cos\theta)$ with initial angle zero. At a
+zero of $S$, $\theta'=1/B>0$. By the differentiated Wronskian,
+$\partial_\Lambda\theta$ at the right endpoint is the integral of
+$S^2$ divided by the squared terminal jet length, hence positive.
+Below the minimum potential $S$ and $BS'$ remain positive inside,
+so the terminal angle belongs to $(0,\pi/2)$. The Dirichlet spectrum
+is infinite by compactness of the positive shifted inverse and its
+injectivity on the infinite dimensional space. Its successive levels
+must therefore occur at $\pi,2\pi,\ldots$ by continuity and strict
+increase in $\Lambda$. The eigenfunction of index $j$ has exactly
+$j$ interior zeros. This proves the claimed label also in the limit.
+
+At synchronism normalize $\Phi(0)=0$ in the $\xi$ coordinate.
+For the radial expansion of $y$, apply the same value enclosure with
+complex coefficients. Subdivide until each segment $[l,h]$ satisfies
+$\Re(y([l,h])/y(l))>0$. Its phase increment is the principal argument
+of $y(h)/y(l)$, since the path relative to $y(l)$ stays in the open
+right half-plane. Accumulating from $y(0)=1$ gives a real lift of
+$\arg y(1)$. To recover the phase $\phi$ of (F1), write
+\[
+ \begin{aligned}
+ P&=(1-x)D_0(x),\qquad
+ D_0(x)=q+qx+(q+b)x^2-(a^2/q)x^3,\\
+ \phi&=\arg y(1)-wR\int_0^1\frac{1+x}{D_0(x)}\,dx,\qquad
+ \frac{\partial_z v_-}{v_-}(0)=-R\,\frac{y'(1)}{y(1)}+iw .
+ \end{aligned}
+\]
+Here $y'$ is still the $\xi$ derivative. The phase subtraction follows
+from $W=iRw(1-x^2)$ and $v_-/Y=e^{-\Phi}y$.
+
+On each of $128$ equal cells write $x=c+v/256$, $-1\le v\le1$,
+$D_0(x)=\sum_{i=0}^3 d_i v^i$. We check
+$d_0>2|d_1|+4|d_2|+8|d_3|$ and divide $1+x$ by this polynomial
+through degree $80$. For the resulting coefficients $\beta_i$ the
+recurrence is homogeneous from degree three onward. As above, the
+strict inequality gives
+\[
+ |\beta_{80+k}|\le 2^{-k}\sum_{i=78}^{80}|\beta_i|,\qquad k\ge1 .
+\]
+Thus the integral over the cell is enclosed by $2/256$ times
+the sum of $\beta_i/(i+1)$ over even $i\le80$ with radius
+$\sum_{i=78}^{80}|\beta_i|$ added inside the factor. This procedure
+retains every turn of the radial phase.
+
+\subsection{Inclusion, simplicity and the signed totals}
+
+For the real system $F=(f,g)$ at synchronism the first Jacobian column
+uses
+\[
+ \partial_a+\nu_*'(a)\partial_\nu,\qquad
+ \nu_*'(a)=\frac{m(1+q)(q-a^2)}{(q+a^2)^2}.
+\]
+The second uses $\partial_\lambda$. At a fixed spin retain just $f$ and
+the $\lambda$ column. Let $c$ denote the box center and $r_0=10^{-65}$
+the radius. The propagated enclosures give a rectangular interval for
+each matrix entry over the entire box. For every matrix $A$ in this
+interval, interval division and the determinant formula give
+\[
+ |\det A|>10^{-35},\qquad \|A^{-1}F(c)\|_1<10^{-15}r_0 .
+\]
+In particular these bounds hold for
+$A(v)=\int_0^1 DF(c+sv)\,ds$ when $\|v\|_\infty\le r_0$.
+The continuous map $v\mapsto -A(v)^{-1}F(c)$ takes this closed
+box into its interior. A fixed point exists by Brouwer's theorem and
+satisfies $F(c+v)=0$ by integration along the segment. Two distinct
+zeros in the same box would give a singular average derivative on
+the joining segment. This proves existence and local uniqueness.
+For a fixed-spin record the additional test
+$\Re(\partial_z v_-/v_-)(0)\ne0$ excludes a stationary intersection
+on that label.
+
+For each of the fourteen root boxes, the determinant of the
+\emph{complex} Jacobian satisfies
+\[
+ |f_\nu H_\lambda-f_\lambda H_\nu|>10^{-15}.
+\]
+Since $f_\lambda\ne0$ at the real angular eigenvalue, elimination of
+$\lambda$ leaves a simple frequency zero. Differentiating the two
+complex equations at that zero, using free partials, gives
+\[
+ \partial_a\Im\nu
+ =\Im\frac{f_\lambda H_a-f_a H_\lambda}
+               {f_\nu H_\lambda-f_\lambda H_\nu}.
+\]
+The common scaling of the first-order coefficients cancels. Evaluation
+on the entire boxes gives the last column of Table~\ref{tab:crossings}.
+In particular the two $m=10$ contacts on $x_-=-2$ both have $a>R$,
+yet the earlier one enters and the later one exits. Even the sign of
+$\partial_a(\Omega_H L)=(1+q)(q-a^2)/(q+a^2)^2$, negative at both,
+cannot distinguish these directions. The small number at the first
+$m=16$ contact is a slope. The growth rate at contact is zero.
+
+To compute the totals, insert the lifted boundary arguments into
+(F2) with $C_{\rm ang}=|D_h|^2-\eta_0^2$. The numerical test of
+(F1) encloses the discrepancy in a ball containing zero and of
+absolute value less than $10^{-20}$. The equality itself follows from
+the differential identity. At a proven root exactly one of the two
+phase intervals contains an integer, giving the recorded level.
+At every checkpoint on each active branch both phase intervals lie
+strictly between consecutive integers. For example at $m=10$ the
+ordered pairs $(\lfloor x_+\rfloor,\lfloor x_-\rfloor)$ are
+$(-1,-2),(-2,-2),(-2,-3),(-2,-2)$ as the spin increases through the
+four checkpoints. Thus the raw indices are $3,4,5,4$.
+
+Every active branch starts at $I=3$. For $m=12,16$ the $j=1$ branch
+ends its active interval at $a=0.76,0.82$, respectively, with $I=3$
+again. For later spins its net contribution remains zero by the
+lower form test. In the $m=16$ row this branch contributes one at
+$0.55$ and $0.65$, and zero at the other listed spins.
+Summing (F3) from $a=q$ and using the initial zero count of Theorem~B
+gives Table~\ref{tab:checkpoints} by Lemma~P. This proves
+Proposition~\ref{prop:finite}. The nine entries and five exits
+listed individually agree with all the net changes. A further pair of
+contacts of opposite sign within an interval could cancel in this
+test. No enumeration beyond $a=0.90$ follows from the count.
+
+\subsection{Arithmetic and scope of the calculation}
+
+Appendix~\ref{ap:inputs} gives the numerical inputs for the count.
+The program \texttt{interval/certify.cpp} uses FLINT real and complex
+balls at $896$ bits. It treats the fourteen roots and thirty-one
+fixed-spin inputs. Of the latter, twenty-nine supply the active
+endpoints for the count, and two test individual labels outside its
+range. The optimized and instrumented builds with FLINT~3.0.1
+produced identical records. A separate serial computation with
+FLINT~3.6.0 reproduced the fourteen root records exactly. Only the
+printed radii for some fixed-spin inputs and their synchronous
+frequencies changed. Both sets of traces yield the same phase indices.
+The signed count uses \texttt{count/phase.py} at $256$ bits, and
+\texttt{count/tail\_replay.py} recomputes the form inequalities on
+the rational partition at $220$ bits. These implementations share
+the underlying arithmetic library. The general dichotomy and the
+large-azimuth crossing theorem use none of these finite computations.
