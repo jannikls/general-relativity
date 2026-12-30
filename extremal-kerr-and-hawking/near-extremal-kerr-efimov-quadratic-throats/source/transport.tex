@@ -1,0 +1,89 @@
+\section{Radial enclosures and local ordering}\label{integrate}
+
+This appendix describes the passage from a finite determinant computation to a statement about lines selected at two infinite ends. All interval operations on transcendental functions use Arb or its complex analogue~\cite{Arb}. Decimal search inputs denote exact rationals. A proposed center may be obtained by ordinary Newton or secant iteration. The final signs and tail inequalities are evaluated again with enclosures.
+
+\subsection{Absolute connection data}
+
+For $\mathsf H(c)$ with a nonnegative shift the omission bound of Lemma~\ref{tail} can use $g=(L+1)(L+2)-4c$. A negative unpenalized pivot and a positive penalized one at two shifts enclose $\nu$. The primary phase tests use $L=50,77$ at $256,512$ bits. An inertia test at the shift $\nu-1/8$ puts the second eigenvalue at least $1/8$ above the ground. With $B$ bits and step $h=2^{12-B/2}$, $\|\mathsf H'\|\le10$ leaves a gap above $1/9$. The reduced resolvent bound gives $|\nu''|\le2+2(10)^2\,9<4000$, so widening the centered difference by $4000h$ suffices. The independent computation uses $L=53,81$, opposite basis signs, a reversed order of the even-shell channels and convex one-sided secants at $10^{-33}$.
+
+For the complex series in Eq.~\eqref{frobenius} the end radii $Z$ and truncation orders $N$ are $(68,440)$, $(68,550)$ and independently $(72,486)$, $(72,606)$. The resolution run for Fig.~\ref{fig:scaling} uses $(168,1140)$ with $L=119$. For $j\ge N$, $\mu<3$, $0<\sigma<1$, the sum of absolute multipliers is bounded by
+\[
+ \frac{6Z(1+2/(j-5/2))+Z^2(1+4/(j-5/2))}{j^2}<0.04 .
+\]
+This follows from $|p+j|\ge j-5/2$. In particular successive pairs after the last two terms are bounded by $2^{-k}$ times the sum of the two last moduli, for pair $k\ge1$. Summing with weights $|p+j|+2Z$ bounds the endpoint error by $12N$ times that sum. The primary solver uses $8N$ at $68$, where the same sum fits the smaller factor. The high-precision run requires the far phase radius below $10^{-136}$ and uses eigenvalue padding $10^{-165}$, checked by pivots. These bounds are on the prediction prior to searching for a sign change.
+
+\subsection{Two direct transports}
+
+Use a relative coordinate $\tau=y_{\rm new}/y-1$ and write $a=1-(\eps/y)^2$, $c=V(y)$, $b=2uy(1+y)$, $q=uy^2$ locally. For $f(y(1+\tau))=\sum_j f_j\tau^j$ the first implementation propagates $G$ along with $f,yf'$. The equations are
+\[
+ \begin{aligned}
+ nG_n&=2b f_{n-1}+4qf_{n-2},\\
+ a(j+2)(j+1)f_{j+2}+2(j+1)(j+3)f_{j+1}
+ &+[j(j+5)+c]f_j-b f_{j-1}-q f_{j-2}=G_j .
+ \end{aligned}
+\]
+Negative indices are zero. At $a=0$ the second equation determines $f_1$ from $G_0=4y A'/A$, $f_0=1$, and then all higher coefficients. With $\rho=2|\tau|$ and $M=|c|+128+\rho|b|+\rho^2|q|$ require
+\[
+ 2\rho(1+3/N)+\rho^2(1+6/(N-1)+M/[N(N-1)])<a,\qquad
+ 2|b|\rho+4|q|\rho^2<128N .
+\]
+At the horizon replace the first test by $\rho(1+5/N+M/N^2)<2$. These inequalities bound the scaled coefficients $\rho^j(|f_j|,|G_j|/128)$ by the preceding maximum. Summing the last four absolute terms at the step in these weights gives a number $E$ with the induction initialized below $2^{N-1}E$. Geometric summation bounds the omitted $f,G,\tau\partial_\tau f$ by $E,128E,(N+1)E$. The standard calculation takes $N=131,235$ and double order at the horizon. The solar test uses orders $105,48,210$ outside, inside and at the horizon.
+
+The second calculation uses $(f,y f',y^2 f'')$ and Eq.~\eqref{third}. For $n\ge3$ its recurrence is
+\begin{align*}
+ a n(n-1)(n-2) f_n={}&-2(n-1)(n-2)(n+1)f_{n-1}\\
+ &-(n-2)[(n-2)(n+3)+c] f_{n-2}
+ +nb f_{n-3}+(n+2)q f_{n-4}.
+\end{align*}
+At a singular start solve for $f_{n-1}$ instead. The ordinary majorant test is
+\[
+ 2\rho(1+1/N)+
+ \rho^2\left[1+\frac5{N-3}+
+ \frac{|c|+2\rho |b|+3\rho^2|q|}{(N-1)(N-2)}\right]<a.
+\]
+At the horizon the second summand alone must be below $2\rho$. The same induction with four lag terms gives tail bounds $E,(N+1)E,(N^2+N+2)E$ for the value and two factorial derivatives scaled by powers of $\tau$. The horizon sum starts one index earlier. The orders $148,218$ and, for the refined displacements, $564$ are doubled at that end. Transfers with successive radius ratios $5/6$ or $11/12$, shortened at the match, are composed in a balanced product.
+
+In the first calculation the match is at $3\eps/2$, in the second at $7\eps/5$. At each match $A>0$. The initial exterior vectors depend affinely on the slope, including their third coordinate by Eq.~\eqref{first}. The unnormalized determinant with the horizon vector remains affine. Agreement of strict signs at both extreme slopes proves the sign for the true line. Positive normalizations preserve those signs. The stored hull of the normalized endpoint values need not bound the magnitude at an intermediate slope.
+
+For the window exclusions the second computation shares an exterior transfer down to $512E_{10}$, connects to $448\eps$, then holds $y/\eps$ fixed at each step. This avoids unnecessary dependency in $1-(\eps/y)^2$. Angular values over a window are widened from the midpoint using the derivative norm bound. For the refined grid let $v$ be the signed numerical determinant at $E_n$. One secant with relative increment $10^{-12}$ proposes an offset $z_*$. The test evaluates both rays again at $E_n(1+z_*\pm10^{-7}|z_*|)$. Only the resulting signs certify a bracket. For the early roots at $\mu=2.30$, four centered iterations propose an absolute center and the two final tests use relative half-width $10^{-32}$ about that center.
+
+\subsection{Why five local labels are consecutive}\label{order}
+
+At $\mu=2.30$, $0.45<d<0.46$ for the deep sequence. The quadratic part of $A$ is positive by $4ud^2<2(2u-2-d)d(d+2)$ and the higher terms are positive. Take $B=2^{31}$, $b=2^{-62}$ and $\eps\le2^{-205}$. The inner and outer charts end at $y/\eps=B$ and $y=b$. Define $g=y^{5/2}f$ and use a dot for $y\partial_y$. Set
+\[
+ (g,\dot g/\sigma)\parallel(\sin\theta,\cos\theta).
+\]
+The two endpoint angles are approximately $0.0312479404212354$ and $-0.5766600577395764$. Their total $L$ derivatives are below $2^{-30}$ in modulus. The chart transfers use the first recurrence above at order $224$ with the sum norm of the value and its first $L$ derivative. In the inner chart evaluate $(\eps/y)^2$ at fixed scaled coordinate. For the exterior derivative use $|d_L|,|d-d_0|\le22\eps^2$. At $z\ge24$ the quartic gives
+\[
+ |A_L|\le60z^2\eps^2,\quad |A_{zL}|\le110z\eps^2,\quad
+ |A_{zzL}|\le88\eps^2,\quad |(z^2-u\eps^2)_L|\le11\eps^2 .
+\]
+The quotient rule yields $|P_L|+|Q_L|<1000\eps^2$. Backward contraction of the differentiated equation with $2p_\infty-P>0.60$ gives a bound $10^5\eps^2$ on the unscaled initial slope derivative. Both transported denominators have the same strict sign. The calculation encloses derivatives using the full hull of the endpoint data.
+
+In the intervening interval $\eps B\le y\le b$ put $w=(\eps/y)^2$, $a_1=y A'/A$, $a_2=y^2 A''/A$. Then
+\[
+ \begin{aligned}
+ U&=6w/(1-w)-a_1,\qquad W=(V-4a_1)/(1-w)+a_2-(6+d_0)-5U/2,\\
+ \ddot g&+U\dot g+(\sigma^2+W)g=0,\qquad
+ \dot\theta=\sigma+F,\qquad F=U\sin\theta\cos\theta+W\sin^2\theta/\sigma .
+ \end{aligned}
+\]
+The following estimates also apply on the larger chart with $b=2^{-48}$, $B=2^{24}$ and $\eps\le2^{-160}$. Direct differentiation gives
+\[
+ A''=4u(2u-2-d)+24u^2y+12u^2 y^2,\qquad
+ A_L=(2d+2-4uy-2uy^2)d_L-12u\eps^2 .
+\]
+Using $y,w\le2^{-48}$ yields $A>1$, $|A'|<11$, $|A''|<180$, $|A_L|<140\eps^2$ and $|A'_L|,|A''_L|<500\eps^2$. The limiting curvature at zero is about $171.96$. In particular the factor $y^2$ on $A''$ must be retained. At fixed $y$,
+\[
+ \begin{aligned}
+ |(a_1)_L|&\le2040y\eps^2,& |(a_2)_L|&\le25700y^2\eps^2,\\
+ |U|&\le7w+11y,& |W|&\le90y+25w+23\eps^2,\\
+ |U_L|&\le13w+\eps^2,& |W_L|&\le50w+27\eps^2 .
+ \end{aligned}
+\]
+Hence $|F|,|F_\theta|,|F_L|$ are bounded by $1000(y+w+\eps^2)$. In the smaller chart their integrals in log radius are bounded by $H=1000(2^{-61}+2^{-205})$. The initial derivative at the moving lower end is $\theta_i'+\sigma+F_{\rm start}$ because its velocity is $-1$. Integrate $\dot Z=F_\theta Z+F_L$, subtract the outer angle derivative, and obtain
+\[
+ |\Phi'-\sigma|\le 2^{-29}+|F_{\rm start}|+
+ H[1+(\sigma+2^{-30}+|F_{\rm start}|+H)e^H]<10^{-6}.
+\]
+Thus the mismatch $\theta_i-\theta_o+\sigma(L-93\log2)$ up to an error bounded by $H$ crosses the successive integer levels strictly. This is the derivative input used in Sec.~\ref{results}.

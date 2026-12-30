@@ -1,0 +1,53 @@
+SOURCE_TREE bc74f428b434eb7ebedadb6f746eb724a3d6da161e57fe9488086604fe9a91d8
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'NHKN.kernel_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.integral_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.integral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.integral_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.integral_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rotating_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.weight_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.strict_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.integral_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.kerr_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_shift_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.kerr_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.scalar_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.charge_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.efimov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.temp_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.rn_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NHKN.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE 4ce8714f6194b665913749c4d7303c5615a88d61bb86e0a96c7c0434e0791187
+BASELINES 20
+REJECT integral_formula 5+3*s^2 => 6+3*s^2 Mutant.lean:5:59: error: unsolved goals
+REJECT weight_drop  < (1+x) =>  > (1+x) Mutant.lean:12:2: error: linarith failed to find a contradiction
+REJECT strict_area StrictMonoOn => StrictAntiOn Mutant.lean:15:2: error: linarith failed to find a contradiction
+REJECT kerr_area 19/90 => 19/91 Mutant.lean:4:39: error: unsolved goals
+REJECT rn_area -241/45 => -196/45 Mutant.lean:4:38: error: unsolved goals
+REJECT rn_right -196/45 => -241/45 Mutant.lean:4:41: error: unsolved goals
+REJECT jump singlet+1 => singlet-1 Mutant.lean:6:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECT rn_free 2*x^5/5 => 3*x^5/5 Mutant.lean:5:55: error: unsolved goals
+REJECT rn_shift_id ^2/8 => ^2/9 Mutant.lean:5:56: error: unsolved goals
+REJECT rn_shift -2*β => -4*β Mutant.lean:9:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECT kerr_shift = 0 => = β Mutant.lean:4:74: error: unsolved goals
+REJECT scalar_drop = 0 := => = α := Mutant.lean:4:52: error: unsolved goals
+REJECT rn_minors 0 < p^2-c => 0 > p^2-c Mutant.lean:14:10: error: Application type mismatch: The argument
+REJECT rn_poly c^2-2 => c^2+2 Mutant.lean:6:35: error: unsolved goals
+REJECT rn_positive 0 < c+1/4 => 0 < c-1/4 Mutant.lean:5:28: error: failed to prove positivity/nonnegativity/nonzeroness
+REJECT rn_exclude +p^2-c => -p^2-c Mutant.lean:7:2: error: linarith failed to find a contradiction
+REJECT charge_gap (1:ℝ)/4 => (1:ℝ)/3 Mutant.lean:5:44: error: linarith failed to find a contradiction
+REJECT efimov Real.exp (Real.pi/ν) => Real.exp (2*Real.pi/ν) Mutant.lean:6:32: error: unsolved goals
+REJECT temp_ratio ε/η => η/ε Mutant.lean:6:29: error: unsolved goals
+REJECT ratio_limit 𝓝 (Real.exp (Real.pi/ν)) => 𝓝 (Real.exp (2*Real.pi/ν)) Mutant.lean:17:9: error: Application type mismatch: The argument
+REJECTED 20 OF 20

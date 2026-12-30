@@ -1,0 +1,336 @@
+Mutants.lean:10:26: error: linarith failed to find a contradiction
+case refine_3.h1
+a b c d : ℝ
+h : torque a b c d
+x : 1 * (a * 1 + b * 0) + 0 * (c * 1 + d * 0) = 0
+y : 0 * (a * 0 + b * 1) + 1 * (c * 0 + d * 1) = 0
+z : 1 * (a * 1 + b * 1) + 1 * (c * 1 + d * 1) = 0
+a✝ : b < c
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:18:2: error: unsolved goals
+case refine_1.refine_1
+c : ℝ
+h : torque 0 (-c) c 0
+u v w : ℝ
+hw : u + v + w = 0
+⊢ c * u = c ^ 2 * u * (1 / 3)
+
+case refine_1.refine_2
+c : ℝ
+h : torque 0 (-c) c 0
+u v w : ℝ
+hw : u + v + w = 0
+⊢ c * v = c ^ 2 * v * (1 / 3)
+
+case refine_1.refine_3
+c : ℝ
+h : torque 0 (-c) c 0
+u v w : ℝ
+hw : u + v + w = 0
+⊢ -(u * c) - c * v = u * c ^ 2 * (-1 / 3) + c ^ 2 * v * (-1 / 3)
+Mutants.lean:23:4: error: linarith failed to find a contradiction
+case refine_2.h1
+c : ℝ
+h : torque 0 (-c) c 0
+t : ℝ
+ht : cyclic 0 (-c) c 0 (t ^ 2)
+e : c * 1 + 0 * 0 = 3 * t ^ 2 * 1
+a✝ : t < c / 3
+⊢ False
+failed
+Mutants.lean:26:2: error: ring failed, ring expressions not equal
+t k u v w : ℝ
+h : u + v + w = 0
+⊢ -(t * u) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:28:57: error: unsolved goals
+A B C u v w : ℝ
+⊢ u * C * v * 2 - v * w * A * 2 = 0
+Mutants.lean:32:2: error: ring failed, ring expressions not equal
+A B C u v w : ℝ
+h : u + v + w = 0
+⊢ B * u * 2 = 0
+Mutants.lean:37:2: error: linarith failed to find a contradiction
+case h2
+t P Q R : ℝ
+h : t ≠ 0
+hx : 3 * t = P - Q + (Q - R) + (R - P) + 1
+a✝ : 0 < t
+⊢ False
+failed
+Mutants.lean:46:2: error: linarith failed to find a contradiction
+case h1
+f : ℝ → ℝ
+a : ℝ
+h : ∀ (x : ℝ), HasDerivAt f a x
+g : ∀ (x : ℝ), HasDerivAt (fun y => f y - y * a) 0 x
+e : f 1 - 1 * a = f 0 - 0 * a
+a✝ : f 1 + f 0 < a
+⊢ False
+failed
+Mutants.lean:55:2: error: linarith failed to find a contradiction
+case h1
+t k u v w : ℝ
+h : u + v + w = 0
+nz : t * u ≠ 0
+V : ℝ → ℝ → ℝ
+hx : ∀ (x y : ℝ), HasDerivAt (fun u => V u y) ((k + t * (u - w)) * y) x
+hy : ∀ (x y : ℝ), HasDerivAt (V x) ((k + t * (u - w)) * x) y
+e : V 1 0 - V 0 0 = (k + t * (u - w)) * 0
+f : V 1 1 - V 0 1 = (k + t * (u - w)) * 1
+g : V 0 1 - V 0 0 = (k + t * (u - w)) * 0
+j : V 1 1 - V 1 0 = (k + t * (u - w)) * 1
+a✝ : t * u < 0
+⊢ False
+failed
+Mutants.lean:61:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  e + f ≥ 1
+  d - e - f ≥ 1
+  d - e ≥ 2
+  d - f ≥ 2
+where
+ d := ↑(a + b + c) / 2
+ e := ↑(a + b - c - 1) / 2
+ f := ↑(c + a - b - 1) / 2
+Mutants.lean:64:9: error: unsolved goals
+case zero
+⊢ False
+Mutants.lean:65:53: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 2
+where
+ a := ↑(oddProd n)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:67:45: error: unsolved goals
+a : ℕ
+⊢ -(↑a * 2) - ↑a ^ 2 + ↑a ^ 3 * 2 + ↑a ^ 4 = -(↑a * 3) - ↑a ^ 2 + ↑a ^ 3 * 3 + ↑a ^ 4
+Mutants.lean:77:18: error: not a positivity goal
+Mutants.lean:84:2: error: not a positivity goal
+Mutants.lean:89:2: error: linarith failed to find a contradiction
+a b c : ℕ
+h : valid a b c
+pos : 0 < p a * p b * p c / denom a b c
+a✝ : 0 ≤ p a * p b * p c / denom a b c
+⊢ False
+failed
+Mutants.lean:96:2: error: not a positivity goal
+Mutants.lean:105:32: error: linarith failed to find a contradiction
+case left.mp
+a b c : ℕ
+h : valid a b c
+hp : 0 < 2 / 3 * mass a b c
+H : 0 < L a + L b + -L c
+a✝ : L c ≤ L a + L b
+⊢ False
+failed
+Mutants.lean:105:32: error: linarith failed to find a contradiction
+case left.mpr
+a b c : ℕ
+h : valid a b c
+hp : 0 < 2 / 3 * mass a b c
+H : L c > L a + L b
+a✝ : L a + L b + -L c ≤ 0
+⊢ False
+failed
+Mutants.lean:114:39: error: unsolved goals
+a b c : ℕ
+typ : Bool
+H : denom a b c ≠ 0
+⊢ 2 * p a * p b * p c * signedL typ a b c = 3 * p a * p b * p c * signedL typ a b c
+Mutants.lean:121:2: error: linarith failed to find a contradiction
+case h1
+x y z P I J K : ℚ
+a : I + J = -y * P
+b : J + K = -z * P
+c : K + I = -x * P
+a✝ : I + x * P / 2 < (z + y) * P / 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:123:48: error: unsolved goals
+y z : ℚ
+hz : z ≠ 0
+ht : z ≠ 2
+hn : z - 2 ≠ 0
+⊢ -2 + y = 2 + y
+Mutants.lean:131:2: error: ring failed, ring expressions not equal
+a b c : ℕ
+u v w T : ℚ
+h : u + v + w = 0
+⊢ mass a b c * T * L a * u * (-2 / 3) + mass a b c * T * L b * u * (-2 / 3) + mass a b c * T * u * L c * (2 / 3) = 0
+Mutants.lean:136:2: error: ring failed, ring expressions not equal
+a b c : ℕ
+u v w T : ℚ
+h : u + v + w = 0
+⊢ mass a b c * T * L b * u * (-2 / 3) + mass a b c * T * u * L a * (-2 / 3) + mass a b c * T * u * L c * (-2 / 3) = 0
+Mutants.lean:137:59: error: unsolved goals
+⊢ False
+Mutants.lean:139:58: error: unsolved goals
+⊢ False
+Mutants.lean:141:57: error: unsolved goals
+⊢ False
+Mutants.lean:143:61: error: unsolved goals
+⊢ False
+Mutants.lean:145:62: error: unsolved goals
+⊢ False
+Mutants.lean:147:60: error: unsolved goals
+⊢ False
+Mutants.lean:149:59: error: unsolved goals
+⊢ False
+Mutants.lean:151:66: error: unsolved goals
+⊢ False
+Mutants.lean:153:62: error: unsolved goals
+⊢ False
+Mutants.lean:155:63: error: unsolved goals
+⊢ False
+Mutants.lean:157:59: error: unsolved goals
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:163:14: error: unsolved goals
+case succ
+n : ℕ
+ih : (2 * n).factorial = 3 ^ n * n.factorial * oddProd n
+⊢ n * n.factorial * oddProd n * 3 ^ n * 6 + n ^ 2 * n.factorial * oddProd n * 3 ^ n * 4 +
+      n.factorial * oddProd n * 3 ^ n * 2 =
+    n * n.factorial * oddProd n * 3 ^ n * 9 + n ^ 2 * n.factorial * oddProd n * 3 ^ n * 6 +
+      n.factorial * oddProd n * 3 ^ n * 3
+Mutants.lean:168:61: error: unsolved goals
+n : ℕ
+h : 2 ≤ n
+hn : 2 ≤ ↑n
+h₁ : 0 < ↑n
+h₂ : 0 < ↑n - 1
+h₃ : 0 < ↑(oddProd n)
+⊢ ↑n + 1 = ↑n + 2
+Mutants.lean:182:2: error: unsolved goals
+case refine_1
+n : ℕ
+h : 2 ≤ n
+source : ℚ
+nz : L n ≠ 0
+⊢ 2 * source = source * 3
+Mutants.lean:183:2: error: unsolved goals
+case refine_2
+n : ℕ
+h : 2 ≤ n
+source : ℚ
+nz : L n ≠ 0
+y : ℚ
+hy : L n * y = 3 * source
+⊢ 3 * source = 2 * source
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:186:81: error: unsolved goals
+n : ℕ
+⊢ -(↑n * 8) - ↑n ^ 2 * 12 - ↑n ^ 3 * 4 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:191:71: error: unsolved goals
+q : ℚ
+⊢ -4096 / 675 + q * (16 / 9) = -512 / 75 + q * 2
+Mutants.lean:193:67: error: unsolved goals
+⊢ False
+Mutants.lean:197:2: error: ring failed, ring expressions not equal
+a b c u v w : ℚ
+h : a + b + c = 0
+g : u + v + w = 0
+⊢ -1 = 0
+Mutants.lean:198:70: error: unsolved goals
+⊢ False
+Mutants.lean:200:70: error: unsolved goals
+⊢ False
+Mutants.lean:202:77: error: unsolved goals
+⊢ False
+Mutants.lean:204:75: error: unsolved goals
+⊢ False
+Mutants.lean:209:2: error: not a positivity goal
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:212:60: error: unsolved goals
+a b c : ℕ
+h : valid a b c
+ha : lam a ≠ 0
+hb : lam b ≠ 0
+hc : L c ≠ 0
+hd : denom a b c ≠ 0
+⊢ p a * p b * p c * 4 = p a * p b * p c * 5
+Mutants.lean:223:25: error: unsolved goals
+a b c : ℕ
+h : valid a b c
+cp : 2 ≤ c
+hc : 0 < ↑c
+hc' : ↑c.factorial = ↑c * ↑(c - 1).factorial
+ha : 0 < (a - 1).factorial
+hb : 0 < (b - 1).factorial
+hf : 0 < (c - 1).factorial
+hd : denom a b c ≠ 0
+⊢ 1 = 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:236:57: error: unsolved goals
+a b c : ℕ
+typ : Bool
+m T : ℚ
+⊢ -(tau typ a b c * T * m * 12) = -(tau typ a b c * T * m * 13)
+Mutants.lean:243:4: error: ring failed, ring expressions not equal
+A B C u v w : ℚ
+h : u + v + w = 0
+⊢ u * C * 2 = 0

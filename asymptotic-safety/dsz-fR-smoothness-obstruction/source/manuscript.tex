@@ -1,0 +1,120 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={A formal obstruction to smoothness in the Demmel-Saueressig-Zanusso f(R) fixed-point table, a reconstruction of the shooting discrepancy and a locally isolated analytic crossing}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\title{A formal obstruction to smoothness in the Demmel--Saueressig--Zanusso\texorpdfstring{\\}{ }\texorpdfstring{$f(R)$}{f(R)} fixed-point table, a reconstruction of the shooting discrepancy\texorpdfstring{\\}{ }and a locally isolated analytic crossing}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+We test the stationary smoothed full $f(R)$ flow of Demmel, Saueressig and Zanusso at endomorphisms $(-1/2,1/6)$. Their Table~2 already forces a transverse-traceless denominator zero by a sign change. At $18/13$ the limiting residue $e_2$ vanishes and the third derivative stays finite throughout the closed rounding rectangle of the printed origin pair. The positive indicial exponent allows a fractional power that escapes these tests. Yet no such regular origin germ is $C^4$ there. A computer-assisted proof gives $8.7680<A<10.1774$ for the weighted fourth derivative of $\pi^2\varphi$. Analyticity requires $A=0$. At $6$ the corrected limiting residue $e_3$ likewise vanishes for the finite arrivals considered here. We reconstruct how finite-offset shooting can recover the tabulated origin data and how adaptive solvers can step across a later weak singularity. For different data we certify a locally isolated analytic match through a simple common denominator zero near $2.60615256142636$. The two genuine poles cancel in the sum along this solution. Both sectors reverse sign. The branch reaches $6$ and admits continuations to $9$. Numerical evidence extends to $50$. Analyticity at $6$, physical admissibility and existence to infinite curvature remain open.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Regularity and analytic crossing in the smoothed $f(R)$ flow}{\small\itshape Regularity and analytic crossing in the smoothed $f(R)$ flow}
+
+\section{A sign test before shooting}\label{intro}
+
+Take the first row of Table~2 of Demmel, Saueressig and Zanusso (DSZ)~\cite{DSZ}. Multiply its three heights by three and add the corresponding slopes times $3+r/2$. In order of increasing curvature one obtains
+\begin{equation}
+ \frac{T}{\pi^2}=3\varphi+(3+r/2)\varphi'
+ =\begin{cases}
+ -0.0195 & r=0,\\
+ -0.1724769\ldots & r=a=18/13,\\
+ +8.4924 & r=6.
+ \end{cases}
+ \label{sign}
+\end{equation}
+This is the transverse-traceless (TT) denominator in the stationary flow. Independent errors of at most $0.00005$ in each coefficient move each entry by at most $(6+r/2)\,0.00005$. The first stays at most $-0.0192$, the middle is negative and the last exceeds $8.49$. Any $C^1$ interpolation of the tabulated data must cross a TT zero between $a$ and $6$. No integration or assumption on the second derivative enters this test. It gives neither the radius nor the fate of the scalar sector at that zero.
+
+The first obstacle to smoothness occurs even earlier. DSZ argue immediately before their Eq.~(5.4) that imposing the residue conditions ensures a Taylor expansion. Their numerical construction tests the second residue a short distance before $a$, matches the function and first derivative to a Taylor germ, and uses a minimum of the last residue near $6$. The distinction between a finite third derivative and a Taylor series is decisive. A fractional power can pass both the limiting residue test and the finite-third-derivative test with a divergent fourth derivative.
+
+\subsection{Two results for one equation}
+
+Use $h=\pi^2\varphi$, $p=h'$, $q=h''$ and $z=h'''$. A regular origin solution here is $C^3$ up to zero and solves the stationary equation on a punctured right neighborhood. At a fixed singularity the limiting equation means compatibility of its regular-singular form. Write $g_0=\varphi(0)$ and $g_1=\varphi'(0)$. The nearest-rounding hypothesis gives the closed rectangle
+\begin{equation}
+ \mathcal B=[0.02985,0.02995]\times[-0.03645,-0.03635].
+ \label{box}
+\end{equation}
+This convention includes ties. DSZ provide no such error guarantee for the shooting algorithm. The assertion below concerns initial data in this set irrespective of how they were obtained.
+
+\begin{mainthm}[Obstruction in the full-flow row]\label{exclusion}
+For every pair in $\mathcal B$ the regular origin germ is unique, reaches $a$ with both denominators negative, and has a $C^3$ left trace. With $\lambda_*$ the middle indicial exponent defined in Eq.~\eqref{exponents},
+\begin{equation}
+ 1.5623<\lambda_*<1.5724,\qquad
+ 8.7680<A:=\lim_{x\downarrow0}x^{2-\lambda_*}h^{(4)}(a-x)<10.1774 .
+ \label{obstruction}
+\end{equation}
+The limiting $e_2$ vanishes. No $C^4$ extension through $a$ exists.
+\end{mainthm}
+
+\begin{mainthm}[A different analytic match]\label{analytic}
+There exists a locally isolated solution of the joint analytic matching problem at $a$ and a movable common trace zero $r_c$. Its coordinates, rounded to the digits shown, are
+\begin{equation}
+ \begin{aligned}
+ g_0&= 0.025753332809406681180605786,\\
+ g_1&=-0.032909195260820463239110542,\\
+ r_c&= 2.6061525614263624078650229302023042733505635 .
+ \end{aligned}
+ \label{jointdata}
+\end{equation}
+The function is real analytic on $[0,6)$. At $r_c$ it solves the cleared equation and the sum of the two quotients extends analytically along the solution. Both quotients have simple poles. Both denominators are negative before $r_c$ and positive after it up to and including $6$. There are distinct continuations through $6$ to $9$ with positive denominators.
+\end{mainthm}
+
+Here isolation refers to the six real parameters of Section~\ref{shooting} on the specified analytic sheets. Neither result classifies all solutions. The divided equation itself is undefined at $r_c$. A solution required to keep both regulated inverse propagators nonsingular at all curvatures would fail that requirement. The existence of this mathematical crossing therefore does not supply a replacement physical fixed point.
+
+The proofs are computer assisted. Sections~\ref{fixed}--\ref{arrival} give the analytic arguments, with the finite inclusions detailed in Appendices~\ref{transport} and~\ref{jacobian}. The formal component consists of specific implications in Lean, including the obstruction given the weighted limit. Trajectory existence and numerical inequalities use separate analytic and interval arguments. Section~\ref{forensic} also gives numerical reconstructions, and Section~\ref{large} concerns a finite-range numerical boundary-value problem.
+
+\subsection{Relation to earlier work}
+
+Dietz and Morris~\cite{DM} analyzed movable singularities, matching at ordinary points and independence of regularity conditions for earlier $f(R)$ equations. DSZ proposed a particular smoothed equation and reported a unique global numerical solution. Gonz\'alez-Mart\'in, Morris and Slade (GMS)~\cite{GMS} reexamined its asymptotics. They showed how a different asymptotic expansion can fit the downstream data and emphasized the limited range of the integration. Their criticism of the infrared fit precedes the local tests here.
+
+Morris and Stulga~\cite{MS} review the usual loss of one free parameter per fixed singularity. That count requires an independent constraint in the chosen regularity class. For this equation a condition on an incoming fractional mode can impose such a constraint even when a limiting residue imposes none. Changing the cutoff or parametrization can change the order and singularities of the equation, as illustrated by Refs.~\cite{MMS,OPV}. Our conclusions concern only the full-flow row and the smoothed DSZ equation specified below. They have no direct implication for asymptotic safety outside this projection.
+\input{equation}
+\input{regularity}
+\input{shooting}
+\input{crossing}
+\input{endpoint}
+\input{numerical}
+\appendix
+\input{validation}
+\input{verification}
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

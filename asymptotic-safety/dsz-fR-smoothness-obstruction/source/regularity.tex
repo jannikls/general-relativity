@@ -1,0 +1,115 @@
+\section{What residue cancellation leaves undetermined}\label{fixed}
+
+\subsection{Finite arrivals and automatic derivatives}
+
+\begin{lemma}[Limiting residue]\label{vacuity}
+Suppose a classical solution on one side of $b$ has a finite limiting triple $(h_b,p_b,q_b)$ with $T_b\ne0$. At a simple fixed zero of $k$ one has $F_b(b,h_b,p_b,q_b)=0$.
+\end{lemma}
+\begin{proof}
+Put $u(x)=q(b\pm x)$ for $x>0$. Then $xu'(x)$ tends to the stated residue $d$ by continuity of the regular field. On every sufficiently small interval $[x,2x]$ the mean value theorem gives
+\begin{equation}
+ u(2x)-u(x)=xu'(\xi)=\frac{x}{\xi}\,\xi u'(\xi),\qquad x<\xi<2x .
+\end{equation}
+The left side tends to zero and $x/\xi>1/2$. Thus $d=0$.
+\end{proof}
+
+The lemma uses no sign of the exponent. The sign matters for which data can arrive and for how many derivatives follow from arrival. Near $b$ use time $\tau=-\log|r-b|$. For $j\ge1$ differentiate $(r-b)q'=F_b$ on the ordinary interval to obtain
+\begin{equation}
+ \frac{\dd q^{(j)}}{\dd\tau}=-(F_{b,q}-j)q^{(j)}-G_j,
+ \qquad G_1=F_{b,r}+pF_{b,h}+qF_{b,p}.
+ \label{damping}
+\end{equation}
+Each $G_j$ depends on lower jets only, since $p'=q$ and $h'=p$. If the lower jets converge and $\lambda_b:=F_{b,q}(b)>j$, the coefficient of damping is eventually bounded below by a positive constant. Subtract the limiting equilibrium $-G_j(b)/(\lambda_b-j)$. Variation of constants bounds the error by an exponentially decaying initial term plus the tail supremum of a forcing tending to zero, divided by the damping bound. Hence the derivative converges. The mean value theorem extends the previous derivative differentiably to the endpoint.
+
+Consequently for a nonintegral $\lambda_b>0$ the solution is automatically $C^{\lfloor\lambda_b\rfloor+2}$ there. At a positive integer the argument stops before equality. For $1<\lambda_*<2$ this proves exactly the finite-third-derivative property at issue. Thus the printed data meet the stated limiting test at $a$. Inferring a Taylor expansion from that fact is the problematic step.
+
+\subsection{Analytic germs and the missing coefficient}\label{germs}
+
+Let $s=r-b$. To construct the analytic germ, solve the constant compatibility equation and equate powers in $s q'=F_b$. Given a compatible $q_b$, the multiplier at degree $j\ge1$ is $j-\lambda_b$. Contributions from $h$ and $p$ use strictly lower degrees. In particular
+\begin{equation}
+ (1-\lambda_b)z_b=F_{b,r}+p_bF_{b,h}+q_bF_{b,p}
+ \quad\text{at }b .
+ \label{firstjet}
+\end{equation}
+Subtract the compatible polynomial through degree $m-1$ where $m>\Re\lambda_b$ and $m\ge1$. On bounded holomorphic functions vanishing to order $m$ in a disk the inverse of $s\partial_s-\lambda_b$ acts by
+\begin{equation}
+ (\mathcal I_{\lambda_b}u)(s)=\int_0^1 t^{-1-\lambda_b}u(ts)\,\dd t,\qquad
+ \|\mathcal I_{\lambda_b}\|\le\frac{1}{m-\Re\lambda_b}.
+ \label{inverse}
+\end{equation}
+The estimate follows by applying the maximum principle to $u(s)/s^m$. Recover $p,h$ by successive integration. After subtracting the diagonal linear term, the Lipschitz bound tends to zero with disk and remainder radii. Indeed the $q$ derivative tends to zero and the other variations each acquire at least one radial factor. The polynomial defect is $O(d^m)$ on a disk of radius $d$. A ball of radius $d^{m-1/2}$ therefore contracts for small $d$. This proves existence and local uniqueness among analytic germs. At zero the negative exponent gives the same uniqueness among regular solutions by the real integral with $m=1$. The homogeneous term is unbounded unless its coefficient vanishes, and the difference of two $C^3$ solutions with the same triple is $O(r)$ in $q$.
+
+For completeness, at a finite arrival with positive nonintegral exponent $\lambda$ write $u(x)$ for the difference in $q$ from the compatible analytic solution on the same side. With $n=\lfloor\lambda\rfloor\ge1$ the jets through order $n$ agree by Eq.~\eqref{damping}. Thus $u=o(x^n)$. Subtracting the two equations gives
+\begin{equation}
+ xu'=\lambda u+R(x),\qquad
+ |R(x)|\le Cx\sup_{0<t\le x}|u(t)|.
+ \label{difference}
+\end{equation}
+Here the variation in $F_{b,q}$ is $O(x)$ along both triples and the other two differences are integrals of $u$. It follows that $(x^{-\lambda}u)'$ is integrable since $n-\lambda>-1$. The limit $C_b=\lim x^{-\lambda}u$ exists. If it vanishes, integrate again from zero in the weighted norm $\sup_{t\le x}t^{-\lambda}|u(t)|$. The right side bounds this norm by $Cx$ times itself, so $u$ vanishes near the endpoint. If $C_b\ne0$, Taylor's theorem excludes $C^{n+1}$ for $q$. This identifies the extra analytic condition on each side.
+
+\subsection{A computable functional for the middle singularity}
+
+Set $x=a-r$, $w=q''$ and $\lambda=B_q$ along the trajectory. Write $\dd^2 B/\dd r^2=H+\lambda w$. Equivalently $H$ is the second derivative of the field evaluated with the same $h,p,q,z$ and $q''=0$. Differentiation gives
+\begin{equation}
+ xw_x=(\lambda-2)w+H,\qquad
+ I(x)=x^{2-\lambda_*}\exp\left[\int_0^x
+ \frac{\lambda_*-\lambda(a-t)}{t}\,\dd t\right],
+ \qquad (Iw)_x=IH/x .
+ \label{weight}
+\end{equation}
+When $1<\lambda_*<2$ and $z$ is bounded, $\lambda'$ and $H$ are bounded too. Thus the exponential tends to one, and $IH/x$ is integrable. The limit in Eq.~\eqref{obstruction} exists and can be evaluated from an ordinary point $x_e$ by
+\begin{equation}
+ A=I(x_e)w(a-x_e)-\int_0^{x_e} I(t)H(a-t)\,\frac{\dd t}{t}.
+ \label{amplitude}
+\end{equation}
+In expressions differentiated in $x$ we regard $w$ as a function of $x$ by composition. Twice integrating the leading term yields
+\begin{align}
+ z_*-z(a-x)&=\frac{A}{\lambda_*-1}x^{\lambda_*-1}+o(x^{\lambda_*-1}),\label{asymz}\\
+ q(a-x)&=q_*-xz_*+\frac{A}{\lambda_*(\lambda_*-1)}x^{\lambda_*}
+             +o(x^{\lambda_*}).\label{asymq}
+\end{align}
+In particular $C_a=A/[\lambda_*(\lambda_*-1)]$. On this sheet $A=0$ is equivalent to analyticity. The limiting residue cannot distinguish the two cases. For positive $A$ even the one-sided derivative of $z$ diverges to positive infinity.
+
+\subsection{Proof of Theorem~\ref{exclusion}}\label{tableproof}
+
+At the origin the explicit bound from Eq.~\eqref{origin} gives $\lambda_0<0$ throughout Eq.~\eqref{box}. The signs and compatibility tests at the first step are strict. We propagate both free data simultaneously as independent polynomial variables on the closed unit square. Two implementations give the following bounds. The counts in Table~\ref{comparison} describe subdivisions of the input rectangle at the terminal evaluation. Time evolution in each implementation retains the correlation of the input variables.
+
+\begin{table}[tb]
+\centering
+\caption{\label{comparison}Uniform enclosures on $\mathcal B$. Each line is a separate inclusion calculation. The grid in the last paragraph of Section~\ref{tableproof} serves only as a numerical comparison.}
+\begin{tabular}{@{}rrrrcc@{}}
+\toprule
+Parameter degree & Steps & Tiles & & $A$ & $\lambda_*$\\
+\midrule
+$7$ & $279$ & $2304$ && $(8.169,10.805)$ & $(1.560,1.575)$\\
+$8$ & $302$ & $5184$ && $(8.7680,10.1774)$ & $(1.5623,1.5724)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordinary transport in Appendix~\ref{transport} excludes zeros of $T,S$ from the initial segment to the terminal entry. For the second calculation this entry is $x_e=2^{-14}$. On each tile choose a trial interval for $z$ about its entry enclosure. Integrate it to bound the triple, then bound $H,\lambda,\lambda'$ on that tube. Write $\lambda_-,\lambda_+$ for the lower and upper bounds. The strict tests give $1<\lambda_-\le\lambda_+<2$, $T,S<0$. Variation of constants in Eq.~\eqref{weight} gives the running estimate
+\begin{equation}
+ |w(a-x)|\le
+ \left(|w_e|+\frac{\sup|H|}{2-\lambda_+}\right)
+ (x_e/x)^{2-\lambda_-}.
+ \label{terminal}
+\end{equation}
+Its integral is bounded by the parenthesis times $x_e/(\lambda_--1)$. The code verifies strict containment within the allowed change of $z$. A first exit is impossible and the triple has a finite limit. This argument establishes the hypotheses of Lemma~\ref{vacuity} and Eq.~\eqref{damping} without assuming a Taylor series.
+
+Let $E=\exp([-1,1]x_e\sup|\lambda'|)$, with brackets denoting interval ranges. From Eq.~\eqref{amplitude},
+\begin{equation}
+ A\ \in\ x_e^{2-[\lambda]}
+ \left(E[w_e]-\frac{E[H]}{2-[\lambda]}\right).
+ \label{finalbox}
+\end{equation}
+The appearances of $E$ can vary independently. The least lower and greatest upper endpoints over the $72\times72$ closed tiles give the second row in Table~\ref{comparison}. Equations~\eqref{asymz} and~\eqref{asymq} finish the proof. No monotonicity in either input was used.
+
+A separate point integration to $x_e=2^{-88}$ gives the following rounded values at the printed center,
+\begin{equation}
+ \begin{aligned}
+ A&=9.459957804166823703746,&\lambda_*&=1.5672427382672695918733,\\
+ h_a&=-0.15216013303006101810,&p_a&=-0.33735015202934347828 .
+ \end{aligned}
+ \label{center}
+\end{equation}
+A non-interval $9\times9$ grid including the edges gives $9.3154$ to $9.5876$ for $A$ with a change below $3\times10^{-11}$ between the last two extrapolations. These are sample extrema. The wider bounds in Table~\ref{comparison} control the gaps between samples.

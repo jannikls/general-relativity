@@ -1,0 +1,93 @@
+\section{Interval transport and end corrections}\label{transport}
+
+This appendix gives the verification inequalities for the second solver, which supplies the sharper rectangle result. It also explains the new brackets for the offset line. All displayed strict inclusion tests use real or complex balls with outward error bounds in FLINT/Arb~\cite{Arb}. Decimal data specified as inputs are rational. Step-size suggestions and Newton predictors can use approximate values because certification checks the resulting domains and defects afresh.
+
+\subsection{Polynomial predictor and differential defect}
+
+On a signed step $r=r_0+d t$, $0\le t\le1$, choose a polynomial $Q$ for $q$. Set
+\begin{equation}
+ P=p_0+d\int_0^t Q,\qquad
+ H_0=h_0+d\int_0^t P,\qquad
+ \mathcal D=T(kQ_t/d-V)+S(LT-U).
+\end{equation}
+The integrals retain the extra degrees. Evaluate the coefficients on $(H_0,P,Q)$. After a triangular solve for the predictor, reevaluate $\mathcal D$ to full time degree, including roundoff. Thus the first two equations have zero differential defect. On an ordinary step require $kT$ separated from zero. The defect in the last scaled equation is bounded by $|d\mathcal D/(kT)|$. A sign test on the enlarged tube also separates $S$ wherever the divided equation is asserted.
+
+Let $e_h,e_p,e_q$ bound entering errors, $D_0=|d|$ and $J=d\,\partial_{h,p,q}(N/k)$ on a trial tube. Define $a_1=\sup|J_h|$, $b_1=\sup|J_p|$, $\mu=\sup\Re J_q$. If $Q_e$ denotes the running maximum of the absolute last error, the first two errors are bounded by $e_h+D_0e_p+D_0^2Q_e/2$ and $e_p+D_0Q_e$. Integrate the Jacobian on the segment from predictor to exact state. The upper derivative of the absolute last error is bounded by $\mu$ times that error plus $B_0+C_0Q_e$, where
+\begin{equation}
+ B_0=\sup|d\mathcal D/(kT)|+a_1(e_h+D_0e_p)+b_1e_p,\qquad
+ C_0=D_0 b_1+D_0^2a_1/2.
+\end{equation}
+With $E=e^\mu$, $\psi=\int_0^1e^{s\mu}\,\dd s$, require $\psi C_0<1$. The constant-forcing comparison solution has its maximum at an endpoint, so up to any first exit
+\begin{equation}
+ Q_e\le\max\left(e_q,\frac{Ee_q+\psi B_0}{1-\psi C_0}\right),\qquad
+ e_{q,\rm end}\le Ee_q+\psi(B_0+C_0Q_e).
+ \label{feedback}
+\end{equation}
+These bounds and the integrated errors fit strictly in the trial tube, excluding the exit. Endpoint evaluation radii are added before the next step. The signed diagonal allows strong damping to reduce propagated errors. For a complex perturbation the same proof uses $\Re J_q$ in the derivative of the modulus, with zero defect when comparing two exact solutions.
+
+\subsection{Steps starting at singularities}
+
+Remove the simple factor $r-b$ at a fixed singularity and use $tQ_t$ in the residual with that factor removed. At zero the diagonal upper bound is negative. The initial curvature error is controlled by the constant residual divided by the lower damping bound, since $G(0)$ is affine in $q$. At $a$ the constant and linear residuals vanish identically for the exact compatible coefficients enclosed by the starting balls. After division by $t^2$ the remaining residual is bounded by polynomial coefficient norms. Compare the last error against $b_0 t^\eta$ with $\eta=1.99$. Its initial order two gives strict slack. The weighted lower-component costs are at most $|d|b_0$ and $d^2 b_0/2$. In each chart require the normalized defect smaller than the barrier size times the gap
+\begin{equation}
+ \eta-\sup F_{b,q}-|d|\sup|F_{b,p}|-\tfrac12d^2\sup|F_{b,h}|,
+\end{equation}
+with $\eta=0$ at zero. At a hypothetical first contact the vector field points strictly inwards. Arbitrarily small enlargement of the final error bound supplies strictness when taking its infimum.
+
+For Eq.~\eqref{movgerm} the integrated variation of $\overline T$ costs at most $(|3+R/2|+2|d|)\|\delta q\|$. Indeed $p-P$ and $h-h_c-Px$ are single and double integrals of $q$. Use the product and quotient rules on the right of Eq.~\eqref{movgerm} with $\overline T$ separated from zero. The checked Lipschitz bound is below $0.995$. The order-one residual and a common barrier constant work for $0.995\le\eta<1$. Passing to $\eta=1$ gives the bound on $S/x$ needed to certify its sign through the start. The analytic existence argument below precedes this propagation logically.
+
+\subsection{The rectangle and the offset brackets}
+
+Represent $h_0,p_0$ by their center values plus $\pi^2/20000$ times independent variables in $[-1,1]$. Retain total parameter degree eight and time degree $21$ in $Q$. For each product charge every pair of omitted monomials with combined degree above eight by the product of their absolute time coefficient sums. For $(LT-U)S$ the discarded part of $LT$ is charged against the entire norm of $S$. This gives a uniform residual for the whole square, with errors propagated by Eq.~\eqref{feedback}.
+
+At entry to the terminal tube use a local predictor of time degree two with unit scale. Its first two derivative estimates are $Q_1,2Q_2$. Put $K=kT$. The first two residual coefficients $\mathcal D_0,\mathcal D_1$ bound their intrinsic errors by
+\begin{equation}
+ |\mathcal D_0/K|,\qquad
+ (|\mathcal D_1|+|K'|\,|\mathcal D_0/K|)/|K|.
+\end{equation}
+With $J=\partial(N/k)$ now unscaled, add $|J|e$ for inherited state errors and $|J'|e+|J|(e_p,e_q,e_z)^{\rm t}$ for the next derivative. These estimates follow by differentiating along the segment between the two jets. The resulting errors are below $1.30\times10^{-5}$ and $0.559$. Only now evaluate the correlated polynomials on the closed tiles by interval Horner evaluation and use Eq.~\eqref{finalbox}.
+
+For each middle-column entry of Table~\ref{drifttable} the added calculation retains a first-degree model with one active parameter of half-width $10^{-10}$ in $g_0$, time degree $36$ and the same spill bounds. It proves arrival and trace signs uniformly up to the specified offset. Evaluating at the two ends gives negative and positive signs, respectively. For instance the values at $0.003$ lie below $-4.12\times10^{-11}$ and above $3.68\times10^{-11}$, respectively. Continuous dependence gives a root. No uniqueness test is needed.
+
+\section{Validation of shooting roots}\label{jacobian}
+
+\subsection{Parameter dependence}
+
+Starting germs for the second solver are enclosed over a complex bidisk of radius $D_1=2^{-41}$ in the two parameters of each shot. In the radial variable take twice the starting displacements $2^{-21},2^{-19},2^{-24}$ at $0,a,R$ respectively. Denote the radial disk radius by $d_0$ and the allowed $q$ remainder by $\rho=2^{-9}$. For a fixed singularity the test from Eq.~\eqref{inverse} reads
+\begin{equation}
+ \mathrm{defect}+\rho\big(\sup|F_{b,q}-\lambda_b|
+ +d_0\sup|F_{b,p}|+d_0^2\sup|F_{b,h}|/2\big)
+ <\rho(m-\Re\lambda_b)
+\end{equation}
+with $m=1$ at zero and $m=2$ at $a$. The square root for the middle germ stays on one sheet. For its order-two defect use Cauchy's bound on the compatible polynomial substituted in the field on a disk $128$ times larger. Summing from degree two gives the divisor $128\cdot127$. For the movable germ invert $x\partial_x$ on order-one functions, of norm at most one for the inverse. The product estimate above bounds the Lipschitz cost. For the constant-$q$ trial use $S_c=0$ and integrate $S'=(2r-6)q-p/2$. In all three cases contraction yields holomorphic dependence, by uniform convergence on compact subsets.
+
+Let $D_2$ denote a smaller parameter radius. Cauchy's estimate on the complex line of a displacement bounds the change in starting value by $2MD_2/D_1$ for modulus bound $M$ on the larger disk. At the two fixed singularities first subtract the central $q_b$ and recover variations of $p,h$ by integration. At the moving zero evaluate at one fixed ordinary starting radius covered by all nearby germs and use $M=12$. Transport these differences relative to the central solution by Eq.~\eqref{feedback}. Each component of the endpoint displacement is strictly below one on the small bidisk.
+
+\subsection{Jacobian enclosures and contraction}
+
+For a centered difference at parameter displacements $\pm d$ the odd Taylor tail contributes at most $2d^2/D_2^3$ per column entry. Each column in a block of Eq.~\eqref{matching} comes from just one shot. Moving the evaluation point anywhere in a cube of half-width $b$ adds at most $12b/D_2^2$. Indeed for the two-variable Taylor coefficients the differentiated terms of total degree $j\ge2$ sum to at most $j(j+1)(b/D_2)^{j-1}/D_2$ at each degree. The ratios used below make the geometric tail smaller than the stated allowance.
+
+\begin{table}[tb]
+\centering
+\caption{\label{cubes}Radii for the second implementation. The last column gives upper bounds for the contraction test including the center displacement. All variables in the cubes use scaled units.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Problem & $D_2$ & $d$ & $b$ & Score bound\\
+\midrule
+Joint match & $2^{-87}$ & $2^{-148}$ & $2^{-194}$ & $0.001$\\
+Fixed slope and strip endpoints & $2^{-87}$ & $2^{-148}$ & $2^{-194}$ & $0.001$\\
+Uniform slope strip & $2^{-73}$ & $2^{-132}$ & $2^{-160}$ & $0.104$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the computed center $X$ take the midpoint $C$ of an inverse of the midpoint Jacobian. Let $[J]$ enclose the derivative over the whole cube, including the two Taylor allowances. Check
+\begin{equation}
+ \max_i\left(\frac{|(C\mathcal F(X))_i|}{b}
+ +\sum_j|(\mathrm{Id}-C[J])_{ij}|\right)<1 .
+ \label{newton}
+\end{equation}
+This maps the cube strictly into itself under $Y\mapsto Y-C\mathcal F(Y)$ and makes the map contractive. The row bound also implies invertibility of $C$. Thus the fixed point is the unique zero in the cube. Further real enclosures over the cubes check the required trace signs. For the strip keep three unknowns, take the slope center in paper units to be the exact decimal
+\[
+ -0.0317711463143859114567025450186309027091242538309433
+\]
+and allow $2^{-163}$ on either side in scaled slope. Add the absolute preconditioned slope column times $2^{-163}/b$ to the row test. Uniform contraction gives the continuous graph. Separate endpoint cubes are checked inside the common cube. Table~\ref{cubes} summarizes the tests. This argument uses a derivative enclosure on the cube, so a small residual at one point alone would not suffice.

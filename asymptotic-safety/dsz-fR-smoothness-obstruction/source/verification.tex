@@ -1,0 +1,36 @@
+\section{Formal statements and reproducibility}\label{formal}
+
+\subsection{The verification boundary}
+
+The companion separates two interval solvers, exact rational calculations, Lean proofs and numerical experiments. Lean 4.37.1 checked the following thirteen original declarations. We group them by the input each proof requires.
+
+\begin{itemize}
+\raggedright
+\item \texttt{printed\_residue} proves the scaled middle residue identity assuming the linear denominator is nonzero. \texttt{vacuity} is the shrinking-interval lemma assuming differentiability and both limits. \texttt{dsz\_vacuity} combines them with the limiting field relation supplied as a hypothesis.
+\item \texttt{positive\_obstruction} rules out a finite limit of a function whose product with a vanishing factor tends to a positive number. \texttt{table\_exclusion} assumes $A>8$, $\lambda<2$, a correction factor tending to one and the weighted limit. \texttt{no\_local\_C4} applies that implication to the iterated fourth derivative on an open neighborhood of $18/13$.
+\item \texttt{origin\_sign} is the numerator identity in scaled variables. At zero exponent \texttt{zero\_indicial\_obstruction} uses a height bound. The proof of \texttt{zero\_slope\_obstruction} uses a slope bound instead. At unit exponent \texttt{first\_resonance\_obstruction} assumes the cleared compatibility polynomial and the slope restriction.
+\item \texttt{trace\_ratio} derives the trace relation. \texttt{crossover} derives the polynomial identity from the cleared exponent equation, and \texttt{crossover\_sign} proves its sign equivalence on $(2,6)$.
+\end{itemize}
+
+A separate new identity \texttt{lam6} verifies the affine difference of the endpoint field with multiplier~\eqref{sixpower} for $h+2p\ne0$. Lemma~\ref{vacuity} applies at six after the limiting equation has been established. The kernel does not prove that limiting equation, the interval bounds, analytic existence, root counts, crossing, or high-order damping induction. The axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The original thirteen proofs also pass matched controls while single edits of their statements cause proof failures. Failure of an edited proof is no assertion of falsity of the edited proposition.
+
+\subsection{The origin resonances}
+
+For context let $H=h_0$. With $T_0\ne0$, $\lambda_0=0$ forces $p_0=3H(7-512H)/(1536H-91)$ and compatibility reduces to $H(1536H-161)=0$. Only $H=161/1536$ is admissible and then $p_0=-161/768$. At $\lambda_0=1$, the forced slope is $3H(5-512H)/(1536H-85)$. The right side of Eq.~\eqref{firstjet} must vanish. Clearing denominators and excluding $H=0$ leaves
+\begin{equation}
+ 33397665693696H^4-6667936727040H^3+312075878400H^2
+ +4698240000H-267696875=0.
+\end{equation}
+The four isolating intervals are $(-28,-27),(29,30),(94,95),(103,104)$ in units of $1/1000$. Substitution bounds the slopes strictly above $-11/50$ in each interval. The excluded linear divisors cannot vanish on the respective loci by the original equations. Thus a connected regular family with $p_0\le-11/50$ and $T_0\ne0$ cannot move from negative exponent through zero. This does not connect any of the sampled roots.
+
+\subsection{Running the checks}
+
+The companion includes the polynomial data, both C++ implementations, the symbolic derivations, numerical scripts, proof sources and transcripts. The first implementation was checked at $256$ and $512$ bits in optimized and sanitizer builds on two x86-64 Linux systems and one arm64 macOS system, using FLINT $3.0.1$ and $3.6.0$, respectively. The second solver was run at both precisions on the same platforms. They share the arithmetic library and some mathematical techniques. The second implementation uses a different polynomial elimination, mesh, shooting sections and endpoint verification. The results require trust in the transcription, interval algorithms, libraries, compiler and execution.
+
+Run \texttt{python3 -B verify\_all.py} at the extracted companion root for inventory, exact algebra, recorded inclusions, result-mutation tests and proof-receipt checks. The \texttt{-{}-live} option compiles and executes the interval solvers in temporary directories. The proof sources are separate, with the toolchain and Mathlib revision pinned in the companion. The offline checks do not reintegrate the ODE or invoke Lean. The accompanying instructions give the numerical reconstruction commands. The internal checksums bind the supplied files to the inventory and provide no independent timestamp.
+
+\section{Literature screen and attribution}\label{literature}
+
+The preserved INSPIRE search for citations to DSZ, record $1365274$, returned $133$ records, with latest earliest date November 30, 2026. Screening titles and checking selected abstracts and full texts yielded $0$ identifications of this obstruction among the $133$ records. The screen also found no earlier validation of this common-zero match. GMS~\cite{GMS} address asymptotic alternatives and Morris and Stulga~\cite{MS} discuss parameter counting and adaptive cutoffs. The local weighted test answers a distinct question. The search, checked on December 30, 2026, cannot establish historical priority. Indexing delays, other notation, nonciting articles, unpublished work and inaccessible theses are possible gaps.
+
+The present work consolidates earlier exploratory calculations and independent computational reviews within the project. Those checks suggested the residue test, origin correction, collision and joint matching problems, and supplied a second solver and the finite-offset and large-curvature experiments. The companion distinguishes the original and independent calculations. The new offset enclosures and full boundary-value discretization allow direct comparisons with the numerical reconstruction.

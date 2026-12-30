@@ -1,0 +1,67 @@
+\section{A high-frequency test at fixed coordinates}\label{tile}
+
+\begin{proposition}[Tile 6077]
+The normalized analytic monopole determinant has no zero on
+\[
+ [-0.001,8.9]+\ii[652.380,671.860].
+\]
+At these coordinates the counterclockwise and clockwise counts are $0,0$. Inserting a zero at the centre of the sampling disk gives $+1,-1$. The smallest charged path margin exceeds 1871 in the normalization below. This window belongs to monopole parent 2, local index 21.
+\end{proposition}
+
+The result about zeros already follows from Part I. The interest of this calculation is that a large imaginary part makes cancellation in radial integration expensive. It tests a different method of resolving a narrow strip and the transfer at the scale needed in that method.
+
+\begin{proof}
+Put $c=4.5+662.120\ii$, $\rho_0=10.730$ and $z=(s-c)/\rho_0$. Use the centre and exterior sonic columns of Sec.~\ref{count}, without pole clearing, and multiply their bilinear pairing by $\exp[-2(s-c)]$. This factor has no zeros. All shifted denominators are separated even for $|z|\le2$. The imaginary parts alone give a gap of 575 for both movable divisors since $0.9098(662.120-2\rho_0)>575$. The corner bound is $4501^2+9740^2<10730^2$, and the centre lies strictly inside the rectangle.
+
+\subsection{Independent radial enclosures}
+
+The first calculation used a target of 200 bits, a working phase at 310 bits and order limit 312. The first proposed step of $1/16$ of the first chart was split, making the initial step $1/32$. The mesh has 175 pieces and the local grids require 10528 solves. No adjacent window supplies samples. We give the second construction in detail since it certifies this test starting directly with Theorem~\ref{transferthm}.
+
+Take the subdivision, local outer radii and proposed growth exponents as input. Consecutive pieces on chart $i$ have rational start $i+j/m$ and end $i+(j+1)/m$ on the concatenated mesh, where $m$ may change. Equality of each successive pair of endpoints and the final value 17 are checked before using the product. Translate the two long series, adding $3\cdot10^{-78}$ per field in coefficient norm. Rebuild the three rows from \eqref{system}, using the exterior transform on the inward chain. Retain 16 additional orders relative to each local proposal. An affine entry $a+sb$ costs $|a+cb|+R|b|$ on a parameter disk of radius $R$, with tail charge $e_a+(|c|+R)e_b$.
+
+Let $T$ dominate the absolute residue, $G$ the sum of absolute positive powers including the uncomputed tail and $j_0$ the first omitted index. A nonnegative majorant $H_0$ for every shifted inverse in this tail is $I_3/j_0$ on ordinary steps. At the two starts use respectively
+\[
+ H_0=\frac1{j_0}\left(I_3+\frac{T}{j_0+3/2}
+ +\frac{T(T+(3/2)I_3)}{575(j_0+3/2)}\right),\qquad
+ H_0=\frac{I_3+T/575}{j_0}.
+\]
+Indeed for the actual residue $A$ the first formula before taking moduli uses $A(A+(3/2)I_3)$ and $j+s-1/2$ in place of 575. Multiplication by $jI_3-A$ reduces the remainder to $A(A+(3/2)I_3)(A+(s-1/2)I_3)=0$. The second follows from the quadratic residue identity.
+
+Solve $(I_3-H_0G)w=\mathbf1$ and verify positive entries and $\theta=\max_i(H_0Gw)_i/w_i<1$. In the norm of component coefficient sums divided by $w_i$ the tail operator contracts with constant $\theta$. Convolving the prefix against every omitted power and taking the maximum component residual therefore gives a bound in the unweighted norm after multiplication by
+\[
+ K_0=\frac{\max_i w_i}{1-\theta}\max_i\frac{\sum_j(H_0)_{ij}}{w_i}.
+\]
+This test is performed on the sampling circle. For growth on larger parameter disks use the same majorant at each positive order of the singular starts and a geometric tail on the doubled disk. For ordinary maps remove the common radial factor, take a positive diagonal weight $v$ and form the absolute matrix sum $G_1$ of the resulting generator. Its transport has maximum row bound
+$\exp(\max_i (G_1v)_i/v_i)\max v_i/\min v_i$ by integration over the unit segment. Every trial weight with positive entries gives a valid bound.
+
+\subsection{From local circles to a contour}
+
+With $k$ nodes on the sampling circle, a local upper bound $2^b$ at radius ratio $2^p$ gives interpolation loss at most $2^{b+2-kp}$, by Sec.~\ref{count}. Increase the growth proposal and node number as necessary to enforce $b+2-kp\le-223$. Evaluate local interpolants at 2560 nodes by padding the Fourier tables. In the inverse transform each coefficient incurs at most the sum of node radii divided by $k$, so the sum over all $k$ coefficients costs the sum of node radii. Include transform roundoff and the geometric loss. Multiply the maps in radial order by a balanced product, separately on each side.
+
+For a new doubled-disk bound use the local growth bound itself if $p=1$. If $p>1$, multiply each Fourier coefficient bound, including its error, by $2^j$ and add $2^{b+2-kp}2^k$ for the remaining tail. This covers the series with ratio $2^{1-p}\le1/2$. Multiply row bounds and pay $3\exp(4\rho_0)$ for the pairing and multiplier. With 11968 local solves per precision the outer bound is below $2^{1163}$. Maximum raw complex radii are below $1.24\cdot10^{-24}$ at 256 bits and $9.23\cdot10^{-25}$ at 512 bits. The computations use 512-bit matrix and weight bounds for both transports. The exports and the first grid have common intersection in every one of 5120 real coordinates.
+
+The first grid uses the more conservative doubled-disk ceiling $2^{2082}$ including the exponential allowance. Its alias charge is $2^{2082+2-2560}=2^{-476}$. For the artificial test multiply by $z$ and pay one additional bit. For a direct disk proof the integer transform of the first grid gives
+\[
+ |a_0|-\sum_{j=1}^{2559}|a_j|-2^{-476}>17527.
+\]
+The independently solved grids pass the same inequality. Thus the original function has no zero anywhere in the sampling disk. Multiplication by $z$ adds exactly one at $c$.
+
+We detail the separate path margins. The first raw maximum radius is below $6.941\cdot10^{-9}$. After decimal export the largest sum of rectangular radii is below $2\cdot10^{-8}$. For node $\omega$ on the unit circle its cardinal polynomial is
+$m^{-1}\sum_{j=0}^{m-1}(z/\omega)^j$ with $m=2560$. On an edge whose distance from the node in physical units is bounded below by $d_e>0$, its modulus is at most $\min(1,2\rho_0/(m d_e))$ by the geometric sum. Use one if separation fails. A valid distance is the maximum of the coordinate separation from the rectangle and the distance to the edge midpoint less the half-length.
+
+Transform midpoints, retain the first 384 terms and pay for discarded moduli, transform errors and aliasing. On each edge add the weighted node radii just obtained. The physical path error is below $4.46\cdot10^{-8}$. Apply the Taylor disk and chord test of Sec.~\ref{count} with this local charge. For the reverse computation rotate the interpolation coordinate by a quarter turn, cyclically reindex the samples and reverse the path. Four cardinal evaluations test the indexing. The resulting bounds are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Physical} & \multicolumn{2}{c}{Inserted zero}\\
+ & Positive & Negative & Positive & Negative\\
+\midrule
+Accepted segments & 12 & 12 & 13 & 12\\
+Margin exceeds & 17545 & 15600 & 2732 & 1871\\
+Signed count & 0 & 0 & $+1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two counts exercise interpolation and orientation. They are distinct from the stable roots of Proposition~\ref{rings}.
+\end{proof}
+

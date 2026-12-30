@@ -1,0 +1,64 @@
+\section{Reproducible checks and their scope}\label{checks}
+
+\subsection{Angular algorithms}
+
+In the monic convention of Eq.~\eqref{coordinates} the polynomial coefficients satisfy
+\[
+ c_{\ell-|m|}=1,\qquad
+ c_{j-2}=-\frac{j(j-1)c_j}{(\ell-|m|-j+2)(\ell+|m|+j-1)} .
+\]
+For the tabulated modes the growing polar factor is $(-1)^{\lfloor(\ell-|m|)/2\rfloor}$. The growing shift factor is $-1/[mP_{\ell m}(1)]$ for nonzero $m$ and $2/P'_{\ell m}(1)$ for the axisymmetric magnetic modes used here. These choices precede conversion to the scalar magnetic amplitude.
+
+The weak calculation evaluates Eq.~\eqref{source} directly. In the split orthonormal basis the gradient has entries $(\sqrt{s}Y',mY/\sqrt{s})$. The trace-free Hessian has independent entries $xY'+(m^2/s-\lambda/2)Y$ and $m(Y'+xY/s)$. The dual interchanges entries. Thirteen nodes integrate even polynomials through degree 24 in $x$. A separate Cartesian calculation homogenizes each polynomial in $X+\ii Y,X-\ii Y,Z$, checks every trace, and sums assignments to the cross pairs. The inverse metric pairs the first two coordinates with factor two and the alternating Jacobian is $-2\ii$.
+
+The strong calculation differentiates the complete divergence and curl and divides out the pole factors by exact polynomial division before using ordinary moments. It obtains $T$ independently by coefficient extraction using
+\[
+ u(t)\cdot u(s)=-2(t-s)^2,\qquad
+ \det(u_1,u_2,u_3)=-4\ii\prod_{i<j}(t_j-t_i).
+\]
+Its stationary input consists of mode labels alone. In a separate power calculation the cross strain is integrated by parts using
+$\avg{S(XY_i):S(w_{jk})}=\avg{XY_i\cdot\mathcal N_{jk}}$.
+One must subtract the product term in Eq.~\eqref{strain} and include the inverse-area correction in Eq.~\eqref{power}. A further 195 unbalanced probes test the cubic power and work independently of the balanced current. A flip of both electric signs would be invisible in these sectors.
+
+\subsection{Radial grids and arithmetic}
+
+The stationary solver clears the radial equations with $h^6(2+h)^8$ and uses the first ten cleared coefficients. It checks the absence of residual negative powers and a zero last interpolated coefficient for the terminal functionals. The primary samples are positive. Subsequent pairs of opposite signs interpolate cleared expressions only. The table gives radial and angular node counts for the first 32 and final seven rows. The last column specifies the unpinned free column of index $i$.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Calculation & First set & Extension & Free data\\
+\midrule
+Primary & $36,11$ & $43,17$ & $0$\\
+Refined & $38,11$ & $44,17$ & $(3i-7)/13$\\
+Raised connection & $40,12$ & $46,19$ & $(5i+2)/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last calculation differentiates raised Christoffel symbols directly and symmetrizes the connection trace in the current. It shares the metric ansatz, jet algebra, projections and elimination with the other grids. The nine intermediate entries taken together change on each ordinary row, while all three currents agree. This checks finite changes of the free data. It does not prove a uniform interpolation bound or span every possible homogeneous solution.
+
+The dynamic calculation uses 18 normal completion nodes and then 21 with a changed off-grid point. Additional pair coefficients are $(11-3I)/13$ and $(13I-17)/19$ respectively, with $I$ the integer mask of the pair. Both solutions use exact rational field arithmetic. They share the linear incident conventions and interpolation utilities with the stationary calculation. Their characteristic solve and direct current use no stationary pair solution.
+
+FLINT rationals determine exact zeros. Arb enclosures at 256 and 512 bits check inclusion of the rational values and exclude zero on nonzero tested results. The weak calculation makes 5991 equality checks with absolute radii below $2^{-110}$ and $2^{-360}$ respectively. The strong angular run makes 17143 enclosure checks with bounds $2^{-80}$ and $2^{-320}$. In the refined stationary calculation the density and connection coefficients are lifted separately before multiplication, as are the Ricci and harmonic projection factors. Six moments, three boundary terms and three currents give 468 quantities over the ordinary rows. The alternate metric calculation includes the sixteen probes and checks 660 such quantities. Its dynamic pass encloses 72 components including the altered pair data. These metric enclosures use the latter radius bounds and begin after the rational solve. They do not enclose a continuum truncation error or perform interval inversion of the linear systems.
+
+\subsection{Formal statements}
+
+The supplied Lean 4.37.1 file contains 48 declarations under test. Of these, 32 are parameterized and 16 are fixed checks. The division is material to the interpretation of the results.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Count & Scope\\
+\midrule
+19 & Natural-number parameters for degrees, indices, spectra and coefficients\\
+13 & Other parameters for scalar, linear-map and calculus statements\\
+1 & Fixed arithmetic conversion of the Komar coefficient\\
+15 & Fixed evaluations of the signed channel formula\\
+\bottomrule
+\end{tabular}
+\end{center}
+These results include uniqueness on the balanced plane, cancellation of work, the differentiable rectangle argument, an algebraic nonclosure condition, positive denominators, signs, factorial relations, scalar inversion and the reduction of both projected laws. The Hessian calculation assumes the three integrated equations. The moment statement cancels factorials after supplying the pairing count. The charge-slope calculation assumes the probe law. Lean does not derive the null constraints, prove regularity, perform the sphere integral or the integrations by parts, or verify the metric programs. The dependency union is propositional extensionality, classical choice and quotient soundness.
+
+In a fresh compilation each of 48 statement changes failed with the original proof. Eight additional changes also failed. These are proof sensitivity tests. In particular the altered statement $L_n\psi=3s$ for $n\ge2$ still has a unique solution. The original witness $2s/L_n$ fails, while $3s/L_n$ compiles as a separate positive control. Rejection counts therefore cannot be interpreted as counts of false propositions.
+
+\subsection{Data availability}
+
+The accompanying archive contains the metric and angular sources, the complete rational rows, formal source and proof diagnostics, figure generator and offline verifier. The elementary checks can be run with \texttt{python3 -B verify.py}. The arithmetic records include the zeros and the probes. Repeated machines, precisions, grids and free data measure reproducibility of the stated comparisons. They are not additional measurements of independent channels.

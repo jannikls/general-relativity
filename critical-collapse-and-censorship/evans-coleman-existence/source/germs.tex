@@ -1,0 +1,71 @@
+\section{Analytic germs and choice of crossing}\label{germs}
+
+At the origin $A=0$ and positive $d$ fix $a=-1$. The second equation then has zero constant for arbitrary $n_c=n(0)$. At $t=1$ the vanishing of $F$ is equivalent to
+\begin{equation}
+ \frac89 n_s^2-\frac83(1+a_s)n_s+2(1+a_s)=0,\qquad
+ n_\pm=\frac32(1+a_s\pm\sqrt{a_s(1+a_s)}).
+ \tag{5}\label{compat}
+\end{equation}
+Here $a_s=a(1)$. Throughout $0.194\le a_s\le0.195$, the polynomial has opposite signs at $1.06,1.08$ and at $2.50,2.53$, as follows by checking both extreme $a_s$ at each endpoint. The smaller root gives $l<0$ and the larger $l>0$ upon insertion in \eqref{ode}. Since $x_z=l/d$, only the latter permits this first outward crossing from below. At our shot $n_-\simeq1.06857$, $n_+\simeq2.51568$.
+
+\subsection{Euler form}
+
+For $t=t_i+h_i u$ write $\mathbf y=(a,n)\T$ and $u\pa_u\mathbf y=\mathcal F_i(u,\mathbf y)$. Put $c_i=1$, $b_i=1$ at the centre start and $c_i=t$, $b_i=h_i u$ otherwise. Then
+\[
+ \mathcal F_i=\left(\frac{b_i A}{2lc_i},\
+ \frac{b_iF}{2lc_i(t-1)}\right)\T .
+\]
+At either sonic start cancel $b_i/(t-1)=1$ in the second row before doing any arithmetic. Positive-index coefficients satisfy
+\[
+ (jI_2-T_0)\mathbf y_j=
+ [u^j]\mathcal F_i\left(u,\sum_{k<j}\mathbf y_k u^k\right),\qquad
+ T_0=\partial_{\mathbf y}\mathcal F_i(0,\mathbf y_0).
+\]
+Indeed a term containing $\mathbf y_j u^j$ at degree $j>0$ must be linear in it and all other factors contribute only constants. At the centre $A_a=-3$, $A_n=F_n=0$, $l=1$, so the triangular eigenvalues are $-3/2,0$. At an ordinary point $T_0=0$. At sound the first row is zero and the second is $(F_a,F_n)/(2l_s)$, with $l_s=l(1)$. Thus
+\[
+ F_n=4(1+a_s)-8n_s/3,\qquad
+ \frac{F_n}{2l_s}=\frac{d_s}{l_s}-2=\kappa^{-1}-2<0 .
+\]
+The autonomous vector field $((t-1)2tl,(t-1)A,F)$ has the sonic line of equilibria. Its transverse eigenvalues $2l_s>0$, $F_n<0$ have opposite signs. This is a saddle, and no positive shift in the analytic recurrence is singular.
+
+\begin{lemma}[Uniqueness of a crossing]\label{saddle}
+Given the compatible sonic values on this branch, a one-sided $C^1$ crossing in $t$ agrees with the analytic germ whenever that germ exists. The corresponding central statement holds for regular even smooth data.
+\end{lemma}
+\begin{proof}
+Compare to the analytic solution constructed below. With distance $u>0$ from the endpoint on either side, the difference satisfies $uE'=(T_0+O(u))E$ by integrating the Jacobian on the segment. Both singular matrices above have distinct real eigenvalues $0,-b$ with $b>0$. In a fixed eigenbasis write the equations as $uE_1'=u f_1$, $uE_2'=-bE_2+u f_2$ with $|f_i|\le C|E|$. The first component is the integral from zero of $f_1$. Multiply the second by the integrating factor $u^b$ after dividing by $u$. Its solution is $u^{-b}\int_0^u v^b f_2(v)\,\dd v$, since the difference is bounded. Both are bounded by $Cu\sup_{[0,u]}|E|$ with a fixed change of norm. Shrinking $u$ gives zero. At the centre a smooth even function of the radial variable differs from its constant by $O(t)$ and has bounded $t$ derivative by parity. This suffices for the same argument. Ordinary uniqueness continues the identity.
+\end{proof}
+
+A normalization test is the flat radiation geometry
+\[
+ -\dd b^2+b(\dd\chi^2+\chi^2\dd\omega^2),\qquad
+ r=\sqrt b\,\chi,\quad u=-\pa_b,\quad 8\pi\rho=3/(4b^2).
+\]
+Here $W=1/r$, $U=-1/(2b)$, $x=r/(2b)$, $a=-1$, $n=0$, so $h=3/2$ and $Z=l=1$. Both numerators in \eqref{ode} vanish. With $T=-b(1+x^2)$ we get $y=4x^2/(1+x^2)^2$ and $D_*=y_s=3/4$. The regular homogeneous solution has no velocity reversal.
+
+\subsection{The rational data}\label{data}
+
+The centre $p_0$ of the shooting box is specified exactly below. In each row concatenate the two strings without rounding.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$n_c^0$ & \texttt{22.736862074015049384312576151401828381413252860715}\\
+ & \texttt{789579834961179185082458322890868978887478}\\
+$a_s^0$ & \texttt{0.194750755976816865799233659368814382456473301990}\\
+ & \texttt{71651192793282519225457303150865128911649768}\\
+\bottomrule
+\end{tabular}
+\end{center}
+They are the constant terms for $n$ on disk $0$ and $a$ on disk $12$ of the rational file \texttt{proof/fields}. Each of its 28 triples of lines consists of a signed integer header followed by two lists of 261 coefficients in increasing order for $a,n$. The successive nodes, in units of $1/128$, are
+\[
+\begin{array}{ll}
+ \text{centre to match}&0,\ 2,\ 3,\ 4,\ 5,\ 7,\ 10,\ 14,\ 20,\ 28,\ 40,\ 52,\ 64,\\
+ \text{sound to match}&128,\ 112,\ 105,\ 95,\ 82,\ 64,\\
+ \text{sound to exterior}&128,\ 144,\ 151,\ 161,\ 175,\ 195,\ 222,\ 260,\ 300,\ 340,\ 370,\ 392 .
+\end{array}
+\]
+Write $\Delta_i$ for a signed difference in actual $t$, and $H_i=5\Delta_i/4$. The header is $(512t_i,512H_i)$. A printed polynomial in $w=(t-t_i)/H_i$ will be evaluated in $w=\alpha_i u$, with
+\[
+ \alpha_i=1\ (i<24),\qquad \alpha_i=6/5\ (24\le i\le27),\qquad
+ h_i=\alpha_i H_i,\quad \eta_i=4/(5\alpha_i).
+\]
+Each join is $u=\eta_i$ on the preceding disk. In particular the real path stays strictly inside the certified disks. On disk $27$ the node $370/128$ is the start, and the light point $3$ lies before the end. The free constants determine the two sound shots simultaneously. This is essential for the exterior solution to continue the interior analytic germ.

@@ -1,0 +1,1195 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+MODULE jets
+9d0cc53baf1d0e0d3793d229362d3bcc1ef29ed40297f04bcbdda26f142909a8  Attack.lean
+fac0fba8a571f9fc591a7c8c0a4e3f2bfff2b093ca3174b9159abe9d0befa864  Control.lean
+fffb58010f5846415339f0fbf516ff85923ed97af9907e2ec80205460c2a09b7  Horizon.lean
+c71d41688999d7daff87e330a50c1a71669ad0f48d10efe34971f992d1c8411f  Inventory.lean
+'Horizon.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.rn_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.integrate_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.leading_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.first_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.tail_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.tail_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.unfolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.speed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.jump_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.moving_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.critical_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.critical_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.simple_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.quantum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.affine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONTROLS_PASS
+Attack.lean:15:2: error: Type mismatch
+  is_const_of_deriv_eq_zero (fun t => HasDerivAt.differentiableAt (transport k hk hkp t))
+    (fun t => HasDerivAt.deriv (transport k hk hkp t)) v w
+has type
+  J k v = J k w
+but is expected to have type
+  J k v = J k w + 1
+Attack.lean:19:52: error: unsolved goals
+c R L n d low : ℝ
+h : 2 * d = L / R ^ 2 - c * n * (n + 1) + low
+hR : R ≠ 0
+⊢ L = c * n * R ^ 2 + c * n ^ 2 * R ^ 2 ↔ L = -(c * n * R ^ 2) + c * n ^ 2 * R ^ 2
+Attack.lean:29:2: error: Type mismatch
+  h
+has type
+  HasDerivAt ((fun y => R * b y) + fun y => l * a y) 0 v
+but is expected to have type
+  HasDerivAt (fun x => R * b x - l * a x) 0 v
+Attack.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F x / x ^ (n + 1) - L / (↑n + 1)
+in the target expression
+  |F x / x ^ (n + 1) - L / (↑n + 2)| < ε
+
+F d : ℝ → ℝ
+n : ℕ
+L : ℝ
+hd : ∀ (x : ℝ), 0 < x → HasDerivAt F (d x) x
+hl : Tendsto (fun x => d x / x ^ n) atTop (𝓝 L)
+ε : ℝ
+he : ε > 0
+hn : 0 < ↑n + 1
+A : ℝ
+hA : ∀ (b : ℝ), A ≤ b → dist (d b / b ^ n) L < ε / 2 * (↑n + 1) ∧ 0 < b
+ha : 0 < A
+C : ℝ := F A - L / (↑n + 1) * A ^ (n + 1)
+hc : Tendsto (fun x => C / x ^ (n + 1)) atTop (𝓝 0)
+x : ℝ
+hx : A < x
+hC : |C / x ^ (n + 1)| < ε / 2
+hx0 : 0 < x
+t : ℝ
+ht : t ∈ Ioo A x
+eq : (x ^ (n + 1) - A ^ (n + 1)) * d t = (F x - F A) * ((↑n + 1) * t ^ n)
+ht0 : 0 < t
+hpow : A ^ (n + 1) ≤ x ^ (n + 1)
+hbd : |d t / t ^ n - L| < ε / 2 * (↑n + 1)
+iden :
+  F x / x ^ (n + 1) - L / (↑n + 1) =
+    (d t / t ^ n - L) / (↑n + 1) * ((x ^ (n + 1) - A ^ (n + 1)) / x ^ (n + 1)) + C / x ^ (n + 1)
+⊢ |F x / x ^ (n + 1) - L / (↑n + 2)| < ε
+Attack.lean:80:81: error: unsolved goals
+p m : ℕ
+hp : 2 ≤ p
+⊢ False
+Attack.lean:86:12: error: Type mismatch
+  hh
+has type
+  H ≠ 0
+but is expected to have type
+  lead p c H 0 = 0
+Attack.lean:91:50: error: Application type mismatch: The argument
+  ih
+has type
+  lead p c H m = 0
+but is expected to have type
+  ?m.47 ≠ 0
+in the application
+  mul_ne_zero (div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hc) (hv ?m.63)) ?m.64) ih
+Attack.lean:91:36: error: unsolved goals
+p : ℕ
+c H : ℝ
+hc : c ≠ 0
+hh : H ≠ 0
+m : ℕ
+ih : lead p c H m = 0
+hv : ∀ (i : ℕ), ↑(idx p i) ≠ 0
+⊢ ¬?m.51 = 0
+Attack.lean:100:9: error: unsolved goals
+case zero
+p : ℕ
+c H : ℝ
+J E : ℕ → ℝ → ℝ
+h0 : ∀ (x : ℝ), J 1 x = H
+hd : ∀ (m : ℕ) (x : ℝ), 0 < x → HasDerivAt (J (idx p (m + 1))) (link p m c * J (idx p m) x + E m x) x
+he : ∀ (m : ℕ), Tendsto (fun x => E m x / x ^ m) atTop (𝓝 0)
+⊢ H = -H
+Attack.lean:103:4: error: Tactic `apply` failed: could not unify the conclusion of `integrate_power (hd m)`
+  Tendsto (fun x => J (idx p (m + 1)) x / x ^ (?m.87 + 1)) atTop (𝓝 (?m.88 / (↑?m.87 + 1)))
+with the goal
+  Tendsto (fun x => J (idx p (m + 1)) x / x ^ (m + 1)) atTop (𝓝 (-(link p m c * lead p c H m / (↑m + 1))))
+
+Note: The full type of `integrate_power (hd m)` is
+  Tendsto (fun x => (link p m c * J (idx p m) x + E m x) / x ^ ?m.87) atTop (𝓝 ?m.88) →
+    Tendsto (fun x => J (idx p (m + 1)) x / x ^ (?m.87 + 1)) atTop (𝓝 (?m.88 / (↑?m.87 + 1)))
+
+case succ
+p : ℕ
+c H : ℝ
+J E : ℕ → ℝ → ℝ
+h0 : ∀ (x : ℝ), J 1 x = H
+hd : ∀ (m : ℕ) (x : ℝ), 0 < x → HasDerivAt (J (idx p (m + 1))) (link p m c * J (idx p m) x + E m x) x
+he : ∀ (m : ℕ), Tendsto (fun x => E m x / x ^ m) atTop (𝓝 0)
+m : ℕ
+ih : Tendsto (fun x => J (idx p m) x / x ^ m) atTop (𝓝 (-lead p c H m))
+⊢ Tendsto (fun x => J (idx p (m + 1)) x / x ^ (m + 1)) atTop (𝓝 (-(link p m c * lead p c H m / (↑m + 1))))
+Attack.lean:115:2: error: Type mismatch: After simplification, term
+  h'
+ has type
+  Tendsto (fun x => J p x / x) atTop (𝓝 (-c / 2 * H))
+but is expected to have type
+  Tendsto (fun v => J p v / v) atTop (𝓝 (c / 2 * H))
+Attack.lean:118:57: error: unsolved goals
+case e'_9
+q v : ℝ
+hv : 0 < v
+hq : q ≠ 1
+h : HasDerivAt (fun x => x ^ (1 - q) / (1 - q)) (1 * (1 - q) * v ^ (1 - q - 1) / (1 - q)) v
+this : 1 - q ≠ 0
+⊢ v ^ q = v ^ (-q)
+Attack.lean:127:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?x ^ (-1)
+in the target expression
+  HasDerivAt Real.log (v ^ 1) v
+
+v : ℝ
+hv : 0 < v
+⊢ HasDerivAt Real.log (v ^ 1) v
+Attack.lean:134:2: error: linarith failed to find a contradiction
+case h1
+R F i o d : ℝ
+hR : R ≠ 0
+hF : F ≠ 0
+h : F * R * (F * R - 2 * d) = (F * R - 2 * i) * (F * R - 2 * o)
+a✝ : F * d * R < F * R * (i + o) + 2 * i * o
+⊢ False
+failed
+Attack.lean:139:2: error: linarith failed to find a contradiction
+case h1
+F b j m t : ℝ
+h : F * t = (F - 2 * b * j) * m
+hf : F ≠ 0
+a✝ : (t - m) * F < m * 2 * b * j
+⊢ False
+failed
+Attack.lean:146:2: error: linarith failed to find a contradiction
+case h1
+x y D B z : ℝ
+p : ℕ
+hy : y = B * x ^ p - D
+hz : z = -↑p * B * x ^ (p - 1) * y
+hne : y ≠ 0
+a✝ : -↑p * B * x ^ (p - 1) * y + D + y * ↑p * B * x ^ (p - 1) < B * x ^ p + y
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:154:2: error: unsolved goals
+case left
+p C D B : ℝ
+hp : 1 < p
+hc : 0 < C
+hd : 0 < D
+balance : B = C / (p - 1) + D
+h : 0 < p - 1
+h' : 0 < p
+⊢ p * D - D = p * D * 2 - D * 2
+Attack.lean:175:30: error: linarith failed to find a contradiction
+case neg.mpr
+p q : ℝ
+hp : 1 < p
+A : ℝ → ℝ
+hm : StronglyMeasurableAtFilter A atTop volume
+hg : StronglyMeasurableAtFilter (fun x => x ^ rate p q) atTop volume
+growth : A =Θ[atTop] fun x => x ^ rate p q
+h : IntegrableAtFilter A atTop volume ↔ IntegrableAtFilter (fun x => x ^ rate p q) atTop volume
+hq : ¬q < p / (p - 1)
+a✝¹ : p / (p - 1) ≤ q
+a✝ : -1 ≤ p / (p - 1) - q - 1
+⊢ False
+failed
+Attack.lean:186:2: error: Tactic `apply` failed: could not unify the conclusion of `threshold hp hm hg`
+  IntegrableAtFilter A atTop volume ↔ p / (p - 1) < q
+with the goal
+  IntegrableAtFilter A atTop volume ↔ p / (p - 1) ≤ q
+
+Note: The full type of `threshold hp hm hg` is
+  (A =Θ[atTop] fun x => x ^ rate p q) → (IntegrableAtFilter A atTop volume ↔ p / (p - 1) < q)
+
+p q : ℝ
+hp : 1 < p
+A y I : ℝ → ℝ
+hm : StronglyMeasurableAtFilter A atTop volume
+hg : StronglyMeasurableAtFilter (fun x => x ^ rate p q) atTop volume
+tail : I =Θ[atTop] fun v => v ^ (-q - 1)
+moving : y =Θ[atTop] fun v => v ^ speed p q
+transport : A =ᶠ[atTop] fun v => I v / y v
+⊢ IntegrableAtFilter A atTop volume ↔ p / (p - 1) ≤ q
+Attack.lean:208:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p / (p - 1) < q
+in the target expression
+  (∃ K, 0 < K ∧ Tendsto j atTop (𝓝 K)) ↔ p / (p - 1) ≤ q
+
+p q : ℝ
+hp : 1 < p
+A y I j : ℝ → ℝ
+hm : StronglyMeasurableAtFilter A atTop volume
+hg : StronglyMeasurableAtFilter (fun x => x ^ rate p q) atTop volume
+tail : I =Θ[atTop] fun v => v ^ (-q - 1)
+moving : y =Θ[atTop] fun v => v ^ speed p q
+transport : A =ᶠ[atTop] fun v => I v / y v
+ode : ∀ᶠ (v : ℝ) in atTop, 0 < j v ∧ 0 ≤ A v ∧ HasDerivAt j (A v * j v) v
+⊢ (∃ K, 0 < K ∧ Tendsto j atTop (𝓝 K)) ↔ p / (p - 1) ≤ q
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:231:43: error: unsolved goals
+y z u dy dz B : ℝ
+p : ℕ
+hy : y ≠ 0
+ext : dy = -B * y ^ p - u
+int : dz = -B * y ^ p - z / y * u
+⊢ -(B * y * y ^ p) + B * y ^ p * z = B * y * y ^ p + B * y ^ p * z
+Attack.lean:243:2: error: ring failed, ring expressions not equal
+v C B D β : ℝ
+p : ℕ
+hv : 0 < v
+power : β * ↑p = β + 1
+balance : B * C ^ p = β * C + D
+h : HasDerivAt (fun y => C * y ^ (-β)) (C * (1 * -β * v ^ (-β - 1))) v
+⊢ -(v ^ (-β - 1) * D * 2) = 0
+Attack.lean:246:56: error: unsolved goals
+case e'_9
+v K α : ℝ
+hv : 0 < v
+h : HasDerivAt (fun y => K * y ^ α) (K * (1 * α * v ^ (α - 1))) v
+⊢ -(α * K) = α * K
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:254:47: error: unsolved goals
+case e'_9
+v κ q : ℝ
+hv : 0 < v
+h :
+  HasDerivAt ((fun x => Real.exp (κ * x)) * fun y => y ^ (-q - 1))
+    (Real.exp (κ * v) * (κ * 1) * v ^ (-q - 1) + Real.exp (κ * v) * (1 * (-q - 1) * v ^ (-q - 1 - 1))) v
+⊢ κ * v - q = -1 + κ * v - q
+Attack.lean:266:2: error: linarith failed to find a contradiction
+A B n s ρ : ℝ
+hb : 0 < B
+hn : 0 < n
+hr : A ≤ s * B
+hg : √(n + 1) * s < √n * ρ
+hs : 0 < √(n + 1)
+a✝ : √n * ρ * B - √(n + 1) * A ≤ 1
+⊢ False
+failed
+Attack.lean:273:2: error: ring failed, ring expressions not equal
+r f fp S Sp D Dp P : ℝ
+hr : r ≠ 0
+hf : f ≠ 0
+radial : (Sp * f - S * fp - f ^ 2 * 2 * Dp + S * fp) * r + f * 2 * (S - f * 2 * D - f * P) = f ^ 2 * r * 0
+⊢ f ^ 2 * P * 4 = 0
+Attack.lean:280:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl_1 => Tendsto.congr' hl_1 hl`
+  Tendsto ?m.154 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+with the goal
+  Tendsto (fun x => x ^ (2 * p) * (4 * T x / F x ^ 2)) (𝓝[>] 0) (𝓝 (2 * C / c ^ 2))
+
+Note: The full type of `fun hl_1 => Tendsto.congr' hl_1 hl` is
+  ((fun x => 4 * T x) / fun x => (F x / x ^ p) ^ 2) =ᶠ[𝓝[>] 0] ?m.154 → Tendsto ?m.154 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+
+T F : ℝ → ℝ
+C c : ℝ
+p : ℕ
+hc : c ≠ 0
+hT : Tendsto T (𝓝[>] 0) (𝓝 C)
+hF : Tendsto (fun x => F x / x ^ p) (𝓝[>] 0) (𝓝 c)
+hl : Tendsto ((fun x => 4 * T x) / fun x => (F x / x ^ p) ^ 2) (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+⊢ Tendsto (fun x => x ^ (2 * p) * (4 * T x / F x ^ 2)) (𝓝[>] 0) (𝓝 (2 * C / c ^ 2))
+ATTACK_REJECTED
+MODULE sphere
+777c309c18403c9dde86bc13686489fcd0dd3737af14819095ffb5c9048b1e0c  Attack.lean
+4731e9ff15940f01b12b40706a08313bc629b2f2c47fccfbf4943735cd3956ee  Control.lean
+50e508ffbda6c4a728fc4cb6e71ec75313a999b39422bbab0611f985d365a349  Horizon.lean
+4260f533e630d567dcbcc687f3b74ebdfda73813809d11720c0d89ac8e94fd5a  Inventory.lean
+'Horizon.completed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.all_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.ward_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.affine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.cubic_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.simple_RN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.integrate_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.advanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.no_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.sixth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONTROLS_PASS
+Attack.lean:11:2: error: linarith failed to find a contradiction
+x y u v : ℝ
+a✝ : x ^ 2 + y ^ 2 + u ^ 2 + v ^ 2 + 2 * (x * u + y * v) < 1
+⊢ False
+failed
+Attack.lean:15:2: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff₀ ?m.45).mpr`
+  ?m.32 ≤ ?m.33 / (1 - E)
+with the goal
+  M ≤ A / (1 + E)
+
+Note: The full type of `(le_div_iff₀ ?m.45).mpr` is
+  ?m.32 * (1 - E) ≤ ?m.33 → ?m.32 ≤ ?m.33 / (1 - E)
+
+M A E : ℝ
+he : E < 1
+h : M ≤ A + E * M
+⊢ M ≤ A / (1 + E)
+Attack.lean:23:2: error: linarith failed to find a contradiction
+K l : ℝ
+hK : 0 ≤ K
+hl : 1 < l
+hp : 0 < l - 1
+hl' : 0 < l
+a✝ : K * l * (l ^ 2 - 2 * (l - 1) ^ 2) < K * 2 * (l - 1) ^ 2
+⊢ False
+failed
+Attack.lean:44:75: error: Application type mismatch: The argument
+  bound
+has type
+  ∀ (m : ℕ), ∑ i ∈ Finset.range m, b i ≤ K / 2 / ↑N ^ 2
+but is expected to have type
+  ∀ (x : ℕ), ∑ i ∈ Finset.range x, b i ≤ K / 3 / ↑N ^ 2
+in the application
+  Eventually.of_forall bound
+Attack.lean:54:31: error: Application type mismatch: The argument
+  low
+has type
+  L ≤ ∑' (i : ℕ), a i
+but is expected to have type
+  2 * L ≤ ∑' (i : ℕ), a i
+in the application
+  And.intro low
+Attack.lean:61:2: error: linarith failed to find a contradiction
+I L A a : ℝ
+ha : 0 < a
+hA : 0 < A
+ward : I - 2 * L = 2 * a ^ 2 * A
+h : 0 < 2 * a ^ 2 * A
+a✝ : 2 * L ≤ I
+⊢ False
+failed
+Attack.lean:68:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl_1 => Tendsto.congr' hl_1 hl`
+  Tendsto ?m.154 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+with the goal
+  Tendsto (fun x => x ^ (2 * p) * (4 * T x / F x ^ 2)) (𝓝[>] 0) (𝓝 (2 * C / c ^ 2))
+
+Note: The full type of `fun hl_1 => Tendsto.congr' hl_1 hl` is
+  ((fun x => 4 * T x) / fun x => (F x / x ^ p) ^ 2) =ᶠ[𝓝[>] 0] ?m.154 → Tendsto ?m.154 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+
+T F : ℝ → ℝ
+C c : ℝ
+p : ℕ
+hc : c ≠ 0
+hT : Tendsto T (𝓝[>] 0) (𝓝 C)
+hF : Tendsto (fun x => F x / x ^ p) (𝓝[>] 0) (𝓝 c)
+hl : Tendsto ((fun x => 4 * T x) / fun x => (F x / x ^ p) ^ 2) (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+⊢ Tendsto (fun x => x ^ (2 * p) * (4 * T x / F x ^ 2)) (𝓝[>] 0) (𝓝 (2 * C / c ^ 2))
+Attack.lean:76:2: error: failed to prove strict positivity, but it would be possible to prove nonzeroness if desired
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:79:29: error: unsolved goals
+case neg
+κ C : ℝ
+h : ¬κ = 0
+⊢ C * 4 = -(C * 4)
+Attack.lean:115:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F x / x ^ (n + 1) - L / (↑n + 1)
+in the target expression
+  |F x / x ^ (n + 1) - L / (↑n + 2)| < ε
+
+F d : ℝ → ℝ
+n : ℕ
+L : ℝ
+hd : ∀ (x : ℝ), 0 < x → HasDerivAt F (d x) x
+hl : Tendsto (fun x => d x / x ^ n) atTop (𝓝 L)
+ε : ℝ
+he : ε > 0
+hn : 0 < ↑n + 1
+A : ℝ
+hA : ∀ (b : ℝ), A ≤ b → dist (d b / b ^ n) L < ε / 2 * (↑n + 1) ∧ 0 < b
+ha : 0 < A
+C : ℝ := F A - L / (↑n + 1) * A ^ (n + 1)
+hc : Tendsto (fun x => C / x ^ (n + 1)) atTop (𝓝 0)
+x : ℝ
+hx : A < x
+hC : |C / x ^ (n + 1)| < ε / 2
+hx0 : 0 < x
+t : ℝ
+ht : t ∈ Ioo A x
+eq : (x ^ (n + 1) - A ^ (n + 1)) * d t = (F x - F A) * ((↑n + 1) * t ^ n)
+ht0 : 0 < t
+hpow : A ^ (n + 1) ≤ x ^ (n + 1)
+hbd : |d t / t ^ n - L| < ε / 2 * (↑n + 1)
+iden :
+  F x / x ^ (n + 1) - L / (↑n + 1) =
+    (d t / t ^ n - L) / (↑n + 1) * ((x ^ (n + 1) - A ^ (n + 1)) / x ^ (n + 1)) + C / x ^ (n + 1)
+⊢ |F x / x ^ (n + 1) - L / (↑n + 2)| < ε
+Attack.lean:144:2: error: Type mismatch: After simplification, term
+  integrate_power deriv hd'
+ has type
+  Tendsto (fun x_1 => (x x_1 ^ (n + 1))⁻¹ / x_1) atTop (𝓝 ((-1 + -↑n) * c / 2))
+but is expected to have type
+  Tendsto (fun v => (x v ^ (n + 1))⁻¹ / v) atTop (𝓝 ((-1 + -↑n) * c / 3))
+Attack.lean:149:2: error: Type mismatch
+  LE.le.trans (Eq.le eq) (mul_le_mul_of_nonneg_right (neg_le_neg ht) (LT.lt.le hr))
+has type
+  x ≤ -a * r
+but is expected to have type
+  x ≥ -a * r
+Attack.lean:162:55: error: Application type mismatch: The argument
+  h t ht
+has type
+  -1 < r t
+but is expected to have type
+  0 < r t
+in the application
+  mul_pos hk (h t ht)
+Attack.lean:188:26: error: Application type mismatch: The argument
+  he
+has type
+  r t ≤ 0
+but is expected to have type
+  r t ≤ -1
+in the application
+  LT.lt.not_ge (h t ht) he
+Attack.lean:198:18: error: Application type mismatch: The argument
+  h t ht
+has type
+  -1 < r t
+but is expected to have type
+  0 < r t
+in the application
+  ode t ht (h t ht)
+Attack.lean:198:78: error: Application type mismatch: The argument
+  LT.lt.le (h t ht)
+has type
+  -1 ≤ r t
+but is expected to have type
+  0 ≤ r t
+in the application
+  mul_le_mul_of_nonneg_right (neg_le_neg hq) (LT.lt.le (h t ht))
+Attack.lean:210:2: error: Type mismatch
+  affine_limit hc hs hf
+has type
+  Tendsto (fun x => x ^ (2 * 3) * (4 * (H x + ∑' (i : ℕ), q x i) / F x ^ 2)) (𝓝[>] 0)
+    (𝓝 ((4 * ∑' (i : ℕ), a i) / c ^ 2))
+but is expected to have type
+  Tendsto (fun x => x ^ 6 * (4 * (H x + ∑' (i : ℕ), q x i) / F x ^ 2)) (𝓝[>] 0) (𝓝 ((2 * ∑' (i : ℕ), a i) / c ^ 2))
+Attack.lean:229:2: error: Type mismatch
+  sixth_power h0 (le_of_lt hm) (fun t ht => (hall t ht).left.left) (fun t ht => (hall t ht).left.right.left) ?m.525
+has type
+  ∃ t ∈ Icc a (2 * a), r t ≤ 0
+but is expected to have type
+  ∃ t ∈ Icc a (2 * a), r t ≤ -1
+ATTACK_REJECTED
+MODULE rotation
+f54a936a36a82c8280b0249b4dab5f8e7bf466de8c7b2c69e47876cbc6aef1c2  Attack.lean
+f932ea755949125384fadbcdf7e0e5b2819c6757bb7dedef1697bcdfade12825  Control.lean
+888c93d6fe2e4971bea72e078dee73e0869eaeb747a9dcb6ae371acf18280a37  Inventory.lean
+09237e63a7a60baa3e3d221c586368822061d61f496b9c113b3ad03cf36aad4b  Laws.lean
+'Interior.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.leading_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.plane_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.negative_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.all_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.flat_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.finite_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.lower_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.flat_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.species' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.trace_test' does not depend on any axioms
+'Interior.current_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.occupation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.transmission_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.at_latitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.fixed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONTROLS_PASS
+Attack.lean:15:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl h`
+  Tendsto ?m.146 (𝓝[>] 0) (𝓝 (4 * a ^ 2 * c / d ^ 2))
+with the goal
+  Tendsto (fun x => x ^ (2 * p) * Ray T A D x) (𝓝[>] 0) (𝓝 (3 * a ^ 2 * c / d ^ 2))
+
+Note: The full type of `fun hl => Tendsto.congr' hl h` is
+  ((fun x => 4 * A x ^ 2 * T x) / fun x => (D x / x ^ p) ^ 2) =ᶠ[𝓝[>] 0] ?m.146 →
+    Tendsto ?m.146 (𝓝[>] 0) (𝓝 (4 * a ^ 2 * c / d ^ 2))
+
+T A D : ℝ → ℝ
+a c d : ℝ
+p : ℕ
+ht : Tendsto T (𝓝[>] 0) (𝓝 c)
+ha : Tendsto A (𝓝[>] 0) (𝓝 a)
+hd : Tendsto (fun x => D x / x ^ p) (𝓝[>] 0) (𝓝 d)
+hne : d ≠ 0
+h : Tendsto ((fun x => 4 * A x ^ 2 * T x) / fun x => (D x / x ^ p) ^ 2) (𝓝[>] 0) (𝓝 (4 * a ^ 2 * c / d ^ 2))
+⊢ Tendsto (fun x => x ^ (2 * p) * Ray T A D x) (𝓝[>] 0) (𝓝 (3 * a ^ 2 * c / d ^ 2))
+Attack.lean:26:2: error: Type mismatch
+  affine ht ha hd hne
+has type
+  Tendsto (fun x => x ^ (2 * 3) * Ray T A D x) (𝓝[>] 0) (𝓝 (4 * a ^ 2 * c / d ^ 2))
+but is expected to have type
+  Tendsto (fun x => x ^ 5 * Ray T A D x) (𝓝[>] 0) (𝓝 (4 * a ^ 2 * c / d ^ 2))
+Attack.lean:30:39: error: unsolved goals
+c α : ℝ
+hα : 0 < α
+p : ℕ
+hp : 1 ≤ p
+e : α ^ (2 * p) = α ^ (2 * p - 2) * α ^ 2
+⊢ α ^ (2 * p - 2) * c = c * α ^ (2 * p - 1)
+Attack.lean:38:2: error: not a positivity goal
+Attack.lean:46:2: error: ring failed, ring expressions not equal
+p q t X Y U : ℝ
+ht : t ≠ 0
+hq : q ≠ 0
+hw : p * (X - Y) = q
+⊢ -(p * t * q * 2) = 0
+Attack.lean:53:2: error: Type mismatch
+  mul_pos (sq_pos_of_ne_zero (LT.lt.ne hp))
+    (add_pos_of_pos_of_nonneg (mul_pos (div_pos_of_neg_of_neg hg hq) hx)
+      (div_nonneg hy (LT.lt.le (mul_pos_of_neg_of_neg hq ht))))
+has type
+  0 < p ^ 2 * (g / q * X + Y / (q * t))
+but is expected to have type
+  0 > p ^ 2 * (g / q * X + Y / (q * t))
+Attack.lean:61:2: error: Type mismatch
+  LT.lt.trans_le hL (LE.le.trans hb (Summable.le_tsum hs 0 fun i x => hp i))
+has type
+  0 < ∑' (i : ℕ), B i
+but is expected to have type
+  0 > ∑' (i : ℕ), B i
+Attack.lean:69:2: error: Type mismatch: After simplification, term
+  Tendsto.add hr (tendsto_tsum_of_dominated_convergence hb h dom)
+ has type
+  Tendsto (fun x => H x + ∑' (k : ℕ), f x k) (𝓝[>] 0) (𝓝 (∑' (k : ℕ), g k))
+but is expected to have type
+  Tendsto (fun x => H x + ∑' (i : ℕ), f x i) (𝓝[>] 0) (𝓝 (1 + ∑' (i : ℕ), g i))
+Attack.lean:75:2: error: linarith failed to find a contradiction
+I J B : ℝ
+hi : 0 ≤ I
+hb : 0 ≤ B
+h1 : I ≤ B + J
+h2 : J ^ 2 ≤ B * I
+a✝ : B < I
+⊢ False
+failed
+Attack.lean:83:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl h`
+  Tendsto ?m.67 (𝓝[>] 0) (𝓝 0)
+with the goal
+  Tendsto (fun x => Real.exp (-a * x ^ (-k)) / x ^ n) (𝓝[>] 0) (𝓝 1)
+
+Note: The full type of `fun hl => Tendsto.congr' hl h` is
+  ((fun x => x ^ (↑n / k) * Real.exp (-a * x)) ∘ fun x => x ^ (-k)) =ᶠ[𝓝[>] 0] ?m.67 → Tendsto ?m.67 (𝓝[>] 0) (𝓝 0)
+
+a k : ℝ
+ha : 0 < a
+hk : 0 < k
+n : ℕ
+h : Tendsto ((fun x => x ^ (↑n / k) * Real.exp (-a * x)) ∘ fun x => x ^ (-k)) (𝓝[>] 0) (𝓝 0)
+⊢ Tendsto (fun x => Real.exp (-a * x ^ (-k)) / x ^ n) (𝓝[>] 0) (𝓝 1)
+Attack.lean:95:9: error: Tactic `unfold` failed to unfold `Order` in
+  False
+Attack.lean:108:61: error: Application type mismatch: The argument
+  n
+has type
+  Faster (Ray T A D)
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  hd n
+Attack.lean:108:35: error: Application type mismatch: The argument
+  n
+has type
+  Faster (Ray T A D)
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  x ^ n
+Attack.lean:129:2: error: Type mismatch
+  beyond ht ha hc ha0 (flat_model hg hk hf) hne
+has type
+  Faster (Ray T A D)
+but is expected to have type
+  ¬Faster (Ray T A D)
+Attack.lean:142:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl =>
+  Tendsto.congr' hl (Tendsto.pos_mul_atTop (abs_pos.mpr hc) (Tendsto.abs h) (Tendsto.inv_tendsto_nhdsGT_zero hx))`
+  Tendsto ?m.193 (𝓝[>] 0) atTop
+with the goal
+  Tendsto (fun x => |G x|) (𝓝[>] 0) atBot
+
+Note: The full type of `fun hl =>
+  Tendsto.congr' hl (Tendsto.pos_mul_atTop (abs_pos.mpr hc) (Tendsto.abs h) (Tendsto.inv_tendsto_nhdsGT_zero hx))` is
+  (fun x => |x ^ n * G x| * (fun x => x ^ n)⁻¹ x) =ᶠ[𝓝[>] 0] ?m.193 → Tendsto ?m.193 (𝓝[>] 0) atTop
+
+G : ℝ → ℝ
+c : ℝ
+n : ℕ
+hn : 0 < n
+hc : c ≠ 0
+h : Tendsto (fun x => x ^ n * G x) (𝓝[>] 0) (𝓝 c)
+hx : Tendsto (fun x => x ^ n) (𝓝[>] 0) (𝓝[>] 0)
+⊢ Tendsto (fun x => |G x|) (𝓝[>] 0) atBot
+Attack.lean:153:4: error: Type mismatch
+  Or.inr (Or.inr hf)
+has type
+  ?m.20 ∨ ?m.22 ∨ Flat D
+but is expected to have type
+  ¬Branches D
+Attack.lean:164:17: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+Attack.lean:165:23: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+Attack.lean:177:4: error: Type mismatch
+  step 1 (of_decide_eq_true (id (Eq.refl true))) d hd he
+has type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atTop
+but is expected to have type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atBot
+Attack.lean:178:4: error: Type mismatch
+  step p (Decidable.byContradiction fun a => test_trichotomy._proof_1_2 p hp a) d hd he
+has type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atTop
+but is expected to have type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atBot
+Attack.lean:179:4: error: Type mismatch: After simplification, term
+  beyond ht ha hc ha0 hf hne 0
+ has type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atTop
+but is expected to have type
+  Tendsto (fun x => |Ray T A D x|) (𝓝[>] 0) atBot
+Attack.lean:183:21: error: unsolved goals
+x : ℝ
+h : x ≠ 0
+⊢ 4 = 5
+Attack.lean:197:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl hh`
+  Tendsto ?m.106 (𝓝[>] 0) (𝓝 0)
+with the goal
+  Tendsto (fun x => D x / x ^ j) (𝓝[>] 0) (𝓝 1)
+
+Note: The full type of `fun hl => Tendsto.congr' hl hh` is
+  (fun x => D x / x ^ p * x ^ (p - j)) =ᶠ[𝓝[>] 0] ?m.106 → Tendsto ?m.106 (𝓝[>] 0) (𝓝 0)
+
+D : ℝ → ℝ
+d : ℝ
+j p : ℕ
+hj : j < p
+h : Tendsto (fun x => D x / x ^ p) (𝓝[>] 0) (𝓝 d)
+hx : Tendsto (fun x => x ^ (p - j)) (𝓝[>] 0) (𝓝 0)
+hh : Tendsto (fun x => D x / x ^ p * x ^ (p - j)) (𝓝[>] 0) (𝓝 0)
+⊢ Tendsto (fun x => D x / x ^ j) (𝓝[>] 0) (𝓝 1)
+Attack.lean:210:4: error: Type mismatch
+  h
+has type
+  j = p
+but is expected to have type
+  j ≠ p
+Attack.lean:217:2: error: Type mismatch
+  tendsto_nhds_unique h (hf p)
+has type
+  a = 0
+but is expected to have type
+  a ≠ 0
+Attack.lean:223:2: error: Type mismatch
+  fun h => LE.le.not_gt (necessity h) hb
+has type
+  turn → False
+but is expected to have type
+  turn
+Attack.lean:230:13: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+Candidate : Type
+suite : Set Candidate
+vacuum anomaly : Candidate → Prop
+hv : ∀ i ∈ suite, ¬vacuum i
+ha : ∀ i ∈ suite, ¬anomaly i
+i : Candidate
+hi : i ∈ suite
+⊢ vacuum i ∨ anomaly i
+Attack.lean:238:2: error: Type mismatch
+  abs_eq_zero.mp
+    (le_antisymm
+      (Eq.mpr (id abs_nonpos_iff._simp_1)
+        (Eq.mp
+          (Eq.trans (congrArg (LE.le |J|) (Eq.trans (congrFun' (congrArg HMul.hMul abs_zero) M) (zero_mul M)))
+            abs_nonpos_iff._simp_1)
+          hh))
+      (abs_nonneg J))
+has type
+  J = 0
+but is expected to have type
+  J = 1
+Attack.lean:246:2: error: ring failed, ring expressions not equal
+p q z R A B X : ℝ
+hq : q ≠ 0
+ht : 1 - z ^ 2 ≠ 0
+hw : p * (A - B) = q
+⊢ -(p * z ^ 2 * q * 2) + p * q * 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:255:31: error: unsolved goals
+p q R A Y : ℝ
+hp : p < 0
+hq : q < 0
+hR : 1 < R
+hA : q / p ≤ A
+hY : 0 ≤ Y
+hg : 0 < (1 - R) / q
+h : (1 - R) / q * (q / p) ≤ (1 - R) / q * A
+⊢ -1 - R = 1 - R
+Attack.lean:263:2: error: not a positivity goal
+Attack.lean:269:47: error: unsolved goals
+T F : ℝ → ℝ
+b : ℝ
+hf : ∀ᶠ (x : ℝ) in 𝓝[>] 0, F x ≠ 0
+x : ℝ
+hx : F x ≠ 0
+⊢ 4 * |T x| ≤ b * F x ^ 2 ↔ 5 * |T x| ≤ b * F x ^ 2
+ATTACK_REJECTED
+MODULE optics
+f4974a62e2b6c98a17ef35a35fa8a1f7d41847a818b974d57a0eb6658d8e774c  Attack.lean
+e41b37e4414e59a1637d8fd750c0b424e6a8a83d9227345f4f1c7c43361e781d  Control.lean
+144d3ede7a510d2f7ddff5a10662d88197525320f97e9737cf65c071cc4f6db7  Inventory.lean
+df4ae2768e65df2ba0fcc5e05744cf366573c4ac0cf4ac4595f064ac0c781819  Laws.lean
+'Horizon.polyakov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.polyJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.polyLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.properTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.powerJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.rootJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.firstJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.secondJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.focusTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.infrared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.positiveSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.penrose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.turnCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.uniqueEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.species' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.exactPolyakov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.rayEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.firstZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.growthForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.finiteFocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONTROLS_PASS
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:11:22: error: unsolved goals
+g h j : ℝ
+hg : g ≠ 0
+hp : π ≠ 0
+⊢ g * j * 208 = g * j * 192
+Attack.lean:21:2: error: ring failed, ring expressions not equal
+x g j p : ℝ
+hx : x ≠ 0
+hg : g ≠ 0
+hj : 4 * x ^ 2 * j = p * (p - 2) * g
+hp : π ≠ 0
+⊢ -(j * x ^ 2) = 0
+Attack.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑p * (↑p - 2) / (48 * π)
+in the target expression
+  Tendsto (fun x => (2 * a x * d x - b x ^ 2) / (48 * π * a x ^ 2)) (𝓝[>] 0) (𝓝 (↑p * (↑p - 1) / (48 * π)))
+
+p : ℕ
+a b d : ℝ → ℝ
+c : ℝ
+hc : c ≠ 0
+ha : Tendsto a (𝓝[>] 0) (𝓝 c)
+hb : Tendsto b (𝓝[>] 0) (𝓝 (↑p * c))
+hd : Tendsto d (𝓝[>] 0) (𝓝 (↑p * (↑p - 1) * c))
+h :
+  Tendsto ((fun x => 2 * a x * d x - b x ^ 2) / fun x => 48 * π * a x ^ 2) (𝓝[>] 0)
+    (𝓝 ((2 * c * (↑p * (↑p - 1) * c) - (↑p * c) ^ 2) / (48 * π * c ^ 2)))
+he : (2 * c * (↑p * (↑p - 1) * c) - (↑p * c) ^ 2) / (48 * π * c ^ 2) = ↑p * (↑p - 2) / (48 * π)
+⊢ Tendsto (fun x => (2 * a x * d x - b x ^ 2) / (48 * π * a x ^ 2)) (𝓝[>] 0) (𝓝 (↑p * (↑p - 1) / (48 * π)))
+Attack.lean:45:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl h`
+  Tendsto ?m.169 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+with the goal
+  Tendsto (fun x => x ^ (2 * p) * (4 * vv x / f x ^ 2)) (𝓝[>] 0) (𝓝 (3 * C / c ^ 2))
+
+Note: The full type of `fun hl => Tendsto.congr' hl h` is
+  ((fun x => 4 * vv x) / fun x => (f x / x ^ p) ^ 2) =ᶠ[𝓝[>] 0] ?m.169 → Tendsto ?m.169 (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+
+vv f : ℝ → ℝ
+c C : ℝ
+p : ℕ
+hc : c ≠ 0
+hf : Tendsto (fun x => f x / x ^ p) (𝓝[>] 0) (𝓝 (-c))
+hv : Tendsto vv (𝓝[>] 0) (𝓝 C)
+h : Tendsto ((fun x => 4 * vv x) / fun x => (f x / x ^ p) ^ 2) (𝓝[>] 0) (𝓝 (4 * C / c ^ 2))
+⊢ Tendsto (fun x => x ^ (2 * p) * (4 * vv x / f x ^ 2)) (𝓝[>] 0) (𝓝 (3 * C / c ^ 2))
+Attack.lean:63:41: error: Application type mismatch: The argument
+  b
+has type
+  Tendsto (fun x => E - √(E ^ 2 - f x)) (𝓝[>] 0) (𝓝 (2 * E))
+but is expected to have type
+  Tendsto (fun x => E - √(E ^ 2 - f x)) (𝓝[>] 0) (𝓝 E)
+in the application
+  Tendsto.congr (fun x => Eq.symm (hv x)) b
+Attack.lean:82:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  4 * E ^ 2 * C
+in the target expression
+  Tendsto (fun x => f x ^ 2 * energy (uu x) (uv x) (vv x) (ud x) (vd x)) (𝓝[>] 0) (𝓝 (3 * E ^ 2 * C))
+
+E C M : ℝ
+f ud vd uu uv vv : ℝ → ℝ
+hu : Tendsto (fun x => f x * ud x) (𝓝[>] 0) (𝓝 0)
+hv : Tendsto (fun x => f x * vd x) (𝓝[>] 0) (𝓝 (2 * E))
+ht : Tendsto vv (𝓝[>] 0) (𝓝 C)
+hm : Tendsto uv (𝓝[>] 0) (𝓝 0)
+hb : ∀ᶠ (x : ℝ) in 𝓝[>] 0, |uu x| ≤ M
+h : Tendsto (fun x => uu x * (f x * ud x) ^ 2) (𝓝[>] 0) (𝓝 0)
+H :
+  Tendsto (fun x => uu x * (f x * ud x) ^ 2 + 2 * uv x * (f x * ud x) * (f x * vd x) + vv x * (f x * vd x) ^ 2) (𝓝[>] 0)
+    (𝓝 (0 + 2 * 0 * 0 * (2 * E) + C * (2 * E) ^ 2))
+⊢ Tendsto (fun x => f x ^ 2 * energy (uu x) (uv x) (vv x) (ud x) (vd x)) (𝓝[>] 0) (𝓝 (3 * E ^ 2 * C))
+Attack.lean:90:2: error: Type mismatch: After simplification, term
+  HasDerivAt.tendsto_slope_zero_right hx
+ has type
+  Tendsto (fun t => x t * t⁻¹) (𝓝[>] 0) (𝓝 e)
+but is expected to have type
+  Tendsto (fun t => x t * t⁻¹) (𝓝[>] 0) (𝓝 (-e))
+Attack.lean:104:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl h`
+  Tendsto ?m.315 (𝓝[>] 0) (𝓝 (4 * E ^ 2 * C / (c ^ 2 * |E| ^ (2 * p))))
+with the goal
+  Tendsto (fun t => t ^ (2 * p) * ρ t) (𝓝[>] 0) (𝓝 (2 * E ^ 2 * C / (c ^ 2 * |E| ^ (2 * p))))
+
+Note: The full type of `fun hl => Tendsto.congr' hl h` is
+  ((fun t => f t ^ 2 * ρ t) / fun x_1 => (f x_1 / x x_1 ^ p * (x x_1 / x_1) ^ p) ^ 2) =ᶠ[𝓝[>] 0] ?m.315 →
+    Tendsto ?m.315 (𝓝[>] 0) (𝓝 (4 * E ^ 2 * C / (c ^ 2 * |E| ^ (2 * p))))
+
+E c C : ℝ
+p : ℕ
+x f ρ : ℝ → ℝ
+he : E < 0
+hc : c ≠ 0
+hx : Tendsto (fun t => x t / t) (𝓝[>] 0) (𝓝 |E|)
+hf : Tendsto (fun t => f t / x t ^ p) (𝓝[>] 0) (𝓝 (-c))
+hr : Tendsto (fun t => f t ^ 2 * ρ t) (𝓝[>] 0) (𝓝 (4 * E ^ 2 * C))
+hE : E ≠ 0
+g : Tendsto (fun x_1 => f x_1 / x x_1 ^ p * (x x_1 / x_1) ^ p) (𝓝[>] 0) (𝓝 (-c * |E| ^ p))
+gn : -c * |E| ^ p ≠ 0
+h :
+  Tendsto ((fun t => f t ^ 2 * ρ t) / fun x_1 => (f x_1 / x x_1 ^ p * (x x_1 / x_1) ^ p) ^ 2) (𝓝[>] 0)
+    (𝓝 (4 * E ^ 2 * C / (c ^ 2 * |E| ^ (2 * p))))
+⊢ Tendsto (fun t => t ^ (2 * p) * ρ t) (𝓝[>] 0) (𝓝 (2 * E ^ 2 * C / (c ^ 2 * |E| ^ (2 * p))))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:113:56: error: unsolved goals
+a x : ℝ
+m : ℕ
+hm : 0 < m
+hx : 0 < x
+h : HasDerivAt (phase a m) ((0 * x ^ m - a * (↑m * x ^ (m - 1) * 1)) / (x ^ m) ^ 2) x
+e : x ^ m = x ^ (m - 1) * x
+⊢ ↑m * a = -(↑m * a)
+Attack.lean:129:2: error: linarith failed to find a contradiction
+case h1
+x : ℝ
+hx : 0 < x
+h : HasDerivAt (fun y => √y) (1 / (2 * √x)) x
+r : 0 < √x
+a✝ : √x ^ 2 * 2 < 3 * x
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:134:69: error: unsolved goals
+case e'_9
+a x : ℝ
+m : ℕ
+hm : 0 < m
+hx : 0 < x
+J J₁ : ℝ → ℝ
+hj : HasDerivAt J (J₁ (phase a m x)) (phase a m x)
+h :
+  HasDerivAt ((fun t => √t) * J ∘ phase a m)
+    (√x / (2 * x) * (J ∘ phase a m) x + √x * (J₁ (phase a m x) * (-↑m * phase a m x / x))) x
+⊢ √x * J (phase a m x) * x⁻¹ * (1 / 2) + √x * ↑m * phase a m x * J₁ (phase a m x) * x⁻¹ =
+    √x * J (phase a m x) * x⁻¹ * (1 / 2) - √x * ↑m * phase a m x * J₁ (phase a m x) * x⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:147:35: error: unsolved goals
+case e'_9
+a x : ℝ
+m : ℕ
+hm : 0 < m
+hx : 0 < x
+J J₁ : ℝ → ℝ
+J₂ : ℝ
+hj : HasDerivAt J (J₁ (phase a m x)) (phase a m x)
+hk : HasDerivAt J₁ J₂ (phase a m x)
+dz : HasDerivAt (phase a m) (-↑m * phase a m x / x) x
+h :
+  HasDerivAt
+    ((fun t => √t) * ((fun x => (J ∘ phase a m) x / 2) - (fun y => ↑m * phase a m y) * J₁ ∘ phase a m) / fun x => x)
+    (((√x / (2 * x) * ((fun x => (J ∘ phase a m) x / 2) - (fun y => ↑m * phase a m y) * J₁ ∘ phase a m) x +
+            √x *
+              (J₁ (phase a m x) * (-↑m * phase a m x / x) / 2 -
+                (↑m * (-↑m * phase a m x / x) * (J₁ ∘ phase a m) x +
+                  ↑m * phase a m x * (J₂ * (-↑m * phase a m x / x))))) *
+          x -
+        ((fun t => √t) * ((fun x => (J ∘ phase a m) x / 2) - (fun y => ↑m * phase a m y) * J₁ ∘ phase a m)) x * 1) /
+      x ^ 2)
+    x
+⊢ ↑m ^ 2 * phase a m x * J₁ (phase a m x) * 12 + ↑m ^ 2 * phase a m x ^ 2 * J₂ * 12 - J (phase a m x) * 4 =
+    ↑m ^ 2 * phase a m x * J₁ (phase a m x) * 12 + ↑m ^ 2 * phase a m x ^ 2 * J₂ * 12 - J (phase a m x) * 3
+Attack.lean:162:2: error: ring failed, ring expressions not equal
+x a m z J J₁ J₂ : ℝ
+hm : 0 < m
+_hx : 0 < x
+ha : z = a / x
+hj : z * (z * J₂ + J₁) * 2 ^ 2 * m ^ 2 + (z ^ 2 * 2 ^ 2 * m ^ 2 - 1) * J = 2 ^ 2 * m ^ 2 * 0
+⊢ J * (1 / 20) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:168:41: error: unsolved goals
+x a z J J₁ J₂ : ℝ
+m : ℕ
+hm : 0 < m
+hx : 0 < x
+hz : z = phase a m x
+hj : z ^ 2 * J₂ + z * J₁ + (z ^ 2 - (1 / (2 * ↑m)) ^ 2) * J = 0
+⊢ -(√x * x⁻¹ ^ 2 * x⁻¹ ^ (m * 2) * ↑m ^ 2 * a ^ 2 * J) = -(√x * x⁻¹ ^ 4 * x⁻¹ ^ (m * 2) * ↑m ^ 2 * a ^ 2 * J)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:174:45: error: unsolved goals
+c u y m : ℝ
+hc : 0 < c
+hu : 0 < u
+_hm : 0 < m
+⊢ u * c⁻¹ * m⁻¹ * y⁻¹ * 4 = u * c⁻¹ * m⁻¹ * y⁻¹ * 6
+Attack.lean:180:27: error: unsolved goals
+c u y m j : ℝ
+hc : 0 < c
+hu : 0 < u
+hm : 0 < m
+hj : √(16 * u ^ 2 / c ^ 2) / (m * y) = j
+⊢ 3 / y = 2 / y
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:185:39: error: unsolved goals
+b : ℝ
+⊢ b ^ 2 = b ^ 3
+Attack.lean:189:24: error: Type mismatch
+  LT.lt.trans_le h (Summable.le_tsum hs 0 fun n x => ha n)
+has type
+  0 < ∑' (i : ℕ), a i
+but is expected to have type
+  0 > ∑' (n : ℕ), a n
+Attack.lean:197:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.139 < ?m.140 / (R 0 / d)
+in the target expression
+  -d > (R (R 0 / d) - R 0) / (R 0 / d)
+
+R : ℝ → ℝ
+hd : Differentiable ℝ R
+h0 : 0 < R 0
+d : ℝ
+hd0 : 0 < d
+hp : ∀ t ≥ 0, 0 < R t
+ht : 0 < R 0 / d
+t : ℝ
+h : t ∈ Ioo 0 (R 0 / d)
+h' : deriv R t = (R (R 0 / d) - R 0) / (R 0 / d - 0)
+⊢ -d > (R (R 0 / d) - R 0) / (R 0 / d)
+Attack.lean:203:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.53 ≤ ?m.54 / ?m.55
+in the target expression
+  I ≥ -d / (4 * π * G)
+
+G d y I : ℝ
+hg : 0 < G
+hy : 0 ≤ y
+he : y + d = -4 * π * G * I
+⊢ I ≥ -d / (4 * π * G)
+Attack.lean:211:26: error: Application type mismatch: The argument
+  hn
+has type
+  ∀ t ≥ 0, A t < 0
+but is expected to have type
+  ∀ t ≥ 0, A t > 0
+in the application
+  And.intro hn
+Attack.lean:241:4: error: Type mismatch
+  h
+has type
+  a = b
+but is expected to have type
+  a ≠ b
+Attack.lean:249:2: error: linarith failed to find a contradiction
+L A N ell : ℝ
+hl : 0 < L
+hgeom : A ≤ -1 / L ^ 2
+hbound : -N * ell ^ 2 / L ^ 4 ≤ A
+h : -(N * ell ^ 2) ≤ -L ^ 2
+a✝ : L ^ 2 < N * ell ^ 2
+⊢ False
+failed
+Attack.lean:261:2: error: Tactic `apply` failed: could not unify the conclusion of `polyJet x ?m.302 ?m.303 p (LT.lt.ne' hx) ?m.308`
+  ?m.303 / (12 * π * ?m.302) = p * (p - 2) / (48 * π * x ^ 2)
+with the goal
+  a * (p / 2 * ((p / 2 - 1) * x ^ (p / 2 - 1 - 1))) / (12 * π * (a * x ^ (p / 2))) = p * (p - 2) / (49 * π * x ^ 2)
+
+Note: The full type of `polyJet x ?m.302 ?m.303 p (LT.lt.ne' hx) ?m.308` is
+  4 * x ^ 2 * ?m.303 = p * (p - 2) * ?m.302 → ?m.303 / (12 * π * ?m.302) = p * (p - 2) / (48 * π * x ^ 2)
+
+a p x : ℝ
+ha : 0 < a
+hx : 0 < x
+h : HasDerivAt (deriv fun t => a * t ^ (p / 2)) (a * (p / 2 * ((p / 2 - 1) * x ^ (p / 2 - 1 - 1)))) x
+⊢ a * (p / 2 * ((p / 2 - 1) * x ^ (p / 2 - 1 - 1))) / (12 * π * (a * x ^ (p / 2))) = p * (p - 2) / (49 * π * x ^ 2)
+Attack.lean:277:2: error: Tactic `apply` failed: could not unify the conclusion of `HasDerivAt.congr_of_eventuallyEq d`
+  HasDerivAt ?m.206 (-(↑m * a) ^ 2 / x ^ (2 * (m + 1)) * (√x * J (phase a m x))) x
+with the goal
+  HasDerivAt (deriv fun t => √t * J (phase a m t)) ((↑m * a) ^ 2 / x ^ (2 * (m + 1)) * (√x * J (phase a m x))) x
+
+Note: The full type of `HasDerivAt.congr_of_eventuallyEq d` is
+  (?m.206 =ᶠ[𝓝 x] fun t => √t * (J (phase a m t) / 2 - ↑m * phase a m t * J₁ (phase a m t)) / t) →
+    HasDerivAt ?m.206 (-(↑m * a) ^ 2 / x ^ (2 * (m + 1)) * (√x * J (phase a m x))) x
+
+a x : ℝ
+m : ℕ
+hm : 0 < m
+hx : 0 < x
+J J₁ : ℝ → ℝ
+J₂ : ℝ
+hj : ∀ t > 0, HasDerivAt J (J₁ (phase a m t)) (phase a m t)
+hk : HasDerivAt J₁ J₂ (phase a m x)
+hb :
+  phase a m x ^ 2 * J₂ + phase a m x * J₁ (phase a m x) + (phase a m x ^ 2 - (1 / (2 * ↑m)) ^ 2) * J (phase a m x) = 0
+d :
+  HasDerivAt (fun t => √t * (J (phase a m t) / 2 - ↑m * phase a m t * J₁ (phase a m t)) / t)
+    (-(↑m * a) ^ 2 / x ^ (2 * (m + 1)) * (√x * J (phase a m x))) x
+⊢ HasDerivAt (deriv fun t => √t * J (phase a m t)) ((↑m * a) ^ 2 / x ^ (2 * (m + 1)) * (√x * J (phase a m x))) x
+Attack.lean:289:2: error: Tactic `apply` failed: could not unify the conclusion of `mul_pos (hw v hv.left)`
+  0 < W v * ?m.150
+with the goal
+  0 > W v * J (2 * u * v)
+
+Note: The full type of `mul_pos (hw v hv.left)` is
+  0 < ?m.150 → 0 < W v * ?m.150
+
+J W : ℝ → ℝ
+u j : ℝ
+hu : 0 < u
+_hj : 0 < j
+hz : J j = 0
+hn : ∀ z ∈ Ioo 0 j, 0 < J z
+hw : ∀ v > 0, 0 < W v
+hp : 0 < 2 * u
+v : ℝ
+hv : v ∈ Ioo 0 (j / (2 * u))
+⊢ 0 > W v * J (2 * u * v)
+Attack.lean:303:2: error: Type mismatch
+  h
+has type
+  Tendsto (fun x => ‖q x * B x + r x * (starRingEnd ℂ) (A x)‖ ^ 2) (𝓝[>] 0) (𝓝 (b ^ 2))
+but is expected to have type
+  Tendsto (fun w => ‖q w * B w + r w * (starRingEnd ℂ) (A w)‖ ^ 2) (𝓝[>] 0) (𝓝 (b ^ 3))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Attack.lean:306:59: error: unsolved goals
+k α z h : ℝ
+⊢ z ^ 2 - z ^ 2 * k * α + k * h ^ 2 * α - h ^ 2 = z ^ 2 + z ^ 2 * k * α - k * h ^ 2 * α - h ^ 2
+Attack.lean:322:5: error: Type mismatch
+  this
+has type
+  0 ∈ Icc (R (R 0 / -deriv R 0)) (R 0)
+but is expected to have type
+  -1 ∈ Icc (R (R 0 / -deriv R 0)) (R 0)
+ATTACK_REJECTED
+CLEAN
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+MODULE mixed
+b6bf84ef691dd57535437364a91e91aa40d4212b5ee2c43f1f7613519def30e1  Attack.lean
+4252f4f19a1fc1f8bab3c2091cc37f467164bd8b90c65c3912f8cffe5d7ed755  Control.lean
+40c3357c54e31dffa0e5a58ddf45f01ab041da280ee6e0658f12fbd48e83e5a4  Inventory.lean
+5383ed62542c0d1c7e97bad29d80909ab39970fd953c76c78d27740069feadc3  Sign.lean
+'Interior.mixed_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+CONTROLS_PASS
+Attack.lean:8:2: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+ATTACK_REJECTED
+CLEAN

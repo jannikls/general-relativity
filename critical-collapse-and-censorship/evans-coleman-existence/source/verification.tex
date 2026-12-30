@@ -1,0 +1,46 @@
+\section{Verification guide and scope of formal proofs}\label{verify}
+
+The companion is organized by mathematical dependency. The rational polynomials are witnesses, so their accuracy is a consequence of the residual test. Any sufficiently good trial pair would serve. The archived full and short decimal lists, the common endpoints, the small-circle values, the two rectangle tests, radial schedule, angular intervals and separate proofs are included. No remote spectral service is required.
+
+\subsection{Arithmetic and margins}
+
+Run \texttt{python3 -Bu replay.py} in the extracted companion. It checks the inventory and invokes separate calculations with assertions enabled. Integer fixed-point intervals in \texttt{proof/dyadic.py} use denominator $2^{400}$ with lower and upper integer division, integer square roots and explicit remainders for transcendental evaluations. The roots of unity for the integer contours use $\pi=16\arctan(1/5)-4\arctan(1/239)$, the alternating remainder after 96 terms and sine and cosine remainders bounded by $2^{120}/120!$ on arguments of modulus at most two. Complex multiplication then generates the other powers. The integer calculation exchanges speed for a small arithmetic implementation.
+
+The second calculation uses FLINT/Arb~\cite{arb} real and complex balls. A strict interval inequality is accepted only with positive separation. The command \texttt{python3 -Bu recompute.py} additionally compiles the native solvers and regenerates the principal spectral tests. The argument \texttt{allpaths} requests the separate recount on stored grids. The two transports at 256 and 512 bits share 512-bit coefficient preparation where cancellation requires it. They share trial data and several mathematical reductions. Agreement alone is never the enclosure test. The sums of omitted coefficients, compatibility, shifted divisors and the contour losses must all be checked.
+
+The following table collects strict decision bounds. Path margins and the three angular circle margins appear with their own normalizations in Secs.~\ref{controls} and \ref{tile}. Bounds for the short and long series relative to their intended tolerances are in Sec.~\ref{transfer}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Certified side & Required side\\
+\midrule
+First coefficient tail ratio & $<0.209$ & $<1$\\
+First disk image & $<1.390\cdot10^{-75}$ & $<10^{-72}$\\
+Defect plus contraction, first box & $<0.000267$ & $<1$\\
+Defect plus contraction, refined box & $<0.0891$ & $<1$\\
+Refined disk image & $<2.748\cdot10^{-78}$ & $<3\cdot10^{-78}$\\
+Geometry minimum on the joined charts & $>0.026$ & $>0$\\
+Final continuation sample, $ta-3$ & $>0.0044$ & $>0$\\
+Refined exterior $l$ & $>0.014$ & $>0$\\
+Sonic speed coefficient $\kappa$ & $>1.099$ & $>1.001$\\
+Real determinant, smaller absolute endpoint & $>8.10\cdot10^{-50}$ & $>0$\\
+Linear term gap, physical root & $>4.73\cdot10^{-33}$ & $>0$\\
+Cleared determinant on the outer disk & $<1.44\cdot10^{99}$ & $<10^{104}$\\
+Potential minimum & $>-16$ & $\ge-16$\\
+Inward logarithmic derivative error & $<5.937$ & finite through zero radius\\
+Axial flux coefficient times $x$ & $<-2.73\cdot10^{-7}$ & $<0$\\
+Doubled-disk growth exponent, second solve & $<1163$ & $\le2082$\\
+Constant term gap on the high disk & $>17527$ & $>0$\\
+Limiting third derivative on the shell & $>0.02043$ & $>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Logical boundary}
+
+There are three distinct levels of verification. The geometric reductions, continuation, endpoint interpretations, integrations and the counterexample are mathematical arguments in the paper. Symbolic scripts check identities, including an independent coordinate variation of the Ricci tensor. The interval computations prove inequalities given those formulas and correct execution of the arithmetic. Exact joins of rational intervals are separate from the analytic hypotheses carried by the intervals.
+
+The files under \texttt{formal} were replayed with Lean 4.37.1 and the pinned Mathlib dependency. In \texttt{EC.lean}, \texttt{radii} supplies an abstract fixed-point criterion and \texttt{pencilSimple} concerns an operator pencil under explicit hypotheses. The lemmas \texttt{noChain}, \texttt{simpleMatching} and \texttt{slopeNonzero} are algebraic or derivative implications. In particular \texttt{halfPlane} combines assumed regional exclusions. It does not derive a Riccati inequality. The file \texttt{Seal.lean} contains \texttt{Coverage.Seal.master}, whose physical premise must supply the required abstract spectral inputs at the fixed point. An assumed gauge equivalence or an exclusion in that interface can already contain the difficult implication. The formal theorem does not discharge it.
+
+The dependency transcript records 1535 axiom queries, including repeated dependencies. Only propositional extensionality, classical choice and quotient soundness occur. The replay checks the abstract statements with their premises. It neither imports numerical logs as proofs nor formalizes the Einstein--Euler derivations. In particular the physical hypotheses in Theorem~\ref{conditional} remain explicit even after a successful replay.
+

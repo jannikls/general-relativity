@@ -1,5 +1,10 @@
 # History
 
+## 2026-12-30
+
+- Added preprints on Evans–Coleman radiation-fluid critical collapse (`50 pp.`), inner-extremal regular black hole quantum Unruh flux blowup (`27 pp.`), eternal Kerr inner-horizon all-mode quantum flux bounds (`21 pp.`), the Demmel–Saueressig–Zanusso $f(R)$ fixed-point smoothness obstruction and analytic crossing (`25 pp.`), near-extremal Kerr spin-two Efimov scaling and quadratic-gravity throats (`37 pp.`), arbitrary-multipole black-hole gyroscopic tidal exchange (`27 pp.`), and dimensional-regularization scheme conversion for 4D black-hole cubic Love numbers (`34 pp.`).
+- Linked the companion repository [jannikls/yang-mills](https://github.com/jannikls/yang-mills) for lattice and matrix Yang–Mills preprints.
+
 ## 2026-12-29 (post-v1.1.0)
 
 - Upgraded relativistic-fluid self-similar quadrupole instability (`21 pp.` → `31 pp.`) with the 41-digit Ori–Piran local visibility threshold, strict growth-rate monotonicity, moving-disk zero uniqueness, and Lipschitz-to-analytic sonic regularity; upgraded 3D sine-Gordon and $\phi^4$ breather nonexistence (`42 pp.` → `82 pp.`) through $45\varepsilon/\sqrt{\lambda}$ with nonradial restrictions and 90 auxiliary Lean 4 theorems.

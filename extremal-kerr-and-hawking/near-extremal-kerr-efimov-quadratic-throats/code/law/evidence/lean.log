@@ -1,0 +1,34 @@
+HOST hetzner INPUT 14892aed29a71fecfe7dd28ee516756e3bbcb61020c31bff470d9022505a205b
+private build
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Tower.center_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.infinite_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.true_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.matsubara' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.static_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.signed_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.product_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BASELINES 14
+REJECT center_top ('atTop atTop', 'atTop atBot') Bad.lean:6:9: error: typeclass instance problem is stuck
+REJECT ratio ('exp (-π/s)', 'exp (π/s)') Bad.lean:5:45: error: unsolved goals
+REJECT decay ('𝓝 0', '𝓝 1') Bad.lean:11:2: error: 'change' tactic failed, pattern
+REJECT finite_cut ('c ≤ law', 'c ≥ law') Bad.lean:10:19: error: Application type mismatch: The argument
+REJECT crossing ('g x = n*π', 'g x = n*π+1') Bad.lean:14:4: error: linarith failed to find a contradiction
+REJECT accumulation ('𝓝 0) :=', '𝓝 1) :=') Bad.lean:33:2: error: Tactic `apply` failed: could not unify the conclusion of `fun hl => Tendsto.congr' hl t`
+REJECT infinite_roots ('}.Infinite', '}.Finite') Bad.lean:8:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+REJECT true_ratio ('exp (-π/s)', 'exp (π/s)') Bad.lean:9:2: error: Tactic `apply` failed: could not unify the conclusion of `fun h => Tendsto.congr h t`
+REJECT first_order ('4*(s^2+1/4)', '4*(s^2+1/2)') Bad.lean:7:2: error: unsolved goals
+REJECT matsubara ('card = 2', 'card = 1') Bad.lean:5:36: error: unsolved goals
+REJECT multiplicity ('1+2*k', '1+3*k') Bad.lean:7:2: error: omega could not prove the goal:
+REJECT static_jump ('z^(n+2) = -z^n', 'z^(n+2) = z^n') Bad.lean:5:57: error: unsolved goals
+REJECT signed_jump ('-(p-q) = 1', '-(p-q) = 2') Bad.lean:6:2: error: omega could not prove the goal:
+REJECT product_sign ('x < 0', 'x > 0') Bad.lean:8:65: error: linarith failed to find a contradiction
+REJECTED 14/14

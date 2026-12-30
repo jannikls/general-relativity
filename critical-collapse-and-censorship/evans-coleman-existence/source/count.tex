@@ -1,0 +1,93 @@
+\section{Counting the finite spherical spectrum}\label{count}
+
+\subsection{Propagation with an absolute error}
+
+Use a fresh variable $u$ on each step from $0$ to $1$, so $\mathbf v$ solves $u\mathbf v_u=M(u,s)\mathbf v$. On a step of signed length $h$ starting at $t_0$ the conversion from $\D$ is $hu/(2tl)$. At the central start use $1/(2l)$ and at sound use $-1/(2tl)$ for the row containing $(1-t)^{-1}$. On an ordinary step $M_0=0$. Let $M^{[m]}$ be the prefix through $m$, with entrywise tail bounds $e_{ij}$, and write
+\[
+ G_*=\max_i\sum_j(\|M^{[m]}_{ij}\|_1+e_{ij}).
+\]
+For an exact prefix $P$ of the solution the remainder has maximum component norm at most
+\begin{equation}
+ \frac{\displaystyle\max_i\left(
+ \left\|\Pi_{>m}\sum_j M^{[m]}_{ij}P_j\right\|_1+
+ \sum_j e_{ij}\|P_j\|_1\right)}
+ {m+1-G_*} .
+ \tag{7}\label{tail}
+\end{equation}
+Indeed on the zero-prefix subspace the inverse Euler operator divides by indices at least $m+1$. The product with the matrix followed by projection and this inverse has norm at most $G_* /(m+1)$. Applying the resulting geometric series to the omitted part of $MP$ proves \eqref{tail} when the denominator is positive. For a finite interval prefix enclosing the exact one, evaluate this expression outward. Add the radius to the component values at $u=1$. The same proof gives the convergence used in Sec.~\ref{linear}, since one can choose $m$ large after fixing a small disk of analyticity of the matrix.
+
+Keep both initial steps whole and bisect every ordinary segment of the first two chains, giving 32 steps. For substep $j$ out of $k$ use $\eta_i(j+u)/k$ in the normalized polynomial. The sum of the moduli of the two substitution coefficients is at most one. A background error $10^{-72}$ in coefficient norm therefore remains within $10^{-72}$. Allow $10^{-71}$ for each field in the real bracket calculation and $10^{-70}$ for the complex matrix tables. Include both the actual polynomial tail and the allowance. The dependence on $s$ is recovered exactly from $0,1$ for an affine matrix, or $0,1,-1$ for a quadratic. In the latter case the linear coefficient is half the difference and the quadratic coefficient is half the sum minus the constant. The calculation uses balls throughout.
+
+\subsection{A real bracket and an independent local count}
+
+Set
+\[
+ c_*=2.810552548827147555808200835860600700151836568628105,
+ \qquad h_*=9\cdot10^{-51}.
+\]
+Write $r_s=(r_1,r_2,r_3)$. For the real test propagate the two direct columns $(1,-r_1/r_2,0)\T$ and $(0,-r_3/r_2,1)\T$ instead of the exterior column. The pivot stays below $-3$ throughout $[c_*-h_*,c_*+h_*]$. At radial order $230$, the determinant of the centre column followed by these two columns has enclosures
+\[
+ (-9.00,-8.98)\cdot10^{-50},\qquad (8.10,8.12)\cdot10^{-50}
+\]
+at the left and right endpoints respectively. The intermediate value theorem gives an interior zero. The two-column cross product is a nonzero multiple of $r_s\T$ on this interval. Inverting the positive interval about $c_*$ gives the last rounding in Table~\ref{values}, with the order of the endpoints reversed.
+
+Here is the analytic test used for a second local count and for Part II. Suppose $F$ is holomorphic on the closed disk of radius $R$ about $c$, in the sense of extending to a neighbourhood, and is bounded by $M_R$ there. For $r<R$, $\omega_n=e^{2\pi\ii/n}$ form
+\[
+ a_k=\frac1n\sum_{j=0}^{n-1}F(c+r\omega_n^j)\omega_n^{-jk},
+ \qquad 0\le k<n.
+\]
+If $F(c+rz)=\sum_{j\ge0}f_j z^j$, then $a_k=\sum_{m\ge0}f_{k+mn}$ by finite geometric summation. For the tail and its aliases on $|z|\le1$ we use the uniform bound
+\[
+ \varepsilon=\frac{2M_R(r/R)^n}{1-r/R}.
+\]
+Indeed each $j\ge n$ costs at most $2|f_j|$ and $|f_j|\le M_R(r/R)^j$. We use this latter bound or a larger charged allowance below. For $0<h\le r$ the test
+\begin{equation}
+ |a_1|h/r>|a_0|+\sum_{j=2}^{n-1}|a_j|(h/r)^j+\varepsilon
+ \tag{8}\label{dominance}
+\end{equation}
+deforms the boundary to its linear term without a zero. The argument principle counts one simple zero. With $c=c_*$, $R=10^{-3}$, $r=10^{-18}$, $h=10^{-34}$, $n=6$ and radial order 159, the outer bound is $1.51\cdot10^{23}$ by the majorant in Sec.~\ref{controls}. The charged dominance exceeds $4.73\cdot10^{-33}$. The sign interval lies strictly inside. This local calculation is redundant for the global multiplicity argument.
+
+\subsection{Clearing the singular recursions}
+
+The moving denominators must be controlled on a disk larger than both rectangles. For $\alpha_s=1/\kappa$ define
+\[
+ \mathcal E(s)=E(s)
+ \prod_{j=1}^{17}\left(1+\frac{s}{j-1/2}\right)
+                 \left(1+\frac{\alpha_s s}{j+1-\alpha_s}\right).
+\]
+At the centre the shifted inverse uses the cofactor matrix divided by $j(j+3/2)(j+s-1/2)$. The exterior sonic residue $L_s=\mu_s I_3-T_s\T$ has $L_s^2=\mu_s L_s$. Thus
+\[
+ (jI_3-L_s)^{-1}=\frac1j\left(I_3+\frac{L_s}{j-\mu_s}\right).
+\]
+Each index is inverted once per chain. In the recurrence, multiply coefficient $k$ by the clearing product through $k$. A lower coefficient of index $i<k$ must then be multiplied by the factors from $i+1$ to $k$, the last cancelling the possible new pole. This proves holomorphy by induction even at an exceptional shift. For $j\ge18$ the central distance from the origin to a possible pole exceeds 16, and $j+1-\alpha_s>16\alpha_s$ at sound. Uniform tail inversion as in \eqref{tail} finishes the argument. All clearing zeros lie strictly to the left of the rectangles.
+
+On $|s|=16$ majorize each radial coefficient of $A+sB$ by $|A|+16|B|$, entry by entry. Form the exterior coefficients before taking absolute values. At the centre replace each cofactor by a sum of the absolute bounds on its two products, and the denominator by $j(j+3/2)|j-1/2-16|$. At sound use $|j+1-\alpha_s-16\alpha_s|$ in the rank-one formula. All distances are positive. Starting with $(1,3,32)\T$ and the coefficient bound on $r_s\T$, use nonnegative convolution in the recurrence. Through degree 188 keep each term. In \eqref{tail} use $G_*$ times the largest component prefix norm for the numerator. Add the tail to each component before the next step. Pair the resulting two positive vectors and multiply by the clearing product at $16$. This gives
+\[
+ \sup_{|s|\le16}|\mathcal E(s)|<1.44\cdot10^{99}<10^{104}
+\]
+by the maximum principle. The latter ceiling is used for interpolation.
+
+\subsection{Boundary homotopies}
+
+Let $\mathcal R_{\rm b}=[-0.001,5]+\ii[-6,6]$ and $\mathcal R_{\rm t}=[-0.001,1.05]+\ii[-7.8,7.8]$. Both are inside $|s|<8$ by squaring the farthest corner. Take 432 samples on radius 8 using radial order 151. Reflection supplies the lower half since the equations and oriented initial data are real on the real axis. Use the real midpoint coefficients through index 122 in $s/8$. Add the sum of their radii, all discarded moduli and $4\cdot10^{104}\cdot 2^{-432}$. The resulting uniform error is below $2\cdot10^{-11}$.
+
+On each normalized edge with centre $c$ and half-vector $d_e$, write the midpoint polynomial as $\sum p_j(z-c)^j$. If $|p_0|$ exceeds the error plus $\sum_{j>0}|p_j||d_e|^j$, the whole image and its approximating chord are in one convex disk missing zero. Otherwise bisect. The straight homotopies agree at common vertices. Rotate the midpoint polygon by multiplying by $3+2\ii$ to avoid vertices on the ray. A chord from $(x,y)$ to $(u,v)$ with $y<0<v$ contributes $+1$ exactly when $xv-uy>0$, by computing the abscissa at height zero. Reverse both signs for a downward crossing. The comparisons are strict on the required vertices and crossings.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Boundary & Subedges & Bernstein pieces & Winding \\
+\midrule
+$\partial\mathcal R_{\rm b}$ & 178 & 88 & 2\\
+$\partial\mathcal R_{\rm t}$ & 176 & 100 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column is a separate integer check using 416 samples and radial order 148. Retain the real dyadic midpoints through degree 100 and pay every deviation, discarded term and $4\cdot10^{104}\cdot 2^{-416}$, in total below $10^{-6}$. In Horner multiplication by $(1-u)a+ub$ the Bernstein control points at degree $n$ are $(1-j/n)aP_j+(j/n)bP_{j-1}$, with out-of-range terms zero. This follows from multiplying the binomial basis of degree $n-1$ by $1-u$ or $u$. Add the next Horner constant to every entry. Subdivide by successive averages at $1/2$ until a single signed coordinate exceeds $10^{-6}$ at all control points. Positivity and partition of unity put the curve and charged homotopy in that half-plane. The same ray rule with a half-open height convention counts the polygon.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/regions.pdf}
+\caption{\label{fig:regions}The two counts concern the same cleared determinant. Both left boundaries are at $\Re s=-0.001$. The overlap contains the potential shift. Its multiplicity is counted once.}
+\end{figure}
+
+The counts overlap. The shift at $1/2$ and the bracketed real zero exhaust the first count with multiplicities. Only the shift is in the second rectangle, and it exhausts that count. Both zeros are simple. Section~\ref{linear} thus removes the shift and proves simplicity in the quotient. We still have to exclude zeros outside these two compact sets.

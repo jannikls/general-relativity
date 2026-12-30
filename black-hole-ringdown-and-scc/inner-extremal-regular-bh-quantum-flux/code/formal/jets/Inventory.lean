@@ -1,0 +1,25 @@
+import Horizon
+#print axioms Horizon.conserved
+#print axioms Horizon.resonance
+#print axioms Horizon.rn_charge
+#print axioms Horizon.integrate_power
+#print axioms Horizon.staircase
+#print axioms Horizon.leading_nonzero
+#print axioms Horizon.tower
+#print axioms Horizon.first_slope
+#print axioms Horizon.tail_primitive
+#print axioms Horizon.tail_log
+#print axioms Horizon.crossing
+#print axioms Horizon.jump
+#print axioms Horizon.unfolding
+#print axioms Horizon.marginal
+#print axioms Horizon.threshold
+#print axioms Horizon.speed_threshold
+#print axioms Horizon.jump_limit
+#print axioms Horizon.moving_root
+#print axioms Horizon.critical_ray
+#print axioms Horizon.critical_solution
+#print axioms Horizon.simple_rate
+#print axioms Horizon.quantum_gap
+#print axioms Horizon.ward
+#print axioms Horizon.affine_limit

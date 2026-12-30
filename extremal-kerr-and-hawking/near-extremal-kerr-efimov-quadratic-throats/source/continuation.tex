@@ -1,0 +1,106 @@
+\section{Continuing a regular geometry through the common root}\label{arc}
+
+Integrating from the equator generically produces a singular pole. A small residual at finitely many collocation points would not decide this issue. Instead we solve for analytic even functions on a disk extending beyond the physical pole. The unknown scalar in the equatorial data compensates for a missing range direction of the trace equation. This is the reason an inverse test can succeed even at the common root in Eq.~\eqref{equator}.
+
+\subsection{Subtracting the Kerr family}
+
+Use $w=(r/R_d)^2$ from now on for the series variable, distinct from the spacetime coordinate in Eq.~\eqref{metric}. Put $t=R_d^2$, $f=\sec r$, $h=\cos^2 r\cos 2r$ and
+\begin{equation}
+ O=\sqrt z F,\qquad F=f+a u,\qquad H=h+a v,\qquad
+ u_0=0,\quad v_0=1,\quad h_2=-3+a v_1/t .
+ \label{subtraction}
+\end{equation}
+Subscripts of $u,v$ denote coefficients of powers of $w$. In vacuum $R_d=0.90$. Subtract the Kerr solution before dividing the equations by $a$. The divided scalar row from Eq.~\eqref{equator} is
+\[
+ -3z+48+32a+12v_1/t-2a(v_1/t)^2=0 .
+\]
+This choice makes the problem at $a=0$ regular. The Kerr family solves the undivided problem for every $z$ there. The divided system selects where an arc of other solutions can attach.
+
+Equip the unknowns with norm $|z|+\sum_{j\ge1}2j(|u_j|+|v_j|)$. Use the sum norm on the scalar equation and all the scaled coefficient rows. For $\mathcal T/(6\sqrt z)$ take the coefficient of $r^{2n-2}$ times $t^n/(2n-1)$ for $n\ge1$. For $\mathcal D$ take the coefficient of $r^{2n-4}$ times
+$t^n/[(2n-1)(2n-2)(2n-3)]$ for $n\ge2$. Equations with zero coefficients throughout this space are analytic identities in the open disk.
+
+For clarity the trace product $H_i F_j$ has weights
+\[
+ 2j+\frac{2i(2i-1)}{6(2n-1)}\quad (i+j=n),\qquad
+ -\frac{t}{3(2n-1)}\quad (i+j=n-1).
+\]
+Its divided difference is $H_i u_j+v_i f_j$. The linear term from $2O$ gives $t u_{n-1}/[3(2n-1)]$. In the fourth-order equation the two quadratic weights before division by the cubic denominator are
+\[
+ 3zt[2j(2j-1)-8ij]\quad(i+j=n-1),\qquad -3zt^2\quad(i+j=n-2),
+\]
+with divided product $F_i u_j+u_i f_j$. These formulas define the nonlinear map $G_a$. The second implementation assembles the same rows from arrays for $r\partial_r$ and $r^2\partial_r^2$ and differentiates by columns.
+
+\subsection{Predictor, residual and known tails}
+
+Each vacuum segment has width $0.005$. A degree-two predictor interpolates approximate finite solutions at both endpoints and the midpoint. Adjacent predictors share the same end value. Let $M$ in this section denote the coefficient cutoff. Products are retained through row $2M+2$, including rows outside the square matrix used to propose an inverse. The residual of the truncated polynomial has degree at most seven in the segment coordinate, even with variable $z$, two unknown factors and one factor $a$. Eight samples thus suffice. One calculation uses an interval Vandermonde solve, the other eight Chebyshev nodes and the corresponding cosine transform. The sum of coefficient norms bounds the uniform residual in either basis.
+
+Only the known Kerr functions require an infinite tail when evaluating a polynomial predictor. On the outer circles of radii $1.50$ in vacuum and $1.56$ in the charged problem, both known functions have modulus below $500$. For the secant use $|\cos(x+\ii y)|^2=\cos^2 x+\sinh^2 y$. With $q=(R_d/R_{\rm out})^2$ the Cauchy bound in weights $1+2j$ is
+\begin{equation}
+ \tau_M=500q^{M+1}\left[\frac{2M+3}{1-q}+\frac{2q}{(1-q)^2}\right].
+ \label{tailknown}
+\end{equation}
+The extra differentiated trace weight costs at most $2i/6$. A differentiated polynomial factor multiplying an omitted coefficient has smaller index than the omitted one. Each trace product thus costs at most twice the weighted tail times the predictor norm. For nonnegative even $d,p$ the symmetric fourth-order numerator obeys
+\[
+ |d(d-1)+p(p-1)-4dp|\le 2(d+p)^2 .
+\]
+In the column sum its two delays together cost less than two after removal of $z$, using the cubic denominator and checking $d+p=2$ separately. For a varying input of larger index the input weight absorbs its derivative. The allowances in the table below dominate $(10+6z_{\max})U\tau_M$ with $(U,z_{\max})=(20,14)$ and $(500,1)$, respectively. They enter after interpolation in both the residual and derivative. They also cover the omitted coefficients in the high-column product test with the inverse norm accounted for.
+
+\subsection{The high columns}
+
+Write $J=DG_a$ at the predictor and let $B$ be an approximate right inverse in the scaled coordinates. For the scalar and both sets of rows through $N$, take proposed columns from the numerical inverse at the center. For the first vacuum implementation these coordinates are $z,u_1,\ldots,u_{75},v_1,\ldots,v_{76}$. Check $JB-I$ in interval arithmetic on every outgoing row over the full parameter segment. No accuracy assumption on the proposed inverse enters the test.
+
+For a trace row $n>N$, shift a Laurent polynomial $P$ of support $[-K,K]$ to $w^n P$ in the scaled $u$ coordinates. One proposal solves a finite Toeplitz system. Another divides by a proposed interior factor $w-p$, takes the reciprocal of the quotient as a forward series and expands $1/(w-p)$ in negative powers. In either case check the full convolution defect $\|1-HP\|_1$. Thus an inaccurate proposed pole alone cannot validate a column.
+
+Put $k=2(N+1-K)$, $b=2(N+1)$ and use unweighted coefficient sums for the displayed function norms. The additional trace-column error is bounded by $\|P\|_1$ times
+\begin{equation}
+ \frac{t(1+\|H\|_1)}{3k(k-1)}
+ +\sum_{i=1}^{M}\frac{|H_i|\,2i(2i-1)}{6k(k+2i-1)}
+ +\frac{6|z|t\|F\|_1}{k^2-1}(1+t/k^2).
+ \label{high}
+\end{equation}
+Indeed every shifted input has weight at least $k$. The delayed linear trace term and the second derivative on $H_i$ give the first two losses after division by this weight. In row $n$ the symmetric numerator of the first quadratic delay is bounded by $2(2n-2)^2$. Dividing by the input weight and the three consecutive factors in the output, and adding the second delay, gives the last term.
+
+A high fourth-order column uses the scaled $v_n$ unit vector. The upper block and linear fourth-order corrections together cost at most
+\[
+ \frac{\|2wF_w\|_1}{b}+\frac{\|F\|_1}{6}
+ +\frac{t\|F\|_1}{3b(b-1)}
+ +\frac{20t}{b(b+1)}+\frac{64t^2}{b(b+1)(b+2)(b+3)} .
+\]
+Here the nondecaying second term comes from $H''F$ in the trace. Dropping this term in a compactness argument would give the wrong principal operator.
+
+\subsection{Index and contraction}
+
+\begin{lemma}[From columns to a solution]\label{newton}
+Suppose $\|I-JB\|\le E<1$, $\|B\|\le R_B$, $\|G_a\|\le Y$ at the predictor and the derivative varies by at most $L_*\rho$ on its radius-$\rho$ ball. For the continuous predictors above, with $\|1-HP\|_1<1$ throughout, a sufficient existence and uniqueness test on the ball is
+\begin{equation}
+ E+R_B(Y/\rho+L_*\rho)<1 .
+ \label{score}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The defect bound implies surjectivity. For injectivity, the principal operator on the positive indices is upper triangular, with diagonal multiplication by $H$ and identity. The upper right block is bounded. The remaining columns have norms tending to zero by the preceding estimates applied at increasing input index, so finite-column approximation makes those corrections compact in the sum norm.
+
+The convolution defect excludes a zero of $H$ on the unit circle. Its winding is one at Kerr because the simple pole-coordinate zero at $r=\pi/4$ is the only interior zero in the squared variable. Winding stays one along the continuous predictor. Factor off the single linear factor. Multiplication by this factor has range the kernel of evaluation at the zero, of codimension one. Division of a vanishing series by $w-p$ is bounded there by summing the geometric series with $|p|<1$. The remaining factor has an analytic reciprocal on a larger disk. Thus multiplication has index $-1$. The free scalar adds one to the index. Omitting the first fourth-order row and adding a scalar constraint cancel each other. The total Fredholm index is zero. It follows that $J$ is invertible and $\|J^{-1}\|\le R_B/(1-E)$.
+
+The Newton map with this frozen exact derivative moves the center by at most $R_BY/(1-E)$ and has Lipschitz bound $R_B L_*\rho/(1-E)$. Equation~\eqref{score} gives a strict contraction into the ball. Uniform contraction gives continuous dependence. Identical uniqueness balls at shared endpoints identify the adjacent solutions.
+\end{proof}
+
+In vacuum the scalar second derivative costs at most $|a|/t^2$. The mixed trace coefficient costs less than one per ordering before multiplication by $|a|$. An increment in a positive index has unweighted norm at most half its scaled norm. Thus the pure $u$ second derivative costs at most $|za|$ and each mixed $z,u$ term at most $2\|F\|_1$, with $\|F\|_1<3$. These give $L_*=40$ with room to spare. The charged variant in Sec.~\ref{charged} admits $L_*=3$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & $(M,N,K)$ & $\rho$ & Allowance & Score below\\
+\midrule
+Vacuum & $(76,54,27)$ & $5\times10^{-5}$ & $10^{-23}$ & $0.86$\\
+Vacuum, independent & $(78,56,28)$ & $5\times10^{-5}$ & $10^{-24}$ & $0.584$\\
+Maxwell & $(60,43,22)$ & $3\times10^{-4}$ & $10^{-14}$ & $0.53$\\
+Maxwell, independent & $(62,45,23)$ & $3\times10^{-4}$ & $10^{-14}$ & $0.442$\\
+Charged endpoint & $(124,76,40)$ & $10^{-32}$ & $10^{-36}$ & $0.53$\\
+Charged endpoint, independent & $(128,78,41)$ & $10^{-34}$ & $10^{-37}$ & $0.299$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The vacuum origin is refined inside the first endpoint ball with radii $10^{-18}$ and $2\times10^{-20}$. Along the path $H(0)>0$. The pole test bounds $F>0$ and $H_w<0$ through $w=54/64$, where $H$ is negative. The first calculation uses $54$ panels, the second $108$ through $108/128$, including the entire solution ball. There is a unique simple zero on this interval. If $R$ denotes its positive $r$ coordinate, the angular period $2\pi[-2/H'(R)]$ removes the polar singularity, as can be seen by using a radial coordinate proportional to $\sqrt{R-r}$. Even reflection gives the opposite axis with the same period. Analyticity extends the field identities there. This proves the vacuum assertion of Theorem~\ref{geometry}.

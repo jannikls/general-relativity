@@ -1,0 +1,109 @@
+\section{Reconstructing the stationary equation}\label{model}
+
+\subsection{Which flow is tested?}
+
+Write $r=\bar R/k_{\rm RG}^2$ for the scalar curvature in cutoff units. Differentiating $k_{\rm RG}^4\varphi(r)$ with respect to $\log k_{\rm RG}$ at fixed $\bar R$ gives $4\varphi-2r\varphi'$ after scaling out the fourth power at stationarity. In DSZ (3.21) the explicit scale derivatives disappear, including the term with $c_3$. The derivatives induced by $r$ retain the terms $-2r\varphi''$ and $-2r\varphi'''$. At the equal-lowest-eigenvalue choice $(\alpha,\beta)=(-1/2,1/6)$ of DSZ (4.2), the coefficients (3.22)--(3.23) give their Eq.~(3.24) in the form
+\begin{equation}
+ L=4h-2rp=\frac{U}{T}+\frac{V-kz}{S},
+ \qquad U=fp-gq,\qquad V=\ell p+mq .
+ \label{divided}
+\end{equation}
+Each quotient is homogeneous of degree zero in the dependent variables. The factor $\pi^2$ multiplying the equation has been absorbed into the six coefficient functions below. The symbol $k$ now denotes an ODE coefficient.
+\begin{align}
+ T&=3h+(3+r/2)p,\qquad
+ S=2h+(3-5r/2)p+Dq,\qquad D=\frac94(r-2)^2, \label{traces}\\
+ f&=\frac{5(r+3)(63+27r-r^2)}{1728},\qquad
+ g=\frac{5r(r+3)(6-r)(2r+3)}{1728}, \label{tensor}\\
+ \ell&=\frac{21+r}{192},\qquad m=\frac{756-312r-41r^2}{1536},\qquad
+ k=\frac{r(r-6)(13r-18)}{768}. \label{scalar}
+\end{align}
+These are also the coefficients obtained from GMS (2.1)--(2.2). The zeros of $k$ are fixed. The zeros of $T$ and $S$ depend on the solution. In particular $D=0$ at $2$ presents no fixed singularity in Eq.~\eqref{divided}.
+
+It matters when the equation is multiplied by a vanishing denominator. We use three domains. On $TS\ne0$ the two traces in Eq.~\eqref{divided} are defined separately. For $T\ne0$ the scalar denominator can be cleared to give
+\begin{equation}
+ h'=p,\qquad p'=q,\qquad kq'=N,\qquad
+ N=V+(U/T-L)S .
+ \label{normal}
+\end{equation}
+At $S=0$ this equation may remain regular even though the second fraction in Eq.~\eqref{divided} is undefined. Finally the polynomial identity
+\begin{equation}
+ T(kq'-V)+(LT-U)S=0
+ \label{cleared}
+\end{equation}
+is meaningful at $T=S=0$. At this point it contains no information about $q'$ without further analysis. All references to continuing the sum refer to its restriction to a particular solution.
+
+\subsection{The smoothed mode sums}
+
+Two discrepancies in the mode weights could lead to a different equation. Let $u=j(j+3)$ and use the TT and scalar multiplicities on the sphere from DSZ Table~1,
+\begin{equation}
+ M_{2,j}=\frac{5(j-1)(j+4)(2j+3)}6,\qquad
+ M_{0,j}=\frac{(j+1)(j+2)(2j+3)}6.
+\end{equation}
+For each weight $w_j$ in (3.10)--(3.12) form the polynomial $F_s(n)$ with
+$F_s(n)-F_s(n-1)=M_{s,n}w_n$ and $F_s(s-1)=0$ for $s=2,0$. The average of neighboring inclusive sums in (3.20), including the scaled prefactor, amounts to reducing
+\begin{equation}
+ \frac{r^2}{768}\{F_s(n)+F_s(n-1)\}
+ \quad\text{modulo}\quad
+ n(n+3)=\begin{cases}12/r+8 & s=2,\\12/r-2 & s=0.\end{cases}
+ \label{average}
+\end{equation}
+This prescription avoids an endpoint ambiguity in (3.19). At power one the displayed Bernoulli convention $B_1=-1/2$ gives $M(M-1)/2$ for a sum whose inclusive value is $M(M+1)/2$.
+
+For clarity, the following are the weights used in this reduction. The unaltered ones are $(36-r(u-8))/8$ in the tensor sector and
+\begin{equation}
+ \frac{36-r(u+2)}8,\qquad
+ \frac{432-240r+r^2(u^2-4)}{32},\qquad
+ \frac{12-r(u+2)}8
+\end{equation}
+in the scalar sector. They give $f,\ell,m,(6-r)/384$, respectively. For the other two, direct use of the printed weights gives the differences in Table~\ref{weights}. The companion includes both a polynomial antidifference calculation and a direct symbolic summation.
+
+\begin{table}[tb]
+\caption{\label{weights}Literal mode sums less the smoothed coefficients. The last column includes the factor $\pi^2$. The target values are $g/(2r)$ and $k/(2r)$, with values at zero taken by continuity.}
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+DSZ coefficient & Weight as printed at the chosen parameters & Difference\\
+\midrule
+$\widetilde c_2$ in (3.11) & $[12-r(u-10)]/8$ & $5r(r+3)(5r+12)/4608$\\
+$c_4$ in (3.12) & $[144-144r+r^2(u^2-8u-20)]/32$ & $-(31r^2+102r-108)/768$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deleting the extra $-2$ in the tensor angular factor replaces $u-10$ by $u-8$. Reversing the sign of the entire scalar $r^2$ term gives the factorization
+\begin{equation}
+ \frac{[12-r(u+2)][12+r(u-10)]}{32}.
+\end{equation}
+Each corrected weight now vanishes at its own cutoff in Eq.~\eqref{average}. Both differences vanish identically. This identifies the misprints relative to the downstream formulae, independently of any integration. Using the literal earlier scalar weight would even move a fixed singularity. Throughout we use the published smoothed coefficients. These checks do not determine the contents of the original numerical code.
+
+\subsection{Residues, exponents and the origin sign}\label{residues}
+
+At $b\in\{0,a,6\}$ define $F_b=(r-b)N/k$ by removing the polynomial factor. Write $G=F_0$, $B=F_a$ and $F=F_6$. The scaled residue is $F_b(b)=N(b)/k'(b)$ at fixed state. Its $q$ derivative is the indicial exponent. With $P_0=4h_0-35p_0/[192(h_0+p_0)]$, substitution gives
+\begin{align}
+ \lambda_0&=\tfrac72-64P_0,\qquad
+ q_0=\frac{P_0(2h_0+3p_0)-7p_0/64}{(9/64)\lambda_0}, \label{origin}\\
+ \lambda_*&=B_q(a)=
+ \left.\frac{m+D(U/T-L)-gS/T}{k'(a)}\right|_{r=a},\label{exponents}\\
+ \lambda_6&=F_q(6)=
+ \frac{6(-256h^2+256hp-3h+1536p^2+99p)}{5(h+2p)}\bigg|_{r=6}.
+ \label{sixpower}
+\end{align}
+Here the states are the compatible traces and the formula for $q_0$ assumes $\lambda_0\ne0$. At zero and six the field is affine in $q$ because $g=0$. At $a$ the compatibility equation is quadratic. We follow the root with exponent greater than one at the reported matches. Our $\lambda_*$ denotes an exponent, distinct from the cosmological coupling of DSZ (5.17).
+
+The first two printed residues in (5.3) equal $G(0)/\pi^2$ and $B(a)/\pi^2$ exactly. The last requires a factor-of-two correction. Indeed $k'(6)=15/32$, $L(6)=4(h-3p)$ and $S(6)=2(h-6p+18q)$, so
+\begin{equation}
+ \pi^2 e_3^{\rm true}=F(6)=
+ \frac{73hp/10-18hq/5-207p^2/5+594pq/5}{h+2p}
+ -\frac{256}{15}(h-3p)(h-6p+18q).
+ \label{residue}
+\end{equation}
+The printed last coefficient has $512$ in place of $256$. The limiting statement below applies to $e_3^{\rm true}$. In fact the printed expression has a nonzero limit on the branch of Theorem~\ref{analytic}.
+
+The coefficient $g_2=\varphi''(0)/2$ from Eq.~\eqref{origin} is
+\begin{equation}
+ g_2=\frac{7g_1(13g_0+18g_1)-768\pi^2g_0(2g_0^2+5g_0g_1+3g_1^2)}
+ {13824\pi^2g_0(g_0+g_1)-63(3g_0+13g_1)} .
+ \label{germ}
+\end{equation}
+The numerator in DSZ (5.5) exceeds this numerator by $3072\pi^2g_0^3$. At the printed center Eq.~\eqref{germ} gives $g_2\simeq0.00206661131816759625$, whereas the literal (5.5) gives $\varphi''(0)\simeq-0.683836$ and violates $e_1=0$. The same discrepancies occur in the journal and arXiv versions. They concern four displayed formulae in addition to the inclusive-sum convention.

@@ -1,0 +1,59 @@
+\section{Transporting the exact background}\label{transfer}
+
+A spectral calculation can be correct as an operation on its input arrays and still concern no solution of Einstein--Euler. We now compare the exact analytic functions of Part I to the two arrays used in the angular and high-frequency calculations. The comparison must survive translation and reversal of complex charts.
+
+\begin{theorem}[Analytic background transfer]\label{transferthm}
+Let $P_{i,a},P_{i,n}$ be the long spectral polynomials in the original coordinate $w$ of Sec.~\ref{data}. For either field $f=a,n$ of Theorem~\ref{exist} define
+\[
+ \|f-P_{i,f}\|_i=
+ \sum_{j\ge0}\left|[w^j](f(t_i+H_iw)-P_{i,f}(w))\right|\alpha_i^j.
+\]
+The maximum over both fields and all 28 disks is strictly below $2.748\cdot10^{-78}$. On the unit disks the short arrays of 60 coefficients per field have error below $4.837\cdot10^{-21}$. The exact shooting data and both analytic arrays satisfy the background tolerances in the comparison below.
+\end{theorem}
+
+\begin{proof}
+The long arrays agree coefficient by coefficient with the Part I trial data. We refine the contraction to radius $r=3\cdot10^{-79}$ about exactly $p_0$. This time use degree 42, weights $(1,7)$ and the same component tube $10^{-72}$. The small differences in the cleared residuals, initial constants and trial jumps are evaluated at 512 bits before use in either precision. At 256 bits direct subtraction of nearly equal order-one inputs alone would be insufficient.
+
+Write the incoming enclosure as $\mathbf v\zeta+\mathbf b$ and retain four columns with constants $(\mathbf v,0,e_1,e_2)$, where $e_1,e_2$ here are coordinate vectors. The second column alone receives the residual. In each positive shift use the row-specific cleared residual norm divided by the corresponding divisor via the reciprocal test. For a column prefix $\mathbf p_k$, set
+\[
+ e_k^*=\frac{1}{43-L}\max_{j=1,2}
+ \frac{\|(\Pi_{>42}G\mathbf p_k)_j\|_1+\mathbf1_{k=2}B_j}{w_j}.
+\]
+Thus component $j$ pays $w_j e_k^*$ on the disk and $w_j e_k^*\eta_i^{43}$ at the join. Combine the columns with coefficients $\zeta,1,b_1,b_2$ only after these estimates. The tested disk image is
+\[
+ S_i=\sum_{k=1}^4 c_k\max_{j=1,2}(\|p_{jk}\|_1+w_j e_k^*),\qquad
+ (c_1,c_2,c_3,c_4)=(r,1,|b_1|,|b_2|).
+\]
+The proof of Lemma~\ref{disk} applies verbatim to this linear decomposition. In particular it continues the finite triangular prefix from zero defect before contracting the infinite tail. A bound on a hypothetical solution inside the tube alone would leave the existence step missing.
+
+Concatenate the two signed directions with the second negated. Use a fixed dyadic midpoint of each entry of the inverse interval matrix as preconditioner $\widehat B$ and check $\det\widehat B\ne0$. At both precisions the following inequalities hold.
+\[
+ \frac L{43}<0.4,\qquad
+ \|I_2-\widehat B J_*\|_\infty<1.36\cdot10^{-11},\qquad
+ \frac{\|\widehat B\mathcal S(p_0)\|_\infty}{r}<0.089 .
+\]
+The largest disk estimate occurs on 16 and is below $2.748\cdot10^{-78}$, as illustrated in Fig.~\ref{fig:transfer}. The two matching inequalities give a zero in the smaller box. Theorem~\ref{exist} identifies it with the original shot by uniqueness on the larger one. The coefficient norm in $u$ is exactly the weighted norm in the statement. This argument identifies one and the same analytic solution on both outward and inward germs.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/transfer.pdf}
+\caption{\label{fig:transfer}Bounds $10^{78}S_i$ by disk index. Each ordinate uses the larger of the two reported central values of the estimates. Open markers designate the four disks enlarged before solving. Strict bounds use the full intervals.}
+\end{figure}
+
+For clarity the unrounded arrays can also be regenerated. The seed construction at 420 bits starts with sonic radius ratio $\zeta_s$, density parameter $u_c$ and speed $v_s$ specified as rationals in the companion. In those variables the two initial values are $8u_c/(3\zeta_s^2)-1$ and $\sqrt3\,v_s$. Direct comparison after midpoint rounding gives errors relative to $p_0$ below $10^{-90}$. Generating 261 coefficients by the recurrence of Sec.~\ref{germs} and rounding to the long strings costs less than $10^{-82}$ per unit-disk polynomial in absolute coefficient sum. Comparison to the short array is by direct subtraction of the printed strings as enclosing rationals, padding with zero coefficients through degree 260. Adding even $4.2\cdot10^{-78}$ for the long error gives less than $4.837\cdot10^{-21}$. The following lower bounds on unused tolerance follow by subtraction.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Allowed error & Unused radius exceeds\\
+\midrule
+Shooting pair at the seeds & $10^{-78}$ & $6.99\cdot10^{-79}$\\
+Unrounded long series on unit disks & $1.40\cdot10^{-77}$ & $1.12\cdot10^{-77}$\\
+Long series on enlarged disks & $2\cdot10^{-72}$ & $1.99999\cdot10^{-72}$\\
+Short series on unit disks & $10^{-16}$ & $9.9994\cdot10^{-17}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $|w|\le5/6$ the normalized derivative error at order $j$ of the short array is therefore at most $6^j10^{-16}$ by Cauchy. The long estimate handles the reversed transport. In fact for a substitution $w=A+Bv$ the sum of absolute coefficients of $w^j$ is bounded by $(|A|+|B|)^j$ by the binomial theorem. The required ratios in descending disk order $27,26,25,24$ are bounded by $56/55,32/35,16/15,6/5$ respectively. Even equality in the last bound is allowed by absolute summability. This proves the claimed transfer.
+\end{proof}
+
+This removes the external-background assumption, including the branch, time convention and disk domains. It gives no automatic control of a subsequent division by a determinant or a pressure pivot. Those operations require bounds for the actual denominator on their own domains.

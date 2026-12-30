@@ -1,0 +1,58 @@
+\section{Numerical continuation from six to fifty}\label{large}
+
+\subsection{Instability and a transition near seventeen}
+
+All continuation results in this section are numerical and non-interval. The proof of existence above ends at $9$. The same positive exponent that damps forward propagation from the left makes propagation from the right of $6$ exceptionally sensitive. In the $q$ equation the diagonal rate $N_q/k$ is about $3.58\times10^6$ at $6.001$, $4482$ at $7$ and $2568$ at $8$. This rate is a partial derivative at fixed $h,p$, useful as a stiffness diagnostic.
+
+A $300$-term expansion of the analytic germ at six gives a last coefficient ratio near $-0.337$. A two-point extrapolation in inverse order suggests a convergence radius near $2.62$ with a possible obstruction to the left. This is a diagnostic of a truncated series. We use it only to motivate a start at $8$. In a $60$-digit forward run, adding $10^{-10}$ to $q(8)$ took $q$ above $10^8$ by $8.012$, while subtracting it led to a scalar sign loss near $8.006$. Even perturbations of size $10^{-50}$ led to departures by $8.049$. A vanishingly small error at the join can dominate the continuation.
+
+For $r>6$ with $T>0$ the polynomial $N(q)$ has quadratic coefficient $-gD/T>0$. A useful initial guess follows the upper root of $N=0$ and integrates $h'=p,p'=q$. The half-separation of the two frozen roots falls from about $509$ at $8.5$ to $1.32$ at $17.2$ and $0.24$ at $17.4$. The approximation loses accuracy precisely where the rate drops and the state leaves the small-$S$ regime.
+
+An independent way to track the transition is to bisect $q$ at fixed $h,p$ between trajectories with rapid upward growth and trajectories that lose a denominator. Starting at $17$ with the approximate frozen-root values $(227.397916,26.836219)$ gives a dividing value near $1.199565263706$ in a $90$-digit calculation. A $45$-digit run with repeated bisection and restarts agrees to about $10^{-12}$. Restarting before the two sides separate gives $\varphi/r^2$ near $0.07959$ by $50$. Increasing the starting $h$ by $0.1\%$ gives about $0.07967$. The last step of the first run already departs markedly in $q$ and $S$. Also the starting pair at $17$ was approximate. This experiment suggests a separatrix but cannot establish a single trajectory connecting the two ends.
+
+\subsection{A direct boundary-value calculation}
+
+To avoid the intermediate restart we solve the full problem on $[6,54]$, prescribing the numerical $h_6,p_6$ and a terminal $q(54)=1.568$. The extra length and terminal value are numerical choices for probing the interior, with no asymptotic boundary condition implied. We use $42$ decimal digits in Newton iteration. On each cell interpolate $q$ by a polynomial of degree five on six equally spaced nodes including both endpoints. Integrate the polynomial twice with the integrated Lagrange basis functions, retaining $h,p$ continuously. Collocate $kq'=N$ at the first five nodes. At $6$ this imposes compatibility directly. The neighboring cells share $q$ at their common endpoint.
+
+In the Newton system, the right boundary supplies one affine relation for the corrections to $q,h,p$. Eliminate the six local nodal corrections in $q$ using the five linearized equations and this relation. This leaves an affine relation at the left endpoint of the cell. Sweep backwards, then recover the corrections forwards from the two fixed left values. Thus no long forward product of the unstable mode is formed. A floating-point interpolation of the frozen-root curve initializes the iteration.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/tail.pdf}
+\caption{\label{tailplot}Non-interval collocation from the incoming endpoint data. Left, logarithmic ordinate for the diagonal rate and the scaled TT and scalar denominators. The rate diverges at $6$ and is drawn from the first interior sample. Right, the ratio $\varphi/r^2$ and its slow decrease on an enlarged scale. No extrapolation beyond the displayed interval is used.}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{\label{numerics}Non-interval samples of the finest collocation run. The data near the transition come from the full ODE. Rates are per unit $r$.}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & $h$ & $p$ & $T$ & $S$ & $N_q/k$ & $\varphi/r^2$\\
+\midrule
+$7$ & $27.955$ & $11.743$ & $160.19$ & $0.05119$ & $4482.1$ & $0.0578043$\\
+$9$ & $55.289$ & $15.493$ & $282.06$ & $0.05568$ & $1844.7$ & $0.0691598$\\
+$17$ & $227.393$ & $26.835$ & $990.78$ & $2.101$ & $37.24$ & $0.0797224$\\
+$17.3$ & $235.499$ & $27.215$ & $1023.55$ & $121.01$ & $6.66$ & $0.0797255$\\
+$18$ & $254.924$ & $28.297$ & $1104.33$ & $225.49$ & $2.07$ & $0.0797197$\\
+$30$ & $707.485$ & $47.129$ & $2970.77$ & $789.48$ & $3.43$ & $0.0796480$\\
+$50$ & $1963.816$ & $78.502$ & $8089.50$ & $2480.53$ & $5.95$ & $0.0795905$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Base cell widths are $0.1,0.01,0.2$ on the successive intervals cut at $16$ and $18$. Halving all widths twice changes the ratio at $50$ from $0.07959046467634$ to $0.07959046467655$ and $0.07959046467656$. The last two meshes differ by less than $1.2\times10^{-9}$ in $q$ at common output nodes. Changing $q(54)$ to $1.570$ on the middle mesh leaves the ratio at $50$ unchanged at this precision. These tests concern the discretization and the chosen boundary conditions. They do not control the incoming fractional amplitude. No further singularity is seen in Fig.~\ref{tailplot} or the underlying samples. The minimum sampled $S$ is about $0.05118$ near $6.895$.
+
+\subsection{Why the finite range does not decide the asymptote}
+
+Table~\ref{numerics} suggests $\varphi\simeq0.0796r^2$ over the upper part of this finite window. The ratio is drifting. DSZ (5.21) gave a leading fit coefficient $0.07705$ on $[6,9]$ for a different profile. GMS~\cite{GMS} showed that the power-law family at this endomorphism, their Eq.~(2.11), includes a term exponentially small at sufficiently large $r$,
+\begin{equation}
+ \varphi_{\rm pow}(r;A_{\rm p},b)+C_{\rm p}r^2e^{-r^2/351}+\cdots,\qquad
+ \varphi_{\rm pow}=A_{\rm p}r^{3/2}+k_1r+k_2r^{1/2}+k_3\log(r/b)+\cdots .
+\end{equation}
+The three free constants allow an alternative fit on a short interval. GMS also discuss a different family of the form $r^2 f(\log r)$ with leading logarithmic slope $-5/(6912\pi^2)$ at this parameter value. The sign of the observed drift alone does not identify either asymptotic solution. In particular extrapolating a positive quadratic coefficient indefinitely would disregard the logarithmic behavior.
+
+For the three-parameter family the GMS count is $d_{\rm FP}=n_{\rm asy}-n_s=3-3=0$. Requiring an analytic common-zero passage adds a potential independent condition. Equivalently, of the two regular origin parameters one is used at $a$ and one at the movable point. If vanishing of the incoming fractional amplitude at six is independent, a third condition leaves the formal count $2-3=-1$. This suggests generic failure of analyticity at six. It cannot determine that amplitude on the isolated match. A half-line continuation with finite differentiability instead requires selection of a right solution by a boundary condition at infinity. Uniqueness of such a selection, global existence and its relation to the local analytic germ are all open.
+
+\section{Scope of the correction}
+
+The residue test loses information on arrival at an attracting fixed singularity. For the printed origin rectangle the missing information is a nonzero fourth-derivative amplitude. For the isolated match the analogous question at six is unresolved. The second obstruction to interpreting either construction as a global physical fixed function is the regulated propagator domain. These two questions, differentiability of a function and existence of the sector inverses that define its flow, remain distinct even at an exactly removable sum. The results are specific to the stated four-dimensional projection, smoothing, regulator and endomorphisms.
