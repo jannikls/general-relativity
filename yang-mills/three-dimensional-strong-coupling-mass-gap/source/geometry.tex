@@ -1,0 +1,69 @@
+\section{Positive envelopes and the colored graph}\label{geometry}
+\subsection{Single-face comparison on a real interval}
+For an ordinary irreducible character $\chi_R$ write $[R]$ for extraction of its coefficient in a central function, $d_R=\chi_R(1)$ and $u_R=c_R/d_R$, where $c_R=[R]K_\beta$. We use the dimension norm $\sum_R d_R|c_R|$. It bounds the uniform norm and is submultiplicative by tensor decomposition. For nonnegative coefficients it equals evaluation at the identity. The expansion of $\exp(\beta w)$ has nonnegative coefficients because $w$ is $\chi_1/2$ for $\SU(2)$ and $(\chi_{10}+\chi_{01})/6$ for $\SU(3)$. It converges in dimension norm by comparison with $e^\beta$. Thus $c_{\rm triv}=1$, $Z_0\ge1$ and $F_\beta$ contains precisely the nontrivial terms.
+
+\begin{lemma}[Endpoint domination]\label{dom}
+For $R$ nontrivial, $|z_p|c_R(\beta)\le r_*c_R(\beta_*)$ throughout Theorem~\ref{insert}. In particular $r(\beta)\ge r_*$.
+\end{lemma}
+\begin{proof}
+Put $\mu=Z_0'/Z_0$. Under the one-face probability measure, $\mu'=\mathrm{Var}(w)\ge0$, with $\mu(0)=0$. Conjugation symmetry gives $\mu=u_f$ for the defining representation $f$. Appendix~\ref{arithmetic} gives $\mu(\beta_*)<0.129$ for three and $<0.3169$ for two colors. Hence $\beta\mu<1$. Thus $(\beta/Z_0)'=(1-\beta\mu)/Z_0>0$ in both cases. Finally $[R]\exp(\beta w)/\beta$ has a power series with nonnegative terms because its original constant coefficient vanishes. Multiplying its endpoint comparison by $\beta/Z_0(\beta)$ proves the lemma.
+\end{proof}
+Every use of an absolute edge coefficient below can consequently take place at $\beta_*$ with multiplier $r_*$. Vanishing rules apply to the actual functions before domination. In particular we need no monotonicity of interacting Wilson loops.
+
+\subsection{A line gauge}
+Use the straight-line coloring in the form of da Silva Junior~\cite{silva}, following the program of Ref.~\cite{program}. Number axes from zero. For $x\in\Z^3$ let $j(x)=\sum_{i=0}^2 2^i(x_i\bmod 2)$. In the array
+\begin{equation}\label{directions}
+ (d_0,\ldots,d_{15})=(0,0,2,3,3,1,2,1,1,2,1,3,3,2,0,0)
+\end{equation}
+read the entries at $j(x)$ XOR $0,3,5,6$ for the positive directions of colors $A,B,C,D$ at $x$, respectively. Discard direction three, so one color is absent at each point. Here XOR is bitwise addition modulo two. In this section the letters for colors are independent of area and spatial box notation.
+
+\begin{definition}[Graph and label]\label{graph}
+The sites of $\mathcal G$ are the $B,C$ links. Each plaquette gives the edge joining its $B,C$ links and bears its $D$ link as label. Use the infinite lattice for upper counts, restricting to edges of $\Lambda$ for the integral. The four neighbors of $(x,i)$ are obtained by taking $j\ne i$ in increasing order and, for $y=x,x-e_j$ in that order, using the other site on
+\begin{equation}\label{square}
+ (y,i),\ (y+e_i,j),\ (y+e_j,i),\ (y,j).
+\end{equation}
+Here $e_i$ denotes a positive coordinate vector.
+\end{definition}
+
+\begin{lemma}[Geometry]\label{geo}
+Each elementary square has all four colors. The $A$ links are a forest in any free box. The infinite graph is simple, bipartite and four-regular, with distinct incident labels. Each label occurs four times. After fixing $A$ links and possibly inverting site variables each edge weight has argument $x^{-1}LyR$ up to inversion and cyclic rotation. One of $L,R$ is the identity and the other is the label or its inverse.
+\end{lemma}
+\begin{proof}
+Here and below we specify finite checks by giving their full loop ranges and tests. At each of the $8$ parities the four readings permute the four entries $0,1,2,3$. For each retained direction, toggling its bit leaves that reading unchanged. For each of the three axis pairs $i<j$, the colors in \eqn{square} sort to $A,B,C,D$. These substitutions verify straight runs and the square assertion. The $A$ lines cannot close in the box. Transport along each from a chosen origin sets them to the identity. Conditional on the original $A$ variables every other link is changed by fixed left and right multiplications preserving product Haar. Gauge invariance evaluates any insertion on the same supported links with $A$ variables set to one.
+
+Distinct lattice links share at most one face, giving simplicity and the distinctness of the four labels at a site. Each lattice link belongs to four faces in the full lattice. For inversion use the signs below in increasing order of $(j(x),i)$ among sites, omitting absent directions. A minus means inversion.
+\[
+ \mathtt{++{-}{-}\;++++\;{-}{-}{-}{-}}
+\]
+Indeed on \eqn{square} multiply the two site signs by their respective traversal signs from $(+,+,-,-)$. For the same $8\cdot3$ tests the product is $-1$. The argument follows by starting at the inverse site, and inverting the whole word if necessary since $K_\beta(g^{-1})=K_\beta(g)$.
+\end{proof}
+
+\begin{lemma}[Overlaps and height]\label{orbits}
+Among the neighbors of $v$, only positions $(0,1)$ and possibly $(2,3)$ in the zero-based list share a further neighbor, one per pair. Each such square of the graph uses four distinct labels. For height $(-6,-5,-5)\cdot(2x+e_i)$ each site has two higher and two lower neighbors.
+\end{lemma}
+\begin{proof}
+Take $x\in\{0,1\}^3$, $0\le i<3$, retaining colors $B,C$. These are twelve representatives modulo even translations. For each, construct the four neighbors by \eqn{square} and intersect their lists in pairs, removing the center. In eight cases only the first pair has a nonempty intersection. In four both pairs do. Each intersection is a singleton. Read off the $D$ links from the four plaquettes in each of these sixteen rooted squares and count distinct values, obtaining four each time. Comparing the four height differences with zero gives two positive and two negative for each representative. Use actual coordinates beyond the representatives. The finite loops are reproduced in \texttt{geometry.py} and independently in \texttt{positions.py}.
+\end{proof}
+There are $48$ directed arc types and each has three allowed successors if immediate reversals are forbidden. We use them all. Figure~\ref{fig:graph} shows the two possible overlaps.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/graph.pdf}
+\caption{\label{fig:graph}The gauge reduction and the neighborhood used for the root sum. On the right the second shared destination occurs at four of the twelve types. Private destinations are omitted. A shared destination receives two slots when both incoming choices are occupied.}
+\end{figure}
+
+\subsection{Two counting principles}
+A polymer will mean a specified collection of occupied edges, with any additional data needed to give an exact activity. A resource is a site or label on which simultaneous occupancy is forbidden. We distinguish such exclusion from an interaction between otherwise compatible objects.
+
+\begin{lemma}[Deletion]\label{delete}
+Let a finite collection of species have weights $w_g$ and a symmetric incompatibility relation including self-incompatibility. The partition sum $Z$ sums products over compatible subsets, including the empty product. If $\mu_g=|w_g|e^{A_g}$ and $\sum_{h\sim g}\mu_h\le A_g$, then every subfamily has nonzero sum. Removing any list of species costs at most $\exp(\sum_{\rm list}\mu_g)$ in the modulus of the ratio of the reduced to the original sum.
+\end{lemma}
+\begin{proof}
+For any reduced sum $Z_0\ne0$, $|Z-Z_0|\le b e^{-b}|Z_0|$ implies $|Z|\ge e^{-b}|Z_0|$ by $e^b\ge1+b$. Induct on the family size starting with $Z=1$. Remove $g$, then in the smaller family remove its other conflicts. The difference divided by the first reduced sum has modulus at most $|w_g|\exp(A_g-\mu_g)=\mu_g e^{-\mu_g}$. Apply the first observation and telescope. The same scalar observation works if the difference is expanded over all possible occupants of a resource.
+\end{proof}
+
+\begin{lemma}[Rooted trees]\label{tree}
+Suppose objects of costs $q_i\ge0$ may connect by common labels in sets $D_i$. Suppose the total cost of admissible children at each parent label, each child charged $q_i e^{h|D_i|}$, is at most $h$. Admissibility here may exclude a specified edge used by the parent. A connected family marked at a root object is bounded in sum by the root sum with the same exponential factor. For prescribed seeds the attachment factor is at most $e^{h|\cup D_{\rm seed}|}$ if each seed label has the stated child bound.
+\end{lemma}
+\begin{proof}
+Take spanning trees with one witnessing label on every edge and drop all extra restrictions that are not needed for the child test. For a list of $n$ labelled objects divide by $n!$. Marking the root cancels the factor $n$. Distributing remaining labels among the subtrees cancels their multinomial coefficient against the factorials, leaving $1/k!$ for $k$ unordered children. Thus a child sum at most $h$ per available label gives an exponential at the parent. Start with depth zero and pass by monotone convergence. This counts repeated objects with reciprocal multiplicity factorials. Distinct-object families are covered by retaining just their lists. For several seeds contract their union to a root and choose a spanning forest attached to it.
+\end{proof}

@@ -1,0 +1,150 @@
+\section{SU(2). Rooted loops and parity repairs}\label{loops}
+A loop carries $4t^l$ at length $l$, a visit product and the reciprocal symmetry factor of Lemma~\ref{walk}. Its signature is the set of labels with odd traversal multiplicity. Addition of signatures is symmetric difference. A loop or list with empty signature is called neutral.
+
+\begin{lemma}[Marking]\label{marking}
+For a translation- and color-symmetry-invariant collection of weighted loops or connected families of loops, the load marking an occurrence of a fixed label is twice the load marking a visit at a fixed site.
+\end{lemma}
+\begin{proof}
+First bound the total length. Modulo even translation there are finitely many rooted realizations and every family contributes equally many visits and label occurrences. Sum at the $32$ sites and $16$ labels of a parity cell. Lemma~\ref{orbits} makes each sum constant per type of resource. Divide by the cell counts and use monotone convergence. This comparison is applied before choosing any order for repairing signatures.
+\end{proof}
+
+\subsection{The ordinary loop sum}
+Project the unweighted non-backtracking arc walk onto the torus of side $16$. Use probabilities $1/5$ for allowed turns. Starting at arc $e$, write $d_{e,n}$ for the upward diagonal probability at $n$ and $m_e$ for the largest upward probability at $132$. For exact replication initialize a mass of $10^{15}$ at $e$. At each arc $(v,w)$ put the ceiling of one fifth of the sum on incoming $(u,v)$ with $u\ne w$. Read the diagonal every even step through $132$ and divide by $10^{15}$. For the two representatives of Lemma~\ref{orbits} the numerators of $m_e$ are $4579392710,4565258341$. These are upper bounds for the projected probabilities, hence for a specified lifted endpoint as well.
+
+\begin{lemma}[Rotation across the cut]\label{rotation}
+Let $n=132+k\ge134$ be an even cyclic length. For each of the $n$ starting positions take a segment of $k$ transitions, hence $k+2$ vertices, and let $g_i$ be its bare linear product. The full cyclic visit product satisfies
+\begin{equation}
+ \prod_v B_{m_v}\le\left(\prod_{i=1}^n g_i\right)^{1/k}
+ \le \frac1n\sum_{i=1}^n g_i^{\,1+\min(1,132/k)} ,
+\end{equation}
+where $m_v$ is the total multiplicity at $v$.
+\end{lemma}
+\begin{proof}
+Fix one visited site of multiplicity $m$. If $m\le9$, then $14m<n$. Some cyclic gap at this site exceeds $14$. Cut there for this site alone. The $j$th visit in the resulting order can have at most $j-1$ charged predecessors in any tested window, since none can be seen across that gap. Each visit is an arrival test exactly $k$ times over the rotations. Its factors have product at least $b_{j-1}^k$ using the decreasing formula at all ranks. This gives $B_m^k$.
+
+For $m\ge10$ at most three predecessors fit in the window by the girth. Every test costs at least $b_3=0.412$. Directly $0.412^{10}\ge q^9 2^{10}/11!=B_{10}$, and $B_{m+1}/B_m\le b_3$ thereafter. Thus $b_3^{km}\ge B_m^k$. This second argument covers arbitrarily many traversals of a square even if every cyclic gap is short. Multiplying over sites proves the first inequality. Apply arithmetic--geometric mean to $g_i^{n/k}$ and decrease the exponent, using $g_i\le1$.
+\end{proof}
+
+Figure~\ref{fig:cut} illustrates the two splittings used here and in the signature estimate.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/return.pdf}
+\caption{\label{fig:cut}Two ways of bounding a long cyclic return. For the ordinary sum the tested segment moves around the cut. For a prescribed final signature two unweighted ends supply squared row bounds, leaving a weighted middle. Lengths refer to transitions between arcs.}
+\end{figure}
+
+\begin{proposition}[Ordinary load]\label{ordinary}
+The total single-loop load marking a visit at one site is at most
+\begin{align}
+ S=2\sum_{e\ {\rm out}}\Bigg\{&
+ \sum_{\substack{2\le n\le132\\ n\ {\rm even}}}d_{e,n}f^n
+ + f^{132}m_e C_2
+ \left(\sum_{i=1}^{66}z^{2i}+z^{132}\frac{y^2}{1-y^2}\right)\Bigg\} .\label{S}
+\end{align}
+\end{proposition}
+\begin{proof}
+Root marking cancels $l$ in the denominator $2l$ of the oriented word count, leaving $4/2=2$. There are six outgoing arcs, two of the first type and four of the second. For short words discard all visit discounts. For longer ones average initial sites over a parity cell, which preserves the site load by transitivity. Rotation permutes rooted words modulo even translation, with multiplicities also for proper powers. Thus in Lemma~\ref{rotation} we can place the tested segment last.
+
+Bound every endpoint of the first $132$ transitions by $m_e$. Now sum the weighted last segment as a column ending at $e$ in the full graph. Each backwards turn sequence lifts uniquely relative to this terminal arc. Its required initial arc determines one endpoint of the prefix. This is why no torus-volume factor enters. Reversal of the linear test identifies its column estimate with the forward estimate. For $k\le132$ apply the second-power bound $C_2 c_2^k$. For larger $k$ use H\"older on the uniform turn sequences, with fraction $132/k$ on the second power and $1-132/k$ on the first. Since $C_1\le C_2$ this gives $C_2 c_1^{k-132}c_2^{132}$. Multiply by $f^k$ and sum even $k$ to obtain \eqn{S}.
+\end{proof}
+
+\subsection{The signature cover}
+Lift a directed arc by storing a finite set of actual labels at its tail. On departure toggle its label. Reversing an arc also toggles the label to change the reference end. This is an involution reversing the transition relation. Let $B$ now denote the unweighted adjacency on these lifted arcs. Returning to the original underlying arc in $n$ transitions records precisely the $n$ departed labels.
+
+Let $W_{2i}$ bound neutral cyclic words of length $2i$ per specified first arc. Set $W_0=W_2=0$. The upper bounds used are
+\begin{equation}\label{joins}
+\begin{array}{c|rrrrrr}
+ 2i&4&6&8&10&12&14\\
+ W_{2i}&0&4&1&60&476&3736\\ \hline
+ 2i&16&18&20&22&24&26\\
+ W_{2i}&31145&274880&2378528&20901844&186326357&1673476903
+\end{array}
+\end{equation}
+To verify, grow two reduced arms of length $i$ from the initial site. Force the given first edge on the first arm and exclude it on the second. Join at equal endpoints with equal odd sets and distinct last incident directions. Reversing the second arm gives exactly the desired cyclic condition. Take the larger bound on the two arc classes. It suffices to check equality of compressed endpoint and odd-set keys, retaining the incoming direction exactly. Equal true keys always match. Collisions can only increase the result. In particular the length-$26$ values $1590179373$ and $1673476903$ are upper bounds. The computation can be reproduced without compression by storing complete keys and checking inequalities instead of equalities.
+
+\begin{lemma}[Two-arm bound]\label{arms}
+Every row and column of $B^m$ has squared $\ell^2$ norm at most
+\begin{equation}\label{squared}
+ R_m=5^m+24\sum_{i=2}^{m-1}(m-i)5^{m-i-1}W_{2i}\qquad (m\le14).
+\end{equation}
+Each entry of $B^{2m}$ is then bounded by $R_m$.
+\end{lemma}
+\begin{proof}
+A squared row counts pairs of paths from the fixed initial arc to a common lifted terminal arc. Identical pairs give $5^m$. Otherwise strip the common initial arc plus $j$ further common arcs and the maximal common suffix of $h\ge1$ arcs. The two remaining arms have length $i$ with $j+h=m-i$. They form a neutral cyclic word since the initial divergent choices and the two arrivals before the common suffix are distinct. Their signature difference vanishes because the lifted endpoints coincide. For each of the $m-i$ splits there are $5^j$ prefixes, at most $6W_{2i}$ arm pairs and at most $4\cdot5^{h-1}$ suffixes. The first suffix turn excludes both arrivals. Reversal gives columns, and Cauchy--Schwarz gives the entry estimate.
+\end{proof}
+For lengths $28+k$ use $14$ unweighted transitions at either end. The middle $k$ transitions involve $k+2$ proper vertex occurrences in the loop. Dropping every other visit factor and starting this segment afresh increases the product. Its weighted kernel before the $t$ powers has row and column sums at most $5^k C_1c_1^k$ for $k>0$ by Lemma~\ref{loss} and reversal. The $\ell^2$ operator norm is at most their geometric mean, by applying Cauchy--Schwarz with the entries as weights and summing. The two ends thus cost $R_{14}$ together. At $k=0$ the middle costs one. For each prescribed terminal signature the tail per first arc is bounded by
+\begin{equation}\label{tailzero}
+ T_0=R_{14}t^{28}\left(1+C_1\frac{y^2}{1-y^2}\right).
+\end{equation}
+
+\subsection{Short exact sums}
+For a word $w$ let $B(w)$ denote the full product of $B_m$ using all visits, counting the closing vertex only once. Enumerate cyclically reduced words at a fixed site through length $12$. One may stop a branch whenever its graph distance to the initial vertex exceeds the remaining length. For each oriented word of length $l$ add $2t^l$ to the ordinary polynomial and, for empty signature, $2B(w)t^l$ to the neutral polynomial $N$. Put $L$ equal to the ordinary polynomial through $10$ and $U_0$ equal to $N$ through $10$. In particular
+\begin{align}
+ L&=8t^4+336t^6+2856t^8+58880t^{10},\nonumber\\
+ N&=48t^6+\frac{112550881}{63281250}t^8+720t^{10}
+       +\frac{748936395735703}{237304687500}t^{12}.\label{neutral}
+\end{align}
+The entire neutral single-loop site load is at most
+\begin{equation}
+ S_0=N+12\left(\sum_{i=7}^{13}W_{2i}t^{2i}+T_0\right).\label{Szero}
+\end{equation}
+
+For a specified nonempty signature choose one odd label. Enumerate words from each of its six incident edges oriented $B$ to $C$, grouping by the full odd set and keeping groups containing the chosen label. The maxima of the group sizes at lengths $4,6,8,10,12$ are $1,8,16,116,988$. The signature sets for lengths four and six are disjoint. Every unoriented loop in question has at least one such rooting, counted with its power symmetry. Thus the unmarked load for one nonempty signature is bounded by $M_{\rm sig}$, where
+\begin{align}
+ M_{\rm rest}&=4(16t^8+116t^{10}+988t^{12})
+ +24\left(\sum_{i=7}^{13}R_it^{2i}+T_0\right),\nonumber\\
+ M_{\rm sig}&=M_{\rm rest}+4\max(t^4,8t^6).\label{sig}
+\end{align}
+The factors $12$ and $24$ arise from six choices times two for a marked visit and six choices times four for a label with the orientation fixed, respectively.
+
+\subsection{Minimal neutral families}
+\begin{definition}[Packet]\label{packet}
+A packet is a nonempty neutral multiset of loops with no proper nonempty neutral submultiset. Its weight retains the joint visit product over all its loops, with factor four per loop, step weight $t$, and reciprocal symmetry and multiplicity factorials.
+\end{definition}
+
+Mark one site visit of the initial loop. When its signature is nonempty, choose the least pending label in any fixed total order, and append a remaining loop odd at it. Repeat until neutral. Such a loop exists by neutrality of the whole multiset. Minimality forbids early closure. Each unrestricted intermediate choice costs at most $2S$ by Lemma~\ref{marking}. The last loop has a prescribed nonempty signature. We retain exact joint costs for a useful subset of pairs.
+
+For each nonneutral rooted word $w$ through length ten, store the complete signature and visit counts at every site. For the least odd label $d$ list terminal words $w'$ of length four or six starting through $d$ in the fixed color direction, requiring identical signature. Include the term
+\begin{equation}
+ \frac{8\,t^{|w|+|w'|}}{\#_d(w')}\,B(w\sqcup w') .
+\end{equation}
+Here $\#_d$ counts all occurrences of $d$ and the disjoint list symbol instructs us to add visit counts, also at coincident sites. The initial factor is $2\cdot4$. Division by the number of occurrences removes the choice of terminal rooting, leaving the inverse rotation stabilizer for a power. In the case of identical loops, marking one cancels the multiplicity factorial. One can evaluate the joint product by charging every visit of $w'$ against the current count, beginning at the counts in $w$. In particular both endpoints of any alternative edge with label $d$ must be looked up. Recomputing on the combined list gives the same polynomial
+\begin{align}
+ J={}&\frac{225101762}{31640625}t^8+\frac{24509280897686}{6591796875}t^{12}\nonumber\\
+ &+\frac{219281519059267}{47460937500}t^{14}
+ +\frac{4220920103018057244583}{53393554687500000}t^{16}.\label{pairs}
+\end{align}
+
+\begin{proposition}[Packet load]\label{pack}
+The sum marking a visit at one site is at most
+\begin{equation}\label{packetload}
+ \mathcal P=S_0+J+(L-U_0)M_{\rm rest}+(S-L)M_{\rm sig}
+ +(S-U_0)\frac{2SM_{\rm sig}}{1-2S}<p .
+\end{equation}
+The corresponding sum marking a label occurrence is at most $2p$, and the load touching that label is at most $p$.
+\end{proposition}
+\begin{proof}
+Singletons give $S_0$. The preceding exact pairs give $J$. For short roots the ordinary mass of nonneutral words is at most $L-U_0$ and all remaining terminals cost at most $M_{\rm rest}$. For longer roots one can subtract $L$ because the projected unweighted prefix of \eqn{S} contains these very words with full unweighted cost. For three or more loops the root costs at most $S-U_0$, followed by at least one unrestricted intermediate repair, then a prescribed terminal. Summing the geometric series gives the last term. Submultiplicativity justifies separation of the visit penalties in every upper comparison. Ordered choices overcount the remaining multisets after root marking, since each multiset admits at least one order and reciprocal multiplicity factorials are at most one. Table~\ref{packtable} gives the rational evaluation. Lemma~\ref{marking} applies to the invariant packet weights before the ordering, and a label that occurs does so at least twice.
+\end{proof}
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\centering
+\caption{\label{packtable}Two valid comparisons, rounded upwards at twelve decimal places. The last column gives the upper hypotheses used for the scalar packet implication. A dash means the quantity is auxiliary.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity&Direct iterate $36$&Seventh-loss transfer&Premise\\
+\midrule
+$C_1$&1.043074061095&1.041994088105&---\\
+$C_2$&1.065243432584&1.064125471715&---\\
+$S$&0.125920613790&0.125878998728&0.125892\\
+$S_0$&0.003344520949&0.003344476428&0.00334451\\
+$J$&0.000037009012&0.000037009012&0.00003701\\
+$L$&0.049594606196&0.049594606196&0.049595\\
+$M_{\rm rest}$&0.001235620425&0.001235531384&0.0012356\\
+$M_{\rm sig}$&0.007801040011&0.007800950970&0.0078011\\
+$\mathcal P$&0.004356245294&0.004355610063&$<0.00436$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The direct load is approximately $0.0043562$. Its upward bound $0.004356245294<0.00436$ establishes strict slack but misses three intermediate premises on $S,S_0,M_{\rm rest}$. We use the seventh-loss transfer throughout. It satisfies those three tests as well as $L\ge0.049594$, $S\ge U_0>0.00327$ and all the remaining bounds in the last column. The rounded approximation itself is never used as an upper bound.

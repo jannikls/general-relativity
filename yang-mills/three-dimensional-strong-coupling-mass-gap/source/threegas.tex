@@ -1,0 +1,46 @@
+\input{polymer}
+Write $v_f=0.0059$, $D_0=0.082$, $h=0.052$ and
+\begin{equation}\label{mu}
+ A_g=v_f V_g+D_0 d_g/2,\qquad \mu_g=|w_g|e^{A_g}.
+\end{equation}
+
+\begin{lemma}[Inspection of labels]\label{inspect}
+The second row of \eqn{rootbudget} bounds surviving polymer loads with weight $\mu_g$, rooted at a site with the specified edge restrictions. A prescribed label costs at most $D_0/2$.
+\end{lemma}
+\begin{proof}
+Extend each integration to all labels by inserting unit integrals. After removing zero activities, take the triangle inequality inside this common integral. For fixed labels the site-component integrals factor. We can afford an additional charge $h$ per distinct label, since
+\begin{equation}\label{budgetthree}
+ r_* \exp(v_f+D_0/4+h/2)=1.0005\,e^{0.0524}<1.055=x .
+\end{equation}
+Thus after using the enlarged edge costs one retains a factor $e^{-h}$ per inspection.
+
+Begin with the marked site component. Queue its labels, each once. At the first inspection of a label reveal all as yet undiscovered components on it, adding their new labels once. If only one incidence has been exposed, at least one further component is required for survival. There are at most three remaining edges there. Each new component can be rooted through one of them for a sum at most $0.026$ per choice. Dropping exclusions and dividing by the unordered batch factorial as in Lemma~\ref{tree} gives $e^{0.078}-1$. With two or more exposed incidences the empty batch is allowed but at most two edges remain, giving $e^{0.052}$. Both are covered by $e^h$. More formally, induct on the number of uninspected labels in the box. The next batch leaves a smaller problem even if the queue grows. When the queue is empty connectivity leaves no undiscovered component. This proves the unrestricted continuation estimate with the stated charge.
+
+For the special term of Lemma~\ref{roots}, a lone optional collision with no other targets requires exactly two parents and a four-cycle. A nontrivial output has one marked site, of value $0.01621210943827$ or $0.00414080050040$. A trivial output permitting further occupied edges costs at most $0.012$ for its nonempty continuations. If the component ends there, the four labels are distinct by Lemma~\ref{orbits}. Inspect one of them first, forcing the nonempty batch. Thus the trivial branch costs at most
+\[
+ 0.012+e^{0.078}-1<0.095 .
+\]
+The two branches split one pinched input norm. Their maximum bounds the cost against that norm. This argument uses survival of the entire group and applies only at its first root. Descendants always use unrestricted component bounds.
+
+A surviving polymer at any specified label has at least two incident edge marks. Summing over the four possible edges and dividing by two gives $4(0.0205)/2=0.041$. All estimates held at common fixed labels, so integration preserves them.
+\end{proof}
+
+\begin{lemma}[Exclusion]\label{incomp}
+For every surviving polymer the sum of $\mu$ over its conflicts, including itself, is at most $A_g$.
+\end{lemma}
+\begin{proof}
+Count competitors sharing a label first, at most $D_0 d_g/2$ including self-conflict. All remaining competitors avoid those labels. At each site of $g$ at least two incident choices thereby disappear. The restricted cost is at most $v_f$ per site by Lemma~\ref{inspect}. Apply Lemma~\ref{delete} to obtain nonvanishing.
+\end{proof}
+
+\begin{proposition}[Pinned sources for three colors]\label{source3}
+Theorem~\ref{insert} holds for $\SU(3)$.
+\end{proposition}
+\begin{proof}
+Pin the supported sites and labels after line gauge fixing and integrate them last. There are at most $|S|$ pins. Decide the edges incident to pinned sites once. Each occupied such edge costs at most $9x$ since its free-end matrix has trace norm bounded by the dimension, and the total nontrivial dimension mass is $e^2/Z_0(2)-1<9$. This works also between two pins. Resolve all arrivals and complete the reached components. Each initial slot can be given $Q_0$, since active potentials are at most one.
+
+Retain every component reached from these seeds or from a pinned label by repeated label contact. The residual gas excludes pins and all retained resources. Its partition ratio depends only on the excluded sets, so vanishing on singleton unpinned labels is still exact. Delete competitors at a cost in the exponent of $0.047$ per pinned site and $0.041$ per pinned label. Delete the other retained labels before the other sites. Each used unpinned site has at least two excluded choices and each used unpinned label at least two incidences. The remaining deletion cost thus fits \eqn{budgetthree}. Use the ordinary label queue for attachments, allowing all four choices at a pinned label at cost at most $e^{0.104+h}$ separately. There is no survival discount on an initial square. The product is bounded by
+\[
+ \norm f_\infty\big[(1+9xQ_0)^4e^2\big]^{|S|}\le \norm f_\infty e^{10000|S|}.
+\]
+All tensor sums converge absolutely by dimension norm at fixed edge set, and there are finitely many sets. This proves the assertion.
+\end{proof}

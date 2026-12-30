@@ -1,0 +1,82 @@
+\section{Arithmetic of the character bounds}\label{arithmetic}
+This appendix specifies a rational algorithm for all coefficient inputs. A separate ball calculation checks their scale. All threshold decisions in the graph and walk estimates can be made with integers.
+
+\subsection{Representation ring and tails}
+Let $A_s(R)$ be the multiplicity at $R$ after $s$ steps, initialized at the trivial label with multiplicity one. For $\SU(2)$ send a label $p$ to $p\pm1$ with negative labels omitted. For $\SU(3)$ send $(p,q)$ to
+\[
+ (p+1,q),\quad(p-1,q+1),\quad(p,q-1)
+\]
+and their three opposite displacements, rejecting a negative coordinate. The first three terms multiply by the defining character and the last three by its conjugate. For completeness use the Weyl alternant with exponents $(p+q+2,q+1,0)$. Multiplication by the sum of the three eigenvalues increases one exponent by one in each alternant. Coinciding exponents give zero. Subtracting a common unit from the exponents when needed leaves the alternant unchanged on determinant one. This yields exactly the three stated labels. Duality gives the other three. This also explains the dimension and central exponents used in \sect{trace}, by taking the identity limit of the alternant ratio and counting the total degree $p+2q$.
+
+With $d=2$ or $6$ for the two groups form
+\begin{equation}\label{series}
+ C_R^{(L)}(b)=\sum_{s=0}^L A_s(R)\frac{(b/d)^s}{s!},\qquad
+ E_L(b)=\frac{b^{L+1}}{(L+1)!}\frac1{1-b/(L+2)} .
+\end{equation}
+The omitted dimension mass is at most $E_L(b)$ for $0\le b<L+2$, by evaluation at the identity and the geometric ratio test. Multiply in the full chamber before restricting the output degrees. At $L=64$ and the endpoints, with $z=C_{\rm triv}^{(L)}(b)$, the scalar $u_R$ lies between
+\[
+ \frac{C_R^{(L)}(b)}{d_R(z+E_L(b))}\quad\text{and}\quad
+ \frac{C_R^{(L)}(b)+E_L(b)/d_R}{d_R z}.
+\]
+The following are lower decimal endpoints, with width $10^{-18}$.
+\begin{equation}
+\begin{array}{c|c|r}
+ G &R& u_R\ \text{lower endpoint}\\ \hline
+ \SU(2)&1&0.200224563145531119\\
+ \SU(3)&(1,0)&0.069907836865173466\\
+ &(1,1)&0.005166812822536622\\
+ &(2,0)&0.003656881317904185
+\end{array}
+\end{equation}
+They imply the comparisons in Lemma~\ref{dom} and \eqn{weights}. The additional tests at $128$ equally spaced right endpoints per interval are consistency checks. Coverage of the full intervals follows from Lemma~\ref{dom}.
+
+\subsection{A rational specification of all six-sector rows}
+Put $b=1.150$, $z=C^{(60)}_{00}(b)$, $\gamma=C^{(60)}_{10}(b)/z$ and $\Gamma_\pm=\gamma\chi_\pm$. The positive series
+\[
+ D=e^{bw}/z-1,\qquad H'=D-\Gamma_+-\Gamma_-
+\]
+have nonnegative coefficients. In particular $H'$ dominates $G_H$ coefficientwise. The small excess of the trivial and defining components in $H'$ is harmless. The true $G_\pm$ may exceed $\Gamma_\pm$ coefficientwise by at most the missing tail in dimension norm. In a product of at most six factors the total extra dimension norm needed for the positive defining factors is at most $6\cdot4^5 E_{60}(b)<2^{-100}$, by telescoping, since all factor masses are below four.
+
+To compute the coefficients of $\Gamma_+^i\Gamma_-^j(H')^h$ first approximate $D^l$ by the array
+\begin{equation}
+ T_l(R)=\sum_{v=0}^l(-1)^{l-v}\binom lv C_R^{(60)}(vb)/z^v,\qquad
+ \epsilon_l=\sum_{v=0}^l\binom lv E_{60}(vb) .
+\end{equation}
+Its dimension-norm error is at most $\epsilon_l$ since $z\ge1$. With $\Gamma$ acting by the corresponding three shifts and scalar $\gamma$, compute
+\begin{align}
+ V_R&=\sum_{a+c\le h}(-1)^{a+c}\binom ha\binom{h-a}c
+   [R]\Gamma_+^{i+a}\Gamma_-^{j+c}T_{h-a-c},\nonumber\\
+ \epsilon&=\sum_{a+c\le h}\binom ha\binom{h-a}c\epsilon_{h-a-c} .\label{sectorerror}
+\end{align}
+The indices here are nonnegative. Since $3\gamma<1$, the displayed error bounds each individual coefficient error. Starting at degree $p+q\le20$ in $T_l$ suffices to read all outputs through degree $14$ after at most six shifts. No discarded input can reach the retained degrees.
+
+With $m=\sum_{s=0}^{60}b^s/s!+E_{60}(b)$ the mass beyond degree $14$ is bounded by
+\begin{equation}
+ R_{\rm out}=(3\gamma)^{i+j}(m/z-1-6\gamma)^h
+ -\sum_{p+q\le14}d_{pq}(V_{pq}-\epsilon).
+\end{equation}
+At degree at least $15$ the dimension is at least $136$. Hence for a scalar coefficient the omitted contribution is bounded by $R_{\rm out}/136^2$. In each sector take the maximum of zero and the retained $V_R/d_R$, also including this last bound for each high sector. Add $\epsilon+2^{-100}$, multiply by $x^{i+j+h}$ and round up to the $1/U$ grid. Use the exact empty row and set structural zeros for the \emph{original} products. With one factor only its own class is allowed. With no high factor require triality $i-j$ modulo three. One high and one defining factor cannot give a singlet. These rules give $\binom{9}{3}\cdot6=504$ entries. For example, in the order $0,+,-,H_0,H_1,H_2$, two of the rows in integer units are
+\begin{align*}
+ UW_{110}&=(4630084949394,0,0,578760618675,0,0),\\
+ UW_{200}&=(0,0,1543361649798,0,0,771680824899).
+\end{align*}
+The distinction between the first entries is used in the collision rules.
+
+\subsection{Independent checks and reproducibility}\label{crosscheck}
+A second evaluation uses FLINT/Arb ball arithmetic~\cite{arb} at $256$ and $512$ bits. For $\SU(3)$ take $\lambda=(p+q,q,0)$ and $x=b/3$. The unnormalized coefficient is
+\begin{equation}
+ \sum_{l\in\Z}\det\big(I_{|l+\lambda_i-i+j|}(x)\big)_{i,j=1}^3 .
+\end{equation}
+Indeed, insert the character alternant into the Weyl integral. One denominator cancels against the squared Weyl determinant. Expanding the other two alternants, permuting eigenangles absorbs one permutation sum against $3!$. Imposing determinant one extracts equal Fourier indices on the three angles, producing the common shift $l$. The estimate $I_n(x)\le e^{x^2/4}(x/2)^n/n!$ follows termwise. For $|l|>54$ put $s=55-p-q-2$. Each permutation term starts at indices at least $s$ and all increase by one as $|l|$ increases on either side. The total discarded absolute value is at most
+\[
+ \frac{12e^{3x^2/4}((x/2)^s/s!)^3}{1-(x/(2(s+1)))^3}.
+\]
+This check uses the true normalizer and ordinary subtraction of the defining terms. The rational majorant above is used for the proof. A planar consistency check fixes a tree of links along one coordinate direction and a transverse boundary row. In each remaining column successive transverse link differences are independent face variables by Haar invariance. Integrating a boundary face contributes $u_{\rm fund}$ times the identity in the defining representation, reducing the spanning rectangle by that face. Iterating gives $u_{\rm fund}^A$, fixing the normalization of the planar tension $-\log u_{\rm fund}$.
+
+For scalar exponential tests with $0\le x\le1$ one may use
+\[
+ 1+x+x^2/2\le e^x\le 1+x+x^2/2+x^3/6+5x^4/96 .
+\]
+The last estimate bounds successive terms from degree four onward by a geometric series of ratio $1/5$. All other transcendental comparisons can use \eqn{series} or the bounds after \eqn{crossings}.
+
+The companion archive contains the finite tables, programs, formal source and receipts. The default \texttt{python3 -B verify.py} checks the file manifest, recomputes the rational rows and short sums, checks the stored long C++ outputs and checks the formal receipt. It does not rerun C++ or Lean. The \texttt{--rebuild} option rebuilds the C++ generators, compares their outputs, and reconstructs the alternative table of \sect{alternate}. A separate recombination reads the loss maxima by iterate and the torus, join, moment and root tables directly. It tests both columns in Table~\ref{packtable}. In particular the checks connecting the history iteration to the scalar premises are part of the numerical proof.

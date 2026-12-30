@@ -1,0 +1,42 @@
+\section{A limitation of the unrestricted walk estimate}\label{barrier}
+There are two distinct limitations. One concerns the constants of a particular upper estimate, the other the true growth of the unrestricted positive walk sum. Neither tests the theory for a phase transition.
+
+\begin{proposition}[Fourteen-step obstruction]\label{obstruct}
+At $\beta=0.850$ the unrestricted linear test with step weight $u_1(\beta)$ has exponential growth greater than one, even with revisit factors reduced to $2/(j+2)$ for $j$ predecessors. A strictly positive comparison vector with contraction factor below one for that weighted sum is impossible.
+\end{proposition}
+\begin{proof}
+Start a directed arc uniformly modulo even translations and choose uniform permitted turns. Each arc has five predecessors and five successors, so this distribution is stationary. For a gap $l$ use ordinary non-backtracking returns, allowing reversal at the cut. For a fixed site their counts are
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ l&4&6&8&10&12&14\\
+ N_l&4&184&2180&38912&701740&13186872 .
+ \end{array}
+\end{equation}
+For an explicit recursion, start with count one on $(o,o)$, and for each step send the count on $(v,w)$ to every $(w,x)$ with $x\in\mathcal N(w)$ and $x\ne v$. At step $l$ sum at $x=o$. Discard sites at distance greater than $14-l$ from $o$ after step $l$. This suffices for all the displayed returns, since a discarded path cannot get back by step $14$. Odd returns vanish. By transitivity the sum of return probabilities is
+\begin{equation}\label{prob}
+ P_{14}=\sum_{l=4,6,\ldots,14}\frac{N_l}{6\cdot5^{l-1}}
+ =\frac{100025186}{3662109375}<0.028 .
+\end{equation}
+The expected sum of predecessor counts over $n$ tests from a bare arc is at most $nP_{14}$, since early tests lack part of the window. By $(1+1/2)^j\ge1+j/2$ each reduced factor dominates $(2/3)^j$. Jensen's inequality gives an $n$th-root lower bound $e^{-P_{14}\log(3/2)}\ge1-P_{14}/2$ for the average product. Multiplying by $5u_1$ restores the sum over turns with the step weight.
+
+At $b=17/20$ keep the first two terms of $I_2$ and majorize $I_1$ by its first term times $(1-b^2/8)^{-1}$, since its successive ratios are at most $b^2/8$. The resulting rational lower factor is
+\begin{equation}\label{exactbarrier}
+ 5\,\frac b4(1+b^2/12)(1-b^2/8)(1-P_{14}/2)
+ =\frac{454834040215647113}{450000000000000000}>1 .
+\end{equation}
+A positive contracting vector on the finite history space would instead bound all the row sums by a constant times a decreasing geometric sequence, by comparing $\one$ to that vector. This is impossible.
+\end{proof}
+
+\subsection{How far can the scalar tests go?}
+The following brackets are for crossings of the indicated factors through one. Here $u_1$ is evaluated at the varying coupling. The first row keeps the present tilt and quotient. The second removes the deletion and radius costs. The third uses the sharper Jensen lower bound from the proof.
+\begin{equation}\label{crossings}
+ \begin{array}{l|cc}
+ \text{factor}&\text{below one at}&\text{above one at}\\ \hline
+ 5u_1c_1r_*e^{p+a}&0.8241&0.8242\\
+ 5u_1c_1&0.8287&0.8288\\
+ 5u_1e^{-P_{14}\log(3/2)}&0.83190&0.83191
+ \end{array}
+\end{equation}
+The function $u_1$ is the single-face mean and has positive variance derivative. For these tests truncate the series for $I_j$, $j=1,2$, after $k=12$ and bound its remaining tail by the last term times $\rho/(1-\rho)$ with $\rho=b^2/[4\cdot13(13+j)]$. Bound $\log(3/2)$ by twice the odd power series in $1/5$ through power $19$ with error at most $2(1/5)^{21}/(1-1/25)$. For $0\le x<1$ sum the exponential through degree $12$ and add at most $x^{13}/[13!(1-x/14)]$. Substitution gives \eqn{crossings}. The first two comparisons are necessary scalar conditions for the indicated choices of envelope and discount. Other inequalities can fail earlier. The last row proves an obstruction already at $0.83191$ for the unrestricted sum. Enforcing parity along the open walks changes the question.
+
+For $\SU(3)$ the product test with \eqn{potential} and $x=1.026$ fails at $1.20$ on the high degree-four row. One can repeat \eqn{vectors} with the coupling in the coefficient calculation changed to see this. These are fixed potentials. Retuning them can change the test, and the separate root inequalities still have to be established. No optimality is inferred for either group.

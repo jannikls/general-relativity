@@ -1,0 +1,81 @@
+\section{SU(3). A finite upper bound for the waiting sites}\label{finite}
+There are two reasons that the product bound is expensive for a small number of sites. Few pairs can share two neighbors. Moreover, a decision against an edge to an active site reduces its future choices even when no representation arrives. The table keeps this last piece of information for up to three contacts.
+
+\begin{definition}[State and value]\label{state}
+Factor out all flags. In $(a,s,b,t,m)$ the two sides have $a,b$ active sites, of which $s,t$ are high. Put $m=i+4j$ if $i$ defining and $j$ high sites on the second side are guaranteed to have at most two choices. Require $0\le i\le b-t$, $0\le j\le t$, $i+j\le3$, $0\le s\le a$, $0\le t\le b$. Without marks put the lexicographically larger of $(a,s),(b,t)$ first. Keep $a+b\le18$ without marks and $a+b\le9$ otherwise.
+\end{definition}
+
+Put $U=10^{14}$. Loop over $a,s,b,t,i,j$ in this order with each index increasing from zero and skip inadmissible tuples. Read $V$ from \texttt{logs/witness.json} in that order, dividing each entry by $U$. The empty value is one. The cap is the product in \eqn{potential} rounded up to units $1/U$, taking degree two for marked sites and three otherwise. For an absent marked entry drop the marks and sort again. For an absent unmarked entry use its cap. Any guarantee may be forgotten. We next give a finite test of the supplied vector, independent of how it was found.
+
+\input{contact}
+\begin{lemma}[State inequalities]\label{statetest}
+The table has $6\,505$ states, of which $6\,489$ improve on the cap. Every improving entry admits a choice of one or two sites for which every possible row of the transition below is bounded by the entry.
+\end{lemma}
+\begin{proof}
+A single action chooses a nonempty class (defining or high) on either side in an unmarked state. In a marked state choose a nonempty marked class among the designated sites on the second side. Among these $n$ candidates take one minimizing contacts. Apply Lemma~\ref{contacts} with $j=3$ or $2$ respectively. Name the processing side first. Forget the old marks, remove the chosen site and pad any missing choices to $j$ with private fresh sites. Each actual decision occurs with all padding absent.
+
+One row fixes an old sector, $i$ defining contacts with $g$ plus signs and $h$ high contacts. Use every $i\le b-t$, $h\le t$, $i+h\le d$, $0\le g\le i$. The rest of the choices are fresh. Simultaneous conjugation reduces the old defining sector to $+$ and the old high sectors to indices $3,4,6,7$ in \eqn{old}. For indices $3,6$ one can also take $2g\le i$. Order the contacts by class and sign, since permutations just reorder the sum.
+
+Enumerate the $4^j$ ordered words of absence, $+,-,H$. Each word has weight \eqref{W} with its own counts. Add each fresh hit to the opposite counts. Keep each missed contact with a mark, adding $1$ for defining or $4$ for high to the new mark $m'$. Remove a hit contact, recording a collision instead. Call it optional for opposite defining signs or two high slots and compulsory otherwise, according as a nontrivial output is optional or compulsory. If the remaining counts are $a',s',b',t'$ and there are $u$ compulsory and $v$ optional collisions, charge
+\begin{equation}\label{envelope}
+ \max_{\substack{0\le z\le v\\0\le l\le u+v-z}}
+ Q_0^z V(a',s',b'+u+v-z,t'+l,m'+u+v-z+3l).
+\end{equation}
+Here $z$ is the number of flags and $l$ the number of high survivors. All survivors have lost another choice. Early resolution in Lemma~\ref{pinch} permits the maximum against their shared norm budget.
+
+If only one side is occupied and contains at least two defining sites, another action processes two of them. Use old signs $(+,+)$ and $(+,-)$, and triples sharing zero, one or two positions. If there are at least four defining sites select a pair sharing at most one by the exceptional degree bound in Lemma~\ref{contacts}. In the two words merge only simultaneous hits at a shared position, with the same collision rule. A single hit there may be counted as fresh. Multiply the two pattern weights, sum by resulting counts and collision numbers, and round each such coefficient up to the grid. The two integrations act on disjoint old factors with common spectator space, so the product bound holds even for entangled coefficients.
+
+For each action form every row sum of coefficients times \eqref{envelope}. Accept an action only when all sums are at most the proposed value. Clearing denominators uses $U^2\,1000^3$, since $z\le3$. The enumeration in \texttt{finite.py} and \texttt{verify3.py} checks nonnegativity and the cap first. The independent enumeration in \texttt{positions.py} accepts $16$ caps, $6\,485$ single actions and four pairs, using the first successful action in its ordering. Setting the two-defining-site value to zero fails the test. Each action removes at least one unprocessed site. Thus the inequalities furnish the induction step in Proposition~\ref{induction} even when the number of active sites increases.
+\end{proof}
+
+For example, two defining arrivals on one side have product cap $(0.727)^2=0.528529$ and table value $V(2,0,0,0,0)=0.07879479089529$. The difference matters already for a root with opposite defining signs on two specified edges. Its local singlet factor on the directed grid is $W_{110;0}=0.16573606103944$. The continuation multiplies this factor even when the two neighbors do not share another site. A second completion may travel around a longer cycle.
+
+\subsection{Using positions near the root}
+Here are three further applications of that induction step. All act on one side at a time. In a layer of several sites, fix all old sectors before summing the words. By \eqn{convex} we may use the adjoint and the two sextets in place of arbitrary high sectors. For an isolated triple the number of assignments with $k$ hits, $h$ high and $i$ plus is $\binom3k\binom kh\binom{k-h}i$. Round nonnegative grouped products upwards to the same grid at each convolution.
+
+\begin{lemma}[One layer and a pair]\label{pairbound}
+For $n$ sites on one side, $h$ high, let $Y(n,h,c)$ apply when there are at most $c\le1$ shared choices in total, counted over all pairs. For two sites let $X(d,h)$ apply when their options can be covered by two ambient neighbor triples with at most $d$ common positions. Valid bounds for $Y$ and $X$ are obtained by the following finite rules.
+\end{lemma}
+\begin{proof}
+For $Y$ process the layer in disjoint groups. Include the disjoint case and, if $c=1$, every allocation of the two ends of a single shared choice. Sum the isolated triples as above and the possible pair by the two-word rule, now with arbitrary old sectors. Multiply the group polynomials, adding their arrival counts and collision numbers. Apply \eqref{envelope} to the combined counts, using $Q_0$ for a lone optional collision. Maximize over sectors and allocations and take the minimum with $V(n,h,0,0,0)$ in canonical order. Private padding is sufficient.
+
+For $X$ start with the corresponding two-site table value. For each of the twelve types of the first center, take every distinct same-side center at distance at most four, then all pairs of three-element subsets of the neighbor lists. Record shared positions first. For each pair of distinct target positions record one edge per common further neighbor outside the centers. Private positions may be permuted. Beyond distance four no cross-pair can share a further choice. On each triple at most one pair can then share one by Lemma~\ref{orbits}, so include all four possibilities. This describes the enumeration in \texttt{pairs.py}.
+
+For each placement and old-sector pair enumerate the two words. On a double hit use \eqref{envelope}. Otherwise count edges induced by the hit positions, with multiplicity, obtaining $c$. With three to five arrivals and $c\le1$ use $Y$. With exactly two use the preceding pair value at $\min(c,2)$, replacing that index by two if either target was shared. In every other case use the table. To justify the index for two private targets take the triples omitting each actual parent. The only possible extra shared choice at an omitted center would require two children of the same parent to be adjacent to the other center. Being private, both would have to be in the one position omitted from its triple, which is impossible.
+
+For each exact overlap count maximize the summed row over placements and old sectors and take the minimum with the previous entry. Replace each result by the maximum over overlap counts up to its index. This gives another valid bound by the preceding construction. Repeat $24$ times. No infinite iteration is used. Values rounded upwards to six places are
+\[
+\begin{array}{c|ccc}
+ d\backslash h&0&1&2\\ \hline
+ 0&0.016095&0.004306&0.001303\\
+ 1&0.042407&0.006297&0.002492\\
+ 2&0.071455&0.009421&0.005086
+\end{array}
+\]
+The independent implementation retains $344,44,1$ labeled profiles in order of increasing overlap. It defers some intermediate rounding and checks all nine supplied upper bounds.
+\end{proof}
+
+\begin{lemma}[Root calculation]\label{roots}
+For any common assignment of labels the unrestricted nonempty component sums at a site have the upper bounds below. The second row uses a special allowance of $0.095$ for a sole optional collision in the first layer, justified for a surviving group in Lemma~\ref{inspect}. The columns give total load, load through one prescribed edge and load with two prescribed edges forbidden.
+\begin{equation}\label{rootbudget}
+\begin{array}{c|ccc}
+ &\text{total}&\text{through}&\text{restricted}\\ \hline
+ \text{unrestricted}&0.047&0.026&0.012\\
+ \text{surviving root}&0.036&0.0205&0.0059
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take all $16$ subsets of the incident edges in the ambient graph. Zero or one hit contributes zero. For each signed word on the subset use the trivial old coefficient. Bound its continuation first by the table. A second bound processes all selected neighbors in triples omitting the root. The only overlaps are the disjoint pairs in Lemma~\ref{orbits}. Use the group multiplication of Lemma~\ref{pairbound}, with a lone optional collision charged $Q_0$ or $0.095$ according to the row.
+
+In this sum improve each collision-free term having at most five targets. Enumerate the seven nonempty subsets of each selected triple and retain disjoint target sets. Count common neighbors over target pairs after deleting the processed parents. If the count $c$ is at most one, replace the table continuation by $Y$ and also minimize with $X(c,h)$ for two targets. In that case there are two parents with one arrival each. Padding by triples omitting each respective parent therefore restores no common choice. The saving can equivalently be subtracted from the grouped sum by multiplying the difference of continuations by exactly the same signed coefficients before upward rounding. Round the saving down. This comparison is made in the ambient sum before discarding alternatives missing at a free boundary.
+
+Maximize the corrected layer over old high sectors, round up and use the better of the two bounds for each root word. Multiply by its root coefficient and sum by subset. Take the maximum at each mask over the twelve types. This last vector has scale $10^{28}$. Sum all entries, maximize the sum over masks containing a specified bit, and maximize the sum with two bits clear. The resulting bounds rounded up are
+\[
+\begin{array}{c|ccc}
+ \text{unrestricted}&0.04511677&0.02577424&0.01135282\\
+ \text{surviving root}&0.03390246&0.02016708&0.00574567
+\end{array}
+\]
+The independent positional enumeration reproduces upper estimates no larger than the entries of both vectors. The last column of the unrestricted row gives $1+0.012=Q_0$, completing the simultaneous induction of Proposition~\ref{induction}. The improved row is never used in that induction.
+\end{proof}

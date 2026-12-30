@@ -1,0 +1,194 @@
+{
+  "files": {
+    "Certificate.lean": "d6c501db65102344355592184d9c8c97603776610057385d41c4b61dc0b62efd",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "check.py": "a91fcc2eafece429b8af308ae40bd5d1bbdc9517570e82804799db28c12ef144"
+  },
+  "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mut": [
+    [
+      "areaOrDistance",
+      "75b16b7819f983aee762bde531076ac29de3d272983edab91c5688bc42e045dd",
+      1,
+      "<stdin>:32:2: error: Type mismatch\n  (le_div_iff\u2080 (pow_pos hp d)).mp hm\nhas type\n  \u2016h 1\u2016 * r ^ d \u2264 K\nbut is expected to have type\n  \u2016h 1\u2016 * r ^ (d + 1) \u2264 K\n<stdin>:99:43: error: Application type mismatch: The argument\n  H\nhas type\n  \u2016loop.f 1\u2016 * r ^ (A + 1) \u2264 K\nbut is expected to have type\n  \u2016loop.f 1\u2016 * r ^ A \u2264 K\nin the application\n  (le_div_iff\u2080 (pow_pos hp A)).mpr H\n<stdin>:106:4: error: Type mismatch\n  H\nhas type\n  x ^ n * r ^ (n + 1) \u2264 C\nbut is expected to have type\n  x ^ n * r ^ n \u2264 C\n"
+    ],
+    [
+      "transfer",
+      "793b3084c5c5a62a11a7d5d29946dcb4e230497423f0f3626eafc10444cc38b3",
+      1,
+      "<stdin>:37:2: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff\u2080 hr0).mpr`\n  ?m.47 \u2264 ?m.48 / r\nwith the goal\n  x < 1 / r\n\nNote: The full type of `(le_div_iff\u2080 hr0).mpr` is\n  ?m.47 * r \u2264 ?m.48 \u2192 ?m.47 \u2264 ?m.48 / r\n\nr C x : \u211d\nhr : 1 < r\ndecay : \u2200 (n : \u2115), x ^ n * r ^ n \u2264 C\nhr0 : 0 < r\n\u22a2 x < 1 / r\n<stdin>:101:4: error: Tactic `apply` failed: could not unify the conclusion of `transfer r C x hr`\n  x < 1 / r\nwith the goal\n  x \u2264 1 / r\n\nNote: The full type of `transfer r C x hr` is\n  (\u2200 (n : \u2115), x ^ n * r ^ n \u2264 C) \u2192 x < 1 / r\n\ncase refine_2\nr K C x : \u211d\nhr : 1 < r\nA : \u2115\nloop : Insertion r K A\ncorr : (n : \u2115) \u2192 Insertion r C n\neigen : \u2200 (n : \u2115), \u2016(corr n).f 1\u2016 = x ^ n\nhp : 0 < r\n\u22a2 x \u2264 1 / r\n"
+    ],
+    [
+      "expUpper",
+      "4eb363ee81b1bdfe067d961c57d6e86c93bcbad936e7a65824eda4f536e5caae",
+      1,
+      "<stdin>:48:2: error: linarith failed to find a contradiction\nx : \u211d\nh : 0 \u2264 x\nh' : x \u2264 1\na : |Real.exp x - (1 + x + x ^ 2 / 2 + x ^ 3 / 6)| \u2264 x ^ 4 * (5 / 96)\na\u271d : 1 + x + x ^ 2 / 2 + x ^ 3 / 6 + x ^ 4 * 2 / 96 < Real.exp x\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "pathContraction",
+      "4463ecefcd629c5afb872b609dfa88716aacf87c0164aa0f57fc6c6a4d13c681",
+      1,
+      "<stdin>:57:9: error: unsolved goals\ncase zero\n\u03b1 : Type\nT : (\u03b1 \u2192 \u211d) \u2192 \u03b1 \u2192 \u211d\nmon : \u2200 (f g : \u03b1 \u2192 \u211d), (\u2200 (i : \u03b1), f i \u2264 g i) \u2192 \u2200 (i : \u03b1), T f i \u2264 T g i\nlin : \u2200 (c : \u211d), 0 \u2264 c \u2192 \u2200 (f : \u03b1 \u2192 \u211d) (i : \u03b1), T (fun j => c * f j) i = c * T f i\nv : \u03b1 \u2192 \u211d\nr : \u211d\nhr : 0 \u2264 r\nh : \u2200 (i : \u03b1), T v i \u2264 r * v i\ni : \u03b1\n\u22a2 v i \u2264 r * v i\n<stdin>:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  T (fun j => r ^ n * ?f j) ?i\nin the target expression\n  T (fun i => r ^ (n + 1) * v i) i \u2264 r ^ (n + 1 + 1) * v i\n\ncase succ\n\u03b1 : Type\nT : (\u03b1 \u2192 \u211d) \u2192 \u03b1 \u2192 \u211d\nmon : \u2200 (f g : \u03b1 \u2192 \u211d), (\u2200 (i : \u03b1), f i \u2264 g i) \u2192 \u2200 (i : \u03b1), T f i \u2264 T g i\nlin : \u2200 (c : \u211d), 0 \u2264 c \u2192 \u2200 (f : \u03b1 \u2192 \u211d) (i : \u03b1), T (fun j => c * f j) i = c * T f i\nv : \u03b1 \u2192 \u211d\nr : \u211d\nhr : 0 \u2264 r\nh : \u2200 (i : \u03b1), T v i \u2264 r * v i\nn : \u2115\nih : \u2200 (i : \u03b1), T^[n] v i \u2264 r ^ (n + 1) * v i\ni : \u03b1\n\u22a2 T (fun i => r ^ (n + 1) * v i) i \u2264 r ^ (n + 1 + 1) * v i\n"
+    ],
+    [
+      "pinchedRow",
+      "cb40e63d74b2de0a297dc07e4b4032861626a87eac3163b3f609d6ad9021ed70",
+      1,
+      "<stdin>:72:68: error: Application type mismatch: The argument\n  row i hi\nhas type\n  \u2211 j \u2208 actions, t i j * f j \u2264 C + 1\nbut is expected to have type\n  \u2211 j \u2208 actions, t i j * f j \u2264 C\nin the application\n  mul_le_mul_of_nonneg_left (row i hi)\n"
+    ],
+    [
+      "clusterConsequences",
+      "f05dcb52cf2a39419b508e9a805b8bc6c72db5035e4aa241cebe8ac29088e187",
+      1,
+      "<stdin>:101:4: error: Tactic `apply` failed: could not unify the conclusion of `transfer r C x hr`\n  x \u2264 1 / r\nwith the goal\n  x < 1 / r\n\nNote: The full type of `transfer r C x hr` is\n  (\u2200 (n : \u2115), x ^ n * r ^ n \u2264 C) \u2192 x \u2264 1 / r\n\ncase refine_2\nr K C x : \u211d\nhr : 1 < r\nA : \u2115\nloop : Insertion r K A\ncorr : (n : \u2115) \u2192 Insertion r C n\neigen : \u2200 (n : \u2115), \u2016(corr n).f 1\u2016 = x ^ n\nhp : 0 < r\n\u22a2 x < 1 / r\n"
+    ],
+    [
+      "fusion",
+      "2eb27b48f57126ca598c1c5c14f9aca6e54de49dc79e2ca8d84ab32e5e0a2ebb",
+      1,
+      "<stdin>:120:2: error: Tactic `decide` proved that the proposition\n  fwd 1 0 = {(0, 1), (0, 0)} \u2227 bwd 1 0 = {(0, 0), (1, 1)} \u2227 bwd 0 1 = {(1, 0), (0, 2)} \u2227 fwd 0 1 = {(0, 0), (1, 1)}\nis false\n"
+    ],
+    [
+      "noSinglet",
+      "dfd41af647d2ae0673061fa4283e4428eb7de15e1a2db9f58a50ab7997d1571d",
+      1,
+      "<stdin>:125:25: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n<stdin>:125:25: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n"
+    ],
+    [
+      "triality",
+      "507be7903c36d7103215a28f8c1a075ed9e37e24bd607df2a1e6dc2b95be887e",
+      1,
+      "<stdin>:130:35: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n<stdin>:130:35: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 1\n  -1 \u2264 2*b - 3*c \u2264 1\n  a - c \u2264 0\n  0 \u2264 3*a - 2*b \u2264 2\nwhere\n a := \u2191(p + 2 * q + 2) / 3\n b := \u2191s\n c := \u2191(r + 2 * s) / 3\n<stdin>:130:35: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 2\n  0 \u2264 b - 3*c \u2264 2\n  a - c \u2264 0\n  -1 \u2264 3*a - b \u2264 1\nwhere\n a := \u2191(p + 2 * q + 2) / 3\n b := \u2191r\n c := \u2191(r + 2 * s) / 3\n<stdin>:130:35: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 1\n  b \u2265 2\n  0 \u2264 b + 2*c - 3*d \u2264 2\n  a - d \u2264 0\n  -1 \u2264 3*a - b - 2*c \u2264 1\nwhere\n a := \u2191(p + 2 * q + 2) / 3\n b := \u2191r\n c := \u2191s\n d := \u2191(r + 2 * s) / 3\n"
+    ],
+    [
+      "chargeLoss",
+      "8fa917fb2069deca478e3e327079000a57f015ceaf3b952c3f1b299c6f648286",
+      1,
+      "<stdin>:133:36: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e \u2265 0\n  c \u2265 0\n  b \u2265 0\n  b + c \u2265 3\n  0 \u2264 b + c + e \u2264 3\nwhere\n b := \u2191a\n c := \u2191h\n e := \u2191f\n"
+    ],
+    [
+      "queueBudget",
+      "3101fb2567cb7bcf0f2424b93a34de9e795f96b316e9126bf0c1f2abd988746f",
+      1,
+      "<stdin>:142:4: error: linarith failed to find a contradiction\ncase right\nu x : \u211d\nhx : x \u2264 2 * u\nhu' : u \u2264 26 / 1000\nH : Real.exp (3 * u) \u2264 Real.exp (78 / 1000)\na\u271d : 72 / 1000 \u2264 Real.exp (3 * u) - 1\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "repairSeries",
+      "0ac0e174464610b6f68d973c11ce9933eec7fb84ac1c2f0735da6a97ccb5785e",
+      1,
+      "<stdin>:149:2: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff\u2080 ?m.82).mpr`\n  ?m.69 \u2264 ?m.70 / (1 - S)\nwith the goal\n  R \u2264 B / (1 + S)\n\nNote: The full type of `(le_div_iff\u2080 ?m.82).mpr` is\n  ?m.69 * (1 - S) \u2264 ?m.70 \u2192 ?m.69 \u2264 ?m.70 / (1 - S)\n\nS J B N R : \u211d\nh : S < 1\nhR : R \u2264 B + S * R\nn : 0 \u2264 N\n\u22a2 R \u2264 B / (1 + S)\n"
+    ],
+    [
+      "overlap",
+      "7d0c39fb836470bcdf6b055479aeba021e979701bb345acc6adeb48c09ca9610",
+      1,
+      "<stdin>:157:31: error: linarith failed to find a contradiction\ncase hdb\ni j : \u2115\nhi : 1 \u2264 i\nhj : 1 \u2264 j\na : 1 \u2264 \u2191i\nb : 1 \u2264 \u2191j\na\u271d : 100 * (\u2191i + 2) < 400\n\u22a2 False\nfailed\n<stdin>:157:53: error: linarith failed to find a contradiction\ncase hdb\ni j : \u2115\nhi : 1 \u2264 i\nhj : 1 \u2264 j\na : 1 \u2264 \u2191i\nb : 1 \u2264 \u2191j\na\u271d : 100 * (\u2191j + 2) < 400\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "schur",
+      "316e163731996b6826c70072ce2da24e707def8e65380efde5d6a89b7ba58bea",
+      1,
+      "<stdin>:170:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a ^ 2\nin the target expression\n  q * \u2211 y, \u2211 x_1, A x_1 y * x y ^ 2 \u2264 q ^ 3 * \u2211 j, x j ^ 2\n\n\u03b9 : Type\ninst\u271d : Fintype \u03b9\nA : \u03b9 \u2192 \u03b9 \u2192 \u211d\nq : \u211d\nhq : 0 \u2264 q\npos : \u2200 (i j : \u03b9), 0 \u2264 A i j\nsym : \u2200 (i j : \u03b9), A i j = A j i\nrow : \u2200 (i : \u03b9), \u2211 j, A i j \u2264 q\nx : \u03b9 \u2192 \u211d\npt : \u2200 (i : \u03b9), (\u2211 j, A i j * x j) ^ 2 \u2264 q * \u2211 j, A i j * x j ^ 2\n\u22a2 q * \u2211 y, \u2211 x_1, A x_1 y * x y ^ 2 \u2264 q ^ 3 * \u2211 j, x j ^ 2\n<stdin>:192:21: error: Application type mismatch: The argument\n  schur A q hq pos sym row fun j => \u2016(D j) x\u2016\nhas type\n  \u2211 i, (\u2211 j, A i j * \u2016(D j) x\u2016) ^ 2 \u2264 q ^ 3 * \u2211 j, \u2016(D j) x\u2016 ^ 2\nbut is expected to have type\n  ?m.246 \u2264 q ^ 2 * \u2211 j, \u2016(D j) x\u2016 ^ 2\nin the application\n  le_trans ?m.248 (schur A q hq pos sym row fun j => \u2016(D j) x\u2016)\n"
+    ],
+    [
+      "martingale",
+      "cdbe333ba6302d72f192e27dd6ab87ca6404ff180ef3fdd75423ab30b4f12fff",
+      1,
+      "<stdin>:190:2: error: Tactic `apply` failed: could not unify the type of `le_of_sq_le_sq ?m.232 ?m.233`\n  ?m.230 \u2264 ?m.231\nwith the goal\n  \u2016K x\u2016 < q * \u2016x\u2016\n\n\u03b9 E : Type\ninst\u271d\u00b2 : Fintype \u03b9\ninst\u271d\u00b9 : NormedAddCommGroup E\ninst\u271d : NormedSpace \u211d E\nD : \u03b9 \u2192 E \u2192\u2097[\u211d] E\nK : E \u2192\u2097[\u211d] E\nA : \u03b9 \u2192 \u03b9 \u2192 \u211d\nq : \u211d\nhq : 0 \u2264 q\npos : \u2200 (i j : \u03b9), 0 \u2264 A i j\nsym : \u2200 (i j : \u03b9), A i j = A j i\nrow : \u2200 (i : \u03b9), \u2211 j, A i j \u2264 q\ndec : \u2200 (x : E), \u2211 j, (D j) x = x\north : \u2200 (x : E), \u2211 j, \u2016(D j) x\u2016 ^ 2 = \u2016x\u2016 ^ 2\nblocks : \u2200 (i j : \u03b9) (x : E), \u2016(D i) (K ((D j) x))\u2016 \u2264 A i j * \u2016(D j) x\u2016\nx : E\nH : \u2200 (i : \u03b9), \u2016(D i) (K x)\u2016 \u2264 \u2211 j, A i j * \u2016(D j) x\u2016\n\u22a2 \u2016K x\u2016 < q * \u2016x\u2016\n<stdin>:317:26: error: Application type mismatch: The argument\n  t\nhas type\n  Real.exp (-m) ^ k < q\nbut is expected to have type\n  Real.exp (-m) ^ k \u2264 q\nin the application\n  slabMass q m k hk t\n"
+    ],
+    [
+      "slabMass",
+      "efad8bdc6598253889ace61b006fa9064a3f39459ffbcbe94e67b69fcaa50d66",
+      1,
+      "<stdin>:201:2: error: Tactic `apply` failed: could not unify the conclusion of `(div_le_iff\u2080 ?m.86).mpr`\n  ?m.74 / (2 * \u2191k) \u2264 ?m.73\nwith the goal\n  -(\u21912 * Real.log q) / (1 * \u2191k) \u2264 m\n\nNote: The full type of `(div_le_iff\u2080 ?m.86).mpr` is\n  ?m.74 \u2264 ?m.73 * (2 * \u2191k) \u2192 ?m.74 / (2 * \u2191k) \u2264 ?m.73\n\nq m : \u211d\nk : \u2115\nhk : 0 < k\nh : Real.exp (-m) ^ k \u2264 q\np : 0 < Real.exp (-m) ^ k\nhh : \u2191k * -m \u2264 Real.log q\n\u22a2 -(\u21912 * Real.log q) / (1 * \u2191k) \u2264 m\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n<stdin>:209:71: error: unsolved goals\ncase e'_3\nb m : \u2115 \u2192 \u211d\ng q : \u211d\nhg : 0 < g\nhq : 0 < q\nhs : q < 1\nhb : Tendsto b atTop atTop\nH : \u2200\u1da0 (i : \u2115) in atTop, Real.exp (-m i) ^ \u2308b i\u2309\u208a \u2264 q\nc : \u211d := -g * Real.log (q ^ 2) / 8\ncp : 0 \u2264 c\nhe : Tendsto (fun i => c / (1 + (b i)\u207b\u00b9)) atTop (\ud835\udcdd c)\ni : \u2115\nhi : Real.exp (-m i) ^ \u2308b i\u2309\u208a \u2264 q\nbi : 0 < b i\nhk : 0 < \u2308b i\u2309\u208a\nhm : -Real.log (q ^ 2) / (1 * \u2191\u2308b i\u2309\u208a) \u2264 m i\nhc : \u2191\u2308b i\u2309\u208a \u2264 b i + 1\nhin : c / (1 + (b i)\u207b\u00b9) \u2264 c / (\u2191\u2308b i\u2309\u208a / b i)\n\u22a2 -(Real.log (q ^ 2) * 4) = -(Real.log (q ^ 2) * 8)\n<stdin>:317:2: error: Type mismatch\n  slabMass q m k hk t\nhas type\n  -Real.log (q ^ 2) / (1 * \u2191k) \u2264 m\nbut is expected to have type\n  -Real.log (q ^ 2) / (2 * \u2191k) \u2264 m\n"
+    ],
+    [
+      "physical",
+      "8311802910b64e958b00b51e1857de87ef0395f954948426e31a2efc71813040",
+      1,
+      "<stdin>:219:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u2191c\nin the target expression\n  \u2191(-g * Real.log (q ^ 2) / 7) \u2264 liminf (fun i => \u2191(m i / (4 / (b i * g)))) atTop\n\nb m : \u2115 \u2192 \u211d\ng q : \u211d\nhg : 0 < g\nhq : 0 < q\nhs : q < 1\nhb : Tendsto b atTop atTop\nH : \u2200\u1da0 (i : \u2115) in atTop, Real.exp (-m i) ^ \u2308b i\u2309\u208a \u2264 q\nc : \u211d := -g * Real.log (q ^ 2) / 8\ncp : 0 \u2264 c\nhe : Tendsto (fun i => c / (1 + (b i)\u207b\u00b9)) atTop (\ud835\udcdd c)\n\u22a2 \u2191(-g * Real.log (q ^ 2) / 7) \u2264 liminf (fun i => \u2191(m i / (4 / (b i * g)))) atTop\n"
+    ],
+    [
+      "repairIteration",
+      "47906c81c5feedf1b2d49c13259e71f8eed4a349ce429aea3a6fedffedc69b2a",
+      1,
+      "<stdin>:243:41: error: Application type mismatch: The argument\n  LT.lt.le pos\nhas type\n  0 \u2264 1 - S\nbut is expected to have type\n  0 \u2264 1 + S\nin the application\n  div_nonneg hp (LT.lt.le pos)\n<stdin>:248:4: error: linarith failed to find a contradiction\ncase succ\nB S : \u211d\nhp : 0 \u2264 B\nhs : 0 \u2264 S\nht : S < 1\nv : \u2115 \u2192 \u211d\nh0 : v 0 = 0\nh : \u2200 (i : \u2115), v (i + 1) \u2264 B + S * v i\npos : 0 < 1 - S\nn : \u2115\nih : v n \u2264 B / (1 + S)\naux : S * v n \u2264 S * (B / (1 + S))\ne : B + S * (B / (1 - S)) = B / (1 - S)\na\u271d : B / (1 + S) < B + S * v n\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "packetBudget",
+      "21f1c202702c182dac2201d1d7fa67b97dadaf03ef58c3ec2c91ffcad3f68228",
+      1,
+      "<stdin>:256:2: error: linarith failed to find a contradiction\nT J N : \u211d\nh : T \u2264 418217 / 1000000\nhn : 0 \u2264 N\nb : 581783 * J + 17614 * N \u2264 581783 * (3619 / 100000)\nx : 17614 / 1000000 / (1 - T) \u2264 17614 / 581783\na\u271d : 3619 / 100000 < J + N * (19000 / 1000000 / (1 - T))\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "closeTwo",
+      "8974cea88b01d23272866a581621b5fe8b6b3c5dde1284f47283516efefe4a75",
+      1,
+      "<stdin>:261:2: error: linarith failed to find a contradiction\na\u271d : 328 / 1000 \u2264 3169 / 10000 * (10002 / 10000) * Real.exp ((3619 / 100000 + 2911 / 100000) / 2 + 451 / 100000)\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "closeThree",
+      "8a303083dd4b6b15a6d4afa2adcd4f407194d634a794c8bd60e8036e51850ae9",
+      1,
+      "<stdin>:265:2: error: linarith failed to find a contradiction\na\u271d : 1053 / 1000 \u2264 10005 / 10000 * Real.exp (524 / 10000)\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "softCost",
+      "c367079b0740391ddf0b23aff4a8debc9d6f7fdfd350ba2534004b44222d7ff4",
+      1,
+      "<stdin>:269:2: error: linarith failed to find a contradiction\na\u271d : 449 / 100000 \u2264 1302 / 100000 * Real.exp (3619 / 100000) / 3\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "highRow",
+      "b6dc25419981b0751122c87ba49cd129257e178479dcfe24e7329fa194fbb955",
+      1,
+      "<stdin>:281:37: error: Application type mismatch: The argument\n  H i\nhas type\n  1 * tail i \u2264 A i + B i\nbut is expected to have type\n  2 * tail i \u2264 A i + B i\nin the application\n  mul_le_mul_of_nonneg_right (H i)\n"
+    ],
+    [
+      "finiteWave",
+      "59e1bf9fffce854582a342af97298c14814b2c247e50d5c72ac8237061ee6011",
+      1,
+      "<stdin>:293:12: error: Type mismatch\n  zero x\nhas type\n  cost 0 x \u2264 cap x\nbut is expected to have type\n  cost 0 x < cap x\n<stdin>:295:4: error: Type mismatch\n  LE.le.trans (recurrence n x) (le_trans ?m.72 (rows x))\nhas type\n  cost (n + 1) x \u2264 cap x\nbut is expected to have type\n  cost (n + 1) x < cap x\n"
+    ],
+    [
+      "repairCharge",
+      "da7c8023fb108abb1d6e995c8afeea33d9b1bf5686aa90bb9df12719aa36a873",
+      1,
+      "<stdin>:305:2: error: linarith failed to find a contradiction\nD : \u211d\nhd : D \u2264 3200 / 100000\nt : 3265 / 200000 + 1 \u2264 Real.exp (3265 / 200000)\ne : Real.exp (3619 / 100000 + 2911 / 100000) = Real.exp (3265 / 200000) ^ 4\na\u271d : 2911 / 100000 * Real.exp (3265 / 200000) ^ 4 < D\n\u22a2 False\nfailed\n"
+    ],
+    [
+      "schurMass",
+      "9064505752d98d4487e593db409fbf045c69ebe851d51ac1f8ba89de6da63305",
+      1,
+      "<stdin>:317:2: error: Type mismatch\n  slabMass q m k hk t\nhas type\n  -Real.log (q ^ 2) / (2 * \u2191k) \u2264 m\nbut is expected to have type\n  -Real.log (q ^ 2) / (1 * \u2191k) \u2264 m\n"
+    ]
+  ],
+  "axioms": [
+    "'YM.areaOrDistance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.expUpper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.pathContraction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.pinchedRow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.clusterConsequences' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.noSinglet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.triality' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.chargeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.queueBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.repairSeries' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.schur' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.martingale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.slabMass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.repairIteration' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.packetBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.closeTwo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.closeThree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.softCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.highRow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.finiteWave' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.repairCharge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'YM.schurMass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -1,0 +1,42 @@
+\subsection{Deletion with a background of visits}
+\begin{definition}[Background partition sum]\label{background}
+For any subfamily $\mathcal A$ of the cutoff gas, any multipliers $|\eta_g|\le1$ and nonnegative integer backgrounds $k_v$, put
+\begin{equation}\label{gas}
+ Z_{\mathcal A}(k)=
+ \sum_{\substack{\mathcal F\subset\mathcal A\\D_g\ {\rm disjoint}}}
+ \prod_{g\in\mathcal F}(\eta_g w_g)
+ \prod_v\frac{\theta_{k_v+N_v}}{\theta_{k_v}\prod_{g\in\mathcal F}\theta_{k_v(g)}},
+ \qquad N_v=\sum_{g\in\mathcal F}k_v(g).
+\end{equation}
+An available label is one on which occupancy is allowed. Deleting a label removes all species using it. A site is restricted if at least two of its four incident labels are unavailable.
+\end{definition}
+
+\begin{proposition}[Soft interaction]\label{softprop}
+Every sum \eqref{gas} is nonzero. Deletion of a label costs a ratio at most $e^p$ in modulus. Increasing one background at a restricted site by one costs at most $e^a$. Moreover forbidding all visits to any site costs at most $e^p$.
+\end{proposition}
+\begin{proof}
+We induct on the number of available labels, uniformly in the data of Definition~\ref{background}. With none the sum is one. Extracting $g$ from a term leaves its weight multiplied by
+\[
+ \prod_v\frac{\theta_{k_v+k_v(g)}}{\theta_{k_v}\theta_{k_v(g)}}\le1
+\]
+apart from $\eta_g$, because successive $\theta$ ratios decrease. The residual sum excludes $D_g$ and uses the incremented backgrounds.
+
+First delete $d$. Divide the difference by the nonzero sum with $d$ deleted and expand by the unique occupant $g$ of $d$. Within the smaller gas remove the other $|D_g|-1$ labels, then increment its backgrounds. At every used site two distinct paired edges now have forbidden labels. Thus the induction hypothesis applies to each of the $L_g$ increments. The relative difference is at most
+\[
+ \sum_{g:d\in D_g}|w_g|e^{p(|D_g|-1)+aL_g}\le p e^{-p}.
+\]
+The scalar estimate of Lemma~\ref{delete} gives nonvanishing and deletion for the current number of labels.
+
+Next fix $v$ and multiply $\eta_g$ by $x^{k_v(g)}$, $0\le x\le1$, writing $Z(x)$ for the sum. Differentiating marks one polymer and one of its visits. Extract that polymer as above. The remaining explicit power $x^{k_v(g)-1}$ is at most one. For the residual sum use deletion of all its labels, now proved at the current size, and increments only in the smaller gas. We obtain
+\begin{equation}
+ |Z'(x)|\le B |Z(x)|,\qquad B=\sum_g k_v(g)\mu_g\le p .
+\end{equation}
+Nonvanishing for these multipliers permits integration of the logarithmic modulus to give $|Z(x)|\le e^{B(1-x)}|Z(1)|$. At zero this proves the site deletion assertion.
+
+For $k_v=k$, one increment multiplies a term of degree $N$ in $x$ by $(k+2)/(k+2+N)$. Its change, summed over terms, is exactly $-\int_0^1 x^{k+2}Z'(x)\dd x$, since the integral on $x^N$ is $N/(k+2+N)$. At a restricted site the modulus of the relative change is at most
+\begin{equation}\label{softbudget}
+ v_* e^p/3<0.00451=a.
+\end{equation}
+The ratio is therefore at most $1+a\le e^a$. This closes the induction. In particular removing all labels gives a lower bound $e^{-p\#D}$ for the vacuum modulus, independent of the spin cutoff, where $\#D$ counts all labels of the box.
+\end{proof}
+

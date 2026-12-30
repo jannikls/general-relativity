@@ -1,0 +1,1600 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={A uniform gauge-singlet mass gap for any finite number of bosonic SU(2) Yang--Mills matrices}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ii}{\mathrm i}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+% Give the composite mapsto glyph a single Unicode value in PDF text extraction.
+\newcommand{\mapglyph}[1]{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}#1\pdfliteral direct {EMC}}}
+\newcommand{\maps}{\mapglyph{\mapsto}}
+\newcommand{\longmaps}{\mapglyph{\longmapsto}}
+\begin{document}
+\title{A uniform gauge-singlet mass gap for any finite number of\texorpdfstring{\\}{ }bosonic \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Yang--Mills matrices}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+We prove $E_1-E_0\ge 1.100\,F$, $F=((N-1)g^2)^{1/3}$, for every
+finite number $N\ge2$ of bosonic $\mathrm{SU}(2)$ matrices and every
+$g>0$. We impose the colour singlet constraint and retain every
+flavour representation. Averaging individual oscillator tests over
+colour turns a short list of invariant quartics into orthogonality
+conditions in several product spaces. A projected residual estimate
+then restores all but one of the removed dimensions. We use the
+known dimension shift for the odd sector. Integer and interval
+calculations suffice through $N=60$. For $N\ge61$ a quadratic polynomial
+of the centred Hamiltonian gives the same uniform bound using only
+six moments. A separate two-matrix calculation gives
+$1.2441455<(E_1-E_0)/F<1.2441503$. The large-count singlet limit
+reported by Shmalo is $2$. Neither that limit nor external spectral
+enclosures enter the proof. The result concerns matrix quantum mechanics.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape The singlet gap in bosonic Yang--Mills matrix mechanics}{\small\itshape The singlet gap in bosonic Yang--Mills matrix mechanics}
+
+\section{A gap at every matrix count}\label{intro}
+When all the colour vectors are parallel the potential vanishes, arbitrarily
+far from the origin. Transverse zero-point energies confine the wavefunction
+in these valleys. To estimate an excitation energy one must resolve a
+second difficulty. In natural units the two energies to be separated
+grow linearly with the number of matrices, while their difference stays
+of order one. A comparison which loses even a small fixed fraction
+of the leading energy cannot resolve that difference at large count.
+
+Let $A=(A_1,\ldots,A_N)\in\R^{3\times N}$ and take the Friedrichs realization on
+$L^2(\R^{3\times N},\dd A)$ of
+\begin{equation}\label{ham}
+ H_N(g)=-\tfrac12\Delta_A+\tfrac{g^2}{2}U(A),\qquad
+ U(A)=\sum_{a<b}|A_a\times A_b|^2,\qquad
+ d=N-1,\qquad F=(dg^2)^{1/3}.
+\end{equation}
+The adjoint action of $\mathrm{SU}(2)$ is simultaneous $\mathrm{SO}(3)$
+rotation of the columns. We restrict to its fixed space. The right
+action of $\mathrm O(N)$ mixes the columns and will be called flavour.
+We keep all its types. In particular $N$ counts matrices and the colour
+group is fixed. Write $\Delta_N=(E_1-E_0)/F$ in statements about the gap.
+
+\begin{theorem}[Uniform gap]\label{main}
+For every finite integer $N\ge2$ and real $g>0$ the two lowest singlet
+eigenvalues, counted with multiplicity, satisfy
+\begin{equation}\label{bands}
+ \frac{E_1-E_0}{F}\ge\kappa_N\ge\frac{11}{10},\qquad
+ \kappa_N=
+ \begin{cases}
+  1.139 &N=2,\\
+  1.100 &3\le N\le28,\\
+  1.112 &29\le N\le39,\\
+  1.121 &40\le N\le60,\\
+  11/10 &N\ge61.
+ \end{cases}
+\end{equation}
+The ground state is simple. No simplicity hypothesis is imposed on the excitation.
+\end{theorem}
+\begin{theorem}[Two matrices]\label{diskthm}
+For $N=2$ and every $g>0$ one has $1.2441455<\Delta_2<1.2441503$.
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/floor.pdf}
+\caption{\label{floorfig}Lower bounds in units of $F$. Each finite mark in the upper
+panel denotes one matrix count. The arrow covers every remaining finite count.
+The comparison at two matrices uses an enlarged scale for the two enclosures.
+The limit in Ref.~\cite{shmalo} and the sector equality in Ref.~\cite{brezov}
+answer different questions from the lower bound in Eq.~\eqref{bands}.
+The other comparisons are to Refs.~\cite{rivero,hex2}.}
+\end{figure}
+
+These are computer-assisted results in finite-dimensional bosonic
+quantum mechanics. They imply no continuum four-dimensional Yang--Mills
+mass gap and make no claim on the Clay problem. Table~\ref{parameters}
+specifies the choices giving the plateaux in Fig.~\ref{floorfig}.
+The common minimum first occurs at three matrices. The two-matrix
+value is a plausible candidate for the minimum of the actual normalized
+gaps. We prove neither monotonicity nor optimality.
+
+\subsection{Which constants can be compared?}
+A positive uniform constant already follows from positivity at fixed
+count and the singlet limit $2$ reported by Shmalo~\cite[Thm.~1.6(c)]{shmalo}.
+His matrix count is $D=N$ in our notation. The trace-orthonormal
+basis $\sigma_i/\sqrt2$ gives squared bracket norm twice the squared
+cross product, hence $\lambda=2g_{\rm there}^2=g^2$ and the scale
+ratio is $(N/d)^{1/3}$. Parts (a) and (b) concern the unrestricted
+gap. The singlet limit gives a lower bound beyond some count and
+leaves finitely many strictly positive gaps to check. The quantitative problem
+is to control that finite minimum and locate a count where an explicit
+estimate takes over. Equation~\eqref{bands} retains $55\%$ of the
+reported limiting coefficient uniformly.
+
+L\"uscher's confinement proof~\cite[App.~D, pp.~257--259]{luscher}
+isolates the quadratic form in one variable in (D.3)--(D.5), takes its
+oscillator ground energy in (D.6), estimates the frequency sum by the
+trace and averages over the choice of variable in (D.9)--(D.10).
+An ordered-pair potential with coefficient $1/4$ gives $U/2$ here.
+The conversion to torus energies is a separate issue~\cite{munster}.
+Simon~\cite[Secs.~2 and 7]{simon} gives a zero-point argument for a valley
+and a polynomial criterion for Lie-algebra tuples. His Laplacian uses
+the negative Killing metric and unit coefficient. Savvidy~\cite{savvidy,sav85}
+discusses confinement and homogeneous gauge mechanics.
+The inertia bounds of Garc\'ia del Moral et al.~\cite[Secs.~5 and 6]{garcia}
+control ordered levels. Subtracting two lower bounds does not bound
+a level spacing from below.
+
+The comparison by rows, the transposed sum of minors, the rank estimate
+and the improved ground trial have direct precedents in
+arivero~\cite[Thm.~6a and preceding derivation]{rivero}. At unit mass
+and Planck constant its energy unit is $g^{2/3}$.
+Table~\ref{compare} compares the ten counts in that result. A separate
+three-matrix estimate~\cite{station} gives an unscaled lower bound
+above $.2653$ at unit coupling. Variational calculations at two
+matrices include Trzetrzelewski~\cite{trzet}, whose operator is twice
+ours at $g=1$.
+
+\begin{table}[tb]
+\centering\small
+\caption{Comparison at $g=1$. The upper checks in Sec.~\ref{upper} are strict.
+The fourth column rounds the lower bound down in unscaled units.
+The last column reports the earlier unscaled estimates of
+\cite{rivero}, with $+$ for positivity.}\label{compare}
+\setlength{\tabcolsep}{6pt}\begin{tabular}{rrrrr}
+\toprule
+$N$&$\kappa_N$&Upper in units of $F$&Unscaled lower&arivero\\
+\midrule
+2&1.139&1.2444&1.1390&.39\\
+3&1.100&1.5069&1.3859&.23\\
+4&1.100&1.6361&1.5864&.18\\
+5&1.100&1.7118&1.7461&$+$\\
+6&1.100&1.7619&1.8809&$+$\\
+7&1.100&1.7974&1.9988&$+$\\
+8&1.100&1.8259&2.1042&$+$\\
+9&1.100&1.8460&2.2000&.013\\
+10&1.100&1.8620&2.2880&.031\\
+11&1.100&---&2.3698&.003\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+For the same singlet spaces Whetstone Math reports at $g=1$ a doublet
+of flavour weights $\pm2$ at two matrices and a tensor quintet at
+three~\cite[Thm.~4.1 in each]{hex2,hex3}. The respective intervals
+for the unscaled gaps are
+\[
+ [1.2441493304,1.2441493469],\qquad [1.89777602,1.89777950].
+\]
+The second, divided by $2^{1/3}$, lies in $(1.50626582,1.50626859)$.
+These are external Hexagon results. Theorem~\ref{diskthm} recovers
+the rounded value $1.24415$ by another calculation with a wider
+interval. We use neither their eigenvalue ordering nor their certificates.
+Our contribution is an explicit simultaneous estimate over the whole
+finite range. We make no exhaustive priority claim.
+
+\subsection{Structure of the argument}
+Set $B_0=9N/8$. The unit-width Gaussian has precisely this expectation
+in units of $F$. The goal is to place the ground below $B_0$ and to
+force every two-plane to contain a state above $B_0$ by a specified
+amount. We separate two reflection sectors. Section~\ref{oddsec}
+uses the known shift of the odd bottom to a ground energy at two
+more matrices. The shift keeps $g$ fixed even though $F$ changes.
+
+For the even sector, let $\Pi$ project onto a finite list of low
+Gaussian polynomials. First bound the form on $\ker\Pi$ by
+$L+\delta$ with $\delta>0$. For example, at $N=3$ removal through
+degree two at width $.76$ gives a comparison only $.637$ above $B_0$
+to three decimals. Removal through degree four at width $.70$ raises
+it above $1.061$. The key is to average each product test over colour
+before taking its overlap with a singlet. Averaging a confinement
+inequality, as in Ref.~\cite{hex3}, serves a different purpose.
+Here many tests in orthogonal blocks can be excluded by one common
+list of singlet constraints. No overlaps with unknown eigenfunctions
+are required.
+
+Next we construct a space of dimension $\operatorname{rank}\Pi-1$
+on which a projected residual is strictly small. Adding it to
+$\ker\Pi$ leaves codimension one and costs at most $\delta$ in the
+lower bound. Section~\ref{tailsec} carries this out with just two
+polynomial tests for all $N\ge61$. Section~\ref{finitesec} gives
+integer witnesses and radial brackets for the other counts.
+Section~\ref{disksec} treats the two-matrix refinement.
+Appendix~\ref{formal} separates the formal implications from their
+analytic and numerical inputs.
+\section{Confinement and the separated operator}\label{conf}
+Write $H=H_N(g)$ and set $y=\sqrt F A$. The unitary map is $\psi\maps
+F^{-3N/4}\psi(y/\sqrt F)$, under which $H/F$ becomes
+\[
+ \HH=-\Delta_y/2+U(y)/(2d).
+\]
+Its form domain is $H^1\cap L^2(U\dd y)$. Large-ball cutoffs followed
+by local convolution prove density of $C_c^\infty$, since $U$ is locally
+bounded. The singlet projection contracts the form norm by averaging
+rotations, and preserves this core. We use real spaces throughout.
+Complexification preserves all eigenvalue counts because the forms
+and projections are real.
+
+\paragraph{Operator domains.}
+On $C_c^\infty$ the nonnegative Schr\"odinger operator is essentially
+self-adjoint. Indeed a vector $f\in L^2$ orthogonal to the range of
+$\HH+1$ solves $(\HH+1)f=0$ distributionally and belongs to
+$H^2_{\rm loc}$ by interior elliptic regularity. Testing with
+$\chi_R^2 f$ for a real cutoff on a ball of radius $2R$, equal to one
+up to radius $R$ with gradient bounded by $C/R$, gives
+\[
+  \tfrac12\norm{\nabla(\chi_R f)}^2+
+  \int(1+U/(2d))|\chi_R f|^2
+       =\tfrac12\norm{f\nabla\chi_R}^2\longrightarrow0 .
+\]
+Thus $f=0$. The closure plus one has closed range by the lower
+bound, hence is onto and the closure is self-adjoint. Its domain
+is precisely the maximal distributional domain
+$\{f\in L^2:\HH f\in L^2\}$ by the adjoint characterization.
+It is the Friedrichs operator. Haar projections commute on the core
+and hence in graph norm. They preserve smoothness and compact support,
+so projected cores are operator cores for each reduced part, including
+the singlets and their two reflection sectors. Polynomials
+times Gaussians used below belong to the operator domain.
+
+\subsection{An oscillator estimate along each row}
+The equality of the column and row sums is particularly useful here.
+The number of neighbours of a column grows with $N$, whereas a row
+always interacts with only two other rows.
+Let $X_i$ be the three rows, $\rho_i=|X_i|$. Counting squared minors
+in either order gives
+\[
+ U=\sum_{i<j}(\rho_i^2\rho_j^2-(X_i\cdot X_j)^2)
+  =\tfrac12\sum_i X_i^\T Q_i X_i,\qquad
+ Q_i=\sum_{j\ne i}(\rho_j^2 I-X_j X_j^\T).
+\]
+Reserve a fraction $\theta\in(0,1)$ of the kinetic energy. Freeze the
+other two rows. For an eigenvalue $\mu\ge0$ of $Q_i$ the remaining
+one-dimensional form is bounded below by
+$\sqrt{(1-\theta)\mu/(8d)}$. Indeed expand the squared norm of
+$\sqrt{(1-\theta)/2}\,\partial_s f+\sqrt{\mu/(4d)}\,sf$ and integrate
+by parts. This includes zero modes and involves no differentiation
+of the diagonalizer. For $T=\rho_j^2+\rho_k^2$ the two dyads have
+sum of rank at most two and trace $T$. After padding with zeros, the
+spectrum of $Q_i$ consists of $N-2$ entries $T$ and two nonnegative
+numbers summing to $T$. Therefore
+\[
+ \tr\sqrt{Q_i}\ge d\sqrt T\ge d(\rho_j+\rho_k)/\sqrt2.
+\]
+Each radius occurs twice. The row operator is
+$-\theta\Delta/2+\sqrt{d(1-\theta)}\,\rho/2$.
+Its overall scale cubed is $d\theta(1-\theta)/8$, maximal at $1/2$.
+At $N=2$ split by the two columns instead. Each frozen quadratic form
+has two transverse eigenvalues equal to the squared length of the
+other column. At half splitting the result in both cases is
+\begin{equation}\label{K}
+ \HH\ge K=\sum_{i=1}^{k}(-\Delta_i/4+c|X_i|),\qquad
+ (k,m,c)=
+ \begin{cases}
+ (2,3,1/2)&N=2,\\
+ (3,N,\sqrt{d/8})&N\ge3 .
+ \end{cases}
+\end{equation}
+Here $X_i$ denotes the corresponding block of dimension $m$.
+By completion the form domain of $\HH$ embeds continuously into
+$\Q(K)$, also on singlets. Bounded $K$ form balls have uniformly small
+exterior mass by the linear potential and are locally compact by
+Rellich's theorem. Hence the resolvent of $\HH$ is compact.
+The Brownian bridge formula for the locally bounded nonnegative
+potential gives a strictly positive heat kernel. Positivity improvement
+gives a simple positive ground state invariant under both groups.
+Indeed each symmetry carries the normalized positive ground to itself.
+Thus the ground of the full operator lies in the even singlet sector.
+
+\subsection{Symmetries and radial cores}
+For $k=3$, rotations through $\pi$ about each axis flip pairs of rows.
+Thus a singlet has only the all-even and all-odd row parities.
+These two parts are the colour reflection sectors, by decomposing
+under $y\maps-y$. They reduce $\HH$ on singlets. The even part
+is invariant under all row permutations, since adjoining individual
+sign flips to rotations generates $\mathrm O(3)$. We may enlarge
+the comparison space to these discrete symmetries. For every singlet
+trial plane the maximum original quotient dominates the maximum
+comparison quotient on that plane, and enlarging the collection of
+planes decreases the infimum. This argument never requires the row
+operator to preserve singlets. At $N=2$ the column operator commutes
+with simultaneous rotations. In a product of spherical harmonics
+the invariant subspace is one-dimensional for equal degrees and zero
+otherwise, by irreducibility and orthogonality on the sphere. All
+singlets at two columns are even under simultaneous inversion because
+each pair spans at most a plane and can be inverted by a rotation.
+Argue first on the smooth averaged core and then pass by density.
+
+For $-\Delta+r$ in dimension $m$, removal of the radial measure at
+angular degree $\ell$ gives the half-line expression
+\[
+ h_M=-\partial_r^2+\frac{(M-1)(M-3)}{4r^2}+r,\qquad M=m+2\ell .
+\]
+Indeed the angular term is $\ell(\ell+m-2)/r^2$. A smooth cutoff
+vanishing on the $\epsilon$-ball and equal to one beyond $2\epsilon$
+costs $O(\epsilon^{m-2})$ in squared gradient for a fixed smooth
+compact test, and vanishing mass and potential errors. The angular
+projection is contractive in the radial-potential form by orthogonal
+decomposition. Project the punctured core and multiply by $r^{(m-1)/2}$.
+This gives a core of compactly supported smooth half-line tests, and
+every such test lifts away from zero. Thus we take the Friedrichs
+realization, with Dirichlet trace for $M=3$. The ordered levels
+$e_{M,j}$, $j=0,1,\dots$, increase weakly with $M$ by the common core.
+The radial spectrum is simple by the unique left boundary
+solution and the Wronskian identity. The block eigenvectors give a complete product basis. Put
+$e(h,j)=(c^2/4)^{1/3}e_{m+h,j}$ and abbreviate
+\[
+ (G,R,T,O,A,P,B)=(e(0,0),e(0,1),e(0,2),e(2,0),e(4,0),e(4,1),e(8,0)).
+\]
+\section{Colour-odd energy at fixed physical coupling}\label{oddsec}
+The determinant embedding appears in Shmalo \cite[Thm.~7.8]{shmalo},
+with antecedent \cite{gu}. Brezov \cite[Thm.~6.7]{brezov}
+identifies the bottom of the \emph{entire} odd sector, including the
+whole-space case, and its multiplicity $\binom N3$. His conditional
+sphere estimate is also used below. The embedding alone gives the
+upper direction, whereas the lower direction must hold for all flavours. For trace-orthonormal SU(2)
+his operator is $-\Delta+2U=2H(\sqrt2)$. Here is a proof of the energy
+identity in our convention. It uses a positive comparison function on
+the full-rank set and avoids any choice of boundary conditions there.
+
+\begin{lemma}\label{odd}
+For $N\ge3$, $E_{\rm odd}(N,g)=E_0(N+2,g)$.
+\end{lemma}
+\begin{proof}
+Use physical coordinates $X$ and write $G=XX^\T$, $D_*=\sqrt{\det G}$.
+At full rank a smooth right-invariant function is a smooth Gram
+profile by the section $G\maps(G^{1/2},0)$. For such a profile $f$
+with symmetric matrix derivative $f'$, $\nabla f=2f'X$,
+$\Delta_X f=2N\tr f'+\mathcal L f$, where the second-order part
+$\mathcal L$ is count-independent by contraction of gradients of
+Gram entries. Every maximal minor $\Phi$ is harmonic and
+$\sum_a X_{ja}\partial_{ia}\Phi=\delta_{ij}\Phi$ by row replacement.
+Consequently
+\[
+ H_N(\Phi f)=\Phi H_{N+2}f .
+\]
+Indeed the cross term in the Laplacian supplies $4\Phi\tr f'$ and
+$U$ is the same function of $G$. On a Gram fibre the mean of
+$\Phi^2$ is $\det G/\binom N3$ by column permutations and
+Cauchy--Binet. The pushforward of Lebesgue measure is proportional to
+$(\det G)^{(N-4)/2}\dd G$. Indeed successive row orthogonalization gives
+lower triangular coordinates $L$ with positive diagonal and density
+proportional to $\prod_i L_{ii}^{N-i}$, and $G=LL^\T$ has Jacobian
+$8\prod_i L_{ii}^{4-i}$. Thus the norm squared and energy of $\Phi f$
+are the same positive constant times their shifted counterparts
+for smooth invariant profiles compactly supported inside the cone,
+by the operator identity. We take profiles also invariant under
+orthogonal conjugation of the Gram matrix so that the products are odd singlets.
+
+Such tests approximate the shifted ground in form norm. After smooth
+compact approximation and averaging, cut off where the smallest singular
+value is below $\epsilon$, with gradient $O(1/\epsilon)$ and transition
+ending at $2\epsilon$. On a bounded set in $3\times m$ space the tube has
+volume $O(\epsilon^{m-2})$. To see this, cover $S^2$ by $O(\epsilon^{-2})$ net points.
+If $|X^\T u|\le2\epsilon$ for a unit vector, at one net point this is
+$O(\epsilon)$, imposing $m$ independent linear restrictions. At
+$m=N+2$ the gradient cost is $O(\epsilon^{N-2})$. The smallest singular
+value is Lipschitz, so mollification and averaging, staying off rank loss,
+finish the approximation. This proves the upper inequality.
+
+For the converse, odd smooth tests vanish at deficient rank because
+a reflection fixes such a matrix. Their size in the tube is
+$O(\epsilon)$ by Lipschitz continuity (subtract the component along
+a minimizing left vector). The same cutoff now costs
+$O(\epsilon^{N-2})$ even at $N=3$. It suffices to work on this core.
+Let $f_0(G)>0$ be the shifted ground profile, smooth by elliptic
+regularity and invariant by simplicity. Set $h=D_* f_0$. Directly,
+\[
+ \nabla\log D_*=G^{-1}X,\qquad
+ \Delta D_*/D_*=(N-3)\tr G^{-1}.
+\]
+For the latter rotate to $X=(\operatorname{diag}(r_i),0)$.
+In the first three columns $D_*$ is locally a signed determinant,
+and varying one extra entry in row $i$ by $t$ multiplies it by
+$\sqrt{1+t^2/r_i^2}$. The cross term with $f_0$ is again the one
+for a shift by two. With $\lambda=E_0(N+2,g)$ this gives
+\[
+ H_Nh=(\lambda-\tfrac12(N-3)\tr G^{-1})h .
+\]
+For a compact odd test $\psi=h\chi$ off rank loss, integration by
+parts therefore yields
+\[
+ 2\ip\psi{(H_N-\lambda)\psi}=
+ \int h^2\bigl(|\nabla\chi|^2-(N-3)\tr G^{-1}|\chi|^2\bigr)\dd X.
+\]
+At fixed $G$ use a constant colour rotation diagonalizing it.
+Conditional measure gives uniform orthonormal directions $o_i$
+of the rows $r_i o_i$ by right invariance. Given the other two,
+$o_i$ ranges uniformly over $S^{N-3}$ in their orthogonal complement.
+The function $\chi$ is odd in $o_i$. The spherical Poincar\'e
+inequality charges at least $N-3$ times its squared norm when
+$N>3$. Each such tangent derivative costs $r_i^{-2}$ in the
+Cartesian gradient square, and the three tangent spaces are mutually
+orthogonal as variations of distinct rows. Sum and integrate with
+the constant fibre weight $h^2$. At $N=3$ the subtraction is zero.
+This proves the lower inequality without differentiating singular
+frames or omitting coincident singular values.
+\end{proof}
+For later use the separated ground bound at $N+2$ gives, in the
+original units,
+\begin{equation}\label{shifted}
+ E_{\rm odd}/F\ge 3O\left(\frac{N+1}{N-1}\right)^{2/3}.
+\end{equation}
+One cube root comes from the block scale and one from $F$. Equivalently
+the coefficient on $e_{N+2,0}$ is $3[(N+1)^2/(32(N-1))]^{1/3}$.
+This factor is crucial in the finite calculation.
+
+
+\section{Product traces and recovery of the low oscillator space}\label{even}
+For the basic comparison on the even singlets (all singlets at $N=2$), fix $w>0$ and let
+$\Pi$ be orthogonal projection onto the span of $1$, $S$ and the
+components of $T_1$, all multiplied by $e^{-S/2}$, where
+\[
+ Y=\sqrt w\,y,\quad S=\tr(Y^\T Y),\quad M=Y^\T Y,\qquad
+ T_j=M^j-I_N\tr(M^j)/N .
+\]
+Write $Q=\ker\Pi$ within this sector. The dimension removed in this basic case is
+$2+b_N$ where $b_N=N(N+1)/2-1$. Indeed the quadratic forms
+$\tr(CM)$ for real symmetric $C$ are independent by testing rank one.
+Put $\mu_h=(c/\sqrt w)\Gamma((m+h+1)/2)/\Gamma((m+h)/2)$ and define
+\[
+ A_0=\tfrac{mw}8+\mu_0,\quad
+ A_r=\tfrac{(m+4)w}8+(1+\tfrac3{2m})\mu_0,\quad
+ A_h^{\rm ang}=\tfrac{(m+h)w}8+\mu_h .
+\]
+These are the block expectations of $K_i$ on the Gaussian, its first
+radial oscillator excitation, and its degree $h/2$ solid harmonic
+multiples. For a solid harmonic of degree $\ell$, $w|X_i|^2$ has
+gamma shape $m/2+\ell$ and rate one in the squared state. The first
+radial polynomial is $w|X_i|^2-m/2$, of mean square $m/2$.
+Integrating the half power with this weight gives the factor
+$1+3/(2m)$. Kinetic expectations follow by oscillator equipartition,
+or differentiation under dilation. Set
+\[
+ D_0=G-A_0,\quad D_r=R-A_r,\quad D_h^{\rm ang}=e(h,0)-A_h^{\rm ang}.
+\]
+
+\begin{lemma}\label{trace}
+On $Q$ the form of $\HH$ has lower bound $\min(L_r,L_a,L_b)$, with
+\begin{align*}
+ L_r&=\min((k-1)G+T,(k-2)G+2R)+(2k-1)D_0+D_r,\\
+ (L_a,L_b)&=
+ \begin{cases}
+ (O+e(2,1)+2D_2^{\rm ang},\,2A)& k=2,\\
+ (\min(2G+P,G+A+R)+2D_0+D_4^{\rm ang},\,\min(2G+B,G+2A))& k=3 .
+ \end{cases}
+\end{align*}
+\end{lemma}
+\begin{proof}
+If orthonormal tests $p_1,\ldots,p_s$ are excluded, add an arbitrary
+unit vector orthogonal to them. Its energy is at least the sum of
+the first $s+1$ ordered levels minus the test energies. This follows
+by expanding the trace in an eigenbasis, where all weights lie in
+$[0,1]$ and sum to $s+1$.
+Moving weight to the lowest available energy can only decrease this sum.
+The comparison is applied to an actual singlet first. The angular
+and permutation projections for $K$ commute with its spectral projections,
+so the resulting block contributions sum in form norm. The individual
+projections need not remain singlets.
+
+In the permutation-symmetric purely radial space the first two
+levels are $kG,(k-1)G+R$, each simple. A further product needs
+a second node or two excited blocks. The two excluded tests have
+energies $kA_0,(k-1)A_0+A_r$. The second is a normalized sum of
+one-block radial excitations. Cross terms vanish as every summand
+of $K$ acts in only one block. This proves $L_r$. For two columns
+there is also an antisymmetric radial space. It excludes the difference
+of the two radial excitations by the traceless diagonal component of
+$T_1$. Its first level is $G+R$, the next at least
+$\min(G+T,2R)$. The same lower estimate follows since $D_0\le0$.
+
+For three rows the next angular possibility is one degree-two row.
+For each fixed harmonic the excluded test on a specified row is its
+solid harmonic times the product Gaussian. Indeed the three overlaps
+are equal by permutation symmetry and their sum vanishes by
+orthogonality to $T_1$. The first two comparison levels in this
+block are $2G+A$ and $\min(2G+P,G+A+R)$. Subtract the test energy
+$2A_0+A_4^{\rm ang}$. Every remaining angular pattern requires a
+degree at least four or two degrees at least two. For two columns
+the equal-degree-one block excludes the dot product times the Gaussian,
+of energy $2A_2^{\rm ang}$. Its next level is $O+e(2,1)$. Equal
+degrees at least two cost at least $2A$. All estimates apply to the
+orthogonal blocks of the comparator, so summation proves the claim.
+\end{proof}
+
+\subsection{Quartics and the effect of colour averaging}
+Take the following expanded projection at $2\le N\le21$, with $Q$
+again its kernel. The scalar list is $1,S,S^2,\tr M^2$. The
+rank-two list is $T_1,ST_1,T_2$ with the last omitted at $N=2$
+where $T_2=ST_1$. For $2\le N\le6$ include also the harmonic part in
+the auxiliary flavour variable $\xi\in\R^N$ of $(\xi^\T M\xi)^2$.
+A tensor list means all its components in an orthogonal basis of
+harmonics of the indicated degree. The common Gaussian is unchanged.
+
+Here and below the degree-$l$ harmonics are irreducible and pairwise
+inequivalent for the full $\mathrm O(N)$, with scalar commutant.
+Indeed an intertwining kernel on the product of two unit spheres
+depends only on the dot product. The zonal polynomial eigenfunction
+at one pole is unique up to scale (substitute a polynomial into
+$(1-t^2)p''-(N-1)tp'=-l(l+N-2)p$ and compare coefficients).
+The other variable has the same degree. The identity kernel of
+orthogonal projection on harmonics realizes the nonzero case.
+This proof includes $\mathrm O(2)$, where reflections are essential
+to the scalar commutant assertion. The low Gram matrices checked
+below are positive definite per type, hence all the specified copies
+are independent. At two and three matrices these lists exhaust
+all polynomials of degree at most two in the entries of $M$.
+Indeed with $a=N(N+1)/2$ this dimension is $1+a+a(a+1)/2$, since
+the Gram values include an open set. The harmonic dimensions in
+degrees two and four are $2,2$ and $5,9$ respectively, giving totals
+$4+2\cdot2+2=10$ and $4+3\cdot5+9=28$.
+
+\paragraph{Additional exclusions.}
+For a singlet $u$ its overlap with any test equals that with the
+colour average of the test. This fact applies even if the test is
+supported on a single angular pattern. For three rows, let $X$ now
+be any one row of $Y$, written as a column, and put $t=|X|^2$.
+Averaging over the direction of that row in colour space gives
+\[
+ \langle XX^\T\rangle=M/3,\quad
+ \langle tXX^\T\rangle=(SM+2M^2)/15,\quad
+ \langle(\xi^\T X)^4\rangle=(\xi^\T M\xi)^2/5 .
+\]
+These are the second and fourth moments of a uniform unit vector
+in $\R^3$, with fourth moment tensor the three pairings divided by 15.
+For a second distinct row $Z$, condition on the first colour direction
+$a$. The second has conditional covariance $(I-aa^\T)/2$. Applying
+the preceding second and fourth moments gives
+\begin{equation}\label{mixed}
+ \langle X_iX_j Z_kZ_l\rangle
+   =\frac{4M_{ij}M_{kl}-M_{ik}M_{jl}-M_{il}M_{jk}}{30}.
+\end{equation}
+In particular the mixed-row test has a different average from the
+single-row fourth moment. Traces give
+$\langle t^2\rangle=(S^2+2\tr M^2)/15$, and
+$S^2-\sum_i t_i^2$ gives the sum of pair products up to a factor.
+Thus $u\in Q$ excludes all symmetric purely radial products of
+oscillator indices $000,001,002,011$.
+In a block with one fixed degree-two harmonic on one row and two
+radial rows, it excludes the Gaussian solid harmonic and the two
+first radial excitations, one on the marked row and one symmetrized
+on the other rows. Indeed their polynomial factors are combinations
+of $X^\T C X$ times $1,t,S$, for every traceless symmetric $C$.
+The unmarked rows are interchangeable. If rank four is removed,
+each single degree-four solid harmonic times the Gaussian is
+excluded by the last formula. At $N=3$ also every product of two
+degree-two solid harmonics on different rows times the Gaussian
+is excluded because its average is quadratic in the Gram entries.
+Indeed Eq.~\eqref{mixed} may be contracted separately with each
+pair of traceless matrices. At $N=4$ the quartic list has dimension
+$2+2\cdot9+25=45$, while the space of Gram quadratics has dimension
+$55$. Rank at most three introduces no quadratic relation. A vanishing
+quadratic form on Gram values vanishes on rank-one forms and their
+pairwise sums, so its polarization vanishes on a spanning set.
+This explains the change of estimate at four.
+At $N=2$ work by columns. All the indicated products of radii squared
+and dot products of total Cartesian degree at most four are already
+in the list. We never infer that individual quartic overlaps vanish
+from one vanishing sum alone.
+
+\paragraph{Product traces.}
+Write $E_{hj}=e(h,j)$, $D_{hj}=E_{hj}-A_{hj}$, where $h=2\ell$
+and $A_{hj}$ is the one-block oscillator test energy at harmonic
+degree $\ell$ and radial index $j$. For $p=m+h$,
+\[
+ A_{hj}=(p+4j)w/8+\mu_h c_j(p),\qquad
+ (c_0,c_1,c_2)=
+ \left(1,1+\frac3{2p},\frac{8p^2+40p+33}{8p(p+2)}\right).
+\]
+Use the generalized Laguerre factors $L_j^{p/2-1}(t)$ for $t=w|X_i|^2$
+in normalized physical coordinates. Their squared norms in the
+unit-rate gamma probability of shape $\alpha=p/2$ are
+$(\alpha)_j/j!$ with rising factorial notation. Integrate their
+squares at shape $\alpha+1/2$ and divide by these norms to obtain
+$c_j$, using $2L_2^{\alpha-1}=t^2-2(\alpha+1)t+\alpha(\alpha+1)$.
+The tests in a symmetrized product retain their summed energies because
+two distinct permutations differ in at least two orthogonal factors.
+Use $J_3=E_{03}$ and $Z_2=E_{42}$. In the following quartic
+trace formulas, including the two-column case, evaluate every block
+level at its certified lower trial, retaining the exact Gaussian
+expectations. Write the same letters for these surrogate values. For $3\le N\le21$ the three
+floors in Lemma~\ref{trace} are replaced by
+\begin{align*}
+ L_r&=\min(2G+J_3,G+R+T,3R)+8D_{00}+3D_{01}+D_{02},\\
+ L_a&=\min(2G+Z_2,G+R+P,2R+A,G+T+A)\\
+    &\hspace{9mm}+5D_{00}+D_{01}+2D_{40}+D_{41},\\
+ L_b&=\min(C_{22},C_4,G+A+B,3A,2G+E_{12,0}),\\
+ C_{22}&=\begin{cases}
+ \min(G+A+P,R+2A)+D_{00}+2D_{40}&N=3,\\
+ G+2A&N>3,
+ \end{cases}\\
+ C_4&=\begin{cases}
+ \min(2G+E_{81},G+R+B)+2D_{00}+D_{80}&N\le6,\\
+ 2G+B&N>6 .
+ \end{cases}
+\end{align*}
+For example, the first four radial product labels above contain eight
+zeros, three ones and one two. Outside those labels at least one
+index is three or more, or a two accompanies a positive index, or
+all three are positive. This gives the first minimum. In $L_a$ the
+marked index and the two unordered radial indices have total at least
+two outside the excluded labels. The four distributions of two give
+the second minimum. In both traces use the lower trial values in the
+product spectrum, monotonically continued by the last certified value
+in each channel. We check that the largest of the listed low sums
+is below the outside minimum for these lower values, which suffices
+for a lower bound on the ordered trace. The $C$ terms subtract at
+most a single test for each choice of angular basis vectors and row
+locations. In $C_{22}$ we may forget exchange symmetry between the
+two marked rows, since the ground product is excluded even in this
+larger space. In $C_4$ only the two unmarked rows are interchangeable. Other patterns have at least degrees $(4,2,0),(2,2,2)$
+or $(6,0,0)$ up to permutation. No flavour type of a two-row product
+is discarded at $N\ge4$.
+
+For $N=2$ the corresponding floors are
+\begin{align*}
+ L_r&=\min(G+J_3,R+T)+4D_{00}+3D_{01}+D_{02},\\
+ L_a&=\min(O+E_{22},2E_{21})+3D_{20}+D_{21},\\
+ L_b&=\min(A+P+2D_{40},2E_{60}).
+\end{align*}
+Here subscripts $22$ on $E$ mean $(2,2)$. In the radial trace
+we also check $\max(G+T,2R)<\min(G+J_3,R+T)$ on the lower trials. In the symmetric radial
+block exclude $00,01,02,11$, in the antisymmetric one $01,02$.
+The scalar angular kernel is symmetric under column exchange, so both
+signs of the radial exchange must be included.
+The latter has trace adjustment $2D_{00}+D_{01}+D_{02}$,
+which gives a stronger bound since $D_{00}\le0$ and
+$D_{00}+D_{01}\le0$ by the ground bound and the two-test trace bound.
+For equal degree one use the dot product times indices $00,01$
+in the symmetric space and $01$ in the antisymmetric space.
+Omitting $00$ strengthens the result by $-2D_{20}$. For equal
+degree two the Gaussian solid product coupled to a scalar is a
+linear combination of the squared dot product and the product
+of squared radii. Its exclusion gives the first term in $L_b$.
+The alternating degree-two radial space starts at least at
+$A+P$, sufficient since $D_{40}\le0$.
+All higher equal degrees cost at least $2E_{60}$.
+
+
+\subsection{Recovering all but one dimension}
+The following argument works for any of the projections above.
+All energies in the lemma refer to the operator divided by $F$.
+\begin{lemma}[Projected residual]\label{lift}
+Suppose $\HH\ge L+\delta$ on $Q$ in form sense, $\delta>0$.
+Put $J=\HH-L$. Suppose an even singlet trial space $V\subset
+\mathrm{Dom}(\HH)$ of dimension $\mathrm{rank}(\Pi)-1$ satisfies
+\begin{equation}\label{neg}
+ \mathcal R(v)=\norm{(1-\Pi)Jv}^2-\delta\ip v{Jv}<0
+ \qquad(0\ne v\in V).
+\end{equation}
+Then the second even singlet level is at least $L$.
+\end{lemma}
+\begin{proof}
+For $u\in Q\cap\Q(\HH)$ the shifted form on $u+v$ is at least
+\[
+ \delta\norm u^2-2\norm u\norm{(1-\Pi)Jv}+\ip v{Jv}.
+\]
+It is strictly positive for $v\ne0$ by square completion.
+In fact the displayed expression equals
+$\delta(\norm u-\norm{(1-\Pi)Jv}/\delta)^2-\mathcal R(v)/\delta$.
+The cross term uses only that $v$ is in the operator domain.
+This also forces $Q\cap V=0$ by taking $u=-v$. Consequently
+$\Pi V$ has dimension $\mathrm{rank}(\Pi)-1$, and $Q+V$ has codimension one.
+Every two-plane in the form domain meets this sum in a nonzero
+vector. Its decomposition lies in the form domain because $V$ does.
+Min--max proves the assertion.
+\end{proof}
+
+For each harmonic degree use as many negative directions in the
+multiplicity space as there are removed copies, with one fewer in
+the scalar space. Take all components of each direction. To justify
+the projection, every mixed invariant pairing between copies is a
+scalar times the harmonic inner product by the kernel argument above.
+For rank two, for example, diagonalize one traceless symmetric
+argument. Sign changes kill off-diagonals of the other, permutations
+leave only equal- and unequal-index coefficients, and trace zero
+reduces the pairing to a multiple of $\tr(CC')$. This also works for
+two matrices. Cross terms between inequivalent types vanish.
+Consequently summing all matrix elements over an orthonormal harmonic
+basis multiplies the low Gram, mixed and residual matrices by the
+same dimension. In the projection $C^\T G^{-1} C$ this common factor
+occurs once. Strict negativity per type guarantees independence as
+well as the required dimension and sign on $V$.
+
+For clarity, the following are counts of copies before multiplication
+by harmonic dimensions. Each triple lists degrees $0,2,4$ in that order.
+\begin{center}
+\setlength{\tabcolsep}{7pt}\begin{tabular}{lcc}
+\toprule
+Matrix count & Removed & Recovered\\
+\midrule
+$2$ & $(4,2,1)$ & $(3,2,1)$\\
+$3$--$6$ & $(4,3,1)$ & $(3,3,1)$\\
+$7$--$21$ & $(4,3,0)$ & $(3,3,0)$\\
+$N\ge22$ & $(2,1,0)$ & $(1,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Analytic estimates for \texorpdfstring{$N\ge61$}{61 or more matrices}}\label{tailsec}
+\subsection{Three levels from first-order operators}
+Only the basic projection is needed in this range. Its trace
+requires two radial excitations. A factorization about the minimum
+of the effective potential bounds the ground and two successive
+first-order comparisons pay for the two nodes. For $M\ge5$ put $a=(M-1)(M-3)/4$ and
+\[
+ R_*^3=2a,\quad
+ t=R_*^{3/2},\quad q=\sqrt{3/2},\quad x=r/R_*=(3s^2-1)/2,\quad s>1/\sqrt3 .
+\]
+Primes below denote $\partial_x=(3s)^{-1}\partial_s$. Define
+\begin{align*}
+ f&=qs(x-1)/x,\quad
+ b=-\frac{9s^4+6s^3+1}{6s^2(s+1)(3s^2-1)},\\
+ H_*&=\frac{(3s^2-1)(5s^5+15s^4+14s^3+8s^2+4s+2)}{18s^5(s+1)^3},
+ \qquad K_*=H_*'-6bH_* .
+\end{align*}
+The necessary identities and signs are
+\begin{align}
+ f^2&=x+1/(2x^2)-3/2,\quad f'-2fb=q,\quad b'-b^2\ge-11/200,\nonumber\\
+ 4b'-8b^2-2fH_*/q&=-5/3,\qquad K_*\ge H_*^2 .\label{signs}
+\end{align}
+Here are reproducible polynomial tests. Clear the denominator
+$36s^4(s+1)^2(3s^2-1)^2$ in $200(b'-b^2)+11$.
+The resulting polynomial in ascending powers has coefficients
+\[
+ (-1000,-1200,4800,6000,3996,11592,5220,-15552,-15012,7128,3564).
+\]
+Its Sturm variations at $577/1000$ and $+\infty$ agree at three variations each and its leading
+term is positive. For $K_*-H_*^2$ multiply by $324s^{10}(s+1)^6$
+and substitute $s=v+1/2$. All coefficients of degrees zero through
+fourteen are positive. Exact expansions are checked in
+\texttt{cert/exact.py} and the two polynomial signs in
+\texttt{lean/Partner.lean}.
+
+Let $D_j=\partial_r+W_j/R_*$ with
+$W_j=tf+(2j+1)b+j(j+1)H_* /(2qt)$ for $j=0,1,2$.
+On punctured compact tests \eqref{signs} gives
+\[
+ h_M\ge D_0^*D_0+\tfrac32 R_*+q/\sqrt{R_*}-11/(200R_*^2).
+\]
+For $j=1,2$, expansion yields the common identity
+\begin{align*}
+ R_*^2(D_{j-1}D_{j-1}^*-D_j^*D_j)
+ &=W_{j-1}^2+W_{j-1}'-W_j^2+W_j'\\
+ &=2qt-5j/3+j^2 K_* /(qt)-j^3 H_*^2/(qt)^2\\
+ &\ge 2qt-5j/3>0,
+\end{align*}
+since $qt\ge\sqrt6$. To justify the index, start with any $(l+1)$-plane
+of tests, $l\in\{1,2\}$. In the first step impose
+$\int\phi u=0$ where $\phi=\exp(-\int W_0\dd r/R_*)$ with any
+positive basepoint. The resulting subspace has dimension at least
+$l$ and $u=D_0^*v$ with
+$v=-\phi^{-1}\int_0^r\phi u$, again a compact test. The map is linear
+and injective. For $l=2$ repeat on the resulting $v$-space with $D_1$.
+Working backwards, if $\norm{D_j v}^2\ge C\norm v^2$, then
+\[
+ \norm u^2=\norm{D_{j-1}^*v}^2\ge(C+(2qt-5j/3)/R_*^2)\norm v^2,
+ \quad \norm u^4\le\norm v^2\norm{D_{j-1}u}^2 .
+\]
+Begin with $C=0$. Approximate bases in form norm to pass from the core
+to min--max. No closed extensions of partner operators are identified.
+Including $l=0$ this proves
+\begin{equation}\label{levels}
+ e_{M,l}\ge \tfrac32 R_*+(2l+1)q/\sqrt{R_*}
+     -\big(11/200+5l(l+1)/6\big)/R_*^2,\qquad 0\le l\le2 .
+\end{equation}
+
+\subsection{Trace estimates in normalized units}
+Use $w=1$, $z=1/d\le1/60$. Subtract $3d/8$ from every single-block
+level and expectation, denoting the shifted quantities by bars.
+For $h=0,2,4,8$ let $y_h^3=(1+hz)(1+(h-2)z)$ with positive roots.
+Then \eqref{levels} gives $\overline{e(h,j)}\ge\ell_j(y_h)$ where
+\[
+ \ell_j(y)=\tfrac38(y-1)/z+\frac{(2j+1)\sqrt3}{4\sqrt y}
+       -\left(\tfrac{11}{400}+\tfrac5{12}j(j+1)\right)z/y^2.
+\]
+To bound the expectations, $\Gamma(a+1/2)/\Gamma(a)\le\sqrt{a-6/25}$
+for $a\ge6$. Indeed its ratio to the right side is nondecreasing
+under $a\maps a+1$ by
+$(a+1/2)^2(a-6/25)\ge a^2(a+19/25)$. The limsup is at most one by
+Cauchy--Schwarz on the gamma integral. Thus
+$\mu_h\le\sqrt{d(d+h+13/25)}/4\le d/4+(h+13/25)/8$.
+Also $\mu_0\le N/4$. Consequently
+\[
+ \bar A_0\le.190,\qquad \bar A_r\le1.065,\qquad
+ \bar A_4^{\rm ang}\le1.190 .
+\]
+All terminating decimals denote rationals. For $h=4,8$ use
+$y_h\ge1+c z$ with $c=1.95,4.4$, respectively. Cubing reduces this
+to $3c+(3c^2-h(h-2))z+c^3z^2\le2h-2$, immediate on the stated
+range. The upper bounds $1.04,1.1$ give inverse square root floors
+$.98,.95$, and $z/y_h^2\le .0171$. For $h=0$ use
+\[
+ 1-2z/3-.46z^2\le y_0\le 1-2z/3,\quad
+ y_0^{-1/2}\ge1+z/3,\quad z/y_0^2\le1.025z .
+\]
+Indeed $c=-2/3-.46z$ has $|c|\le.675$ and
+$3c+3c^2z+c^3z^2\le-2$. The upper bound follows by concavity,
+the inverse by its tangent, and the penalty by $y_0\ge.988$.
+Using $\sqrt3/4\ge.433$ gives
+\[
+ (\bar G,\bar R,\bar T,\bar A,\bar P,\bar B)
+ \ge (.182,1.038,1.880,1.150,1.980,2.050).
+\]
+In the radial block the threshold after shifting by $9d/8$ is
+at least $2.244+5(.182-.190)+(1.038-1.065)=2.177$.
+After subtracting $9/8$ the three lower offsets relative to $B_0$
+are $1.052,1.163,1.289$, respectively. Thus
+\begin{equation}\label{room}
+ \HH|_Q\ge B_0+1.034+.015 \quad\text{in quadratic forms}.
+\end{equation}
+Applying the same ground comparison at count $N+2$ gives
+\[
+ \frac{E_{\rm odd}}F\ge
+ \left(\frac{N+1}{N-1}\right)^{1/3}
+ 3\left(\tfrac38(N+1)+.182\right)>B_0+1.034 .
+\]
+Even dropping the prefactor gives $B_0+1.671$. This eliminates a
+count-dependent loss in the odd estimate.
+
+\subsection{Two polynomial tests}
+In this subsection polynomial inner products use density
+$\pi^{-3N/2}e^{-S}$, with the Gaussian understood in wavefunctions.
+Put $U=U(Y)$, $D=\det(YY^\T)$ and $W=U-dS+3Nd/4$.
+Conjugating by the Gaussian at $w=1$ gives
+\[
+ \HH-B_0=\mathcal N+W/(2d),\qquad \mathcal N=Y\cdot\nabla-\Delta_Y/2 .
+\]
+The Gaussian bound $E_0/F\le B_0$ also appears in
+\cite[Thm.~1.3(a)]{shmalo} and \cite{rivero}. We use arivero's Wick
+trial. Since $\Delta U=4dS$, $\mathcal N W=4W$ and
+\[
+ \E W=0,\qquad \E W^2=9Nd/8,\qquad \E W^3=3Nd(N+11)/8.
+\]
+The compression to normalized $1,W$ has diagonal $0,4+1/6+2z$
+and off-diagonal square $9(1+z)/32$. The determinant after shifting this compression by $+.066$ is
+negative because the squared off-diagonal entry exceeds
+$.066(4+1/6+2z+.066)$, so $E_0/F<B_0-.066$.
+
+For the scalar and tensor, respectively, use a normalized
+$p$ proportional to $S-3N/2$ or a nonzero component $\tr(CT_1)$
+with $C$ symmetric traceless. Let $\mu=\ip p{(\HH-B_0)p}$,
+$Z=\HH-B_0-\mu$.
+Use $v=(1-uZ+v_2Z^2)p$ with $(1000u,1000v_2)$ equal to $(242,15)$
+for the scalar and $(290,21)$ for the tensor. Put $L=B_0+1.034$,
+$\delta=.015$, $x=\mu-1.034$.
+Let $m_j=\ip p{Z^j p}$, $0\le j\le6$, and define a bilinear pairing
+$[a,b]=\sum_{ij} a_i b_j m_{i+j}$ indexed from zero.
+For $a=(1,-u,v_2)$ and $b=(x,1-ux,v_2x-u,v_2)$,
+projecting away just $p$ gives
+\begin{equation}\label{margin}
+ -\mathcal R(v)\ge .015[a,b]-[b,b]+[(1),b]^2 .
+\end{equation}
+Here $m_0=1$, $m_1=0$. The trial has positive norm since
+$\ip p v=1+v_2m_2\ge1$. Evaluating via the Frobenius sum for tensors
+gives the following coefficients in ascending powers of $z$.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{rl}
+\toprule
+&Scalar\\
+$\mu$&$5/2$\\
+$32m_2$&$17,129$\\
+$64m_3$&$155,1275,1044$\\
+$1024m_4$&$12639,159966,389907,79380$\\
+$1024m_5$&$72155,1404530,5954223,6772404,-280980$\\
+$32768m_6$&$15234323,439840089,2858767941,6559849323,4213017900,-1301832000$\\
+\midrule
+&Tensor\\
+$\mu$&$2,-1/2$\\
+$32m_2$&$9,81,-40$\\
+$64m_3$&$75,675,232,-292$\\
+$1024m_4$&$5487,65870,139651,-84700,-768$\\
+$1024m_5$&$27795,487426,2023187,1070940,-2227160,696992$\\
+$32768m_6$&$5151051,132379929,867668629,1653296075,-381261084,-1713041440,970238720$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For explicit reproduction of the moments, assign weights $1,2,3$ to
+$S,U,D$. For a homogeneous invariant polynomial $f$ of weight $j>0$
+use $4j\E f=\E\Delta f$, from integration by parts. The chain rule
+uses
+\begin{equation}\label{metric}
+ (\Delta S,\Delta U,\Delta D)=(6N,4dS,2(N-2)U),\quad
+ (\nabla_i\cdot\nabla_j)_{i,j=S,U,D}=
+ \begin{pmatrix}4S&8U&12D\\8U&4SU+12D&8SD\\12D&8SD&4UD\end{pmatrix},
+\end{equation}
+where $\nabla_i$ denotes the gradient of invariant $i$.
+The Laplacians count extensions of squared minors, since the minor
+itself is separately linear in each entry. The gradients are $2Y$,
+$2(SI-YY^\T)Y$, $2\operatorname{adj}(YY^\T)Y$, giving the matrix by
+contraction. For example, with $f=2+W/(2d)-\mu$ the tensor polynomials
+$Z T_1$ and $Z^2 T_1$ are
+\[
+ fT_1,\qquad
+ (\mathcal N f+f^2-4f_S-4S f_U)T_1+4f_U T_2.
+\]
+Take their squared norms and mixed product using
+$\tr(T_i T_j)=\tr M^{i+j}-\tr M^i\tr M^j/N$.
+The power sums are those of three roots with elementary functions
+$S,U,D$, including possible zeros. Apply $Z$ once more by the product rule below. Pair $Z^3p$ with
+$Z^2p$ and itself to find $m_5,m_6$. Multiplying the right side of
+\eqref{margin} by $512000000000000$ gives respectively
+\begin{align*}
+ &9210823654922-250746984118311z-1083140587828980z^2\\
+ &\quad-3541513393893375z^3-15708486905437500z^4
+          +4576753125000000z^5,\\
+ &6189894234552-101328993858301z-614262851903930z^2\\
+ &\quad-2126485583197745z^3-9312154845831596z^4
+          +15232230208104000z^5\\
+ &\quad-6528321450000000z^6 .
+\end{align*}
+A simple sign check drops the positive fifth powers and evaluates
+all negative terms at $1/60$. For a quantitative check let $a_j$
+be the coefficients of either unscaled margin in Eq.~\eqref{margin},
+including a zero sixth coefficient for the first polynomial. In
+$t=60z$ the Bernstein coefficients of degree six are
+\[
+ b_i=\sum_{j=0}^i \frac{\binom ij}{\binom6j}\frac{a_j}{60^j},
+ \qquad 0\le i\le6.
+\]
+Indeed expanding $t^j(t+1-t)^{6-j}$ gives this conversion.
+The weights $\binom6i t^i(1-t)^{6-i}$ are nonnegative and sum to one.
+The smallest coefficients for the scalar and tensor, respectively, are
+\[
+ \frac{377058622658823}{40960000000000000},\qquad
+ \frac{218695199635898059}{25920000000000000000}.
+\]
+Thus both margins exceed $.008$ throughout the interval. An independent Arb enclosure of the original
+pairings on $512$ closed cells gives the same strict inequality.
+In checking the radial estimates on these cells use
+$(y_h-1)/z=(2h-2+h(h-2)z)/(y_h^2+y_h+1)$, which is regular also at
+zero. Figure~\ref{testsfig} displays the two margins. Omitting the
+projected square in Eq.~\eqref{margin} gives a negative value in both
+types at $z=1/60$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/tests.pdf}
+\caption{\label{testsfig}Three checks in the proof. The first panel counts
+homogeneous quartic directions after colour averaging. The paired
+marks in the second show the two node counts for each of $205$ radial
+brackets. The third plots the right side of Eq.~\eqref{margin} as a function
+of $z=1/(N-1)$. The Bernstein estimate covers the entire interval,
+including the limiting endpoint $z=0$.}
+\end{figure}
+ Lemma~\ref{lift}, \eqref{room}
+and the odd comparison give $E_1/F\ge B_0+1.034$.
+The ground ceiling then gives the flat $1.100$ bound. This choice
+of starting count uses $z\le1/60$ in the rounded inequalities. We do
+not optimize the transition.
+
+\section{Finite certificates and upper checks}\label{finitesec}
+\begin{table}[tb]
+\centering\small
+\caption{Each row specifies $100w$, the shift $x_N$, the gain $h_N$,
+the room $1000\delta$, the removed weight $q$ and the three trial
+orders for harmonics of degrees $0,2,4$. A zero order omits the
+corresponding type.}\label{parameters}
+\setlength{\tabcolsep}{6pt}\begin{tabular}{rrrrrrrrrr}
+\toprule
+$N$&$100w$&$x_N$&$h_N$&$1000\delta$&$q$&$s_0$&$s_2$&$s_4$&$\kappa_N$\\
+\midrule
+2&74&1000&139&260&2&16&15&12&1.139\\
+3&70&993&107&64&2&12&11&9&1.100\\
+4&76&1005&95&31&2&11&9&8&1.100\\
+5&80&1011&89&95&2&9&8&7&1.100\\
+6&83&1015&85&136&2&8&8&7&1.100\\
+7&85&1018&82&65&2&8&8&0&1.100\\
+8&87&1020&80&95&2&8&8&0&1.100\\
+9&88&1022&78&100&2&8&8&0&1.100\\
+10&89&1023&77&100&2&8&8&0&1.100\\
+11--21&92&1030&70&100&2&7&7&0&1.100\\
+22--28&97&1028&72&5&1&6&6&0&1.100\\
+29--39&98&1040&72&10&1&6&6&0&1.112\\
+40--60&98&1050&71&20&1&6&6&0&1.121\\
+\bottomrule
+\end{tabular}
+\end{table}
+Set $L=B_0+x_N/1000$ and $U_0=B_0-h_N/1000$. Write $\lambda_o$
+for the right side of \eqref{shifted}. For the small counts the next table gives
+offsets relative to $B_0$ in every energy column, including the last.
+Each floor is rounded down to five decimals from a lower trial
+expression, before the final test with the unrounded values.
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}\begin{tabular}{rrrrrr}
+\toprule
+$N$&$L_r$&$L_a$&$L_b$&$\lambda_o$&$L+\delta$\\
+\midrule
+2&1.26576&1.50720&1.64801&---&1.260\\
+3&1.06101&1.11041&1.20734&2.97729&1.057\\
+4&1.21676&1.27816&1.03690&2.81340&1.036\\
+5&1.32088&1.39188&1.10649&2.72495&1.106\\
+6&1.39664&1.47538&1.15431&2.66942&1.151\\
+7&1.45473&1.54063&1.08361&2.63126&1.083\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every count from 2 through 60, the three even floors exceed
+$L+\delta$, and $\lambda_o>L$ wherever applicable. The scalar
+compression of $\HH-U_0$ has a negative direction.
+In \eqref{neg} the numbers of certified negative directions
+in multiplicity space are $(3,2,1)$ at two, $(3,3,1)$ from three
+through six, $(3,3,0)$ from seven through 21, and $(1,1,0)$
+thereafter. Lemma~\ref{lift} gives the second even level bound.
+Thus $E_0/F<U_0$, $E_1/F\ge L$. The finite minimum of
+$(x_N+h_N)/1000$ is $1.100$. This finishes the proof subject to
+the finite arithmetic, described next.
+
+\subsection{The tight finite test and the change of regime}
+The smallest excess of $\min(L_r,L_a,L_b)$ over $L+\delta$ occurs
+at $N=5$. The block scale is exactly $1/2$. On the lower trials
+\[
+ G+2A-B_0=\frac{3361213+2\cdot5050885}{2\cdot10^6}-\frac{45}{8}
+ =1.1064915,\qquad
+ 1.1064915-1.106=\frac{983}{2000000}.
+\]
+Thus $491.5$ millionths remain, and increasing the threshold by $.001$
+fails this sufficient comparison. The gap itself need not be close
+to its bound. At the other end, the radial offset at $N=60$ exceeds
+$1.08594$ against $1.070$ required. Here the shift and gain give
+$1.050+.071=1.121$. At $61$ the analytic comparison gives $1.052$
+against $1.049$, and the shift and gain give $1.034+.066=1.100$.
+Figure~\ref{seamfig} shows the change. There is no interpolation in $N$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/slack.pdf}
+\caption{\label{seamfig}Slack of the sufficient even comparison. The logarithmic ordinate
+is $\min(L_r,L_a,L_b)-L-\delta$ on the certified trials.
+The rational and Arb enclosures agree to within the marker size.
+The two right-hand comparisons distinguish the available offset above
+$B_0$ from the required one. The analytic estimate applies unchanged
+at every finite count from $61$ onwards.}
+\end{figure}
+
+\subsection{Radial enclosures}
+Use $j=0,1,2$ and $3\le M\le68-4j$, and also $j=3$ for
+$3\le M\le21$. Appendix~\ref{triallist} and the first $205$ lines of \texttt{cert/trials} give
+$(M,j,10^6\lambda)$. A zero triple in the file separates these from the finite parameters.
+We certify counts at $\lambda$ and $\lambda+.001$ for each entry.
+The regular solution
+of $h_M u=\lambda u$ is
+\[
+ u=r^{(M-1)/2}\sum_{l\ge0}c_l r^l,\quad c_0=1,\quad c_1=0,\qquad
+ l(l+M-2)c_l=c_{l-3}-\lambda c_{l-2}
+\]
+with missing coefficients zero. This solution has finite form energy
+locally at zero and the required boundary condition. For uniqueness up to multiples apply reduction of order. The
+other local solution behaves as a nonzero constant times
+$r^{(3-M)/2}$. This violates the Dirichlet trace for $M=3$ and
+square integrability for $M\ge4$ (the limit-point cases).
+The regular series converges on every compact set by the contraction
+below with sufficiently large truncation degree.
+
+For the Arb and GMP checks use $r=2i/5$, $J=432$, and
+for the separate Python check $r=i/2$, $J=360$. At every sample
+through the terminal index check
+\[
+  \rho\,r^2(\lambda+r)<(J+1)(J+M-1),
+ \qquad \rho=3\ \text{or}\ 2
+\]
+respectively, using the current test energy. If $D_*$ is the
+sum of the last three absolute scaled terms, the $k$th omitted
+triple, $k\ge1$, has each term at most $D_*\rho^{-k}$ by induction.
+The omitted parts with weights $1$ and $M-1+2l$ for $u$ and $u'$
+(up to positive factors) are therefore bounded by
+$3D_*\sum_{k\ge1}(M-1+2J+6k)\rho^{-k}$. With $a=M-1+2J$
+we use $D_*(2a+15)$ and $3D_*(a+12)$ respectively.
+The grid signs of $u$ are strict. A pair of
+successive zeros at distance at most $1/2$ would give
+$\lambda/4\ge\pi^2$ by the interval Dirichlet inequality and the
+nonnegative potential, impossible since $\lambda<36$. This also
+excludes an initial zero before the first sample, by the zero trace
+and vanishing boundary term at zero. At the final sample $r>\lambda$
+the two signs agree strictly. Convexity after multiplying by this sign
+excludes any later zero.
+
+For completeness, $k$ zeros impose $k$ independent interior
+Dirichlet traces. On each component the absolute solution is positive.
+Integration of the ground-state identity on compact tests gives the
+restricted form floor $\lambda$. The tested core is dense there by
+the punctured core argument and the zero-trace cutoff at each regular
+endpoint (the squared cutoff error is controlled by the local
+derivative integral). Thus at most $k$ levels are strictly below
+$\lambda$. Conversely the first $k$ nodal pieces, extended by zero,
+span a space of quotient $\lambda$ by integration by parts. The
+origin term is $O(r^{M-2})$. Fewer than $k$ strict sublevels would
+give a nonzero combination orthogonal to them, hence a compactly
+supported eigenfunction by equality in the spectral bound. Interior
+ODE uniqueness excludes it. In our tests both runs count all nodes,
+respectively $j,j+1$, for a total of $410$ counts. The outgoing signs exclude equality at the
+lower test. Only the lower tests enter the trace floors, whose
+coefficients of the block energies are nonnegative after expansion.
+
+\subsection{Compression and inertia}
+Use the following polynomial lists, always with the same Gaussian.
+\[
+ S^i U^j D^k T_l,\qquad i,j,k\ge0,\quad i+2j+3k+l\le s .
+\]
+In the scalar list take $l=0$ and interpret $T_0$ as the scalar one.
+In the tensor list use $1\le l\le\min(3,N-1)$.
+At $N=2$ use $k=0$. All these functions are Schwartz and colour
+singlets. In $Y$ coordinates, the conjugated action on a homogeneous
+polynomial $p$ of weight $a$ is
+\begin{equation}\label{action}
+ \HH p=\tfrac w2[(3N+4a-S)p-\Delta p]+\frac{U}{2dw^2}p .
+\end{equation}
+For the tensor derivatives, $\Delta T_1=0$,
+$\Delta T_2=(2N+16)T_1$ and
+$\Delta T_3=(4N+30)T_2+6ST_1$. These follow from
+$\Delta M_{ij}=6\delta_{ij}$ and
+$\nabla M_{ij}\cdot\nabla M_{kl}=
+\delta_{ik}M_{jl}+\delta_{il}M_{jk}+\delta_{jk}M_{il}+\delta_{jl}M_{ik}$.
+Contracting the three gradients in \eqref{metric} with $\nabla T_l$
+gives $4lT_l$, $4l(ST_l-T_{l+1})$, and $4lD T_{l-1}$ for $l\ge2$.
+For $l=1$ the last expression must be replaced by
+$4(T_3-ST_2+UT_1)$ from the adjugate formula. Also
+$T_4=ST_3-UT_2+DT_1$. These polynomial identities hold at deficient
+rank. Together with \eqref{metric} they specify the entire computation.
+
+For harmonic degree four replace the single mark by two marks
+$1\le l\le j'\le\min(3,N-1)$,
+of combined weight $l+j'$ (added to $i+2j+3k$ in the cutoff).
+Writing $j$ for the second mark locally, take the harmonic projection of
+$Q_l Q_j$ with $Q_l=\xi^\T M^l\xi$. For degree two use the single
+mark, equivalently the harmonic projection of $Q_l$. To differentiate
+a product with two marks, add the gradient cross term
+\[
+  2\nabla_Y Q_l\cdot\nabla_Y Q_j
+   =8\sum_{a=0}^{l-1}\sum_{b=0}^{j-1}Q_{l-a+b}Q_{j-1-b+a}
+\]
+before harmonic projection. Each derivative contributes a factor two
+and the Laplacian product rule supplies a further two. Indeed the
+gradient of $Q_l$ is $2\sum_{a=0}^{l-1}(YM^{l-1-a}\xi)(M^a\xi)^\T$.
+Reversing the index in the second gradient gives the displayed sum.
+Terms with $Q_0=|\xi|^2$ vanish after projection.
+Use the Fischer pairing $\ip f g_F=f(\partial_\xi)g|_{\xi=0}$,
+in which multiplication by $|\xi|^2$ is adjoint to $\Delta_\xi$.
+On quartics the orthogonal projection is
+\[
+ f\longmaps f-\frac{|\xi|^2\Delta_\xi f}{2(N+4)}
+        +\frac{|\xi|^4\Delta_\xi^2 f}{8(N+4)(N+2)} .
+\]
+Indeed applying the Laplacian gives zero and the difference is
+divisible by $|\xi|^2$. With $p_i=\tr M^i$ the raw pairing of
+$Q_iQ_j$ and $Q_kQ_l$ is
+$4p_{i+k}p_{j+l}+4p_{i+l}p_{j+k}+16p_{i+j+k+l}$ by the 24 contractions,
+and $\Delta_\xi(Q_iQ_j)=2p_iQ_j+2p_jQ_i+8Q_{i+j}$.
+The counts $4,4,16$ distinguish preserved, exchanged and split
+pairs. In the projected pairing of quartics $f,g$ the correction
+to the raw pairing is
+\[
+ -\frac{\langle\Delta_\xi f,\Delta_\xi g\rangle_F}{2(N+4)}
+ +\frac{\langle\Delta_\xi^2 f,\Delta_\xi^2 g\rangle_F}{8(N+4)(N+2)} ,
+ \qquad \Delta_\xi^2(Q_iQ_j)=8(p_i p_j+2p_{i+j}) .
+\]
+This fixes all pairings up to a common positive factor per type.
+
+\paragraph{Integer witnesses.}
+The stored coordinates use $X=\sqrt2\,Y$ (standard normal density).
+In each list evaluate all monomials, including marks, in $X$.
+In this convention the action of $J$ on a homogeneous polynomial
+of weight $a$ is
+\[
+ w(2a+3N/2-\Delta_X-S/4)+U/(8dw^2)-L .
+\]
+For each type the file \texttt{cert/witnesses} gives one integer
+vector per required negative direction. Let $G$ be the Gram matrix
+of the low list, $C$ its pairing with the images $Jv_i$ of these
+directions, $H_{ij}=\ip{v_i}{Jv_j}$, $M'_{ij}=\ip{Jv_i}{Jv_j}$.
+The exact tests are
+\[
+  G>0,\qquad M'-\delta H-C^\T G^{-1}C<0.
+\]
+We check the latter by counting the negative pivots of the augmented
+matrix with leading block $G$, cross block $C$ and trailing block
+$M'-\delta H$. This follows by eliminating $G$ by congruence.
+Clearing a common scale in $J$ requires its square for the trailing
+block and its first power for the cross block. The C++ check uses
+GMP fraction-free leading minors, with interval elimination on the
+same integer matrices. Each pivot sign agrees and misses zero.
+The Python replay forms the projected matrix separately before
+testing the supplied subspace. The ground and optional upper directions
+are checked separately as one-dimensional forms. The search for
+these vectors has no role in the inequalities. At $N=3$ omission of
+the projected term already loses strict negativity in the scalar
+test on these vectors. Repeating one of the vectors loses rank, as
+the test also detects.
+
+\paragraph{Independent moment paths.}
+The C++ implementation expands $U,D$ in power sums and differentiates
+the matrix products. For standard normal $X$, setting $M=X^\T X$
+and $p_0=N$, integrate the divergence of $XM^{a-1}$ times a product
+$P$ of traces. This gives
+\[
+ \E p_aP=\E\Big[( (a+2)p_{a-1}+
+    \sum_{i=0}^{a-2}p_i p_{a-1-i})P
+    +\sum_{b\ {\rm in}\ P} 2b\,p_{b+a-1}(P/p_b)\Big].
+\]
+The last sum removes each factor once. This lowers weight and
+uses no numerical quadrature. The Python check uses elementary
+invariants, the differential identities above and the following
+different Gaussian integration rule. Write
+$[a]_j=\prod_{i=0}^{j-1}(a+2i)$.
+Successive orthogonalization of three independent rows gives
+independent diagonal lengths with squared chi laws of degrees
+$N,N-1,N-2$ and independent standard normal subdiagonal entries.
+Weighting by $D^k$ shifts all three degrees by $2k$ and supplies
+$\prod_{i=0}^2[N-i]_k$. The statement for $N=2$ uses only $k=0$.
+Radial homogeneity gives
+\[
+ \E S^iU^jD^k=[3N+4j+6k]_i\prod_{a=0}^2[N-a]_k\ \E_{N+2k}U^j .
+\]
+To obtain the last factor, condition on two rows of length-square
+sum $R$ and squared area $L_*$. The contribution of the third row to
+$U-L_*$ is a Gaussian quadratic form with eigenvalue $R$ repeated
+$N-2$ times and the other two of sum $R$ and product $L_*$. Thus
+$\E U^j$ is $j!$ times the expected coefficient of $t^j$ in
+\[
+ e^{tL_*}(1-2Rt)^{-(N-2)/2}(1-2Rt+4L_*t^2)^{-1/2}.
+\]
+Use $\E R^i L_*^k=[2N+4k]_i[N]_k[N-1]_k$ by the two-row version
+of the same argument. The dimension in this formula is the relevant
+column count.
+
+\subsection{Upper checks by spectral integration}\label{upper}
+For each $2\le N\le10$ the log gives integers $a,b$ as its last two fields.
+Here use $G,H,M'$ on the full trial lists to denote the matrices of
+$1,J,J^2$ in form sense, respectively. In the scalar list, $M'+(L-B_0+a/10^4)H$ has a
+negative direction. Spectral integration of
+$(\HH-L)(\HH-B_0+a/10^4)$ forces a level in $(B_0-a/10^4,L)$.
+Only the ground can be there by the proved excited floor.
+In the tensor list $H+(L-B_0-b/10^4)G$ has a negative direction.
+A tensor is orthogonal to the invariant ground by flavour symmetry.
+Consequently $(E_1-E_0)/F<(a+b)/10^4$. At two matrices this gives
+$1.139\le(E_1-E_0)/F<1.2444$, compatible with \cite{hex2}.
+Neither the difference of two upper Ritz levels nor an assumed
+ordering of flavour representations was used.
+
+\section{A separate enclosure from the two-column Gram disk}\label{disksec}
+For two matrices the flavour Gram matrix is just two by two. Its law
+gives a direct integral for all the trial pairings. We retain only the
+complement comparison at $w=.74$ and the argument of
+Lemma~\ref{lift}. None of the previous witness coordinates is used.
+
+\begin{proof}[Proof of Theorem~\ref{diskthm}]
+In the standard normal coordinates $X$ put $M=X^\T X$ and
+\[
+ s=\tr M,\qquad \zeta=M_{11}-M_{22}+2\ii M_{12},\qquad
+ t=|\zeta|^2,\qquad U(X)=\det M=(s^2-t)/4.
+\]
+Orthogonalizing the two columns gives the density proportional to
+$e^{-s/2}(\det M)^{(3-2-1)/2}\dd M$. The exponent vanishes.
+The change to $s,\Re\zeta,\Im\zeta$ is linear, and positivity of $M$
+is equivalent up to a null set to $s>0$ and $t<s^2$.
+Thus $\zeta$ given $s$ is uniform in the disk of radius $s$.
+Since $s$ has a chi-square law with six degrees of freedom,
+\begin{equation}\label{diskmoment}
+ \E s^i t^j=\frac{\E s^{i+2j}}{j+1}
+           =\frac{2^{i+2j}(i+2j+2)!}{2(j+1)} .
+\end{equation}
+Column rotations act on $\zeta$ with twice the angle up to sign.
+For each $k=0,1,2$ use $s^i t^j\zeta^k$ with $i+2j+k$ bounded
+by the specified order. A Hermitian pairing adds $k$ to the total
+power of $t$ in Eq.~\eqref{diskmoment}. For $k>0$ the two real components
+are orthogonal with the same pairing, each half the complex one.
+The low lists are $(1,s,s^2,t)$, $(\zeta,s\zeta)$ and $(\zeta^2)$.
+Together they span the ten real dimensions already removed.
+
+The gradients of $\Re\zeta,\Im\zeta$ are orthogonal with common squared
+length $4s$, and both functions are harmonic. Euler's identity gives
+$\nabla s\cdot\nabla\zeta=4\zeta$. Taking derivatives in these three
+coordinates yields
+\[
+ \Delta_X(s^it^j\zeta^k)=
+ \big[4i(i+2+4j+2k)s^{i-1}t^j+16j(j+k)s^{i+1}t^{j-1}\big]\zeta^k .
+\]
+In the conjugated action the potential is $(s^2-t)/(32w^2)$.
+Take $L=3.3548491$ and $\delta=.16$. At $N=2$ the complement floor
+exceeds $3.5157>L+\delta$ by the radial and angular tests.
+The following dimensions and signs use integer polynomials.
+\begin{center}
+\setlength{\tabcolsep}{6pt}\begin{tabular}{crrrr}
+\toprule
+$k$ & Order & Monomials & Low copies & Negative directions\\
+\midrule
+$0$ & 28 & 225 & 4 & 3\\
+$1$ & 42 & 462 & 2 & 2\\
+$2$ & 16 & 64 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{checks/two.py} uses scaled elimination only to
+propose directions. It reconstructs the bordered matrices on those
+integer directions by Eq.~\eqref{diskmoment} and tests their rational
+pivots. Each low block is positive definite and its Schur complement
+is negative definite. This gives $3+2\cdot2+2\cdot1=9$ real directions,
+so the lower bound on $E_1/F$ holds in the entire singlet space.
+
+The remaining scalar tests give a negative expectation of
+$\HH-2.1107036$ and a negative expectation of
+$(\HH-L)(\HH-2.1107032)$ on possibly different vectors. The latter
+locates the unique level below $L$. At $k=1$ the form of
+$\HH-3.3548535$ has a negative direction orthogonal to the ground.
+Consequently
+\[
+ 2.1107032<E_0/F<2.1107036,\qquad
+ 3.3548491\le E_1/F<3.3548535 .
+\]
+Subtracting opposite endpoints gives the asserted strict enclosure.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+For $2\le N\le60$ the three even comparisons and the negative
+directions in Sec.~\ref{finitesec} give the second even level at least
+$B_0+x_N/1000$ in scaled units. The same lower bound holds for the
+odd bottom whenever it exists. Since the ground lies below
+$B_0-h_N/1000$, the gap is at least $(x_N+h_N)/1000$ in these units.
+Table~\ref{parameters} gives precisely the first four cases of
+Eq.~\eqref{bands}. The last case follows from Sec.~\ref{tailsec}.
+Multiplication by $F>0$ restores the physical units.
+\end{proof}
+
+\section{Where the estimate loses sharpness}
+The difference between the two theorems separates two kinds of loss.
+At two matrices the same complement supports a much higher $L$ after
+increasing the polynomial orders and reducing the residual allowance.
+At five matrices there is almost no room to increase $L$ at fixed
+$\delta$ even with perfect residual vectors. The limiting comparison
+there comes from two degree-two rows. Controlling more of that product
+space would require information beyond the listed quartics.
+At large count the scalar and tensor residual signs have a uniform
+margin, while the rounded radial estimate has only $.003$ to spare.
+These are limitations of the estimates. They give no evidence of a
+physical change at either endpoint of the finite calculation.
+
+\appendix
+\section{Independent arithmetic checks}\label{indep}
+For reproducibility the archive gives the complete integer input,
+the printed moment polynomials, two implementations of the product
+ordering and the signs from the bordered forms. Here we specify
+how to check the calculations by changing coordinates and grid.
+
+\subsection{A third radial grid and ordered products}
+The second compiled implementation uses $r=i/3$, $J=400$ and $\rho=4$.
+The omitted triple estimate becomes $(a+8)D_*$ with $a=M-1+2J$.
+For energy $\lambda$ multiply the two preceding contributions
+$c_{l-3}r^{l-3}$ and $c_{l-2}r^{l-2}$ by $10^6i^3$ and
+$-3(10^6\lambda)i^2$ respectively and divide their sum by
+$27000000l(l+M-2)$. This gives the integer shooting recurrence.
+The interval calculation constructs unscaled coefficients first.
+Both determine strictly the labels at the two endpoints. The three
+grids need not stop at the same radius.
+
+For the half-integer gamma ratios the primary calculation bounds
+$\pi$ by the series for $6\arcsin(1/2)$ and bounds the tail by twice
+the next term. The other compiled calculation uses
+$\pi=4(\arctan(1/2)+\arctan(1/3))$ with alternating remainders.
+The Python calculation uses Machin's formula. Squaring the gamma ratio
+reduces the evaluation to rational operations and $\pi$. Integer
+powers bracket every required root. The Arb path evaluates gamma
+functions directly.
+
+One can also avoid the closed trace multiplicities by sorting product
+sums, keeping equal energies with their multiplicities. At fixed
+angular labels take nondecreasing radial indices on interchangeable
+rows and strictly increasing ones for alternating pairs. For $s$
+excluded tests sum the smallest $s+1$ entries and subtract the sum
+of their test expectations. It suffices to include the first outside
+shell since the preceding shells contain $s$ entries and any larger
+tuple can be reduced to the boundary without increasing the sum.
+The two implementations agree on all $235$ offsets, including $58$
+odd comparisons. Dropping the count conversion in Eq.~\eqref{shifted}
+would lose all $58$ odd tests on the chosen lower trials.
+
+\subsection{One flavour component in place of a Fischer sum}
+To bypass the harmonic contractions, take $q_i=(M^i)_{11}$ and
+$p_i=\tr M^i$ in standard normal coordinates. Evaluation at the first
+unit vector gives a nonzero functional on each harmonic space.
+Up to positive factors the two kinds of marks become
+\[
+ Nq_i-p_i,\quad
+ (N+4)(N+2)q_iq_j-(N+2)(p_iq_j+p_jq_i+4q_{i+j})+p_ip_j+2p_{i+j}.
+\]
+The six invariants $S,U,D,q_1,q_2,q_3$ suffice. Use the entry gradient
+formula following Eq.~\eqref{action} and keep the trace terms,
+\[
+ \Delta q_1=6,\qquad \Delta q_2=(2N+16)q_1+2S,\qquad
+ \Delta q_3=(4N+30)q_2+6S q_1+2p_2 .
+\]
+In particular $\nabla D\cdot\nabla q_1=4(q_3-Sq_2+Uq_1)$,
+whereas the higher contractions are $4lDq_{l-1}$ for $l\ge2$.
+Cayley--Hamilton on $XX^\T$ reduces higher marks. The expectation
+recursion is now $2a\E f=\E\Delta_X f$ at weight $a$. The change
+from $4a$ reflects the doubled variance.
+
+There is a finite identity check for the moments in this calculation.
+Grade a term by invariant weight plus degree of its coefficient in
+$N$. The initial polynomials $S-3N$ and $Nq_1-S$ have grade at most
+two. Each Laplacian lowers the weight by one and costs at most one
+power of $N$. The cleared operator $dZ$ increases grade by at most
+two, by Eq.~\eqref{action} and the degree of $d\mu$.
+After clearing $d^j$ and multiplying by the initial squared norm, the
+two sides of the $j$th moment identity are polynomials of degree at
+most $2j+4\le16$. Thus equality at each of the $19$ integers from
+$3$ through $21$ proves the identities. The implementation also checks
+$60,61,62,1000$ and all pairings of powers through the third.
+This calculation provides a second check of the symbolic recurrence in $N$.
+
+The $279$ lines of witness coordinates give $200$ matrices, including
+the one-dimensional checks. Rational elimination gives the required
+signs. Arb checks $540$ leading determinants, plus $16$ from the six
+disk matrices. Diagonal scaling by positive powers of two or their
+reciprocals preserves each sign by congruence. Additional tests use
+$124$ Cartesian derivative examples, $40$ colour averages and $140$
+Fischer contractions. These examples test the implementations. The
+polynomial identities follow from the product rules.
+
+\clearpage
+\section{Radial trial energies}\label{triallist}
+For the operator $h_M$ of Sec.~\ref{conf} each entry $u_j$ below
+means
+\[
+             \frac{u_j}{10^6}< e_{M,j}<\frac{u_j+1000}{10^6}.
+\]
+The two node counts are $j$ and $j+1$. The last derivative sign
+excludes equality at either endpoint. The product comparisons use only
+the left endpoint. A dash means that the level is unnecessary.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\qquad}rrrr}
+\toprule
+$M$&$u_0$&$u_1$&$u_2$&$u_3$&$M$&$u_0$&$u_1$&$u_2$\\
+\midrule
+3&2338066&4087906&5520515&6786666&36&12916093&13742056&14547305\\
+4&2872055&4492973&5867069&7097723&37&13155943&13974574&14773196\\
+5&3361213&4884409&6207579&7405623&38&13393627&14205180&14997388\\
+6&3817467&5262937&6541507&7709695&39&13629221&14433934&15219929\\
+7&4248141&5629666&6868839&8009660&40&13862797&14660894&15440866\\
+8&4658126&5985708&7189774&8305443&41&14094421&14886116&15660245\\
+\addlinespace
+9&5050885&6332074&7504602&8597075&42&14324158&15109651&15878109\\
+10&5428982&6669652&7813643&8884647&43&14552067&15331548&16094497\\
+11&5794382&6999219&8117217&9168284&44&14778206&15551855&16309449\\
+12&6148632&7321447&8415633&9448122&45&15002628&15770615&16523001\\
+13&6492977&7636925&8709183&9724306&46&15225384&15987872&16735191\\
+14&6828437&7946167&8998137&9996980&47&15446523&16203665&16946050\\
+\addlinespace
+15&7155864&8249624&9282748&10266286&48&15666090&16418034&17155613\\
+16&7475973&8547697&9563247&10532360&49&15884129&16631014&17363910\\
+17&7789379&8840741&9839846&10795331&50&16100682&16842642&17570970\\
+18&8096608&9129074&10112744&11055326&51&16315788&17052951&17776823\\
+19&8398120&9412978&10382120&11312460&52&16529486&17261973&17981497\\
+20&8694318&9692712&10648144&11566847&53&16741811&17469739&18185017\\
+\addlinespace
+21&8985558&9968506&10910969&11818590&54&16952799&17676279&18387409\\
+22&9272155&10240572&11170739&---&55&17162482&17881620&18588697\\
+23&9554392&10509100&11427588&---&56&17370892&18085791&18788906\\
+24&9832523&10774267&11681638&---&57&17578059&18288818&18988057\\
+25&10106776&11036233&11933005&---&58&17784013&18490725&19186173\\
+26&10377360&11295146&12181797&---&59&17988781&18691537&19383275\\
+\addlinespace
+27&10644462&11551143&12428113&---&60&18192390&18891278&19579384\\
+28&10908255&11804349&12672048&---&61&18394866&19089969&---\\
+29&11168898&12054883&12913689&---&62&18596234&19287633&---\\
+30&11426535&12302853&13153118&---&63&18796518&19484291&---\\
+31&11681300&12548360&13390414&---&64&18995740&19679961&---\\
+32&11933318&12791498&13625650&---&65&19193924&---&---\\
+\addlinespace
+33&12182704&13032357&13858893&---&66&19391089&---&---\\
+34&12429563&13271018&14090210&---&67&19587257&---&---\\
+35&12673995&13507560&14319661&---&68&19782448&---&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the entries for $(M,j)=(5,0)$ and $(9,0)$ give the
+two lower trials used in the five-matrix comparison. For that
+particular product there is no oscillator expectation to subtract.
+The factor $1/2$ converts the displayed radial units to the block
+units at $d=4$.
+
+\clearpage
+\section{Formal scope and reproducibility}\label{formal}
+The proof combines analysis, finite computation and partially formalized
+algebra. Lean 4.37.1 compiled $38$ theorems with zero occurrences of
+\texttt{sorry}. They cover the abstract algebraic reduction including
+the rank argument, selected radial inequalities, the sixth-moment
+expansions and signs given the moment polynomials, and the joining of
+the finite cases with the analytic tail. Of these $38$, the proof of
+\texttt{YM.allFinite} uses $17$ including itself. The other $21$
+are auxiliary. The formal hypothesis for the odd identity already
+contains the required comparison and inclusion. The fourth-moment
+contraction takes the pairing tensor as input.
+
+For the intended application of \texttt{liftedFloor}, equip the real
+even form domain with the inherited $L^2$ inner product. Completeness
+in this norm is unnecessary. Take coordinates in $\operatorname{ran}\Pi$
+for the projection, fix the trial space $V$, and set the residual to
+$(1-\Pi)(\HH-L)v$ there, extending it by zero elsewhere. The restricted
+images are polynomial Gaussians in the form domain. A pair of even
+eigenvectors supplies the injective plane. The proof uses fixed
+data throughout. For example, on a space containing a two-plane, take
+the energy $e\|u\|^2$, zero projection to a real line, zero trial space
+and zero residual. The validity condition then requires $L+\delta\le e$,
+which fails at $e=L+\delta/2$ despite $e>L$.
+
+At two matrices there is no odd sector. In the formal minimum use
+$\max(e,L)$ for the absent normalized odd argument, where $e$ denotes
+the second even energy divided by $F$. Its lower bound is automatic
+and $\min(e,\max(e,L))=e$. The supplementary lemma \texttt{twoSlots}
+implements this convention. The main formal table proves the uniform
+finite lower estimate and the special value at two. A second lemma,
+\texttt{tableExact}, checks the precise four finite bands. These are
+two of five supplementary checks outside the count of $38$.
+
+The operator, domain arguments, Haar law, odd comparison, spectral
+pair, ground ceiling and the connection of the signs to the physical
+form require the arguments in the paper. The Sturm and Arb certificates
+and the interpretation of the finite witnesses are verified externally
+to Lean. All axiom lists are contained in the standard set
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+All $68$ changed statements ($56+12$) failed with diagnostics in their
+own declarations after importing clean builds. The unchanged controls
+passed. This tests reuse of the proofs under changes to the statements.
+A failure does not establish that the changed statement is false.
+
+Both numerical suites ran at $256$ and $512$ bits in release and
+instrumented builds with address and undefined-behaviour sanitizers
+and signed-overflow traps. Two Linux x86-64 builds used Clang 18.1.3 and
+FLINT 3.0.1. The Darwin arm64 build used Apple Clang 21 and FLINT 3.6.0.
+The trust assumptions include those host builds, FLINT/Arb~\cite{arb},
+GMP, GMPXX, MPFR, Python, SymPy, the compilers and runtimes, and the
+Lean kernel for the formal implications. Agreement across hosts tests
+execution stability. The numerical implementations share proposed
+inputs and the mathematical reduction. The companion archive contains
+all trial energies, witnesses, source, versions, logs and reproduction
+commands. No external spectral database is needed.
+
+\clearpage
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

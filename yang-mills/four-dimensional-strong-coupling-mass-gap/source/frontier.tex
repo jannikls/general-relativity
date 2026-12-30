@@ -1,0 +1,108 @@
+\section{SU(3). A finite table for the waiting sites}\label{finite}
+The product bound pays for a continuation at every site independently. When few sites are waiting, many combinations of contacts are impossible. We now specify the finite inequalities that exploit this fact. They are upper-bound tests, so the procedure used to find the test vector is immaterial.
+
+\begin{definition}[State and value]\label{state}
+Factor out all flags. A state $(a,s,b,t,m)$ has $a,b$ active sites on the two sides, of which $s,t$ are high. On the second side $m=1$ designates a defining site with at most four choices, $m=2$ designates such a high site and $m=0$ designates none. Require $0\le s\le a$, $0\le t\le b$, $b>t$ if $m=1$ and $t>0$ if $m=2$. For $m=0$ put the larger of $(a,s),(b,t)$ first in lexicographic order. Keep $a+b\le20$ for unmarked states and $a+b\le12$ for marked states. Signs and high trialities are tested in the rows, without enlarging this index.
+\end{definition}
+
+Set $U=10^{14}$ and write $[x]^\uparrow=\ceil{Ux}/U$. The value $V$ is the supplied integer divided by $U$ in increasing lexicographic order of the five coordinates. The file \texttt{logs/frontier.json} contains, in order, the coupling and multiplier in thousandths, the unmarked cutoff, the two integer potential lists, the integer flag factor and the list of values. For example, the first three numerators are $10^{14},514003304396,164163050117$. The product cap is the rounded-up product from \eqn{potential} at degree five, using degree four on a marked site. For a missing marked state use its canonical unmarked state if present, and otherwise its unmarked cap. A missing unmarked state uses its cap. All entries must be between zero and their caps, with $V(\varnothing)=1$.
+
+\begin{lemma}[Choice of a site]\label{contacts}
+Among $n$ candidates on one side and $b$ opposite active sites, there is a candidate with at most $d$ active contacts, where $d=0$ for $b=0$. Otherwise use the largest $d\le\min(b,j)$ satisfying
+\begin{equation}\label{contact}
+ b\binom{k}{2}+lk\le D(n),\qquad n\binom d2\le D(b),\qquad
+ nd=kb+l,\quad 0\le l<b,
+\end{equation}
+where $j$ is the choice bound of a candidate and $D(n)=\min\{2\binom n2,\binom n2+n\}$.
+\end{lemma}
+\begin{proof}
+Two same-side sites have at most two common neighbors. A pair with two lies on a square of the graph. By Lemma~\ref{orbits} at most two such squares pass through a given candidate. Thus the graph of exceptional pairs has degree at most two, and at most $n$ edges. Summing common neighbors over pairs gives at most $D(n)$. If all candidates have at least $d$ contacts, distribute $nd$ incidences over $b$ sites. The sum of pair counts is minimized by counts differing by at most one, since moving one incidence from the larger to the smaller lowers the sum when the difference exceeds one. This gives the first test. Counting pairs in the opposite direction gives the second. Both hold for the actual minimum.
+\end{proof}
+
+\subsection{Single-site rows}
+The following rules give one action for each nonempty class on either side, plus one action for the designated site when a mark exists. For a class action choose a minimum-contact site among the $n$ members of that class, with $j=5$. For a marked action take that site alone, with $n=1,j=4$. The designation gives no assurance that its site minimizes contacts in its class. Name the processing side first for this step, forget any old mark after choosing the action, and pad missing choices to $j$ with private fresh neighbors. A real decision extends by absence on the padding.
+
+A row fixes the old sector and contact profile. Range over $i$ defining and $h$ high contacts with $i\le b-t$, $h\le t$, $i+h\le d$ from \eqn{contact}. Of the $i$ contacts let $g$ have plus sign, with $0\le g\le i$. Conjugate the full row to reduce the old sector to $+,H_0,H_1$. For $H_0$ it suffices to take $g\le\lfloor i/2\rfloor$. Use the contact list consisting of these plus, minus and high neighbors in blocks, then fresh neighbors. Permuting this list only permutes the assignments to be summed.
+
+For each of the $4^j$ ordered assignments of absence, $+,-,H$, use its coefficient \eqref{W}. Remove the chosen site. On a fresh position add the arriving site, if any, to the opposite counts. A missed active site stays, now with at most four choices. Remove every hit active site, counting one required collision $u$ or one optional collision $v$ by the rule after Lemma~\ref{pinch}. Let $(a',s',b',t')$ be the resulting counts before reinserting collision results. The continuation is
+\begin{equation}\label{envelope}
+ \max_{\substack{0\le z\le v\\0\le l\le u+v-z}}
+ q_0^z V(a',s',b'+u+v-z,t'+l,m').
+\end{equation}
+Here $z$ results become flags and $l$ of the survivors are high. For $m'$ mark a high miss if one exists, else a defining miss if one exists. In the absence of a miss, mark a high surviving collision if $l>0$, else a defining survivor if $u+v-z>0$, else use zero. Every designated site has at least two decided incidences. Multiply the continuation by the assignment coefficient and sum. The action passes exactly when every row sum is at most the proposed entry.
+
+\subsection{Two sites on an occupied side}
+If the opposite side is empty one can process two sites at once. For each possible unordered pair of classes, allow $d'=0,1,2$ shared undecided destinations. Reduce the upper end to one for equal classes with more than three candidates, or for unlike classes when one has more than two candidates. In either case the exceptional-pair degree bound in Lemma~\ref{contacts} supplies a suitable pair. The two sites are on the same side so neither consumes an edge of the other.
+
+Use five positions per site with the first $d'$ positions shared. List all pairs of ordered assignments and multiply the two coefficients. For two defining old slots try $(+,+)$ and $(+,-)$ as separate rows. For a defining and a high slot use $(+,H)$, and for two high slots use $(H,H)$. Each $H$ here takes the maximum over its three trialities separately for each pattern. Merge the shared destinations. A lone arrival adds a fresh site. A double arrival is a collision, required or optional as before. Remove both processed sites and apply \eqn{envelope}.
+
+\emph{The pair action retains a mark on a surviving shared collision.} There are no active misses in this action. If there are $u+v-z>0$ survivors, $m'=2$ for $l>0$ and $m'=1$ otherwise. Both processed edges at the designated site have been decided. A single arrival at a shared position is treated as fresh even though one could also lower its degree. These conventions distinguish the pair action from the root layer below. For the precise rounding, aggregate products with common fresh total, fresh high count, $u,v$ and round the coefficient sum of each group up by $[\,\cdot\,]^\uparrow$ before multiplying by \eqn{envelope}.
+
+\begin{proposition}[Finite verification]\label{vector}
+The table has $8076$ entries. Exactly four use the product cap, the empty entry and the three states $(a,0,20-a,0,0)$ for $a=10,11,12$. Each other entry admits an action passing all of its rows.
+\end{proposition}
+\begin{proof}
+This is a finite integer comparison. For precision, the following is an alternative specification of the entire test. Enumerate $a=0,\ldots,20$, $s=0,\ldots,a$, $b=0,\ldots,20-a$, $t=0,\ldots,b$, $m=0,1,2$ in nested order, applying Definition~\ref{state}. Assign consecutive integers from the supplied vector to the states in this order, checking that the lengths agree. For a proposed action and row, group assignments by the same continuation data $K=(a',s',b',t',u,v,\text{miss class})$. Let $w_K$ be the integer coefficient in units $U^{-1}$ after the indicated grouping. Write $Y=UV$. Compute
+\begin{equation}\label{rowtest}
+ \sum_K w_K\,\max_{z,l}\big\{Y(\text{successor})\,1004^z1000^{5-z}\big\}
+ \ \le\ Y(\text{input})\,U\,1000^5 .
+\end{equation}
+There are at most five optional collisions. Reject an action on the first failure and reject a non-cap state if all actions fail. These tests give $8072$ successful non-cap entries. The comparison uses no tolerance. The mathematical implication follows by induction on remaining sites, since a successor of equal or larger table index is still on strictly fewer unprocessed sites. The cap was established independently of table improvements. The flag step is discharged by the restricted root calculation next.
+\end{proof}
+
+\subsection{The root and its first layer}
+Number the root edges so $(0,1)$ and $(2,3)$ are the two pairs in Lemma~\ref{orbits}. For each subset $I$ of the six positions let $B_I$ bound the site-connected component sum with exactly $I$ occupied at the root. Put $B_\varnothing=0$. Singletons integrate to zero. Assign signs or $H$ to the occupied positions and use the trivial row $W_{ijh;0}$. For each pattern use the smaller of $V(k,h,0,0,0)$, $k=|I|$, and the following layer bound.
+
+Process all $k$ new sites. For each site list its five-position patterns with the corresponding old row, using a patternwise high maximum. If both members of a pair are present identify their first destinations. The groups consisting of these pairs and the remaining singletons have no other overlaps. Multiply the coefficients and add fresh counts and collisions, treating a single arrival as fresh. Independent conjugation in each group preserves its output counts and collision classes. If there are $b$ fresh arrivals of which $t$ are high, use
+\[
+ \max_{z,l}\left[q_0^z V(0,0,b+u+v-z,t+l,0)\right]^\uparrow
+\]
+with the ranges of \eqn{envelope}. This particular layer uses \emph{unmarked} values. The sum is computable by convolving the four-count lists of the separate groups.
+
+When $k=2$ and both sites are defining, improve the terms in which each sends just one defining edge. For sites $i,j$ adjacent to the root $o$, count ordered choices
+\[
+ x\in\mathcal N(i)\setminus\{o\},\quad y\in\mathcal N(j)\setminus\{o\},
+ \qquad x\ne y,\quad
+ (\mathcal N(x)\cap\mathcal N(y))\setminus\{i,j\}=\varnothing .
+\]
+For these two new sites one may force zero overlap in the next pair calculation. The check on the $32$ types and $15$ unordered pairs per type gives
+\[
+\begin{array}{c|rrrr}
+\text{shared destinations of }i,j\text{ besides }o&0&0&0&1\\
+\text{separated choices out of }25&18&20&25&22\\
+\text{frequency}&256&128&32&64 .
+\end{array}
+\]
+Let $D_0$ be the rounded-up zero-overlap pair row for two defining slots. It is sign independent since the two patterns have disjoint destinations. Subtract from the unrounded layer sum
+\begin{equation}
+ n_{\rm sep}\,W_{100;+}^2\max\{0,V(2,0,0,0,0)-D_0\},
+ \qquad n_{\rm sep}=18\ \text{or}\ 22
+\end{equation}
+according as the original pair has no shared destination or has one. Each subtracted term was present with exactly that squared coefficient. At a boundary first pad the sum to all infinite-lattice choices, apply the improvement to the corresponding terms and only then use positivity to dominate the restricted sum. Round the corrected layer up in units $1/U$ before taking the minimum with the table value.
+
+\begin{lemma}[Root sums]\label{roots}
+Summing the trivial coefficient times the chosen continuation over patterns gives the following values exactly on the $10^{-28}$ grid.
+\begin{align}
+ \sum_I B_I &=0.0086736509611733699910523782,\nonumber\\
+ \max_{|J|=2}\sum_{I\cap J=\varnothing}B_I
+ &=0.0036595449136648023415227284 < v_f=0.003660 .\label{restricted}
+\end{align}
+The loads $\sum_{I\ni i} B_I$ are below $A_0=0.003489$ for the four paired positions and $B_0=0.002942$ for the other two.
+\end{lemma}
+\begin{proof}
+Index the vector by $\sum_{i\in I}2^i$, initialize its $64$ integers to zero and accumulate the products of the two integer numerators just described. Summing with bit $i$ set gives the numerators
+\[
+ 34884208648931784946432642\quad\text{(paired)},\qquad
+ 29416606906744160796747476\quad\text{(unpaired)} .
+\] Summing unconditionally and taking the largest sum with two prescribed bits clear gives \eqn{restricted}. The full vector is supplied in \texttt{logs/bounds.json}. Since $1+v_f\le q_0$, Proposition~\ref{induction} now proves all the completion estimates simultaneously.
+\end{proof}
+
+\subsection{Reconstruction without the supplied vector}\label{alternate}
+There is also a short way of specifying a second witness entirely by recurrence. Start every entry at its product cap. In each of $72$ synchronous rounds compute all action rows from the preceding vector, this time rounding each continuation in \eqn{envelope} upwards to the same grid before multiplying by its coefficient. Round each row sum up to the grid. Replace every nonempty value by the smaller of its present value and the minimum over actions of the maximum over their rows. Leave the empty value at one.
+
+Every iterate is a valid bound. Indeed it decreases coordinatewise, and every row is increasing in the successor entries. An improvement made at any round thus keeps its certifying action at all later rounds. Alternatively apply \eqn{rowtest} afresh at the last round. The root test at scale $10^{28}$ gives the integer numerators below in the order total, restricted, paired and unpaired.
+\begin{gather*}
+ 86736462159246780907484648,\qquad 36595433928909933893772060,\\
+ 34884188802670875047110147,\qquad 29416587394775490366473845 .
+\end{gather*}
+All four comparisons hold with the same stated budgets. The proof uses only a finite descent and does not require the limiting value of any iteration.

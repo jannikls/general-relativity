@@ -1,0 +1,99 @@
+\section{SU(2). The visit interaction and the source bound}\label{soft}
+Packets are used only for positive estimates. In the exact partition sum the objects are the paired polymers of Definition~\ref{paired}. Let $D_g$ be the labels of $g$, $L_g$ its sum of edge spins and
+\begin{equation}\label{mus}
+ \mu_g=|w_g|\exp(p|D_g|+aL_g).
+\end{equation}
+
+\begin{lemma}[Two loads and a local improvement]\label{loads}
+For any label $d$ and site $v$,
+\begin{equation}
+ \sum_{g:d\in D_g}\mu_g\le p,\qquad
+ \sum_g k_v(g)\mu_g\le p .
+\end{equation}
+If two distinct incident labels at $v$ are forbidden, the second bound improves to $v_*=p-28t^6$.
+\end{lemma}
+\begin{proof}
+Every neutral multiset partitions into packets by successively taking a minimal neutral submultiset. The packets of a label-connected family are connected by common labels. If loop types have multiplicities $m_i$ and a partition uses $n_j$ packets of type $j$ containing $b_{ji}$ loops of type $i$, its number of realizations on labelled copies is
+\[
+ \frac{\prod_i m_i!}{\prod_j n_j!\prod_{j,i}(b_{ji}!)^{n_j}} .
+\]
+This follows by permuting the copies of each loop and forgetting order within packets and among identical packets. Divide by the initial $\prod_i m_i!$. Thus summing over packet partitions with their indicated factorials only enlarges the bound. The same count holds with a distinguished occurrence. Separate the visit products between packets by Lemma~\ref{walk}.
+
+Each packet of length $l$ has at most $l/2$ labels. Allow $p$ per label for tree attachments and $p$ per label for deletion. One may charge repeated labels in distinct packets separately. Since there is at most one face multiplier per occupied edge and $r_*>1$, all these costs fit by
+\begin{equation}\label{tilt}
+ u r_* e^{p+a}=0.200225(1.00005)e^{0.005197}<0.20128=t .
+\end{equation}
+Apply Lemma~\ref{tree} at a packet through a prescribed label or marked site, using Proposition~\ref{pack} for both the child and root bounds. This gives the two estimates.
+
+For the improvement list simple neutral six-cycles through $v$. Start at $v$, append neighbors without repetition until returning on step six, require empty odd set and identify reversal. There are twelve at each type. For each unordered pair of forbidden neighbors count the cycles whose first or last edge touches that pair at $v$. Among the $32\binom62=480$ cases the frequencies are $384$ with seven and $96$ with eight. Each forbidden singleton in the unrestricted packet sum costs $4t^6$, since all visits are simple. In the positive estimate after tree enlargement these terms occur in $48t^6$ in \eqn{neutral}. Remove at least seven there. The estimate applies also to a subgraph by comparison to the full graph with the same exclusions.
+\end{proof}
+
+\subsection{Deletion with a background of visits}
+\begin{definition}[Background partition sum]\label{background}
+For any subfamily $\mathcal A$ of the cutoff gas, any multipliers $|\eta_g|\le1$ and nonnegative integer backgrounds $k_v$, put
+\begin{equation}\label{gas}
+ Z_{\mathcal A}(k)=
+ \sum_{\substack{\mathcal F\subset\mathcal A\\D_g\ {\rm disjoint}}}
+ \prod_{g\in\mathcal F}(\eta_g w_g)
+ \prod_v\frac{\theta_{k_v+N_v}}{\theta_{k_v}\prod_{g\in\mathcal F}\theta_{k_v(g)}},
+ \qquad N_v=\sum_{g\in\mathcal F}k_v(g).
+\end{equation}
+An available label is one on which occupancy is allowed. Deleting a label removes all species using it. A site is restricted if at least two of its six incident labels are unavailable.
+\end{definition}
+
+\begin{proposition}[Soft interaction]\label{softprop}
+Every sum \eqref{gas} is nonzero. Deletion of a label costs a ratio at most $e^p$ in modulus. Increasing one background at a restricted site by one costs at most $e^a$. Moreover forbidding all visits to any site costs at most $e^p$.
+\end{proposition}
+\begin{proof}
+We induct on the number of available labels, uniformly in the data of Definition~\ref{background}. With none the sum is one. Extracting $g$ from a term leaves its weight multiplied by
+\[
+ \prod_v\frac{\theta_{k_v+k_v(g)}}{\theta_{k_v}\theta_{k_v(g)}}\le1
+\]
+apart from $\eta_g$, because successive $\theta$ ratios decrease. The residual sum excludes $D_g$ and uses the incremented backgrounds.
+
+First delete $d$. Divide the difference by the nonzero sum with $d$ deleted and expand by the unique occupant $g$ of $d$. Within the smaller gas remove the other $|D_g|-1$ labels, then increment its backgrounds. At every used site two distinct paired edges now have forbidden labels. Thus the induction hypothesis applies to each of the $L_g$ increments. The relative difference is at most
+\[
+ \sum_{g:d\in D_g}|w_g|e^{p(|D_g|-1)+aL_g}\le p e^{-p}.
+\]
+The scalar estimate of Lemma~\ref{delete} gives nonvanishing and deletion for the current number of labels.
+
+Next fix $v$ and multiply $\eta_g$ by $x^{k_v(g)}$, $0\le x\le1$, writing $Z(x)$ for the sum. Differentiating marks one polymer and one of its visits. Extract that polymer as above. The remaining explicit power $x^{k_v(g)-1}$ is at most one. For the residual sum use deletion of all its labels, now proved at the current size, and increments only in the smaller gas. We obtain
+\begin{equation}
+ |Z'(x)|\le B |Z(x)|,\qquad B=\sum_g k_v(g)\mu_g\le p .
+\end{equation}
+Nonvanishing for these multipliers permits integration of the logarithmic modulus to give $|Z(x)|\le e^{B(1-x)}|Z(1)|$. At zero this proves the site deletion assertion.
+
+For $k_v=k$, one increment multiplies a term of degree $N$ in $x$ by $(k+2)/(k+2+N)$. Its change, summed over terms, is exactly $-\int_0^1 x^{k+2}Z'(x)\dd x$, since the integral on $x^N$ is $N/(k+2+N)$. At a restricted site the modulus of the relative change is at most
+\begin{equation}\label{softbudget}
+ v_* e^p/3=(p-28t^6)e^p/3<0.000837=a.
+\end{equation}
+The ratio is therefore at most $1+a\le e^a$. This closes the induction. In particular removing all labels gives a lower bound $e^{-p\#D}$ for the vacuum modulus, independent of the spin cutoff, where $\#D$ counts all labels of the box.
+\end{proof}
+
+\subsection{Paths and their remaining odd labels}
+\begin{proposition}[Arbitrary sources for two colors]\label{source2}
+Theorem~\ref{insert} holds for $\SU(2)$.
+\end{proposition}
+\begin{proof}
+Write $\mathcal S$ for the link support. After gauge fixing hold the supported sites $W$ and supported labels fixed. Also protect every label of an edge with two pinned sites. Denote the union of protected labels by $H$. Then $|H|\le |\mathcal S|+6|W|$. Keep the fixed--fixed factors outside the expansion at cost at most $1+r_*(e^{\beta_*}-1)<4$ each, also for truncated factors, by Lemma~\ref{dom}.
+
+In the paired expansion of the remaining spins retain every group with a terminal or a protected label. All other groups give exactly the vacuum gas with the pinned sites, protected labels and retained labels forbidden and backgrounds increased by retained visits. At each such increment two incident labels have been removed. The ratio to the full vacuum sum is independent of the values of the protected variables and of the retained label values. The center sign test outside $H$ can therefore be applied to the retained integral before bounding it. If $L$ is retained length, there are at most $L/2$ distinct unprotected retained labels. Proposition~\ref{softprop} bounds the ratio by
+\begin{equation}
+ \exp\{p(|W|+|H|)+pL/2+aL\} .
+\end{equation}
+Indeed first forbid visits at pinned sites, then remove the indicated labels, then increase the backgrounds. The visit bound and label deletion hold for any restricted subfamily, including the one obtained after a site deletion.
+
+In the walk bound, start with all paths. While there is an odd label outside $H$, append a remaining loop odd at the first such label. The remaining loops can always do this by parity. Summing the cost of the sequence, including length zero, costs at most $(1-2S)^{-1}$ by Lemma~\ref{marking}. The remaining loops now have total signature contained in $H$. Prescribe this signature in at most $2^{|H|}$ ways. Starting with that target, toggle by a loop odd at the first pending label until the target is exhausted. This costs a second $(1-2S)^{-1}$. These two sequences and the paths are called seeds. Their union has even incidence outside $H$.
+
+The unused loops are neutral and partition into packets. Every component of packets is attached through labels to seeds or $H$, because the original groups were retained by exactly these connections. At seed length $L_s$ at most $L_s/2$ unprotected seed labels are available for attachment. The forest costs $e^{p(L_s/2+|H|)}$ at the seeds, with at most $p/2$ per step for descendant attachments. Combining with deletion leaves \eqn{tilt} for all steps and at most $e^{p|W|+2p|H|}$ outside. The counting with prescribed seeds follows by labelling the copies before selection, as in Lemma~\ref{loads}. Distinguishing an ordered sequence of repairs and partitioning the remainder overcounts at least one selection for each admissible multiset. The path multiplicity factorials remain.
+
+Orient each path from a pin. There are six initial choices, at most five at each subsequent step and a terminal factor already covered by the five in \eqn{walkweight}. For length $l\ge2$ apply Lemma~\ref{loss} to the $l-2$ turns before the final turn. A pin cannot be internal, so keeping the initial pin in the history adds no discount and the final pin is never charged. Including the length-one upper term gives per starting site
+\begin{equation}\label{paths}
+ 30t\left(1+\frac{C_1 f}{1-y}\right)<6052 .
+\end{equation}
+The unordered path sum is bounded by the exponential of $6052|W|$. For $s=|\mathcal S|\ge1$, the complete multiplier besides $\norm f_\infty$ is thus at most
+\[
+ 4^{6s}e^{6052s+15ps}2^{7s}(1-2S)^{-2}<e^{10000s},
+\]
+using $|W|\le s$, $|H|\le7s$ and $S<1/5$ for the ordinary load in \eqn{S}. Empty support is immediate. The uniform denominator bound of Proposition~\ref{softprop} and uniform absolute convergence of the single-face expansions in a finite box permit removal of the cutoff. This completes the proof.
+\end{proof}

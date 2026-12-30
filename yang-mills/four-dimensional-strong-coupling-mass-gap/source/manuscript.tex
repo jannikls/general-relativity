@@ -1,0 +1,178 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Computer-Assisted Strong-Coupling Mass Gap and Asymptotic Wilson Area Law for Four-Dimensional SU(3) and SU(2) Lattice Gauge Theory}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sect}[1]{Sec.~\ref{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\raggedbottom
+\begin{document}
+\title{Computer-Assisted Strong-Coupling Mass Gap and Asymptotic Wilson Area Law\texorpdfstring{\\}{ }for Four-Dimensional SU(3) and SU(2) Lattice Gauge Theory}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+For pure Wilson lattice gauge theory at fixed lattice spacing, we prove a lower bound on the physical transfer gap uniform in finite free spatial boxes. The same bound holds for the lower asymptotic tension of fundamental coordinate rectangles as both sides diverge. With weight $\exp(\beta\Re\tr U_p/N)$ per unoriented plaquette, the bounds are $\log(1.0001)$ for $\SU(3)$ on $0\le\beta\le1.150$ and $\log(1.00005)$ for $\SU(2)$ on $0\le\beta\le0.8232$. We construct the infinite-volume free state and prove the transfer bound there. The common estimate controls complex plaquette activities with arbitrary bounded local gauge-invariant insertions. For $\SU(3)$, trace-norm contraction permits early resolution of the irreducible representations at a collision. For $\SU(2)$, joint visit moments and a finite memory estimate control a gas of walks with even label incidence. An explicit return calculation shows why the unrestricted memory estimate fails at $\beta=0.850$. No continuum limit is taken.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Strong coupling in four-dimensional Wilson theory}{\small\itshape Strong coupling in four-dimensional Wilson theory}
+\section{Two exponents from one insertion estimate}\label{intro}
+A rectangle of area $A$ needs at least $A$ plaquettes to carry its center flux. Two local observables separated by $n$ time steps need at least $n$ plaquettes to communicate. These elementary statements about orders of vanishing give quantitative estimates at the physical coupling if the normalized expansion is bounded on a circle of radius greater than one. The bound can be expensive in the support of an observable. Its independence of the surrounding volume is essential.
+
+We work in the pure gauge theory of Wilson~\cite{wilson}, with no matter fields. All energies are in lattice units. We address neither the continuum Yang--Mills mass gap nor the scaling of the lattice gap as the spacing tends to zero. The qualitative strong-coupling theory, including positivity and confinement, goes back to Osterwalder and Seiler~\cite{os,seiler}. Our concern is the explicit interval on which the two orders give uniform rates.
+
+\begin{definition}[Free boxes and observables]\label{model}
+Take a finite Cartesian product $\Lambda$ of integer intervals in $\Z^4$, including its links and elementary squares. There is no identification of the ends. Each positive link carries $U_e\in G=\SU(N)$ with normalized Haar measure, and $U_{-e}=U_e^{-1}$. Write $U_p$ for the ordered product along a plaquette boundary. Use each unoriented plaquette once. Set
+\begin{equation}\label{face}
+ w(g)=\Re\tr(g)/N,\qquad Z_0(\beta)=\int_G e^{\beta w(g)}\dd g,\qquad
+ K_\beta=e^{\beta w}/Z_0(\beta),\qquad F_\beta=K_\beta-1 .
+\end{equation}
+The expectation $\av{\cdot}_\Lambda$ is with respect to the product of the $K_\beta(U_p)$ against product Haar, divided by its integral. A gauge transformation acts on $xy$ by $U_{xy}\mapsto h_xU_{xy}h_y^{-1}$. We use bounded measurable invariant functions with specified finite link supports. For supports $S,T$ put $d(S,T)=\ceil{\min_{e\in S,e'\in T}\norm{x_e-x_{e'}}_\infty}$, where $x_e$ is the midpoint. Empty supports give constant observables.
+\end{definition}
+
+\newpage
+\begin{definition}[Gap and lower tension]\label{rates}
+For a finite free spatial box $B$, let $\widehat T_B$ be the symmetric one-step transfer operator on gauge-invariant functions, divided by its top eigenvalue. Its unit vacuum vector is $\Omega_B$. Define
+\begin{equation}
+ m_B(\beta)=-\log\norm{\widehat T_B|_{\Omega_B^\perp}},\qquad
+ m(\beta)=\inf_B m_B(\beta),\qquad
+ \sigma(\beta)=\liminf_{\min(L_1,L_2)\to\infty}
+ \frac{-\log|\av{W}_\Lambda|}{L_1L_2}.
+\end{equation}
+Here $W=N^{-1}\tr U_{\partial R}$ for a fundamental rectangle $R$ in any coordinate plane, $A=L_1L_2$ and $P=2(L_1+L_2)$. The liminf allows any containing boxes and placements. Use $-\log0=+\infty$ and norm zero on a zero space.
+\end{definition}
+
+\begin{mainthm}[Free boxes]\label{main}
+Use the following pairs $(\beta_*,r_*)$.
+\begin{equation}\label{constants}
+ \begin{array}{c|cc}
+ G & \beta_* & r_*\\ \hline
+ \SU(3)& 1.150 & 1.0001\\
+ \SU(2)& 0.8232 & 1.00005
+ \end{array}
+\end{equation}
+Throughout $0<\beta\le\beta_*$, put
+\begin{equation}\label{radius}
+ r=r(\beta)=r_*\,\frac{\beta_* Z_0(\beta)}{\beta Z_0(\beta_*)}\ge r_*,
+ \qquad c_{\partial}=e^{-14}/19 .
+\end{equation}
+Then $m(\beta),\sigma(\beta)\ge\log r$. More precisely,
+\begin{align}
+ |\av{W}_\Lambda|&\le\min\{e^{-c_{\partial}P},e^{10000P}r^{-A}\}
+ \le \exp\left(-\frac{c_{\partial}\log r}{10000+c_{\partial}}A\right),\label{finitearea}\\
+ |\cov_\Lambda(f,g)|&\le 2\norm f_\infty\norm g_\infty
+ e^{10000(|S|+|T|)}r^{-d(S,T)} .\label{cluster}
+\end{align}
+The spectrum off the vacuum is contained in $[0,r^{-1}]$ at each fixed $B$. At $\beta=0$ the transfer has rank one, the rectangle mean is zero, and disjoint supports are independent. In particular the constant lower bounds $\log r_*$ hold on the closed intervals.
+\end{mainthm}
+
+\begin{corollary}[Thermodynamic limit]\label{infinite}
+Free boxes exhausting $\Z^4$ give a translation-invariant state independent of the exhaustion. Equations~\eqref{finitearea} and \eqref{cluster} hold in this state. On the physical Hilbert space reconstructed by time reflection the vacuum is simple and the normalized step on its orthogonal complement has norm at most $1/r$ for $\beta>0$, and zero at $\beta=0$.
+\end{corollary}
+
+Figure~\ref{fig:rates} shows how the bound varies on the intervals. Continuity of the gap, uniqueness for other boundary data and existence of a shape-independent tension limit remain open here. In \eqn{finitearea} the second estimate alone beats one on a square of side $L$ when $L>40000/\log r$. At the two endpoints in the displayed order the first such integer sides are $400020000$ and $800020000$. The last bound in \eqn{finitearea} has a much smaller exponent. The asymptotic statement uses $P/A\to0$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/rates.pdf}
+\caption{\label{fig:rates}The estimate in \eqn{radius} for $\beta\ge1/8$. The two terminal values are positive but smaller than the plotting resolution. The curves show lower bounds on both exponents.}
+\end{figure}
+
+\subsection{Comparison in Wilson units}
+An action written as $\lambda\Re\tr U_p$ or $N\alpha\Re\tr U_p$ gives $\beta=N\lambda=N^2\alpha$. Table~\ref{prior} compares ranges of hypotheses. The geometry and conclusions vary. In particular the decay criterion of Chatterjee~\cite{chat} involves arbitrary boundary conditions. Our area estimate uses center flux directly. Shen~\cite{anis} also obtains gaps with selected couplings arbitrarily large under anisotropic hypotheses.
+\begin{table}[tb]
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\centering
+\caption{\label{prior}Selected four-dimensional bounds in the convention of \eqn{face}. Strict signs indicate open upper ends. The two Hexagon rows identify the files by versioned URL. The later preprint supersedes the earlier numerical comparison.}
+\small
+\begin{tabular}{@{}lcc l@{}}
+\toprule
+Source & $\SU(2)$ & $\SU(3)$ & Scope\\
+\midrule
+Shen, Zhu and Zhu~\cite{szz}&$<1/12$&$<3/16$& Strong coupling, mass gap\\
+Cao, Nissim and Sheffield~\cite{cns}&$<1/6$&$<3/8$& Torus rectangles with side restriction\\
+Bhattacharjee et al., v6~\cite{hexold}&$0.351$&$0.77$& Forest gauge, earlier preprint\\
+Bhattacharjee et al., v7~\cite{hex}&$0.348$&$0.52$& Table II, forest gauge and uniqueness\\
+Rajabu~\cite{periodic}&$0.8123$&---& Large even periodic tori\\
+Rajabu~\cite{raj}&$0.81379$&---& Infinite-volume free state\\
+Theorem~\ref{main}&$0.8232$&$1.150$& All finite free spatial boxes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The line gauge and the $\SU(2)$ strand method owe much to Rajabu~\cite{program,raj}. In particular we use the spinor representation, the parity cover, repairs at marked labels, torus bounds and exclusion of short hexagons. The free-state supplement~\cite{raj} reports a gap of at least $2\times10^{-6}$ up to $0.81379$. The difference of $0.00941$ in the upper coupling compares numbers in the same normalization. The finite-box statement requires a separate argument. We make no exhaustive priority claim and use none of the numerical conclusions of these papers as input.
+
+\subsection{Proof strategy}
+Introduce independent complex variables $z_p$ and replace $K_\beta(U_p)$ by $1+z_p F_\beta(U_p)$. Write $Z_\Lambda(z)$ for the resulting integral and $\av{\cdot}_z$ for the normalized functional. The physical point has all $z_p=1$.
+\begin{mainthm}[Insertion estimate]\label{insert}
+For $0<\beta\le\beta_*$ and $|z_p|\le r(\beta)$, the partition function does not vanish. For every bounded gauge-invariant $f$ supported on $S$,
+\begin{equation}\label{ins}
+ |\av f_z|\le e^{10000|S|}\norm f_\infty .
+\end{equation}
+\end{mainthm}
+The complex domain here is in the $z_p$. The coupling stays real. We first prove the implications of Theorem~\ref{insert}, including the infinite-volume assertion. We then reduce its proof to estimates on a six-regular graph. Sections~\ref{trace}--\ref{threegas} give the $\SU(3)$ argument. Sections~\ref{strand}--\ref{soft} give the $\SU(2)$ argument. Section~\ref{barrier} isolates a restriction on the latter method. Decimal inputs in inequalities are exact rationals unless a rounding direction is stated.
+\input{consequences}
+\input{geometry}
+\input{trace}
+\input{frontier}
+\input{threegas}
+\input{strand}
+\input{memory}
+\input{loops}
+\input{soft}
+\input{barrier}
+\appendix
+\input{numerics}
+\input{formal}
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

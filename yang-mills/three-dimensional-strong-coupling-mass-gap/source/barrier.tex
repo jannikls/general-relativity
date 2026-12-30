@@ -1,0 +1,34 @@
+\section{Two obstructions to extending the two-color estimate}\label{barrier}
+Already at $\beta=1.362$ replacing $r_*$ by $1.0004$ in \eqn{twotilt} with the other parameters fixed gives a step above $0.329$, by the quadratic Taylor lower bound on the exponential. We next separate two more substantial losses. Neither provides an upper bound on the true gap or on the domain of confinement.
+
+\begin{proposition}[Short repairs at $\beta=1.60$]\label{shortfail}
+Keep the packet test, including the unweighted neutral terms from length $14$ through $26$, the specified incoming discount and the soft increment test. Even setting all unknown long tails to zero cannot give closure with radius at least one, for $1\le q\le3/2$.
+\end{proposition}
+\begin{proof}
+Use a single vertex list and a single label list. In lexicographic order of $(x_0,x_1,x_2,i)$ on parity representatives, choose site index three and label index zero, starting at zero. On each list keep twice the neutral sums through $26$ and twice the exact joins $J'_e$. Remove the whole repeated-square contribution even for a child. Call the resulting lower polynomials $A(t),B(t)$ respectively, with the following adjustment. Use $l=1.09$ for $q\ge1.09$ and $l=1$ otherwise. Multiply only the moment-weighted coefficients of degree $n\ge10$ computed at $1.09$ by $(l/1.09)^{n-4}$. The repeat exponent is at most $n-4$ since at least four distinct sites occur. The six-step neutral terms are simple and the degree-eight terms cancel. The unweighted counts remain unchanged. The coefficient loop gives nonnegative polynomials starting with $16t^6$.
+
+Write $x=p+h$. Necessarily $p\ge A$. The smaller incoming saving cannot exceed the repeated-edge saving on the cheapest of four entries. Hence with $d=(1-(1-(l/2)^2)/4)B$ one has $x\ge A+d e^{-x}\ge A+d(1-x)$. The two largest site entries cost at least $A/2$ before the hexagon deduction. By \eqn{softbudget}, the exponent required by this test is at least
+\[
+ Y(t)=\tfrac12\max\{A,(A+d)/(1+d)\}
+       +(A/2-4t^6)(1+A+A^2/2)/3 .
+\]
+This is increasing, since the fraction increases in $d$ up to $A=1$ and thereafter the maximum equals $A$.
+
+Closure needs $u\le t e^{-Y(t)}$. Below $0.363$ use $t$ itself. On $[0.363,0.600]$ take cells $[i,i+1]/10000$, $3630\le i<6000$, dividing the right endpoint by the degree-four exponential sum at the left value of $Y$. Above $0.600$ use $2/([t^{26}]A\,t^{25})$. The exact maxima on the cells are bounded above by $0.362530$ and $0.365892$, respectively. Including the two exterior bounds gives strict upper bounds $0.363$ and $0.366$ by \texttt{barrier.py}. In the first case $u\ge I_2(1.60)/I_1(1.60)>0.36316$, by the positive series with the denominator tail included. In the second $u\ge.4/q>40/109>0.366$. Both are impossible.
+\end{proof}
+
+\begin{proposition}[Unconditioned middle segment at $\beta=1.65$]\label{longfail}
+The unrestricted twelve-position estimate has exponential growth factor greater than $1.08006$ even before the polymer tilt for any $q\ge1$.
+\end{proposition}
+\begin{proof}
+Use the uniform stationary law on the $48$ arc types. There are three predecessors and three successors per arc. Count returns to the actual starting site with no constraint at the cyclic join, propagating each ordered pair $(a,b)$ to $(b,c)$ for $c\ne a$. At lengths $2,4,\ldots,12$ the two profiles are $(0,2,16,102,680,5034)$ and $(0,4,8,124,672,5292)$ with multiplicities eight and four. Thus the mean repeat count after the initial transient is
+\[
+ \eta=\frac1{12}\sum_v\sum_{n=2,4,\ldots,12}
+ \frac{C_{v,n}}{4\cdot3^{n-1}}=\frac{11822}{177147}.
+\]
+The charge for $j\le3$ is at least $(2/3)^j$. Jensen applied to the total repeat count gives a lower exponential rate of at least $e^{-\eta\log(3/2)}\ge1-\eta/2$ for the mean weight. Restoring branching and the smallest single-step input gives
+\[
+ 3\frac{I_2(1.65)}{I_1(1.65)}(1-\eta/2)>1.08006 .
+\]
+The last comparison uses degree $55$ with the remainder of Appendix~\ref{arithmetic}. A contracting positive vector for this finite unconditioned operator would contradict this growth. Retaining information about the final signature in the middle could change the test.
+\end{proof}

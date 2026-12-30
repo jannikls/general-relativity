@@ -2,8 +2,7 @@
 
 ## 2026-12-30
 
-- Added preprints on Evans–Coleman radiation-fluid critical collapse (`50 pp.`), inner-extremal regular black hole quantum Unruh flux blowup (`27 pp.`), eternal Kerr inner-horizon all-mode quantum flux bounds (`21 pp.`), the Demmel–Saueressig–Zanusso $f(R)$ fixed-point smoothness obstruction and analytic crossing (`25 pp.`), near-extremal Kerr spin-two Efimov scaling and quadratic-gravity throats (`37 pp.`), arbitrary-multipole black-hole gyroscopic tidal exchange (`27 pp.`), and dimensional-regularization scheme conversion for 4D black-hole cubic Love numbers (`34 pp.`).
-- Linked the companion repository [jannikls/yang-mills](https://github.com/jannikls/yang-mills) for lattice and matrix Yang–Mills preprints.
+- Added preprints on Evans–Coleman radiation-fluid critical collapse (`50 pp.`), inner-extremal regular black hole quantum Unruh flux blowup (`27 pp.`), eternal Kerr inner-horizon all-mode quantum flux bounds (`21 pp.`), the Demmel–Saueressig–Zanusso $f(R)$ fixed-point smoothness obstruction and analytic crossing (`25 pp.`), near-extremal Kerr spin-two Efimov scaling and quadratic-gravity throats (`37 pp.`), arbitrary-multipole black-hole gyroscopic tidal exchange (`27 pp.`), dimensional-regularization scheme conversion for 4D black-hole cubic Love numbers (`34 pp.`), 4D $SU(3)$ and $SU(2)$ strong-coupling lattice mass gap and Wilson area law (`37 pp.`), 3D $SU(3)$ and $SU(2)$ strong-coupling lattice mass gap and Wilson area law (`42 pp.`), and the uniform all-finite-$N$ bosonic $SU(2)$ Yang–Mills matrix mass gap (`26 pp.`).
 
 ## 2026-12-29 (post-v1.1.0)
 

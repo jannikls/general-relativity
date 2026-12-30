@@ -1,0 +1,176 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Computer-Assisted Strong-Coupling Mass Gap and Asymptotic Wilson Area Law for Three-Dimensional Lattice SU(3) Yang-Mills Theory on [0, 2.000] and SU(2) on [0, 1.362]}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sect}[1]{Sec.~\ref{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\raggedbottom
+\begin{document}
+\title{Computer-Assisted Strong-Coupling Mass Gap and Asymptotic Wilson Area Law\texorpdfstring{\\}{ }for Three-Dimensional Lattice SU(3) Yang--Mills Theory on [0, 2.000]\texorpdfstring{\\}{ }and SU(2) on [0, 1.362]}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+For three-dimensional Wilson $\SU(3)$ theory at fixed lattice spacing, we prove a transfer-matrix mass gap and an asymptotic area law for fundamental rectangular Wilson loops throughout $0\le\beta\le2.000$. Both exponents are at least $\log(1.0005)>0.00049987504$ in lattice units. We use one factor $\exp(\beta\Re\tr U_p/N)$ per unoriented plaquette. The gap holds on every finite free spatial box and in the state reconstructed along arbitrary free exhaustions. The proof resolves representation collisions before the next Haar integration. Trace-norm contraction, triality and exact low-dimensional multiplicities reduce the resulting inequalities to a finite table and a bound for all remaining representations. For $\SU(2)$, a separate expansion in walks gives both exponents at least $\log(1.0002)>0.00019998000$ through $\beta=1.362$. The area exponent is a lower limit as both sides diverge. We give explicit coupling-dependent bounds, including the perimeter cost at finite size.
+\end{abstract}
+\maketitle
+\pagestyle{myheadings}
+\markboth{\small\itshape Strong coupling in three-dimensional Wilson theory}{\small\itshape Strong coupling in three-dimensional Wilson theory}
+\section{Two exponents in free boxes}\label{intro}
+A connected plaquette set can transport a correlation across a distance $n$ only at order at least $n$. Transporting the center flux of a rectangle costs at least its area in plaquettes. What is harder to arrange is convergence beyond the physical weight, uniformly in the surrounding volume. We prove such convergence for normalized local expectations. For three colors the key saving comes from deciding, at a site with two incoming representations, whether the trivial representation is even possible. A second saving comes from inspecting each remaining link variable only once.
+\begin{definition}[Free boxes and observables]\label{model}
+Take a finite Cartesian product $\Lambda$ of integer intervals in $\Z^3$, including its links and elementary squares. There is no identification of the ends. Each positive link carries $U_e\in G=\SU(N)$ with normalized Haar measure, and $U_{-e}=U_e^{-1}$. Write $U_p$ for the ordered product along a plaquette boundary. Use each unoriented plaquette once. Set
+\begin{equation}\label{face}
+ w(g)=\Re\tr(g)/N,\qquad Z_0(\beta)=\int_G e^{\beta w(g)}\dd g,\qquad
+ K_\beta=e^{\beta w}/Z_0(\beta),\qquad F_\beta=K_\beta-1 .
+\end{equation}
+The expectation $\av{\cdot}_\Lambda$ is with respect to the product of the $K_\beta(U_p)$ against product Haar, divided by its integral. A gauge transformation replaces $U_{xy}$ by $h_xU_{xy}h_y^{-1}$. We use bounded measurable invariant functions with specified finite link supports. For supports $S,T$ put $d(S,T)=\ceil{\min_{e\in S,e'\in T}\norm{x_e-x_{e'}}_\infty}$, where $x_e$ is the midpoint. Empty supports give constant observables.
+\end{definition}
+
+
+\begin{definition}[Gap and lower tension]\label{rates}
+For a finite free spatial box $B$, let $\widehat T_B$ be the symmetric one-step transfer operator on gauge-invariant functions, divided by its top eigenvalue. Its unit vacuum vector is $\Omega_B$. Define
+\begin{equation}
+ m_B(\beta)=-\log\norm{\widehat T_B|_{\Omega_B^\perp}},\qquad
+ m(\beta)=\inf_B m_B(\beta),\qquad
+ \sigma(\beta)=\liminf_{\min(L_1,L_2)\to\infty}
+ \frac{-\log|\av{W}_\Lambda|}{L_1L_2}.
+\end{equation}
+Here $W=N^{-1}\tr U_{\partial R}$ for a fundamental rectangle $R$ in any coordinate plane, $A=L_1L_2$ and $P=2(L_1+L_2)$. The liminf allows any containing boxes and placements. Use $-\log0=+\infty$ and norm zero on a zero space.
+\end{definition}
+
+For a pair $(\beta_*,r_*)$ define, at $0<\beta\le\beta_*$,
+\begin{equation}\label{radius}
+ r(\beta)=r_*\,\frac{\beta_* Z_0(\beta)}{\beta Z_0(\beta_*)}\ge r_*,
+ \qquad c_{\partial}=e^{-16}/13 .
+\end{equation}
+
+\begin{theorem}[Three colors]\label{main}
+For $\SU(3)$ take $(\beta_*,r_*)=(2.000,1.0005)$. Throughout $[0,2.000]$ both $m$ and $\sigma$ are at least $\log(1.0005)>0.00049987504$. At positive coupling both are at least $\log r(\beta)$. Every normalized physical transfer spectrum off the vacuum lies in $[0,1/r(\beta)]$. With $r=r(\beta)$ we have
+\begin{align}
+ |\av{W}_\Lambda|&\le\min\{e^{-c_{\partial}P},e^{10000P}r^{-A}\}
+ \le \exp\left(-\frac{c_{\partial}\log r}{10000+c_{\partial}}A\right),\label{finitearea}\\
+ |\cov_\Lambda(f,g)|&\le 2\norm f_\infty\norm g_\infty
+ e^{10000(|S|+|T|)}r^{-d(S,T)} .\label{cluster}
+\end{align}
+At zero the transfer has rank one, the rectangle mean vanishes and functions of disjoint link sets are independent.
+\end{theorem}
+
+\begin{theorem}[Two colors]\label{two}
+For $\SU(2)$ take $(\beta_*,r_*)=(1.362,1.0002)$. Throughout $[0,1.362]$ both $m$ and $\sigma$ are at least $\log(1.0002)>0.00019998000$. The coupling-dependent bounds, spectrum, finite-box estimates and zero-coupling conclusions of Theorem~\ref{main} hold with this pair.
+\end{theorem}
+\begin{corollary}[Thermodynamic limit]\label{infinite}
+Free boxes exhausting $\Z^3$ give a translation-invariant state independent of the exhaustion. Equations~\eqref{finitearea} and \eqref{cluster} hold in this state. On the physical Hilbert space reconstructed by time reflection the vacuum is simple and the normalized step on its orthogonal complement has norm at most $1/r$ for $\beta>0$, and zero at $\beta=0$.
+\end{corollary}
+
+Figure~\ref{fig:rates} shows how the bound varies on the intervals. Continuity of the gap, uniqueness for other boundary data and existence of a shape-independent tension limit remain open here. In \eqn{finitearea} the second estimate alone beats one on a square of side $L$ when $L>40000/\log r$. At the two endpoints in the displayed order the first such integer sides are $80\,019\,999$ and $200\,020\,000$. The last bound in \eqn{finitearea} has a much smaller exponent. The asymptotic statement uses $P/A\to0$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/rates.pdf}
+\caption{\label{fig:rates}The estimate in \eqn{radius} for $\beta\ge1/8$. The two terminal values are positive but smaller than the plotting resolution. The curves show lower bounds on both exponents.}
+\end{figure}
+
+At $\beta=1$ the lower bounds on both exponents already exceed $0.59989$ for three colors and $0.20810$ for two. These are inequalities at a fixed lattice spacing. Neither theorem addresses weak coupling or removal of the lattice cutoff.
+
+\subsection{Comparison in Wilson units}
+The qualitative strong-coupling results for Wilson's theory~\cite{wilson} go back to Osterwalder and Seiler~\cite{os,seiler}. We compare explicit sufficient conditions. A coefficient $N\alpha$ on the unnormalized real trace corresponds to $\beta=N^2\alpha$. In dimension $d=3$ this gives $9/32$ and $9/16$ from the respective conditions $\alpha<1/[16(d-1)]$ and $\alpha<1/[8(d-1)]$ of Refs.~\cite{szz,cns} for three colors. The second controls torus rectangles whose sides are at most half the period. Its auxiliary mass condition has a different role from a bound on the physical spectrum of each free slice.
+
+\begin{table}[tb]
+\centering
+\caption{\label{prior}Three colors in three dimensions. The inequalities retain the endpoint conventions of the stated sufficient conditions. The last two rows concern different boundary conditions.}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Wilson coupling & Conclusion or setting\\
+\midrule
+Park~\cite{park} & $\beta<\operatorname{arctanh}(1/14)$ & Rank-uniform transfer bound\\
+Shen, Zhu and Zhu~\cite{szz} & $\beta<9/32$ & Exponential clustering\\
+Romanov~\cite{romanov} & $\beta<0.4687$ & Forest gauge, curvature estimate\\
+Cao, Nissim and Sheffield~\cite{cns} & $\beta<0.5625$ & Torus area law\\
+Therriault~\cite{therriault} & $\beta\le1.8$ & Torus area law\\
+Theorem~\ref{main} & $\beta\le2.000$ & Free boxes, gap and area law\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Park uses the normalized trace directly. Romanov's curvature constant $9.599991$ gives $9/(2\cdot9.599991)$ before rounding down. Therriault's v1.0 of December 24 reports tension at least $0.0513$ on $0<\beta\le1.8$. The transport parameter $2.4$ there is $2(d-1)\beta/3$. The reported floor is larger on that shorter interval. Our joint free-box estimate extends past $1.8$. To our knowledge, as of December 30, 2026, $[0,2.000]$ is the largest explicit interval reported for this joint three-color conclusion on all free spatial boxes. This comparison is limited to the literature we could identify.
+
+For two colors Romanov reports $\beta<4/7$. Francescato's first v3 paper~\cite{frshort} treats periodic data through $1.80$. His second v3 paper~\cite{frlong}, dated December 22, reports a periodic gap above $0.391332$ on rectangular slices of both sides at least eight through $2.0$. On $(1.80,2]$ it gives $0.427831$ for sides at least six. Its Theorem 7.4, combined with the flux estimates, reports tension above $0.101379$ throughout $(0,2]$, including the intervening couplings. These preprint claims use the indicated structural and numerical inputs. We have not recertified the third-party calculations. The endpoint $1.362$ is not a record for three-dimensional $\SU(2)$. The contribution here is an independent proof for free boundaries including the smallest slices.
+
+We credit Rajabu~\cite{program,raj} for the four-dimensional antecedents of the coloring, spinor expansion, parity lift and repair procedure. The coloring is conveniently tabulated by da Silva Junior~\cite{silva}. We derive the estimates used here, including the reconstruction and the counting factors. No quantitative conclusion of these preprints enters our proof.
+
+\subsection{The analytic estimate}
+Introduce independent complex variables $z_p$ and replace $K_\beta(U_p)$ by $1+z_p F_\beta(U_p)$. Write $Z_\Lambda(z)$ for the resulting integral and $\av{\cdot}_z$ for the normalized functional. The physical point has all $z_p=1$.
+\begin{theorem}[Insertion estimate]\label{insert}
+For $0<\beta\le\beta_*$ and $|z_p|\le r(\beta)$, the partition function does not vanish. For every bounded gauge-invariant $f$ supported on $S$,
+\begin{equation}\label{ins}
+ |\av f_z|\le e^{10000|S|}\norm f_\infty .
+\end{equation}
+\end{theorem}
+The complex domain here is in the $z_p$. The coupling stays real. For three colors the finite certificate has $6\,505$ states, of which $6\,489$ improve on the product cap. The three exceptional high representations $(2,0),(0,2),(1,1)$ control all remaining old sectors by triality. For two colors the principal inputs are $327\,904$ histories and $576$ neutral return counts. The two expansions share the same analytic conclusion but organize the Haar integrals differently. We first prove the implications of Theorem~\ref{insert}, including the infinite-volume assertion. We then reduce its proof to estimates on a four-regular graph. Sections~\ref{trace}--\ref{threegas} give the $\SU(3)$ argument. Sections~\ref{strand}--\ref{soft} give the $\SU(2)$ argument. Section~\ref{barrier} isolates two restrictions on the latter method. Decimal inputs in inequalities are exact rationals unless a rounding direction is stated.
+\input{consequences}
+\input{geometry}
+\input{trace}
+\input{frontier}
+\input{threegas}
+\input{strand}
+\input{memory}
+\input{loops}
+\input{soft}
+\input{barrier}
+\appendix
+\input{slabs}
+\input{ratio}
+\input{numerics}
+\input{formal}
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

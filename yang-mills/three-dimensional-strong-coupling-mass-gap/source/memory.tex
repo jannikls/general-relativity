@@ -1,0 +1,67 @@
+\section{SU(2). Returns with and without a prescribed parity}\label{memory}
+\begin{definition}[Arc and signature]\label{lift}
+An arc is a directed graph edge. A transition appends a nonreversing arc. The signature of a word is the set of labels traversed an odd number of times. Composition adds sets by symmetric difference. On the cover an arc carries the signature accumulated up to its tail. A transition toggles the label of the departing arc. A cyclically nonbacktracking return is neutral if its signature is empty.
+\end{definition}
+
+\begin{lemma}[Finite memory]\label{mem}
+On a segment of $k$ transitions count at each new vertex the number $j$ of its occurrences among the preceding twelve positions. Charge $1$ if $j=0$ and $2q/(j+2)$ otherwise. With $f=3t=0.987$, the sum over positive even $k$ of $f^k$ times the largest mean weight under uniform turns is at most $H<18.867$, for either forward or reversed segments.
+\end{lemma}
+\begin{proof}
+The first arc has distinct endpoints. Forgetting older visits increases the factors in \eqn{walkweight}. Only $j\le3$ can occur because consecutive returns are separated by at least four steps. The number of positions with at least $j$ prior visits in range counts strings of $j+1$ consecutive occurrences of a site spanning at most twelve steps. Reversal preserves these counts for every $j$, hence the weight. Any tested segment occupying distinct positions on a cyclic word bounds the full moment from above. Its sites may repeat.
+
+At each step retain past sites whose age plus graph distance to the present is at most twelve. This quantity cannot decrease as one goes further into the past or as the current position advances. Thus a suffix suffices and each retained site is within distance six. Test a return at age twelve before dropping the expired position. Start from all $48$ arcs and close under the three allowed successors, translating by even vectors. Store the reversed last arc and backward turn choices with an end marker. Equivalently store relative vertex tuples. Both constructions give $327\,904$ histories.
+
+Let $T$ average the three turns with these weights. The transition numerators for $j=0,1,2,3$ are $3000,2180,1635,1308$ over $9000$, including the averaging. Starting from $v_0=\one$, round $Tv_i$ upwards to $10^{-12}$ to obtain $v_{i+1}$. Write $b_i=\max v_i$. The integer loop in \texttt{returns.cpp}, repeated with tuples in \texttt{history.py}, gives
+\begin{align}
+ 10^{12}\min v_{49}&=258644136484,\qquad
+ 10^{12}\max v_{49}=511850443308,\nonumber\\
+ 10^{12}\max v_{50}&=504166527014,\qquad
+ Tv_{49}\le v_{50}\le 0.98498797\,v_{49}.
+\end{align}
+The last comparison is pointwise. With $c_1=0.98498797$ and $A_0=\max v_{49}/\min v_{49}$, positivity bounds $T^k\one$ by $A_0 c_1^k\one$. Both extrema come from step $49$. Alternatively use blocks of $50$ and the positive operator norm. Hence one may take
+\begin{equation}\label{H}
+ H=\min\left\{A_0\frac{(fc_1)^2}{1-(fc_1)^2},
+ \frac{\sum_{i=2,4,\ldots,50}b_i f^i}{1-b_{50}f^{50}}\right\}.
+\end{equation}
+The second estimate is smaller. Reversal gives the corresponding column estimate for the weighted path sums on arcs.
+\end{proof}
+
+\begin{lemma}[Neutral counts and squared norms]\label{neutral}
+Let $W_{e,2i}$ count neutral returns of length $2i$ starting on arc $e$. In order $i=2,\ldots,13$ their maxima $w_i$ are
+\[
+ 0,\ 2,\ 1,\ 10,\ 58,\ 228,\ 1217,\ 6070,\ 30766,\ 156704,\ 814095,\ 4221644 .
+\]
+For the unweighted transition matrix $\mathcal B$ on lifted arcs, each row and column of $\mathcal B^m$ has squared Euclidean norm bounded by
+\begin{equation}\label{R}
+ R_m=3^m+\sum_{i=2}^{m-1}8(m-i)3^{m-i-1}w_i ,
+\end{equation}
+where we put $w_m=R_m$ recursively for $m\ge14$ as an upper bound.
+\end{lemma}
+\begin{proof}
+Generate two arms of length $i$ from the initial site, one starting with $e$, the other excluding it. Join equal endpoints and equal odd sets, with different final incoming directions. Reading the second backwards gives exactly the desired walks. Apply this to each of the $48$ arcs and twelve lengths. Equality of exact keys implies equality of the compressed keys in the C++ count, so compression could only add matches. Using full integer label sets, \texttt{recount.py} reproduces all $576$ entries.
+
+The squared norm counts ordered pairs with common end. Identical paths give $3^m$. Otherwise remove their common prefix (initial arc and $j$ more) and the maximal common suffix of $h\ge1$ arcs. The two remaining arms have equal length $i$, equal parity and distinct directions at either end. Their concatenation with one reversed is a neutral cyclic return. There are $m-i$ possibilities for $j+h=m-i$, at most four first directions and at most two common departure directions at reconvergence. The remaining prefix and suffix have at most $3^{j+h-1}$ choices. This proves \eqn{R}. Reverse arcs and toggle their labels to move the reference end of the signature for the column version. Cauchy--Schwarz on the two halves bounds any entry at $2m$ by $R_m$, justifying the recursion.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/return.pdf}
+\caption{\label{fig:return}The two estimates for long returns. Colored segments carry the visit penalty. In the lower panel the two outer lengths can vary together. The example uses the first length beyond the exact neutral counts.}
+\end{figure}
+
+\begin{lemma}[Long words]\label{long}
+With first arc fixed, the weighted cost of returns of length at least $28$ to any one signature, before loop and marking factors, is at most
+\begin{equation}\label{X}
+ X=\min_{14\le m\le31}\left\{\sum_{i=14}^{m-1}R_i t^{2i}+R_m t^{2m}(1+H)\right\}<0.00012405 .
+\end{equation}
+For arbitrary signatures together, the cost above length twelve is bounded by
+\begin{equation}\label{ordinary}
+ L_e=\sum_{n=14,16,\ldots,80}d_{e,n}f^n+m_e f^{80}H .
+\end{equation}
+Here $d_{e,n}$ and $m_e$ bound the diagonal at $n$ and the largest entry at $80$ of the uniform turn row projected to the torus of side $16$.
+\end{lemma}
+\begin{proof}
+For prescribed parity keep $m$ unweighted transitions at each end. The middle segment has operator norm bounded by the geometric mean of its maximum row and column sums, by applying Cauchy--Schwarz with its nonnegative entries as weights. Lemma~\ref{mem} bounds their even-length sum after the step factors. The two outer norms each cost $\sqrt{R_m}$, giving \eqref{X}, with one for the empty middle. The Hilbert space may be infinite, since the argument first applies to finitely supported vectors.
+
+For \eqn{ordinary} project only ordinary arcs, allowing extra returns. Start with a unit mass at $e$ and at each new arc add the three predecessor masses, divide by three and round upwards on the $10^{-15}$ grid. Recording diagonal and maximum at even times gives $1\,920$ pairs. Above $80$ steps, fix the final arc in the infinite graph. Each reversed tested segment lifts uniquely, and the remaining initial probability at its endpoint is bounded by $m_e$. The column estimate therefore introduces no volume factor. Both constructions are shown in Fig.~\ref{fig:return}.
+\end{proof}

@@ -1,0 +1,108 @@
+\section{SU(2). Minimal even collections and their attachments}\label{loops}
+\begin{definition}[Packet and marks]\label{pack}
+A packet is a nonempty multiset of loops of total signature zero, minimal under deletion of a nonempty proper submultiset with signature zero. Its cost includes $t$ per step, four per loop, joint visit factors $B$ and reciprocal internal automorphism order. A repair is a further loop odd on a selected outstanding label. The outstanding set is updated by symmetric difference.
+\end{definition}
+
+\begin{lemma}[Marking rule]\label{mark}
+For a marked visit to a site use twice the sum over its four departing arcs. For an occurrence of a label use four times the sum over its four edges oriented $B$ to $C$. To count an unmarked loop odd on a given label, divide each such oriented term by the number of occurrences of that label.
+\end{lemma}
+\begin{proof}
+A rooted oriented word records the marked visit in either orientation, whereas at a label exactly one orientation gives the prescribed crossing. The factors are therefore $4/2$ and $4$. For a power the rotation stabilizer divides the count of marks by exactly its order, as in Lemma~\ref{walk}. For repeated identical loops a mark cancels one factor of the multiplicity factorial. Dividing by the number of label occurrences restores the unmarked weight.
+\end{proof}
+
+\subsection{Repair with a prescribed last signature}
+A nonempty target signature contains some $d$. For each of the four oriented crossings of $d$, enumerate cyclically reduced returns through length $16$. Use exact label sets, discarding a prefix when the graph distance back exceeds the remaining length. For each signature containing $d$ sum $t^n$ over the resulting words of lengths $2j$ through $16$. Denote four times the maximum such sum (combined across the four crossings before maximizing over signatures and $d$) by $m_j$. Set
+\begin{equation}\label{Ms}
+ M_j=m_j+16\left(\sum_{i=9}^{13}R_i t^{2i}+X\right),\qquad M=M_2 .
+\end{equation}
+By dropping occurrence divisors and moments for short words and using Lemmas~\ref{neutral} and \ref{long} for the rest, these bound the cost of one specified nonempty signature with minimum length $2j$. In particular $M<0.061048$, $M_3<0.014184$ and $M_5<0.009791$.
+
+For an arc $e$ enumerate all cyclic returns through twelve. For a word $w$ put $b(w)=t^{|w|}\prod_v B_{k_v(w)}$, counting departed positions. For a concatenated list use all visits in the product. Write $N'_e,S'_e$ for the sums of $b(w)$ over neutral and nonneutral words, respectively. Define
+\begin{align}
+ N_e&=N'_e+\sum_{i=7}^{13} W_{e,2i}t^{2i}+X,\qquad
+ S_e=S'_e+L_e,\label{NS}\\
+ J_e&=J'_e+S'_e M_5+L_eM .\label{J}
+\end{align}
+To compute $J'_e$, for each short nonneutral $w$ select the least label $d$ of its signature in lexicographic link order. Append each loop $w'$ through length eight with precisely that signature, rooted on a $B$ to $C$ crossing of $d$. Sum $4b(w,w')/\#_d(w')$, where $\#_d$ counts crossings. This retains the joint moments for an exact match. The other two terms cover longer terminals and longer first words.
+
+\begin{lemma}[Last two repairs]\label{last}
+An arbitrary nonneutral repair costs at most $T_0=4\max_d\sum_{e\in d}S_e<0.418217$, where the sum runs over the four oriented crossings. Two repairs together which close a specified nonempty outstanding set cost at most $T_2<0.017614$ by the rule below.
+\end{lemma}
+\begin{proof}
+Choose the first outstanding label $d$. Ignoring occurrence divisors gives the first assertion. For the second, group the first repairs of length at most eight, odd on $d$, by their signatures $s$. Let $g_s$ be their sum using $4b(w)/\#_d(w)$. For an outstanding set $A$ the last signature must be $A\triangle s$ and must omit $d$. A nonsquare last loop costs at most $M_3$.
+
+Every square has four distinct labels and at most one square realizes its signature. For the latter check, loop over label representatives and the four crossing arcs, list the returns of length four and test uniqueness of each signature. For square signatures $u$ meeting the union $U_d$ of possible short $s$, enumerate from every label of $U_d$, deduplicate, omit $d\in u$ and accumulate $g_s$ at key $s\triangle u$. If $u$ misses $U_d$, then $A\setminus U_d$ is exactly $u$, fixing $s$ as well. These two alternatives are disjoint for fixed $A$, since the latter has four outside labels. Let $G_d$ be the larger of the largest accumulated sum and $\max_s g_s$. We can use
+\begin{equation}\label{lasttwo}
+ T_2=\max_d\left[4t^4G_d+M_3\sum_s g_s+
+ M\left(4\sum_{e\in d}S_e-\sum_s g_s\right)\right].
+\end{equation}
+The subtraction leaves an upper bound on the remaining first repairs because the original sum included all short terms with full occurrence multiplicities. Running these finite loops with rational weights in \texttt{packets.py} and \texttt{joint.py} gives the stated comparisons.
+\end{proof}
+
+\begin{lemma}[Marked packet bound]\label{marked}
+For either a visit or half a label occurrence the cost per arc is bounded by
+\begin{equation}\label{arc}
+ b_e=2\left(N_e+J_e+S_eT_2/(1-T_0)\right).
+\end{equation}
+The sum over any site or label list is less than $0.05$.
+\end{lemma}
+\begin{proof}
+Begin with the marked loop. If neutral it is the entire packet. Otherwise choose the least outstanding label and append one of the remaining loops odd there. Such a loop exists by parity. Minimality forbids early closure or a neutral repair. One repair gives \eqn{J}. For at least two use Lemma~\ref{last} at the end and $T_0$ for every intermediate repair. Ordering the loops can only overcount the symmetry-weighted multiset. Dropping joint factors between separate estimates is valid by submultiplicativity. Sum the geometric series and apply Lemma~\ref{mark}. The maximum of the finite list sums is less than $0.037663$.
+\end{proof}
+
+\subsection{Incoming labels and forced children}
+For a vacuum polymer set
+\begin{equation}\label{twomu}
+ \mu_g=|w_g|\exp(p|D_g|+aL_g),\qquad h=0.02911 ,
+\end{equation}
+where $D_g$ denotes its distinct labels, and $L_g$ its total length including multiplicities.
+\begin{lemma}[Tree with one incoming label]\label{child}
+An attached packet together with its descendants costs at most $h$ per available parent label when the parent has at least two occurrences there and the two ends of each such edge are integrated.
+\end{lemma}
+\begin{proof}
+Every balanced multiset partitions into packets by repeated minimal selection. For multiplicities $m_i$ of loops, counts $n_j$ of packets and contents $b_{ji}$, the number of partitions of distinguished loops with those contents is
+\[
+ \frac{\prod_i m_i!}{\prod_j n_j!\prod_{j,i}(b_{ji}!)^{n_j}} .
+\]
+This follows by distributing ordered lists and forgetting internal permutations and equal packets. Multiplying by the reciprocal loop factorials gives the required packet factorials. Choosing all partitions overcounts, which is safe. Connectivity of the original walks through labels makes the packet graph connected.
+
+From the marked packet scan labels breadth first. At a previously unscanned label attach every undiscovered packet using it directly to the scanning parent and mark the label scanned. This reaches every packet and prevents a child from attaching descendants on its incoming label. The identical construction works after contracting a union of seeds. Each child saves one distinct deletion label and one attachment label compared with the full charge.
+
+Insert packets parent first. Since successive $B$ ratios decrease, $B_{k+l}/(B_kB_l)$ is nonincreasing in both positive counts. At a marked crossing on a parent edge both endpoints receive at least one visit from each side. The child cost is multiplied by at most $\delta_1=(2.18/3)^2$, or $\delta_2=(2.18/4)^2$ for two parent traversals. Charge this only at the incoming label. Summing half-occurrence marks pays at least the contact weight because every used label occurs at least twice. For each individual mark just one discount has been taken, even if other shared edges exist.
+
+Sort the four $b_e$ at a label as $y_1\le\cdots\le y_4$. The parent uses two distinct edges there or repeats one edge. Thus, before the saved label charges, the cost is at most
+\[
+ D=\max_d\left\{\sum_{i=1}^4 y_i-\min\big((1-\delta_1)(y_1+y_2),(1-\delta_2)y_1\big)\right\}<0.03105 .
+\]
+Every packet of length $l$ has at most $l/2$ labels. The actual multiplier per occupied edge can be paid once per step since $r_*>1$. With \eqn{weights} the scalar tests are
+\begin{equation}\label{twotilt}
+ 0.03105\,e^{-p-h}<h,\qquad u r_*e^{(p+h)/2+a}<0.328964<t .
+\end{equation}
+Apply Lemma~\ref{tree} by depth, charging $h$ only at labels available for descent. The two savings give the factor $e^{-p-h}$ and close the induction.
+\end{proof}
+
+\begin{lemma}[Surviving and restricted loads]\label{surv}
+The sum of $\mu_g$ through a label or of $k_v(g)\mu_g$ at any site is less than $0.036183<p$. With any two incident labels forbidden the visit sum is less than $v_*=0.01302$.
+\end{lemma}
+\begin{proof}
+For each square departure along $e$, the double traversal and the packet of two identical squares contribute together
+\[
+ z_e=2(1+4)(2.18/3)^4t^8
+\]
+per such departure in \eqn{arc}. Indeed each of the four vertices is visited twice, and the second square in the exact join has factor four. Sum over departures, writing zero for no square. At its first label the packet occupies just one distinct edge. By the singleton integral test it must have another packet there. Inspect this label first to force a child. The exponential series loses its empty term, giving a relative factor $1-e^{-h}\le h<0.033$. Subtract $0.967 z_e$ per departure at the root only.
+
+For a restricted visit keep only the two allowed departures. A neutral simple hexagon entering on a forbidden edge is still counted there. For each of the twelve types list all cyclic returns of length six with empty signature. There are eight oriented words, all simple. For each of the six forbidden pairs at least two words depart on an allowed edge and return on a forbidden one. Among the $72$ cases, $48$ exclude three unoriented hexagons and $24$ exclude four. Subtract $4t^6$ from the allowed sum. The two savings use distinct lengths in the ambient positive sum before restriction to the box.
+
+Taking the maximum corrected sum over all site and label lists gives an upper bound $0.03618233$. Maximizing over the two allowed departures with both deductions gives $0.01301929$. These are rational evaluations of \eqref{arc} with \eqref{H}--\eqref{lasttwo}. The restricted comparison at the test weight $t$ has little room to spare. We can increase the margin at the stated endpoint by retaining a factor at the root.
+
+Indeed the marked packet has length at least six. A single cyclic return has even length at least four on this simple bipartite graph, and every square has nonempty signature. Two loops already use at least eight steps. Before bounding the marked packet by the sums at $t$, extract the common factor
+\[
+ \xi=(0.328964/0.329)^6
+\]
+from its first six steps in any fixed ordering, by \eqn{twotilt}. All remaining step factors, including those of descendants, admit the previous majorants. This comparison is applied to positive families before the exclusions, so the two deductions still apply in full to the sum after extraction. The actual loads are therefore bounded by
+\[
+ 0.03618233\,\xi<0.036159,\qquad
+ 0.01301929\,\xi<0.013011 .
+\]
+Each bound leaves more than $0.068\%$ of its respective budget $p$ or $v_*$ unused.
+\end{proof}

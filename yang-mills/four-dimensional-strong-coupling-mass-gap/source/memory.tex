@@ -1,0 +1,59 @@
+\section{SU(2). Fourteen steps of memory}\label{memory}
+An unrestricted walk has five continuations at each step. At the proposed weight $5t=1.0064>1$. We need some of the factorial saving even on walks with no prescribed endpoint.
+
+\begin{definition}[Linear test]\label{history}
+Start with a directed arc and make $n$ non-backtracking transitions, choosing uniformly among the five successors in the infinite graph. On each new arrival count its previous occurrences $j$ in the preceding $14$ positions of the word and multiply by $b_j$ from Lemma~\ref{walk}. Write $g$ for this product. In a bare start the initial two positions have no previous history. Write $T_i$ for the matrix averaging each turn with factor $\ceil{3000b_j^i}/3000$, $i=1,2$.
+\end{definition}
+
+The product dominates the full visit product of the linear segment because forgetting occurrences can only increase the ratios. Also $g$ is invariant under reversal. For any rank $l$, the number of tests with at least $l$ predecessors at a given site equals the number of strings of $l+1$ consecutive occurrences spanning at most $14$ steps. Reversing the word preserves these numbers. The girth is four, so $j\le3$.
+
+\subsection{Finite representation and rounding}
+For each past position of age $j$ retain it while $j+\operatorname{dist}(v_{\rm past},v_{\rm now})\le14$. This quantity cannot decrease as one steps into the past at fixed present, or into the future at fixed past. Thus the retained positions form a suffix, and a discarded occurrence cannot matter later. A return at age $14$ is charged before removal. Stored sites lie within distance $\min(j,14-j)\le7$.
+
+Here are full generation rules for the two matrices. Take the $B$ site at zero. List the ball of radius seven by breadth-first search in the order of Definition~\ref{graph}, retaining first discoveries. It has $2865$ sites. Store the last at most $13$ preceding sites, youngest first, by their positive indices, padding with zero. Use the site-preserving symmetries of Lemma~\ref{orbits} for the unlabelled graph. Recenter by any one taking the present to the chosen origin, then take the lexicographically least list under the $16$ distinct stabilizer maps there. Explore the six initial arcs in this quotient. For every word append each possible turn except reversal, counting returns after the move and keeping exactly the suffix just specified. A transformed site outside the ball cannot be retained, since its age is at least eight. Record the new list and the return count for each turn. The number of initial lists is two, and closure gives $3100985$ lists. The equivalence preserves all five successors with multiplicity. Words are compared in full.
+
+Use $\one$ for the constant vector. In units $10^{-12}$ put $f_0=10^{12}\one$ and $f_{l+1}=\ceil{T_i f_l}$ coordinatewise, with the ceiling in integer units. For $i=1$ the four weight numerators are $3000,2060,1545,1236$, and for $i=2$ square these and divide by $3000$ rounding up. A row is the sum of five products divided by $15000$ rounding up. The sum plus $14999$ is at most $15000\cdot10^{12}+14999$. Ratio numerators use wider integers.
+
+\begin{lemma}[Transfer of a loss between iterates]\label{loss}
+For either power write $T=T_i$, $v=f_{35}$, $w=f_{36}$, $M=\max v$, $M'=\max w$. Set $c$ equal to the maximum of $w/v$ rounded up in units $10^{-8}$. Let $L$ be the maximum after seven upward iterations from $M'\one-w$. With $b$ the first-revisit factor of $T$, define
+\begin{align}
+ d&=\frac{L/c+M-M'/c}{M},\qquad B=1-\frac{480}{5^6}(1-b),\label{correct}\\
+ C&=\max\{c^{-5},B/c^6,(1-d/c^7)^{-1}\} .\label{comparison}
+\end{align}
+Then $T^n\one\le Cc^n\one$ for all $n\ge0$. The input integers are given in Table~\ref{lossdata}.
+\end{lemma}
+\begin{table}[tb]
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\centering
+\caption{\label{lossdata}Two independently indexed starting vectors for the loss calculation. $L_j^{(l)}$ is the maximum after $j$ upward transitions starting at $\max f_l-f_l$. The seventh loss in \eqn{correct} uses $l=36$.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity&First power&Second power\\
+\midrule
+$M$&802396231588&711124825174\\
+$M'$&796458088098&703038363139\\
+$c$&0.99259949&0.98862864\\
+$L_6^{(35)}$&31690846566&40666135374\\
+$L_6^{(36)}$&31456318055&40203705789\\
+$L_7^{(36)}$&30472222555&39106505684\\
+$b$&$2060/3000$&$1415/3000$\\
+$C$ rounded up&1.041994088105&1.064125471715\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+The row construction gives $0<Tv\le w\le cv$, $M'\le cM$ and $T\one\le\one$. In particular
+\[
+ M\one-v\le (M'\one-w)/c+(M-M'/c)\one .
+\]
+Apply $T^7$ and divide by $M$. Positivity and the nonnegative constant term give $T^7(\one-v/M)\le d\one$. Equivalently $d=1-\frac{M'}{cM}(1-L/M')$. This last expression exhibits the normalization of the saved loss by its own maximum.
+
+For six turns after a bare arc enumerate the $5^6$ continuations. Assign one to a word if its eight vertices are not distinct and zero otherwise. Summing by initial direction gives the sorted list $480,480,563,563,563,563$. Each such repeat incurs at least the first discount, regardless of earlier history. Hence $T^6\one\le B\one$. For $n\le5$ use substochasticity. These are precisely the first two base terms in \eqn{comparison}. Table~\ref{lossdata} gives $0\le d<c^7$. At $n\ge7$ split $\one=v/M+(\one-v/M)$ and use induction to bound the two contributions by $c^n\one$ and $dCc^{n-7}\one$. Their sum is bounded by $Cc^n\one$ by the third term in \eqn{comparison}.
+\end{proof}
+Write $C_1,C_2$ for the exact values from \eqn{comparison}. Only now enlarge the first rate, so that
+\begin{equation}\label{rateswalk}
+ c_1=0.9926,\quad c_2=0.98862864,\quad C_1\le C_2,\quad
+ f=5t,\quad y=fc_1=0.99895264,\quad z=fc_2<y .
+\end{equation}
+For an independent direct comparison use $v=f_{36}$ with quotient $f_{37}/f_{36}$, whose upward maxima again equal the two $c$ entries. Use $d_6=L_6^{(36)}/M'$ and $C=\max(c^{-5},(1-d_6/c^6)^{-1})$. The identical split now uses six transitions and the base $n\le5$. This second certificate will be compared with the seventh-loss bound in Table~\ref{packtable}. In particular a sixth loss from $f_{36}$ divided by $M$ would not control the complementary part of $f_{35}$.
