@@ -1,0 +1,1433 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Conditional All-Latitude Kerr Inner-Horizon Flux Positivity for Optical Gravity, Photons, and Massless Weyl Fields Across Three-Quarters of Subextremal Spins}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\columnsep}{19pt}
+\setlength{\emergencystretch}{1.8em}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\al}{a_{\rm L}}
+\newcommand{\as}{a_{\rm S}}
+\newcommand{\uh}{u_{\star}}
+\newcommand{\vh}{v_{\star}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\avg}[1]{\langle#1\rangle}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathcal L}
+\newcommand{\J}{\mathcal J}
+\newcommand{\bnd}{\mathcal B}
+\newcommand{\coef}{\mathcal C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareRobustCommand{\powertext}[2]{\pdfliteral direct {/Span << /ActualText (#1^#2) >> BDC}#1^{#2}\pdfliteral direct {EMC}}
+\begin{document}
+\title{Conditional All-Latitude Kerr Inner-Horizon Flux Positivity for Optical Gravity, Photons, and Massless Weyl Fields Across Three-Quarters of Subextremal Spins}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+On fixed unit-mass Kerr, let $G$ denote the subtracted free linearized optical shear contraction divided by $8\pi$, $P$ the contribution of one free Maxwell photon field, and $W$ that of one free massless Weyl field. We give a conditional lower bound for the inner-horizon coefficients $C_n=G+P+nW$ at every colatitude. On $1580/6341\le a\le165/557$ the bounds are $C_1\ge1.551646$ and $C_3\ge0.210856$. Joining a complementary cover at its single common spin gives $C_1\ge0.010339$ and $C_3\ge0.009387$ throughout $[1580/6341,1)$. The coordinate length is $4761/6341$, or $75.0827945119\ldots\%$ of a unit interval. The extension combines a moving contour for the matter losses, angular spectral projectors, a near-equatorial heat estimate and revised spin-two accounting. Both new minima occur on the same off-axis panel. Independent reconstruction recovers all $6\,656$ budgets. The final rounding uses ball arithmetic. Lean checks the implication from pointwise enclosures, leaving the field identification, state, subtraction, spectral bounds and mixed-arithmetic error guards as hypotheses. The first lower-spin test leaves a deficit, with no conclusion about the physical sign.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The sign problem}\label{sec:intro}
+
+A nonzero inner-horizon flux can have either sign. Even a reliable sign at the rotation axis need not persist a short distance away from it. And even a positive gravitational contribution leaves a quantitative question once one allows signed matter contributions. How much of that positive term remains after every adverse contribution has been paid at the \emph{same} spin and colatitude?
+
+We address this question for a specified free-field sum. The observable is the coefficient of a leading inverse-square singularity in a regular null coordinate. It includes a gravitational term defined optically. In particular we make no identification of a pointwise, local graviton stress tensor independent of the optical prescription. The result concerns one choice of normalization, one choice of subtraction, and two field counts. The fields propagate on a given four-dimensional Kerr background.
+
+A useful way to appreciate the difficulty is to compare three estimates in a single spin interval. At the pole the three-Weyl budget is $0.413012$. At the equator it is $20.639148$. The least budget is only $0.210856$ in a narrow strip between those locations. All three numbers bound the coefficient from below. Their differences measure variation of the estimates, with no inference about the ordering of the true fluxes. A proof based on the two distinguished directions alone would miss the limiting strip.
+
+\subsection{The two statements}
+
+Write $a$ for dimensionless spin and $\theta$ for colatitude. We take $a$ nonnegative and introduce the exact numbers
+\begin{equation}
+ \al=\frac{1580}{6341},\qquad \as=\frac{165}{557}.
+ \label{eq:ends}
+\end{equation}
+For $n=1,3$ set
+\begin{equation}
+ C_n(a,\theta)=G(a,\theta)+P(a,\theta)+nW(a,\theta).
+ \label{eq:defC}
+\end{equation}
+One Weyl field counts particle and antiparticle once. In particular the reflected pair of angular squares in the definition of $W$ carries no further factor of two.
+
+\begin{theorem}[Conditional all-latitude bounds]\label{th:main}
+Assume the component enclosures and reflection conditions of Sec.~\ref{sec:logic}, with the physical interpretation of Sec.~\ref{sec:physical}. On the closed bridge $[\al,\as]$, for every $\theta\in[0,\pi]$,
+\begin{align}
+ C_1(a,\theta)&\ge 1.551646,\nonumber\\
+ C_3(a,\theta)&\ge 0.210856.
+ \label{eq:bridge}
+\end{align}
+Under the complementary hypotheses of Sec.~\ref{sec:old}, on $[\al,1)$, for every $\theta\in[0,\pi]$,
+\begin{align}
+ C_1(a,\theta)&\ge 0.010339,\nonumber\\
+ C_3(a,\theta)&\ge 0.009387.
+ \label{eq:global}
+\end{align}
+Under the scaled cap hypotheses in that section the coefficients tend to $+\infty$ as $a\to1^-$, uniformly in $\theta$.
+\end{theorem}
+
+The interval in the second assertion is half open. Its length satisfies the exact equalities
+\begin{align}
+ 1-\al&=\frac{4761}{6341}
+       =\frac34+\frac{21}{25364},\label{eq:length}\\
+ 100(1-\al)&=75.0827945119\ldots\,.\nonumber
+\end{align}
+The strict excess follows already from
+$4\cdot4761-3\cdot6341=21$. This is a fraction of the spin \emph{coordinate}. No distribution of astrophysical spins enters the calculation. Neither a probability of a physical outcome nor a measure on a family of initial data follows.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/cover.pdf}
+\caption{\label{fig:cover}The spin coordinate drawn to scale. The short solid segment extends the cover to smaller spins. Its endpoints are included. The open circle excludes extremality. Each pair below gives uniform floors for the indicated domain. The dashed part remains open for the combined theorem. The neighboring trial there omits losses.}
+\end{figure*}
+
+The new part of the proof concerns the short closed segment in Fig.~\ref{fig:cover}. The longer interval uses earlier component estimates. We keep their bounds separate throughout, since the common floors come from an older cell at much higher spin. The stronger lower bounds in \eqref{eq:bridge} are useful in their own right. Replacing them immediately by \eqref{eq:global} would obscure which parts of the calculation constrain further extension.
+
+\subsection{Logical and numerical content}
+
+The argument has a finite implication at its center. Suppose one supplies lower enclosures for $G,P,W$ on each of a list of closed rectangles. Integer inequalities and an exact covering argument then imply the conclusion for a continuum of parameters. This part is independent of the interpretation of the functions. It is the part for which we give a formal proof.
+
+There is a second question. Why use these particular integers for the fields? We describe the signed comparison, interpolation, contour, angular and summation estimates leading to them. Much of the arithmetic can be repeated from recorded intermediate enclosures. In particular every final matter ceiling can be decided by rational inequalities from the printed interval endpoints. The earlier calculation also uses guarded floating-point evaluation. A proof of all the required forward-error estimates is outstanding.
+
+There is a third question. Why should the separated expressions calculate the desired subtracted physical fluxes? We specify the required correspondence, including the state, polarization, limit and normalization conventions. These are external assumptions. A machine check of an implication between real inequalities cannot establish them.
+
+The model leaves masses, interactions, other species, nonlinear evolution of the geometry and backreaction outside its scope. The two choices of $n$ are choices of free field content. No assertion concerning the full interacting Standard Model is intended.
+
+\subsection{How to read the calculation}
+
+Sections~\ref{sec:physical}--\ref{sec:old} specify the observable and prove the conditional implication, including the high-spin end. Sections~\ref{sec:signed}--\ref{sec:tails} explain the construction of the proposed enclosures. Sections~\ref{sec:round}--\ref{sec:front} connect them to the integers and examine the first failure beyond the bridge. The appendices give exact cell data, additional derivations and instructions for independent checks. One can verify the finite statement without running a spectral solver, or examine a single spectral contribution without accepting the physical identification.
+
+\section{Observable and prior work}\label{sec:physical}
+
+\subsection{Horizon conventions}
+
+Take the black-hole mass, Newton's constant, the speed of light and $\hbar$ equal to one. The letter $G$ henceforth denotes only the gravitational coefficient. For $0<a<1$ put
+\begin{align}
+ d&=\sqrt{1-a^2}, & r_\pm&=1\pm d,\nonumber\\
+ \kappa&=\abs{\kappa_-}=\frac{d}{2r_-},
+ &\Omega_-&=\frac{a}{2r_-}.
+ \label{eq:horizon}
+\end{align}
+The identity $r_-^2+a^2=2r_-$ fixes the horizon normalization. On the branch parametrized by increasing advanced time $v$ take
+\begin{equation}
+ V=-\exp(-\kappa v).
+\end{equation}
+The derivative is $\dd V/\dd v=-\kappa V$. At fixed corotating coordinates a covariant double-null component consequently acquires a factor $1/(\kappa^2 V^2)$. The factor multiplying $V^{-2}$ is the object of study. A constant rescaling of $V$ changes the coordinate component and inverse square in the same proportion.
+
+For the optical coefficient we divide the subtracted contraction of the linearized shear by $8\pi$. Squaring a first-order shear makes this observable quadratic in the free perturbation. A nonnegative classical square does not force the subtracted expectation to be positive. The same issue arises for matter. We retain signs throughout the comparison, and we specify explicitly when a positive part may be discarded.
+
+Let $F_s$ denote one of $W,P,G$ at respective spin magnitudes $s=1/2,1,2$. In the assumed positive-frequency representation write
+\begin{equation}
+ F_s=\frac{1}{8\pi^2r_-\kappa^2}
+ \sum_{\ell,m}\int_0^\infty g_{s\ell m}\,\mathcal I_{s\ell m}\dd\omega .
+ \label{eq:normal}
+\end{equation}
+The index set is $\ell=s,s+1,\ldots$, $m=-\ell,\ldots,\ell$ in unit steps. The spin-dependent signed current $\mathcal I$ includes the state subtraction. With $x=\cos\theta$ and $c=a\omega$, choose an angular representative $S$ of unit norm in $\dd x$ on $[-1,1]$. The convention is
+\begin{equation}
+ g_{s\ell m}=\abs{S(x;c)}^2+\abs{S(-x;c)}^2 .
+ \label{eq:pair}
+\end{equation}
+Its integral is two. At the equator the two terms agree, but both are present. Replacing the sum by an average would alter \eqref{eq:normal}. Likewise, duplicating this sum in a second helicity count would alter the claimed species weights.
+
+\subsection{Inputs from physics and analysis}
+
+For clarity we record the hypotheses under which the numerical construction is meant to supply physical component bounds.
+
+\paragraph{State and subtraction.}
+For each sector assume the specified Unruh state, with the Hadamard properties and subtraction needed for the observable on the chosen branch. Assume that the finite leading coefficient exists at each subextremal spin under consideration and is given by \eqref{eq:normal}. This includes the optical identification of the spin-two variable, its normalization, and the conversion to a single Weyl field. Any additional finite contribution from a different subtraction prescription would have to be budgeted separately.
+
+\paragraph{Scattering.}
+Assume the separated radial and angular mode description with real mode stability, the spin-reversal relations, the signed-current and transmission identities and the determinant-one trace comparison used below. The gravitational credit also requires its separate spin-two Wronskian and Starobinsky factors. We use only the specified spin ranges. The comparison at frequencies where an expression has a removable singularity uses its continuous extension.
+
+\paragraph{Angular analysis.}
+Assume the regular self-adjoint angular realization with the ordered eigenvalues, complete normalized eigenfunctions and reflection law used in the estimates. The spectral cutoffs require the asserted inertia and tail comparisons. The heat estimate uses positivity and free-line domination after conjugation, also in passage to singular endpoints. It is enough to have these properties in the parameter ranges where the corresponding estimates are used.
+
+\paragraph{Limits.}
+Assume convergence and the validity of the exchanges of sums, integrals, state subtraction and horizon limits entering the representation. A bound on a sum of adverse terms after a limit has been taken is only one part of such a justification. The earlier spin intervals carry their own uniform enclosures. In particular a scaled estimate on a terminal interval will be required for the uniform limiting statement.
+
+\paragraph{Numerical enclosures.}
+The inherited inputs and accepted spectral outputs must enclose the specified quantities over their entire boxes. This hypothesis includes floating-point guards, control of discarded tails and stable identification of eigenvalues. The last arithmetic step and the subsequent finite implication will be separated from these assumptions in Sec.~\ref{sec:round}.
+
+\subsection{Relation to inner-horizon flux calculations}
+
+The scalar calculation already has an extensive history. Zilberman, Casals, Ori and Ottewill derived an interior two-point representation and bare flux expressions for Kerr \cite{interior}. Their renormalized inner-horizon results exhibit dependence on spin and angle, including changes of sign \cite{scalar}. Generic nonvanishing gives a mechanism for a regular-coordinate divergence. A uniform positive signed estimate demands more, even before changing the field.
+
+Zilberman, Casals, Levi, Ori and Ottewill examined the polar interior using a minimally coupled scalar and a second implementation of point splitting \cite{polar}. Alberti, Zilberman, Casals and Ottewill studied general curvature coupling and approach to the polar horizon, including ringdown and late-time behavior \cite{alberti}. For comparison with the latter work, approaching the horizon in position at fixed spin and taking a family of horizon coefficients to extremality are different limits. We make no joint-limit estimate.
+
+McMaken and Hamilton analyzed observer-dependent radiation inside charged and rotating black holes \cite{charged,rotating}. The former background is Reissner--Nordström. Particle numbers and effective temperatures in the rotating case are valuable probes, but require a different observable from \eqref{eq:normal}. Particularly close in coverage is McMaken's full-parameter scalar survey of Kerr spin and polar angle \cite{survey}. It combines explicitly calculated values with interpolation. The discussion on pp.~7--8 distinguishes the scalar proxy from the physical spins and treats the response of the interior geometry. No priority claim for surveying this parameter space is made here.
+
+Klein, Soltani, Casals and Hollands treated energy and angular-momentum fluxes and the resulting twisting at the Kerr--de Sitter Cauchy horizon \cite{twist}. The leading singular orders of the components differ. The coefficient studied here cannot be used to infer the sign of the angular-momentum flux, even on a background for which both quantities are defined.
+
+\subsection{State constructions and separated fields}
+
+Gérard, Häfner and Wrochna constructed the massless fermionic Unruh state and proved its Hadamard property in the slow-rotation regime \cite{fermion}. Häfner and Klein extended the Hadamard result to all subextremal rotations \cite{large}. The present assumption further specifies the chiral counting, inner-horizon subtraction and the mode-sum operations giving the loss for a single Weyl field.
+
+For bosons, Häfner and Klein's construction for Teukolsky fields \cite{boson} concerns a physical subalgebra for spin $0,\pm1,\pm2$ variables. Their outlook explicitly distinguishes reconstruction of the electromagnetic and gravitational states. This distinction matters for the optical term. A relation between separated solutions alone would still leave the contraction, its quantum normalization and the subtraction to be justified.
+
+The electromagnetic quantization of Casals and Ottewill \cite{maxwell} and the fermionic treatment by Casals, Dolan, Nolan, Ottewill and Winstanley \cite{kermions} give precedents for the state and polarization bookkeeping. The separation and scattering framework goes back to Teukolsky, Teukolsky and Press, and Starobinskii and Churilov \cite{teuk,press,star}. We distinguish angular from radial spin-reversal constants, following the cautions of Casals and Teixeira da Costa \cite{constants}. In particular no unrestricted higher-spin positivity assumption for those constants is used.
+
+\subsection{What is extended here}
+
+The calculation starts from an existing combined cover above $\as$, lower-spin optical gravity estimates, angular comparisons and a contour method developed for a spin-two loss estimate. We retain the ideas of a tilted exponential, a moving frame, norm quadrature, energy chords and positive-kernel comparison. The extension adapts these to the two matter currents, couples an equatorial heat estimate to cumulative angular projectors, revises the gravitational credit and debit, and supplies the joint rectangular table and its formal join. The numerical estimates from a separate outlying equatorial calculation enter only the diagnostic below the covered range. The distinction between reused inputs and the new table is essential for reproducing the conclusion.
+
+\section{From closed panels to a continuum}\label{sec:logic}
+
+\subsection{The decreasing spin chart}
+
+Introduce the outer-horizon radius divided by spin,
+\begin{equation}
+ z=\frac{1+\sqrt{1-a^2}}{a},\qquad
+ A(z)=\frac{2z}{1+z^2}.
+ \label{eq:chart}
+\end{equation}
+Then $a=A(z)$, $z>1$, and
+\begin{equation}
+ A'(z)=\frac{2(1-z^2)}{(1+z^2)^2}<0.
+\end{equation}
+This chart has two advantages. Rational boundaries remain rational and the two horizon scales take a particularly simple form,
+\begin{align}
+ r_-&=\frac{2}{1+z^2},&
+ d&=1-\frac{2}{1+z^2},\nonumber\\
+ \kappa&=\frac{z^2-1}{4},&
+ \Omega_-&=\frac z2.
+ \label{eq:zk}
+\end{align}
+For example, substituting $a=A(z)$ gives $1-a^2=(z^2-1)^2/(1+z^2)^2$. The positive square root fixes the branch and yields \eqref{eq:zk}. Choosing the reciprocal root for $z$ would interchange the roles of the horizons.
+
+Let $\mathcal X=\{6600+50i:0\le i<26,\ i\in\mathbb Z\}$. Define
+\begin{align}
+ Z_x&=[x/1000,(x+50)/1000],\nonumber\\
+ I_x&=[A((x+50)/1000),A(x/1000)],\nonumber\\
+ T_j&=[j\pi/512,(j+1)\pi/512],
+ \label{eq:tiles}
+\end{align}
+where $x\in\mathcal X$ is now an integer key and $0\le j<256$. We use $x$ for $\cos\theta$ only in angular formulas where a chart key is unnecessary. The rational evaluation rule
+\begin{equation}
+ A(x/1000)=\frac{2000x}{\powertext{10}{6}+x^2}
+ \label{eq:rational}
+\end{equation}
+fixes all spin endpoints without rounded decimal inversion. The first interval in increasing spin has $x=7850$. The last has $x=6600$.
+
+\begin{lemma}[Cover]\label{lem:cover}
+The union of the $I_x\times T_j$ is $[\al,\as]\times[0,\pi/2]$. Intervals adjacent in either coordinate have one common endpoint in that coordinate. The reflection $\theta\mapsto\pi-\theta$ completes the cover of $[0,\pi]$.
+\end{lemma}
+\begin{proof}
+The chart intervals are consecutive from $33/5$ to $79/10$. By monotonicity their images are consecutive in reverse order. Evaluation at the two ends gives \eqref{eq:ends}. If $\theta<\pi/2$ in the northern half, take $j=\floor{512\theta/\pi}$. At the equator use $j=255$. At the north pole $j=0$ is admissible. Every southern angle reflects to one of these points, with $\pi$ reflecting to zero. Products of the two covers give the claim.
+\end{proof}
+
+A common boundary belongs to both closed intervals. Two lower bounds on that boundary allow the stronger of the two to be used. Adding them would in general give a false inequality. The same convention applies to subdivisions of frequency integrals, where isolated endpoints have measure zero.
+
+\subsection{Field hypotheses in integer form}
+
+\begin{definition}[Row]\label{def:row}
+A bridge row has five nonnegative integer entries $(B,A_+,D,p,w)$. The first two are a base credit and an additional credit for gravity. The third is a gravitational debit. The last two are separate upper bounds for the photon and single-Weyl losses. All five are in millionths. Put
+\begin{align}
+ g&=B+A_+-D,\nonumber\\
+ u&=g-p-w,\qquad v=g-p-3w.
+ \label{eq:uv}
+\end{align}
+The letters $u,v$ in row formulas denote signed integers. The advanced time does not appear in these formulas.
+\end{definition}
+
+The \emph{bridge hypothesis} is the following assertion about the rows of the supplied table. For each $(x,j)$, throughout $I_x\times T_j$,
+\begin{align}
+ \powertext{10}{6}G(a,\theta)&\ge B+A_+-D,\nonumber\\
+ \powertext{10}{6}P(a,\theta)&\ge-p,\nonumber\\
+ \powertext{10}{6}W(a,\theta)&\ge-w.
+ \label{eq:components}
+\end{align}
+The \emph{reflection hypothesis} is
+\begin{equation}
+ F(a,\pi-\theta)=F(a,\theta),\quad F=G,P,W.
+ \label{eq:reflection}
+\end{equation}
+For the formal result the functions may otherwise be arbitrary real functions. In the physical application \eqref{eq:pair} explains this symmetry given the mode representation and admissible summation.
+
+A loss ceiling means that a component can be negative down to the indicated floor. It places no upper bound on a positive physical flux. For example $-w$ is a lower bound for $\powertext{10}{6}W$, even in a region where the true Weyl contribution might be positive. Using $3w$ applies the one-field estimate three times under the free sum convention.
+
+\begin{proposition}[Finite test]\label{prop:test}
+Let every cell have exactly $256$ ordered rows. Let $U,V_0$ be natural numbers. Suppose that every row satisfies
+\begin{align}
+ U+D+p+w&\le B+A_+,\nonumber\\
+ V_0+D+p+3w&\le B+A_+.
+ \label{eq:ready}
+\end{align}
+Under \eqref{eq:components} and \eqref{eq:reflection}, the bounds $\powertext{10}{6}C_1\ge U$ and $\powertext{10}{6}C_3\ge V_0$ hold on the entire bridge at all latitudes.
+\end{proposition}
+\begin{proof}
+Choose an arbitrary point. Reflect it north when necessary. Lemma~\ref{lem:cover} gives a cell and panel and the length condition supplies the row at this index. Adding the first, second and third inequalities in \eqref{eq:components} gives a lower bound $g-p-w$. Assigning coefficient three to the third inequality gives $g-p-3w$. Equation~\eqref{eq:ready} compares those integers to the targets. Reflection preserves the pointwise sums.
+\end{proof}
+
+It is useful that \eqref{eq:ready} uses only addition in $\N$. Signed subtraction is used in the CSV file and in \eqref{eq:uv}. Performing the same subtraction in natural numbers could silently replace a deficit by zero. The test also separates adjacency of cells from the requirement that a row exist at every panel. A universal statement conditional on a successful lookup could otherwise hold vacuously for a missing row.
+
+\subsection{Exact reduction of the bridge}
+
+The two targets are
+\begin{equation}
+ \uh=1551646,\qquad \vh=210856.
+ \label{eq:targets}
+\end{equation}
+For a reproducible finite proof one may traverse the list in decreasing order of $x$. Begin with edge $7900$. At each step require $x+50$ to equal the current edge, check all the rows in order and replace the edge by $x$. Finish at $6600$. In the formal representation the chart denominator is $2\,000\,000$, so each key and each edge in this description is multiplied by $2000$. The rational spin map is unchanged.
+
+Appendix~\ref{app:cells} lists the minima over $j$ for each cell. The formal certificate contains the complete rows and checks \eqref{eq:ready} by reduction. The least entries in both columns equal \eqref{eq:targets}, with common index $(7850,23)$. We give the arithmetic at this row now, without any real-number rounding. It has
+\begin{align}
+ B&=13102059,& A_+&=0,\nonumber\\
+ D&=9519979,& p&=1360039,\nonumber\\
+ w&=670395.& &
+\end{align}
+Consequently
+\begin{align}
+ g&=3582080,\nonumber\\
+ u&=3582080-1360039-670395,\nonumber\\
+ v&=u-2\cdot670395=210856.
+ \label{eq:bind}
+\end{align}
+Both comparisons in \eqref{eq:ready} are equalities for this row. This proves sharpness of the uniform targets \emph{for the given row test}. Attainment by the physical fields would require simultaneous saturation of several unrelated inequalities.
+
+The corresponding northern panel and its image are
+\begin{align}
+ T_{23}&=[23\pi/512,24\pi/512],\nonumber\\
+ \pi-T_{23}&=[488\pi/512,489\pi/512].
+ \label{eq:southern}
+\end{align}
+Their spin interval is $[1580/6341,6280/25049]$. In each of the $26$ cells the same index gives both minima. These last statements follow by strict integer comparison with each other panel. The formal lower-bound proof needs only the weak comparisons in \eqref{eq:ready}.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/latitude.pdf}
+\caption{\label{fig:latitude}Northern panel budgets $v/\powertext{10}{6}$ for all cells on a logarithmic ordinate. Each horizontal step is the lower bound on a closed panel. Vertical connections indicate changes of bound. Burgundy marks $z\in[7.85,7.90]$, navy marks $[6.65,6.70]$. The first has the least entry overall, the second the least equatorial entry. The common minimizing index is marked by the dotted line.}
+\end{figure*}
+
+Figure~\ref{fig:latitude} shows why a smooth fit to this table would have no evidentiary role. The changes of estimate at group boundaries are discrete. The underlying coefficient could be continuous across every step. At the equator we use $T_{255}$, and the smallest new $v/\powertext{10}{6}$ there is $18.540811$ on $[6.65,6.70]$ in $z$, or
+\begin{equation}
+ [1340/4589,5320/18089]
+\end{equation}
+in increasing spin. The equator therefore gives substantial slack even in the cell with the weakest equatorial budget.
+
+\section{The complementary cover and the join}\label{sec:old}
+
+\subsection{What must be inherited}
+
+Here we give the input structure on the other side of $\as$. It suffices for the join to know the two pointwise lower bounds \eqref{eq:global} on $[\as,1)$, together with the scaled inequalities below for the limiting claim. The proof files expose stronger component assumptions from which these conclusions follow. Table~\ref{tab:earlier} separates the regions so that the use of earlier spectral data is explicit.
+
+\begin{table*}[t]
+\caption{\label{tab:earlier}Complementary cover in increasing spin. The two middle columns are conservative lower bounds in coefficient units. At shared endpoints either adjacent argument suffices. The last row is subject to the exclusion of $a=1$.}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+Spin interval & $C_1$ & $C_3$ & Enclosure used\\
+\midrule
+$[165/557,3675/11117]$&0.563799&0.192369&$6144$ angular rows\\
+$[3675/11117,6300/16501]$&0.671579&0.428871&$80$ bands, photon losses only\\
+$[6300/16501,2675/6037]$&1.272998&0.771528&$48$ combined bands\\
+$[2675/6037,8/17]$&0.938891&0.404891&Gravity and two matter caps\\
+$[8/17,18700/37469]$&0.553387&0.267387&Gravity and two matter caps\\
+$[18700/37469,1300/1301]$&0.010339&0.009387&$270$ ordinary rows\\
+$[1300/1301,1)$&0.331371&0.330241&Four cap rows and scaled gains\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The first interval uses the same component predicate as \eqref{eq:components}. Its $24$ cells each have the same northern tiling as the new bridge. The second interval has a photon calculation with a possible favorable term. Only the loss is required here. Dropping the positive contribution gives the floors in the table and removes the need to identify that extra term in this part of the proof.
+
+On the third interval four angular bands represent each cell. For each applicable row the assumptions give a lower credit, upper bounds on direct, grouped, other and tail costs, and a comparison of the credit less these costs with the gravitational field. Two matter ceilings complete the comparison. The four regions are selected by splitting the northern indices at $56,108,160$. A band value has to work at every panel in the band.
+
+For the next two intervals the comparison is transparent without a table lookup. On the lower-spin piece assume the gravity data yielding $G\ge1.833891$ and the matter bounds $P\ge-0.628$, $W\ge-0.267$. Then
+\begin{align}
+ C_1&\ge1.833891-0.628-0.267,\nonumber\\
+ C_3&\ge1.833891-0.628-3(0.267).
+\end{align}
+On the upper piece use $G\ge1.030387$ with $P\ge-0.334$ and $W\ge-0.143$. These comparisons explain the two middle lines that abut $8/17$. The formal inputs contain the optical interval data as well as the two pairs of matter assumptions.
+
+\subsection{The small global floors}
+
+The ordinary chart above $18700/37469$ uses $270$ earlier rows. Here the hypotheses cover a base optical estimate, its raised credit and the decomposed matter losses across each spin interval and northern half. The formal calculation verifies the additions for the recorded rows. Its controlling cell has $z\in[1.04,1.05]$. In millionths the raised gravitational credit is $13341$. The four costs give
+\begin{equation}
+ 13341-(1159+24+2+155)=12001.
+\end{equation}
+The photon and Weyl charges on this row are
+\begin{align}
+ p&=3+1+867+315=1186,\nonumber\\
+ w&=155+1+5+315=476.
+\end{align}
+Thus the two minima in this part of the cover are
+\begin{align}
+ 12001-1186-476&=10339,\nonumber\\
+ 12001-1186-1428&=9387.
+ \label{eq:older}
+\end{align}
+Every row of each of the other regions permits at least these amounts. In particular it would be incorrect to associate the smaller global three-Weyl margin with the low-spin frontier. The two limiting rows arise from quite different parameter ranges.
+
+\subsection{The cap and its scaled gain}
+
+The last interval needs a different argument because the scale $\kappa$ tends to zero. Write $O$ for the ordinary sector of the optical coefficient and decompose the photon term as $P=P_{\rm rest}+P_{\rm band}$. The cap data imply, uniformly in the northern angle,
+\begin{align}
+ O&\ge0.009692,\nonumber\\
+ \kappa^2(G-O)&\ge0.000108308,\nonumber\\
+ P_{\rm rest}&\ge-0.001555,\qquad W\ge-0.000565,\nonumber\\
+ \kappa^2P_{\rm band}&\ge0.000003103.
+ \label{eq:capdata}
+\end{align}
+The two loss totals in millionths come from the lists $(205,495,847,8)$ and $(384,173,0,8)$. Isolating a band is important here. If the full photon coefficient were first replaced by an adverse-only bound, the scaled photon gain would be lost.
+
+\begin{lemma}[Uniform cap]\label{lem:cap}
+Under \eqref{eq:capdata} and reflection, on $[1300/1301,1)$ one has
+\begin{align}
+ \kappa^2 C_1&\ge0.000111411+0.007572\kappa^2,\nonumber\\
+ \kappa^2 C_3&\ge0.000111411+0.006442\kappa^2 .
+ \label{eq:scaled}
+\end{align}
+These estimates imply uniform divergence from the left.
+\end{lemma}
+\begin{proof}
+Add the two scaled gains. The ordinary part for a weight $n$ has lower bound
+$0.009692-0.001555-n(0.000565)$.
+This gives \eqref{eq:scaled} on multiplying the ordinary part by $\kappa^2$. Reflect the resulting inequalities. Since $\kappa>0$ and $\kappa\to0$, division by $\kappa^2$ yields a common lower bound tending to infinity. For any prescribed real threshold the spin neighborhood chosen this way is independent of angle.
+\end{proof}
+
+For the unscaled entry of Table~\ref{tab:earlier} the earlier calculation also uses the four separate cap credit tests. The gravity bound there is at least $0.326035$. The scaled photon band gives at least $0.007456$ since $\kappa\le0.0204$ on the cap. Combining these with the two rest charges gives the displayed cap floors. The scaled inequalities alone would already suffice near the endpoint for the weaker global conclusion.
+
+\subsection{Proof of the main result}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Proposition~\ref{prop:test} with \eqref{eq:targets} proves \eqref{eq:bridge}. The complementary rows and cap tests give \eqref{eq:global} on $[\as,1)$ by the preceding comparisons. By \eqref{eq:chart} we have $\al<\as<1$. Hence
+\begin{align}
+ [\al,\as]\cap[\as,1)&=\{\as\},\nonumber\\
+ [\al,\as]\cup[\as,1)&=[\al,1).
+ \label{eq:seam}
+\end{align}
+For either weight take the smaller of the two interval bounds. The bound from \eqref{eq:older} controls in each case. The limiting assertion is Lemma~\ref{lem:cap}.
+\end{proof}
+
+The added length is exactly
+\begin{equation}
+ \as-\al=\frac{166205}{3531937}.
+\end{equation}
+This calculation uses a singleton intersection and so involves no subtraction of a positive overlap length. It would also be valid as a measure calculation if a single point were missing. The set equalities in \eqref{eq:seam} are stronger and exclude that possibility.
+
+\begin{corollary}[Intermediate weights]\label{cor:weights}
+For real $1\le n\le3$ the common lower bound $0.009387$ and uniform divergence hold jointly in $\theta$ and $n$. On the bridge the common lower bound is $0.210856$.
+\end{corollary}
+\begin{proof}
+At any fixed point,
+\begin{equation}
+ C_n=\frac{3-n}{2}C_1+\frac{n-1}{2}C_3 .
+ \label{eq:convex}
+\end{equation}
+The coefficients are nonnegative and sum to one. The same convex combination applies to the lower bounds, including the eventual lower bounds on the cap.
+\end{proof}
+
+The argument places no sign condition on $W$. Noninteger weights express interpolation of a linear functional. They carry no interpretation as a noninteger number of particle species. Nor does uniform divergence as $a\to1^-$ assign a value to the exactly extremal geometry.
+
+\section{Signed currents and loss bounds}\label{sec:signed}
+
+\subsection{Moving the frequency origin}
+
+We now turn to the enclosure problem behind \eqref{eq:components}. For each azimuth use the shifted coordinate
+\begin{align}
+ \omega&=\frac{mz}{2}+\kappa t,& c&=a\omega,\nonumber\\
+ X&=\pi(4\omega+t),&Y&=\pi t .
+ \label{eq:freq}
+\end{align}
+Only positive frequencies are integrated. Thus even when a box in $t$ straddles the boundary, the integrand need only be enclosed where $\omega>0$. Write $\mathcal I=\kappa\,i_s$. The factor $\dd\omega=\kappa\dd t$ at fixed spin removes the second power of $\kappa$ in \eqref{eq:normal}, leaving
+\begin{equation}
+ \J(z)=\frac{1+z^2}{16\pi^2},\qquad
+ F_s=\sum_{\ell,m}\int_{\omega>0}\J g\,i_s\dd t .
+ \label{eq:J}
+\end{equation}
+In particular the transverse measure has no extra factor of $\sin\theta$. Such a factor would be appropriate in changing the integration variable of an angular norm, whereas \eqref{eq:J} evaluates an angular density at a fixed point.
+
+Substitution of \eqref{eq:zk} gives a useful cancellation,
+\begin{equation}
+ 4\omega+t=z(2m+zt).
+ \label{eq:X}
+\end{equation}
+For $t<0$ a lower bound for $2m+zt$ uses the upper $z$ endpoint. With doubled azimuth $M=2m$, the least direct-strip margins for this expression are $13/250$ for Weyl and $13/125$ for Maxwell. They follow by comparing the integer negative cuts to $z=79/10$. For the lowest positive modes the negative end is $-0.12M$, giving $M(1-0.12\cdot7.90)$. In the finite groups the corresponding minima from the menus are $247/250$ and $497/250$. Positivity of $X$ on these strips is therefore a check on the whole box.
+
+\subsection{Matter signs}
+
+Put $\eta=1$ for Maxwell and $\eta=-1$ for Weyl. With $R$ equal to $-\ee^{-X}$ times the radial trace in the prescribed convention, the signed comparison starts from
+\begin{equation}
+ i_s=\Gamma t\,\frac{R+\ee^{-2X}(\ee^Y+\eta\ee^{-Y})}
+ {(1-\eta\ee^{-2X})(\ee^Y-\eta\ee^{-Y})}.
+ \label{eq:signed}
+\end{equation}
+Here $\Gamma$ denotes the transmission factor with its agreed sign convention. We assume the scattering comparisons on each frequency branch, including the thermal bound through transitions. For a real $q$ write $q_+=\max(q,0)$ and $q_-=\max(-q,0)$. The matter task is to bound $(i_s)_-$ from above. A positive contribution can be dropped because $g$ and $\J$ are nonnegative.
+
+The Maxwell expression at $X>0$ has a factor $t/(2\sinh Y)$ which is positive and takes the value $1/(2\pi)$ at $t=0$. Let $x_0=\inf|t|$, $x_1=\sup|t|$ on a box, and let $A_0$ be a lower bound for $R+2\ee^{-2X}\cosh Y$. The adverse factor before any transmission improvement is bounded by
+\begin{equation}
+ \frac{(-A_0)_+}{1-\ee^{-2\inf X}}\,
+ \frac{x_0}{2\sinh(\pi x_0)} .
+ \label{eq:maxloss}
+\end{equation}
+Indeed, $x/\sinh(\pi x)$ decreases for $x>0$. Differentiating, its derivative has the sign of $\sinh y-y\cosh y$, with $y=\pi x$. The latter starts at zero and has derivative $-y\sinh y$. At $X<0$ the assumed Maxwell branch comparison incurs no loss. A box meeting the transition can always retain the independent thermal bound.
+
+For Weyl the second numerator term in \eqref{eq:signed} contributes with the sign of $t\sinh Y$, hence favorably. The trace term has no fixed adverse sign across $t=0$. On a box with trace interval $[R_-,R_+]$ put
+\begin{align}
+ H_R=\max\{&0,-R_-\,\ind_{\{\sup t>0\}},\nonumber\\
+           &R_+\,\ind_{\{\inf t<0\}}\}.
+\end{align}
+A suitable upper factor is then
+\begin{equation}
+ \frac{H_R x_1}{2\cosh(\pi x_0)(1+\ee^{-2\sup X})}.
+ \label{eq:weylloss}
+\end{equation}
+Selecting only the sign at the box center would fail on a crossing interval. The bound intentionally pays either possible sign.
+
+\subsection{Thermal and transmission alternatives}
+
+Define the continuous function
+\begin{equation}
+ h(t)=\frac{t}{\ee^{2\pi t}-1},\qquad h(0)=\frac1{2\pi}.
+ \label{eq:heat}
+\end{equation}
+The common thermal loss ceiling on the above box is $h(x_0)$. For Weyl the computation also uses the smaller of $0.045$ and $x_1/(1+\ee^{2\pi x_0})$. To verify the constant bound, maximize $x/(1+\ee^{2\pi x})$ for $x\ge0$. Equivalently, writing $y=2\pi x$, the critical equation is $(y-1)\ee^y=1$. At this point the value is $(y-1)/(2\pi)$, and comparison at $y=1+0.09\pi$ suffices. The common estimate is useful for all the far tails.
+
+For small azimuths the direct calculation can further apply a transmission bound. To specify its normalization, take upper endpoints $\chi,\omega_+,d_+,a_+$ for $c,\omega,d,a$ and a lower endpoint $\sigma_-$ for $2\omega+t$. Set
+\begin{align}
+ b^2={}&(\ell+1/2)^2-2s^2-2s\chi\nonumber\\
+ &-\tfrac12(15+a_+^2)\omega_+^2,\qquad
+ D_b=d_+\omega_+ .
+\end{align}
+When $b>3/2$ and $\omega_+>0$, the Wronskian comparison uses a lower estimate for
+\begin{align}
+ L_b={}&\sqrt{1-b^{-2}}\frac{2b-1}{2b+1}\nonumber\\
+ &\times\exp\!\left[\pi\sigma_--D_b+
+ 2b\left(\log\frac{4b}{D_b}-1\right)\right].
+\end{align}
+With $E_X=\exp(2\sup X)$ and a proved lower value $L_b>1$, the reduction is at most
+\begin{equation}
+ \min\left(1,\frac{E_X-\eta}{E_X+L_b}\right)
+\end{equation}
+on the applicable branch. Otherwise the factor stays at one. This is a sufficient test under the transmission assumptions. Failure to improve the bound never justifies setting the loss to zero.
+
+\subsection{Spin-two credit}
+
+For $v_t=|t|$, $X>0$ and positive lower trace $R$, the spin-two comparison retains the positive part of
+\begin{align}
+ &\tanh(X/2) R\frac{v_t}{2\sinh(\pi v_t)}\nonumber\\
+ &\quad -(1-\tanh(X/2))\frac{v_t\coth(\pi v_t)}2 .
+ \label{eq:gravcredit}
+\end{align}
+The omitted terms in the assumed gain formula have favorable signs. The expression increases in $R$ and $X$. Its first frequency coefficient decreases in $v_t$ and its second increases. The derivative sign for the latter reduces to $\sinh y\cosh y-y\ge0$, whose derivative is $2\sinh^2 y$. Thus a lower endpoint for $X$ and an upper endpoint for $v_t$ work together. The credited boxes in the added computation pass $X>100$.
+
+The positive part in \eqref{eq:gravcredit} bounds a contribution to an integral of gains. It gives no license to truncate a negative term in the full signed integral. The gravitational loss table must independently dominate the integral of the negative part, including modes contributing gains elsewhere. This distinction underlies the accounting in Sec.~\ref{sec:gravity}.
+
+\section{Partition of the matter spectrum}\label{sec:menu}
+
+\subsection{Integer indices}
+
+Write $M=2m$ and $L=2\ell$. These capital letters refer to spectral indices throughout this section. Odd parity belongs to $s=1/2$ and even parity to $s=1$. For $M>0$ set $k=(L-M)/2$. The direct set is $0\le k<K(M)$, with the menu in Table~\ref{tab:menu}. Its shape permits dense treatment of low modes while keeping the high-azimuth calculation finite.
+
+\begin{table}[t]
+\caption{\label{tab:menu}Positive-azimuth direct menu. Endpoints of the integer ranges are included. Each species uses its own parity.}
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$M$ range&$K(M)$&Pairs, both parities\\
+\midrule
+$1$--$18$&10&180\\
+$19$--$26$&8&64\\
+$27$--$34$&7&56\\
+$35$--$44$&6&60\\
+$45$--$60$&5&80\\
+$61$--$90$&4&120\\
+$91$--$168$&3&234\\
+$169$--$980$&2&1624\\
+$981$--$2420$&1&1440\\
+$\ge2421$&0&0\\
+\midrule
+Total&&3858\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each finite range has even length, starting odd and ending even. Thus the sum of the products of range length and $K$ splits equally into $1929$ pairs per species. Each pair has a positive frequency cut in hundredths and, above $M=18$, a separate negative cut. For $1\le M\le18$ the direct comparison begins at $t=-0.12M$ and a different computation covers the remaining negative side. The zero stored in the negative-cut column in these cases is a routing instruction.
+
+There are nine positive azimuths per parity through $18$, each with ten direct levels. The resulting number of thermal sides per species is
+\begin{equation}
+ 2\cdot1929-9\cdot10=3768 .
+\end{equation}
+This count independently checks the meaning of the zero cut. Applying a second tail at zero would violate its lower-cut condition.
+
+\subsection{Small azimuths and exterior levels}
+
+For $M\le0$ the low list runs from $L=\max(|M|,2s)$ through $120$ with the appropriate parity. A starting value above the cutoff gives an empty low list. For $1\le M\le18$ the low list begins at $L=M+20$ and runs through $320$. The small-mode calculation uses one key for each nonempty list at fixed azimuth. Each parent interval and species has $70$ such keys. This solver recursively subdivides in degree and frequency, meeting thermal, transmission and contour upper bounds. An isolated-level comparison may replace the broader estimate when its perturbation test succeeds.
+
+The vertical calculation continues the unpaid levels through $L=4400$. It also accounts for the specified negative sides of low positive direct modes. Its $22$ ranges have breakpoints at $0,120,320,600$ and then at steps of $200$ through $4400$. The boundary rules in the job definitions assign the levels at the breakpoints. Frequency is limited by the large-frequency comparison at $14$. For nonpositive $m$ the natural integration variable is $\omega/\kappa$, with the shift adding to $t$. If this shift already puts the remaining range above the thermal threshold, the vertical calculation can stop there. A high-frequency allowance remains necessary.
+
+For $M\ge19$ with $\ell\ge26m$ use the exterior comparison directly. At the boundary the strict inequality in the grouped region below assigns equality to the exterior. When a majorant includes a boundary mode a second time it can only increase the charged loss. The direct credits never rely on such an overlap.
+
+\subsection{Grouped and infinite portions}
+
+For the remaining positive modes take $k\ge K(M)$ and $\ell<26m$. The finite part has $19\le M\le50000$, hence $49982$ doubled indices. The calculation groups them in $183$ blocks, each of one parity with constant first unpaid offset. The exact menu supplies a frequency cutoff for each block. It is also expanded to individual $M$ values for the thermal sum.
+
+The first infinite indices are $50001$ and $50002$. From there the direct count is zero. A normalized comparison covers the levels up to the relative ceiling $26m$ and a scaled frequency strip. We describe its summability in Sec.~\ref{sec:tails}. This leaves two separate obligations at large $m$, one for the central strip and one for the frequencies outside it.
+
+\begin{proposition}[Coverage of indices]
+Every admissible pair $(m,\ell)$ occurs in one of the specified direct, small, vertical, grouped or exterior ranges. The finite and infinite positive groups meet without an unassigned azimuth.
+\end{proposition}
+\begin{proof}
+For $M\le0$, divide by $L\le120$, $120<L\le4400$ and the remaining large degrees, always intersecting with the allowed degrees. For $1\le M\le18$, remove $k<10$ and split the rest at $320$ and $4400$. For $M\ge19$ first remove $k<K(M)$. All such levels have $\ell<26m$. The rest satisfy exactly one of $\ell<26m$ and $\ell\ge26m$. In the former case the finite menu ends with $49999$ or $50000$ according to parity. Adding two gives the first infinite key.
+\end{proof}
+
+This is an index statement. Every assigned mode must also have a full frequency cover. For a finite strip this means the central enclosure together with its tails, or the special vertical comparison on the remaining side. No counting argument alone supplies those integrals.
+
+\subsection{Failed boxes and alternative estimates}
+
+The direct mode $(M,L)=(1,5)$ required a replacement after a failed isolation test. The accepted replacement uses positive cut $1.43$. Its remaining tail begins at that same cut. A further $121$ upper sectorals from $2300$ through $2420$ failed their original trace-disk tests. The replacement uses an adjusted height, a larger mesh and $34$ angular samples. Each failed pair has one accepted substitute.
+
+The finite grouped grid has $1379$ primary jobs. In one batch $229$ completed records and ten recovery records give the required multiset. The full high-azimuth refit gives alternative bounds. Taking the smaller upper endpoint is valid only after checking agreement of the mode key and enclosure of the target chart interval. For the infinite group on $[7.4,7.5]$ the working split is at $7.45$. Here both halves are required, and their \emph{maximum} bounds the parent. These two rules for alternatives and subdivisions have opposite directions. Confusing them would reduce a cost without justification.
+
+\section{Direct spectral estimates}\label{sec:direct}
+
+\subsection{Spherical representation and spectral isolation}
+
+In the energy convention with unperturbed eigenvalues $\ell(\ell+1)$, multiplication by $x=\cos\theta$ in the spherical basis is a tridiagonal matrix $X_m$. Its diagonal at degree $j$ is $-ms/[j(j+1)]$. The entry coupling $j$ to $j-1$ is
+\begin{equation}
+ y_j=\sqrt{\frac{(j^2-s^2)(j^2-m^2)}
+                       {j^2(4j^2-1)}} .
+\end{equation}
+The lower-end coupling vanishes. The perturbation is $2scX_m-c^2X_m^2$, so the eigenvalue problem is pentadiagonal. In particular squaring a truncated matrix and then using its last diagonal unchanged can lose a boundary term. Both the boundary coupling and the spill of the residual must be treated.
+
+For a positive high azimuth let $J_0$ be the first degree in a compactly excluded tail and $\rho_s=s/m$. The tail comparison used when $J_0^2>m|c|$ starts with
+\begin{align}
+ J_0(J_0+1)&-2s|c|(1+\rho_s)\nonumber\\
+ {}-c^2&\left(1-\frac{m^2}{(J_0+2)^2}
+                         +2\rho_s+\rho_s^2\right).
+ \label{eq:compact}
+\end{align}
+It uses a norm bound on the off-diagonal part of multiplication together with the diagonal estimate. Monotonicity in the starting degree permits one lower bound for the tail. The finite pivot test must allow for coupling into it. If the required separation fails, a finite matrix calculation by itself would identify only a truncated level.
+
+For an approximate normalized vector $v$ and energy $E_0$, the spectral theorem gives
+\begin{equation}
+ \operatorname{dist}(E_0,\operatorname{spec}\op)
+ \le \norm{(\op-E_0)v}.
+ \label{eq:resid}
+\end{equation}
+To see this, integrate $(\lambda-E_0)^2$ against the spectral probability measure of $v$. The integrand is at least the squared distance. If the other eigenvalues are at distance at least $\delta>0$, the component outside the target eigenspace has norm at most the right side divided by $\delta$. These facts explain the separate roles of the residual and the inertia tests. A small residual alone does not determine the level number.
+
+The direct fits use polynomials in $c$ over a chart and frequency hull. In computing the residual one keeps two spill rows beyond the fitted vector. The amplitude allowance also includes a normalization defect and the cost of the basis tail in point evaluation. Small norm in $L^2$ alone would be insufficient for the latter task.
+
+\subsection{Transport through a parameter cell}
+
+\begin{lemma}[One-sided drift]\label{lem:drift}
+For $0\le c_1\le c_2$ with $c_1+c_2>0$, each ordered level can drift upward by at most
+\begin{equation}
+ s^2\frac{c_2-c_1}{c_2+c_1}.
+ \label{eq:drift}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The difference of perturbations at a point $x$ is
+\begin{equation}
+ (c_2-c_1)\{2sx-(c_1+c_2)x^2\}.
+\end{equation}
+Complete the square in braces and take the maximum over the real line. The result is a form bound by the scalar in \eqref{eq:drift}. Apply the min--max principle on the common regular form domain.
+\end{proof}
+
+At a zero sum of endpoints the perturbation difference is zero. The drift estimate controls upward movement only. The level test brackets adjacent indices at the two ends of successively bisected subintervals, using the direction from the lemma appropriate to each comparison. The center fit additionally uses energy slope control. Guarded pivots, tail separation and residual inequalities are numerical premises in this application.
+
+\subsection{Interpolation in colatitude}
+
+A convenient bound for the angular chord follows from the rotation generator. Write $Z=\ell(\ell+1)-m^2$ and define
+\begin{align}
+ Y_4={}&\frac{Z^2}{4}
+ +\frac{(Z-m)(Z-3m-2)}{16}\nonumber\\
+ &+\frac{(Z+m)(Z+3m-2)}{16}\nonumber\\
+ ={}&\frac{3Z^2+3m^2-2Z}{8}.
+ \label{eq:y4}
+\end{align}
+Acting twice with the transverse angular momentum generator on the $m$ state gives a central coefficient of modulus $Z/2$. The other two terms reach $m+2$ and $m-2$. Their squared moduli are the two products divided by $16$ in \eqref{eq:y4}. Orthogonality adds the three squares, including the limiting cases where a ladder coefficient vanishes.
+
+In the rotation representation the second derivative of an angular matrix element is the pairing of a unit row with this twice-differentiated vector. Cauchy--Schwarz and the spherical normalization give the uniform derivative bound
+\begin{equation}
+ \abs{S_{\ell m}''(\theta;0)}
+ \le\sqrt{(\ell+1/2)Y_4}.
+\end{equation}
+A scalar twice differentiable function differs from its linear interpolant over an interval of length $h_\theta$ by at most $h_\theta^2\sup|S''|/8$. Indeed, the absolute product of distances to the two endpoints is at most $h_\theta^2/4$, and the second-order remainder divides this by two. Multiplying the resulting estimate by the modulus of each spherical coefficient and summing gives the retained-basis contribution.
+
+There is also a chord in the spheroidal parameter. On a normalized Chebyshev interval the polynomial of order $k$ has second derivative bounded by $k^4$, by two applications of Markov's inequality. A knot spacing $2/D$ therefore contributes at most $k^4/(2D^2)$ times its coefficient modulus. Add the fit, tail and normalization errors before squaring.
+
+\begin{lemma}[Two directions of amplitude control]
+Suppose a real amplitude lies within $\epsilon$ of the chord joining $a_0,a_1$ throughout its interval. An upper square is
+\begin{equation}
+ (\max(|a_0|,|a_1|)+\epsilon)^2 .
+\end{equation}
+If both endpoints have the same strict sign, a lower square is
+\begin{equation}
+ \big(\min(|a_0|,|a_1|)-\epsilon\big)_+^2 .
+\end{equation}
+Without a sign test zero is always a valid lower square.
+\end{lemma}
+\begin{proof}
+A chord is a convex combination of its endpoints. This bounds its modulus above. In a common half-line the modulus is affine, which also gives the lower bound. Subtract the uniform error and clip at zero before squaring.
+\end{proof}
+
+Each reflected amplitude is treated separately. In particular a gain estimate cannot square a negative lower value of the amplitude modulus. The explicit clipping prevents that error at a node or a sign reversal.
+
+\subsection{Radial fits and error accounting}
+
+The radial trace calculation uses an analytic disk in energy and interpolation on a complex spin ellipse. For a function analytic within a Bernstein ellipse of parameter $\rho>1$ and bounded there by $B_\rho$, the interpolation allowance used for $n$ nodes is
+\begin{equation}
+ 4B_\rho\,\frac{\rho^{1-n}}{\rho-1}.
+ \label{eq:ellipse}
+\end{equation}
+One obtains this form by bounding Chebyshev coefficients by $2B_\rho\rho^{-k}$, summing from $k=n$ and paying also for their aliases. The bound depends critically on controlling the function on the complex contour. Agreement on the real nodes supplies no such control.
+
+For high modes absolute Frobenius majorants control the complex spin ellipse and a scaled contour bounds the unit energy disk. The coefficient for the $u^2$ curvature defect is $15/4$ at spin two and at most $3/4$ for the matter fields, where $u=1/\omega$ in the scaled equation. This is one place where changing the spin has a direct numerical cost. The radial enclosure includes the energy residual, omitted polynomial coefficients, ball radii, both interpolation errors and a node-error allowance $2\sqrt{nk}$ times the largest node error for a two-direction grid of sizes $n,k$.
+
+The initial tolerances differ by worker. The direct calculation uses $9\times10^{-7}$, the flanking offsets $7\times10^{-6}$ and the higher-mode and added-credit calculations $2\times10^{-6}$. The final trace allowance must be below $0.0002$. On each chart and frequency subinterval the range calculation reexpands the polynomial and pays for the omitted powers using derivative bounds. These are acceptance conditions on a trace computation. They do not measure an error on the sum of all fields.
+
+The square and weight conversions use respective fixed-point scales $\powertext{10}{9}$ and $\powertext{10}{16}$. Products accumulate in signed $128$-bit integers and the recorded rates round outward to trillionths. A conditional range check is available. If individual integers have magnitude below $\powertext{10}{18}$ and $\powertext{10}{16}$, the largest prescribed sum of $174$ products plus a rounding increment $\powertext{10}{13}$ is below $\powertext{2}{127}$. This check does not prove that every intermediate conversion respects its assumed input range. Vector double-double recurrences and padded contour work remain part of the mixed-arithmetic hypothesis.
+
+\section{A tilted contour for grouped losses}\label{sec:contour}
+
+\subsection{Scaled equation and frame}
+
+In a block $b\le m\le n_b$ of positive azimuths, the large exponential in a trace bound competes with the state factor. Bounding the two exponentials independently over a broad frequency interval loses their correlation. The following change of rate retains part of it exactly.
+
+Write $E$ for angular energy and introduce
+\begin{align}
+ u&=1/\omega,& \tau&=t/\omega,& C&=c/m,\nonumber\\
+ e&=E/m^2-1,& q&=\frac{e+(1-C)^2}{(\omega/m)^2}.
+ \label{eq:scaledvars}
+\end{align}
+The symbol $C$ without a subscript in the contour and projector analysis is the scaled angular parameter, distinct from $C_n$. On a displaced contour let $\zeta=\cos(\xi-\ii H)$ with $H>0$. In the assumed scaled radial comparison the potential is
+\begin{align}
+ \mathcal V={}&4+4d-d^2+2d\tau-q-u^2/4\nonumber\\
+ &+(4d+2\ii dsu)\zeta+d^2\zeta^2\nonumber\\
+ &-\frac{(4+\tau-\ii su)^2+u^2/4}{2(1-\zeta)}\nonumber\\
+ &-\frac{(\tau+\ii su)^2+u^2/4}{2(1+\zeta)} .
+ \label{eq:pot}
+\end{align}
+The two spin-dependent pole numerators must change with the species. Retaining a spin-two contour estimate without changing those terms would leave the matter calculation unsupported.
+
+Choose a positive periodic frame function $\alpha$, continuous and affine on each segment. Define the real three-vector, identifying a complex number with its two real components,
+\begin{equation}
+ \bm W(\xi)=\left(\alpha\mathcal V+\alpha^{-1},
+                   u\alpha'/\alpha\right).
+\end{equation}
+Let $\mathcal G$ bound the logarithm of the largest singular value of the transfer. The frame comparison allows
+\begin{equation}
+ \mathcal G=\frac{\omega}{2}
+               \int_0^{2\pi}\norm{\bm W(\xi)}\dd\xi .
+ \label{eq:lognorm}
+\end{equation}
+For a traceless first-order system the logarithmic norm arises from the larger eigenvalue of the Hermitian part of its generator. In this frame the two diagonal contributions are opposite and proportional to $\alpha'/\alpha$. The off-diagonal combination gives the complex term above. Integrating the differential inequality for the norm of a solution gives \eqref{eq:lognorm} under the radial reduction. Periodicity ensures that the transfer at the end is expressed in the initial frame. The trace is unchanged by that similarity.
+
+The computation selects a height and an adaptive mesh using a trial profile at the box center. They are then fixed for the enclosing calculation. A large value of $|\mathcal V|$ favors a small $\alpha$ in the first component. Rapid changes of $\alpha$ increase the derivative term. This explains why optimizing the first component pointwise would be insufficient, particularly near a turning point. Only the subsequent bound with both terms enters the table.
+
+\subsection{Trace and tilt}
+
+\begin{lemma}[Trace comparison]
+If a complex two-dimensional transfer $T$ has determinant one and largest singular value $\sigma\le\ee^{\mathcal G}$, then
+\begin{equation}
+ |\tr T|\le\sigma+\sigma^{-1}\le\ee^{\mathcal G}+1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The product of the singular values is one, so $\sigma\ge1$. In a singular value decomposition, cyclic permutation in the trace leaves a diagonal singular-value matrix times a unitary matrix. Each diagonal entry of the latter has modulus at most one. Apply the triangle inequality and $\sigma^{-1}\le1$.
+\end{proof}
+
+After the thermal factors have been separated, the large trace term contains $h(t)\exp(\mathcal G-4\pi\omega)$. Let $\mu$ be a fixed real tilt on the box. Since $\omega\tau=t$, this product equals
+\begin{equation}
+ h(t)\ee^{\mu t}
+ \exp\left[\omega\left(\frac{\mathcal G}{\omega}
+                         -4\pi-\mu\tau\right)\right].
+ \label{eq:tilt}
+\end{equation}
+The equality is exact for every choice of $\mu$. If the normalized logarithmic norm varies almost affinely in $\tau$, subtracting a slope near that affine slope makes the rate easier to enclose. Errors in choosing a good slope can waste margin. Correctness requires enclosure of the resulting factors for the chosen slope, independently of how it was selected.
+
+\begin{lemma}[Sampled prefactor]\label{lem:sample}
+On a real interval covered by a uniform grid including the endpoints, with spacing $\Delta t$, the supremum of $h(t)\ee^{\mu t}$ is at most the largest grid value times
+\begin{equation}
+ \exp\big((2\pi+|\mu|)\Delta t/2\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For all real $t$, including zero by continuity,
+\begin{equation}
+ \frac1{h(t)}=\int_0^{2\pi}\ee^{yt}\dd y .
+\end{equation}
+The logarithmic derivative of this integral is a weighted mean of $y$ in $[0,2\pi]$. Thus $-2\pi\le(\log h)'\le0$. Integrate the bound for $|(\log h+\mu t)'|$ from a nearest grid point and exponentiate.
+\end{proof}
+
+The implementation samples $64$ subintervals of a frequency box, so the half-step is its width divided by $128$. The Weyl comparison can retain the extra factor $\tanh(\pi\sup|t|)$ from the change of hyperbolic denominator. This is bounded on the entire box before taking the sampled maximum. In particular no derivative of $\log|\tanh(\pi t)|$ is needed near zero.
+
+Let $p_\mu$ be the resulting bound for the prefactor, $r$ an upper bound for the normalized tilted rate in \eqref{eq:tilt}, and $\omega_\pm$ frequency endpoints. A common conservative loss estimate on $\inf X>0$ is
+\begin{equation}
+ \frac{p_\mu\ee^{\omega_*r}
+       +h(-\sup|t|)\ee^{-4\pi\omega_-}}
+      {1-\ee^{-2\inf X}},
+ \label{eq:price}
+\end{equation}
+where $\omega_*=\omega_-$ for $r<0$ and $\omega_*=\omega_+$ otherwise. The second term comes from the unit in the trace comparison. The smaller Bose denominator is safe for the Weyl upper bound as well. Finally take the minimum with the independent thermal ceiling. Positivity of the denominator is a prerequisite for this step.
+
+\subsection{Quadrature of a vector norm}
+
+The frame is piecewise affine and its derivative can jump at a knot. We work on each closed segment with its own one-sided derivatives at its endpoints. This permits high-order integration without differentiating a norm at a zero.
+
+\begin{proposition}[Segment bound]\label{prop:quad}
+For $\bm W$ three times continuously differentiable on a segment of length $h_\xi$, denote its endpoint and midpoint values by $\bm W_0,\bm W_1,\bm W_m$ and put
+\begin{equation}
+ \bm B_m=2\bm W_m-\tfrac12(\bm W_0+\bm W_1).
+\end{equation}
+With $D_3\ge\sup\norm{\bm W'''}$, one has
+\begin{align}
+ \frac12\int\norm{\bm W}\dd\xi
+ &\le\frac{h_\xi}{6}\big(\norm{\bm W_0}+\norm{\bm B_m}
+                   +\norm{\bm W_1}\big)\nonumber\\
+ &\quad+\frac{h_\xi^4}{384}D_3 .
+ \label{eq:bernstein}
+\end{align}
+\end{proposition}
+\begin{proof}
+Map the segment to $[0,1]$. The quadratic interpolant in Bernstein form has control vectors $\bm W_0,\bm B_m,\bm W_1$, as evaluation at the midpoint verifies. The scalar basis functions are nonnegative and each integrates to $1/3$. The triangle inequality gives the first term.
+
+At a fixed point of the segment project the interpolation error onto a unit vector in its direction, using any direction for zero error. Scalar interpolation applied to this fixed projection bounds the norm of the error by
+\begin{equation}
+ \frac{D_3}{6}\abs{x(x-h_\xi/2)(x-h_\xi)}
+\end{equation}
+in the original local coordinate $x$. The integral of the absolute product is $h_\xi^4/32$, obtained by doubling the integral on the left half. The remaining factor $1/2$ gives the stated constant.
+\end{proof}
+
+For $V_j\ge\sup|\mathcal V^{(j)}|$ on a segment, admissible frame data give
+\begin{align}
+ D_3={}&\alpha_{\max} V_3+3|\alpha'|V_2\nonumber\\
+ &+\frac{6|\alpha'|^3}{\alpha_{\min}^4}
+  +\frac{6u|\alpha'|^4}{\alpha_{\min}^4}.
+ \label{eq:dthird}
+\end{align}
+The affine frame has zero second derivative. Three differentiations of $1/\alpha$ give $-6(\alpha')^3/\alpha^4$, and differentiating $u\alpha'/\alpha$ gives the additional factor $u\alpha'$. Absolute values and the triangle inequality yield \eqref{eq:dthird}. Explicit pole derivative estimates appear in Appendix~\ref{app:poles}.
+
+\subsection{From corners to an energy chord}
+
+At fixed $\xi$ the parameters of \eqref{eq:pot} lie in a box in $(d,\tau,q,u)$. The norm of a vector that is affine in each coordinate separately is bounded by the weighted sum of its corner norms with the product interpolation weights. This follows by successively writing each coordinate as a convex combination. The weights do not depend on $\xi$. One can therefore bound the integrated norm at $16$ corners, provided that the quadratic defects are paid.
+
+For a real segment $[a_0,a_1]$ and $0\le\lambda\le1$ the linear interpolation error of a square is exactly
+\begin{align}
+ &(1-\lambda)a_0^2+\lambda a_1^2
+  -\big((1-\lambda)a_0+\lambda a_1\big)^2\nonumber\\
+ &\hspace{15mm}=\lambda(1-\lambda)(a_1-a_0)^2 .
+\end{align}
+Hence each quadratic defect is at most the squared half-width of its coordinate. Write these half-widths as $\delta_d,\delta_\tau,\delta_u$, and put $P_\pm=1/(2|1\pm\zeta|)$. A bound on the defect of $\mathcal V$ is
+\begin{align}
+ &\delta_d^2\cosh^2 H+\delta_u^2/4\nonumber\\
+ &\quad+\{\delta_\tau^2+(s^2-1/4)\delta_u^2\}
+                       (P_-+P_+).
+ \label{eq:quaddef}
+\end{align}
+Here $|\zeta^2-1|\le\cosh^2 H$. Mixed terms such as $d\tau$ and $du$ are already represented by the corner weights. Multiply \eqref{eq:quaddef} by $\alpha/2$ and integrate before adding to the corner rate. The tilt is affine in $\tau$ and introduces no new defect.
+
+The dependence on $q$ is affine before taking norms. Let $r_{\rm lo},r_{\rm hi}$ be upper values on the two $q$ faces, including the defect, for $q_0<q_1$. Convexity yields the chord
+\begin{equation}
+ r(q)\le r_{\rm lo}+(r_{\rm hi}-r_{\rm lo})\frac{q-q_0}{q_1-q_0}.
+ \label{eq:chord}
+\end{equation}
+For a decreasing chord an upper estimate follows by inserting a \emph{lower} bound for $q$. Equation~\eqref{eq:scaledvars} supplies such a bound affine in the energy variable by interpolation of lower endpoint estimates valid for the other parameters. Indeed an infimum of affine functions is concave, hence lies above its endpoint chord. The denominator is positive, so each affine dependence increases with energy. For a nondecreasing chord the higher face suffices. A zero width is handled by the single available value.
+
+The worker subdivides a material energy layer into twelve pieces, using one piece for a negligible price. In each piece it applies the bound on the descending rate at the lower end and a cumulative angular bound at the upper end. The azimuth block is split into four integer subblocks to improve the lower frequency when the rate is negative. The direction of that choice follows directly from \eqref{eq:price}. A negative exponent is precisely where substituting the upper frequency could make the resulting loss estimate too small.
+
+\section{Angular projectors}\label{sec:projectors}
+
+A bound per eigenfunction multiplied by the number of possible levels is expensive in a broad spectral band. A projector instead measures the squared norm of evaluation on the whole subspace. This permits a comparison before deciding how many individual eigenvalues lie in a thin energy layer.
+
+\subsection{A common lower potential}
+
+With $x=\cos\theta$ write the angular form in the energy convention of Sec.~\ref{sec:direct} as the kinetic term $\int(1-x^2)|\psi'|^2\dd x$ and the potential
+\begin{equation}
+ U_s(x)=\frac{(m+sx)^2}{1-x^2}+s^2
+                    +2scx-c^2x^2 .
+ \label{eq:angpot}
+\end{equation}
+Reversing the representative spin or reflecting the coordinate reverses the relevant linear terms. The following lower comparisons use their absolute values. In particular
+$s^2x^2/(1-x^2)+s^2=s^2/(1-x^2)$
+can be held in reserve.
+
+Let $C$ here denote an upper bound for $c/m\ge0$ on a block $m\ge b$. After removing the reserved term and multiplying by $(1-x^2)/m^2$, a sufficient condition for a lower potential $m^2(1-\Delta)$ is
+\begin{align}
+ C^2x^4+(1-C^2-\Delta)x^2&+\Delta\nonumber\\
+ {}-\frac{2s(1+C)}{b}|x|&\ge0 .
+ \label{eq:quartic}
+\end{align}
+The factor $1-x^2$ multiplying the linear perturbation was bounded by one. The quadratic perturbation is adverse throughout $|x|\le1$, so the upper $C$ is safe.
+
+\begin{lemma}[Tangency test]
+For a real parameter $r$ put $A_r=1-C^2-\Delta+2C^2r$. If
+\begin{align}
+ A_r&>0,\nonumber\\
+ (\Delta-C^2r^2)A_r&\ge [s(1+C)/b]^2 ,
+ \label{eq:tangent}
+\end{align}
+then \eqref{eq:quartic} holds on the entire interval.
+\end{lemma}
+\begin{proof}
+Write the quartic term as
+$C^2(x^2-r)^2+2C^2rx^2-C^2r^2$.
+Drop the square. The remaining quadratic in $|x|$ has positive leading coefficient and nonpositive discriminant by \eqref{eq:tangent}.
+\end{proof}
+
+The search for a suitable tangency point can use a scalar minimizer of the even quartic with the adverse linear term. Only the final inequalities matter. The grouped worker uses strict padded tests. The estimate gives a lower mask even when isolation of the first unpaid level would be too costly.
+
+\subsection{The first unpaid level}
+
+Where useful, a guarded inertia calculation at $m=b$ sharpens the common mask. The lower bound is transported to $m\ge b$ at fixed scaled parameter. Subtract the potential at $b$ from the one at $m$, first removing the leading squares. Quadratic terms scale by $m^2-b^2$ and linear terms by $m-b$. For $m>b$ the ratio is
+\begin{equation}
+ \frac{m-b}{m^2-b^2}=\frac1{m+b}\le\frac1{2b}.
+\end{equation}
+Thus the shifted quartic test with $1/(2b)$ in the linear coefficient bounds the adverse change after the leading squares are removed. Equality of azimuths requires no transfer. For the variation of the scaled parameter use the one-sided estimate of Lemma~\ref{lem:drift}.
+
+Suppose these steps leave a signed lower numerator $N_0$ for $E-m^2$. A lower bound for $e$ is $N_0/b^2$ if $N_0<0$ and $N_0/n_b^2$ otherwise. This elementary reversal of the denominator choice matters at the bottom of the spectrum, where $e$ may be slightly negative. The computation retains the larger of this lower endpoint and the common potential estimate, with the specified allowances.
+
+\subsection{Kinetic and reciprocal moments}
+
+Fix $m$ and the actual angular parameter. Let $\Pi_f$ project onto the levels with $E\le m^2(1+f)$, and let $\psi$ be a unit vector in that space. Put
+\begin{align}
+ I&=\int_{-1}^1\frac{|\psi(x)|^2}{1-x^2}\dd x,\nonumber\\
+ K&=\int_{-1}^1(1-x^2)|\psi'(x)|^2\dd x.
+\end{align}
+The lower potential just obtained gives $K\le m^2(f+\Delta)$. Set
+\begin{equation}
+ U=(1-s/b)^2,\quad V_f=1+f+C^2+2sC/b .
+\end{equation}
+Since $m>s$ here, $U>0$. Bounding the numerator in the first term of \eqref{eq:angpot} below by $(m-s)^2$, and using $x^2=1-(1-x^2)$, gives
+\begin{equation}
+ UI+C^2\avg{1-x^2}\le V_f
+\end{equation}
+with the average taken in the probability density $|\psi|^2$. Jensen's inequality implies $\avg{1-x^2}\ge1/I$. It follows that
+\begin{equation}
+ I\le I_f=\frac{V_f+\sqrt{V_f^2-4UC^2}}{2U}.
+ \label{eq:I}
+\end{equation}
+This is the larger root. For a nonempty subspace the quadratic inequality ensures a nonnegative discriminant.
+
+\begin{proposition}[Reflected projector]\label{prop:eval}
+On these grouped modes the cumulative angular weight obeys
+\begin{equation}
+ \sum_{E_\ell\le m^2(1+f)}g_{s\ell m}(\theta)
+ \le 2m\sqrt{(f+\Delta)I_f}.
+ \label{eq:proj}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $m>s$ regular vectors vanish at both poles. Integrate the derivative of $|\psi|^2$ to a fixed $x$ from the left and from the right. Adding the two estimates gives
+\begin{equation}
+ 2|\psi(x)|^2\le2\int_{-1}^1|\psi'||\psi|\dd x
+ \le 2\sqrt{KI}.
+\end{equation}
+Here we used Cauchy--Schwarz with the two reciprocal weights. The supremum of $|\psi(x)|^2$ over unit vectors in the projected subspace equals the sum of squared evaluations of any orthonormal basis. This follows by Cauchy--Schwarz in the expansion coefficients, with equality for the normalized conjugate evaluation vector when nonzero. Apply the same result at $-x$ and add.
+\end{proof}
+
+\subsection{Decay toward the poles}
+
+For $|x|\ge x_0>y\ge0$ the additional comparison uses
+\begin{align}
+ v_y={}&y^2(1-C^2+C^2y^2)\nonumber\\
+       &-2s(1+C)y/b-\max(f,0).
+ \label{eq:vy}
+\end{align}
+When $v_y>0$, the squared decay factor for the pair is
+\begin{equation}
+ \exp\left(-2b\sqrt{v_y}\frac{x_0-y}{1-y^2}\right).
+ \label{eq:decay}
+\end{equation}
+The variable $\operatorname{atanh} x$ removes the divergence-form weight from the first derivative after multiplication by $1-x^2$. The potential difference above the energy is bounded below there by $b^2v_y$ using the outward continuation of the positive polynomial bound. For example, positivity at $y$ forces the even polynomial divided by $y$ to dominate the adverse linear coefficient. Its derivative remains positive farther out. The distance in the new variable is at least $(x_0-y)/(1-y^2)$.
+
+The regular decaying solution is bounded by comparison with the constant-coefficient exponential. Apply this comparison to each individual eigenfunction before summing its squared inner evaluations and invoking \eqref{eq:proj}. A general linear combination of different energies would have no common scalar eigenvalue equation. If no useful $y$ is available, the decay factor remains one.
+
+\subsection{A second bound near the equator}
+
+Conjugate the regular angular operator to Lebesgue measure in $\theta$ by multiplication by $\sqrt{\sin\theta}$. Direct differentiation of the kinetic term gives a one-dimensional Schrödinger operator with the additional potential
+\begin{equation}
+ -\frac14-\frac{1}{4\sin^2\theta}.
+\end{equation}
+The reserved term $s^2/\sin^2\theta$ absorbs the singular subtraction for both matter spins. We may therefore take the conservative constant lower potential $L_0=m^2(1-\Delta)-1/2$.
+
+\begin{proposition}[Equatorial heat estimate]\label{prop:heat}
+Assume the positive heat-kernel domination specified in Sec.~\ref{sec:physical}. On $224\pi/512\le\theta\le\pi/2$ the reflected projector has upper bound
+\begin{equation}
+ 1.343\,m\sqrt{f+\Delta+\frac{1}{2b^2}} .
+ \label{eq:heateq}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $D=m^2(1+f)-L_0>0$ and heat time $t_h>0$, each retained eigenvalue satisfies
+$1\le\exp(t_h[m^2(1+f)-E])$.
+Sum against the squared conjugated eigenfunctions. Heat domination by the free line bounds the diagonal by
+\begin{equation}
+ \frac{\exp(t_hD)}{\sqrt{4\pi t_h}} .
+\end{equation}
+Minimizing over time gives $t_h=1/(2D)$, giving $\sqrt{\ee D/(2\pi)}$. For $D=0$ the large-time limit suffices. Below the lower potential the projector is empty. Undo the conjugation, sum the two reflected evaluations, and use
+\begin{equation}
+ \frac{\sqrt{2\ee/\pi}}{\sin(224\pi/512)}<1.343 .
+\end{equation}
+Finally $D/m^2=f+\Delta+1/(2m^2)$ and $m\ge b$.
+\end{proof}
+
+This estimate treats a thin equatorial belt where the polar comparison is least helpful. The sine denominator explains why extending the same constant to the poles would be unsound. On the belt we can take the smaller of \eqref{eq:heateq} and \eqref{eq:proj}. Elsewhere the polar factors modify the kinetic estimate. In increasing order of northern index, the switches occur at $56,108,160,177,201,224$. The lower cosine thresholds on the preceding ranges are respectively $0.94,0.78,0.55,0.46,0.33,0.19$. Each is tested at the far endpoint of the last closed panel to which it applies.
+
+\subsection{Paying for layers without a multiplicity model}
+
+Let $a_i\ge0$ denote an upper price in the $i$th energy bin ordered from low to high. Let $b_i=\max_{k\ge i}a_k$ and append $b_{N+1}=0$. Then $\delta_i=b_i-b_{i+1}\ge0$. If $w_i$ is the actual nonnegative angular weight in bin $i$ and $H_j$ bounds its cumulative sum through $j$, then
+\begin{align}
+ \sum_i w_i a_i
+ &\le\sum_i w_i\sum_{j\ge i}\delta_j\nonumber\\
+ &=\sum_j\delta_j\sum_{i\le j}w_i
+ \le\sum_j\delta_j H_j .
+ \label{eq:layers}
+\end{align}
+Every coefficient of a projector bound is nonnegative. Subtracting two upper estimates of successive projectors would have no such justification. The suffix maximum is what permits nonmonotone raw prices.
+
+Use the upper energy of each bin for $H_j$. Including already paid low modes in the cumulative projector gives a conservative upper bound for its unpaid subset. The estimates scale linearly in the actual $m$ after the dimensionless block comparisons. For a subblock of $N_b$ consecutive azimuths beginning at $m_0$, the remaining multiplier is exactly
+\begin{equation}
+ N_b\big(m_0+(N_b-1)/2\big).
+\end{equation}
+Multiply also by the frequency width and an upper $\J$. This completes the grouped comparison at the analytic level. The implementation uses binary64 arithmetic with padding and final inflation by $1.00001$ plus $10^{-11}$. The adequacy of these guards, including the energy chord and the inertia decisions, remains an assumption.
+
+\section{Revising the gravity budget}\label{sec:gravity}
+
+\subsection{Alternative positive windows}
+
+The gravitational table has $13$ parents of width $0.1$ in $z$. Its northern angular mesh agrees with the one used here. Every new spin cell lies in a single parent, including both endpoints. Let $i$ be the left endpoint of the parent in tenths, so $66\le i\le78$. The earlier credit $B$ has an inherited sectoral cutoff
+\begin{equation}
+ m_i=315+19(i-66).
+\end{equation}
+For $j\ge216$ the new spin-two calculation covers $987$ sectorals $\ell=m$, $14\le m\le1000$. Each supplies $13\cdot40=520$ panel entries. The retained $t$ windows are
+\begin{equation}
+ \begin{cases}
+ [-1.68,1.46], &14\le m\le315,\\
+ [-1.54,1.32], &316\le m\le1000 .
+ \end{cases}
+\end{equation}
+The signed lower comparison is \eqref{eq:gravcredit}. Let $f_m$ be the nonnegative integer credit for one such window in trillionths. There are two ways to combine it with the original calculation. In millionths define
+\begin{align}
+ F&=\floor{10^{-6}\sum_m f_m},\nonumber\\
+ H_i&=\floor{10^{-6}\sum_{m>m_i}f_m}.
+\end{align}
+One can use $F$ by itself, or one can keep $B$ and add $H_i$. The latter retains only the sectorals strictly beyond the earlier cutoff. The improved credit satisfies
+\begin{align}
+ B+A_+&=\max(F,B+H_i),\nonumber\\
+ A_+&=\max(F-B,H_i).
+ \label{eq:newcredit}
+\end{align}
+In particular $A_+\ge0$. Where no new windows are available take $A_+=0$.
+
+Both alternatives lower-bound an integral of gains. In the first, the earlier credit may contain useful contributions absent from the new list, but is entirely set aside. In the second, disjointness in azimuth validates addition of the increment. Adding $B$ to \emph{all} of $F$ would count overlapping contributions twice. Taking their maximum after separately justifying each lower bound avoids that problem.
+
+\subsection{Smaller charges on identical ranges}
+
+Let $N_i(j)$ denote the inherited net gravity floor in millionths. The initial debit is $D_0=B-N_i(j)$. On $j\ge236$ all the relevant inherited rows use the same group zone. The grouped loss is reconstructed from $185$ distinct keys per parent, identifying an azimuth interval, offset interval and frequency cut. Among records covering the entire parent for a fixed key use the smallest upper endpoint. This reconstruction includes seven higher-precision records. Dropping them could artificially enlarge the baseline and so inflate the apparent saving.
+
+For a key $k$ write $d_k$ for this original upper endpoint and $\tilde d_k$ for an alternative on the same range, in coefficient units. Where no alternative was computed set $\tilde d_k=d_k$. The $272$ new comparisons use doubled azimuth coordinates after conversion of keys and retain the original ceiling $20m$. Put
+\begin{align}
+ S_i&=\floor{\powertext{10}{6}\sum_k\big(d_k-\min(d_k,\tilde d_k)\big)},\nonumber\\
+ D&=D_0-\ind_{\{j\ge236\}} S_i .
+ \label{eq:savings}
+\end{align}
+The check on the old total is essential. The original grouped allowance must dominate the sum of recovered endpoints and the remaining debit must continue to pay all other costs. Under that accounting, replacing each group bound by the minimum reduces the required total by the real saving in parentheses. Rounding the aggregate saving down reduces the old debit by no more than is justified.
+
+The distinction between two operations is worth emphasizing. One may maximize independent lower credits on the same range. One may minimize independent upper charges on the same range. But a \emph{difference} of two upper bounds does not itself lower-bound a change in the physical loss. Equation~\eqref{eq:savings} changes the amount reserved in an identified earlier sum. The physical loss need not have changed at all.
+
+\subsection{Two rows with different constraints}
+
+In the last parent at the equator the base credit is $58.713390$ and the inherited net is $18.073343$. Thus
+\begin{align}
+ D_0/\powertext{10}{6}&=40.640047,\nonumber\\
+ D/\powertext{10}{6}&=40.640047-7.570233\nonumber\\
+        &=33.069814.
+\end{align}
+With the extra credit $48.143726$ the gravity floor becomes $73.787302$. The last child pays $18.023488$ for the photon and $11.708222$ for each Weyl field. The three-Weyl result there is $20.639148$. Retaining the revised debit while omitting the new positive windows would give $-27.504578$. An equatorial repair can therefore be essential even when the final minimum lies well away from the equator.
+
+At $j=23$ neither of these two local improvements acts. The component balance for that index across all $26$ cells is shown in Fig.~\ref{fig:balance}. In the last cell the matter cost for three Weyl fields and a photon is $3.371224$ against the gravitational floor $3.582080$. The two children of a parent share the gravity data. They can still have different matter ceilings because direct calculations resolve the narrower cells.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/balance.pdf}
+\caption{\label{fig:balance}The controlling angular panel as a function of $z$. Each horizontal cap gives $(B+A_+-D)/\powertext{10}{6}$. The two darker parts pay $p/\powertext{10}{6}$ and $3w/\powertext{10}{6}$. The pale remainder is the lower budget for $C_3$. Spin decreases from left to right. The final remainder is $0.210856$.}
+\end{figure*}
+
+\section{Thermal tails and exterior sums}\label{sec:tails}
+
+The final closure deals with residual terms common to many rows. Its use of real balls begins with the already constructed integer charge records. The whole chart obeys the bounds
+\begin{align}
+ \J&<0.402,&d&<0.969,\nonumber\\
+ \kappa&<15.36,& a\kappa&<3.95 .
+ \label{eq:ceilings}
+\end{align}
+For the last one use $a\kappa=z(z^2-1)/(2(1+z^2))$, increasing for $z\ge1$. The upper chart endpoint works in all four comparisons. Put $J_*=0.402$.
+
+\subsection{A one-sided integral}
+
+For $v\ge T>1.10$, the Bose denominator gives
+\begin{equation}
+ (\ee^{2\pi v}-1)^{-1}
+ \le1.005\,\ee^{-2\pi v}.
+\end{equation}
+Indeed, it suffices to bound the geometric correction at $1.10$. Suppose an angular majorant on this side is $B_T(v/T)^2$. Including the factor $v$ gives the integral estimate
+\begin{align}
+ \mathcal H(T,B_T)
+ &=\frac{1.005 J_* B_T T\ee^{-2\pi T}}{2\pi-3/T}.
+ \label{eq:thermal}
+\end{align}
+To derive it, factor out $T$ at the lower end and use
+\begin{equation}
+ (v/T)^3\le\exp\big(3(v-T)/T\big),
+\end{equation}
+which follows from $\log y\le y-1$ for $y>0$. Integration of the remaining exponential gives the denominator in \eqref{eq:thermal}. A fourth-power angular bound changes the three to five. At the exterior cuts where that version is used, $2\pi-5/T>5$ allows replacement of the denominator by five.
+
+\subsection{Direct tails}
+
+For fixed positive $m$, $\omega=mz/2+\kappa t$ and $az/2<1$ imply $c\le m+3.95|t|$ on the positive-frequency part. At a cut $T$ put $c_T=m+3.95T$, $E_0=\ell(\ell+1)$ and
+\begin{align}
+ b_T&=(c_T+1)^2/2+\ell+1,\nonumber\\
+ V_T&=E_0+c_T^2+2sc_T .
+\end{align}
+The basic angular majorant at the cut is
+\begin{equation}
+ B_T^{(0)}=\pi b_T+2\sqrt{E_0+2b_T+1}.
+\end{equation}
+For $m>s$ use also the reciprocal and kinetic alternatives
+\begin{align}
+ B_T^{(1)}&=\frac{V_T}{m-s},\nonumber\\
+ B_T^{(2)}&=\frac{2\sqrt{D_T(V_T+s^2)}}{m-s},\nonumber\\
+ D_T&=E_0+s^2-(m-s)^2\nonumber\\
+    &\quad +(c_T-m+s)^2+2sc_T .
+ \label{eq:directB}
+\end{align}
+The inherited spherical and reciprocal comparisons are assumed with these normalizations. For the kinetic expression, minimize $(m-s)^2/y+c_T^2y-c_T^2$ over $0<y\le1$ with $y=1-x^2$. Since $c_T\ge m-s$, the minimum is $(m-s)^2-(c_T-m+s)^2$. The remaining adverse linear term costs at most $2sc_T$. Subtract this potential lower bound from $E_0+s^2$ to obtain $D_T$.
+
+The angular bounds grow at most quadratically under dilation $v/T\ge1$. For example, $D_T$ in \eqref{eq:directB} has nonnegative coefficients in $T$ for the relevant $\ell,m$. Apply \eqref{eq:thermal} using the least available bound at the cut. For $m=s$ only the nonsingular expression is used.
+
+A local improvement for $j<108$ uses $\cos(108\pi/512)>0.78$. For $m>10$ split the first two units beyond the cut into four half-unit pieces. On each use the upper $c/m$ at the right end in the decay test and the integral bound from the left end. The latter overpays the finite segment but is valid. Add the entire remaining tail from $T+2$, then take the smaller of this estimate and the ordinary full tail. Multiplying the whole infinite interval by the first segment's decay would lack justification as $c/m$ grows.
+
+\subsection{Grouped tails and the infinite strip}
+
+At each positive grouped azimuth use the entire angular projector through $26m$ for the frequency tail. An equivalent expression for the numerator used in the closure is
+\begin{equation}
+ Q_T=\frac{(26m)^2+26m+1+c_T(c_T+2)}{m-1}.
+\end{equation}
+Here $m>1$. The two angular evaluations and two frequency sides give $4\mathcal H(T,Q_T)$. The code also checks $Q_T/m<820$. The expanded formula is convenient for independent evaluation because it avoids the scaled quotient used in the worker.
+
+At the first infinite azimuth $b$ for a species the cut starts at $T=8.40$ and increases proportionally to $m/b$. The thermal comparison is summed with ratio bounded by
+\begin{equation}
+ (1+1/b)^3\exp(-2\pi T/b)<1 .
+\end{equation}
+This bounds the growth of the polynomial factor and the geometric decrease of the exponential. The central strip is handled separately by the inherited normalized comparison with $|t|/m\le8.40/b$ and degree ceiling $26m$. Its ratio includes fourth-power growth and must pass a strict test below one. For the split parent the worse of the two successful half-interval charges is taken. Each accepted infinite central charge is positive and small enough that its ceiling is one trillionth. Setting it to zero would have the wrong rounding direction.
+
+\subsection{Exterior comparison}
+
+For finite degrees through $\ell=2200$ the numbers of Weyl and Maxwell modes are bounded by $4\,842\,200$ and $4\,844\,400$ respectively. For example, summing $2\ell+1$ over the integral degrees $1$ to $2200$ gives the latter number. The common allowance $4\,900\,000$ per species therefore suffices. Above the finite frequency cut use $200(9000+12v)^4$ and start at $v=14$. Both signs are included. In particular with
+\begin{equation}
+ H_5(t)=1.005J_*\,t\ee^{-2\pi t}/5 ,
+\end{equation}
+this first exterior term is
+\begin{equation}
+ 2\cdot4900000\cdot200\cdot\powertext{9168}{4} H_5(14).
+ \label{eq:outerone}
+\end{equation}
+
+For larger degrees with $m\le\ell/26$, split at $\omega=0.303\ell$. Put $D_*=0.969\cdot0.303$ and
+\begin{align}
+ k_*&=0.235\left(\log\frac{1.88}{D_*}-1\right)-D_*/4\nonumber\\
+ &\simeq0.127942706>0.12 .
+\end{align}
+Below the split the inherited vertical comparison with barrier parameter at least $0.47\ell$ gives $40(1+2\ell)\exp(-k_*\ell)$. For the lower barrier test it suffices, at $N=2200$ and $w_*=0.303$, to check
+\begin{align}
+ 1-\frac{2}{N^2}-\frac{2w_*}{N}
+ -\frac{(15+0.09)w_*^2}{2}>\powertext{0.47}{2} .
+\end{align}
+Above the split,
+\begin{equation}
+ t\ge\ell\,\frac{0.303-3.95/26}{15.36}>0.009\ell .
+\end{equation}
+For negative azimuth the shift helps this last inequality. The fourth-power angular ceilings are $200(2\ell)^4$ and $200(4\ell)^4$ in the two regimes, with the corresponding dilation for the thermal integral.
+
+There are at most $3\ell$ azimuths. Starting the sums at $N$ gives growth of degree at most seven below the split and six above it. With $q_N=1+1/N$ and $r_*=0.009$ the respective ratios are bounded by
+\begin{equation}
+ q_N^7\ee^{-k_*},\qquad q_N^6\ee^{-2\pi r_*}.
+\end{equation}
+Both are less than one. The second and third exterior charges are thus bounded by the first terms
+\begin{align}
+ &J_*(3N)N\,200(2N)^4\,40(1+2N)\ee^{-k_*N},\nonumber\\
+ &(3N)\,200(4N)^4 H_5(r_*N)
+\end{align}
+divided by one minus the corresponding ratio. The three positive contributions, in order, are approximately
+\begin{align}
+ &9.82577304\times10^{-14},\nonumber\\
+ &3.75655270\times10^{-93},\nonumber\\
+ &2.25924454\times10^{-31}.
+\end{align}
+All three are included before outward rounding. The calculation of these constants assumes the spectral and vertical majorants just described. It does not derive them from a finite tail sample.
+
+\section{The final interval calculation}\label{sec:round}
+
+\subsection{The closure record}
+
+For one species at one key the input consists of five nonnegative integer costs $q_1,\ldots,q_5$ in trillionths. In order they represent direct modes, small modes, vertical contributions, infinite central groups and finite groups. Let
+\begin{equation}
+ q=10^{-12}\sum_{k=1}^5 q_k .
+\end{equation}
+The shared fee $F$ includes the direct frequency tails, grouped thermal tails and exterior terms. It depends on species and whether $j<108$. The resulting loss integer is
+\begin{equation}
+ h_6=\ceil{\powertext{10}{6}(q+F)}.
+ \label{eq:ceil}
+\end{equation}
+Use $h_6=p$ for Maxwell and $h_6=w$ for Weyl. The ceilings are taken separately. Rounding a single real approximation to $G+P+3W$ would generally produce a different integer.
+
+\begin{table*}[t]
+\caption{\label{tab:fees}Shared fees, displayed approximately in coefficient units. Ordinary totals include the exterior charges. In the polar column only the direct-tail estimate changes. Displayed centers are for orientation. The calculation uses interval upper endpoints.}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Field&Direct, ordinary&Grouped thermal&Total, $j\ge108$&Total, $j<108$\\
+\midrule
+Weyl&0.152323421029&0.015111381624&0.167434802653&0.141338599307\\
+Maxwell&0.169958347445&0.015651898438&0.185610245884&0.155119531754\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The file \code{data/close.txt} starts with the Weyl and then the Maxwell menu. Each begins with the count $1929$, followed by direct quadruples giving $M,L$ and the two cuts. The $24992$ pairs that follow give the grouped azimuth and cut, including the first infinite key. Next comes the row count $6656$. Every row contains the chart and angular keys, five costs in each species, and $B,A_+,D$. The closure file orders the cells by increasing $z$, while the published table uses increasing spin. The keys determine the correspondence.
+
+The C++ worker uses pure FLINT/Arb ball arithmetic in the final closure. It evaluates real comparisons, trigonometric tests, exponentials, tail sums and additions, then extracts outward endpoints at $256$ and $512$ bits. Integer parsing, indexing and exact integer operations accompany the balls. The ARF ceiling of the upper endpoint implements \eqref{eq:ceil}. The shared fees are summarized in Table~\ref{tab:fees}. Agreement of six ordinary runs permits an identical pair of loss integers at each key. For each species the generator keeps the largest ceiling over the six runs.
+
+\subsection{A complete rounding example}
+
+Table~\ref{tab:binding} gives the five costs before the thermal addition at the controlling index. Their sums in coefficient units are
+\begin{align}
+ q_W&=0.529056230286,\nonumber\\
+ q_P&=1.204918653856 .
+\end{align}
+Since $23<108$, the polar totals apply. Addition gives approximately $0.670394829593$ and $1.360038185610$. The respective upward conversions give $670395$ and $1360039$. These are exactly the two loss integers in \eqref{eq:bind}. The cost of the three-Weyl contribution is three times the separately rounded Weyl integer.
+
+\begin{table}[t]
+\caption{\label{tab:binding}Closure input at $(7850,23)$ in integer trillionths. The small nonzero infinite entry is retained.}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Part&Weyl&Maxwell\\
+\midrule
+Direct&33538343584&120715455283\\
+Small&272209834534&837619913954\\
+Vertical&60211990424&111743758165\\
+Infinite&1&1\\
+Finite groups&163096061743&134839526453\\
+\midrule
+Sum&529056230286&1204918653856\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent rounding test}
+
+A separate implementation reads the mode records without importing the generation code. It reconstructs the gravity alternatives, classifies the matter keys, checks replacements and recomputes the five costs. The independent computation uses $60$ decimal digits for the elementary functions, evaluating $\pi$ by Machin's formula. This provides a numerical comparison with the ball calculation. A separate exact rational test settles the last integer decisions.
+
+For each shared fee parse a printed ball $c\pm r$ as the interval $[c-r,c+r]$ of rationals. Let $[\alpha,\beta]$ be the hull of the corresponding six printed intervals. For every candidate integer $h_6$ the check is
+\begin{align}
+ h_6-1&<\powertext{10}{6}(q+\alpha)\nonumber\\
+      &\le\powertext{10}{6}(q+\beta)<h_6 .
+ \label{eq:forced}
+\end{align}
+All $13312$ comparisons pass. Thus every value in the printed hull would give the same ceiling. The smallest distance to a rounding boundary in millionth units is
+\begin{equation}
+ \frac{3661}{\powertext{10}{9}},
+\end{equation}
+or $3.661\times10^{-12}$ in coefficient units. This is a separation from a rounding threshold after the inputs have been fixed. It is not an allowance for error in an upstream field calculation.
+
+The reconstruction then recomputes both signed columns by \eqref{eq:uv} and compares all five component entries with the keyed formal rows. All $6656$ budgets agree. This checks both changes of scale, the reversal of cell order and the indexing of the reflected cover. The formal proof does not read the CSV at execution time. It checks literal natural numbers in the proof source, making this independent comparison necessary.
+
+\section{Verification and its limits}\label{sec:checks}
+
+\subsection{Formal scope}
+
+The proof sources build with Lean $4.37.1$. The three modules added for the bridge contain $110$ theorems. All $110$ compile without proof holes. Individual axiom queries report only subsets of propositional extensionality, classical choice and soundness of the quotient construction. No external numerical decision procedure is introduced as a proof axiom.
+
+\paragraph{Projection.}
+The $36$ statements include finite layer summation, the quartic test, algebra for the reciprocal root, transport and denominator directions, the chord defect, midpoint and remainder identities, the exponential tilt and margin comparisons. In particular \code{Optical.layers} accepts nonnegative increments, an incidence relation and cumulative weight inequalities. Applying it still requires the analytic projector estimates. The identities for the interpolation remainder likewise presuppose the differentiability and derivative bounds used in Proposition~\ref{prop:quad}.
+
+\paragraph{Cells.}
+The $60$ statements include $26$ readiness proofs and $26$ rational edge evaluations. The remainder identify the endpoints, verify the chain, its length and nonemptiness, establish validity for every listed cell, and check the coverage length and a weak three-quarters inequality. The strict comparison and exact excess in \eqref{eq:length} are also checked in a separate set of examples. Kernel reduction decides the finite row comparisons.
+
+\paragraph{Join.}
+The $14$ statements in \code{JoinedSM} establish the interval and comparison facts, the bridge, the joined theorem, interpolation, sign and uniform divergence. The main entry is \code{BeltSM.allLatitudes}. Its assumptions explicitly include the earlier covers, the ordinary and scaled cap terms, the new real field inequalities and three symmetries. The $40$ local source files include $38$ in the transitive import closure counting the entry point itself. Two supporting files are built separately. The $110$ count refers to the three indicated modules.
+
+\subsection{Negative tests}
+
+Changing a statement or a row can check whether a proof actually inspects the relevant datum. We tested $36$ individual algebra edits and four changes to the ledger. The latter raise the controlling debit by one unit, raise the Weyl loss by one unit, delete the controlling row or move a chart edge by one chart unit. The original proofs reject all $40$ edits. The algebra tests include failures of type matching as well as failures to prove a changed goal. Rejection means that the proof does not survive the specified edit.
+
+Four independent negative cases add the assertions that $1$ belongs to the cover, that $1/5$ belongs to it, that the seam intersection is empty, and that the controlling cell passes with only the three-Weyl target increased by one. Lean rejects all four. The last case tests the exact second equality in \eqref{eq:bind}. The first three test the topology of the asserted interval. These checks complement the positive builds. A finite list of rejected edits cannot establish the validity of the physical assumptions.
+
+\subsection{Numerical replay}
+
+Three hosts ran the final closure at both precisions. They included arm64 with FLINT $3.6.0$ and x86-64 with FLINT $3.0.1$. Two hosts additionally ran both precisions in optimized Release builds with assertions disabled and builds instrumented with AddressSanitizer and UndefinedBehaviorSanitizer. All $14$ passes gave the same keys, rounded losses and re-added budgets. The sanitizers covered the closure executable with leak detection disabled. Precompiled libraries and the earlier production runs lie outside that instrumentation.
+
+The result differs in character for the earlier spectrum. Four sampled direct jobs of $3328$ entries each agreed with their stored witnesses at $256$ bits. At $512$ bits, $23$ entries changed by one trillionth, $20$ on $(M,L)=(183,185)$ and three on $(616,616)$. All four sampled grouped jobs matched at production settings. Across $104$ frontier jobs the largest change of a printed upper endpoint between the stored $256$-bit and repeated $512$-bit calculations was $1.4955\times10^{-10}$. All eight final rounded diagnostic fees were unchanged.
+
+The release retains the accepted input enclosures. There was no complete second production of the spectrum. In particular the precision switch does not promote binary64 barrier, inertia, potential or energy-chord operations to ball arithmetic. Agreement of replays checks reproducibility of the final result given the inputs. A common error in those inputs could survive every such replay.
+
+\subsection{Acceptance checks}
+
+The twelve Python generation and validation entry points refuse both optimized interpreter modes that remove assertions. A corrupted controlling row is rejected. The independent computation instead uses explicit failure tests and runs even with assertions disabled. The standalone C++ reader requires the complete ordered menu and every panel key. It checks integer syntax, safe addition of gravity terms, successful reads and end of input. The invalid-cut, truncated, trailing-data, duplicate-key and empty-grid cases all fail.
+
+The standalone formal checker treats warnings as errors, checks the compiler version and rejects an injected proof hole. The build rejects invalid arguments and a shortened mutation list. The numerical wrappers identify the script actually used and propagate failed processes, with specific recovery handling for the known failed batches. The accepted key sets are checked after recovery. These safeguards matter because a successful process exit by itself cannot distinguish a complete table from a partial one.
+
+\section{The lower-spin frontier}\label{sec:front}
+
+\subsection{A diagnostic with missing costs}
+
+The first neighboring chart cell is $[7.9,8.0]$, with spin interval
+\begin{equation}
+ [16/65,1580/6341].
+\end{equation}
+On the pole panel its gravity floor is $2.067347$. A restricted calculation already charges $0.369851$ for one Weyl field and $1.071101$ for the photon. Thus
+\begin{align}
+ 1.071101+3(0.369851)&=2.180654,\nonumber\\
+ 2.067347-2.180654&=-0.113307 .
+ \label{eq:deficit}
+\end{align}
+With those charges fixed, reaching zero would require another $0.113307$. Reaching the joined floor would require $0.122694$ before any further losses.
+
+\begin{table*}[t]
+\caption{\label{tab:front}Restricted pole calculation outside the bridge. The last two columns are partial balances. They omit costs and give no certified sign for either full coefficient.}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$z$&Gravity floor&Weyl charge&Photon charge&Partial $C_1$&Partial $C_3$\\
+\midrule
+$[7.9,8.0]$&2.067347&0.369851&1.071101&0.626395&$-0.113307$\\
+$[8.0,8.1]$&2.265993&0.394974&1.135173&0.735846&$-0.054102$\\
+$[8.9,9.0]$&3.959613&0.696320&1.880217&1.383076&$-0.009564$\\
+$[9.8,9.9]$&6.507534&1.192007&3.031956&2.283571&$-0.100443$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The diagnostic gravity file has $20$ outlying intervals, with the northern part taken from the earlier panels and the high-angle part supplied by a separate belt comparison. Four intervals have explicit partial matter charges. In each, $13$ small-mode records per species are summed with rational upper endpoints and rounded up. The doubled azimuths run from $-7$ through $18$ at the appropriate parity. Eligible nonpositive levels extend through $L=120$, and the positive offsets begin at ten and extend through $L=320$, on a finite frequency window.
+
+Table~\ref{tab:front} displays the resulting pole balances. A negative partial balance means that even this restricted conservative calculation fails to prove positivity. There is no upper bound on the physical coefficient here and hence no proof of negativity or a sign change. Equally, a positive partial one-Weyl balance leaves unpaid costs. Neither column proves an extension. The common endpoint $\al$ stays covered by the preceding cell.
+
+\subsection{The unresolved region}
+
+For $a=1/5$, inversion gives $z=5+2\sqrt6\in[9.8,9.9]$. The last trial in Table~\ref{tab:front} therefore bears directly on that spin. It shows where the particular lower comparison would need improvement. Nothing in the calculation proves that $\al$ is optimal. A tighter treatment of the adverse small modes, or an independently justified gain on the same polar panels, could change the balance.
+
+The interval $[0,\al)$ remains open for the combined free-field theorem. At zero spin the inner-horizon chart itself degenerates, so even the limiting formulation requires care. A result for the optical term alone cannot supply the missing matter comparisons. The excluded endpoint $a=1$ presents a different issue, since the nondegenerate null coordinate used in Sec.~\ref{sec:physical} ceases to have the same definition there.
+
+\section{Conclusion}
+
+The extension to $\al$ rests on a local balance of signed estimates. The equator needs additional spin-two credit even though the controlling cell binds near the pole. The angular sum couples different estimates in these regions through a single cumulative projector argument. After all adverse terms are charged, the same narrow angular panel controls both choices of field content in every new cell. At larger spins the older ordinary table sets the smaller common floors.
+
+The conditional theorem isolates two tasks for further work. One is to justify the physical identification and all spectral error guards independently of the finite proof. The other is to improve the pole comparison below the present endpoint. The exact table and the negative tests make it possible to distinguish a change to an individual enclosure from a change to the logic of the join.
+
+\appendix
+\section{The complete spin partition}\label{app:cells}
+
+Table~\ref{tab:celltable} orders the cells in increasing spin. The interval in the second column is the exact image of the first under \eqref{eq:chart}. Both minima on each line use $T_{23}$, and the final column uses $T_{255}$. Shared endpoints allow both values from adjacent rows. Every tabulated decimal in the last three columns represents an exact integer divided by $\powertext{10}{6}$.
+
+\begin{table*}[t]
+\caption{\label{tab:celltable}All new closed spin cells. The two minima are taken over the full northern list, with reflection giving identical southern bounds. The equatorial column is the three-Weyl budget for the last northern panel.}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Chart interval & Spin interval & $\min u/\powertext{10}{6}$ & $\min v/\powertext{10}{6}$ & Equatorial $v/\powertext{10}{6}$\\
+\midrule
+$[7.85,7.90]$ & $[1580/6341,6280/25049]$ & 1.551646 & 0.210856 & 	20.639148\\
+$[7.80,7.85]$ & $[6280/25049,195/773]$ & 1.554352 & 0.214902 & 	20.773237\\
+$[7.75,7.80]$ & $[195/773,248/977]$ & 2.043222 & 0.779038 & 	21.682748\\
+$[7.70,7.75]$ & $[248/977,1540/6029]$ & 2.045997 & 0.783239 & 	21.814670\\
+$[7.65,7.70]$ & $[1540/6029,6120/23809]$ & 2.198831 & 0.880407 & 	26.067283\\
+$[7.60,7.65]$ & $[6120/23809,380/1469]$ & 2.201336 & 0.884130 & 	26.196009\\
+$[7.55,7.60]$ & $[380/1469,6040/23201]$ & 2.655371 & 1.418881 & 	27.395347\\
+$[7.50,7.55]$ & $[6040/23201,60/229]$ & 2.657727 & 1.422325 & 	27.521001\\
+$[7.45,7.50]$ & $[60/229,5960/22601]$ & 2.956027 & 1.739327 & 	28.014582\\
+$[7.40,7.45]$ & $[5960/22601,185/697]$ & 2.958337 & 1.742715 & 	28.137255\\
+$[7.35,7.40]$ & $[185/697,5880/22009]$ & 3.097674 & 1.942762 & 	26.983189\\
+$[7.30,7.35]$ & $[5880/22009,1460/5429]$ & 3.100131 & 1.946293 & 	27.103609\\
+$[7.25,7.30]$ & $[1460/5429,232/857]$ & 3.343846 & 2.259560 & 	28.242721\\
+$[7.20,7.25]$ & $[232/857,360/1321]$ & 3.346117 & 2.262887 & 	28.360796\\
+$[7.15,7.20]$ & $[360/1321,5720/20849]$ & 3.545417 & 2.545861 & 	26.918678\\
+$[7.10,7.15]$ & $[5720/20849,1420/5141]$ & 3.547458 & 2.548906 & 	27.029700\\
+$[7.05,7.10]$ & $[1420/5141,5640/20281]$ & 3.628110 & 2.665966 & 	23.880992\\
+$[7.00,7.05]$ & $[5640/20281,7/25]$ & 3.630242 & 2.669080 & 	23.989229\\
+$[6.95,7.00]$ & $[7/25,5560/19721]$ & 3.711255 & 2.790471 & 	22.405354\\
+$[6.90,6.95]$ & $[5560/19721,1380/4861]$ & 3.713412 & 2.793696 & 	22.516770\\
+$[6.85,6.90]$ & $[1380/4861,5480/19169]$ & 3.734956 & 2.841752 & 	21.927746\\
+$[6.80,6.85]$ & $[5480/19169,340/1181]$ & 3.736851 & 2.844539 & 	22.033546\\
+$[6.75,6.80]$ & $[340/1181,216/745]$ & 3.757187 & 2.909083 & 	18.916545\\
+$[6.70,6.75]$ & $[216/745,1340/4589]$ & 3.759317 & 2.912105 & 	19.018356\\
+$[6.65,6.70]$ & $[1340/4589,5320/18089]$ & 3.798046 & 3.006864 & 	18.540811\\
+$[6.60,6.65]$ & $[5320/18089,165/557]$ & 3.800007 & 3.009715 & 	18.639784\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+One can reconstruct the table by visiting rows in key order. First select the parent whose left endpoint in thousandths is $100\floor{x/100}$. A direct record of width $100$ supplies two children with the same $j$ and one of width $50$ supplies just one. For each species add the selected rates in trillionths. Use the group range containing the index $j$, the polar switch at $108$ and the appropriate fee. After \eqref{eq:ceil}, form \eqref{eq:uv} and compare the minima. In particular a code reading the last column of the table as a minimum over all colatitudes would change the asserted theorem.
+
+\section{Derivative bounds on a contour segment}\label{app:poles}
+
+For completeness write the polynomial part of \eqref{eq:pot} as $b_0+b_1\zeta+b_2\zeta^2$ and the remaining part as $-p_-/(2(1-\zeta))-p_+/(2(1+\zeta))$. Let $c_H=\cosh H$. The identities
+\begin{align}
+ |1-\zeta|&=c_H-\cos\xi,\nonumber\\
+ |1+\zeta|&=c_H+\cos\xi
+\end{align}
+follow by squaring moduli and using $\cosh^2H-\sinh^2H=1$. Let $d_\pm$ bound the reciprocal moduli on the segment. When a segment contains $\pi$ the minimum cosine is $-1$ even if neither endpoint has that value.
+
+For $f=1/(2(1-\zeta))$, using $(\zeta')^2=1-\zeta^2$ and $\zeta''=-\zeta$ gives
+\begin{align}
+ f''&=\frac{2+\zeta}{2(1-\zeta)^2},\nonumber\\
+ f'''&=\frac{(5+\zeta)\zeta'}{2(1-\zeta)^3}.
+\end{align}
+The opposite pole follows by replacing $\zeta$ by $-\zeta$. Since $|\zeta'|^2=|1-\zeta||1+\zeta|$, these derivatives give
+\begin{align}
+ V_2={}&|b_1|c_H+|b_2|(2+4c_H^2)\nonumber\\
+ &+\frac{2+c_H}{2}\sum_{\pm}|p_\pm|d_\pm^2,\nonumber\\
+ V_3={}&|b_1|c_H+8|b_2|c_H^2\nonumber\\
+ &+\frac{(5+c_H)\sqrt{1+c_H}}{2}
+           \sum_{\pm}|p_\pm|d_\pm^{5/2}.
+\end{align}
+In particular the exponent $5/2$ uses one half-power of the distance to the same pole from $|\zeta'|$. These bounds apply at a fixed parameter corner. The separate allowance \eqref{eq:quaddef} is what extends the corner calculation to the box.
+
+\section{Reproducibility and available data}\label{app:replay}
+
+The companion archive contains the full panel and frontier CSV files, integer closure input, intermediate interval records, C++ and Python sources, formal proof files and replay instructions. The numerical and logical checks can be run separately. Use a disposable working copy for regeneration because the generators write their outputs under the input names.
+
+From the archive root one can use Python to run \code{independent.py} in the \code{scripts} directory. It reads recorded intervals and the formal literals and compares all rows as in Sec.~\ref{sec:round}. The rational series checks are in \code{constants.py} in the same directory. A fresh numerical closure uses the C++17 worker linked to FLINT, MPFR and GMP. Its output lines give the Weyl ceiling before the photon ceiling. The CSV places the photon first. The comparison program uses the field names in this order conversion.
+
+For cross-run comparisons, sort by increasing chart key and then increasing northern index. On each line write $x,j,w,p,u,v$ as six decimal integers separated by single spaces, with one line feed after the last integer. The same SHA-256 digest results for the independent reconstruction and all canonical passes. The full digest, build information and per-run receipts are included with the data.
+
+For the proof check, the archive specifies the Lean version and pinned mathematics library revision. Build the supporting files before the three principal modules. The ordinary positive build and its axiom queries are separate from the deliberately failing tests. No precompiled proof objects are needed in the distribution. A successful build establishes the implications for the exact rows under the stated assumptions.
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

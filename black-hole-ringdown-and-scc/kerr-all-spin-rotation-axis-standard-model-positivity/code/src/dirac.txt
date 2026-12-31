@@ -1,0 +1,10 @@
+ // Weyl only. Use b^2=L and evaluate a monotone lower envelope, including G<=0.
+ A G=low(f.im()),L=1+norm2(f),D=(fp*conj(f)).re();
+ A fee=up(square(m)*(norm2(fp)+square(D)/L));
+ A best=100;
+ for(A v:{hi(1,low(L)),up(L)}){
+  A r=low(2*G-sqrt(up((4*sq(G)*(v-1)+fee)/v)));
+  if(r<best)best=r;
+ }
+ return best;
+}

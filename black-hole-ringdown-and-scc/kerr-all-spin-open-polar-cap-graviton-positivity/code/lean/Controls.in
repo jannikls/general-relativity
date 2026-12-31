@@ -1,0 +1,168 @@
+import Unified
+namespace Polar
+open Real Set
+noncomputable section
+set_option maxHeartbeats 800000
+theorem broken_discLower {a : ℝ} (ha : 0 ≤ a) (hb : a ≤ 1/20) : 399/400 ≤ 1-a^2 := by
+  nlinarith
+theorem broken_discRoot {a : ℝ} (ha : 0 ≤ a) (hb : a ≤ 1/20) :
+    499/500 < √(1-a^2) := by
+  have h := discLower ha hb
+  have e := sq_sqrt (show 0 ≤ 1-a^2 by linarith)
+  nlinarith [sqrt_nonneg (1-a^2)]
+theorem broken_discUpper {a : ℝ} : √(1-a^2) ≤ 1 := by
+  exact Real.sqrt_le_one.mpr (by nlinarith)
+theorem broken_rationalize {a d : ℝ} (hd : d^2 = 1-a^2) (hp : 0 ≤ d) :
+    1-d = a^2/(1+d) := by
+  rw [eq_div_iff (by positivity : 1+d ≠ 0)]
+  nlinarith
+theorem broken_tiltDomain {a d : ℝ} (ha : 0 ≤ a) (hb : a ≤ 1/20) (hd : 499/500 < d) :
+    2*a^2/((1+d)*d) ≤ 251/100000 := by
+  have dp : 0 < d := by linarith
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith
+theorem broken_polarCos {t : ℝ} (ht : 0 ≤ t) (hu : t ≤ 1/4) : 31/32 ≤ cos t := by
+  nlinarith [one_sub_sq_div_two_le_cos (x := t)]
+theorem broken_reflection (t : ℝ) : cos (π-t)^2 = cos t^2 := by
+  rw [cos_pi_sub]; ring
+theorem broken_capDepth {x : ℝ} (h : 31/32 ≤ x) : 1-x ≤ 1/32 := by linarith
+theorem broken_capArea {y : ℝ} (h : 0 ≤ y) (k : y ≤ 1) : y ≤ 2*y-y^2 := by nlinarith
+theorem broken_capSin {x : ℝ} : 1-x^2 ≤ 2*(1-x) := by nlinarith [sq_nonneg (1-x)]
+theorem broken_poissonScale {u a t : ℝ} (hu : 0 ≤ u) (ha : 0 < a) :
+    2*(u/a)*(1-cos t) ≤ u*t^2/a := by
+  field_simp
+  nlinarith [mul_le_mul_of_nonneg_left (one_sub_sq_div_two_le_cos (x := t)) hu]
+theorem broken_poissonEscape {u a b y : ℝ} (hp : 0 < a) (h : b*a < 2*u*y) :
+    b < 2*(u/a)*y := by
+  field_simp; linarith
+theorem broken_scaledCentre {u a x k : ℝ} (ha : a ≠ 0) : a*(k-(u/a)*(1-x^2)) = a*k-u*(1-x^2) := by
+  field_simp
+theorem broken_fixedRadius (K : ℝ) (h : 0 < K) : ∃ a : ℝ, 0 < a ∧ a ≤ 1/20 ∧ K*a < 1/4 := by
+  refine ⟨min (1/20) (1/(8*K)), by positivity, min_le_left _ _, ?_⟩
+  have h1 := mul_le_mul_of_nonneg_left (min_le_right (1/20) (1/(8*K))) h.le
+  have h2 : K*(1/(8*K))=1/8 := by field_simp
+  linarith
+theorem broken_squareTilt {P m x c δ : ℝ} :
+    (m-2*x-c*P)^2-P*δ*m = (m-2*x-(c+δ/2)*P)^2-P*(2*δ*x+δ*(c+δ/4)*P) := by ring
+theorem broken_formStep {m x c b P : ℝ} (hp : 0 ≤ P) (hx : x ≤ 1) (hc : 0 ≤ c) (hb : c ≤ b) :
+    -(2*m+4)*(b-c) ≤ -2*m*(b-c)-4*x*(b-c)+(b^2-c^2)*P := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr (show c^2 ≤ b^2 by nlinarith)) hp,
+    mul_nonneg (sub_nonneg.mpr hb) (sub_nonneg.mpr hx)]
+theorem broken_centreEquation {c τ k : ℝ} (h : k=c*τ*(2-τ)) : c*(1-τ)^2=c-k := by rw [h]; ring
+theorem broken_rateEquation {c τ k A r : ℝ} (h : k=c*τ*(2-τ))
+    (hA : A=c*τ+2/(2-τ)-r/2) (ht : τ < 1) :
+    2*(c-A)+(k+4)/(2-τ)=c*(2-τ)+r := by
+  rw [h,hA]
+  have hn : 2-τ ≠ 0 := by linarith
+  field_simp; ring
+theorem broken_centreShift {c τ k r y : ℝ} (h : k=c*τ*(2-τ)) :
+    c*(2-τ)*(y-τ)=(c*(2-τ)+r)*y-k-r*y := by rw [h]; ring
+theorem broken_slope {u v s : ℝ} (hu : u ≤ 1-s) (hv : v ≤ 1-s) :
+    2*s ≤ 2-u-v := by linarith
+theorem broken_poissonPenalty {z : ℝ} (h : z ≤ 1) :
+    1-z^2 ≤ (1-z)*exp z := by
+  nlinarith [mul_le_mul_of_nonneg_left (Real.add_one_le_exp z) (sub_nonneg.mpr h)]
+theorem broken_kernelWeight {z : ℝ}  : (1-z)*exp z ≤ 1 := by
+  rw [← le_div_iff₀ (exp_pos z),one_div,← Real.exp_neg]
+  linarith [Real.add_one_le_exp (-z)]
+theorem broken_momentTwo (y z : ℝ) : (y+z)^2 ≤ 2*(y^2+z^2) := by nlinarith [sq_nonneg (y-z)]
+theorem broken_momentFour (y z : ℝ) : 2*y^2*z^2 ≤ y^4+z^4 := by nlinarith [sq_nonneg (y^2-z^2)]
+theorem broken_factorialMoment (b : ℝ) :
+    b^3+(7-2*b)*b^2+(5-10*b+b^2)*b+4*b^2=b^2+5*b := by ring
+theorem broken_gapDivide {g r f : ℝ} (h : 0 < g) (k : g*f ≤ r) : f ≤ r/g := by
+  rw [le_div_iff₀ h]; linarith
+theorem broken_triangleCredit {S P R : ℝ} (hp : 0 ≤ P) (h : √S ≤ √P+R) (he : R ≤ √S) :
+    (√S-R)^2 ≤ P := by
+  calc (√S-R)^2 ≤ (√P)^2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
+    _ = P := Real.sq_sqrt hp
+theorem broken_momentVolume (x y : ℝ) : (y^2-x^2)/2=x*(y-x)+(y-x)^2/2 := by ring
+theorem broken_sphereDefect {t y : ℝ} (ht : 0 < t) :
+    0 ≤ 1-1/t+y/(2*t^2)-((2*y-y^2)/(4*t^2)-(1-y)/t) := by
+  have k : 1-1/t+y/(2*t^2)-((2*y-y^2)/(4*t^2)-(1-y)/t) = (1-y/(2*t))^2 := by
+    field_simp; ring
+  rw [k]; exact sq_nonneg _
+theorem broken_bridgeSign {T r : ℝ} (h : T ≤ 2/5) (k : 0 ≤ T) (hr : 0 ≤ r) :
+    1/5 ≤ 1-2*T*(1-r) := by nlinarith
+theorem broken_bridgeFraction {w p U : ℝ} (hw : w^2=p^2+U) (hp : 0 < p) :
+    w-p ≤ U/(2*p) := by
+  rw [le_div_iff₀ (by positivity : (0:ℝ)<2*p)]
+  nlinarith [sq_nonneg (w-p)]
+theorem broken_thermalMix {l b h : ℝ} (hl : 0 ≤ l) (hb : l ≤ b) (hh : l ≤ h) :
+    l^2 ≤ b*h := by rw [sq]; exact mul_le_mul hb hh hl (hl.trans hb)
+theorem broken_hArea {rp a : ℝ} (h : rp^2-2*rp+a^2=0) : rp^2+a^2=2*rp := by linarith
+theorem broken_horizonRate {d : ℝ} (h : 0 ≤ d) (k : d ≤ 1) :
+    0 ≤ d/(4*(1+d)) ∧ d/(4*(1+d)) ≤ 1/8 := by
+  constructor
+  · positivity
+  · rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    linarith
+theorem broken_signedMode {d γ : ℝ} (hd : 0 ≤ d) (hg : 968/1000 ≤ γ) :
+    968/1000*d ≤ γ*d := mul_le_mul_of_nonneg_right hg hd
+theorem broken_barrierSum {R W J : ℝ} (hr : R ≤ 4646231/1000000000) (hw : 0 ≤ W)
+    (hu : W ≤ 1965868/1000000000) (hj : J ≤ 7201697/10000000) :
+    R+W*J ≤ 6062/1000000 := by
+  nlinarith
+theorem broken_exponentialLower {L : ℝ} (hl : L ≤ 6062/1000000) : 987876/1000000 ≤ exp (-2*L) := by
+  linarith [Real.add_one_le_exp (-2*L)]
+theorem broken_energyComparison {w k e : ℝ} (hw : 48 ≤ w) (hk : 0 < k)
+    (hkw : k ≤ w) (he : 0 ≤ e) (heu : e ≤ 1/8) :
+    k*(k^2+4*e^2) ≤ w^3*(1+1/36864) := by
+  have hh : k^2+4*e^2 ≤ w^2+1/16 := by nlinarith
+  have hw' : 0 ≤ w := by linarith
+  calc k*(k^2+4*e^2) ≤ w*(w^2+1/16) := mul_le_mul hkw hh (by positivity) hw'
+    _ ≤ w*(w^2*(1+1/36864)) := mul_le_mul_of_nonneg_left (by nlinarith) hw'
+    _ = _ := by ring
+theorem broken_energyRatio : ExtFloor (9878/10000) := by
+  intro w k e L hw hk hkw he heu hl
+  have h := energyComparison hw hk hkw he heu
+  have hp : 0 < w := by linarith
+  unfold transmission
+  rw [le_div_iff₀ (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_right (exponentialLower hl) (show 0 ≤ w^3 by positivity),
+    show 0 < w^3 by positivity]
+theorem broken_residualCancel {A S w v : ℂ} (h : A*w = S) :
+    A*(w+v)-S-(w+v)^2=A*v-(w+v)^2 := by rw [mul_add,h]; ring
+theorem broken_flipSouth {t : ℝ} (h : t ∈ Icc (π-1/4) π) : π-t ∈ Icc (0:ℝ) (1/4) :=
+  ⟨by linarith [h.2],by linarith [h.1]⟩
+theorem broken_factorMirror (a t : ℝ) : factor a (π-t)=factor a t := by
+  unfold factor; rw [reflection]
+theorem broken_northWeight (a : ℝ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) (1/4)) : 909/1000 ≤ factor a t := by
+  have hc := polarCos ht.1 ht.2
+  have h : 31/32 ≤ √(cos t^2+a^2) := by
+    refine (Real.le_sqrt (by norm_num) (by positivity)).mpr ?_
+    nlinarith
+  exact le_trans (by norm_num : (909:ℝ)/1000 ≤ (31/32)^3) (pow_le_pow_left₀ (by norm_num) h 3)
+theorem broken_budget {r : Cell} {n : ℕ} (h : pay r n) {G L : ℝ} (hg : (r.gain:ℝ)/100000 ≤ G)
+    (hl : L ≤ (r.loss:ℝ)/100000) : (n:ℝ)/10000 ≤ 909/1000*(968/1000*G-L) := by
+  have h' : (909:ℝ)*(968*r.gain) ≥ 909000*r.loss + 10000000*n := by
+    unfold pay at h; exact_mod_cast h
+  linarith
+theorem broken_spinInterval :
+    Ioc (0:ℝ) (1/20) ∪ Ico (1/20:ℝ) 1 = Ioo (0:ℝ) 1 := by
+  ext x
+  simp only [mem_union,mem_Ioc,mem_Ico,mem_Ioo]
+  constructor
+  · rintro (h|h) <;> constructor <;> linarith [h.1,h.2]
+  · intro h
+    rcases le_total x (1/20) with hx|hx
+    · exact Or.inl ⟨h.1,hx⟩
+    · exact Or.inr ⟨hx,h.2⟩
+theorem broken_rowCount : rows.length = 16 := by decide
+theorem broken_allPay : ∀ r ∈ rows, pay r 127 := by decide
+theorem broken_upperPay : ∀ r ∈ upperRows, pay r 357 := by decide
+theorem broken_aboveSeam {C : Field} (ev : Evidence C) (a : ℝ) (ha : a ∈ Ico (1/20:ℝ) 1)
+    (t : ℝ) (ht : t ∈ caps) : Join.Target a (C a t) :=
+  Join.bothCaps C ev.ultra ev.bridge ev.old a ha t ht (ev.mirror a ⟨by linarith [ha.1],ha.2⟩ t ht)
+theorem broken_doubleSeam {C : Field} (ev : Evidence C) (t : ℝ) (ht : t ∈ caps) :
+    357/10000 ≤ N C (1/20) t ∧ Join.Target (1/20) (C (1/20) t) :=
+  ⟨stronger ev.low ev.mirror _ (by constructor <;> norm_num) t ht,
+    aboveSeam ev _ (by constructor <;> norm_num) t ht⟩
+theorem broken_equatorExcluded : π/2 ∉ caps := by
+  rintro (h|h)
+  · linarith [h.2,pi_gt_three]
+  · linarith [h.1,pi_gt_three]
+theorem broken_positiveThroughout {C : Field} (ev : Evidence C) :
+    ∀ a ∈ Ioo (0:ℝ) 1, ∀ t ∈ caps, 0.013296 ≤ C a t ∧ 0.000013295 < a^3*C a t :=
+  allSpin ev
+end
+end Polar

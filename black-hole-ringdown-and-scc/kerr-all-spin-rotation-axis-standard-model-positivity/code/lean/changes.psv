@@ -1,0 +1,44 @@
+closed end|chain 2400 0 lowRows|chain 2399 0 lowRows
+origin|chain 2400 0 lowRows|chain 2400 1 lowRows
+remove first|chain 2400 0 lowRows|chain 2400 0 lowRows.tail
+remove last|chain 2400 0 lowRows|chain 2400 0 (lowRows.take 64)
+remove seam cell|chain 2400 0 lowRows|chain 2400 0 (lowRows.eraseIdx 59)
+reverse|chain 2400 0 lowRows|chain 2400 0 lowRows.reverse
+duplicate cell|chain 2400 0 lowRows|chain 2400 0 (lowRows[0] :: lowRows)
+truncate overlap|chain 2400 0 lowRows|chain 2400 0 (lowRows.take 59)
+extra left|chain 3848 2368 extraRows|chain 3848 2369 extraRows
+extra right|chain 3848 2368 extraRows|chain 3849 2368 extraRows
+bridge gap|chain 3848 2368 extraRows|chain 3848 2368 (extraRows.eraseIdx 24)
+extra tail|chain 3848 2368 extraRows|chain 3848 2368 (extraRows.take 39)
+uncharged mixture|test f0 0 (lowRows[63])|test (f0+1) 0 (lowRows[63])
+one threshold|test f1 1 (lowRows[63])|test (f1+1) 1 (lowRows[63])
+three threshold|test f3 3 (lowRows[63])|test (f3+1) 3 (lowRows[63])
+five threshold|test f5 5 (lowRows[5])|test (f5+1) 5 (lowRows[5])
+sixth flavour|test 0 5 (lowRows[5])|test 0 6 (lowRows[5])
+one as three|lowRows.all (test f1 1)|lowRows.all (test f1 3)
+three as five|lowRows.all (test f3 3)|lowRows.all (test f3 5)
+second particle pair|test f3 3 (lowRows[63])|test f3 6 (lowRows[63])
+signed gain|test f5 5 weak|test f5 5 {weak with gain := weak.gain - 1}
+prograde graviton|test f5 5 weak|test f5 5 {weak with gPlus := weak.gPlus + 1}
+retrograde graviton|test f5 5 weak|test f5 5 {weak with gMinus := weak.gMinus + 1}
+prograde photon|test f5 5 weak|test f5 5 {weak with pPlus := weak.pPlus + 1}
+retrograde photon|test f5 5 weak|test f5 5 {weak with pMinus := weak.pMinus + 1}
+prograde Weyl|test f5 5 weak|test f5 5 {weak with wPlus := weak.wPlus + 1}
+retrograde Weyl|test f5 5 weak|test f5 5 {weak with wMinus := weak.wMinus + 1}
+lost credit|test f1 1 edge|test f1 1 {edge with gain := 0}
+double photon debit|test f3 3 edge|test f3 3 {edge with pPlus := 2*edge.pPlus}
+double Weyl debit|test f3 3 edge|test f3 3 {edge with wMinus := 2*edge.wMinus}
+early price|price 148000000 (extraRows[0])|price 145000000 (extraRows[0])
+late price|price 80000000 (extraRows[24])|price 60000000 (extraRows[24])
+early price left shift|price 148000000 z|price 148000000 {z with l := z.l - 37}
+late price omitted factor|fast t|fast {t with wPlus := t.wPlus + t.wPlus}
+all late|extraRows.all fast|extraRows.all (price 80000000)
+wrong high band|decide ((Photon.region 0).val = 3)|decide ((Photon.region 0).val = 4)
+wrong middle band|decide ((RealSum.region 0).val = 3)|decide ((RealSum.region 0).val = 0)
+repair stripped|initial Repair.c5970|initial {Repair.c5970 with panels := []}
+repair broken chain|Repair.chain 11760000 13200000 Repair.rows|Repair.chain 11760000 13200000 Repair.rows.tail
+photon band|photonTest Photon.entry003|photonTest {Photon.entry003 with cost := Photon.entry003.basic + Photon.entry003.high}
+sectoral reset|realTest midBand|realTest {midBand with gain := 0}
+missing high reserve|test270 highCell|decide (8435+highCell.photon.sum+5*highCell.neutrino.sum ≤ highCell.floor)
+misplace high reserve|test270 highCell|test270 {highCell with old := {highCell.old with l := 3699}}
+inflate cap price|test270 highCell|test270 {highCell with floor := 0}
