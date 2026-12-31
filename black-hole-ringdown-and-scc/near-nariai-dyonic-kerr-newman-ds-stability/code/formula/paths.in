@@ -1,0 +1,150 @@
+// Joint bounds for the complex detuning and real-axis monodromy.
+// Use the Pauli conventions in the radiation and mode chapters.
+#include "grproof/arb_core.hpp"
+#include <iostream>
+using namespace grproof;
+using C = Acb;
+Arb sq(const Arb &x) { Arb z; arb_sqr(z.v,x.v,precision); return z; }
+Arb R(int n,int d=100){return Arb(n)/d;}
+Arb unit(int i,int N){return hull(R(i,N),R(i+1,N));}
+void keep(Arb& m,const Arb& x,const char* why){
+ if(!(x>0))throw std::runtime_error(std::string(why)+" "+x.str());
+ arb_min(m.v,m.v,lower(x).v,precision);
+}
+struct Path{C t,dt,B,W0,rat1,rat2; Arb cot;bool loop;};
+std::vector<Path> paths(){
+ std::vector<Path> a;
+ C beta(1,@rotation@);
+ for(int j=0;j<=640;j++){
+   C z;
+   if(j==640){Arb b=@b@;z=@z@;}
+   else{C arg=@arg@;acb_exp(z.v,arg.v,precision);}
+   C t=@t@,p=@p@;
+   for(auto u:{t,@reflected@})a.push_back({u,@dt_sp@,beta,@W_sp@,0,0,0,false});
+ }
+ Arb ch,sh,b=@b_2@;
+ arb_sinh_cosh(sh.v,ch.v,b.v,precision);
+ require(@require@,"ellipse domain");
+ for(int j=0;j<512;j++){
+   Arb u=@u@,cs,sn;
+   arb_sin_cos(sn.v,cs.v,u.v,precision);
+   C t=@t_2@,p=@p_2@;
+   a.push_back({t,p,0,1,@rho0@,@rho1@,
+                @cot@,true});
+ }
+ return a;
+}
+struct Geometry{
+ Arb x,y,c,d,a,H,h,q,Q,M,v,k,e,Xi,rm,O,PR,K1,Kc;
+ Geometry(int i,int j,int l,int nx,int ny){
+   x=@x@;y=@y@;a=@a@;
+   H=@H@; c=@c@;d=@d@;h=@h@;Xi=@Xi@;
+   q=@q@;Q=@Q@;
+   M=@M@;v=@v@;
+   Arb b=@b_3@;
+   k=@k@;e=@e@;
+   rm=@rm@;O=@O@; PR=@PR@;
+   K1=@K1@;Kc=@Kc@;
+   require(@require_2@,"geometry");
+   for(auto r:{Arb(1),c}){
+     Arb A=@A@,K=@K@,P=@P@;
+     Arb U=@U@,T=@T@;
+     Arb L=@L@;
+     require(@require_3@,"endpoints");
+     require(@require_4@,"seed");
+   }
+   if(j==0){
+     Arb U=@U_2@,T=@T_2@;
+     Arb g=@g@;
+     require(@require_5@,"limit constants");
+     require(@require_6@,"base H");
+     require(@require_7@,"base m");
+   }
+ }
+ void check(const Path& p,Arb *mg)const{
+   C t=@t_3@,dt=@dt@,r=@r@,K=@K_2@,P=@P_2@,W=@W@;
+   C U=@U_3@,TW=@TW@,UW=@UW@;
+   C C1=@C1@;
+   if(!p.loop){
+     C C0=@C0@;
+     C F=@F@;
+     C G=@G@;
+     C f=@f@;
+     C g=@g_2@;
+     Arb X=@X@, Y=@Y@;
+     keep(mg[0],@keep@,"spiral Y");
+     keep(mg[0],@keep_2@,"spiral L");
+     keep(mg[0],@keep_3@,"spiral m");
+     keep(mg[0],@keep_4@,"spiral constant");
+     return;
+   }
+   Arb ci=@ci@;
+   // Initial angular frequency uses the same x,a. ANGULAR lower bound for nu.
+   Arb z=@z_2@;
+   Arb gain=@gain@;
+   keep(mg[1],@keep_5@,"lambda slope");
+   for(int end:{0,1}){
+     Arb i=@edge@,Oi=@Oi@,Pi=@Pi@;
+     Arb hm=@hm@;
+     C rat=@rat@;
+     C f=@f_2@;
+     C g=@g_3@; // A1=iTW-sm*g
+     auto test=[&](int sign,int j,Arb L,Arb tilt,bool slope){
+       for(int eps:{-1,1}){
+       Arb rr=@rr@;
+       if(!slope)rr=@rr_2@;
+       Arb s3=@s3@,s12=@s12@;
+       if(!slope){s3=@s3_2@;s12=@s12_2@;}
+       Arb det=@det@;
+       require(@require_8@,"tilted trace");
+       if(!(det>0))throw std::domain_error("ellipse "+std::to_string(sign)+" j "+std::to_string(j)+" L "+L.str()+" det "+det.str()+" rr="+rr.str()+" s3="+s3.str()+" s12="+s12.str()+" hm="+hm.str());
+       keep(mg[slope?2:1],@keep_6@,"tilted determinant");}
+     };
+     for(int s:{-1,1}){
+       test(s,0,@test@,0,false);
+       test(s,1,@test_2@,@test_3@,false);
+       test(s,2,@test_4@,@test_5@,false);
+     }
+     test(1,1,@test_6@,@test_7@,true);
+   }
+ }
+};
+
+struct Cover {
+ Arb mg[3]={10,10,10};
+ int leaves=0,mass=0;
+ void visit(int i,int j,int k,int nx,int ny,const std::vector<Path>& ps,
+            const std::vector<int>& pending){
+    std::vector<int> reject;
+    try{
+       Geometry g(i,j,k,nx,ny);
+       for(int id:pending){
+          try{
+              g.check(ps.at(id),mg);
+              ++leaves;
+              mass+=@mass@;
+          }catch(const std::runtime_error&){if(ny==64)throw; reject.push_back(id);}
+           catch(const std::domain_error&){if(ny==64)throw; reject.push_back(id);}
+       }
+    }catch(const std::domain_error&){if(ny==64)throw; reject=pending;}
+    if(reject.empty()) return;
+    require(ny<64,"grid exhausted");
+    const int split=nx<16 ? 2 : 1;
+    for(int ii=0;ii<split;ii++) for(int jj=0;jj<2;jj++) for(int kk=0;kk<split;kk++)
+        visit(split*i+ii,2*j+jj,split*k+kk,nx*split,ny*2,ps,reject);
+ }
+};
+int main(int argc,char **argv){
+ try{
+   require(argc==2 && precision==256,"precision/argument");int id=std::stoi(argv[1]);
+   require(id>=0&&id<16,"id");
+   auto ps=paths(); Cover cert; std::vector<int> all;
+   require(ps.size()==1794,"contour subintervals");
+   for(int i=0;i<1794;i++)all.push_back(i);
+   for(int l=0;l<2;l++)cert.visit(id%2,id/2,l,2,8,ps,all);
+   require(cert.mass==1024*1794,"coverage");
+   std::cout<<id<<" "<<cert.leaves<<" "<<cert.mass;
+   for(auto& m:cert.mg)std::cout<<" "<<m.canonical(12);
+   std::cout<<"\n";
+ }catch(const std::exception&ex){std::cerr<<argv[1]<<" "<<ex.what()<<"\n";return 1;}
+}

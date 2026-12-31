@@ -1,0 +1,35 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,tikz}
+\usepackage[paperwidth=458pt,paperheight=172pt,margin=0pt]{geometry}
+\pagestyle{empty}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,every node/.style={text=navy,inner sep=1pt,font=\small},line cap=round,line width=1pt]
+\begin{scope}[shift={(current page.south west)}]
+
+\node[anchor=west,font=\bfseries] at (4,161) {Leading chiral contractions in a two-beam collision};
+\foreach \dx/\lab/\desc in {0/{I^3}/{Eight matchings},224/{J^2}/{Four triangle pairs}}{
+\begin{scope}[shift={(\dx,0)}]
+\node at (110,136) {$\lab$};
+\foreach \x/\y/\name in {90/107/H,130/107/K,49/45/A,78/45/B,142/45/C,171/45/D}{
+\node at (\x,\y+12) {$\name$};}
+\ifnum\dx=0
+\draw[navy,line width=1.1pt] (90,107)--(49,45) (130,107)--(171,45) (78,45)--(142,45);
+\else
+\draw[navy,line width=1.1pt] (90,107)--(49,45)--(142,45)--cycle;
+\draw[rust,dashed,line width=1pt] (130,107)--(78,45) to[bend right=18] (171,45)--cycle;
+\fi
+\foreach \x in {90,130}{\fill[navy] (\x,107) circle(3pt);}
+\foreach \x in {49,78}{\fill[rust] (\x-3,42) rectangle (\x+3,48);}
+\foreach \x in {142,171}{\draw[slate,fill=white] (\x,45) circle(3pt);}
+\node[text=rust] at (62,31) {Beam $a$};
+\node[text=slate] at (157,31) {Beam $b$};
+\node at (110,9) {\desc};
+\end{scope}}
+\draw[slate!35,line width=.7pt] (222,5)--(222,141);
+\end{scope}\end{tikzpicture}
+\end{document}

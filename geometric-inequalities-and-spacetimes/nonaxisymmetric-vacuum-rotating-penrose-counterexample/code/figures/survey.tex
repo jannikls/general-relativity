@@ -1,0 +1,30 @@
+\input style
+\path[use as bounding box] (0,0) rectangle (242,196);
+\node[navy,anchor=west] at (2,187){$Q_{\rm rot}$ on the finest spectral grid};
+\fill[navy!4] (66,28) rectangle (200,169);
+\foreach \x/\lab in {66/0,133/0.5,200/1}{
+ \draw[gridline] (\x,28)--(\x,169);
+ \node[below] at (\x,25) {$\lab$};}
+\draw[axis] (66,28)--(234,28);
+\draw[slate,dashed] (200,28)--(200,170);
+\node[above] at (200,169){Kerr};
+\foreach \y/\lab/\qa/\qb in {158/10^{-15}/0/0,135/0.0002/.0105256491/.0100420593,112/0.002/.0275730566/.0263472337,89/0.006/.313897482/.301593856,66/0.022/1.13313120/1.10991648}{
+ \node[left] at (57,\y){$\lab$};
+ \draw[gridline] (62,\y)--(234,\y);
+ \draw[a] (66,\y+3)--(66+134*\qa,\y+3);
+ \fill[navy] (66+134*\qa,\y+3) circle (2pt);
+ \draw[b] (66,\y-3)--(66+134*\qb,\y-3);
+ \fill[red] (66+134*\qb,\y-3) ++(-1.85,-1.85) rectangle ++(3.7,3.7);}
+\node[above] at (42,168){$\epsilon$};
+\draw[axis] (5,54)--(234,54);
+\foreach \y/\lab/\q in {47/Binary/1.004158,34/Triaxial/1.051133}{
+ \node[left] at (57,\y){\lab};
+ \draw[slate, line width=.9pt](66,\y)--(66+134*\q,\y);
+ \fill[slate] (66+134*\q,\y) ++(-2.2,0)--++(2.2,2.2)--++(2.2,-2.2)--++(-2.2,-2.2)--cycle;}
+\fill[navy] (44,6) circle (2pt);
+\node[right] at (48,6){$m=2$};
+\fill[red] (100,4) rectangle (104,8);
+\node[right] at (106,6){$m=3$};
+\fill[slate] (158,6) --(160,8)--(162,6)--(160,4)--cycle;
+\node[right] at (164,6){Controls};
+\input end

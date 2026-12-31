@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amssymb,tikz}
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{redwine}{RGB}{140,45,25}
+\definecolor{grey}{RGB}{74,85,104}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\pagestyle{empty}
+\begin{document}
+\setbox0=\hbox{\begin{tikzpicture}[color=navy,line width=.93pt,>=stealth]
+\foreach \x/\na in {0/I,2.52/II,5.04/III}{
+\begin{scope}[shift={(\x,0)}]
+\draw[grey!45,line width=.65pt] (0,0) circle (.91);
+\coordinate (a) at (-.58,.70);\coordinate (b) at (.70,.58);
+\coordinate (c) at (.58,-.70);\coordinate (d) at (-.70,-.58);
+
+\foreach \p/\u/\t in {a/above left/1,b/above right/2,c/below right/3,d/below left/4}
+{\node[\u,inner sep=1pt] at (\p) {$\t$};}
+\end{scope}}
+\foreach \x/\a/\b/\c/\d in {0/a/b/c/d,2.52/a/c/b/d,5.04/a/d/b/c}{
+\begin{scope}[shift={(\x,0)}]
+\coordinate (a) at (-.58,.70);\coordinate (b) at (.70,.58);\coordinate (c) at (.58,-.70);\coordinate (d) at (-.70,-.58);
+\draw[navy,line width=1.35pt] (\a)--(\b);
+\draw[redwine,line width=1.35pt,densely dashed] (\c)--(\d);
+\foreach \p in {\a,\b}\fill[navy] (\p) circle(2.2pt);
+\foreach \p in {\c,\d}\fill[redwine] (\p) circle(2.2pt);
+\end{scope}}
+\draw[grey!45,line width=.5pt] (-1.05,-1.37)--(6.09,-1.37);
+\begin{scope}[shift={(.63,-3.48)}]
+\draw[grey] plot[domain=-1.52:1.52,samples=42] (\x,{.73*\x*\x});
+\draw[navy] (-1.68,.92)--(1.68,.92);
+\foreach \x in {-1.1226,1.1226}\fill[navy] (\x,.92) circle(2pt);
+\node[below left] at (-1.13,.97) {$L^2$};\node[below right] at (1.13,.97) {$N^2$};
+\foreach \x/\s in {-.46/f,.38/g}{\fill[redwine] (\x,.92) circle(2pt);\node[above] at (\x,.92) {$\s$};}
+\node at (0,-.39) {Disjoint roots};
+\end{scope}
+\begin{scope}[shift={(4.42,-3.48)}]
+\draw[grey] plot[domain=-1.52:1.52,samples=42] (\x,{.73*\x*\x});
+\draw[redwine] (-1.68,0)--(1.68,0);
+\fill[redwine] (0,0) circle(2pt);\node[above] at (0,.12) {$L^2$};
+\node at (0,-.39) {Common root};
+\end{scope}
+\end{tikzpicture}}
+\pdfpagewidth=\wd0
+\pdfpageheight=\dimexpr\ht0+\dp0\relax
+\pdfhorigin=0pt\pdfvorigin=0pt
+\shipout\box0
+\end{document}

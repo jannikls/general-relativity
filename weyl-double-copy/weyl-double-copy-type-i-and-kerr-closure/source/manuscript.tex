@@ -1,0 +1,1450 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[letterpaper,hmargin=0.93in,vmargin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={The exact four-dimensional Weyl double copy: Petrov type I, Kerr and the Leroy vacuum limit}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfcompresslevel=6
+\pdfgentounicode=1
+\setlength{\columnsep}{20pt}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\we}{\wedge}
+\newcommand{\oo}{\odot}
+\newcommand{\Cw}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\gradf}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\bfr}{\boldsymbol}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\pr}{\partial}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\title{The exact four-dimensional Weyl double copy\texorpdfstring{\\}{ }
+Symmetry-free Petrov type I prolongation obstruction,\texorpdfstring{\\}{ }
+Kerr middle-component perturbative closure,\texorpdfstring{\\}{ }
+and direct verification of the Leroy vacuum limit}
+\author{Jannik Schilling}
+\noaffiliation
+\date{31 December 2026}
+\begin{abstract}
+A Weyl quartic with four simple roots admits three pairings into quadratic factors. Can both factors in a pairing propagate as Maxwell fields on the metric that produced the quartic? We study one symmetrized product on the physical vacuum metric, allowing an arbitrary nonvanishing scalar divisor. In Petrov type I, alternating the primed derivative indices forces a common non-null direction for two closed forms. Vacuum curvature then yields a planar differential system. Elimination of its dependent-gradient solutions proves that the two complex Weyl invariants must have independent differentials on a dense open set. In a further prolongation two rational jets satisfy the linear equations and their first derivatives but fail respectively 14 and 30 of 30 Hessian commutators. The exceptional type I problem remains open. On rotating Kerr we exclude regular lifts of the middle-component square with a nonzero extreme Weyl variation when the metric changes at second order in the parameter and the factors may split at first order. The proof uses a one-sided differential obstruction and two rational unit ideals, including a separate constant specialization. We also check the known strict type II classification of the charged Leroy metric and exhibit an explicit flat chart for its ordinary neutral limit.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{One product on the physical metric}\label{intro}
+
+The algebraic factorization of the Weyl spinor is a weak test of a proposed double copy. A simple example explains why. Choose four distinct points on the projective spin line. Grouping them in pairs produces two quadratics immediately. After their lines have been chosen, only one complex scale per field is left. For each non-null field the four Maxwell equations determine all four derivatives of its scale. A candidate scale found in this way has to be independent of the path used to integrate it. Even in a very small region that last requirement can fail.
+
+Curvature enters this question twice. It supplies the quartic to be factored and it fixes the commutator on the prospective factors. In vacuum there is a third ingredient. The differential Bianchi identity constrains the first derivative of the very quartic that supplies the commutator. We keep all three uses of the same curvature in the calculation. The resulting tests do not require a Killing field, coordinates adapted to an orbit space, or a spectral decomposition.
+
+\begin{definition}[Local copy]\label{copy}
+On a smooth, real, four-dimensional Lorentzian vacuum region, take local spin frames and the Levi-Civita spin connection of the physical metric. A copy consists of symmetric spinors $\phi_{AB},\chi_{AB}$ and a scalar $S$ satisfying
+\begin{align}
+ \Psi_{ABCD}&=S^{-1}\phi_{(AB}\chi_{CD)},\label{prod}\\
+ \nabla^{AA'}\phi_{AB}&=\nabla^{AA'}\chi_{AB}=0,\qquad S\ne0 .
+ \label{max}
+\end{align}
+The fields are smooth and complex. Symmetrization has unit weight. The spinors are test fields. There is no field equation for $S$.
+\end{definition}
+
+We restrict the classification question to nonflat open sets of constant Petrov type with $R_{ab}=0$. All results are local. A square is allowed, as are two distinct factors. A freely varying divisor makes an obstruction especially restrictive. It removes any need to match a separately prescribed scalar dynamics. It cannot change the lines of the two quadratics.
+
+\subsection{Results and qualifications}
+
+Let $\Psi_j$ be the dyad component with $j$ indices equal to one. Use the algebraic invariants
+\begin{align}
+ I&=\Psi_0\Psi_4-4\Psi_1\Psi_3+3\Psi_2^2,\label{idef}\\
+ J&=\det\begin{pmatrix}
+ \Psi_0&\Psi_1&\Psi_2\\
+ \Psi_1&\Psi_2&\Psi_3\\
+ \Psi_2&\Psi_3&\Psi_4
+ \end{pmatrix}.
+\end{align}
+Independence of differentials refers to the complexified cotangent space. A non-null complex covector has nonzero square under the complex bilinear extension of the inverse metric.
+
+\begin{mainthm}[Type I]\label{tha}
+If a type I region admits a copy, then
+\begin{equation}\label{necessary}
+                 \dd I\we\dd J\ne0
+\end{equation}
+on a dense open subset. There a local shape coordinate of the four roots has non-null differential. The shape and an auxiliary ratio satisfy the autonomous equations \eqref{flowk}--\eqref{flowq}. On a regular chart of the next algebraic system, higher commutators impose a proper additional condition on its main quadric. The two rational jets in Sec.~\ref{jets} fail exactly $14/30$ and $30/30$ of those commutators.
+\end{mainthm}
+
+In particular, it suffices to find one open subregion where the invariant gradients are everywhere dependent to obstruct a copy on the original region. The quantifiers matter. Dependence along a hypersurface, or the vanishing of one differential at a single point, is compatible with the conclusion of the theorem.
+
+The examples in the last clause solve a necessary algebraic system. They do not represent two candidate spacetimes. A failed commutator proves nonidentity on the locus on which it is evaluated. A solution might stay on a smaller invariant subset or meet a rank defect. Both the exceptional type I branches and the unconditional D-or-N classification of all nonflat vacua remain open.
+
+\begin{mainthm}[Leroy metric]\label{thb}
+Consider the metric \eqref{leroymetric} attributed to Leroy, with $AB\ne0$ and nonzero electromagnetic coupling. At nonzero charge it is strictly Petrov II, with both Maxwell directions aligned and only one of them repeated for the Weyl spinor. Setting the charge to zero in the fixed chart gives a flat metric. The coordinates \eqref{flatchart} have Jacobian $AB$ and put this metric in flat null form.
+\end{mainthm}
+
+Stephani, Kramer, MacCallum, Hoenselaers, and Herlt already give the charged classification, alignment and flatness of the vacuum counterpart in Sec.~30.6, pp.~462--463, Eq.~(30.37) of the second edition of \emph{Exact Solutions of Einstein's Field Equations} \cite{book}. Our purpose is to verify the statement by direct tensor calculation and provide the coordinate map. This distinction matters when testing a candidate counterexample to a vacuum assertion.
+
+\begin{mainthm}[Rotating Kerr]\label{thc}
+Let $M a_K\ne0$ on a regular Kerr background. Suppose the vacuum metric first varies at order $\lambda^2$ and the two factors admit regular expansions through that order, allowing order-$\lambda$ terms. At order zero take the pair $(o\iota)(o\iota)$ in a principal dyad. Require \eqref{prod} and \eqref{max} through order $\lambda^2$ on the varying metric with nonsingular background normalization. Then both order-$\lambda^2$ extreme Weyl variations vanish. Thus there is no such lift with either extreme nonzero.
+\end{mainthm}
+
+Here $o\iota$ denotes the symmetrized middle quadratic. We require sufficient spacetime differentiability to differentiate the coefficient equations as used below. The result includes a factor splitting at order $\sqrt{\epsilon}$ for a linearized metric at order $\epsilon$. It makes no assertion about singular lifts, other background pairings or perturbations with both extremes zero. The nonzero-spin assumption applies even when the spin is arbitrarily small. The proof supplies no limit argument at zero spin.
+
+\subsection{Why the three tests differ}
+
+Each pairing of a type I quartic separates its simple roots into two disjoint sets. In Kerr the two background middle factors coincide. The linear map from changes of the factors to changes of the product then has a kernel. The difference of the two changes first becomes visible in the product at quadratic order. This elementary fact accounts for the different orders of the metric and field expansions in Theorem~\ref{thc}. It also explains why the type I argument cannot simply be evaluated at the background by taking a repeated-root limit.
+
+In the Leroy example the very curvature whose roots one wants to track vanishes in the neutral limit. Dividing the Weyl spinor by its charge-dependent scale can retain a meaningful configuration of roots as the charge tends to zero. That operation changes what is being classified. The Petrov type of the limiting metric has to be read from its actual curvature.
+
+The proof of Theorem~\ref{tha} occupies Secs.~\ref{spin}--\ref{jets}. Section~\ref{leroysec} is independent of the prolongation and proves Theorem~\ref{thb}. Sections~\ref{kerrstart}--\ref{ideal} prove Theorem~\ref{thc}. The last sections describe how to reproduce the algebra, how to distinguish the different kinds of checks and what the residual equations still demand.
+
+\section{Comparison with earlier constructions}\label{literature}
+
+\subsection{The connection and the number of terms}
+
+The type D construction of Luna, Monteiro, Nicholson, and O'Connell \cite{luna} provides a useful starting point. The curved Maxwell interpretation and the choice of a flat background in a double-copy map must be kept distinct. The curved-background vacuum type D result of Zhao, Mao, and Wu \cite{zhao} is particularly close to the zero-order fields used here. Godazgar, Godazgar, Monteiro, Peinador Veiga, and Pope \cite{wave} give a null Maxwell square in vacuum type N. Their scalar satisfies further equations. Dropping such equations retains the positive constructions. The converse question in Definition~\ref{copy} gives the scalar as much freedom as possible.
+
+A second distinction concerns addition. Decomposing a curvature into a sum of products allows principal directions of one term to be absent from the zeros of the sum. In a single product every factor root persists. The sourced constructions of Easson, Manton, and Svesko \cite{source,em} use additional contributions or a different matter setting. A spinorial extension with dilaton and axion fields \cite{sugra} also imposes different dynamical conditions.
+
+A concrete comparison is Kasner. In the exact construction of Kent and Zimmerman \cite{kent} three Maxwell terms contribute. On a type I Kasner patch all scalar curvature invariants depend only on the Kasner time. Even if the two complex invariants vary nontrivially, their differentials lie on the same line. Theorem~\ref{tha} obstructs compressing that representation to one product of the form \eqref{prod} with both fields obeying \eqref{max}. This comparison uses the dependence of the invariants alone. It does not impose homogeneity on either test field.
+
+\subsection{Linearized, asymptotic and fluid relations}
+
+White's twistor construction \cite{white} and the development by Chac\'on, Nagy, and White \cite{twistor} motivate the use of distinct spinors. The type I and II examples in the latter work illustrate the algebraic range of linearized constructions. A free spin-two field on a prescribed background can have four distinct principal spinors. In our curvature commutator that spin-two field would have to be the Weyl curvature of the connection acting on the Maxwell fields themselves.
+
+The asymptotic relation of Godazgar and collaborators \cite{asym} allows an algebraically general spacetime to satisfy the desired relation at leading asymptotic order. The double copy for fluid metrics studied by Keeler and Monga \cite{fluids} raises a related question about truncation near a horizon. Wang, Zhang, and Zhang \cite{wang} study a first-order type II Rindler fluid with a fixed flat background for the fields. An equality after truncation depends on which terms have been retained in both the field equations and the curvature. Our type I test uses the equality throughout an open set. The perturbative Kerr test retains the variation of the connection at the first metric order.
+
+The work on the Penrose limit and on null Fermi coordinates by Chawla, Fransen, and Keeler \cite{penrose,fermi} give especially relevant comparisons. They include Kerr geodesics and a breakdown of the double copy at subleading order in a null-geodesic expansion. In Theorem~\ref{thc} the parameter instead labels variations of the metric and the Maxwell fields. The point of the background varies freely over an open set throughout the elimination. There is no selected null geodesic in this calculation.
+
+\subsection{Intrinsic geometry}
+
+The relation of first-order differential systems to principal structures has a classical history. Ferrando and S\'aez studied the Maxwellian structure problem \cite{rainich}, type I vacua with aligned Papapetrou fields \cite{pap}, and the integrability of two shear-free geodesic congruences \cite{umb}. A Killing-generated two-form carries extra differential information. Its alignment with a principal bivector is a different algebraic requirement from distributing four simple roots between two candidate fields. No such origin or congruence condition is assumed here.
+
+Our rotating calculation uses the type D differential identities and weighted commutators in the conventions specified below. Equations (8)--(15) of Edgar, Garc\'ia-Parrado G\'omez-Lobo, and Mart\'in-Garc\'ia \cite{ghp} are a reference for these conventions. We also give the coefficients needed to check the identities directly on Kerr. The distinctions above specify the overlap with these works without assuming historical priority for a general obstruction.
+
+
+\section{The type I pencil and the first jet}\label{spin}
+
+\subsection{Binary forms and local choices}
+
+To a symmetric spinor $L$ of valence $n$ associate the binary form evaluated on $(1,\zeta)$,
+\begin{equation}
+ L(\zeta)=\sum_{j=0}^n\binom nj L_j\zeta^j.
+\end{equation}
+All root statements include the point at infinity. The product $\oo$ corresponds to ordinary polynomial multiplication. For example, two quadratics give the middle component
+\begin{equation}
+ (f\oo g)_2=(f_0g_2+4f_1g_1+f_2g_0)/6 .
+\end{equation}
+This convention also fixes what is meant by a middle-component square in Kerr.
+
+\begin{lemma}[Pencil normalization]\label{normal}
+For each of the three unordered pairings of four simple roots there is a local dyad in which the factor lines and Weyl components are represented by
+\begin{align}
+ f&=(1,0,1),& g&=(1,0,m),\label{fg}\\
+ \Psi&=c\,p,& p&=(1,0,p_2,0,m),\nonumber\\
+ p_2&=(1+m)/6,& cm(m-1)&\ne0.\label{pn}
+\end{align}
+The physical factors are nonzero multiples of $f,g$.
+\end{lemma}
+
+\begin{proof}
+The projective plane of quadratics contains the smooth conic of squares. A line tangent at $L^2$ consists of multiples of $L$, as is seen by differentiating $(L+\epsilon N)^2$. If the pencil of the two factors were tangent, they would have a common root. Thus the pencil meets the conic in two distinct points. Choose the underlying independent linear forms as dyad directions. Each factor is now a linear combination of the two squares, with both coefficients nonzero since no factor has a double root. A diagonal spin change fixes the first ratio of coefficients to one. The second ratio is $m$. Equal ratios would give the same factor. The product then gives \eqref{pn}.
+
+Simple roots can be labeled smoothly after shrinking the neighborhood. The two transverse intersections and the roots of the nonvanishing functions used in the dyad change can be chosen smoothly there as well. Exchanging the labels only changes the chart.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.97\columnwidth]{figures/pencil.pdf}
+\caption{The three pairings of the simple roots (top). In the projective plane of quadratics (bottom), the secant gives the two squares used to normalize the fields. The tangent pencil on the right would give a shared linear factor. The drawings are affine schematics of complex projective incidence.}\label{figpen}
+\end{figure}
+
+Write the amplitudes as $\phi=\mu f$ and $\chi=\nu g$ in the moving dyad. Then $c=\mu\nu/S$. The covariant derivatives used next are those of the actual fields divided by their amplitudes \emph{at the point}. Treating the amplitudes as fixed throughout a neighborhood would change the Maxwell equations. In particular it would incorrectly identify $\dd\log c$ with $-\dd\log S$.
+
+\subsection{The square system}
+
+Maxwell implies that the derivative of each quadratic is symmetric in all three unprimed slots. Indeed the remaining irreducible component is its divergence. The same trace decomposition applied to the vacuum Bianchi identity gives a quintic. For each primed derivative label let $X,Y$ denote the normalized Maxwell cubics, and $A,B,C,D,E,F$ the six quintic entries of $\nabla\Psi/c$. Each letter represents a row when both primed labels are retained. Write $U=\dd\log(1/S)$ and let $X_{i+\bullet}$ denote the triple beginning at entry $i$.
+
+For $i=0,1$ the consecutive five quintic entries starting at $i$ are the components of
+\begin{equation}\label{firstsolve}
+ X_{i+\bullet}\oo g+f\oo Y_{i+\bullet}+U_i p .
+\end{equation}
+The two windows overlap in four slots. For each primed label these are ten equations in eight cubic entries and two entries of $U$. In ordinary polynomial coefficients the two polarizations of a degree-$n$ form $F$ are
+\begin{equation}
+ F^{[0]}=F-\frac{\zeta F_\zeta}{n},\qquad
+ F^{[1]}=\frac{F_\zeta}{n}.
+\end{equation}
+Using their coefficients in \eqref{firstsolve}, in direction and then increasing power order, gives determinant $16m(m-1)^4/81$ with the cubic unknowns in polynomial coordinates. In binomial coordinates the numerical factor can change. In particular no root ratio other than zero or one requires a new linear solve.
+
+For clarity the inverse in component coordinates can be written with $\delta=m-1$ as
+\begin{align}
+ \delta X_0&=-A+4C+E,&
+ \delta X_1&=2(D-B),\nonumber\\
+ \delta X_2&=2(E-C),&
+ \delta X_3&=F-B-4D.\label{cubx}
+\end{align}
+\begin{align}
+ m\delta Y_0&=m^2A-4mC-E,\nonumber\\
+ \delta Y_1&=2(mB-D),\qquad
+ \delta Y_2=2(mC-E),\nonumber\\
+ \delta Y_3&=m^2B+4mD-F,\label{cuby}\\
+ U_0&=-E/m,\qquad U_1=-B.\label{solu}
+\end{align}
+Multiplication back into both windows gives all six specified entries with agreement on the overlap. In particular the scalar differential is already fixed by the Weyl first jet and the choice of pairing.
+
+\subsection{Three closed forms}
+
+Change the six primed rows by writing
+\begin{align}
+ A&=r+5i,& B&=j,\nonumber\\
+ C&=x+(m+1)(r+6i)/12,\nonumber\\
+ D&=y+(m+1)(t+6j)/12,\label{rows}\\
+ E&=mi,& F&=m(t+5j).\nonumber
+\end{align}
+The symbols $i,j$ here are rows. We use $\ii$ for the imaginary unit. Pairing successive rows into one-forms gives
+\begin{align}
+ \alpha&=(i,j)=\dd\log S,\nonumber\\
+ R&=(r,t)=2\dd\log(c\sqrt m)-6\alpha,\label{closed}\\
+ X_*&=(x,y)=\frac{m-1}{12m}\,\dd m .\nonumber
+\end{align}
+The quantity $R$ will be used only in the type I analysis until a separate optical ratio is introduced in Kerr.
+
+To verify \eqref{closed}, consider the extreme components of the Weyl spinor in the canonical dyad. The two adjacent odd slots vanish. The diagonal connection contributions to the logarithmic derivatives of the extremes have opposite signs. Hence their sum is the ordinary logarithmic derivative of $c^2m$. In rows this sum is $(A+E/m,B+F/m)$, which gives the formula for $R$. In the middle slot both odd neighbors vanish and the diagonal weight is zero. Thus
+\begin{equation}
+ (C,D)=\dd p_2+p_2\,\dd\log c .
+\end{equation}
+Substituting the sum just obtained gives $X_*$. This calculation never divides by $p_2$. Finally \eqref{solu} gives the first line. Each form is closed, including $X_*$, which has primitive $(m-\log m)/12$ on a choice of logarithm.
+
+The gain is that $R$ and $X_*$ are differentials of ordinary scalar functions. An algebraic equation relating these two matrices will therefore imply a differential equation for their ratio. A point normalization of the Weyl tensor alone would not have provided this implication.
+
+\section{Alternating the primed derivatives}\label{alternation}
+
+\subsection{Curvature fixes an entire array}
+
+Fix $\epsilon_{0'1'}=1$. For a massless symmetric valence-$n$ field $L$ form the difference of the ordered second derivatives in directions $(a0',b1')$ and $(a1',b0')$. Denote the result by $H^L_{a,b+j}$ when $j$ of the remaining $n$ indices equal one. This notation is legitimate because the inner derivative is symmetric in its unprimed labels. For the normalized arrays below all divisions by field amplitudes are pointwise.
+
+With our curvature sign, let
+\begin{align}
+ {\cal R}_u(L)_j={}&c(n-j)(p_u L_{j+1}-p_{u+1}L_j)
+ \nonumber\\
+ &+cj(p_{u+1}L_j-p_{u+2}L_{j-1}).\label{curvaction}
+\end{align}
+We omit terms whose coefficients vanish at the endpoints. Commuting the outer derivative through the inner one gives
+\begin{equation}\label{Hanti}
+ H^L_{a,b+j}+H^L_{b,a+j}=2{\cal R}_{a+b}(L)_j .
+\end{equation}
+One way to check the signs is to act on a single covariant index by the matrix with rows $(-p_{u+1},p_u)$ and $(-p_{u+2},p_{u+1})$. Summing this action on all slots gives \eqref{curvaction}. The alternating primed pair contributes twice the numerical alternating symbol in the sum of the two orders. The Ricci spinor terms vanish in vacuum.
+
+Taking $a=b$ determines the entries $H^L_{0,j}$ and $H^L_{1,j+1}$. The mixed equation at either end gives
+\begin{align}
+ H^L_{1,0}&=2{\cal R}_1(L)_0-{\cal R}_0(L)_1,\nonumber\\
+ H^L_{0,n+1}&=2{\cal R}_1(L)_n-{\cal R}_2(L)_{n-1}.
+\end{align}
+This specifies both full rows. The internal mixed equations can now be checked by substitution for $f,g,p$. They hold for all three arrays. In this calculation the Weyl array represents $\nabla\nabla\Psi/c$ and the two Maxwell arrays represent the corresponding second derivatives divided by the respective point amplitudes.
+
+\subsection{Removing the scalar trace}
+
+Apply the mixed array with $(a,b)=(0,1)$ to \eqref{prod}. The part from second derivatives of the two factors, with the Weyl array moved to the left, is
+\begin{equation}
+ H^f_{0,1+\bullet}\oo g+f\oo H^g_{0,1+\bullet}
+       - H^p_{0,1+\bullet}.
+\end{equation}
+The windows have the length of the spinor they represent. To this add the alternating cross terms. For two direction labels $a0',b1'$ write $X_a,Y_a$ for the first windows and $\widetilde X_b,\widetilde Y_b$ for the second. Before antisymmetrizing in the primes the cross terms are
+\begin{align}
+ &X_a\oo\widetilde Y_b+\widetilde X_b\oo Y_a\nonumber\\
+ &\quad+U_a(\widetilde X_b\oo g+f\oo\widetilde Y_b)\nonumber\\
+ &\quad+\widetilde U_b(X_a\oo g+f\oo Y_a).
+ \label{cross}
+\end{align}
+The difference with the primed labels interchanged is taken on this entire expression. Both lines involving the logarithmic derivative are necessary.
+
+The derivative acting twice on the scalar multiplier contributes a multiple of $p$. This includes the quadratic term in $U$ if the multiplier is differentiated logarithmically. For each component subtract $p_j$ times component zero, using $p_0=1$. This removes precisely that unknown contribution, leaving four tests. The procedure does not assume the scalar obeys a wave equation.
+
+For rows $v,w$ let $[v,w]=v_0w_1-v_1w_0$. With the substitutions \eqref{cubx}--\eqref{rows} the first three tests, in slot order $1,3,4$, reduce to
+\begin{align}
+ [r,x]&=[t,y]=0,\label{wedge1}\\
+ (m+1)([r,y]+[t,x])&=0.\label{wedge2}
+\end{align}
+The fourth, from slot two, is particularly informative. Put $B_m=(m+1)(m^2+14m+1)$. Clearing its denominator gives
+\begin{align}
+ 0={}&18c(m-1)^4-B_m[r,t]\nonumber\\
+ &-12(m^2+26m+1)[r,y]\nonumber\\
+ &-(60m^2-168m+60)[t,x]\nonumber\\
+ &+720(m+1)[x,y].\label{fourth}
+\end{align}
+The scale row $\alpha$ has disappeared. For example, the cancellation of the two mixed coefficients after setting $[t,x]=-[r,y]$ leaves $48(m^2-10m+1)$ multiplying $[r,y]$. This term will determine the mixed term in the curvature scale.
+
+\subsection{A non-null closed generator}
+
+\begin{lemma}\label{generator}
+After restriction to a dense open subset, the two forms in \eqref{closed} denoted by $R,X_*$ admit a common closed, non-null generator $\eta$. Locally one can use
+\begin{equation}
+ R=s\eta,\qquad X_*=t\eta,\qquad \dd t=v\eta ,
+ \label{generatorform}
+\end{equation}
+where $s=1$, or $s=0,t=1$ on a possible open zero branch of $R$. Here $t$ is now a scalar.
+\end{lemma}
+
+\begin{proof}
+First suppose $m=-1$ on an open set. Then $X_*=0$ there and \eqref{fourth} reduces to $288c=0$. Thus we can work on $m+1\ne0$. At an isolated point with $m=-1$ one cannot make the same inference about $\dd m$.
+
+Treat $R,X_*$ as matrices of rows. Equations \eqref{wedge1} and \eqref{wedge2} say that $R\adj(X_*)$ is scalar. If $X_*$ is invertible this proves proportionality, and the same argument works with the roles exchanged. If both matrices are singular and their rows all lie in one line, every bracket in \eqref{fourth} vanishes. This contradicts $c(m-1)\ne0$.
+
+The only other possibility would be two rank-one matrices with independent row lines. Write $(r,t)=(aL,bL)$ and $(x,y)=(dN,eN)$ with $[L,N]\ne0$. Then $ad=be=ae+bd=0$. The polynomial $(a+b\zeta)(d+e\zeta)$ would vanish identically, impossible for two nonzero linear forms. This includes the cases of individual zero rows. A zero matrix together with a singular matrix has already been excluded.
+
+Consequently at least one matrix is invertible. On $R\ne0$ take $\eta=R$. On the interior of its zero set take $\eta=X_*$. These choices are closed. Closure of $t\eta$ gives $\dd t\we\eta=0$ and hence the indicated $v$. An invertible bispinor has nonzero bilinear metric square.
+\end{proof}
+
+For $D_\eta=\det\eta$ in normalized frames, substitution in \eqref{fourth} gives the exact scale equation
+\begin{align}
+ 18(m-1)^4\Cw={}&B_m s^2-48(m^2-10m+1)st\nonumber\\
+                &-720(m+1)t^2,\qquad
+ \Cw=\frac{c}{D_\eta}.\label{scale}
+\end{align}
+This is an equality before differentiating the determinant. Replacing the fourth power by a lower power would alter the next curvature equations even on a chart on which $m-1$ is a unit.
+
+
+\section{Unprimed curvature and the shape flow}\label{shape}
+
+\subsection{The primed frame and its scale}
+
+The generator identifies the two spin spaces for the algebraic calculation. Make a general linear change of primed frame which gives the matrix of $\eta$ the value $\mathbf 1$. The transformation has determinant $D_\eta^{-1}$. In particular the primed alternating form has component $D_\eta^{-1}$ in the new frame. The curvature coefficient becomes $\Cw$ when the primed alternating symbol is written numerically. Keeping $c$ in its place would silently impose a unit determinant condition on the frame change.
+
+The two bases in this calculation need no longer be conjugate. All necessary equations still hold on a real solution. Conjugacy becomes an additional condition if one tries to reconstruct a metric from a solution of the reduced equations.
+
+Use directions in the order $00',01',10',11'$, numbered from zero, and let $e_i$ act on frame components as an ordinary directional derivative. Then $\eta_i=(1,0,0,1)_i$. Put
+\begin{align}
+ H_{ij}&=\nabla_i\eta_j,\qquad K_{ij}=\nabla_i\alpha_j,\nonumber\\
+ L&=s/2-6t/(m-1).\label{hess}
+\end{align}
+These Hessians are symmetric by closure and vanishing torsion. The letter $H$ hereafter refers to the generator Hessian. From \eqref{closed} we obtain
+\begin{align}
+ \dd m&=\frac{12mt}{m-1}\eta,\qquad \dd t=v\eta,\nonumber\\
+ \dd\log c&=L\eta+3\alpha .\label{mlog}
+\end{align}
+
+\subsection{Reconstructing the connection}
+
+Take covariant connection matrices to act additively on components. For the unprimed trace-free matrix $G_i$ and its primed companion $G'_i$, set
+\begin{equation}
+ G_i=\mat{d_i}{b_i}{h_i}{-d_i},\qquad
+ G'_i=(H_i-G_i)^\T .
+ \label{conn}
+\end{equation}
+In this formula $H_i$ denotes the two by two reshaping of the row $H_{ij}$. Indeed the components of $\eta$ are constant and the connection on its two slots gives $G_i+(G'_i)^\T$. The primed trace is allowed to be nonzero.
+
+For each $i$ let $z_0,\ldots,z_4$ be the window from \eqref{rows} belonging to the direction, using $s\eta,t\eta,\alpha$. The derivative of the zeroth Weyl component gives $z_0=L\eta_i+3\alpha_i+4d_i$. The two odd components give $z_1=3p_2 b_i+h_i$ and $z_3=mb_i+3p_2h_i$. Thus
+\begin{align}
+ d_i&=(z_0-L\eta_i-3\alpha_i)/4,\nonumber\\
+ b_i&=\frac{z_3-3p_2 z_1}{m-9p_2^2},\qquad
+ h_i=z_1-3p_2 b_i.\label{gsolve}
+\end{align}
+The denominator is $-(m-1)^2/4$. The even slots still to be checked follow from \eqref{mlog} and the definition of $X_*$. This determines the unprimed connection without any Hessian unknown.
+
+Let $W_i$ be the Kronecker sum of the two matrices in \eqref{conn} and define
+\begin{align}
+ B_{ij}{}^l&=W_i[j,l]-W_j[i,l],\nonumber\\
+ [e_i,e_j]&=-B_{ij}{}^l e_l,\label{Bdef}\\
+ e_i\alpha_j&=K_{ij}-W_i[j,l]\alpha_l.\nonumber
+\end{align}
+Repeated direction labels are summed where contracted. The sign of the middle line follows by applying the antisymmetrized Hessian to a scalar. With the opposite sign, all subsequent bracket tests would use a different geometry.
+
+\subsection{The first curvature system}
+
+Differentiating $D_\eta=c/\Cw$ in normalized frames, and then expressing the result in our chosen frame, gives
+\begin{equation}
+ H_{i0}+H_{i3}=L\eta_i+3\alpha_i-e_i\log\Cw .
+ \label{detder}
+\end{equation}
+The left side is $\tr(\eta^{-1}\nabla_i\eta)$ in this frame. For $i=2a+a'$ and $j=2b+b'$ put $u=a+b$. The unprimed curvature equations become
+\begin{align}
+ &e_iG_j-e_jG_i+[G_i,G_j]+B_{ij}{}^lG_l\nonumber\\
+ &\hspace{12mm}=(b'-a')\Cw
+ \mat{-p_{u+1}}{p_u}{-p_{u+2}}{p_{u+1}}.
+ \label{curv}
+\end{align}
+The plus sign before $B$ comes from subtracting the connection in the bracket direction in \eqref{Bdef}.
+
+There are four rows in \eqref{detder} and three independent matrix entries for each of six pairs in \eqref{curv}. The resulting 22 equations are affine linear in the ten $K$ entries and the ten $H$ entries once $(m,s,t,v,\alpha)$ are given. For example $e_iG_j$ is computed by differentiating its rational formula in $m,t$ and the four components of $\alpha$, using \eqref{mlog} and \eqref{Bdef}. No derivative of $H$ occurs. One can equivalently retain the sixteen raw values $e_i\alpha_j$ and add six curl equations. We use both forms as an internal consistency check.
+
+\begin{proposition}\label{compat}
+On the open set where $\Pi=(m+1)s+12t$ is nonzero, the first curvature system fixes all of $K$ and five entries of $H$. Its scalar compatibility equation is
+\begin{align}
+ 0={}&(m+1)^3s^3-54(m-1)^2ts^2\nonumber\\
+     &-(1080m+432)t^2s+4320t^3\nonumber\\
+     &+54(m-1)^2vs .\label{vcomp}
+\end{align}
+The set $\Pi=0$ has empty interior on a copy patch.
+\end{proposition}
+
+\begin{proof}
+Order symmetric entries lexicographically by $(i,j)$ with $i\le j$. Eliminate first all $K$ entries, then $H_{00},H_{01},H_{02},H_{03},H_{12}$. At a pivot choose a row with fewest numerator terms among the eligible rows, normalize the pivot and subtract it from the other rows. A tie can be settled by taking the earliest row, ordering the determinant rows first and the curvature entries as $00,01,10$. The ten first pivots are units. Of the five subsequent pivots one contributes $-\Pi/[3(m-1)^2]$ and the others are units up to sign. Two nonzero residuals remain. They are opposite, with numerator \eqref{vcomp} and denominator $18(m-1)^2\Pi$, up to a common sign. The calculation in \texttt{frame.py} checks the sum and the squared value. Substitution of the solution checks every original row, also in the 28-equation formulation.
+
+To justify the pivot restriction, use \eqref{gsolve} for directions zero and one. Their upper-right entries are zero and $-\Pi/[3(m-1)^2]$, respectively. If $\Pi$ vanishes on a patch both matrices are lower triangular there. The primed matrix never changes the unprimed index, so the bracket of those directions belongs to their span. The entire upper-right curvature on this pair would vanish. The required entry in \eqref{curv} is $\Cw p_0=\Cw\ne0$. This argument concerns a vanishing function on an open set, since its directional derivatives are used.
+\end{proof}
+
+The branch $s=0,t=1$ makes the polynomial in \eqref{vcomp} equal to $4320$. Thus $s=1$ on a dense open set. If $m$ is constant on a subpatch, then $t=v=0$, giving $(m+1)^3=0$. The case $m=-1$ was already excluded on any open patch. In particular $\dd m$ cannot vanish on an open set. Since it is a scalar multiple of the non-null $\eta$, its square is nonzero wherever this multiple is nonzero.
+
+\subsection{Two autonomous rates}
+
+Define
+\begin{equation}
+ k=\frac{m+1}{m-1},\qquad q=\frac{m+1+12t}{m-1}.
+ \label{kq}
+\end{equation}
+A dot denotes the coefficient of $\eta$ in the differential of a scalar known to be proportional to $\eta$. It requires no choice of real time. The inverse formulas are $m=(k+1)/(k-1)$ and $t=(q-k)/[6(k-1)]$. Substituting these into \eqref{mlog} and \eqref{vcomp} gives
+\begin{align}
+ \dot k&=\tfrac12(k^2-1)(k-q),\label{flowk}\\
+ 18\dot q&=27k^3-63k^2q+42kq^2\nonumber\\
+          &\quad-27k-10q^3+27q .\label{flowq}
+\end{align}
+For later use put
+\begin{align}
+ P_9&=9k^3-18k^2q+5kq^2-9k+12q,\nonumber\\
+ -36\Cw&=(k-1)P_9 .\label{p9}
+\end{align}
+The second equation follows from \eqref{scale}. To check the rates independently one may set $v=\dot t$ using the inverse formula for $t$ and insert the two right sides directly into \eqref{vcomp}. This substitution leaves zero.
+
+The regular restriction now reads
+\begin{equation}
+       (k^2-1)\,q\,(k-q)\,P_9\ne0 . \label{units}
+\end{equation}
+Indeed $k=1$ is outside the inverse chart, $k=-1$ would require $m=0$, $q=0$ is the forbidden pivot and $P_9=0$ is incompatible with \eqref{scale}. On $k=q$ the first rate vanishes. It cannot vanish on a patch by the constant-shape argument. These exclusions justify $\dd k=\dot k\,\eta\ne0$ on the regular restriction. They give a first intrinsic test even before the invariant gradients are compared.
+
+
+\section{Elimination of the dependent branch}\label{aligned}
+
+\subsection{The Jacobian of the invariants}
+
+For the quartic \eqref{pn} the invariant map is
+\begin{align}
+ I&=c^2(m+3p_2^2),\qquad J=c^3(mp_2-p_2^3),\nonumber\\
+ I^3-27J^2&=c^6m(m-1)^4/16,\label{disc}\\
+ \frac{\pr(I,J)}{\pr(c,m)}&=-c^4(m-1)^3/24.\label{jacij}
+\end{align}
+For example, writing $I=c^2F(m), J=c^3G(m)$ gives $c^4(2FG'-3F'G)$ for the last expression. No division by $I$ or $J$ is involved. Using a ratio such as $J^2/I^3$ instead could introduce an artificial exception at a zero of one invariant.
+
+By \eqref{jacij}, dependence on an open set gives $\dd c\we\dd m=0$. On \eqref{units} the formulas \eqref{mlog} then imply
+\begin{equation}
+ \alpha=A\eta,\qquad \dd A\we\eta=0.
+ \label{alignedform}
+\end{equation}
+The second condition uses closure of $\alpha$ and $\eta$. A pointwise substitution of the first alone would retain degrees of freedom which cannot occur on a patch. We need the differentiated conditions in order to eliminate the Hessian variables.
+
+\subsection{A planar tangency test}
+
+Let $\mathcal V=\dot k\pr_k+\dot q\pr_q$ with \eqref{flowk} and \eqref{flowq}. For a polynomial $F(k,q)$ its differential along a solution is $(\mathcal VF)\eta$.
+
+\begin{lemma}\label{planar}
+Suppose a nonzero polynomial $F$ vanishes throughout an open solution set of \eqref{flowk}--\eqref{units}. Let $\widehat F$ be its squarefree part over the rationals. Then $\gcd(\widehat F,\mathcal V\widehat F)$ must have a nonconstant factor other than the excluded vertical factors $k-1,k+1$.
+\end{lemma}
+
+\begin{proof}
+The zero sets of $F$ and $\widehat F$ agree over $\C$. Thus $\widehat F=\mathcal V\widehat F=0$ on the set. Common vertical factors can be removed where they are nonzero. Two coprime polynomials in the plane have only finitely many common complex zeros. This follows, for instance, by projecting their intersection after a generic linear coordinate change and using a nonzero resultant. A common complex curve of rational polynomials would also give a common rational factor by taking the conjugate factors over the coefficient field. A continuous map from a connected neighborhood into a finite set is constant, contrary to $\dd k\ne0$.
+\end{proof}
+
+Taking the squarefree part \emph{before} differentiating matters. A multiple component would otherwise supply an automatic common factor. The lemma also explains why the two excluded vertical lines in the complete resultant cause no loss of solutions.
+
+\subsection{Rows for the elimination}
+
+Write $\alpha=(a,b,g,j)$ in the four directions and take
+\begin{equation}
+ (U,V,W,Y,Z)=(H_{11},H_{13},H_{22},H_{23},H_{33}).
+ \label{hfree}
+\end{equation}
+These are the free entries left by Proposition~\ref{compat}. Denote by $F_{ir}$ the solved expressions for $e_i\alpha_r$ obtained from \eqref{Bdef}. They are affine linear in \eqref{hfree}. Substitute $(A,0,0,A)$ in $F_{ir}$ and form precisely the rows
+\begin{align}
+ F_{i1}&=F_{i2}=F_{i3}-F_{i0}=0,\nonumber\\
+ F_{10}&=F_{20}=F_{00}-F_{30}=0 .\label{aline}
+\end{align}
+The first line runs over four directions. The second enforces $\dd A\parallel\eta$, and $\dot A=F_{00}$. With the stated ordering of the five unknowns the pivot factors up to constants and \eqref{units} are
+\begin{equation}
+ kq+6A,\; 4A+1,\; kq+6A,\; 1,\; 4A+1 .
+\end{equation}
+In particular the systems at $A=-1/4$ and $A=-kq/6$ must be formed separately.
+
+\subsection{Regular elimination}
+
+On the regular branch the remaining equations have a common irreducible numerator $N(k,q,A)$ with 71 terms. Here is a compact specification which avoids a long expanded polynomial. Eliminate the five columns of \eqref{aline} by the pivot rule of Proposition~\ref{compat}. Take the numerator of a shortest nonzero residual in lowest terms, up to a rational constant. Solve the pivot rows and substitute into $F_{00}$, obtaining $R_A$. Its only nonconstant denominator factors are $4A+1$, $kq+6A$ and $P_9$. The needed planar polynomial is
+\begin{align}
+ N_1&=\operatorname{num}(\mathcal VN+R_A\pr_A N),\nonumber\\
+ \mathcal R&=\Res_A(N,N_1).\label{resultant}
+\end{align}
+Every solution on this branch satisfies $N=0$, then $N_1=0$ by differentiation, hence $\mathcal R=0$. Vanishing leading coefficients under specialization present no problem for this necessary implication.
+
+Both reductions give a nonzero resultant. To identify its factors we record the term counts $n$ and corresponding multiplicities $\mu$ in the same order,
+\begin{align}
+ n&=(1,2,2,3,19,18,391,7,5),\nonumber\\
+ \mu&=(1,1,1,1,1,1,1,2,9).
+\end{align}
+The squarefree product has total degree 71. The directional gcd in Lemma~\ref{planar} is $k^2-1$ up to a rational unit. Equivalently, every factor depending on $q$ is coprime to its directional derivative. Both calculations exclude an open solution on the regular branch. The equality between the number of terms in $N$ and the degree of the reduced planar divisor is incidental. These refer to different polynomials.
+
+\subsection{Special values before division}
+
+In the first exceptional case put $A=-1/4$ into the unsolved system \eqref{aline} and append $F_{00}=0$. In the second put $A=-kq/6$ and append
+\begin{equation}
+ F_{00}=-(q\dot k+k\dot q)/6 .
+\end{equation}
+The extra pivots that may obstruct this elimination, after the restrictions already justified, are factors of
+\begin{equation}
+       (2kq-3)(12kq-4q^2-9).
+\end{equation}
+Each factor is coprime to its derivative under $\mathcal V$. Consequently neither can vanish on an open patch. This also handles the coincidence of the two specified values of $A$.
+
+For $A=-1/4$ the reduced rows include a five-term numerator whose squarefree part has degree four. For $A=-kq/6$ one obtains a 19-term numerator of squarefree degree eight. In both cases the gcd of that part with its derivative is one. Lemma~\ref{planar} therefore excludes both exceptional branches, including the possibility of staying on the additional pivot curves.
+
+\begin{proof}[Proof of \eqref{necessary}]
+If the wedge vanished on an open set, every previous restriction could be made within it. In a finite union of closed sets covering a nonempty open set at least one member has interior relative to that set. Equivalently, finitely many open dense complements have dense intersection. We may thus pass to an open regular piece or to an open piece of a zero branch at each split. The preceding elimination contradicts every choice. The zero set of the continuous wedge has empty interior and its complement is open dense. Equations \eqref{mlog} and \eqref{flowk} give the non-null statement. Nothing in the argument requires analytic fields.
+\end{proof}
+
+\section{The next jet and its commutators}\label{jets}
+
+\subsection{A necessary quadric}
+
+The surviving problem has independent scale and shape differentials. Use the eleven point variables
+\begin{equation}
+ \xi=(k,q,a,b,g,j,U,V,W,Y,Z)
+\end{equation}
+and write $H^\circ=(U,V,W,Y,Z)$. The first six entries of $e_i\xi$ are already fixed by \eqref{flowk}, \eqref{flowq} and the solved rows of \eqref{Bdef}. Denote the last five by $L_{ir}=e_i H^\circ_r$. Adjoin five entries $\omega_0,\ldots,\omega_4$ of the primed Weyl spinor, absorbing the frame scale. There are now 25 linear unknowns, denoted collectively by $\lambda_*$. The freedom of $\omega$ enlarges the necessary system. It cannot remove a real solution from consideration.
+
+Impose the six scalar brackets on each of the first six coordinates of $\xi$ by the rule
+\begin{equation}
+ e_i(e_j\xi_r)-e_j(e_i\xi_r)+B_{ij}{}^l e_l\xi_r=0.
+\end{equation}
+Both directional derivatives on the left are taken by the chain rule in eleven variables. The second block is the primed curvature equation. With $i=2a+a'$, $j=2b+b'$ and $u'=a'+b'$, the right side replacing that of \eqref{curv} is
+\begin{equation}
+ (b-a)\mat{-\omega_{u'+1}}{\omega_{u'}}
+                  {-\omega_{u'+2}}{\omega_{u'+1}} .
+\end{equation}
+Use $G'$ throughout the left side and retain all four entries. After zero rows are removed the combined system has 48 rows. The unknown derivatives occur linearly since the previous step has expressed the primed connection and the six gradients as functions of $\xi$.
+
+Eliminating the primed curvature entries first and then using derivative pivots depending only on the allowed background factors leaves a derivative-free residual $Q(\xi)$. For a precise normalization take the first residual of \texttt{next.py}, ordering scalar rows by pair and then coordinate, and matrix entries by row and column. Its numerator has 224 terms. The other derivative-free rows in the independent reduction are multiples of this residual. The coefficients in the rational expression itself obey
+\begin{equation}
+ [UW]Q=\frac{q(k-1)}6,\qquad
+ [VY]Q=\frac{2q(k-1)}3 .\label{uwvy}
+\end{equation}
+Here the brackets denote coefficient extraction. All other quadratic monomials involving only these four variables have zero coefficient.
+
+\begin{lemma}
+Over $\C(k,q)$ the main quadric $Q=0$ is irreducible in the remaining point variables.
+\end{lemma}
+\begin{proof}
+The residual has degree two in these variables and a denominator depending only on $k,q$. The pure quadratic part restricted to $U,V,W,Y$ is a sum of two disjoint cross terms with nonzero coefficients by \eqref{uwvy}. Its symmetric matrix has rank four. The degree-two part of a product of two affine linear forms has rank at most two, as the sum of two rank-one matrices. This rules out a factorization.
+\end{proof}
+
+\subsection{Adding the four tangencies}
+
+The identity $Q=0$ on a solution implies $e_i Q=0$ for every direction. Adjoin these four affine rows to obtain a system
+\begin{equation}
+ \mathcal E(\xi,\lambda_*)=M(\xi)\lambda_*-b_*(\xi)=0
+ \label{e52}
+\end{equation}
+with 52 rows. The coordinates $k,q$ are still variable. On a chart with a nonsingular 25-row block $M_{\cal I}$, all derivatives of the point variables are rationally determined. The unused equations must hold too.
+
+For fixed $\xi$ solving this system, let $J_\xi,J_\lambda$ be the two blocks of its Jacobian evaluated at the solution. Put the four columns $e_i\xi$ into a matrix $X_*$ for this calculation only. Implicit differentiation gives the candidate matrix of derivatives of $\lambda_*$ as
+\begin{align}
+ L_*&=-(J_\lambda)_{\cal I}^{-1}(J_\xi)_{\cal I}X_*,
+ \nonumber\\
+ 0&=J_\xi X_*+J_\lambda L_* .\label{implicit}
+\end{align}
+The second line is imposed on every row. The first line alone would check only the subsystem used in the solve.
+
+Even agreement of all 208 differentiated entries does not implement the brackets on the remaining five coordinates. Those require
+\begin{align}
+ \mathcal B_{ijr}={}&(L_*)_{5j+r,i}-(L_*)_{5i+r,j}\nonumber\\
+                 &+B_{ij}{}^l L_{lr}=0,\qquad i<j .
+ \label{defect}
+\end{align}
+Indexing begins at zero, with the twenty derivatives ordered by direction first. There are thirty such equations. The last term is indispensable in a moving frame.
+
+\subsection{Two rational evaluations}
+
+Both points have $(k,q)=(2,4)$. Their remaining coordinates in the order specified above are
+\begin{align}
+ P:\quad &(0,0,0,0,-175039/2808,0,0,0,0),\nonumber\\
+ Q_{\rm pt}:\quad &(1,-1,3,2,-251179/5616,1,2,3,4).
+ \label{pts}
+\end{align}
+They can be generated by fixing all entries except $U$ and solving the affine equation in $U$ obtained from $Q=0$. At each point the coefficient and augmented ranks of the 48 rows are both 21. After adding tangencies both ranks become 25. The same row set works in both cases,
+\begin{align}
+ \mathcal I=\{&0,\ldots,11,13,15,17,19,28,29,\nonumber\\
+             &30,34,42,48,49,50,51\}.
+\end{align}
+For example, the determinant at $P$ is
+\begin{equation}
+ -\frac{72000335158557746328646129}
+       {2114576709434432815104}.
+ \label{detp}
+\end{equation}
+Both complete sets of rational solutions and both determinants are in the exact transcript. All 52 equations and all 208 entries in \eqref{implicit} vanish at each point.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\columnwidth]{figures/brackets.pdf}
+\caption{Exact support of the bracket defects \eqref{defect} at the two jets \eqref{pts}. Rows are direction pairs, columns are free Hessian entries. Crosses denote nonzero rational values and open circles denote zeros. The right panel uses $Q$ for the second point.}\label{figbr}
+\end{figure}
+
+For $P$ the first failure is at $(0,1,1)$. In the row normalization above the value is
+\begin{equation*}
+ \textstyle
+ -\frac{6360224287585452959372098733598433954948360308247}
+ {978496693233966334931683334550795396278056971}.
+\end{equation*}
+For the second point the first failure is already at $(0,1,0)$. Figure~\ref{figbr} gives the full support. The middle two rows of the first panel have three failures each and the other four have two each. All entries in the second panel fail. In particular a nonzero defect persists at a point with $\alpha\we\eta\ne0$.
+
+\begin{proof}[Proof of Theorem~\ref{tha}]
+Each bracket defect is rational on the minor chart. The first failure at $P$ is finite and nonzero there, with \eqref{uwvy} nondegenerate. It therefore witnesses a nonidentity on the main quadric. Its zero set is proper there. The second computation gives a witness away from pointwise alignment as well. This establishes exactly the extra obstruction and the counts in the theorem.
+\end{proof}
+
+A zero of the chosen minor need not mean a drop of the rank. Another row set might supply a regular chart. Conversely, at genuine rank loss the differentiation in \eqref{implicit} may be unavailable. One would need a new prolongation with free derivatives. Even on this chart the simultaneous zeros of all brackets could form a lower-dimensional invariant set. The algebraic tests decide neither the emptiness of that set nor the existence of a real vacuum integral manifold on it.
+
+
+\section{The charged Leroy metric and its vacuum limit}\label{leroysec}
+
+\subsection{Identification of the solution}
+
+Leroy studied the Robinson--Schild--Strauss solution of the Einstein--Maxwell equations \cite{leroy}. His earlier paper \cite{early} concerns a related class. We take the specific line element in Eq.~(30.37) of Ref.~\cite{book}. The adjacent Eq.~(30.36), associated with the earlier work, concerns a different type D example. This distinction is essential in using a solution with two aligned field directions as a test of vacuum type II.
+
+Use real $r,u,a$, a complex coordinate $z$, $w=\bar z$, and a constant complex parameter $\alpha$. Define
+\begin{align}
+ L&=\ii aw+\alpha\ex^w,\qquad M=\bar L,\nonumber\\
+ A&=r+L_w,\qquad B=r+M_z,\nonumber\\
+ \ell&=\dd u+L\,\dd z+M\,\dd w,\nonumber\\
+ Q&=\kappa_0|q|^2\ex^{z+w}/4,\qquad H=Q/(AB).
+ \label{leroyvars}
+\end{align}
+Here $q$ is a Maxwell amplitude and $\kappa_0$ the coupling. The type I notation is no longer in force. In particular $M$ in this section is a function of $z$. The metric is
+\begin{equation}
+ g=2AB\,\dd z\,\dd w-2\ell(\dd r+H\ell).
+ \label{leroymetric}
+\end{equation}
+Products of coordinate differentials in a line element are symmetric. We work on $AB\ne0$. At unit amplitude the printed Maxwell coefficient is $\Phi_1^0=\ex^{\bar z}/2$. The barred argument in $L$, the derivative $L_w$ and the factor outside the exponential fix the normalization used here. On the real slice $B=\bar A$.
+
+The fact that $H$ is proportional to the charge squared does not by itself imply a flat neutral metric. Even with $H=0$ the one-form $\ell$ and the transverse coefficient depend on the coordinates. We evaluate the curvature and then remove this dependence explicitly.
+
+\subsection{Coframe calculation}
+
+Order the coframe as $(\dd r+H\ell,\ell,B\,\dd z,A\,\dd w)$. The only nonzero metric entries besides their symmetric partners are $g_{01}=-1$ and $g_{23}=1$. The dual vectors are
+\begin{align}
+ e_0&=\pr_r,\qquad e_1=\pr_u-H\pr_r,\nonumber\\
+ e_2&=B^{-1}(\pr_z-L\pr_u),\nonumber\\
+ e_3&=A^{-1}(\pr_w-M\pr_u).
+ \label{leroyframe}
+\end{align}
+Put $s=L_{ww}$, $t=M_{zz}$, $x=s/A$ and $y=t/B$. The coordinate dependence of the bracket coefficients closes on $A,B,s,t,Q$. For example, $e_3A=e_3s=s/A$ and $e_3Q=Q/A$. The brackets are
+\begin{align}
+ [e_0,e_1]&=-(e_0H)e_0,\nonumber\\
+ [e_0,e_2]&=-e_2/B,\qquad [e_0,e_3]=-e_3/A,\nonumber\\
+ [e_1,e_2]&=(e_2H)e_0+(H/B)e_2,\nonumber\\
+ [e_1,e_3]&=(e_3H)e_0+(H/A)e_3,\nonumber\\
+ [e_2,e_3]&=\frac{A-B}{AB}(e_1+He_0).
+ \label{lbr}
+\end{align}
+For the last equality the $u$ component before returning to the frame is $(L_w-M_z)/(AB)$. The $r$ component is zero in coordinates. This accounts for the $He_0$ term.
+
+Write $c_{ijk}=g([e_i,e_j],e_k)$. In this frame the connection follows from
+\begin{equation}
+ 2g(\nabla_i e_j,e_k)=c_{ijk}-c_{jki}+c_{kij}.
+\end{equation}
+We use $R_{ijkl}=g(e_i,R(e_k,e_l)e_j)$ with $R(e_k,e_l)$ given by the ordered derivative commutator minus the derivative along the frame bracket. The calculation of \texttt{leroy.py} forms the six by six array on antisymmetric pairs. Its pair exchange symmetry holds entry by entry. Every nonzero numerator is divisible by $Q$, with only powers of $A$ and $B$ in the denominators.
+
+\subsection{Maxwell field and Ricci tensor}
+
+Remove $q\ex^w$ from the chiral Maxwell two-form and call the remaining two-form $F$. Its nonzero independent entries are
+\begin{equation}
+ F_{01}=A^{-2},\quad F_{23}=-A^{-2},\quad
+ F_{13}=(1-x)A^{-2}.
+ \label{lmax}
+\end{equation}
+Closure refers to the restored form. Thus the cyclic sum for the normalized entries is
+\begin{equation}
+ \sum_{\rm cyc}\left(e_i F_{jk}+
+ \frac{\delta_{i3}}{A}F_{jk}-c_{ij}{}^lF_{lk}\right)=0 .
+\end{equation}
+All four triples vanish on using \eqref{lbr}. The derivative of the omitted exponential supplies the middle term. A calculation in coordinates checks the divergence as well, using the density proportional to $AB$ and the raised coordinate components.
+
+Conjugation switches legs two and three. The Ricci tensor obeys
+\begin{equation}
+ R_{ij}=2Q F_{ik}\overline F_j{}^k,\qquad R^i{}_i=0.
+\end{equation}
+To see explicitly where the nonvacuum condition enters, set $C_R=2Q/(A^2B^2)$. The possibly nonzero components up to symmetry are
+\begin{align}
+ R_{01}&=R_{23}=C_R,\nonumber\\
+ R_{11}&=C_R(1-x)(1-y),\nonumber\\
+ R_{12}&=-C_R(1-y),\quad R_{13}=-C_R(1-x).
+ \label{ricler}
+\end{align}
+The trace cancellation uses the sign of the null pair $01$. Regardless of $x$ and $y$, $R_{01}$ excludes a Ricci-flat patch at nonzero charge and nonzero coupling.
+
+As a second calculation, write $C$ for the matrix of the coframe and $E$ for the array of dual vectors in \eqref{leroyframe}. If $S_0$ is the constant frame metric, the coordinate metric and inverse are $C^\T S_0 C$ and $E^\T S_0 E$. Differentiate the Christoffel symbols of the first kind before projecting the Riemann array by the second exterior power of $E$. This avoids the frame brackets. The resulting 36 curvature entries have the same neutral vanishing property, and all sixteen Ricci entries agree with the Maxwell contraction.
+
+\subsection{Multiplicity and double alignment}
+
+In frame slot order $0202,0102,0231,0131,1313$ the trace subtraction gives, with $\gamma=Q/(A^3B)$,
+\begin{equation}
+ (\Psi_0,\ldots,\Psi_4)
+ =\gamma(0,0,2,3x-2,1-4x+3x^2).
+ \label{lweyl}
+\end{equation}
+For $Q\ne0$ the repeated root is exactly double because $\Psi_2\ne0$. The remaining multiplicities are resolved by
+\begin{equation}
+ 3\Psi_2\Psi_4-2\Psi_3^2=-2\gamma^2 .
+\end{equation}
+In particular the remaining roots cannot coincide. In the transverse rotation parameter $\xi$ they are the zeros of $\Psi_4+4\xi\Psi_3+6\xi^2\Psi_2$. Explicitly,
+\begin{equation}
+ \xi_1=(1-x)/2,\qquad \xi_2=(1-3x)/6 .
+\end{equation}
+Their difference is $1/3$ even at a zero of $\Psi_4$. Substitution gives $F_{13}+\xi_1(F_{10}+F_{23})=0$. Hence the first simple direction is a Maxwell direction along with the repeated one. Double alignment allows a nonzero root gap. Here the nonzero gap gives strict II throughout the charged chart.
+
+\subsection{A flat chart with its inverse}
+
+At $q=0$ the entire bivector array vanishes. A second proof uses
+\begin{align}
+ V&=r,\qquad X=rz+M,\qquad Y=rw+L,\nonumber\\
+ U&=u+rzw+wM+zL .
+ \label{flatchart}
+\end{align}
+Differentiation gives
+\begin{align}
+ \dd X&=z\,\dd r+B\,\dd z,\quad
+ \dd Y=w\,\dd r+A\,\dd w,\nonumber\\
+ \dd U&=zw\,\dd r+\dd u+(wB+L)\,\dd z\nonumber\\
+      &\quad +(zA+M)\,\dd w .
+\end{align}
+The radial square cancels in $2\dd X\,\dd Y-2\dd U\,\dd V$. The mixed radial terms reduce to $-2\ell\,\dd r$ and the purely transverse term is $2AB\,\dd z\,\dd w$. Thus the pullback is exactly \eqref{leroymetric} at $Q=0$. In the order $(V,U,X,Y)$ relative to $(r,u,z,w)$ the Jacobian is $AB$. Locally one recovers $z$ from $X=Vz+M(z)$ with derivative $B$, and $w$ from its conjugate with derivative $A$. The second line of \eqref{flatchart} then recovers $u$ by subtraction. On the real slice $Y=\bar X$ and $U,V$ are real.
+
+This proves Theorem~\ref{thb}. No flatness assertion has been made for a charge-dependent blowup of the coordinates, a singular limit through $AB=0$, or other members of the larger family. The ordinary neutral member has type O. It supplies no nonflat vacuum type II test case.
+
+
+\section{Kerr geometry and expansion order}\label{kerrstart}
+
+\subsection{Which deformation is tested}
+
+Let $g_K$ be Kerr with $Ma_K\ne0$, where $M$ now denotes the mass and $a_K$ the spin parameter. Consider coefficients of an expansion
+\begin{align}
+ g(\lambda)&=g_K+\lambda^2\delta g+O(\lambda^3),\nonumber\\
+ \phi(\lambda)&=\phi^{[0]}+\lambda\phi^{[1]}
+                      +\lambda^2\phi^{[2]}+O(\lambda^3)
+ \label{expansion}
+\end{align}
+and similarly for $\chi$. Only the jets through order two are needed. The remainder notation may be read formally, with smooth coefficient fields on which all the differentiations below are valid. The scalar in the copy has regular nonvanishing leading value. The vacuum, Maxwell and product equations hold coefficient by coefficient through this order.
+
+Choose a principal dyad at order zero. The background quartic is $6X\zeta^2$ with $X=\Psi_2\ne0$. Two possible splittings are evident. One assigns a double root to each of two null factors. The other gives each factor one copy of each root. The latter is the middle-component square, with both triples proportional to $(0,1,0)$. It is the only background splitting treated here.
+
+A frame can be chosen with no order-$\lambda$ change, since the metric has none. At metric order the changes of the two odd Weyl components under the two null rotations have invertible linearization proportional to $X$. Choose them so that $\Psi_1$ and $\Psi_3$ vanish through metric order. Each extreme changes at this order only by terms involving a background odd component, hence is unaffected. Write $\delta\Psi_0,\delta\Psi_4$ for the coefficients of $\lambda^2$ in this transverse dyad. The hypothesis of a wave in Theorem~\ref{thc} is exactly that at least one of these coefficients is nonzero somewhere. By continuity we may shrink to a patch where that coefficient is nonzero.
+
+\subsection{Background optical quantities}
+
+Use the four Geroch--Held--Penrose (GHP) derivatives $p,e,E,P$ in the order of the outgoing null, complex transverse, conjugate transverse and ingoing null directions. Prime exchange reverses this list. Put
+\begin{equation}
+ (r,t,t',r')=(\rho,\tau,\tau',\rho'),\enspace
+ R=\rho/\bar\rho,\quad T=1/R .
+\end{equation}
+In particular the letter $r$ in this calculation is an optical coefficient. Write $s$ for the radial coordinate and set
+\begin{align}
+ z_K&=s+\ii a_K\cos\theta,\quad Z_K=\bar z_K,\nonumber\\
+ \Sigma&=z_K Z_K,\qquad \Delta=s^2-2Ms+a_K^2 .
+\end{align}
+In a principal normalization the coefficients are
+\begin{align}
+ r&=-1/Z_K,\qquad r'=\frac{\Delta}{2\Sigma Z_K},\nonumber\\
+ t&=-\frac{\ii a_K\sin\theta}{\sqrt2\Sigma},\qquad
+ t'=-\frac{\ii a_K\sin\theta}{\sqrt2 Z_K^2},\nonumber\\
+ X&=-M/Z_K^3,\qquad R=z_K/Z_K .
+ \label{kopt}
+\end{align}
+The conjugations become algebraic,
+\begin{align}
+ \bar r&=Tr,\quad\bar r'=Tr',\quad\bar X=T^3X,\nonumber\\
+ \bar t&=-Tt',\qquad \bar t'=-Tt .\label{bars}
+\end{align}
+The argument may be restricted away from axes and coordinate singularities. A nonzero smooth variation on an open region cannot be supported solely on those sets.
+
+For an explicit differential table define
+\begin{align}
+ Y&=tt'+rr'(1-T)+X(1-T^2)/2,\nonumber\\
+ C&=T(rr'+tt')-X+Y.
+\end{align}
+For a weighted scalar $F$ we collect its derivatives in $\D F=(pF,eF,EF,PF)$. The background rules are
+\begin{align}
+ \D r&=(r^2,rt(1-T),2rt',C),\nonumber\\
+ \D t&=(rt(1+T),t^2,Y,2r't),\nonumber\\
+ \D t'&=(2rt',Y,t'^2,r't'(1+T)),\nonumber\\
+ \D r'&=(C,2r't,r't'(1-T),r'^2),\label{optable}\\
+ \D\log X&=3(r,t,t',r'),\nonumber\\
+ \D\log T&=-\big(r(1-T),t(1+T),\nonumber\\
+              &\hspace{18mm}t'(1+T),r'(1-T)\big).\nonumber
+\end{align}
+The shared derivative $Et=et'$ includes the $X$ term in $Y$. Losing this term can preserve some real specializations while changing the rotating calculation.
+
+\subsection{Weighted brackets}
+
+For clarity we give a short specification of all the commutators used below. Directions $0,1,2,3$ have weight increments
+\begin{equation}
+ (1,1),\quad(1,-1),\quad(-1,1),\quad(-1,-1).
+ \label{weights}
+\end{equation}
+These also give the types of $r,t,t',r'$ in order. Both $X$ and $T$ are invariant. Use the off-diagonal connection rows
+\begin{align}
+ O&=\big((0,t'),(0,r'),(r,0),(t,0)\big),\nonumber\\
+ \widetilde O&=\big((0,-Tt),(Tr,0),(0,Tr'),(-Tt',0)\big).
+ \label{Orows}
+\end{align}
+For a pair of rows write $[O_i,O_j]_{\det}$ for the two by two determinant. For direction $j=2b+b'$ define
+\begin{equation}
+ A_i(j,l)=O_{i,b}\delta_{l,2(1-b)+b'}
+ +\widetilde O_{i,b'}\delta_{l,2b+1-b'} .
+\end{equation}
+For $i=2a+a'$ the vector and two weight coefficients are
+\begin{align}
+ c_{ij}{}^l&=A_j(i,l)-A_i(j,l),\nonumber\\
+ P_{ij}&=-\delta_{a+b,1}(b'-a')X-[O_i,O_j]_{\det},\nonumber\\
+ Q_{ij}&=-\delta_{a'+b',1}(b-a)T^3X
+            -[\widetilde O_i,\widetilde O_j]_{\det}.
+ \label{weightscoeff}
+\end{align}
+For a field of type $(\mu,\nu)$ the commutator is
+\begin{equation}
+ [\D_i,\D_j]F=c_{ij}{}^l\D_lF+
+             (\mu P_{ij}+\nu Q_{ij})F .\label{ghpbr}
+\end{equation}
+The derivative acting second uses the shifted type of the first derivative. For a weight-zero $f$ one recovers $[p,e]f=\bar r\,ef-\bar t'\,pf$. For type $(2,0)$ there is still no weight term on this pair. For $[p,E]$, in contrast, the first weight coefficient is $rt'$. This difference is needed when differentiating the extreme amplitude.
+
+One check of \eqref{optable}--\eqref{ghpbr} is to apply every pair to every one of the six background fields. All 36 identities hold. An independent check starts with the coordinate tetrad, recovering separately the 24 directional entries, 24 vector coefficients and 12 weight coefficients. We record details of the latter check to make the conventions unambiguous.
+
+\subsection{Coordinate reconstruction}
+
+Put $c=\ii a_K\cos\theta$ and $y=\ii a_K\sin\theta/\sqrt2$. Then $a_K^2=-2y^2-c^2$ and $\pr_\theta/\sqrt2$ acts on these variables as $-y\pr_c+(c/2)\pr_y$. In the following arrays the columns are the coefficients of $\pr_s,\pr_\theta/\sqrt2,\pr_{\rm time},a_K\pr_\varphi$. A convenient way to specify the tetrad is by its four rows,
+\begin{align}
+ V_0&=(1,0,(s^2+a_K^2)/\Delta,1/\Delta),\nonumber\\
+ V_1&=(0,1,y,-1/(2y))/z_K,\nonumber\\
+ V_2&=(0,1,-y,1/(2y))/Z_K,\nonumber\\
+ V_3&=(-\Delta,0,s^2+a_K^2,1)/(2\Sigma).
+\end{align}
+The two weight connections $\gamma,\widetilde\gamma$ enter as $\D_i=V_i-\mu\gamma_i-\nu\widetilde\gamma_i$ on type $(\mu,\nu)$. Their entries are
+\begin{align}
+ \gamma_0&=\widetilde\gamma_0=0,\quad
+ \gamma_1=c/(4yz_K),\nonumber\\
+ \gamma_2&=-t'-c/(4yZ_K),\nonumber\\
+ \widetilde\gamma_1&=tT-c/(4yz_K),\quad
+ \widetilde\gamma_2=c/(4yZ_K),\nonumber\\
+ \gamma_3&=-r'+(s-M)/(2\Sigma),\nonumber\\
+ \widetilde\gamma_3&=-Tr'+(s-M)/(2\Sigma).
+\end{align}
+For the vector part of the bracket it suffices to test the four coordinate gradients. For the zero-order part one can use a component equal to one, first with weight $(1,0)$ and then with weight $(0,1)$. Applying both ordered derivatives and subtracting the vector contribution gives exactly the two coefficients in \eqref{weightscoeff}. This tests signs without using any putative Maxwell perturbation.
+
+\section{From the square to the curl equations}\label{coupled}
+
+\subsection{Normalizing on the perturbed metric}
+
+For a valence-$N$ covariant spinor the two off-diagonal entries $(\beta,\gamma)$ in a direction contribute
+\begin{equation}
+ (N-j)\beta L_{j+1}+j\gamma L_{j-1}
+ \label{slot}
+\end{equation}
+to slot $j$. Before specializing to type D these pairs in direction order are
+\begin{equation}
+ (\kappa,\tau'),\quad(\sigma,\rho'),\quad
+ (\rho,\sigma'),\quad(\tau,\kappa').
+\end{equation}
+Equating adjacent derivative slots for $N=2$ gives, for example,
+\begin{align}
+ (p-2\rho)\phi_1&=(E-\tau')\phi_0-\kappa\phi_2,\nonumber\\
+ (e-2\tau)\phi_1&=(P-\rho')\phi_0-\sigma\phi_2 .
+ \label{rawmax}
+\end{align}
+Prime exchange supplies the other two. At order zero these show that the logarithmic derivative of each background middle component is $2/3$ of that of $X$. On a local branch the ratios to $X^{2/3}$ are therefore constants.
+
+Use as normalizer the \emph{perturbed} middle Weyl component to power $2/3$. In the transverse frame the middle Bianchi equations from \eqref{slot} with $N=4$ give its logarithmic derivative through order $\lambda^2$ as twice the perturbed tuple $(\rho,\tau,\tau',\rho')$. Indeed a shear or nongeodesicity coefficient times a Weyl extreme starts at order $\lambda^4$. Thus even at metric order the logarithmic derivative cancels the perturbed middle connection terms in \eqref{rawmax}. Using only $X^{2/3}$ would leave extra connection variations acting on the nonzero middle background.
+
+Divide by this normalizer and by the two constant leading ratios. Call the resulting triples $\Phi^+,\Phi^-$. Both have leading value $(0,1,0)$. The odd product coefficients at order $\lambda$ give zero for the sum of the first changes of each extreme. The normalized Maxwell equations then give zero gradient for the sum of the middle changes. Constant rescalings depending on the parameter remove that constant sum, with their product absorbed in $S$. We may consequently write
+\begin{align}
+ \Phi^\pm={}&(0,1,0)\pm\lambda(a,f,b)\nonumber\\
+             &+\lambda^2(A_\pm,g_\pm,B_\pm)+O(\lambda^3).
+ \label{split}
+\end{align}
+The leading middle value is constant as a weight-zero quantity, so varying the derivative operator on it supplies no missing term.
+
+\subsection{Odd and extreme slots}
+
+The odd polynomial coefficients at order $\lambda^2$ in \eqref{split} require
+\begin{equation}
+ (A_++A_-)/2=af,\qquad (B_++B_-)/2=bf.
+\end{equation}
+For example, the coefficient of $\zeta$ is twice the sum of each zeroth slot times the opposite middle slot. Its second-order coefficient is $2(A_++A_--2af)$. At order zero the coefficient of $\zeta^2$ is four, whereas the background quartic has coefficient $6X$. Thus the leading scale multiplying the normalized product is $3X/2$. Both extreme products start at order two, so variations of this scale do not enter them. We obtain
+\begin{equation}
+ \delta\Psi_0=-\tfrac32 Xa^2,\qquad
+ \delta\Psi_4=-\tfrac32 Xb^2 .
+ \label{waveext}
+\end{equation}
+A calculation restricted to factors varying first at order $\lambda^2$ would have set both expressions to zero at the outset. The remaining argument is needed precisely because the antisymmetric splitting in \eqref{split} is available.
+
+\subsection{The middle corrections supply a second exact form}
+
+Put $(u,v,w,z)=(pf,ef,Ef,Pf)$, with $z$ distinct from $z_K$. At order one the normalized Maxwell equations are
+\begin{align}
+ Ea&=u-t'a,\qquad Pa=v-r'a,\nonumber\\
+ pb&=w-rb,\qquad eb=z-tb.\label{firstk}
+\end{align}
+For example, division of \eqref{rawmax} by the normalizer gives $E+t'$ on the first extreme. The derivative of the normalizer adds $2t'$ to the bare coefficient $-t'$. The types of $a,f,b$ are $(2,0),(0,0),(-2,0)$.
+
+Let $g=(g_++g_-)/2$. At order two the first equation for the mean gives $pg=(E+t')(af)=uf+aw$. The other three equations have the corresponding form. Subtracting the gradient of $f^2/2$ gives
+\begin{equation}
+ \D(g-f^2/2)=(aw,az,bu,bv).
+ \label{mean}
+\end{equation}
+Terms involving $\kappa$ or $\sigma$ multiplying an extreme Maxwell field first contribute at order three. The two exact forms $\dd f$ and $\dd(g-f^2/2)$ supply distinct curl equations. We keep all six pairs for both of them.
+
+\subsection{Ricci and mean curls before division}
+
+At metric order the extreme Bianchi identities give
+\begin{align}
+ 3X\delta\kappa&=(E-t')\delta\Psi_0,\nonumber\\
+ 3X\delta\sigma&=(P-r')\delta\Psi_0.
+\end{align}
+By \eqref{optable}, \eqref{waveext} and \eqref{firstk} this means $\delta\kappa=-au$ and $\delta\sigma=-av$. For example, differentiating $Xa^2$ gives $3t'Xa^2+2Xa(u-t'a)$ in the first equation. The subtraction of $t'Xa^2$ leaves $2Xau$.
+
+The off-diagonal Ricci identity is
+\begin{align}
+ p\delta\sigma-e\delta\kappa
+  ={}&(r+\bar r)\delta\sigma
+    -(t+\bar t')\delta\kappa+\delta\Psi_0 .
+ \label{riccik}
+\end{align}
+In additive covariant conventions the torsion contribution to the upper-right curvature in the $p,e$ pair uses $(\bar t',-\bar r,-\sigma,\kappa)$. This fixes the relative signs in \eqref{riccik}. Substitute the two Bianchi expressions and use $pv-eu=\bar r v-\bar t'u$. With
+\begin{equation}
+ A=pa-ra,\qquad B=ea-ta
+\end{equation}
+the result is the inhomogeneous equation
+\begin{equation}
+           vA-uB=3Xa^2/2 .\label{ricfirst}
+\end{equation}
+
+The $p,e$ curl of \eqref{mean} reads
+\begin{equation}
+ p(az)-e(aw)=\bar r az-\bar t' aw.
+\end{equation}
+Commuting on $b$ with \eqref{firstk} and the background derivative table gives
+\begin{equation}
+ pz-ew=(\bar r-r)z+(t-\bar t')w .
+\end{equation}
+It follows that
+\begin{equation}
+                zA-wB=0 .\label{curlfirst}
+\end{equation}
+Prime exchange swaps $a$ with $b$ and reverses the order of the four gradient entries. Put $A'=Pb-r'b$ and $B'=Eb-t'b$. The primed equations read
+\begin{equation}
+ wA'-zB'=3Xb^2/2,\qquad uA'-vB'=0.
+ \label{primepair}
+\end{equation}
+Up to this point neither a determinant nor either extreme has been divided out. If a nonzero extreme exists, restrict to an open patch on which it is nonzero. There either the other extreme vanishes identically or there is a smaller patch where both are nonzero. These cases are treated separately.
+
+
+\section{One nonzero extreme}\label{oneside}
+
+\subsection{Degenerate first derivatives}
+
+Assume $a\ne0$ and $b=0$ identically. Equations \eqref{firstk} force $w=z=0$. The determinant of the two gradient rows is now zero, so a separate differential argument is needed. The two mixed derivatives following from \eqref{ghpbr} are
+\begin{equation}
+ Pu=t'(1+T)v,\qquad Ev=r'(1-T)u .
+ \label{onecross}
+\end{equation}
+If $u$ vanished identically on a patch then $v$ would vanish on a smaller patch. The converse follows from the second equation. Indeed $t'(1+T)$ and $r'(1-T)$ have zero sets of empty interior by \eqref{kopt} for nonzero spin. In particular $1-T=0$ at the equator alone in a regular rotating chart. Simultaneous vanishing contradicts \eqref{ricfirst} since $Xa^2\ne0$. Thus we can shrink to $uv\ne0$. This argument allows individual zeros on sets of empty interior.
+
+\subsection{Eliminating the remaining derivatives}
+
+Define
+\begin{align}
+ L&=vA-uB-3Xa^2/2,\nonumber\\
+ F&=EL,\qquad G=PL,\nonumber\\
+ Q_1&=EF-2t'F,\qquad Q_2=PG-2r'G,\nonumber\\
+ Q_3&=PF-r'F-(t'-\bar t)G .
+ \label{oneqs}
+\end{align}
+Each expression vanishes. Although the initial equations leave a freedom in $A,B$, the needed $E,P$ derivatives of them can be generated by commuting on $a$. The incoming derivatives of $u,v$ follow by commuting on $f$. For example
+\begin{align}
+ EA&=pu-2ru-4art',\nonumber\\
+ PB&=ev-2tv-4ar't .
+\end{align}
+For the next differentiation one uses the incoming derivatives of $pu,eu,ev$. A uniform prescription for generating them and the derivatives of $A,B$ is
+\begin{equation}
+ j(i\psi-C)=i(j\psi)+[j,i]\psi-jC .
+\end{equation}
+Use $j=E,P$ and successively $(i,\psi,C)=(p,a,ra)$, $(e,a,ta)$, $(p,u,0)$, $(e,u,0)$ and $(e,v,0)$. The three fields have types $(2,0),(1,1),(1,-1)$, respectively. The missing $pv$ is fixed by the $p,e$ bracket on $f$. This closes every derivative needed in \eqref{oneqs} before any Cramer substitution.
+
+Set $K=rr'+tt'$ and abbreviate the coefficients by
+\begin{align}
+ L_+&=2K+X(1-T^2-T^3),\nonumber\\
+ L_-&=-2K+X(1+T^2-T^3),\nonumber\\
+ H_*&=2X(T^3-1).
+\end{align}
+The cancellations in \eqref{oneqs} give the following three explicit polynomials,
+\begin{align}
+ Q_1/u&=L_+u-4rt'v+t'H_*a,\nonumber\\
+ Q_2/v&=4tr'u+L_-v+r'H_*a,\label{onelin}\\
+ Q_3&=2tr'u^2-2rt'v^2\nonumber\\
+    &\quad+X(1+2T^3)\big[uv-a(r'u+t'v)\big].
+ \label{onethird}
+\end{align}
+They contain no derivatives of $u,v$. These formulas also give a short way to repeat the rest of the obstruction independently of the prolongation program.
+
+\subsection{An equatorial derivative test}
+
+Write $d=L_+L_-+16rr'tt'$ for the determinant in \eqref{onelin}. At $R=1$ it is
+\begin{equation}
+ d_0=-(2rr'+2tt'-X)^2+16rr'tt'.
+ \label{equatorD}
+\end{equation}
+On the Kerr equator the optical coefficients satisfy
+\begin{align}
+ rr'-tt'&=M/s^3-1/(2s^2),\nonumber\\
+ s^7 d_0&=-s^3+6Ms^2-9M^2s+4Ma_K^2.\label{radial}
+\end{align}
+The leading term is nonzero for every fixed choice of the parameters. It follows that $d$ is a nonzero rational background function, so restriction to $d\ne0$ loses no open branch.
+
+Let $U,V$ be the Cramer numerators for $u,v$, respectively. Replace $(u,v,a)$ in $Q_3$ simultaneously by $(U,V,ad)$ and call the result $J_*$. This is $d^2$ times the last equation evaluated at the Cramer solution. Both numerators are proportional to $a$ and vanish at $T=1$ since $H_*$ does. In particular $J_*/a^2$ depends only on the background. At fixed $r,t,t',r',X$ one obtains
+\begin{align}
+ J_*|_{R=1}&=0,\nonumber\\
+ \left.\pr_R J_*\right|_{R=1}
+ &=-72X^2a^2r't'(rr'-tt')d_0 .
+ \label{normalj}
+\end{align}
+To verify the second line directly, the numerators are
+\begin{align}
+ U&=-aH_*t'(L_-+4rr'),\nonumber\\
+ V&=-aH_*r'(L_+-4tt').
+\end{align}
+At $R=1$ only the terms linear in $U,V$ in the scaled equation contribute to its derivative. Use $\pr_R H_*=-6X$ there and $L_++L_-=0$. This recovers \eqref{normalj}, with the opposite derivative sign if $T$ is used as the variable.
+
+\begin{proposition}\label{oneprop}
+No regular lift on rotating Kerr has just one nonzero extreme on an open patch.
+\end{proposition}
+\begin{proof}
+After dividing by $a^2$, the specialization in the first line of \eqref{normalj} vanishes identically in all the remaining background entries. Their tangential partial derivatives therefore vanish there too. Along the actual Kerr family,
+\begin{equation}
+ \left.\pr_{\cos\theta}R\right|_{\cos\theta=0}=2\ii a_K/s.
+\end{equation}
+By \eqref{radial} the derivative of $J_*/a^2$ in this direction is generically nonzero at large equatorial radius for every $Ma_K\ne0$. In particular no special ratio of nonzero mass and spin can turn it into an identity.
+
+A hypothetical open solution would instead make that background expression vanish identically on an open coordinate set. To see the contradiction even on a different radial interval, clear the nonzero denominators and common sine factors in \eqref{kopt}. Equivalently one can use $\tan(\theta/2)$ to rationalize the angular dependence. A rational function zero on an open set has zero numerator polynomial. This would force the equatorial derivative to vanish as well. The argument evaluates only a background identity. It entails no continuation of the perturbation to the equator or to infinity.
+
+Exchanging the two null legs interchanges $r$ with $r'$ and $t$ with $t'$, preserving $R,X,d_0$. Thus the factor $r't'$ in \eqref{normalj} becomes $rt$, which is also generically nonzero at the equator. This excludes the branch with $b\ne0$ and $a=0$.
+\end{proof}
+
+\section{Both extremes and the uniform rank test}\label{twoside}
+
+\subsection{A frame from the middle gradient}
+
+Suppose now that $ab\ne0$. Each of $(u,v)$ and $(w,z)$ is nonzero by \eqref{ricfirst} and \eqref{primepair}. If the latter row were proportional to the former with nonzero proportionality, \eqref{curlfirst} would force the left side of \eqref{ricfirst} to vanish. Consequently
+\begin{equation}
+ D=uz-vw\ne0,\qquad h=\frac{3Xab}{2D}\ne0 .
+ \label{hdef}
+\end{equation}
+Solving the two pairs of equations gives the full first derivatives
+\begin{align}
+ pa&=ra-haw/b,& ea&=ta-haz/b,\nonumber\\
+ Ea&=u-t'a,& Pa&=v-r'a,\nonumber\\
+ pb&=w-rb,& eb&=z-tb,\nonumber\\
+ Eb&=t'b-hbu/a,& Pb&=r'b-hbv/a.
+ \label{allab}
+\end{align}
+For instance $u(zA-wB)-w(vA-uB)=DA$ gives $A=-haw/b$. No individual entry of the gradient matrix has been assumed nonzero.
+
+Define
+\begin{equation}
+ F_0=\mat{u}{v}{w}{z},\quad
+ s_0=\sqrt{ab},\quad B_0=F_0^{-\T}.
+\end{equation}
+All square roots are local and consistent, so $\sqrt{b/a}=b/s_0$ and $\sqrt{a/b}=a/s_0$. Apply $B_0$ to each of $(p,e)^\T$ and $(E,P)^\T$, then multiply the four resulting operators in order by $s_0,b,a,s_0$. Denote the result by $D_i$. In matrix notation $D_i=B_i{}^j\D_j$ with
+\begin{equation}
+ B=\operatorname{diag}(s_0,b,a,s_0)
+       \operatorname{diag}(B_0,B_0).
+ \label{adapted}
+\end{equation}
+These operators on invariants have weight zero. For example $D_0 f=s_0$, $D_1 f=D_2 f=0$, $D_3 f=s_0$. The adapted optical coordinates are
+\begin{align}
+ k&=s_0(rz-tw)/D,& l&=b(tu-rv)/D,\nonumber\\
+ m&=a(t'z-r'w)/D,& n&=s_0(r'u-t'v)/D.
+ \label{adaptopt}
+\end{align}
+The symbols $k,m$ here are independent of their type I meanings. Introduce three further weight-zero quantities
+\begin{align}
+ x&=\frac{T^2buv}{Ds_0},\qquad j=\frac{T^2awz}{Ds_0},\nonumber\\
+ y&=\frac{T^2(uz+vw)}{2D}.
+ \label{adaptxy}
+\end{align}
+The determinant relation gives
+\begin{equation}
+ C_0=4(y^2-xj)-T^4=0 .
+ \label{hyper}
+\end{equation}
+This identity follows by subtracting $4uv wz$ from $(uz+vw)^2$. It will remain an equation after the subsequent change of variables.
+
+\subsection{What can be normalized at a point}
+
+Common amplitude scaling and the first GHP weight set $a=b=1$ in the homogeneous algebra. Length scaling then sets $D=1$. The optical coefficients transform in this operation. Setting the amplitudes to unity at an unchanged numerical Kerr background would discard ratios. The distinction is that we are checking covariant algebraic identities with all background variables present, after replacing conjugate coefficients by \eqref{bars}.
+
+On this section $X=2h/3$ and $F_0$ ranges over the entire determinant-one matrix variety. The inverse change from $(k,l,m,n)$ to $(r,t,t',r')$ uses two copies of $F_0^\T$. A second weight scales $u,w$ together and $v,z$ inversely. On $u\ne0$ this gives the convenient representative
+\begin{equation}
+             F_0=\mat{1}{V}{W}{1+VW}.
+ \label{shortchart}
+\end{equation}
+One derivation uses this representative to produce candidate rational expressions. A second derivation keeps the entire matrix $F_0$ subject only to $uz-vw=1$. No derivative is taken with the scale factors artificially held constant.
+
+\subsection{The 28 rows}
+
+Write $f_j=(u,v,w,z)_j$ and retain all sixteen \emph{ordered} weighted derivatives $\D_i f_j$ as unknowns. Include four derivatives of $h$. For each of the four rows $\D f$, \eqref{mean}, $\D a$, $\D b$, take the six antisymmetric differences and subtract \eqref{ghpbr}, with types $(0,0),(0,0),(2,0),(-2,0)$ respectively. The remaining four rows come from
+\begin{equation}
+ \frac{\D_i h}{h}
+ =\frac{\D_i X}{X}+\frac{\D_i a}{a}
+  +\frac{\D_i b}{b}-\frac{\D_i D}{D}.
+ \label{detlaw}
+\end{equation}
+For an ordered derivative row $(U,V,W,Z)$ of $F_0$ in flattened order, $\D_iD=Uz+uZ-Vw-vW$. Thus the entire system is affine linear in twenty unknowns.
+
+For reproducibility we give the homogeneous matrix without the optical variables. Transform both indices of each two-index array by the inverse transpose in \eqref{adapted} on the normalized section. This is row and column arithmetic on the ordered derivatives, leaving connection and derivative-of-scale terms on the inhomogeneous side. Let $H_{ij}$ be the resulting unknown array and $q_i$ the transformed derivatives of $h$. Write $\pi=(2,3,0,1)$ as a list of images and $g=(1,0,0,1)$. For any matrix $L$ let $\operatorname{Alt}L$ be the six entries $L_{ij}-L_{ji}$ for $i<j$ in lexicographic order.
+
+The four blocks are the alternations of
+\begin{align}
+ H_{ij},\qquad &H_{i,\pi(j)},\nonumber\\
+ A_{ij}&=\begin{cases}
+ -hH_{i,\pi(j)}-g_{\pi(j)}q_i& j<2,\\
+ H_{i,\pi(j)}& j\ge2,
+ \end{cases}\nonumber\\
+ B_{ij}&=\begin{cases}
+ H_{i,\pi(j)}& j<2,\\
+ -hH_{i,\pi(j)}-g_{\pi(j)}q_i& j\ge2.
+ \end{cases}
+ \label{symbol}
+\end{align}
+The final four rows are $q_i+h(H_{i0}+H_{i3})$. To generate the inhomogeneous column, use \eqref{allab}, differentiating all products first. For example the derivative of $-haw/b$ at $a=b=1$ is
+\begin{equation}
+ -w\D_i h-h\D_i w-hw(\D_i a-\D_i b).
+\end{equation}
+The last term survives normalization. Subtract the weighted brackets with the original field values, then transform both indices as for the homogeneous matrix. Equations \eqref{optable}, \eqref{ghpbr} and \eqref{detlaw} specify the remaining terms.
+
+\subsection{A minor and its exceptional value}
+
+\begin{proposition}\label{minor}
+The coefficient matrix has a 20-row minor of determinant $h^3(1+h)^3$. A patch with $h=-1$ identically is impossible. On the regular restriction the equations require
+\begin{align}
+ P_0&=4h(j-x)+12(km-ln)\nonumber\\
+    &\hspace{12mm}-3(k-n)(h+1)=0,\label{pzero}\\
+ (D_i h)&=(0,h(3-h),h(3-h),0).
+ \label{hrate}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Number the rows from zero in the order just specified. Use row-major order for the sixteen entries of $H$, followed by the four $q_i$. Take
+\begin{align}
+ \mathcal I_K=\{&0,\ldots,8,10,12,13,14,15,16,\nonumber\\
+                &21,22,24,25,26\}.
+\end{align}
+The determinant of this block of \eqref{symbol} and the determinant rows is $h^3(h+1)^3$ by polynomial elimination. The block is independent of the chosen determinant-one section. Both the direct construction of \texttt{rank.py} and the derivative computation in the independent \texttt{kerr.py} give this polynomial.
+
+At $h=-1$ the rank is 18. If this condition holds throughout an open set, all four $q_i$ vanish, and deleting their columns leaves rank 14. Two left-null vectors give residuals of the form $(L-6)/3$ and $(L+6)/3$. On \eqref{shortchart} the common numerator part is
+\begin{equation}
+ L=-4VWT^2-6lm-6kn-2T^2 .
+\end{equation}
+The difference is four. The calculation with general determinant-one matrix gives the same constant gap without restricting $u$. This rules out a constant $-1$ patch. We can hence work on the open dense complement. The other zero of the minor is already impossible by \eqref{hdef}.
+
+Invert the specified block over the rational function field in $h$ and substitute into every row. In the direct solve the only nonzero residual up to repetition is
+\begin{equation}
+              -\frac{h}{3(h+1)}P_0 .
+ \label{rankres}
+\end{equation}
+After reduction by $P_0$ the last four solution entries are precisely \eqref{hrate}. This solves the inhomogeneous problem as well as the symbol. In particular $h=1$ requires no extra assumption. The selected block is invertible there, irrespective of any candidate formulas with extraneous pivots.
+\end{proof}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.86\columnwidth]{figures/closure.pdf}
+\caption{The two-sided Kerr argument. At a constant rank defect the left-null residuals disagree. On the regular branch the variable-field computation confines $h$ to a finite set. The differential equation selects the only admissible constant, for which a fresh basis is computed.}\label{figclosure}
+\end{figure}
+
+
+\subsection{Extension off a temporary chart}
+
+There is also a ring-theoretic check of the short-chart computation. The coordinate ring of $uz-vw=1$ over the coefficient field is a domain. A polynomial identity on the chart $u\ne0$ extends to the entire section. For an identity modulo $P_0$, order the optical variables first lexicographically with $k$ first. The leading monomial of $P_0$ in them is $km$ with coefficient 12. It is relatively prime to the leading monomial $uz$ of the determinant relation in the remaining variables.
+
+In this quotient the standard optical monomials form a free basis over the ring of the determinant-one section. Multiplication by $u$ is still injective. The same holds for $x=T^2uv$ since $T$ is a unit. Thus a temporary inverse of $u$ or $x$ in deriving the rational table cannot conceal an additional component after the stated reductions. Keeping the full determinant-one matrix provides a separate check of this argument.
+
+
+\section{Differential closure and the two unit ideals}\label{ideal}
+
+\subsection{From the Hessian to a rational frame}
+
+The rank calculation makes every ordered second derivative of $f$ a rational expression in the first-order data. To obtain an obstruction one still has to check whether these expressions can be derivatives on an open set. The adapted frame turns that question into a calculation with eight invariants. We first describe the larger table before reducing its size.
+
+Take the nine entries $k,l,m,n,h,x,y,j,T$ in this order. Differentiate their definitions using the solved Hessian, the background rules and \eqref{allab}. Project the derivatives by $B$ of \eqref{adapted}. In forming the commutator on a weight-zero scalar, differentiate $B$ itself. If $[D_i,D_j]=b_{ij}{}^tD_t$, the coefficients before conversion back to the adapted frame are
+\begin{align}
+ L_{ij}{}^c={}& B_i{}^a\D_a B_j{}^c-B_j{}^a\D_a B_i{}^c
+                  +B_i{}^a B_j{}^d c_{ad}{}^c,\nonumber\\
+ b_{ij}{}^t={}& L_{ij}{}^c(B^{-1})_c{}^t .
+ \label{dbr}
+\end{align}
+The derivatives of the entries use their weights. The weight terms on the scalar itself vanish. For example, differentiating the first row of $B$ requires both the logarithmic derivative of $s_0$ and that of $D^{-1}$. On the normalized section their combined contribution in direction $i$ is
+\begin{equation}
+ \tfrac12(\D_i a+\D_i b)-\D_i D .
+\end{equation}
+A calculation in a constant trial frame would miss these terms.
+
+The general determinant-one calculation reduces the optical relation and the determinant relation first. Every remaining monomial with equal numbers of factors from the columns $(u,w)$ and $(v,z)$ is expressible through the four pairings
+\begin{align}
+ T^2uv&=x,\qquad T^2wz=j,\nonumber\\
+ T^2uz&=y+T^2/2,\qquad T^2vw=y-T^2/2 .
+ \label{pairings}
+\end{align}
+The two possible pairings of $uv wz$ agree modulo $C_0$. This gives a direct polynomial check of all 36 derivative and 24 bracket coefficients against their short-chart counterparts. Their pullbacks agree. The derivatives of $C_0$ also vanish modulo the two relations $C_0$ and $P_0$.
+
+\subsection{A smaller choice of variables}
+
+Introduce
+\begin{align}
+ d&=\frac{12ln+4hx}{3(h+1)},\qquad
+ e_*=\frac{6lm+6kn-4hy}{3(h+1)} .
+ \label{de}
+\end{align}
+Solving \eqref{de} and \eqref{pzero} gives
+\begin{align}
+ 4hx&=3(h+1)d-12ln,\nonumber\\
+ 4hy&=6lm+6kn-3(h+1)e_*,\nonumber\\
+ 4hj&=3(h+1)(d+k-n)-12km .
+ \label{inverse}
+\end{align}
+Henceforth the eight variables are
+\begin{equation}
+       \xi=(k,l,m,n,h,d,e_*,T).
+\end{equation}
+Write $\mathcal S$ for substitution of \eqref{inverse}. In particular construct the four rows $\mathcal V_i$ by first differentiating the eight functions in the old table and only then applying $\mathcal S$. Their entries are the values of $D_i\xi$. The brackets are transformed by the same substitution.
+
+Several short entries provide checks on the ordering and signs. For example
+\begin{align}
+ D_0 k&=-2k^2-lm+kn-kd+le_*+\frac{2l}{h+1},
+ \nonumber\\
+ D_1 k&=-kl-ln+ld-ke_*+\frac{2kh}{h+1},\nonumber\\
+ [D_0,D_1]&=\tfrac12(h-1)D_0,\nonumber\\
+ [D_2,D_3]&=\tfrac12(1-h)D_3 .
+ \label{sampletab}
+\end{align}
+Here the bracket equalities act on invariants. The full derivative and bracket entries are specified by the product rules above and serialized in the exact transcript. In each printed fraction the entire polynomial preceding the slash is the numerator.
+
+\subsection{Which equations are retained}
+
+The derivative of the old relation $P_0$ must be taken before using \eqref{inverse}. Substitution first would turn $P_0$ into the zero polynomial and its four derivative tests would disappear. Retain the five rational functions
+\begin{equation}
+ \mathcal S(C_0),\qquad \mathcal S(D_i P_0),\quad 0\le i<4.
+ \label{retain}
+\end{equation}
+These use the old table to compute $D_i P_0$. The new table acts on rational functions of $\xi$ by $\mathcal V_i=\sum_s(D_i\xi_s)\pr_{\xi_s}$. Form the defects
+\begin{align}
+ F_{ijs}={}&\mathcal V_i(D_j\xi_s)-\mathcal V_j(D_i\xi_s)
+                       -b_{ij}{}^tD_t\xi_s .\label{fdef}
+\end{align}
+Six direction pairs and eight fields give 48 slots. Of these, 42 are nonzero rational functions. The five retained functions bring the count to 47.
+
+Finally a frame of vector fields satisfies the Jacobi identity before it is applied to any particular list of scalar functions. It is unsafe to assume that the eight listed invariants detect every frame component. For each increasing triple of directions and each output slot take
+\begin{equation}
+ J_{ijk}{}^r=
+ \sum_{\rm cyc}\left(\mathcal V_i b_{jk}{}^r+
+                   b_{jk}{}^t b_{it}{}^r\right).
+ \label{jacdef}
+\end{equation}
+Twelve nonzero functions remain from this step. Thus the rational list has 59 entries. Only $T,h,h+1$ can occur as nonconstant denominator factors after cancellation. That claim is checked by factoring the denominators. These factors are units on the working chart. Dropping numerators because of a special value of an optical coordinate would require an additional branch analysis. No such restriction is made.
+
+\begin{table}[htb]
+\caption{Generators for the two Kerr calculations. The same rational list precedes the choice of coefficient field. The last row uses a new inverse variable.}\label{gentable}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Added & Cumulative\\
+\midrule
+Determinant relation & 1 & 1\\
+Tangencies of $P_0$ & 4 & 5\\
+Scalar brackets & 42 & 47\\
+Frame Jacobi equations & 12 & 59\\
+Inverse of $T$ & 1 & 60\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two coefficient fields}
+
+Let $\mathcal N$ be the list of the 59 numerators in lowest terms, each up to a nonzero rational factor. Adjoin a variable $\iota_T$ and the equation $1-\iota_T T=0$. Define
+\begin{align}
+ \mathfrak a&=(\mathcal N,1-\iota_T T)
+       \quad\text{over }\Q(h),\nonumber\\
+ \mathfrak a_3&=(\mathcal N|_{h=3},1-\iota_T T)
+       \quad\text{over }\Q .
+ \label{ideals}
+\end{align}
+Use the variable order $(\iota_T,k,l,m,n,d,e_*,T)$ in both calculations. In the first ring $h$ is a coefficient parameter. In the second it is replaced by three in the input, before any basis operation. The inverse equation enforces $T\ne0$. All other denominator restrictions are already covered by the coefficient choice or the separate treatment of $h=0,-1$.
+
+\begin{proposition}[Rational elimination]\label{unit}
+Both ideals in \eqref{ideals} are unit ideals.
+\end{proposition}
+\begin{proof}
+Both inputs implement the construction from \eqref{retain} through \eqref{jacdef}, including the inverse equation. With degree reverse lexicographic order, Singular 4.4.1 using \texttt{slimgb} and reduced output gives in both rings a basis of size one, dimension $-1$ and sole entry $1$.
+
+A second construction begins with the entire determinant-one matrix, inverts the 20-row block directly and differentiates the scale factors. It reproduces the table without relying on the candidate Hessian. It compares all 59 numerators by cross-multiplication of the leading coefficients and verifies the inverse equation. For its own basis computations it takes monic numerators in reverse order, placing the inverse equation first. The outputs in the two coefficient fields are again $[1]$. These are exact computations over rational fields. Both use the same basis engine.
+\end{proof}
+
+\subsection{Why two bases suffice}
+
+The first unit calculation is over a function field. In a representation of $1$ by the generators the coefficients may have denominators in $h$. Clearing them gives some nonzero univariate polynomial $p(h)$ in the polynomial ideal before passage to that field. No assertion about which values are roots of $p$ follows solely from the printed basis $[1]$. In particular evaluating that output at an arbitrary numerical $h$ would be an invalid specialization argument.
+
+On a hypothetical connected regular solution patch $p(h)=0$ holds everywhere, since all the original generator equations hold there. The image of the continuous function $h$ lies in the finite set of roots of $p$. Hence it is constant. By \eqref{hrate} this gives
+\begin{equation}
+                   h(3-h)=0 .
+\end{equation}
+Since $h\ne0$, only $h=3$ remains. The second unit calculation, made over $\Q$ at that value, excludes the entire fiber. Figure~\ref{figclosure} also shows where the separate $h=-1$ argument enters. There is no need to extract the unknown polynomial $p$ or enumerate its roots.
+
+\begin{proof}[Proof of Theorem~\ref{thc}]
+Choose an open region on which one extreme stays nonzero. By Proposition~\ref{oneprop} the other cannot vanish throughout that patch. If both are nonzero on a smaller patch then \eqref{hdef} holds there. Proposition~\ref{minor} rules out the constant rank defect and permits the regular restriction. Proposition~\ref{unit} and the finite-image argument give a contradiction there too. Thus neither extreme can be nonzero anywhere in a regular lift.
+\end{proof}
+
+The calculation varies the optical background as algebraic data subject to the displayed necessary equations. A solution on any particular rotating Kerr geometry would map into that system. In the one-sided argument the equatorial derivative is a nonidentity for every fixed nonzero mass and spin. These facts give the stated uniformity without a parameter scan. The result does not constrain the zeroth-order stationary copy, for which the nonzero-extreme hypothesis fails.
+
+
+\section{Reproducing the calculations}\label{verify}
+
+\subsection{Inputs and distinct levels of verification}
+
+The accompanying archive separates the two symbolic derivations, the two polynomial inputs, a file of field identities, the numerical controls and the resulting transcripts. The calculations use exact rational arithmetic except where a complex ball precision is explicitly specified. A distinction throughout is between a derivation of the geometric equations, an exact calculation in the resulting algebra and a numerical test at selected data.
+
+The source record comprised 54 files. All 54 SHA-256 checks passed, as did 31 of 31 and 40 of 40 for the two inherited collections on algebraically special vacua and earlier obstructions. Their role is provenance. In particular the background transcription, the initial Hessian construction and the method using the mean Maxwell correction draw on earlier calculations. The proof here specifies its own equations and tests the solution in all rows. It requires no classification theorem from those collections. The public archive has its own manifest since it includes additional derivations, portable launchers and numerical input checks.
+
+\begin{table}[tb]
+\centering
+\caption{A guide to the reproducibility record. The two symbolic paths construct their own equations. The last two rows give the scope of the formal and numerical checks.}\label{scopechecks}
+\small
+\begin{tabular}{@{}p{.34\columnwidth}p{.58\columnwidth}@{}}
+\toprule
+Calculation & Quantity verified\\
+\midrule
+Type I curvature & 22 reduced or 28 expanded rows\\
+Type I rational jets & 52 rows and 208 derivatives at each point\\
+Leroy geometry & 36 curvature slots and 16 Ricci entries\\
+Kerr background & 36 commutator identities\\
+Kerr frame & 36 derivatives and 24 bracket coefficients\\
+Kerr ideals & Two bases equal to $[1]$ in each derivation\\
+Lean & 49 field-algebra declarations\\
+Complex balls & Six precision and host pairs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact computations and comparisons}
+
+For the exact replay we used Python 3.12.3 with SymPy 1.14.0, python-flint 0.9.0 and Singular 4.4.1. The files \texttt{general.py} and \texttt{frame.py} construct the type I first and second slots and the first curvature system. The subsequent reduction stores rational functions as numerator and denominator polynomials. Fresh intermediate files are generated within the run. The two point evaluations use exact rationals from the outset. The second path uses polarization of the polynomials, raw derivatives of $\alpha$ and its six curls. It reconstructs the higher brackets before comparing the first serialized linear solve.
+
+In the Leroy calculation the coordinate and frame methods check different intermediate objects. The first uses derivatives of a metric and its inverse. The second uses the structure constants of a moving basis. The neutral pullback supplies a short verification independent of either curvature implementation. For Kerr the first symbolic program uses a trial Hessian, followed by substitution into the full system. The independent program solves the full system directly, including the mean curls. It recovers the determinant and checks each of the 1200 entries in the three numerical matrices.
+
+The exact launcher supplies a closed standard input to the symbolic job. This prevents a process reading commands from consuming the later comparison instructions. It requires the two specified ranks, both zero counts for the differentiated residuals and the two exact failure counts. It regenerates both numerical tables and compares them byte for byte. It likewise regenerates and compares both files for Singular, including the constant specialization. A successful basis computation on its own would not establish this last correspondence to the distributed polynomials.
+
+The computational part of Proposition~\ref{unit} rests on the rational basis algorithm implemented by Singular. Agreement of the two derivations checks the input reduction and agreement under reordering. No independently checked list of B\'ezout multipliers is claimed, and a change of generator order does not constitute a separate basis engine. The continuity step from the function-field computation is a mathematical argument given in Sec.~\ref{ideal}.
+
+\subsection{Field identities in Lean}
+
+The accompanying file of declarations was checked with Lean 4.37.1. It contains 26 exterior and type I identities, ten Leroy identities and thirteen Kerr identities. All 49 declarations compiled without proof holes. The reported dependencies in every case were exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The runner checks distinct names and the count of axiom reports as well as rejecting a source admission or a dependency on a proof hole.
+
+The extent of the formal verification is visible in the statements themselves. For example, the determinant test uses the field implication
+\begin{equation}
+ h\ne0,\quad h+1\ne0\quad\Longrightarrow\quad
+ h^3(h+1)^3\ne0 .
+\end{equation}
+The determinant evaluation of the selected matrix is a separate symbolic calculation. Similarly the inconsistency of simultaneous equations $L-6=0$ and $L+6=0$ is a field fact. The construction of the two left-null residuals relies on the rank calculation. No geometric frame reduction, prolonged array solve or Gr\"obner basis computation is ascribed to the Lean kernel.
+
+Two live batches test sensitivity to false conclusions. The first adds one to the right sides of 18 suitable identities. The second subtracts seven from all 32 eligible single-line ring statements. The names overlap. There are 50 changed statements on 32 distinct lines. Each change produced an unsolved-goals diagnostic on the altered line, which is stronger evidence of the intended failure than a nonzero process status alone. A separate polynomial check reads the hypotheses and conclusions, encodes a nonvanishing condition $f\ne0$ by an inverse equation $yf-1=0$ and appends the negation of the claim. It obtains a unit ideal in all 49 cases, including the needed nonzero divisor in the collinearity implication.
+
+\subsection{Complex ball checks}
+
+The numerical calculation uses FLINT/Arb complex rectangles. It is repeated at 256 and 512 bits on three machines. One uses FLINT 3.6.0 and two use FLINT 3.0.1. Each execution uses two standard C++ threads, one per precision. A zero test requires finite output containing zero. A nonzero test requires finite output excluding zero with at least the working precision minus 65 bits of relative accuracy.
+
+For the first rational jet the table supplies the $25\times25$ matrix in \eqref{implicit} and five right-hand sides. The first column recovers the linear solution, and the next four recover the differentiated values. Evaluate its determinant and the first failure in \eqref{defect}. Three further matrices of size $20\times20$ test Proposition~\ref{minor} at
+\begin{equation}
+                 h=3,\qquad 7/11,\qquad -4/3 .
+\end{equation}
+Each of these five targets is compared with its exact value by zero inclusion of the difference and by exclusion of zero for the target. An alternative calculation forms an inverse and compares all 125 entries of the solution against exact rationals. It encloses every entry at both precisions. The first bracket has 234 and 490 relative accuracy bits, respectively, in that calculation.
+
+A further family of controls uses the Gaussian rational arguments
+\begin{equation}
+ x_n=\frac{n+\ii}{3n-\ii},\quad q_n=\frac{n+7\ii}{n+9},
+ \quad 1\le n\le128 .
+\end{equation}
+Here $n$ is an integer sample index. These are algebraic test arguments, independent of any physical reality restrictions. The controls include the Leroy root and multiplicity formulas, the type I scale and rate identities, a determinant relation, the elementary discriminant identity and the equatorial determinant expansion. Each sample contributes seven inclusions and three exclusions. The exact Gaussian rational evaluation gives the same decisions.
+
+\begin{table}[tb]
+\centering
+\caption{Observed complex ball counts at each precision. Each entry gives zero inclusions followed by nonzero exclusions. The second and third runs used different machines with the same library version.}\label{ballcounts}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Run & FLINT & 256 bits & 512 bits\\
+\midrule
+I & 3.6.0 & $901/389$ & $901/389$\\
+II & 3.0.1 & $901/389$ & $901/389$\\
+III & 3.0.1 & $901/389$ & $901/389$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus the two counts in every column of Table~\ref{ballcounts} are $5+7\cdot128=901$ and $5+3\cdot128=389$. A zero inclusion can still be consistent with a small nonzero value. Excluding zero is a certified statement about the particular evaluated expression. Neither control replaces the symbolic identity or the differential elimination.
+
+The determinant and one projection of a linear solve are insensitive to some changes of the matrix and right-hand sides. For this reason the launcher verifies the table and source digests before compilation. The executable additionally compares both complete input files with embedded reference bytes, including their lengths, and computes with those verified data. Changed entries and trailing tokens in either file are rejected. These integrity checks complement the separate exact comparison of the entire solution.
+
+\section{Consequences and remaining questions}\label{end}
+
+\subsection{Testing a new type I metric}
+
+The simplest use of Theorem~\ref{tha} requires only the scalar invariants. Given a proposed vacuum metric one first verifies its type on the region of interest. If both invariants are functions of one local parameter there, their wedge is zero and all three pairings are excluded together. This conclusion also holds if the metric has no symmetry that would be easy to exhibit. A cohomogeneity-one action is a sufficient way to produce dependence, but is unnecessary for the argument.
+
+If the wedge is nonzero, a candidate pairing still has to pass \eqref{closed}, \eqref{scale} and the two rate equations. For example the second rate can be interpreted without integrating a choice of primitive for $\eta$. On the regular set the first rate gives $\eta=\dd k/\dot k$. Hence $\dot k\,\dd q-\dot q\,\dd k=0$ is a differential relation among measured shape data. Determining the required $q$ still uses the scalar derivative from \eqref{solu}. Dropping that derivative would amount to treating the normalization of a Maxwell field as an arbitrary function.
+
+One can also understand the remaining difficulty by counting which information has actually been used. At the two rational points the first six bracketed coordinates and the primed curvature leave a rank deficit of four in the 25 linear unknowns. Differentiating the quadric supplies four independent equations there. This is precisely why further commutators become testable as rational functions. Their nonidentity is a genuine obstruction even after allowing complex primed curvature. It leaves the zero locus of those rational functions to be studied, together with the charts where the linear solve changes rank.
+
+\subsection{Different obstructions near a repeated root}
+
+The rotating theorem uses the background middle square in an essential way. On the two-sided branch the first-order difference of the factors creates a nonsingular gradient matrix. Its determinant supplies the scalar $h$, whose evolution distinguishes constant from varying fibers. In the one-sided case the same matrix must be singular. There a single normal derivative of a background remainder is sufficient. Neither argument treats the opposite-null background split. In particular an obstruction to deforming a chosen square is compatible with the exact undeformed type D copy.
+
+The Leroy check gives a separate caution about specializing a family. Root multiplicities computed after division by $\gamma$ in \eqref{lweyl} remain meaningful for the charged members. At zero charge the division is undefined, and the coordinate transformation shows that the curvature has disappeared. There is no surviving algebraically special nonflat member in the ordinary neutral limit.
+
+A real type I counterexample would require more than a zero of the reduced polynomials. One must recover a coframe with the specified brackets, satisfy the conjugacy relation between the two curvatures, and reconstruct both Maxwell amplitudes on that same metric. Conversely, an exclusion would have to rule out the remaining invariant sets and the strata of lower rank. This is the gap between the type I obstruction proved here and an unconditional D-or-N equivalence for all nonflat vacua. The latter remains open.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\linespread{1.0}\selectfont
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

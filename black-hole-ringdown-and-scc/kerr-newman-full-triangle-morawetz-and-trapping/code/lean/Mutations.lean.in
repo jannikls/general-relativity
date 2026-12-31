@@ -1,0 +1,154 @@
+import Angular
+import Trapping
+import Bulk
+open Angular Trapping Bulk
+set_option maxHeartbeats 2600000
+namespace Trapping
+theorem reject01 (h : ℝ) (h0 : 0 ≤ h) (hu : h ≤ 2/5) :
+    17/25 ≤ 1-(2+h)^2/16 := by nlinarith
+
+theorem reject02 (h : ℝ) (h0 : 0 ≤ h) (hu : h ≤ 2/5) :
+    6/9 ≤ 1-(4-h)^2/36 := by nlinarith
+
+theorem reject03 (Q d : ℝ) (hq : 0 < Q) (h1 : Q < 1) (hd : 0 < d)
+    (he : Q*d^2+3*d=4*Q) :
+    2*Q/(1-Q^2)*d-2*Q^2/(1-Q^2) = 7*d^2/(16-d^2) := by
+  have hu := delta_lt_one Q d hq h1 hd he
+  have hs : 1-Q^2 ≠ 0 := by nlinarith
+  have hp : 4-d^2 ≠ 0 := by nlinarith
+  have ht : 16-d^2 ≠ 0 := by nlinarith
+  field_simp
+  rw [charge_param Q d hd hu he]
+  field_simp
+  ring
+
+theorem reject04 (C d b l h : ℝ) (hd : d^2+2*C*d=4)
+    (hb : 2*C*b=3*(l+1)) (hh : b*d-(l-1)=h) :
+    5*b-d*(2+h+4*l)=0 := by
+  linear_combination -b*hd + d*hb + d*hh
+
+theorem reject05 (h s z b Y R A B : ℝ) :
+    density h s z b Y R A B =
+    (Y-z*(2+h)*s*A/4)^2+(R-z*(4-h)*s*B/6)^2+
+    (1-(2+h)^2/16)*(z*s*A)^2+(1-(4-h)^2/36)*(z*s*B)^2+
+    2*(z*b)^2*(A^2+B^2) := by unfold density; ring
+
+theorem reject06 (Q : ℝ) (hn : 1-Q^2 ≠ 0) :
+    (1+2*Q^2/(1-Q^2))^2 = 2+(2*Q/(1-Q^2))^2 := by
+  field_simp
+  ring
+
+theorem reject07 (Q : ℝ) (hq : Q ≠ 0) (hn : 1-Q^2 ≠ 0) :
+    2*(3/(2*Q))*(2*Q/(1-Q^2)) = 4*((1+2*Q^2/(1-Q^2))+1) := by
+  field_simp
+  ring
+
+theorem reject08 (M k A x : ℝ) (hm : M ≠ 0) (hx : x ≠ 0) :
+    phi M k A x = (x+2*M)*(k*x^2/M^2+2*(M^2+A+k)*x/M+5*M^2)/x := by
+  unfold phi
+  field_simp
+  ring
+
+theorem reject09 (M k A u : ℝ) (hm : M ≠ 0) (hu : u ≠ 0) :
+    -(M*u/2)*slope M k A (3*M^2/u) = poly M k (M^2+A+2*k) u := by
+  unfold slope poly
+  field_simp
+  ring
+
+theorem reject10 (M k A u : ℝ) :
+    3*(M+u)*(u^2-k)-u*((M+u)^2+A) = poly M k (M^2+A+2*k) u := by
+  unfold poly; ring
+
+theorem reject11 (M k A x y : ℝ) (hm : M ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0) :
+    phi M k A x-phi M k A y-(x-y)*slope M k A y =
+      (x-y)^2*(k/M^2+9*M^3/(x*y^2)) := by
+  unfold slope phi
+  field_simp
+  ring
+
+theorem reject12 (M k A x y : ℝ) (hm : M ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0) :
+    slope M k A x-slope M k A y =
+    (x-y)*(2*k/M^2+4*M^3*(x+y)/(x^2*y^2)) := by
+  unfold slope
+  field_simp
+  ring
+
+theorem reject13 (M s A : ℝ) :
+    poly M (s^2) (M^2+A+2*s^2) s = s*((M+s)^2+A) := by
+  unfold poly; ring
+
+theorem reject14 (D w a m : ℝ) (hD : 0 < D) (hw : w ≠ 0) :
+    0 < D-a*m/w ↔ 0 < w*(w+m*(a/D)) := by
+  have h : w^2*(D-a*m/w)=D*(w*(w-m*(a/D))) := by field_simp
+  rw [← mul_pos_iff_of_pos_left (sq_pos_of_ne_zero hw), h, mul_pos_iff_of_pos_left hD]
+
+theorem reject15 (D w a m K : ℝ) (hD : 2*a^2 ≤ D) (hs : w*(w*D-m*a) ≤ 0)
+    (hc : (m-a*w)^2 ≤ K) : m^2/3 ≤ K := by
+  nlinarith [mul_le_mul_of_nonneg_right hD (sq_nonneg w),sq_nonneg (m-2*a*w)]
+
+theorem reject16 (R w m K : ℝ) (hr : R ≤ 0) (hc : m^2/4 ≤ K) :
+    w^2*R-K ≤ -(m^2/3) := by
+  linarith [mul_nonpos_of_nonneg_of_nonpos (sq_nonneg w) hr]
+
+theorem reject17 (M : ℝ) : poly M (M^2) (3*M^2) (3*M)=0 := by unfold poly; ring
+
+theorem reject18 (C d l b : ℝ) (hd : d^2+2*C*d=4) :
+    l^2-C^2-b*l=(l-d/2)^2-(C+d/2)^2+3+(l-d/2)*(d-b)-d*b/2 := by
+  linear_combination hd/2
+
+theorem reject19 (k D u v : ℝ) :
+    (1+D+D*k*(1+u))*u^2-(1+D+D*k*(1+v))*v^2 =
+    (u-v)*((1+D+D*k)*(u+v)+D*k*(u^2-u*v+v^2)) := by ring
+
+theorem reject20 (x c k D : ℝ) (hc : (1+D+k*(1+c))*c^2=4) (hn : c ≠ 0) :
+    2*k*x^3+2*(1+D+k)*x^2-8=(x-c)*(2*k*x^2+9*(x+c)/c^2) := by
+  have e : 1+D+k*(1+c)=4/c^2 := (eq_div_iff (by positivity)).2 hc
+  have he : D=4/c^2-1-k*(1+c) := by linarith
+  rw [he]; field_simp; ring
+
+theorem reject21 (Z : ℝ) (hz : -1 < Z) : 2/5 < 1+4*Z/5 := by linarith
+
+theorem reject22 (a p u g : ℝ) :
+    2*(a*(1+u)+p*g)-p*(1+u)*g=2*a*(1+u)+p*g*(1+u) := by ring
+
+theorem reject23 (A : ℝ) (ha : A ≤ 1/2) : (7/5)*(1+A) ≤ 20/10 := by linarith
+
+theorem reject24 (w L R : ℝ) (hl : 0 ≤ L) :
+    2*w^2*((3/5)*L+(7/5)*R) ≤ (7/5)*w^2*(L+R) := by
+  linarith [mul_nonneg (sq_nonneg w) hl]
+
+theorem reject25 (w a b L R : ℝ) (ha : a ≤ 9/10) (hb : b ≤ 21/10)
+    (hl : 0 ≤ L) (hr : 0 ≤ R) :
+    2*w^2*(a*L+b*R) ≤ (14/5)*w^2*(L+R) := by
+  have h : 0 ≤ 21/5*(L+R)-2*(a*L+b*R) := by
+    linarith [mul_le_mul_of_nonneg_right ha hl,mul_le_mul_of_nonneg_right hb hr]
+  linarith [mul_nonneg (sq_nonneg w) h]
+
+theorem reject26 (f w u v : ℝ) :
+    f*((-w*v)^2+(w*u)^2)+f*w^2*(u^2+v^2)=f*w^2*(u^2+v^2) := by ring
+
+theorem reject27 (u v p r V W S T : ℝ) :
+    p*r+u*((V-W)*v+T)-r*p-v*((V-W)*u+S)=u*T+v*S := by ring
+
+theorem reject28 (f R G A D w : ℝ) (ha : A ≠ 0) (hd : D ≠ 0) :
+    (-f*G*R*D/(2*A))*(4*A/D*w^2) = -f*G*R*w^2 := by field_simp
+
+theorem reject29 (Z l g A q : ℝ) (hz : Z ≠ 0) (ha : A ≠ 0) :
+    q*(Z*l*g)^2/(4*(Z^2*A))=2*q*l^2*g^2/(4*A) := by field_simp
+
+theorem reject30 (Z l g H q : ℝ) (hz : Z ≠ 0) (hl : l ≠ 0) (hh : H ≠ 0) :
+    q*(Z*l*g)^2/(4*((Z*l)^2*H))=2*q*g^2/(4*H) := by field_simp
+
+theorem reject31 (c d : ℝ) (hc : c ≠ 0) (hs : c+d ≠ 0) :
+    1/(c+d) = 1/c-d/c^2-d^2/(c^2*(c+d)) := by field_simp; ring
+
+theorem reject32 (a b : ℝ) (ha : a ≠ 0) (hs : a+b ≠ 0) :
+    b=a+(b^2-a^2)/(2*a)+(b^2-a^2)^2/(2*a*(a+b)^2) := by field_simp; ring
+
+theorem reject33 (Z k : ℝ) (hz : -1 < Z) (hk : 0 ≤ k) (hu : k ≤ 1) :
+    0 < 1+2*k*Z := by
+  rcases hk.eq_or_lt with h|h
+  · rw [← h]; norm_num
+  nlinarith
+
+end Trapping

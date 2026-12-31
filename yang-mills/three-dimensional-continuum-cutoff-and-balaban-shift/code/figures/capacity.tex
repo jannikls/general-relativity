@@ -1,0 +1,35 @@
+\input{start}
+\node[panel] at (0,4.87) {(a)\quad Straight products at $q=2$};
+\begin{scope}[shift={(1.6,1)},x=1.42cm,y=1.42cm]
+\foreach \u in {0,1,2}{
+ \draw[slate!55] (-.45,\u)--(2.45,\u);
+ \draw[slate!55] (\u,-.28)--(\u,2.28);}
+\fill[navy!5] (0,0) rectangle (2,2);
+\draw[slate!50] (0,1)--(2,1) (1,0)--(1,2);
+\draw[navy, line width=1.2pt] (0,0) rectangle (2,2);
+\draw[wine,line width=1.2pt,->] (0,0)--(.93,0);
+\draw[wine,line width=1.2pt,->] (1,0)--(1.93,0);
+\foreach \u in {0,2}\foreach \v in {0,2}{\fill (\u,\v) circle (2.1pt);}
+\foreach \u/\v in {1/0,0/1,1/1,2/1,1/2}{\fill[slate] (\u,\v) circle (1.35pt);}
+\node[wine] at (1,-.43) {$U_1(x)\,U_1(x+e_1)$};
+\end{scope}
+\node[panel] at (6.5,4.87) {(b)\quad Required value of $\beta/(qb)$};
+\foreach \j in {1,2,3,4}{
+ \pgfmathsetmacro{\y}{1+.88*(\j-1)}
+ \draw[guide] (7.55,\y)--(14.8,\y);
+ \node[anchor=east,slate] at (7.48,\y) {$\j$};}
+\draw[slate,dashed] (7.55,1)--(14.8,1);
+\draw[slate] (7.55,4)--(7.55,.8)--(14.8,.8);
+\foreach \i/\q/\a/\b/\c/\d in {0/2/1.5596195/1.5598478/1.3956254/1.3970009,1/4/2.1769632/2.1787898/1.7970035/1.8066361,2/8/2.8030520/2.8176648/2.1651472/2.2404201,3/16/3.3773002/3.4942028/2.4005797/3.0005779}{
+ \pgfmathsetmacro{\x}{8.5+1.77*\i}
+ \node at (\x,.47) {$\q$};
+ \draw[navy,line width=1.2pt] (\x-.13,{1+.88*(\a-1)})--(\x-.13,{1+.88*(\b-1)});
+ \draw[wine,line width=1.2pt] (\x+.13,{1+.88*(\c-1)})--(\x+.13,{1+.88*(\d-1)});
+ \foreach \z in {\a,\b}{\fill[navy] (\x-.13,{1+.88*(\z-1)}) circle (1.8pt);}
+ \foreach \z in {\c,\d}{\fill[wine] (\x+.13,{1+.88*(\z-1)}) ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);}}
+\node at (14.87,.47) {$q$};
+\fill[navy] (8.35,4.16) circle (1.8pt);
+\node[anchor=west] at (8.48,4.16) {$\chi_q/(q\chi_1)$};
+\fill[wine] (11.4,4.16) ++(-1.6pt,-1.6pt) rectangle ++(3.2pt,3.2pt);
+\node[anchor=west,wine] at (11.53,4.16) {$\chi_{2q}/(q\chi_2)$};
+\input{end}

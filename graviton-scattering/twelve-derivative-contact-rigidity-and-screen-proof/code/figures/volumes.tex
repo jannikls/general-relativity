@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\begin{document}
+\pagestyle{empty}
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth,navy,font=\small,line width=.9pt]
+
+\path[use as bounding box] (0,0) rectangle (245,233);
+\begin{scope}[shift={(134,206)},x=.79pt,y=-12pt]
+\foreach \x/\t in {-100/-100,0/0,100/100}{\draw[slate!35,thin] (\x,-.55)--(\x,14.55);
+\node[above,slate] at (\x,-.6) {$\t$};}
+\foreach \ii/\name/\v in {0/0123/8.880,1/0124/1.248,2/0125/-10.128,3/0134/116.448,4/0135/-107.568,5/0145/117.696,6/0234/-0.480,7/0235/-8.400,8/0245/-1.728,9/0345/-115.968,10/1234/7.040,11/1235/1.840,12/1245/8.288,13/1345/109.408,14/2345/6.560}{
+\node[anchor=east,slate,font=\footnotesize] at (-126,\ii) {$\name$};
+\ifdim\v pt<0pt\def\ink{rust}\else\def\ink{navy}\fi
+\draw[\ink,line width=1.1pt] (0,\ii)--(\v,\ii);
+\fill[\ink] (\v,\ii) circle (1.8pt);}
+\draw[slate!60,thin] (-155,5.5)--(125,5.5);
+\draw[slate!60,thin] (-155,13.5)--(125,13.5);
+\end{scope}
+\node[slate] at (135,11) {Signed volume in thousands};
+\end{tikzpicture}}
+\pdfpagewidth=\wd0 \pdfpageheight=\dimexpr\ht0+\dp0\relax
+\hoffset=-1in \voffset=-1in \shipout\box0
+\end{document}

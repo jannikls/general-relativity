@@ -1,0 +1,2695 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={The cube-root information ceiling for four-dimensional soft hair}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\setlength{\columnsep}{18pt}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF27FC> >> BDC}\longmapsto\pdfliteral direct {EMC}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Sch}{S_{\mathrm{Sch}}}
+\newcommand{\clockratio}{T_{\mathrm{obs}}/T_{\mathrm{evap}}}
+\newcommand{\Ce}{C_{1/3}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\pr}[1]{\ket{#1}\!\langle #1\rvert}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_+}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\newcommand{\sect}[1]{Sec.~\ref{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Upl}{U_{\mathrm{pl}}}
+\newcommand{\Ufin}{U_{\mathrm{fin}}}
+\newcommand{\Hsoft}{H_{\mathrm{soft}}}
+\newcommand{\Hlow}{H_{\mathrm{low}}}
+\newcommand{\Hhigh}{H_{\mathrm{high}}}
+\begin{document}
+\title{The cube-root information ceiling for four-dimensional soft hair\texorpdfstring{\\}{ }
+from biased records and a finite Schwarzschild purification threshold}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+How much entropy can an outgoing soft field carry if its coherent
+displacement is fixed by a positive angular energy flux?
+We study the leading electric channel in four spacetime dimensions
+with a common finite frequency band. In nats, the optimized entropy
+grows as $\Ce(\Sch L)^{1/3}$, where $\Sch$ is the Schwarzschild entropy
+at the specified mass and $L$ is the logarithmic bandwidth.
+We obtain the computer-assisted enclosure $1.53795<\Ce<3.479151$.
+The upper bound uses a randomly shifted grid and seven mass ranges.
+A single pair separation controls both the bias of a Fourier estimator
+and a subtraction in its sampling variance. A count-dependent Gaussian
+reference charges the full positional dispersion in two dimensions.
+An independent evaluation of the upper sum gives approximately
+$3.479124448944397$. A multiscale coherent ensemble gives the lower
+witness with value approximately $1.53795419343387856$.
+A quantitative stereographic comparison transfers the planar
+inequality to the sphere. For Schwarzschild entropy $S\ge10^{26}$,
+if this soft system alone must supply $S$ nats and
+$L\le\log(\clockratio)$, the required ratio obeys
+$\clockratio\ge\exp(0.02348428 S^2)$.
+The bound constrains the observation required by these hypotheses.
+It supplies neither an evaporation law nor a decoding protocol.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The question and the bounds}\label{intro}
+
+A continuum of directions can label outgoing gravitational radiation.
+The number of possible labels says little about the entropy they
+can carry. Take two jets of equal energy and vary
+their angular separation continuously towards zero. Their labels
+remain distinct until coincidence. In a finite band the associated
+coherent vectors approach one another in norm. An ensemble supported
+on these two words then has vanishing entropy, even with equal prior
+weights. To use the sky as a register one has to account for the
+overlaps of \emph{all} the field states.
+
+We make that question quantitative in a specific channel. Each word
+is a nonnegative distribution of hard energy on the celestial sphere.
+The conditional outgoing soft field is a coherent state with one
+radial profile, and the leading angular constraint fixes its real
+amplitudes. The hard label is traced out. The only optimization is
+over the law of the words, subject to the stated energy constraint.
+Thus the von Neumann entropy of the average field is also the Holevo
+information of this ensemble. Throughout, logarithms are natural.
+Capacity in this paper refers to this entropy supremum.
+
+Two features of the question are in tension. A positive measure can
+put its entire mass in one small angular cell. A bound that assigns
+this maximum independently to each multipole needlessly pays for
+many such concentrations. At the other extreme, a sufficiently
+detailed classical description of the flux may cost more than the
+entropy to be bounded. We use a deliberately imprecise description
+and charge the residual uncertainty in the field. The balance between
+those costs is the main issue in the upper bound.
+
+\subsection{Main statements}
+
+Use $\hbar=c_{\rm light}=1$ and write $G_{\!N}$ for Newton's constant.
+Put $\Sch=4\pi G_{\!N}M^2$ and $N=(\Sch L)^{1/3}$.
+For real spherical harmonics orthonormal in solid angle, let
+\begin{align}
+ W_\ell&=(\ell-1)\ell(\ell+1)(\ell+2),\\
+ \alpha_{\ell m}(p)&=\frac{2N^{3/2}}{\sqrt{\pi W_\ell}}\,
+ p(Y_{\ell m}),\qquad \ell\ge2 .\label{amplitude}
+\end{align}
+Here $p(Y)=\int Y\dd p$ and $p$ is a positive measure.
+Let $H_{=}(N)$ denote the supremum for probabilities with zero
+dipole, and $H_{\le}(N)$ the supremum when $p$ has mass at most
+one and there is no dipole restriction. We use a common vacuum
+reference. A fixed incoming displacement can be removed by one
+unitary on the output.
+
+\begin{mainthm}[Entropy per angular area]\label{main}
+For the channel \eqref{amplitude},
+\begin{align}
+ \lim_{N\to\infty}\frac{H_{=}(N)}{N}
+ &=\lim_{N\to\infty}\frac{H_{\le}(N)}{N}=\Ce,\\
+ 1.53795&<\Ce<3.479151 .\label{bracket}
+\end{align}
+If $F(B)$ is the unit clamped-square entropy at mean mass
+budget $B$ of \sect{planar}, then
+\begin{equation}
+ \Ce=16^{1/3}\sup_{B>0}\frac{F(B)}{B^{2/3}} .
+ \label{defC}
+\end{equation}
+In particular the planar upper estimate holds at every budget.
+\end{mainthm}
+
+The two strict inequalities have different witnesses. A law on
+nested lattices supplies the lower estimate. A feasible auxiliary
+record supplies the upper estimate. The ratio of the endpoints is
+less than $2.26221$. The exact value of the constant and the
+globally optimal record weights remain open.
+
+\begin{mainthm}[Finite comparison and observation]\label{clock}
+Let $N_*=25\cdot10^{24}$ and $\Ufin=3.492$.
+For $N\ge N_*$ one has
+\begin{equation}
+ H_{\le}(N)<3.49064\,N<\Ufin N .\label{finiteclaim}
+\end{equation}
+For a Schwarzschild hole assume the leading channel of
+\eqn{amplitude}, the wordwise mass constraint, a demand
+$\Hsoft\ge S=\Sch$ on its soft marginal, and the sharp-band
+relation $L\le\log(\clockratio)$. If $S\ge10^{26}$, then
+\begin{align}
+ \log(\clockratio)&\ge S^2/3.492^3,\label{timebound}\\
+ \clockratio&\ge\exp(0.02348428\,S^2).
+\end{align}
+\end{mainthm}
+
+The entropy threshold here is in nats. The distinction between
+$N_*$ and $S$ matters. One cannot apply a large-$N$ estimate at
+an unknown bandwidth without excluding smaller $N$. A common
+attenuation compares the latter channels to the one at $N_*$.
+This closes the finite argument without a rate of convergence in
+the first limit of Theorem~\ref{main}.
+
+If two systems together are pure, the two reduced entropies agree.
+Consequently a soft tensor factor that alone purifies a hard state
+of entropy $S$ must meet the stated demand. The detector accessible
+to a particular observer can be a much smaller system. A restriction
+on what that detector can learn need not restrict the entanglement
+of a larger system. We keep the entropy demand and the relation
+between duration and bandwidth explicit throughout.
+
+\subsection{How the bounds fit together}
+
+The exponent has a geometric origin. In two dimensions the clamped
+norm of a Laplacian is invariant when the argument is dilated by
+$T$ and the function height by $T$. A mass proportional to area then
+couples to a test with strength proportional to $T^3$. Packing
+independent smaller squares converts this scaling into an exact
+density formula. The main work is in the constant and in controlling
+finite spherical geometry.
+
+For the upper bound we pass to a slightly larger torus. This
+gives an exact frequency lattice and leaves a single, inexpensive
+oscillator for the spatial mean. We condition on a random list of
+blurred samples. The cost of the list is a classical relative entropy.
+A tangent to the entropy of one real displacement turns the remaining
+quantum cost into a weighted prediction error. This gives a computable
+one-sided bound even when the modes are strongly correlated.
+
+The prediction has two sources of error. A bias reduces the noise
+from inversion of the blur. Rounding the sample count keeps its
+variance below that of a Poisson count, producing a negative term
+in the cost. The positive bias kernel and the subtracted kernel
+are both large for nearby points. Optimizing their contributions
+at unrelated distances loses part of the cancellation. We construct
+a common quadratic upper bound in the separation before integrating
+against the two-point distribution. The same choice leaves a
+position-dependent charge for neighboring cells. It is essential
+to maximize this cost across cell masses before averaging the grid
+shift.
+
+The proof of the lower estimate uses information in two orthogonal
+test functions near a site. The first removes all later sites in
+a prescribed ordering. The second keeps some of their noise to
+obtain more information on the current site. A finite quantum
+register retains enough of the second observation to cross the
+lower endpoint. No simultaneous measurement of all these local
+tests is presumed.
+
+Finally we bound the cost of localizing high spherical harmonics
+on overlapping clamped squares. A partition whose \emph{squares}
+sum to unity preserves the linear pairing with positive measures.
+One rotation of the cover controls the mean mass assigned to the
+overlaps. This permits an explicit finite bound as well as a
+vanishing-loss comparison for the limit.
+
+\section{Physical context and attribution}\label{prior}
+
+\subsection{Charges, memory and the label space}
+
+Weinberg's infrared analysis supplies the leading soft
+factor~\cite{wein}. The asymptotic symmetry formulation of
+gravitational scattering, the supertranslation Ward identity and
+its relation to memory were developed in
+Refs.~\cite{bms,ward,mem}. The radiative phase space and its
+infrared issues are reviewed by Ashtekar, Campiglia and
+Laddha~\cite{acl}. These results motivate the angular norm used
+below. They leave a separate question about ensembles of signals
+on a nonzero frequency interval.
+
+Hawking, Perry and Strominger~\cite{hair} proposed horizon soft
+hair and discussed how localization limits a count of configurations.
+Strominger~\cite{revisit} emphasized the possible role of correlations
+between hard and soft radiation in the information problem. A
+count based on distinguishable boundary charges depends on the
+chosen observables. For the present problem all distinctions must
+survive the map from positive flux to finite-band coherent vectors.
+
+Dressing changes the description. Mirbabayi and
+Porrati~\cite{mir} discussed dressed hard states, and Bousso and
+Porrati~\cite{wig} described canonical decoupling. A change of
+dressing can change the tensor factors used in a trace. A soft
+mixture correlated with hard alternatives in the representation
+fixed here need not be an independent memory in another representation.
+The nonlinear electromagnetic analysis of Flanagan and
+Shehzad~\cite{flan} also cautions against extrapolating decoupling
+outside its hypotheses. We fix the representation when we specify
+the channel.
+
+Bousso, Halpern and Koeller~\cite{bhk}
+studied entropy and duration bounds for radiation on cuts. Bousso and
+Porrati~\cite{obs} distinguished observable finite memory from
+strict zero modes. Vacuum subtraction on a region, recovery of a
+particular label and the entropy of a finite-band mixture are
+distinct operations. A representation admitting memory sectors
+may require additional observables, as the infrared scattering
+analysis of Prabhu, Satishchandran and Wald~\cite{psw} makes
+particularly clear. The choice of brackets and probes at null
+infinity and their restriction to subregions continue to be studied
+in Refs.~\cite{silva,ciambelli}.
+
+\subsection{Quantitative purification precedents}
+
+G\'omez and Zell~\cite{zell} give a direct quantitative precedent.
+In particular their Eqs.~(20) and (21) examine the amount of
+resolvable infrared radiation in evaporation and the entropy it
+can supply. Their estimate uses typical Hawking emissions and
+resolution on a lifetime scale, giving a logarithmic entropy
+estimate. A quantitative objection to soft purification therefore
+predates the present work. Here one allows the most favorable law
+of angular flux under a branchwise constraint. Neither a typical
+Hawking spectrum nor a probability of realizing a particular
+angular distribution enters this supremum. The differing inputs
+matter when comparing scalings.
+
+Angular momentum introduces another distinction. The Kerr charge
+analysis of Haco, Hawking, Perry and Strominger~\cite{haco} and
+work on integrability and counting~\cite{setiawan} concern the
+horizon symmetry problem. The Kerr factor given below only converts
+entropy at fixed mass under the same channel hypotheses. Dynamical
+restrictions on the modes available to an evaporating hole, of
+the kind discussed in Refs.~\cite{huber,ghosh}, could constrain
+which mathematical words occur in nature.
+
+An accessible algebra and a purifying algebra also have to be
+identified independently of a counting argument. Work on omitted
+observables, islands and edge modes~\cite{geng,klinger} illustrates
+the dependence on the algebra. The task dependence of information
+bounds is explicit in the analysis of Hayden and Wang~\cite{hayden}.
+Horizon measurements and local parameter sensitivity raise further
+questions~\cite{joshi,jak}. We impose an entropy demand on one
+specified system and derive a necessary consequence for that demand.
+
+\subsection{Coherence, completion and decoherence}
+
+Carney, Chaurette, Neuenfeld and Semenoff studied suppression of
+momentum coherences by infrared entanglement and its treatment in
+dressed electrodynamics~\cite{car,dressed}. Allali and
+Hertzberg~\cite{allali} treated gravitational decoherence by
+environmental scattering. A related overlap calculation for
+soft gravitons and studies of memory correlators can be found
+in Refs.~\cite{matsui,herrmann}. The modulus of the overlap for
+one pair enters our lower construction. In a many-word ensemble
+the full spectrum of the weighted Gram matrix matters.
+
+Danielson, Satishchandran and Wald analyzed black holes as sources
+of decoherence, the role of Killing horizons and a local
+description of which-path information~\cite{horizon,killing,local}.
+The redshift and time variables of a horizon experiment need not
+realize a prescribed band at future null infinity. The dependence
+of decoherence on the geometry and parameters of the hole has
+also been studied for charged and near-extremal examples and for
+exceptions to general decoherence claims~\cite{li,liman,biggs}.
+
+A particularly close comparison is with Danielson, Kudler-Flam,
+Satishchandran and Wald~\cite{min}. They minimize a positive-frequency
+norm by optimizing future radiation, with null infinity explicitly
+discussed in their note~7. Danielson and Satishchandran~\cite{ds}
+study optimal purifications, distinguishability and recoverability.
+Completing a prescribed field to improve the overlap of two branches
+and maximizing mixture entropy over incident words are different
+variational problems. In particular, Holevo fidelity of states and
+Holevo information of an ensemble are different functionals.
+
+Detector resolution and horizon restrictions in soft electrodynamics
+provide further comparisons~\cite{fuku,rey,feleppa}. The positive
+gravitational flux and fourth-order angular norm in
+\eqn{amplitude} are specific to the model here. A branch code with
+signed charges would require a new treatment of the mass constraint.
+
+\subsection{Mathematical antecedents and contribution}
+
+The theory of constrained continuous ensembles and optimal outputs
+in infinite dimensions provides the setting for our state
+dual~\cite{hs,shi}. There is also a sequence of earlier calculations
+in the author's working notes. The cube-root law and clamped limit
+came first, followed by the contact inequality and priced state
+dual. The distinction for finite news and the use of local lattice
+tests preceded the normalized two-register witness. The latter
+calculation already used rounded counts in its upper estimate.
+A subsequent correction identified the missing angular dispersion
+in the spherical record. We give that correction explicitly in
+\sect{normalization}.
+
+Earlier work on the shifted planar record supplied the entropy
+tangent, the constant-spectrum integral, the obstruction to a
+Gaussian optimizer, a compact majorant for the bias and the
+suggestion to retain pair information. We develop the joint
+same-cell estimate, keep the neighboring masses in their local
+charges and let a reference width depend on the observed count.
+The specific seven ranges, treatment of the constant torus mode,
+finite stereographic transfer and formal proof of the entropy
+integral are included here. The earlier lattice law enters as
+explicit data. Its independent reconstruction is separate from
+the upper calculation. All estimates needed for the enclosure
+are given below or as executable inequalities in the accompanying
+collection.
+
+\section{The coherent channel}\label{channel}
+
+\subsection{One common radial direction}
+
+A precise specification of the signal is useful because several
+factors of two occur in different places in the calculation. Use
+unit transverse traceless polarizations. Denote by $U_{AB}$ the
+angular transverse traceless tensor in the leading soft pole and
+by $\mathcal M_{AB}=4G_{\!N}U_{AB}$ the corresponding memory.
+The rest contribution to the incoming transverse traceless field
+vanishes. A common deterministic field, if present, drops out
+of all the entropies. The number measure in these conventions is
+\begin{align}
+ \dd n&=\frac{G_{\!N}}{2\pi^2}U:U\dd\Omega\,
+                      \frac{\dd\omega}{\omega}\notag\\
+ &=\frac{\mathcal M:\mathcal M}{32\pi^2 G_{\!N}}
+               \dd\Omega\,\frac{\dd\omega}{\omega} .
+ \label{measure}
+\end{align}
+Indeed the squared pole prefactor is $32\pi G_{\!N}/4$ and the
+phase-space factor is $1/[2(2\pi)^3]$. Equation~\eqref{measure}
+also gives the same number when computed directly with the
+radiative memory normalization.
+
+For $0<\omega_{\min}<\omega_{\max}$ let
+\begin{align}
+ L&=\log(\omega_{\max}/\omega_{\min}),\\
+ g(\omega)&=\frac{\mathbf 1_{[\omega_{\min},\omega_{\max}]}}
+                   {\sqrt{L\omega}} .\label{profile}
+\end{align}
+The norm of $g$ in $\dd\omega$ is unity. The conditional field
+is assumed to be a controlled displacement of vacuum with this
+same radial direction for every branch. Orthogonal radial
+directions stay in a common state and can be omitted. This is a
+finite-band assumption, stronger than knowledge of the leading
+coefficient of a one-soft amplitude as $\omega$ tends to zero.
+In particular, no uniform control of a subleading remainder is
+inferred by increasing the observation time.
+
+Let $\gamma$ be the round unit metric, $D$ its derivative and
+$\Delta$ its Laplacian with negative eigenvalues. The electric
+tensor operator is
+\begin{equation}
+ (\mathcal D h)_{AB}=D_AD_Bh-\tfrac12\gamma_{AB}\Delta h .
+\end{equation}
+Commuting one pair of derivatives gives the Ricci term $D_Bh$
+in the divergence of the Hessian. Taking the second divergence
+yields
+\begin{equation}
+ \mathcal D^*\mathcal D=\tfrac12\Delta(\Delta+2).
+\end{equation}
+Thus $\sqrt{2/W_\ell}\,\mathcal D Y_{\ell m}$ are orthonormal in
+the electric sector for $\ell\ge2$. The scalar memory constraint
+$\mathcal D^*\mathcal M=16\pi G_{\!N}\mathcal F_{\ge2}$, where
+$\mathcal F=Mp$ includes the modeled hard flux and endpoint
+terms, gives the tensor coefficient
+\begin{equation}
+ \mathcal M_{\ell m}=16\pi G_{\!N}\sqrt{2/W_\ell}\,
+                          \mathcal F(Y_{\ell m}).
+\end{equation}
+Integrating \eqn{measure} now gives
+\begin{equation}
+ n_{\ell m}=\frac{16G_{\!N}M^2L}{W_\ell}
+                       \abs{p(Y_{\ell m})}^2 .\label{nocc}
+\end{equation}
+This is precisely the square of \eqn{amplitude}. There is one
+real coefficient for each real harmonic. No independent magnetic
+signal accompanies this scalar source. The half in the overlap
+of coherent vectors will enter at a different step.
+
+\subsection{Words, states and finite energy}
+
+Let $\HH$ be a real Hilbert space of test modes and use the bosonic
+Fock space over its complexification. A bounded real functional
+on $\HH$ determines a vector by Riesz representation. We use that
+vector as the coherent amplitude. For $a,b\in\HH$,
+\begin{align}
+ \ket{a}&=e^{-\norm a^2/2}
+          \bigoplus_{r\ge0}\frac{a^{\otimes r}}{\sqrt{r!}},\\
+ \langle a\mid b\rangle&=\exp(-\norm{a-b}^2/2).
+ \label{overlap}
+\end{align}
+Here the norm squared of the amplitude is the mean particle
+number. The overlap squared has twice the exponent of the
+modulus. In particular, the convention in \eqn{nocc} cannot be
+changed to compensate for an error in the information assigned
+to a classical mark.
+
+For a positive measure $p$ of mass at most one the addition
+theorem and Jensen's inequality give
+\begin{equation}
+ \sum_m \abs{p(Y_{\ell m})}^2\le (2\ell+1)/(4\pi).
+ \label{addition}
+\end{equation}
+The summability of $(2\ell+1)/W_\ell$ proves that the coherent
+state exists even for a point measure. The same bound on the
+tail, uniformly in $p$, gives norm continuity of the amplitude
+under weak convergence of these measures. No pixel cutoff is
+needed to define the channel.
+
+To see the role of the hard trace, take finitely many alternatives
+with probabilities $\pi_i$ and orthogonal labels $\ket{i}$. In the
+pure joint vector
+\begin{equation}
+ \ket{\Psi}=\sum_i\sqrt{\pi_i}\,\ket{i}\otimes\ket{\alpha(p_i)}
+\end{equation}
+arbitrary label phases can be absorbed in $\ket{i}$. Tracing the
+labels gives $\rho=\sum_i\pi_i\pr{\alpha(p_i)}$. The nonzero
+spectrum of $\rho$ is that of the matrix
+\begin{equation}
+ \Gamma_{ij}=\sqrt{\pi_i\pi_j}
+       \exp\bigl(-\norm{\alpha(p_i)-\alpha(p_j)}^2/2\bigr).
+ \label{gram}
+\end{equation}
+One obtains the two operators by reversing a synthesis map and
+its adjoint. For any law the corresponding mixture is the trace
+class integral of the projectors. Write $H(\rho)=-\tr\rho\log\rho$
+with $0\log0=0$. The conditional entropy vanishes word by word.
+This last property is what permits the comparisons that follow.
+
+\begin{lemma}[Contraction principle]\label{contraction}
+Let $A$ be a contraction between real amplitude spaces.
+Replacing every $a$ by $Aa$ cannot increase the mixture entropy.
+In particular a contraction on tests, read in the adjoint
+direction on inputs, gives an entropy bound.
+\end{lemma}
+\begin{proof}
+Append the amplitude $(1-A^*A)^{1/2}a$ to $Aa$. The resulting
+linear map is an isometry. Its Fock lift sends a coherent vector
+to the product of the corresponding coherent vectors, as follows
+either from the exponential series or from \eqn{overlap}.
+Discard the appended output. Data processing bounds the resulting
+Holevo information by the original one. At both ends the
+conditionals are pure, so the two Holevo quantities are just the
+respective mixture entropies.
+\end{proof}
+
+This use of purity is restrictive. An arbitrary noisy channel may
+increase entropy even when it loses all information about the input.
+Later, when a noisy processing is used for a \emph{lower} bound,
+we keep both terms of the Holevo difference.
+
+\subsection{A sphere of area \texorpdfstring{$N$}{N}}
+
+Change the radius to $R=\sqrt{N/(4\pi)}$ and put $\nu=Np$.
+Work on the subspace orthogonal to constants and first harmonics.
+The norm and the linear pairing on this sphere are
+\begin{align}
+ \norm h_*^2&=\int\left((\Delta_g h)^2-
+                       2R^{-2}\abs{\nabla_g h}^2\right)\dd A,
+ \label{starnorm}\\
+ \alpha_\nu(h)&=4\int h\dd\nu .\label{pairing}
+\end{align}
+A unit solid-angle harmonic has squared norm $W_\ell/R^2$ in
+\eqn{starnorm}. Hence its normalized response is
+$4R\nu(Y_{\ell m})/\sqrt{W_\ell}$. Squaring recovers
+\eqn{nocc} because $16R^2 N^2=4N^3/\pi$.
+The null directions impose no entropy cost. They must nevertheless
+be handled when constructing a law with exact total mass and
+vanishing dipole. In the converse it is enough to allow arbitrary
+dipole and mass up to $N$ in every word.
+
+\section{The clamped variational problem}\label{planar}
+
+\subsection{A local testing space}
+
+For a bounded square $D$, take the completion of real smooth
+compactly supported functions in
+\begin{equation}
+ \norm h_D^2=\int_D\abs{\Delta h}^2\dd^2x .
+\end{equation}
+This is the clamped space $H_0^2(D)$. Integration by parts on
+the dense subspace identifies the squared Hessian norm with the
+squared Laplacian norm. Poincar\'e inequalities control the lower
+derivatives. The function and its normal derivative have zero
+boundary traces. In particular extension by zero preserves the
+norm, a property we will need for a disjoint collection of cells.
+In two dimensions point evaluation is continuous by Sobolev
+embedding. Thus any finite measure on the closed square defines
+a bounded functional, and mass exactly on its boundary is invisible.
+
+\begin{definition}[Unit square]\label{unit}
+On $D=(0,1)^2$, a word $\mu$ is a nonnegative finite measure
+and its amplitude satisfies $a_\mu(h)=\int h\dd\mu$.
+Write $m(\mu)$ for its mass and $P_\mu=\pr{a_\mu}$.
+Define
+\begin{equation}
+ F(B)=\sup_{\mathcal P:\,\E m(\mu)\le B}
+               H\left(\int P_\mu\dd\mathcal P(\mu)\right).
+ \label{F}
+\end{equation}
+The constraint concerns the mean over the law $\mathcal P$.
+No individual mass cap is built into this definition.
+\end{definition}
+
+Consider next a square of side $T$ at coupling four, with mean
+mass at most $T^2$. The transformation
+\begin{equation}
+ h(x)\maps T h(x/T)
+\end{equation}
+is an isometry from the unit square. Evaluating the pairing on
+the enlarged test multiplies the pushed mass by $4T$. The
+entropy supremum is consequently $F(4T^3)$. In particular the
+factor $16$ in \eqn{defC} is the square of the coupling. It must
+appear only once. If the area parameter is instead defined by
+its cube $16\Sch L$, the planar constant in that convention is
+smaller by $16^{1/3}$.
+
+\begin{proposition}[Packing]\label{packing}
+In the extended nonnegative reals one has
+\begin{equation}
+ \lim_{T\to\infty}T^{-2}F(4T^3)
+ =\sup_{t>0}t^{-2}F(4t^3)=\Ce ,
+ \label{packingeq}
+\end{equation}
+where the last equality defines the planar quantity by
+\eqn{defC} pending its spherical identification.
+\end{proposition}
+\begin{proof}
+Fix $t$ and pack $\lfloor T/t\rfloor^2$ disjoint open copies
+inside the large square. Place independent copies of any
+admissible law on them, leaving the excess strip empty. The
+direct sum of their clamped spaces embeds isometrically by zero
+extension. Restriction of amplitudes is its adjoint, so
+Lemma~\ref{contraction} bounds the full entropy from below by
+the sum of the smaller entropies. Divide by $T^2$, take the
+lower limit, then optimize the law and $t$. The reverse upper
+limit is bounded by the supremum by definition. Substituting
+$B=4t^3$ proves the formula.
+\end{proof}
+
+This argument gives a useful direction of inference. A bound on
+the large-square limsup implies the same density bound at
+\emph{every} side length. In particular, no convergence rate for
+the packed squares is needed to control the small squares in a
+finite spherical atlas.
+
+\subsection{Finite approximations and the order of limits}
+
+We first prove uniform estimates for finite laws. All constructions
+in the packing argument preserve finiteness of the alphabet.
+For a general law of finite mean mass, sample an independent
+sequence with that law and take its empirical mixtures. The
+strong law for integrable random variables in separable trace
+class gives trace norm convergence of these mixtures almost
+surely. Here the trace norm of each projector equals one. The
+ordinary strong law simultaneously gives convergence of the
+empirical mean masses. If each finite mixture obeys
+\begin{equation}
+ H(\rho)\le U\left((\E m)^2/16\right)^{1/3},
+ \label{allbudget}
+\end{equation}
+lower semicontinuity of entropy passes this inequality to the
+limit. It follows also that the supremum of the ratios over
+finite laws suffices in \eqn{defC}. Zero mean mass gives the
+vacuum and can be excluded from this ratio.
+
+There is a second approximation, on the output. Projecting
+amplitudes onto an increasing sequence of finite mode spaces
+and filling the rest with vacuum gives trace norm convergence.
+For each vector this follows from \eqn{overlap}, and the trace
+distance is bounded by two for the mixture integral. Hence an
+upper bound uniform in the number of retained modes passes to
+the full state. The proof never has to subtract two potentially
+infinite marginal entropies.
+
+An auxiliary list can have finite average length with infinite
+unconditional second moment. A rare word of mass $m$ can occur
+with probability of order $1/m$ under a fixed budget. A variance
+estimate quadratic in the word mass, followed by averaging,
+would then have no uniform bound. The torus correction below uses
+a square root of the number operator, and the large-mass row of
+the record removes bias entirely. Both choices are dictated by
+this distinction between the first and the second moment.
+
+\section{From clamped squares to a spectral bound}\label{torus}
+
+\subsection{The cost of a constant mode}
+
+Let $a$ be a fixed grid spacing, and choose a torus of side
+$D$ a multiple of $a$ with $T+1\le D<T+1+a$. Write $V=D^2$.
+Extend a clamped test on the square of side $T$ by zero to the
+torus. Its Fourier coefficients $h_k$ use the orthonormal basis
+$e_k(x)=D^{-1}\exp(\ii k\cdot x)$ with $k\in(2\pi/D)\Z^2$.
+Equivalently one can work with an orthonormal real sine and
+cosine pair for each pair of opposite frequencies. Parseval and
+the Dirichlet inequality give
+\begin{align}
+ \sum_{k\ne0}\abs k^4\abs{h_k}^2&=\norm{\Delta h}_2^2,\\
+ \abs{h_0}&\le\norm h_2\le T^2\norm{\Delta h}_2 .
+\end{align}
+The last estimate follows by combining $\norm h_2\le T\norm{\nabla h}_2$
+with $\norm{\nabla h}_2^2\le\norm h_2\norm{\Delta h}_2$.
+
+The first line already exhausts the squared norm available for
+a contraction. Appending a nonzero constant functional to that
+isometry would fail. Put $d_D=\sqrt{1+D^{-2}}$ and use
+\begin{equation}
+ h\maps d_D^{-1}\big((\abs k^2h_k)_{k\ne0},D^{-3}h_0\big).
+ \label{torusmap}
+\end{equation}
+The extra squared norm before division is at most
+$D^{-6}T^4\norm{\Delta h}_2^2$. Thus the displayed map is
+contractive. Write $\tilde\nu=d_D\nu$ and use the torus amplitudes
+\begin{equation}
+ \frac{4\tilde\nu(e_k)}{\abs k^2}\quad(k\ne0),\qquad
+                   4D^3\tilde\nu(e_0).
+\end{equation}
+Pairing with \eqn{torusmap}, using complex conjugates according
+to Fourier convention, reconstructs the square exactly. The
+torus has expected mass per unit area at most $d_D$.
+
+For the constant oscillator let $\hat n$ be the number operator.
+Conditional Jensen gives
+\begin{equation}
+ \langle\sqrt{\hat n}\rangle\le4d_D D^2 T^2 .
+\end{equation}
+Use Gibbs weights $e^{-\sqrt n/D^4}$. The partition sum is
+at most $1+2D^8$ by integral comparison. Nonnegativity of relative entropy therefore gives
+\begin{equation}
+ H_{\rm const}\le\log(1+2D^8)+4d_D T^2/D^2 .
+\end{equation}
+This costs $o(V)$ and uses only the first moment. Subadditivity
+permits us to treat the remaining frequencies separately from
+this oscillator.
+
+\subsection{Real displacements}
+
+Let the real amplitude of one oscillator have variance $v$. Remove
+its mean by translation. The quadrature variances in vacuum units
+are $1/2+2v$ and $1/2$, with zero mixed covariance. Squeezing to
+their geometric mean preserves entropy and gives mean number
+\begin{align}
+ n(v)&=(\sqrt{1+4v}-1)/2,\qquad v=n(1+n).
+\end{align}
+At this number the thermal state maximizes entropy, by comparison
+with its geometric occupation law. Define
+\begin{equation}
+ G(v)=(1+n)\log(1+n)-n\log n .
+ \label{G}
+\end{equation}
+The entropy is bounded by $G(v)$ with equality for Gaussian real
+displacements. Differentiating for positive $v$ gives
+\begin{equation}
+ G'(v)=\frac{\log(1+1/n)}{1+2n}.
+\end{equation}
+The numerator decreases and the denominator increases with $n$.
+This proves strict increase and strict concavity of $G$, extended
+continuously to zero. No independence of different oscillators
+is required for their subadditive entropy bound.
+
+\begin{lemma}[An auxiliary record]\label{recordlem}
+Let $Q$ be a finite set of retained oscillators and $U$ public
+randomness independent of the input. Given the word and $U$,
+sample a classical record $Y$ independently of the field. For
+a conditional reference law $R_U$ and real estimates
+$\hat a_i(Y,U)$ of the retained amplitudes,
+\begin{align}
+ H(Q)&\le\E\KL(P_{Y|\nu,U}\Vert R_U)\notag\\
+ &\quad+\sum_{i\in Q}G\bigl(\E\abs{a_i-\hat a_i}^2\bigr).
+ \label{recbound}
+\end{align}
+\end{lemma}
+\begin{proof}
+The unconditioned field is independent of $U$. Decompose its
+entropy into $I(Q;Y\mid U)$ and mean posterior entropy.
+The classical-to-quantum channel from $\nu$ to $Q$ bounds that
+mutual information by $I(\nu;Y\mid U)$. The expected divergence
+in \eqn{recbound} exceeds the latter by
+$\E\KL(P_{Y|U}\Vert R_U)$. Given $Y,U$, subadditivity and
+\eqn{G} bound each oscillator by the function of its posterior
+variance. Conditional squared prediction error dominates that
+variance for any estimate. Jensen's inequality completes the proof.
+\end{proof}
+
+The classical record is generated by the proof from the input.
+There is no assumption that a receiver could read it off the
+field. Even the distribution of its estimation errors may depend
+strongly on the input. The quantities we will bound are the
+divergence and the mean squared errors, with the same input law
+in both.
+
+\subsection{Counting modes and taking a tangent}
+
+The sum of squared errors in the sine and cosine directions equals
+the sum for the opposite complex coefficients. Both partners have
+the same spectral weight. Thus a full lattice sum counts one real
+mode per lattice point. For radial integrands the measure per unit
+area tends to
+\begin{equation}
+ \frac{\dd^2 k}{(2\pi)^2}\ \longrightarrow\
+ \frac{k\dd k}{2\pi}=\dd u,\qquad u=\frac{k^2}{4\pi},
+ \label{du}
+\end{equation}
+where $k$ now also denotes the length of the frequency vector.
+The amplitude multiplier $4/k^2$ gives variance $P/(\pi u)^2$
+for a flux error power $P$. There is no additional factor from
+the two quadratures. We use the same tangent for both members
+of each real pair before summing their squared errors.
+
+For a positive comparison spectrum $S_*(u)$ put
+$v_*=S_*/(\pi u)^2$, $n=n(v_*)$ and
+\begin{equation}
+ y=\frac{\pi u}{2\sqrt{S_*}},\qquad d=\sqrt{1+y^2}.
+\end{equation}
+Then $n=1/[2y(d+y)]$ and $1+1/n=(d+y)^2$. The tangent is
+\begin{align}
+ G(P/(\pi u)^2)&\le e(u)+w(u)P,\label{tangent}\\
+ w(u)&=\frac{\log(y+d)}{2S_* y d},\label{slope}\\
+ e(u)&=\log(1+n)+\frac{n^2\log(1+1/n)}{1+2n}.
+ \label{intercept}
+\end{align}
+Indeed $w=G'(v_*)/(\pi u)^2$ and $e=G(v_*)-v_*G'(v_*)$.
+Write $E_0=\int_0^\infty e(u)\dd u$. The reference spectrum
+will vary with frequency. It is a choice of supporting line at
+each $u$ and need not be the power spectrum of a realizable
+positive measure.
+
+\section{An exact entropy integral}\label{integral}
+
+The integral for constant spectral level fixes the normalization
+of both the density of modes and the tangent. In this section
+$s$ is a positive spectral level, unrelated to the black-hole
+entropy. The result also supplies a representation of $w$ that
+is useful when bounding the omitted low frequencies.
+
+\begin{proposition}[Constant spectrum]\label{constant}
+For $s>0$,
+\begin{align}
+ \int_0^\infty G\left(\frac{s}{\pi^2 u^2}\right)\dd u
+ &=\frac{\pi}{2}\sqrt s,\label{gi}\\
+ \int_0^\infty w_s(u)\dd u&=\frac{\pi}{4\sqrt s},
+ \label{wi}
+\end{align}
+where $w_s$ uses $S_*=s$. The first equality extends to zero.
+\end{proposition}
+\begin{proof}
+Define $H_1(v)=2vG'(v)$ for $v>0$. If $d_v=\sqrt{1+4v}$,
+a direct primitive gives
+\begin{align}
+ H_1(v)&=\int_0^1\frac{4v\dd t}{1+4v-t^2}\notag\\
+ &=\frac{2v}{d_v}\log\frac{d_v+1}{d_v-1}.
+ \label{response}
+\end{align}
+In particular $H_1$ is positive. For $A=s/\pi^2$ the fundamental
+theorem of calculus on a compact subinterval followed by
+$G(0)=0$ yields the layer representation
+\begin{equation}
+ G(A/x^2)=\int_x^\infty H_1(A/u^2)\frac{\dd u}{u}.
+ \label{layer}
+\end{equation}
+Integrate over $x>0$. The length of $0<x<u$ cancels $1/u$.
+All the exchanges are justified by Tonelli's theorem. Substituting
+\eqn{response} leaves
+\begin{equation}
+ \int_0^1\int_0^\infty
+ \frac{\dd u\,\dd t}{1+\pi^2u^2(1-t^2)/(4s)} .
+\end{equation}
+For $0\le t<1$ the inner Cauchy integral is
+$\sqrt s/\sqrt{1-t^2}$. Its arcsine integral is $\pi\sqrt s/2$.
+The singular endpoint $t=1$ has measure zero. This finite
+evaluation also establishes integrability of the layers.
+Finally $H_1(A/u^2)=2s w_s(u)$, which gives \eqn{wi}.
+\end{proof}
+
+This proof avoids assigning any value to a boundary term of
+the form $uG(A/u^2)$ at the origin. It also explains why the
+integrated constant-spectrum intercept is half the entropy
+integral. That simplification does not apply to a variable
+spectrum. The pointwise identity that remains valid is
+\begin{equation}
+ w(u)=\int_0^1\frac{\dd t}{2S_*(u)+(1-t^2)\pi^2 u^2/2}.
+ \label{wint}
+\end{equation}
+In particular $w$ decreases for any nondecreasing $S_*$.
+We use
+\begin{equation}
+ S_*(u)=m_0\left(1+(c_*-1)\frac{u}{u+t_0}\right),
+ \label{refspec}
+\end{equation}
+which interpolates between $m_0$ and $m_0 c_*$. Its exact
+parameters appear below.
+
+A direct numerical check can be made without using the tangent
+formula. Substitute $u=\exp t$ in \eqn{gi} and integrate the
+occupation entropy on $[-80,80]$. For $u$ below the interval
+use $G\le1+\log(1+\sqrt s/(\pi u))$. For the upper tail the
+ordinary thermal entropy at mean $v$ dominates $G(v)$ since
+$n\le v$, and is bounded by $v[1+\log(1+1/v)]$. At
+$B=\exp(80)$ the remaining logarithm grows by at most
+$2\log(u/B)$. These elementary integrals give one-sided
+tail allowances. For $s=1,13/7,25$ the resulting ball for
+the difference from \eqn{gi} contains zero with absolute value
+below $10^{-23}$. The formal proof in \sect{formal} treats all
+positive real $s$ independently of these checks.
+
+\section{Positional information in two dimensions}\label{normalization}
+
+\subsection{The spherical calculation}
+
+Two classical records have been used for angular flux. One
+reports directions blurred on the sphere. The other reports
+coordinates in randomly shifted planar squares. Before specifying
+the latter construction we derive the normalization of the former.
+It is an effective way to expose an erroneous factor that can
+otherwise survive at the level of a total entropy estimate.
+
+Use probability area on the unit sphere. A direction $y$ drawn
+about $\omega$ with concentration $\kappa$ has density
+\begin{equation}
+ f_{\kappa,\omega}(y)=\frac{\kappa}{\sinh\kappa}
+                                  e^{\kappa\omega\cdot y}.
+\end{equation}
+Differentiating the log normalizer gives
+$\E y=A_\kappa\omega$ with $A_\kappa=\coth\kappa-1/\kappa$.
+Comparison with concentration $b'$ about the reference axis $z$
+gives the exact divergence
+\begin{align}
+ \KL&=\log\frac{\kappa\sinh b'}{b'\sinh\kappa}
+          +(\kappa-b')A_\kappa\notag\\
+ &\quad+b'A_\kappa(1-\omega\cdot z).
+ \label{vmf}
+\end{align}
+Suppose a grid has nominal count $cN$ and side $d$ with
+$d^2=4\pi/(cN)$. Each centered square coordinate has variance
+$d^2/12$ under translation. The chord identity
+$1-\omega\cdot z=\abs{\omega-z}^2/2$ divides the sum of
+\emph{both} variances by two. With a projection allowance $\eta$
+the mean angular loss charged in \eqn{vmf} is
+\begin{equation}
+ D_{\rm ang}=\frac{\eta d^2}{12}=\frac{\eta\pi}{3cN}.
+ \label{3c}
+\end{equation}
+Here $c$ is a cell density. It is unrelated to $c_*$ in the
+spectral shape \eqref{refspec}.
+
+Choose $\kappa=hN$ and $b'=\kappa/(1+\kappa D_{\rm ang})$.
+After the leading exponentials in the hyperbolic sines are
+removed, the remaining log ratio of $1-e^{-2b'}$ to
+$1-e^{-2\kappa}$ is nonpositive. Use $A_\kappa<1$ in the
+positive angular term. In the other term keep the deficit
+$1/\kappa$ and use
+\begin{equation}
+ -(\kappa-b')/\kappa+b'D_{\rm ang}=0 .
+\end{equation}
+Since $\coth\kappa-1=2/(e^{2\kappa}-1)$, the resulting mean
+charge is bounded above by
+\begin{equation}
+ \log\left(1+\frac{\eta\pi h}{3c}\right)
+                    +\frac{2\kappa}{e^{2\kappa}-1}.
+ \label{fullcharge}
+\end{equation}
+A denominator $6c$ would halve the dispersion twice.
+The genuine factor $1/2$ in $P_\ell'(1)=\ell(\ell+1)/2$
+belongs to a prediction involving Legendre polynomials. It
+does not enter the divergence of a directional mark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/dispersion.pdf}
+\caption{Directional information with $\eta=1.00001$. At both
+marked ratios the conditional single-jet lower estimate (dash-dot)
+exceeds the halved allowance (dashes). The full angular charge is
+the solid curve. The exponentially small correction in
+\eqn{fullcharge} is omitted in the drawing.}
+\label{fig:disp}
+\end{figure}
+
+\subsection{A directional falsification test}
+
+Take a word consisting of one jet whose direction is uniform.
+At fixed rotation of the grid the first noisy direction is also
+uniform before the cell tag is known. Its information on the
+direction is
+\begin{align}
+ \log(\kappa/\sinh\kappa)+\kappa A_\kappa
+                  &\ge\log(2\kappa)-1 .
+\end{align}
+Revealing a tag with at most $\eta cN$ values can reduce the
+remaining information by at most $\log(\eta cN)$. If the count
+law at this fixed mass is independent of the direction within
+the occupied cell, conditioning on a positive count preserves
+the test. Thus the information left in the first mark, averaged
+over tags, is at least
+\begin{equation}
+ \log(2h/(\eta c))-1 .
+\end{equation}
+For $(h,c)=(113.5,16.25)$ this gives approximately $1.636847$
+nats against a $6c$ allowance of $1.538409$ and a $3c$ allowance
+of $2.117982$. At $(92,2.5)$ the corresponding numbers are
+$3.298635$, $3.009074$ and $3.677243$. The discrepancies in
+Fig.~\ref{fig:disp} persist with an extra $10^{-10}$ in the
+allowance. This tests a proposed per-mark charge. It cannot
+disprove a total entropy ceiling by itself. In particular later
+marks on the same jet generally carry less new information.
+
+\subsection{The planar test}
+
+Consider instead a point $az$ in a centered planar square,
+$z\in[-1/2,1/2]^2$, observed with isotropic Gaussian noise of
+variance $v_h$ per coordinate. Against a centered isotropic
+Gaussian of coordinate variance $T_0^2=a^2\tau^2$ the divergence
+is exactly
+\begin{equation}
+ \log\frac{T_0^2}{v_h}-1+\frac{v_h}{T_0^2}
+                    +\frac{\abs z^2}{2\tau^2}.
+ \label{gaussian}
+\end{equation}
+The trace contributes $2v_h$ to the mean squared observation
+and the determinant of the noise covariance is $v_h^2$.
+For a uniform point, $\E\abs z^2=1/6$. At the base blur
+$v_h=\sigma^2$, minimization over $T_0^2$ gives
+\begin{align}
+ T_0^2&=\sigma^2+a^2/12,\\
+ \E\KL&=\log\left(1+\frac{a^2}{12\sigma^2}\right).
+\end{align}
+This computation retains the full dispersion. The new proof will
+use \eqn{gaussian} pointwise, before any averaging in position.
+
+As a check independent of the Gaussian reference, one can take
+the exact output law of the uniform input. Put $l=a/\sigma$,
+let $\Phi$ denote the standard normal distribution function and
+set $g(t)=\Phi(t+l)-\Phi(t)$. The one-dimensional output density
+in noise units is $g/l$, up to translation. Integrating its
+entropy and subtracting the noise entropy gives in two dimensions
+\begin{align}
+ I_{\rm unif}&=2\log l-\log(2\pi e)\notag\\
+ &\quad-\frac4l\int_{-l/2}^{\infty}g(t)\log g(t)\dd t .
+ \label{unif}
+\end{align}
+Reflection symmetry fixes the lower limit of this integral.
+An earlier design used $a=0.32459$ and $\sigma=0.06162$.
+With their ratio as $l$, the three costs in nats are
+\begin{align*}
+ I_{\rm unif}&\simeq 1.171112904193078269,\\
+ \log(1+l^2/12)&\simeq 1.197645156764198,\\
+ \log(1+l^2/24)&\simeq 0.768326024835864 .
+\end{align*} A divergence
+to any common reference must dominate the actual information.
+Halving the planar dispersion would violate this requirement.
+The independent integration stops at $14$ noise units. For larger $t$ one has
+\begin{equation*}
+ -g\log g\le(t^2/2)e^{-t^2/2}.
+\end{equation*}
+Even the doubled tail contributes less than $10^{-37}$ to
+the integral.
+
+The earlier shifted record used the convolution of a square
+with the base Gaussian as a reference. Its negative log density
+is convex. In one coordinate the second derivative is
+$\sigma^{-2}-\Var(X\mid Y)\sigma^{-4}$ for a uniform input $X$.
+The conditional distribution is a truncated normal, and integration
+of $(x-\bar x)p'(x)$ on the truncation interval bounds the
+conditional variance by $\sigma^2$ because the endpoint term is
+nonnegative. The two coordinates factor. Jensen's inequality
+therefore permits adding independent noise up to the base blur
+when bounding its reference cost. The expected number of samples
+per unit mass is common to the rows, so this base cost can be
+averaged over the shift. Both this calculation and
+\eqn{gaussian} respect the two-dimensional normalization.
+No factor-of-two repair is required for the shifted biased record.
+
+\section{The seven-row record}\label{design}
+
+\subsection{Counts and reference weights}
+
+Return to the torus of \sect{torus} with the inflated measure
+$\tilde\nu$. Translate a grid of squares of side $a$ by a uniform
+public shift $U$ modulo a square. Use half-open cells so that
+atoms on a seam have a well-defined assignment. Conditional on
+the measure and shift, use independent randomizations in different
+cells. In a cell of positive mass $m=bx$, write $\mu$ for its
+normalized measure and let
+\begin{equation}
+ n=\lfloor x\rfloor,\; u_f=x-n,\;
+ K=n+\operatorname{Bernoulli}(u_f).
+ \label{count}
+\end{equation}
+The record announces the row $j$ of Table~\ref{rows}, the count
+$K$ and an ordered list of $K$ marks. At shared endpoints choose
+the lower row. The verification includes both choices. An empty
+cell reports $(0,0)$ deterministically and has no marks. The
+scale $b$ is a mass per sample and is independent of the budget
+$B$ in the variational problem.
+
+\begin{table*}[t]
+\caption{Exact decimal design by mass range. The last column caps
+a proposal for the radial slope. Every proposed slope is tested
+after selection. The reference width in row zero is replaced by
+$0.43625941$ when $K=2$. All widths are in units of $a$.}
+\label{rows}
+\centering
+\begin{tabular}{crrrrrr}
+\toprule
+Row $j$ & Range of $x$ & Bias $s_j$ & Fine probability $p_j$
+& Count slope $L_j$ & Width $\tau_j$ & Slope cap\\
+\midrule
+0 & $0$ to $2$ & 1 & 0 & individual & 0.29366038 & 0.15\\
+1 & $2$ to $3$ & 0.76631944 & 0.07542818 & 1.06737792 & 0.37601968 & 0.13697405\\
+2 & $3$ to $5$ & 0.57158410 & 0.14548931 & 0.96283433 & 0.39016273 & 0.18866082\\
+3 & $5$ to $8$ & 0.42910458 & 0.21876175 & 0.93197752 & 0.39520852 & 0.15499384\\
+4 & $8$ to $14$ & 0.32786203 & 0.21876175 & 0.58144835 & 0.39762737 & 0.14845251\\
+5 & $14$ to $26$ & 0.21761301 & 0.21876175 & 0.40484617 & 0.38647799 & 0.15105585\\
+6 & $26$ to $\infty$ & 0 & 0.285 & 0.395 & 0.35662117 & 0.30787454\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Take a product reference over cells. Its unnormalized
+\emph{joint} weights $q_{jk}$ on row and count are $1,q_1,q_2$
+for counts $0,1,2$ in row zero. In each other row with lower
+endpoint $l_j$ assign total weight $\omega v^{j-1}$, distributed
+over integer counts from $l_j$ to the upper endpoint inclusive
+in proportion to $e^{-L_j(k-l_j)}$. The last row uses the whole
+infinite geometric tail. The common normalizer is
+\begin{equation}
+ Z=1+q_1+q_2+\omega\frac{1-v^6}{1-v}.
+ \label{normalizer}
+\end{equation}
+Every cell pays $\log Z$, including empty ones. This costs
+$a^{-2}\log Z$ per unit area. After that payment the count
+divergence per unit of mass in a nonempty cell is
+\begin{align}
+ H_j(x)&=\frac{1}{bx}\bigl[u_f\log u_f+(1-u_f)\log(1-u_f)
+                  \notag\\
+ &\quad-(1-u_f)\log q_{jn}-u_f\log q_{j,n+1}\bigr].
+ \label{countcost}
+\end{align}
+Terms of zero weight are omitted, even at a terminal integer.
+There is just one Bernoulli entropy subtraction. Given the
+input and the shift, the reported row is deterministic. Its
+cost is already included in the joint weights. The residual
+charge \eqref{countcost} can be negative, consistently with the
+separate payment of the normalizer.
+
+\begin{table}[t]
+\caption{Common parameters. The spectral parameter $c_*$ is
+called $c$ in the data. The pairs $(e_i,r_i)$ specify the
+compact radial kernel in \eqn{compact}.}
+\label{params}
+\centering
+\begin{tabular}{lrlr}
+\toprule
+Symbol&Value&Symbol&Value\\
+\midrule
+$a$&0.35884954&$b$&3.04815577\\
+$\sigma$&0.06821752&$\rho$&26.69991072\\
+$m_0$&1.01318697&$c_*$&4.15265724\\
+$t_0$&8.55106692&$\omega$&0.00326727\\
+$q_1$&0.02481105&$q_2$&0.00302035\\
+$v$&0.27385109&$\rho_6$&20\\
+$e_1$&0.036131&$r_1$&0.26056069\\
+$e_2$&0.035322&$r_2$&0.17403162\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Positions and levels}
+
+For each of the $K$ samples draw a location independently from
+$\mu$ and independently draw a level $h$ with law
+\begin{equation}
+ \Pr(h=k)=\begin{cases}
+ 1-p_j & k=0,\\
+ 3p_j4^{-k} & k\ge1 .
+ \end{cases}
+\end{equation}
+Report the level and the location plus independent Gaussian
+noise with coordinate variance $\sigma^2\rho_j^{-h}$, where
+$\rho_j=\rho$ for $j<6$. Use unwrapped coordinates relative to
+the cell center. The prediction below can then restore the
+center phase even for a cell crossing a torus seam.
+
+In the reference, marks are independent conditional on row and
+count. The level law agrees with the actual one. The conditional
+reference position is a centered Gaussian of coordinate standard
+deviation $a\tau$ as specified in Tables~\ref{rows} and
+\ref{params}. Convexity of divergence in its first argument lets
+us bound the location mixture by the mean of the point costs.
+The two averages entering \eqn{gaussian} are
+\begin{align}
+ \E h&=\tfrac43 p_j,\\
+ \E \rho_j^{-h}&=1-p_j+\frac{3p_j}{4\rho_j-1}
+                     =:\delta_j .
+\end{align}
+The first follows by differentiating a geometric series. The
+factor $4/3$ multiplies the full logarithm of the variance ratio.
+In scaled coordinates $z$ the position allowance per unit mass
+at a fixed reference width is
+\begin{align}
+ P_{j,\tau}(z)&=\frac1b\left[2\log\frac{a\tau}{\sigma}-1+
+                 \delta_j\frac{\sigma^2}{a^2\tau^2}\right.\notag\\
+ &\qquad\left.+\frac{\abs z^2}{2\tau^2}+
+                      \frac43p_j\log\rho_j\right].
+ \label{loc}
+\end{align}
+Here $\E K=x$ cancels $x$ in $m=bx$.
+
+For $1\le x\le2$ in row zero, the mean number of samples
+reported under the wider reference is $2(x-1)$. Their fraction
+of the expected count is consequently $2(x-1)/x$. Use this
+fraction to mix the two charges in \eqn{loc} and denote the
+result by $P_j(x,z)$. Elsewhere use the ordinary width. This
+is a size-biased average. Weighting by the probability of count
+two alone would give a different formula. Dependence on $K$
+is legal because $K$ is observed in the record. The reference
+has no access to the hidden within-cell mass.
+
+\subsection{Bias and deblurring}
+
+Use the compact kernel and cutoff
+\begin{align}
+ K(r)&=\sum_{i=1}^{2}e_i\pos{1-r/r_i}^2,
+                    \qquad k_c=37.5.\label{compact}
+\end{align}
+The argument distinguishes the kernel $K(r)$ from the integer
+count $K$. Write $\widehat K$ for its planar Fourier transform
+with no normalization in the forward integral. In a function
+of $k$ write $w(k)$ for $w(k^2/(4\pi))$. Set
+\begin{align}
+ B_f(k)&=\begin{cases}
+  \sqrt{\widehat K(k)/w(k)},&0<k<k_c,\\
+  1,&k\ge k_c,
+ \end{cases}\label{filter}\\
+ A_j(k)&=1-s_jB_f(k),\\
+ g_h(k)&=\exp(-\sigma^2\rho_j^{-h} k^2/2),\\
+ D_j(k)&=\E_h g_h(k)^2 .
+\end{align}
+Section~\ref{spectral} establishes the required inequality
+$wB_f^2\le\widehat K$. The filter may exceed unity below the
+cutoff. The variance depends on a square and does not require
+the estimate to have positive sign.
+
+For a vector $\xi$ of length $k$, each mark at absolute noisy
+position $Y$ contributes
+\begin{equation}
+ b A_j(k)\frac{g_h(k)}{D_j(k)} e^{\ii\xi\cdot Y}
+ \label{predict}
+\end{equation}
+to the predicted flux coefficient. Sum over all marks and divide
+by $\sqrt V$. One motivation for the multiplier is immediate.
+If a level-dependent weight $u_h$ must satisfy $\E u_h g_h=1$,
+Cauchy--Schwarz gives $\E u_h^2\ge1/D_j$, with equality for the
+weight used here. The factor $A_j$ then trades a known bias for
+a smaller second moment.
+
+\begin{lemma}[Exact count correction]\label{countlemma}
+Omitting the common torus normalization, the conditional mean of
+the cell prediction is $mA_j\widehat\mu(\xi)$. Its variance
+divided by $m$ is
+\begin{equation}
+ b A_j^2/D_j-btA_j^2\abs{\widehat\mu(\xi)}^2,
+ \quad t=1-\frac{u_f(1-u_f)}x .
+ \label{variance}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the Gaussian characteristic function a single mark has mean
+$bA_j\widehat\mu$. Its mean squared modulus is $b^2A_j^2/D_j$. The off-diagonal terms in the second
+moment count ordered distinct pairs. The factor left after
+subtracting the squared mean is
+\begin{equation}
+ \E K(K-1)-x^2=-x+u_f(1-u_f)=-n-u_f^2.
+\end{equation}
+Divide the whole cell variance by $bx$ to get \eqn{variance}.
+\end{proof}
+
+At small mass $x<1$, $t=x$ and the subtraction tends to zero
+per unit mass. At an integer $t=1$. At large noninteger mass
+the lost fraction is at most $1/(4x)$. An estimate that replaces
+$t$ by one between the integers can undercharge the variance
+even with a correct mean predictor.
+
+\section{A joint bound on the pair costs}\label{joint}
+
+\subsection{Separation of variance and bias}
+
+In distinct cells the centered errors are conditionally independent.
+Their variances add. Their biases have to be summed \emph{before}
+squaring. For the normalized coefficient at $\xi$ the squared
+bias is
+\begin{equation}
+ \frac{B_f(k)^2}{V}
+       \left|\sum_i s_{j_i}\widehat{\tilde\nu_i}(\xi)\right|^2 .
+ \label{biassum}
+\end{equation}
+Here $\tilde\nu_i$ is the restriction to cell $i$, and its
+transform is unnormalized. Put $\zeta=\sum_i s_{j_i}\tilde\nu_i$.
+Multiply by $w$, use $wB_f^2\le\widehat K$ and add the
+nonnegative zero frequency of the majorant. Fourier inversion
+on the torus gives the bound
+\begin{equation}
+ \iint K_{\rm per}(y-y')\dd\zeta(y)\dd\zeta(y'),
+ \label{energy}
+\end{equation}
+where $K_{\rm per}$ is the periodization of the radial kernel.
+The transform is $O(k^{-3})$ at infinity, as proved in
+\sect{spectral}, so the Fourier series is absolutely convergent
+on a fixed torus. This matters for measures with atoms. There
+is no continuum approximation in \eqn{energy}.
+
+For the variance introduce
+\begin{align}
+ W_j^+&=\int_0^\infty w A_j^2/D_j\dd u ,\label{Wplus}\\
+ W_j(r)&=\int_{k_-}^{k_c}w A_j^2 J_0(kar)\frac{k\dd k}{2\pi}.
+ \label{Wminus}
+\end{align}
+In the primary evaluation $k_-=2^{-16}$. We keep the entire
+positive contribution. For the subtracted term we keep only
+the indicated annulus. This restriction is made on the
+\emph{whole} cell quadratic form. Each omitted frequency has
+nonnegative multiplier times $\abs{\widehat\mu}^2$. Deleting
+it from the subtraction increases the bound. There would be
+no such sign argument for deleting individual negative or
+positive values of an oscillatory pair kernel after inversion.
+
+For two independent points from $\mu$, let $r=\abs{z-z'}$
+be their separation in cell units. Angular integration of the
+phase gives $J_0(kar)$. The expected value of $W_j(r)$ is
+nonnegative and bounded by $W_j(0)$. These statements follow
+from the quadratic form and $\abs{\widehat\mu}\le1$ and do
+not assume any monotonicity of the radial kernel.
+
+\subsection{Uniform passage to the plane}
+
+We detail the passage from lattice sums to \eqref{Wplus} and \eqref{Wminus}
+because the torus law itself may change with the side length.
+For $u$ near zero the intercept is $O(1+\abs{\log u})$ and
+the positive variance multipliers are bounded. At infinity
+the intercept is $O(u^{-2})$. Row zero has $A_0=0$ above
+cutoff. In each other row put $\alpha_j=\log4/\log\rho_j<1$.
+Choosing a single suitable blur level as in \sect{tails} gives
+\begin{equation}
+ w A_j^2/D_j=O(u^{-2+\alpha_j}\log u)
+                       \qquad(u\longrightarrow\infty).
+\end{equation}
+The number of lattice points with radii from $k$ to $2k$ is
+$O(V k^2)$ for $k\ge2\pi/D$. This follows by placing the
+frequency squares of side $2\pi/D$ around the points. Summing
+the displayed envelopes in dyadic annuli, after division by
+$V$, bounds both ends uniformly by quantities tending to zero
+as the end regions shrink. On a fixed compact annulus the
+multipliers are piecewise continuous. Circles of discontinuity
+at the cutoff have area zero.
+
+For the negative term the phase is equicontinuous in the
+displacement on $\abs{y-y'}\le\sqrt2 a$ because its frequencies
+are bounded. A finite net in this compact displacement set
+upgrades pointwise Riemann convergence to uniform convergence.
+There are only seven rows. Multiplying the resulting errors by
+the cell masses and summing gives $o(1)$ per unit expected
+mass, uniformly in the ensemble. The intercept contributes an
+$o(1)$ per unit area.
+
+For completeness the periodized bias energy also requires
+only a first moment. Each cell has at most eight distinct
+neighbors on a sufficiently large torus since $r_i<a$ for
+each kernel component. The product of two cell weights is at
+most half the sum of their squares, and
+$m_i s_{j_i}^2\le26b$ including the unbiased last row.
+Consequently \eqn{energy} is bounded by
+\begin{equation}
+ 9\cdot26 b K(0)\sum_i m_i .
+\end{equation}
+This crude bound ensures integrability. Keeping its worst-case
+factor in the numerical calculation would be expensive.
+
+\subsection{One common distance}
+
+Set $Q=xs_j^2$ for the current cell. Its own contribution to
+\eqn{energy}, divided by its mass, is $bQ\E K(ar)$.
+The negative part of \eqn{variance} at the retained frequencies
+is $-bt\E W_j(r)$. Thus their joint contribution per unit mass is
+\begin{equation}
+ b\,\E\big[QK(ar)-tW_j(r)\big].
+ \label{signed}
+\end{equation}
+At $r=0$ the first term takes its maximum, but precisely there
+the subtracted term is largest in magnitude. Figure~\ref{fig:pair}
+illustrates the issue. For a point measure every pair has
+$r=0$. Moving part of that mass across the square can reduce
+the subtraction, at the price of changing the bias at the same
+time. A separate maximization of the two terms ignores this
+constraint.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pairs.pdf}
+\caption{Same-cell kernels at $x=2$ in row zero, with the
+common factor $b$ suppressed. The upper red curve is the bias
+charge, the dashed curve the subtracted variance contribution,
+and the solid navy curve their sum. The two lower curves coincide
+outside the compact support. Samples illustrate the shape.
+The certificate bounds every separation by interpolation.}
+\label{fig:pair}
+\end{figure}
+
+For a fixed mass choose any slope $\beta\ge0$ and an intercept
+$J$ satisfying
+\begin{equation}
+ QK(ar)-t W_j(r)\le J+\beta r^2,\quad 0\le r\le\sqrt2 .
+ \label{radial}
+\end{equation}
+For two independent draws
+\begin{equation}
+ \E r^2=2(\E\abs z^2-\abs{\E z}^2)\le2\E\abs z^2.
+\end{equation}
+Thus $bJ+2b\beta\abs z^2$, averaged over one draw, suffices.
+Using a nonzero slope is useful when an outer separation would
+otherwise set the intercept for every point. We need a feasible
+slope for each tested node, with no minimization theorem.
+
+\subsection{Neighbors, corners and seams}
+
+Consider one component of the compact kernel of radius $r_i$.
+For edge neighbors let $p,q$ be the distances of their points
+to the common edge divided by $r_i$. For diagonal neighbors
+take the sum of the two distances to the corner edges divided
+by $\sqrt2 r_i$ on each side. The two projections are nonnegative
+and sum to at most the scaled separation, including when a
+periodic copy is needed at a seam. Since
+\begin{equation}
+ (1-p-q)_+^2\le(1-p)_+^2(1-q)_+^2,
+\end{equation}
+integration bounds the unordered pair contribution by $2e_i A B$,
+where $A=m s_j\E_\mu(1-p)_+^2$ and $B$ is its neighbor's
+analogue. Apply $2AB\le A^2+B^2$ and Jensen to each square.
+The factor two from the two orders of the pair has now been
+spent.
+
+For a point $z$ define the two multisets
+\begin{align}
+ X_i&=\{a(1/2\pm z_1)/r_i\},\notag\\
+ Y_i&=\{a(1/2\pm z_2)/r_i\}.
+\end{align}
+With multiplicities retained, the four edges and four corners
+give the single feature
+\begin{align}
+ C(z)&=\sum_i e_i\left[\sum_{p\in X_i\sqcup Y_i}(1-p)_+^4\right.
+             \notag\\
+ &\quad\left.+\sum_{p\in X_i,q\in Y_i}
+               \pos{1-(p+q)/\sqrt2}^4\right].
+ \label{edge}
+\end{align}
+The neighbor charge per unit mass is at most $bQ\E C(z)$.
+In particular the local value of $Q$ is retained. If the
+current cell is in row six it pays no bias charge even when
+its neighbor has a large bias weight.
+
+\subsection{Taking the maximum before the shift average}
+
+Combining the count, position and variance estimates with
+\eqref{radial} and \eqref{edge} gives a per-mass bound by the mean of
+\begin{align}
+ \mathcal L_{j,x}(z)
+ &=H_j(x)+P_j(x,z)+b(W_j^++J)\notag\\
+ &\quad+2b\beta\abs z^2+bQ C(z).
+ \label{plane}
+\end{align}
+For the continuum construction below, one first interpolates
+the original costs in mass and allows for the interpolation
+error. The final result is a common majorant
+\begin{align}
+ \mathcal L(z)&=\max_\gamma\{A_\gamma+
+                         B_\gamma\abs z^2+C_\gamma C(z)\},\\
+ \lambda_{\rm rec}&=\int_{[-1/2,1/2]^2}\mathcal L(z)\dd^2z.
+ \label{lambda}
+\end{align}
+Indices $\gamma$ enumerate the resulting planes. All feature
+slopes $B_\gamma,C_\gamma$ are nonnegative.
+
+For each fixed location of the original flux, the shift makes
+its scaled position uniform in the square. A shift that puts
+a point near an edge may also split a cluster and change the
+row. Thus the same uniformity need not hold conditional on the
+row, the count or even the cell mass. The common maximum removes
+that dependence. Integrating first in the shift for every fixed
+point and then against $\tilde\nu$ bounds the mean cost by
+$\lambda_{\rm rec}$ times the expected total inflated mass.
+This is the advantage of an upper envelope in the two position
+features.
+
+\begin{proposition}[Biased-record bound]\label{recordbound}
+For an envelope as above with nonnegative integral,
+\begin{equation}
+ \Ce\le E_0+a^{-2}\log Z+\lambda_{\rm rec} .
+ \label{sum}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{recordlem} and the tangent bound on finite
+prefixes. For a finite law the torus has a finite collection of
+cells. At fixed torus size the positive variance sums converge
+by the tail estimates, and the total squared bias is controlled
+by \eqn{energy}. Take the full-mode limit, then the density
+limit justified above. The upper estimate for the square
+entropy per unit area is
+\begin{equation}
+ (D/T)^2\left[E_0+\frac{\log Z}{a^2}
+                      +d_D\lambda_{\rm rec}+o(1)\right].
+\end{equation}
+The constant oscillator contributes only to the vanishing term.
+Let $T$ tend to infinity and use Proposition~\ref{packing}
+first for finite laws. The empirical argument of \sect{planar}
+gives the identical bound for general laws.
+\end{proof}
+
+
+\section{Certifying the spectrum}\label{spectral}
+
+\subsection{Transform of the bias kernel}
+
+The radial Fourier transform uses the convention of
+\eqn{du}. Two integrations by parts, using
+$(qJ_1(q))'=qJ_0(q)$ and $J_0'=-J_1$, give
+\begin{align}
+ \widehat K(k)&=\frac{4\pi}{k^3}
+          \sum_i(e_i/r_i)\Psi(kr_i),\label{transform}\\
+ \Psi(q)&=\int_0^q J_0(t)\dd t-2J_1(q),\qquad \Psi'=J_2 .
+\end{align}
+For example, after the first integration the contribution of
+one component is $4\pi e_i/(kr_i)$ times the integral of
+$r(1-r/r_i)J_1(kr)$ over its support. The second integration
+gives \eqn{transform}. The limit $\Psi(q)\sim q^3/24$ recovers
+$\widehat K(0)=\sum_i\pi e_i r_i^2/6$.
+
+There is a useful independent positivity argument. The
+three-dimensional Fourier transform of $(1-r)_+^2$ is
+\begin{equation}
+ \frac{8\pi}{q^5}(2q+q\cos q-3\sin q).
+\end{equation}
+The numerator in parentheses is at least $q-3$ for $q\ge3$.
+Through $3$ its third derivative is $q\sin q\ge0$, with zero
+initial data up to second order. Fourier inversion and restriction
+of a positive definite function to a plane give nonnegativity
+of the planar transform. The numerical proof also tests the
+actual square root on the low panels. Above $k_c$ we require
+the stronger inequality $\widehat K\ge w$.
+
+\subsection{Disposing of the infinite interval}
+
+The integer-order angular representation gives $\abs{J_m}\le1$,
+and differentiation under the integral bounds each first
+derivative by one. To obtain decay, put $Y=\sqrt q J_1(q)$ and
+$p=1-3/(4q^2)$. The Bessel equation becomes $Y''+pY=0$.
+For $q\ge2$,
+\begin{equation}
+ \left(Y^2+Y'^2/p\right)'=-p'Y'^2/p^2\le0 .
+\end{equation}
+At $2$ the initial energy is
+\begin{equation}
+ 2J_1(2)^2+\frac{32}{13}\big(J_0(2)-J_1(2)/4\big)^2<1 ,
+\end{equation}
+as checked in ball arithmetic. Thus $\abs{J_1(q)}\le q^{-1/2}$.
+Integrating $J_0=J_1'+J_1/q$ bounds its tail integral in
+modulus by $3/\sqrt q$. The full integral is one, since inserting
+$e^{-\epsilon q}$ into the angular representation gives
+$(1+\epsilon^2)^{-1/2}$ and the convergent integral agrees with
+its Abel limit. It follows that
+\begin{equation}
+ |\Psi(q)-1|\le5/\sqrt q .
+ \label{Psitail}
+\end{equation}
+By \eqn{transform} the Fourier series on the torus is therefore
+absolutely summable.
+
+For $y$ in \eqn{slope}, use $d\ge y$ and
+$\log(y+d)\le\log(1+2y)$ to obtain
+\begin{equation}
+ k^4 w(k)\le32\log\big(1+k^2/(4\sqrt{m_0})\big).
+ \label{wtail}
+\end{equation}
+The right side divided by $k$ decreases where the logarithm
+exceeds two. At $k=128/\min_i r_i$ a directed comparison shows
+that the right side is below
+\begin{equation}
+ 4\pi k(1-5/\sqrt{128})\sum_i e_i/r_i .
+\end{equation}
+This proves domination from that point onward.
+
+For the compact remainder starting at $k_c$, the primary
+verification evaluates
+\begin{equation}
+ \int_0^q J_0(t)\dd t
+ =q\,{}_1F_2(1/2\,;1,3/2\,;-q^2/4)
+\end{equation}
+at midpoints and uses $\abs{\Psi'}\le1$ to cover the intervals.
+It raises the precision for this primitive to at least $420$
+bits to handle cancellation. The comparison visits $1571$
+boxes including subdivisions. The enclosed left side minus
+the right side must be positive for acceptance. Failure to
+separate them requires subdivision, with a minimum-width guard
+that fails the calculation if unresolved.
+
+\subsection{A separate comparison}
+
+The second implementation uses a primitive of $J_2$ directly,
+\begin{equation}
+ \Psi(q)=\frac{q^3}{24}{}_1F_2(3/2\,;5/2,3\,;-q^2/4).
+\end{equation}
+The bound $\abs{J_2'}\le1$ gives a lower enclosure by the
+smaller endpoint minus $(\Delta q)^2/8$. Use the largest $k^3$
+in the denominator when the numerator is positive and the
+smallest $k$ for $w$, by \eqn{wint}. The accepted intervals
+through $256$ number $257$, with minimum certified gap greater
+than $1.19\cdot10^{-10}$. To cover the tail, integrate the
+$J_1/q$ term once more using $J_1=-J_0'$. This gives
+\begin{align}
+ \Psi(q)&=1-J_1(q)-J_0(q)/q
+               +\int_q^\infty J_0(t)t^{-2}\dd t\notag\\
+ &\ge1-q^{-1/2}-2/q .
+\end{align}
+The comparison with \eqn{wtail} now succeeds already at $256$.
+Reducing $e_1$ to $0.031131$ would give a negative gap of about
+$-3.69176666\cdot10^{-6}$ at $k_c$. This is a pointwise test
+of the filter inequality, independent of how a subdivision
+routine reacts to that change.
+
+\subsection{Low-frequency expansion}
+
+Below cutoff we integrate the Taylor series of $J_0(kr)$
+against the two compact components. Its coefficient of $k^{2m}$
+in $\widehat K$ is
+\begin{equation}
+ \frac{4\pi(-1/4)^m}{(m!)^2}
+ \frac{\sum_i e_i r_i^{2m+2}}{(2m+2)(2m+3)(2m+4)} .
+ \label{taylorK}
+\end{equation}
+The primary calculation keeps indices through $59$. On
+$\abs k\le40$ one has $\abs{k r_i}<11$, and the absolute
+tail is at most $2(11/2)^{120}/(60!)^2$. The total kernel
+integral is below one and the ratio of successive absolute
+terms beyond the truncation is below one half. At a real
+center $m_c>10^{-6}$, differentiation costs at most $10^{10}$
+times this tail by summing the corresponding index-weighted
+geometric series.
+
+For a complex point within distance $d$ of the center a bound
+for the second derivative follows from the angular integral,
+\begin{equation}
+ \abs{\widehat K''}\le
+       \sum_i\pi e_i r_i^4 e^{r_i d}/6 .
+\end{equation}
+The program encloses the transform by the center value, the
+linear allowance using the derivative, and the second derivative
+bound times $d^2/2$. Analytic square root evaluation checks the
+branch used in \eqn{filter}. The second implementation keeps
+$54$ terms at real centers, bounding the remainder by
+$2\widehat K(0)5^{108}/(54!)^2$. It uses the integrated first
+derivative bound $\sum_i\pi e_i r_i^3 e^{r_i d}/15$ for
+variation on the disk. In particular these two ways of protecting
+the radial transform do not rely on identical derivative code.
+
+\subsection{Positive integration and the subtracted moments}
+
+On a panel of half-width $d$ let the integrand be analytic on
+the concentric disk of radius $R_g d$, with modulus at most
+$M_g$. A positive Gauss rule of order $n_g$ is exact through
+degree $2n_g-1$. Cauchy's bound on the Taylor coefficients gives
+a uniform remainder on the interval of
+\begin{equation}
+ M_g R_g^{-2n_g}/(1-1/R_g).
+\end{equation}
+Both integration and the quadrature have norm equal to the panel
+length. Their difference on the remainder is therefore bounded
+by twice that length times the displayed expression. The sum of
+lengths is known even when the subdivision is adaptive.
+
+The two calculations split at $k_c$, extending the appropriate
+analytic expression on each side separately. Complex balls on a
+square containing the guard disk check analyticity and the bound
+$M_g=10^6$. For the angular integral the check includes
+$\exp(R_g d a\sqrt2)$ to account for complex phases. In the
+primary rule $R_g=4$ and $n_g=18$. In the second $R_g=3$
+and $n_g=24$. Over the entire numerical interval the respective
+error allowances are below $5.922\cdot10^{-10}$ and
+$1.578\cdot10^{-10}$. For a low-panel curvature moment multiply
+the low-interval allowance by $(40a)^2$ in the first case or
+$(38.5a)^2$ in the second. The accepted disks obey the
+corresponding frequency bounds.
+
+For $W_j(r)$ we use a polynomial minorant at the real nodes
+of the Gauss sum. For real argument, the Taylor
+polynomial of $\cos$ ending at an odd index in the powers of
+the squared argument is a global lower bound. This follows by
+starting from $\cos x\le1$ and integrating the inequalities twice
+at each step. Angular averaging gives the same direction for
+the $J_0$ polynomial. Its retained indices end at $45$ or $47$.
+The analytic quadrature error above applies to the true integrand.
+Only after that comparison do we decrease the values at nodes
+of positive weight.
+
+The primary code stores the moments for $w$, $wB_f$ and
+$wB_f^2$ including the radial measure. Their combination uses
+coefficients $1,-2s_j,s_j^2$. In the returned low-frequency
+array the entry at index $14$ is $wk/(2\pi)$ exactly because
+$s_6=0$. The independent implementation accumulates the moments
+of each $w A_j^2$ separately. It also rationalizes the spectral
+expressions differently. With $x=k^2$, $y_1=\sqrt{x^2+64S_*}$
+and $h_1=\log((x+y_1)/(8\sqrt{S_*}))$ it uses
+\begin{equation}
+ w=32h_1/(xy_1),\qquad n=32S_*/[x(x+y_1)].
+\end{equation}
+
+\subsection{Both ends and the infinite blur law}\label{tails}
+
+Write $u_-=k_-^2/(4\pi)$, $U_+=k_+^2/(4\pi)$ and
+$S_{\max}=m_0 c_*$. The head and tail of the intercept are
+bounded respectively by
+\begin{align}
+ &u_-\left[2+\log\left(1+\frac{\sqrt{S_{\max}}}{\pi u_-}\right)\right],
+ &
+ &\frac{2S_{\max}}{\pi^2 U_+}.
+ \label{eends}
+\end{align}
+For the head use $e\le G\le1+\log(1+\sqrt{S_{\max}}/(\pi u))$
+and integrate the logarithmic excess. For the tail use
+$\log(1+n)\le n$ and
+$n^2\log(1+1/n)/(1+2n)\le n\le v_*$.
+On the omitted head, the angular cosine integral is positive,
+and $\widehat K(k)\le\widehat K(0)<1/(4S_{\max})$.
+Equation~\eqref{wint} then gives $B_f\le1$. Keeping just
+the base blur in $D_j$ gives the head allowance for $W_j^+$
+\begin{equation}
+ \frac{u_-\exp(\sigma^2 k_-^2)}{2m_0(1-p_j)} .
+\end{equation}
+
+On the integrated interval truncating the fine-level sum lowers
+$D_j$ and thus increases the positive cost. Extending that
+truncation to infinity could make the variance integral diverge.
+For $j>0$ put $T_b=4\pi\sigma^2$ and for $u\ge U_+$ select
+the actual level
+\begin{equation}
+ h=\left\lceil\frac{\log(T_bu)}{\log\rho_j}\right\rceil .
+\end{equation}
+Since $T_b U_+>1$, its contribution alone gives
+\begin{equation}
+ D_j\ge\frac{3p_j}{4e}(T_bu)^{-\alpha_j},
+ \qquad \alpha_j=\frac{\log4}{\log\rho_j}<1 .
+\end{equation}
+Using \eqn{wtail}, $A_j=1-s_j$ and bounding the log increase
+beyond $U_+$ by $\log(u/U_+)$ yields the tail allowance
+\begin{align}
+ &\frac{8e(1-s_j)^2 T_b^{\alpha_j}U_+^{\alpha_j-1}}
+           {3p_j\pi^2(1-\alpha_j)}\notag\\
+ &\qquad\times\left[\log(1+\pi U_+/\sqrt{m_0})
+                   +\frac1{1-\alpha_j}\right].
+ \label{positivetail}
+\end{align}
+Here $e$ without argument is Euler's number. There is no tail
+for row zero. These bounds prove the integrability invoked before
+the Riemann limit as well as a quantitative error estimate for
+each calculation.
+
+\section{Closing the continuum bound}\label{envelope}
+
+\subsection{Separation and mass}
+
+For $M_r$ radial intervals use $r_i'=\sqrt2\,i/M_r$.
+At these nodes a lower value for $W_j$ suffices. Bound its
+absolute second derivative by the low-annulus integral of
+$w A_j^2(ka)^2$, denoted from above by $L_2$. This uses the
+angular integral for $J_0$ differentiated twice. The positive
+kernel $K(ar)$ is convex on the nonnegative axis, so it lies
+below its chords. Since $0\le t\le1$, an upper bound for
+$QK(ar)-tW_j(r)-\beta r^2$ is the greatest upper node value plus
+\begin{equation}
+ \frac{L_2+2\beta}{4 M_r^2}.
+ \label{chord}
+\end{equation}
+Indeed a twice differentiable function with second derivative
+at least $-C$ exceeds its chord by at most $C$ times the squared
+interval length divided by eight. This gives a certified $J$
+for \eqn{radial}. A floating-point secant slope is only a
+proposal. Its actual value is fixed and the intercept is then
+checked at \emph{every} radial node.
+
+For the mass variable fix the row, the integer part $n$, and a
+probability law on the cell. Multiply the original per-mass
+bound by $x$ before substituting the radial majorant. In the
+result, the count term is convex, the size-weighted position
+term is affine and the positive bias terms have nonnegative
+quadratic coefficients. The only unfavorable chord error comes
+from
+\begin{equation}
+ -b\big[n+(x-n)^2\big]\E W_j(r).
+\end{equation}
+On an interval $[l,h]$ with $l>0$, divide back by $x$ and bound
+the resulting error by
+\begin{equation}
+ b I_j(h-l)^2/(4l),\qquad I_j\ge W_j(0).
+ \label{massloss}
+\end{equation}
+After the division the chord weights are the old weights times
+the respective endpoint masses divided by $x$. They are still
+nonnegative and sum to unity. Thus an upper envelope of the two
+endpoint planes with the allowance \eqref{massloss} suffices.
+Using the leftmost incident endpoint at each node covers both
+adjacent intervals. The mesh spacing is $1/128$ for $n<3$,
+$1/64$ for $3\le n<8$, and $1/32$ thereafter up to $26$.
+
+For $0<x\le1/64$ discard the negative energy, take $Q\le1/64$
+and use
+\begin{equation}
+ H_0(x)\le b^{-1}\log(1/(64q_1)).
+\end{equation}
+This follows from $(1-x)\log(1-x)\le0$ and $q_{00}=1$.
+For $x\ge26$ the vanishing of $s_6$ gives $Q=0$.
+Replace $t$ by its lower bound $103/104$ in the subtracted
+nonnegative cell energy. Dropping the Bernoulli entropy leaves
+an affine numerator for the count, whence
+\begin{equation}
+ H_6(x)\le\frac1b\max\left\{-\frac{\log q_{6,26}}{26},L_6\right\}.
+ \label{tailplane}
+\end{equation}
+The second entry in this maximum is necessary even when the
+first endpoint looks favorable. These two outer branches require
+only one plane each. All replacements involving the sign of
+the cell energy precede the pointwise radial comparison.
+
+\subsection{Shift integral and exact integer sums}
+
+Round each plane coefficient upwards to a multiple of $1/G_c$
+where $G_c$ is an integer scale. Both features $\abs z^2,C(z)$
+are nonnegative. They are convex in each coordinate and their
+coefficients are nonnegative. The maximum retains separate
+convexity. Iterating the one-dimensional trapezoidal inequality
+therefore bounds the integral from above. Reflection and exchange
+symmetry reduce the computation to
+\begin{equation}
+ z=(i,j)/(2M_z),\quad 0\le j\le i\le M_z .
+\end{equation}
+Round both features upwards on the same integer scale. For a
+rounded plane triple $(A,B,C)$ in integer units and rounded
+features $d,f$ in integer units, maximize
+$AG_c+Bd+Cf$ using integers. Give interior coordinates weight
+two, endpoints weight one and off-diagonal pairs an additional
+factor two. The denominator for the sum is $(2M_z G_c)^2$.
+This includes the normalization of the quadrant as well as both
+fixed-point factors. There is no floating-point comparison of
+nearly tied planes at this stage.
+
+\begin{table}[t]
+\caption{Two enclosures for the same design. The primary count
+of planes is after deduplication. The second count includes
+repeated endpoints. The three cost rows and their sums have
+been rounded outwards.}
+\label{upper}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Quantity & Primary & Independent\\
+\midrule
+$k_-$ & $2^{-16}$ & $2^{-18}$\\
+$k_+$ & $2^{20}$ & $2^{22}$\\
+Fine levels kept & 12&14\\
+Gauss order &18&24\\
+Low panels &2996&1208\\
+High panels &7181&565\\
+$M_r$ &512&768\\
+$M_z$ &128&160\\
+$G_c$ &$10^{11}$&$10^{13}$\\
+Planes &1287&1306\\
+\midrule
+$E_0$ &0.914494220&0.914494219\\
+$a^{-2}\log Z$ &0.247081061&0.247081061\\
+$\lambda_{\rm rec}$ &2.317574823&2.317549171\\
+Sum &3.479150104&3.479124451\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two directed evaluations}
+
+The entries in Table~\ref{upper} are rounded up. Before this
+rounding the two upper sums are
+\begin{align}
+ U_{\rm first}&\simeq3.479150101417073,\\
+ U_{\rm second}&\simeq3.479124448944397 .
+\end{align}
+Both are strictly below $\Upl=3.479151$. The finer
+sum alone gives $\Ce<3.479125$. We keep the common endpoint
+$\Upl$ in all transfers and comparisons. A ball enclosing the
+value of a cost calculation is not an interval enclosing the
+unknown optimizer. The two calculations may give distinct costs
+because the numerical allowances and the selected planes differ.
+
+The first slope proposal uses a subset of radial secants, clipped
+at the row cap. The second uses a full secant list and rounds
+the proposal to eight decimal places. Both impose
+\eqn{chord} on the selected slope. In the primary calculation
+the numbers of sampled vertices where rows zero through six
+supply the winning plane are respectively
+\begin{equation}
+ (5675,518,1510,0,0,0,682).
+\end{equation}
+This observation concerns the finite grid and its tie rule.
+A row can be necessary to describe a range of possible masses
+without ever attaining the sampled maximum. Deleting its
+reference allocation would require proving a new bound for that
+range. No optimality follows from this pattern.
+
+\section{The state dual and the optimizer}\label{dual}
+
+The classical record has furnished a bound at every budget.
+It is now possible to justify, without assuming an optimizer,
+a separate exact dual statement about \eqn{F}. This clarifies
+the sense in which a Gaussian calculation can help even though
+the output maximizing entropy cannot be Gaussian.
+
+\subsection{Attainment under a first-moment constraint}
+
+On the closed square the positive measures with a common upper
+mass bound form a weakly compact set. Markov's inequality makes laws of
+bounded mean mass tight, and lower semicontinuity of the mean
+preserves the constraint under weak limits. The amplitude is
+continuous on bounded-mass sets by compact embedding into
+continuous functions of the clamped unit ball. Equivalently a
+finite uniform net in that ball for the supremum norm suffices
+to control convergence against measures of bounded mass.
+Consequently the corresponding average projectors converge in
+trace norm on these sets.
+
+One also needs upper control of entropy. Embed clamped tests in
+the square Dirichlet sine space with the same Laplacian norm.
+The resulting larger signal has coefficients bounded by a
+constant times $m/(k_1^2+k_2^2)$ for positive integer indices.
+For $m$ bounded the entropy of modes beyond radius $J$ is
+therefore bounded by a constant depending on the mass cutoff
+times
+\begin{equation}
+ \sum_{j>J}j^{-3}\log(1+j).
+\end{equation}
+This follows by grouping modes into annuli and using the
+thermal entropy bound at small occupation. For clarity about
+the restriction to clamped tests, project the \emph{finite}
+sine span into the clamped subspace. The complementary directions
+in that subspace lie in the sine tail. Lemma~\ref{contraction}
+bounds their joint entropy by the tail estimate. Subadditivity
+and the entropy triangle inequality now control the error of
+the finite-dimensional mode restriction. On fixed modes bounded
+amplitudes have a uniform Poisson number tail. Truncating total
+occupation and using the Gibbs bound on its complement gives
+entropy continuity.
+
+Finally separate a heavy part of probability $p$ at a mass
+cutoff chosen to have zero boundary probability in the limiting
+law. The entropy cost of its flag and its conditional state is
+bounded by
+\begin{equation}
+ h_2(p)+\Upl(B^2/16)^{1/3}p^{1/3},
+\end{equation}
+using \eqn{allbudget} at $B/p$. Here $h_2$ is binary entropy.
+This vanishes uniformly as the cutoff grows. The lower mixture
+bound by concavity and the upper bound with a flag prove upper
+semicontinuity along the maximizing subsequence. Hence an
+optimizer exists for every $B>0$. Denote its output by $\rho_B$.
+
+\subsection{Contact and exclusion of Gaussian outputs}
+
+The finite, concave, nondecreasing function $F$ admits a
+supporting slope $\lambda\ge0$ at any interior budget. Write
+$P=F(B)-\lambda B\ge0$. Mixing an optimal law towards a word
+$\nu$ with weight $\epsilon$ gives the state
+$\rho_\epsilon=(1-\epsilon)\rho_B+\epsilon P_\nu$.
+The entropy of this mixture minus $(1-\epsilon)H(\rho_B)$
+is the weighted sum of the two relative entropies to
+$\rho_\epsilon$. Drop the first one and use the supporting
+line at the mixed budget. Dividing by $\epsilon$ and using
+lower semicontinuity gives
+\begin{equation}
+ D(P_\nu\Vert\rho_B)\le P+\lambda m(\nu).
+ \label{contact}
+\end{equation}
+This holds for every word, including arbitrarily massive ones.
+Averaging it over an optimizing law forces equality almost
+surely, with the usual complementary slackness for the price.
+
+For any trial density operator $\sigma$, the average of
+$D(P_\nu\Vert\sigma)$ is the entropy of the average state plus
+its divergence to $\sigma$. This follows first on spectral
+truncations of $-\log\sigma$ and then by monotone convergence,
+with infinite cost off its support. Weak duality and
+\eqn{contact} therefore give
+\begin{align}
+ F(B)=\min_{\lambda\ge0,\,\sigma}
+ \big\{&\lambda B+\sup_{\nu\ge0}
+       [D(P_\nu\Vert\sigma)-\lambda m(\nu)]\big\}.
+ \label{dualformula}
+\end{align}
+This equality concerns the priced quantum state problem.
+The record estimate contains relaxations, among them the
+tangent and the use of posterior prediction error. There is
+no converse here identifying its infimum with \eqn{dualformula}.
+
+Choose a point in the interior and a visible quadrature whose
+mean for the scaled word $t\nu$ is $gt$ with $g>0$.
+If its distribution under $\rho_B$ were normal with fixed
+mean $\mu$ and variance $V>0$, the exponential moment test
+for measured relative entropy would give
+\begin{equation}
+ \frac{(gt-\mu)^2}{2V}\le P+\lambda t m(\nu)
+                 \qquad(t\ge0).
+\end{equation}
+Indeed optimize the linear test with log moment
+$\mu u+Vu^2/2$ and apply data processing to \eqn{contact}.
+The inequality fails by quadratic growth. A degenerate reference
+would already give singularity. This excludes Gaussian
+optimizing outputs and Gaussian amplitude laws at finite positive
+budget. Finite support also fails. All coherent vectors along
+the ray must belong to the support of $\rho_B$, and their first
+Fock coefficients give a Vandermonde matrix of arbitrarily high
+rank. These arguments make no assertion about second moments
+alone or existence of a maximizing state in infinite volume.
+
+\section{An independent lower witness}\label{lower}
+
+\subsection{Order of the sites}
+
+We describe the lower construction at coupling one. On a large
+square of side $T$, identify the plane with the complex numbers
+and use the nested lattices
+\begin{equation}
+ \Lambda_j=(1+\ii)^{-j}\Z[\ii],\qquad h_j=2^{-j/2}.
+\end{equation}
+Keep $\Lambda_j\setminus\Lambda_{j-1}$ for
+$-17\le j\le10$, omitting centers within $7h_j$ of the boundary.
+Their density is $1/(2h_j^2)$. In each layer the alphabet file
+\file{new.txt} specifies nonnegative amplitudes and positive
+weights as exact decimals. Normalize by the sum of weights in
+the row and draw independently at every site.
+
+Visit fine layers first. Within a layer use increasing second
+coordinate, then first coordinate, in that lattice basis. The
+chain rule expresses the total Holevo information as a sum of
+conditional informations for the current symbol, given all
+earlier symbols. Subtract their known displacements. Each term
+can now use its own contraction. Overlapping spatial supports
+of tests at distinct steps therefore cause no inconsistency.
+
+In units $h=h_j$ the relevant disk has radius seven. The possible
+later offsets strictly inside it comprise all offsets of odd
+coordinate sum, and those of even sum with $y>0$ or $y=0,x>0$.
+Include the origin, for a total of $111$ points as illustrated
+in Fig.~\ref{fig:disk}. An offset at the circular boundary is
+invisible to clamped tests.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/disk.pdf}
+\caption{Local disk in the basis of the current layer. The
+square marks the current symbol. Filled dark points may belong
+to coarser layers and circles are later sites of the same layer.
+Pale sites have already been conditioned on. Only the current
+and potentially later sites enter the interpolation matrix.}
+\label{fig:disk}
+\end{figure}
+
+For points $x,y$ in this disk write $a_d=\abs{x-y}^2$ and
+$b_d=(49-\abs x^2)(49-\abs y^2)/49$. Its reproducing kernel is
+\begin{equation}
+ G_d(x,y)=\frac{b_d-a_d\log(1+b_d/a_d)}{16\pi},
+ \label{diskG}
+\end{equation}
+with continuous diagonal. At the boundary the numerator vanishes
+to second order in $b_d$. The singular term is
+$\abs{x-y}^2\log\abs{x-y}/(8\pi)$, the fundamental solution of
+the planar bilaplacian. The identity
+$a_d+b_d=49\abs{1-\bar y x/49}^2$ gives a harmonic logarithm in
+the disk. Its product with $a_d$ is biharmonic, as is $b_d$.
+Integration against clamped tests proves reproduction.
+
+Let $X$ be the inverse of the kernel matrix at the chosen sites.
+Invertibility follows by testing the evaluation functionals on
+bumps with disjoint supports. The minimum-norm interpolants $f_i$
+with values $\delta_{ik}$ have Gram matrix $X$, as follows by
+expressing them in the kernel basis. Set
+\begin{equation}
+ d_0=X_{00}^{-1/2}\simeq0.176920693425555305 .
+\end{equation}
+Use the norm-preserving rescaling $h f_i(\cdot/h)$ about the
+current site and assign mass $z/(h d_0)$ for a draw $z$.
+The unit direction $d_0 f_0$ sees exactly $z$. Its mean state
+has entropy $H(G_z)$, where
+\begin{equation}
+ (G_z)_{ik}=\sqrt{p_i p_k}\exp(-(z_i-z_k)^2/2).
+\end{equation}
+Here $p_i$ are the normalized alphabet probabilities. This
+clean direction alone does not reach the stated endpoint.
+
+\subsection{An orthogonal second direction}
+
+For $0\le j\le10$ classify the center by its residue $o$ modulo
+eight in both coordinates. The $32$ odd-sum residues are
+asymptotically equifrequent. For the offset indexed by $i\ne0$
+let $k_i$ be the valuation of its absolute lattice coordinate
+at $1+\ii$, capped at six. Division on even sums sends
+$(x,y)$ to $((x+y)/2,(y-x)/2)$. These valuations are fixed by
+$o$ since $(1+\ii)^6=-8\ii$. Use only responding offsets with
+$k_i<6$, from layer $j-k_i$. An absent site at the boundary can
+be supplied by independent displacement noise on the observed
+mode. This processing can only lower the conditional information.
+
+Write $B_r=X_{\rm resp,resp}$ and $v_r=X_{\rm resp,0}$. Solve
+\begin{equation}
+ \left(B_r+\diag_i\frac{4\alpha_j\Var(z_{j-k_i})}
+                      {d_0^2 2^{k_i}}\right)w=-v_r ,
+\end{equation}
+where the successive regularizers, in increasing layer order,
+are
+\begin{equation}
+ (0.8,0.8,1,1.3,1.8,2,2.5,4,6,8,10).
+\end{equation}
+Set entries of magnitude below $0.0005$ and unused entries to
+zero. These are choices defining a witness. After this operation
+put $w_0=-d_0^2 v_r^\top w_{\rm resp}$ and form the full vector
+$w$. It satisfies $(Xw)_0=0$. Thus the interpolant
+$\sum_i w_i f_i$ divided by $\sqrt{w^\top X w}$ is unit and
+orthogonal to the first direction. Its amplitude is
+\begin{align}
+ a_s z+\xi,\qquad
+ g_s&=d_0\sqrt{w^\top Xw},\qquad a_s=w_0/g_s,\notag\\
+ \xi&=\sum_{i\ne0}\frac{w_i z_{j-k_i,i}}{g_s 2^{k_i/2}} .
+ \label{noise}
+\end{align}
+The denominator scales both the desired response and the
+independent noise. The characteristic function of $\xi$ is the
+product of the single-site characteristic functions evaluated
+at the corresponding scaled arguments.
+
+\subsection{A finite quantum register}
+
+The wave functions $\sqrt{\varphi(t)}e^{\ii t b}$, with $\varphi$
+the standard normal density, have the Gram kernel of real
+coherent amplitudes $b$. They therefore give an isometric
+representation on their span. Flag a hit of the second mode
+in $[-3.5,3.5)$. On a hit decompose
+\begin{equation}
+ t=-3.5+f\Delta+x,\qquad\Delta=7/12,
+\end{equation}
+where $0\le f<12$ is integral and $0\le x<\Delta$.
+Trace over $x$ and retain the quantum index $f$. Measuring $f$
+would destroy its off-diagonal phases. On a miss keep just
+the clean mode.
+
+Set $t_f=f\Delta$, $m_{fl}=(t_f+t_l-7)/2$ and
+$D_i=\diag_f \exp(\ii t_f a_s z_i)$. Integration of the two
+square-root normal densities on a common subinterval gives
+the subnormalized hit state $D_i P D_i^*$ with
+\begin{align}
+ P_{fl}&=e^{-(t_f-t_l)^2/8}\E e^{\ii(t_f-t_l)\xi}\notag\\
+       &\quad\times[\Phi(m_{fl}+\Delta)-\Phi(m_{fl})] .
+\end{align}
+The trace is $\tau=2\Phi(3.5)-1$ for every symbol.
+The joint mean hit state has the nonzero spectrum of
+\begin{equation}
+ (G_z\otimes I)\diag_i(D_i P D_i^*).
+ \label{hit}
+\end{equation}
+Indeed, use the map sending the $i$th basis vector to
+$\sqrt{p_i}\ket{z_i}$, tensor with the identity, and cycle the
+two factors of the resulting product. This explains why the
+matrix used for the eigenvalue calculation may be non-Hermitian
+despite having a positive spectrum on its support. For binary
+layers an orthonormal clean basis avoids poor conditioning.
+
+Extend $H(A)=-\tr A\log A$ to positive subnormalized matrices,
+using the spectrum in \eqn{hit} for $H_{\rm hit}$. Flag terms
+cancel in the Holevo difference. The miss contributes
+$(1-\tau)H(G_z)$ and the hit contributes $H_{\rm hit}-H(P)$.
+The increment over the clean direction is therefore
+\begin{equation}
+ \Delta_{j,o}=H_{\rm hit}-H(P)-\tau H(G_z).
+ \label{increment}
+\end{equation}
+In particular the entropy of the clean direction cannot be
+charged a second time on the hit branch.
+
+\subsection{Rates and normalization}
+
+The independent evaluation uses $288$ bits. It reconstructs the
+kernel inverse, solves the residue systems and separates every
+threshold decision. The eigenvalue balls have positive real
+parts and imaginary parts compatible with zero. Their sums
+enclose the required traces. All $11\cdot32=352$ increments
+are positive, the smallest about $1.47\cdot10^{-8}$.
+With zero increments for $j<0$ the entropy and mass rates are
+\begin{align}
+ A&=\sum_j\frac{H(G_z)+\E_o\Delta_{j,o}}{2h_j^2},\\
+ M_d&=\sum_j \frac{\E z_j}{2d_0 h_j^3}.
+\end{align}
+Separating the two registers gives the following numerical rates
+per unit area,
+\begin{align*}
+ A_{\rm clean}&\simeq3.6130367768840143,\\
+ A_{\rm extra}&\simeq1.5405649253483208,\\
+ A&\simeq5.1536017022323350,\\
+ M_d&\simeq24.5364182931480321 .
+\end{align*}
+
+There are only $28$ layers. The boundary losses in their site
+counts are $O(T)$, by extending and shrinking the square by one
+residue tile diameter plus the excluded margin for each layer.
+The entropy is at least $AT^2-o(T^2)$ and the mean mass is
+$M_dT^2+o(T^2)$. Scaling to unit side multiplies mass by $T$.
+It follows from \eqn{defC} that
+\begin{align}
+ \Ce&\ge A(16/M_d^2)^{1/3},\\
+ 1.53795419343387856&<A(16/M_d^2)^{1/3}\notag\\
+ &<1.53795419343387857 .
+\end{align}
+This proves the lower half of the enclosure for the planar
+constant. The data specify an admissible law in the optimization.
+No assertion is made about the likelihood of its production
+in an evaporation process.
+
+\section{Returning to the sphere}\label{atlas}
+
+\subsection{The low harmonics}
+
+We now prove a quantitative version of the upper comparison.
+Take $N\ge N_*=25\cdot10^{24}$, so $R>1.4\cdot10^{12}$.
+Use a fixed degree $J=14\cdot10^9$ and split at $\ell=J$.
+For $2\le\ell<J$ the amplitude squared of a single harmonic is
+bounded by
+\begin{equation}
+ \frac{16 R^2 N^2(2\ell+1)}{4\pi W_\ell}\le N^3 .
+\end{equation}
+This follows from \eqn{addition} with the \emph{wordwise} mass
+cap. A first moment alone would not give this occupation
+estimate. Thermal comparison bounds the entropy of an oscillator
+of mean occupation $n$ by $1+\log(1+n)$. There are fewer than
+$J^2$ low modes. Their entropy satisfies
+\begin{align}
+ \frac{\Hlow}{N}
+ &\le\frac{J^2(2+3\log N)}{N}\notag\\
+ &<0.001391152<0.0014 .
+ \label{low}
+\end{align}
+The expression on the right decreases on the given range.
+Fixing the degree, as opposed to a physical wave number on the
+expanding sphere, prevents a logarithmically growing loss per
+unit area.
+
+\subsection{Effective area of an overlapping atlas}
+
+Partition the sphere by the dominant signed Cartesian coordinate.
+This gives six faces, with ties assigned arbitrarily for area
+counting. Adjacent normalized cube corners have dot product $1/3$,
+so each bounding great-circle arc has length
+$R\arccos(1/3)<1.24R$. Use stereographic coordinates on each
+face from its opposite pole, normalized at the face center.
+The metric is $\Omega^2\dd x^2$, where
+\begin{equation}
+ \Omega=(1+\abs x^2/(4R^2))^{-1}.
+\end{equation}
+Both $\abs{\nabla_x\Omega}$ and $\abs{\nabla_x\log\Omega}$
+are bounded by $1/(2R)$. On a face the minimum conformal
+factor is $(1+1/\sqrt3)/2$.
+
+Use all squares of a grid of side $d$ meeting the closed face
+and enlarge them on all sides by a margin $w_a$. Set
+\begin{align}
+ d&=0.00032 R,\qquad w_a=0.00030 d,\\
+ D&=d+2w_a,\qquad \delta=\sqrt2 d/R .
+\end{align}
+In this section $D$ denotes the enlarged side. On each enlarged
+square let $M_i$ be the supremum of $\Omega$. Even at its
+outermost point the conformal factor is above $0.77$ by the
+gradient bound and the coordinate diameter $\sqrt2 D$.
+
+An original square lies within spherical distance $\delta R$
+of the face since $\Omega\le1$. In units of $R$ any excess is
+covered by edge tubes. For a nearest point in the interior
+of an edge the normal strip costs at most $2(1.24)\delta$
+in area, by the cosine Jacobian of normal coordinates.
+The two endpoint disks cost at most $2\pi\delta^2$.
+Count all $24$ edge occurrences, including repeated ones.
+Within a chart original square interiors are disjoint.
+Finally $M_i^2/\Omega^2\le\exp(\sqrt2 D/R)$ on the original
+square. Thus
+\begin{align}
+ \Acal&=\frac1N\sum_i M_i^2 D^2\notag\\
+ &\le [1+12\delta(1.24/\pi+\delta)]
+                  (D/d)^2 e^{\sqrt2 D/R}\notag\\
+ &<1.004 .
+ \label{area}
+\end{align}
+The bound includes the seams and poles. It also bounds the
+sum of the enlarged spherical areas, divided by $N$.
+
+\subsection{Localization with clamped traces}
+
+Let $\beta_i$ equal one on the original square and taper by a
+product of two one-dimensional factors. In each coordinate use
+$1-3s^2+2s^3$ where $s$ is the distance outside the original
+interval divided by $w_a$, clamped to $[0,1]$. Extend by zero.
+First derivatives match on all seams, so piecewise second
+derivatives are weak derivatives. Put
+\begin{equation}
+ \chi_i=\beta_i/\abs{\bm\beta},\qquad \sum_i\chi_i^2=1 .
+\end{equation}
+The pointwise vector length is at least one. Both $\chi_i$
+and its normal derivative vanish at the enlarged boundary,
+and all $\chi_i$ are nonnegative.
+
+At most four supports occur per chart at any point. Each scalar
+taper has first and second derivatives bounded by $1.5/w_a$
+and $6/w_a^2$. Normalization projects first derivatives onto
+the orthogonal complement of $\bm\chi$ and divides by
+$\abs{\bm\beta}$. In two dimensions $\Delta_g=\Omega^{-2}\Delta_x$.
+These facts give
+\begin{align}
+ w_a^2\sum_i\abs{\nabla_g\chi_i}^2
+ &\le24\cdot2(1.5)^2/0.77^2<183,\\
+ w_a^2\abs{\Delta_g\bm\chi}
+ &\le 12\sqrt{24}/0.77^2+3\cdot183<650 .
+\end{align}
+For the second inequality differentiate the normalized vector
+twice. The projected Laplacian has coefficient at most
+$1/\abs{\bm\beta}$. Two mixed terms with the derivative of
+the length and the normal component together cost at most
+$3\abs{\nabla_g\bm\beta}^2/\abs{\bm\beta}^2$.
+
+For a high test $h$, set $k_0=J/R$. The harmonic expansion gives
+\begin{align}
+ \norm h_2&\le k_0^{-2}\norm{\Delta_g h}_2,\\
+ \norm{\nabla_g h}_2&\le k_0^{-1}\norm{\Delta_g h}_2 .
+\end{align}
+Expand $\Delta_g(\chi_i h)$. The cross term between
+$\chi_i\Delta_g h$ and $2\nabla_g\chi_i\cdot\nabla_g h$
+sums to zero. The other leading cross term uses
+$\sum_i\chi_i\Delta_g\chi_i=-\sum_i\abs{\nabla_g\chi_i}^2$.
+Apply Cauchy--Schwarz to that term and the triangle inequality
+to the norm of the remaining two terms. With
+$z_a=k_0 w_a=1344$ one obtains
+\begin{align}
+ \sum_i\norm{\Delta_g(\chi_i h)}_2^2
+   &\le P^2\norm h_*^2,\qquad P^2=1.0007,\label{normbound}
+\end{align}
+Here the squared norm multiplier is bounded using
+\begin{equation}
+ \frac{1+366/z_a^2+(2\sqrt{183}/z_a+650/z_a^2)^2}
+      {1-2/J^2}<P^2 .\label{normnum}
+\end{equation}
+The denominator pays for the negative gradient term in
+\eqn{starnorm}. Density extends the calculation from finite
+harmonic sums to the completed test space.
+
+\subsection{The adjoint and the total mass}
+
+Send a high test to the direct sum of the flat tests
+$\chi_i h/(P M_i)$ in chart coordinates. This is contractive
+by \eqn{normbound} since
+\begin{equation}
+ \int\abs{\Delta_x g_1}^2\dd^2x
+       =\int \Omega^2\abs{\Delta_g g_1}^2\dd A .
+\end{equation}
+The amplitudes on the direct sum come from pushing the positive
+measures $PM_i\chi_i\nu$ into each chart at coupling four.
+The adjoint recovers exactly the desired pairing by the sum of
+squares identity. This verifies the direction of the entropy
+inequality, even for an atom lying on several chart boundaries.
+
+There is one further cost. The partition preserves the pairing,
+but the sum of the assigned masses involves $\sum_i\chi_i$.
+Rotate the atlas as a whole with Haar measure and put
+$m_i=\E\int\chi_i\dd\nu$. The rotation mean of $\sum_i m_i$
+is at most $\int\sum_i\chi_i\dd A$, since the mean total mass
+is at most $N$. Pointwise Cauchy--Schwarz bounds the sum by
+the square root of the number of supports. A second application
+under the area integral gives
+\begin{equation}
+ \sum_i m_i\le\sqrt{N\sum_i{\rm area}(\supp\chi_i)}
+ \le N\sqrt{\Acal}
+\end{equation}
+for at least one rotation. That single rotation serves the entire
+ensemble. Choosing it separately for each word would change
+the channel in the comparison.
+
+Use subadditivity for the chart outputs with budgets
+$B_i=4DPM_i m_i$. Their words may be correlated. By
+\eqn{allbudget} and H\"older with exponents $3$ and $3/2$,
+\begin{align}
+ \Hhigh&\le\Upl\sum_i(DPM_i m_i)^{2/3}\notag\\
+ &\le\Upl P^{2/3}(\Acal N)^{1/3}(N\sqrt{\Acal})^{2/3}.
+ \label{high}
+\end{align}
+Hence $\Hhigh/N\le\Upl(P^2\Acal^2)^{1/3}<3.48924$.
+Adding \eqn{low} proves \eqn{finiteclaim}. The two factors of
+$\Acal$ account separately for area and assigned mass.
+
+\subsection{The two limits}
+
+For the asymptotic upper comparison repeat the construction with
+$d/R=w_a/d=N^{-1/16}$ and $J=\lceil N^{1/4}\rceil$.
+The effective area tends to one and $Jw_a/R$ tends to infinity,
+so the squared norm multiplier can tend to one as well.
+The low loss is $O(N^{-1/2}\log N)$. Use the actual planar
+supremum in place of $\Upl$ in \eqn{high}. This gives
+$\limsup H_{\le}(N)/N\le\Ce$.
+
+For the other direction it is convenient to return to the
+unit sphere of area $A_s=4\pi$ with amplitude coupling
+$B_s=4R N$ to the probability word in the unit-sphere test
+norm. Then $A_s B_s^2=16N^3$. Fix a finite unit-square law of
+mean mass $b_s>0$, entropy $H_c$ and alphabet size $m_s$.
+For small fixed $\epsilon>0$ take squares of angular side
+\begin{equation}
+ h^3=\frac{A_s b_s}{(1-2\epsilon)B_s}.
+\end{equation}
+Use disjoint asymptotically flat charts in antipodal pairs.
+For example subdivide the six faces into patches of diameter
+of order $\sqrt h$, use centered stereographic coordinates
+in each patch and retain the squares wholly within it. The
+discarded strip has area $O(h/\sqrt h)$ because the total
+perimeter is $O(1/\sqrt h)$. Metric distortion is $o(1)$.
+Reflect the layout on the opposite hemisphere, including
+the orientation of every square. The number of cells is
+$n_c=(1+o(1))A_s/h^2$.
+
+Extend a unit-square test to a cell without multiplying its
+height. Its spherical norm is at most $(1+o(1))/h$ by the
+conformal Laplacian formula and the favorable sign of the
+gradient term. The same estimate holds in direct sum by disjoint
+supports. Projecting away degrees zero and one leaves this
+seminorm unchanged. Multiplication by $h/(1+\epsilon)$ thus
+gives a contraction for large $N$. For independent cell words
+use the mass multiplier $(1+\epsilon)/(B_s h)$. The two
+multipliers and the channel coupling cancel exactly.
+
+The expected total mass tends to
+$(1+\epsilon)(1-2\epsilon)<1-\epsilon$. By antipodal pairing
+the expected dipole is zero. Variances of the mass and the
+dipole components are $O(h^{-2}/(B_s h)^2)=o(1)$ by finiteness
+of the alphabet. With probability tending to one the reserve
+mass exceeds $\epsilon/2$ and the residual dipole has length
+at most $\epsilon/6$. The complement of the open squares is
+$O(h)$-dense, so its convex hull contains the ball of radius
+$1/2$ for small $h$, as seen by testing support functions in
+each direction. Place the reserve there to cancel the dipole
+and attain unit mass. All the unprojected cell tests vanish on
+that complement. Projection only subtracts a common constant
+in the pairing because mass and dipole are now fixed.
+
+If the discarded probability is $p=o(1)$, the mixture flag
+inequality bounds the lost information by
+$h_2(p)+p n_c\log m_s$ for the probability-weighted good part.
+The reconstructed product ensemble on good words therefore
+has entropy at least $n_c H_c-o(n_c)$. Apply the contraction,
+divide by $N$, and let $\epsilon$ decrease to zero. The lower
+limit is at least $16^{1/3}H_c/b_s^{2/3}$. Taking the supremum
+proves Theorem~\ref{main} since $H_{=}\le H_{\le}$. Neither
+spherical list estimate of \sect{normalization} is needed in
+this limiting argument.
+
+\section{The conditional observation time}\label{time}
+
+\subsection{Excluding small bandwidths}
+
+Let $S$ denote the entropy of the hole. For Schwarzschild
+$S=\Sch$. For a comparison in Kerr entropy units at the same
+mass set
+\begin{equation}
+ f=(1+\sqrt{1-\chi^2})/2,\qquad S=f\Sch ,
+\end{equation}
+where $\chi$ is the dimensionless spin and $1/2\le f\le1$.
+This comparison assumes the same channel and mass constraint.
+The spin enters here only through the entropy conversion.
+
+Suppose $\Hsoft\ge S\ge10^{26}$. For $0<N<N_*$ the normalized
+words at $N$ are obtained from the same words at $N_*$ by
+multiplying all amplitudes by $(N/N_*)^{3/2}$. The normalized
+radial modes may be identified isometrically first.
+Lemma~\ref{contraction} then gives
+\begin{equation}
+ \Hsoft\le H_{\le}(N_*)<3.492 N_*=8.73\cdot10^{25}.
+\end{equation}
+This violates the demand. At $N=0$ the signal is vacuum.
+On the remaining branch use \eqn{finiteclaim} and $fN^3=SL$.
+Cubing $S\le3.492 N$ and dividing gives
+\begin{equation}
+ L\ge fS^2/3.492^3>0.02348428\,f S^2 .
+ \label{clockexact}
+\end{equation}
+At fixed mass the factor multiplying $\Sch^2$ is consequently
+$f^3$. At fixed hole entropy the factor multiplying $S^2$ is
+$f$. Confusing these comparisons would give a different
+spin dependence.
+
+For a sharp band one sufficient pair of assumptions is
+\begin{equation}
+ \omega_{\max} T_{\rm evap}\le1,\qquad
+ \omega_{\min} T_{\rm obs}\ge1 .
+\end{equation}
+They imply $L\le\log(\clockratio)$. Taking $f=1$ proves
+Theorem~\ref{clock}. Finite observation duration by itself does
+not imply sharp cutoffs. Nor does an arbitrary physical soft
+sector necessarily consist of modes with the common radial
+profile \eqref{profile}.
+
+\subsection{Finite news and a rectangular profile}
+
+For comparison, assume a finite-news description has a
+pure-signal simulator with effective level bounded by
+$\log(\clockratio)$ plus the mean logarithmic separation
+cost of a common nonnegative normalized pulse. For a rectangle
+of duration $T_{\rm evap}$ in the observation window the
+dimensionless separation of two independent uniform times
+has density $2(1-s)$ on the unit interval. The allowance is
+\begin{equation}
+ 2\int_0^1(1-s)(-\log s)\dd s=3/2.
+\end{equation}
+In this case the exact log-time inequality loses $3/2$.
+The rounded coefficient still holds since
+\begin{equation}
+ (3.492^{-3}-0.02348428)f S^2>3/2
+\end{equation}
+throughout the stated range. This extension requires the
+effective comparison and the entropy demand on its bounded
+quantity. A local simulation bounding only restricted Holevo
+information requires a demand on that information or on the
+simulator entropy. A hidden purifier could remain entirely
+unobserved by the restricted detector. A different pulse also
+requires its own time allowance.
+
+\subsection{What the gains compare}
+
+The baseline angular estimate in the earlier clamped analysis
+used the denominator
+\begin{equation}
+ U_b=4\sqrt3\,\pi(8e^{3/2}/\pi)^{2/3}
+                >110.3295168 .
+\end{equation}
+Let $U_b'=110.3295168$ be the truncated value. The
+coefficient of $fS^2$ for a given $U$ is $U^{-3}$. The gain
+over the baseline coefficient is thus at least $(U_b'/U)^3$.
+We list this last expression in Table~\ref{gains}, using the
+displayed values of $U$.
+
+\begin{table}[!htb]
+\caption{Coefficients of the logarithmic observation bound.
+Reciprocal cubes are truncated. Ratios use the untruncated
+reciprocal cubes and are rounded to the nearest hundredth.
+Only the last row includes the finite geometric allowances.}
+\label{gains}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Estimate & $U$ & $U^{-3}$ & Ratio\\
+\midrule
+Corrected grid &4.65461&0.00991631023&13\,317.58\\
+Shifted grid &3.768230&0.01868907434&25\,099.38\\
+Seven rows &3.479151&0.02374543694&31\,890.06\\
+Finite sphere &3.492&0.02348428244&31\,539.33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain is $31{,}539.33$ at finite entropy and $31{,}890.06$
+in the limit. Both figures compare the certified lower-bound
+coefficient in the log-time inequality. The physical evaporation
+time is unchanged. The limiting entry is an asymptotic comparison
+of ceilings. Substituting it for the finite denominator in
+\eqn{clockexact} would remove the cost of the atlas without
+justification. The earlier shifted-grid endpoint follows in
+particular from the new stronger estimate. Its exploratory
+floating-point intervals are unnecessary in the proof. A
+stronger inequality likewise gives no retrospective justification
+for the halved angular charge.
+
+\section{Verification and its limits}\label{formal}
+
+\subsection{Formal statements}
+
+Lean $4.37.1$ checked all $53$ named theorems with warnings
+treated as errors. Of these, $41$ are in \file{Certificate.lean}
+and $12$ in \file{Entropy.lean}. Reimport and inspection of every theorem gave only
+the standard axioms \file{propext}, \file{Classical.choice}
+and \file{Quot.sound}. There are zero occurrences of
+\file{sorry} in the proof sources and no project axioms.
+
+The first file proves algebra for the mark charges, occupations,
+tangent, rounded counts, interpolation, some geometric inequalities
+and the arithmetic with supplied upper allowances. It proves
+the Lorentzian and arcsine integral identities and a scalar
+contradiction for the measured normal inequality. The second
+starts with the occupation and entropy functions and proves
+\eqn{gi} for every positive real spectral level. In particular
+it derives the derivative, integrates the layers and checks
+integrability for the two exchanges. The positive integration
+argument uses a nonzero evaluated integral to rule out the
+default zero integral assigned to nonintegrable functions in
+the library. The endpoint $t=1$ is excluded almost everywhere.
+
+The quantum channel reduction, the contraction and contact
+arguments, the continuum Fourier estimates and the finite-sphere
+stereographic comparison are written mathematical proofs.
+The ball arithmetic is a separate numerical certificate.
+For example, the formal planar addition takes outward decimals
+as inputs, while the clock implication assumes the entropy
+inequality and its normalization. These dependencies delimit
+what a successful kernel check establishes.
+
+\subsection{Arithmetic and deliberately altered inputs}
+
+Both upper calculations ran at $256$ and $512$ bits on three
+hosts, one arm64 and two x86-64, with one FLINT thread per
+calculation and \file{python-flint} version $0.9.0$. All six
+primary runs agree at the displayed precision. The six separate
+runs of the independent implementation agree on its finer sum.
+That implementation uses the same design data and arithmetic
+library, with different transforms, quadrature and position
+grids. Agreement across machines checks reproducibility, while
+the changes of formulas and grids test different sources of
+error. Neither can validate a mistaken common physical model.
+
+In the formal controls all $21$ changed declarations produced
+diagnostics in the combined module and each change was also
+rejected in isolation. An additional live change replacing
+$\pi/2$ by $\pi/4$ in the final entropy integral failed in
+that theorem. Failure of an altered proof tests sensitivity
+of the proof script and need not disprove an altered claim.
+
+The first six numerical controls change the angular denominator,
+halve the entropy integral, raise $J$ to $2\cdot10^{10}$, weaken
+the compact amplitude, raise the final count slope to
+$0.71050697$, or tighten the primary target to $3.479150$.
+All six failed at their specified assertions. The last of these
+tests the chosen primary allowances. The independent computation
+in fact goes below that tighter target.
+
+Two additional controls are important precisely because the
+terminal inequality alone accepts them. Halving the position
+slope in \eqn{loc} gives a spurious upper sum near
+$3.394803145361860$. Replacing the mean level conditional on
+a fine sample by one gives about $3.476085029226038$.
+The checks now recompute the trace and determinant contribution
+and the level expectation inside the actual row construction
+for both reference widths. They pass on the intact program
+and reject both undercharges at the specific coefficient.
+Thus the numerical tests cover eight changes in all.
+
+\section{Conclusions}
+
+The cube-root scale follows from a clamped testing problem
+with a positive mass constraint. At this scale an auxiliary
+classical description can be useful even when it systematically
+underpredicts some frequencies. Its value depends on how one
+accounts for nearby pairs. Their separation controls both the
+cost of the bias and the amount that count rounding saves.
+The local treatment of those two effects leads to
+\eqn{bracket}, with a separate lattice construction on the lower
+side. The finite comparison shows how much of this improvement
+survives the curvature and overlap of a spherical cover.
+
+There are two distinct remaining optimization questions.
+One is whether a better classical record can lower the envelope.
+The other is how much is lost between any such construction
+and the quantum state dual. Even a global solution of the first
+problem would require a new equality argument to solve the
+second. The finite observation implication also remains
+conditional on a particular purifying system, a leading coherent
+reduction and a frequency-to-time relation. A claim about quantum
+transmission, a Page curve or arbitrary gravitational observables
+would require additional physical input.
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

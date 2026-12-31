@@ -1,0 +1,28 @@
+REJECT 256 duplicate x at profiles 14 assert all(i<j for i,j in zip(x,x[1:]))
+REJECT 512 duplicate x at profiles 14 assert all(i<j for i,j in zip(x,x[1:]))
+REJECT 256 zero slope at profiles 24 assert len(raw)==len(dx) and all(type(a)==int and a>0 for a in raw)
+REJECT 512 zero slope at profiles 24 assert len(raw)==len(dx) and all(type(a)==int and a>0 for a in raw)
+REJECT 256 huge slope at profiles 32 assert rad>0
+REJECT 512 huge slope at profiles 32 assert rad>0
+REJECT 256 inflate base target at profiles 59 assert s2*(1+r(65,100)*z)<r(193,100) and (L+(M-L)*t)**2<2
+REJECT 512 inflate base target at profiles 59 assert s2*(1+r(65,100)*z)<r(193,100) and (L+(M-L)*t)**2<2
+REJECT 256 truncate shift grid at profiles 22 assert len(data['rows'])==25
+REJECT 512 truncate shift grid at profiles 22 assert len(data['rows'])==25
+REJECT 256 skip first strip at legacy 123 assert lo==end and hi>lo
+REJECT 512 skip first strip at legacy 123 assert lo==end and hi>lo
+REJECT 256 undercut threshold at legacy 78 assert H>0 and 8*J<N*t+4*a*g
+REJECT 512 undercut threshold at legacy 78 assert H>0 and 8*J<N*t+4*a*g
+extra data controls PASS
+REJECT 256 403,1000 -> 400,1000 at profiles 37 assert 4*D[0]/3 < r(400,1000)
+REJECT 512 403,1000 -> 400,1000 at profiles 37 assert 4*D[0]/3 < r(400,1000)
+REJECT 256 64015,100000 -> 641,1000 at profiles 60 assert base*(1+r(505,1000)*z)>r(641,1000),(a,i,base*(1+r(505,1000)*z))
+REJECT 512 64015,100000 -> 641,1000 at profiles 60 assert base*(1+r(505,1000)*z)>r(641,1000),(a,i,base*(1+r(505,1000)*z))
+REJECT 256 9504,10000 -> 951,1000 at domain 55 assert depth<45,(a,b,l,h,depth)
+REJECT 512 9504,10000 -> 951,1000 at domain 55 assert depth<45,(a,b,l,h,depth)
+REJECT 256 3695,10000 -> 375,1000 at domain 55 assert depth<45,(a,b,l,h,depth)
+REJECT 512 3695,10000 -> 375,1000 at domain 55 assert depth<45,(a,b,l,h,depth)
+REJECT 256 9656,10000 -> 9657,10000 at poynting 35 assert floor>r(9657,10000)
+REJECT 512 9656,10000 -> 9657,10000 at poynting 35 assert floor>r(9657,10000)
+REJECT 256 2*e2*r0*h -> 3*e2*r0*h at poynting 17 assert raw-4*m*s**2==2*(a**2*m+a**2*r0-m*r0**2+r0**3)*((1-3*x**2)*s-2*x*a**2*(x-x**3))
+REJECT 512 2*e2*r0*h -> 3*e2*r0*h at poynting 17 assert raw-4*m*s**2==2*(a**2*m+a**2*r0-m*r0**2+r0**3)*((1-3*x**2)*s-2*x*a**2*(x-x**3))
+original substitutions at both precisions PASS

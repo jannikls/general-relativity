@@ -1,0 +1,32 @@
+\input{style}
+\path[use as bounding box] (0,0) rectangle (474,208);
+\head{0}{196}{(a) Added power at fixed remnant}
+\head{249}{196}{(b) Gain after fitting mass and spin}
+\legendpair{150}{175}
+\foreach \y in {0,20,40,60,80}{
+\draw[grid] (30,34+1.48*\y)--(222,34+1.48*\y);
+\node[left] at (27,34+1.48*\y){$\y$};}
+\draw (30,152.4)--(30,34)--(222,34);
+\foreach \x in {4,6,8,10.5,12,16,20}{
+\draw (12*\x-18,34)--++(0,-3) node[below]{$\x$};}
+\node at (126,6){Start after peak, in units of $t_M$};
+\draw[navy,line width=1.1pt] plot coordinates {(30,124.176) (54,136.392) (78,118.70) (108,46.5215) (126,38.387) (174,36.703) (222,36.239)};
+\draw[rust,line width=1.1pt,dashed] plot coordinates {(30,56.685) (54,47.363) (78,35.4756) (108,39.138) (126,41.873) (174,36.988) (222,39.240)};
+\foreach \x/\y in {30/124.176,54/136.392,78/118.70,108/46.5215,126/38.387,174/36.703,222/36.239}{\pointa{\x}{\y}}
+\foreach \x/\y in {30/56.685,54/47.363,78/35.4756,108/39.138,126/41.873,174/36.988,222/39.240}{\pointb{\x}{\y}}
+\node[right,text=navy] at (65,140){$69.18$};
+\node[right,text=navy] at (109,56){$8.46$};
+\foreach \y in {0,10,20,30}{
+\draw[grid] (282,34+3.947*\y)--(464,34+3.947*\y);
+\node[left] at (279,34+3.947*\y){$\y$};}
+\draw (282,152.4)--(282,34)--(464,34);
+\foreach \x/\lo/\hi/\mid/\obs/\c in {313/.819/10.625/3.911/25.828/navy,344/1.162/10.685/4.472/4.222/rust,402/.992/10.797/4.194/7.709/navy,433/1.454/11.840/4.518/3.715/rust}{
+\draw[draw=\c!20,line width=10pt] (\x,34+3.947*\lo)--(\x,34+3.947*\hi);
+\draw[ink] (\x-6,34+3.947*\mid)--++(12,0);}
+\pointa{313}{135.94}\pointa{402}{64.43}
+\pointb{344}{50.66}\pointb{433}{48.66}
+\foreach \x/\y/\n/\c in {313/145/2/navy,344/85/540/rust,402/86/167/navy,433/90/637/rust}{
+\node[text=\c] at (\x,\y){$\n$};}
+\node at (328,22){$6$};\node at (417,22){$10.5$};
+\node at (373,6){Start after peak, in units of $t_M$};
+\input{end}

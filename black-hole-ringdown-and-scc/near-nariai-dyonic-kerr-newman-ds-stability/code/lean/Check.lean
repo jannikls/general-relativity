@@ -1,0 +1,46 @@
+module
+import Stability
+
+#print axioms Stability.row_one
+#print axioms Stability.row_two
+#print axioms Stability.split_time
+#print axioms Stability.split_space
+#print axioms Stability.flux
+#print axioms Stability.symbol_symm
+#print axioms Stability.flux_form
+#print axioms Stability.split_dissipation
+#print axioms Stability.scalar_dissipation
+#print axioms Stability.polar_rotation
+#print axioms Stability.radial_gap
+#print axioms Stability.orbit_bound
+#print axioms Stability.escape
+#print axioms Stability.global_bulk
+#print axioms Stability.weight400
+#print axioms Stability.weight_identity
+#print axioms Stability.weight_derivative
+#print axioms Stability.outward_energy
+#print axioms Stability.face_symbol
+#print axioms Stability.null_identity
+#print axioms Stability.timelike_lower
+#print axioms Stability.null_lower
+#print axioms Stability.face_interpolation
+#print axioms Stability.row_determinants
+#print axioms Stability.principal_row
+#print axioms Stability.principal_control
+#print axioms Stability.lower_order_cost
+#print axioms Stability.bulk_cost
+#print axioms Stability.outgoing_cost
+#print axioms Stability.rate_budget
+#print axioms Stability.data_order
+#print axioms Stability.smoothing_start
+#print axioms Stability.smoothing_step
+#print axioms Stability.coupling_cost
+#print axioms Stability.triangular_estimate
+#print axioms Stability.fourier_weight
+#print axioms Stability.tailBound
+#print axioms Stability.polynomial_limit
+#print axioms Stability.trace_squeeze
+#print axioms Stability.generalized_reduction
+#print axioms Stability.slabHyp
+#print axioms Stability.diagonal_exclusion
+#print axioms Stability.triangular_exclusion

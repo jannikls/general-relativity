@@ -1,0 +1,219 @@
+proof run temporary-directory
+Thu Dec 31 01:53:09 UTC 2026
+Linux x86_64
+Thu Dec 31 01:53:09 UTC 2026
+f78cbb705fb09d528105d2166a60e032c21636934cefbed4798194755cbef4e0  Erasure.lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Audit.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.gravity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.free_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.redshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.onset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.wash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.helical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.nonlinear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.helical_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.finite_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.corrected_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+base PASS
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Charge.lean	2026-12-31 01:53:11.794070287 +0000
+@@ -34,7 +34,7 @@
+ theorem gravity (c : ℝ) (N G p : ℝ → ℝ)
+     (hN : ∀ t, HasDerivAt N (c * p t) t)
+     (hG : ∀ t, HasDerivAt G (p t) t) (s t : ℝ) :
+-    N t - c * G t = N s - c * G s := by
++    N t + c * G t = N s - c * G s := by
+   simpa using ledger c 0 N G G p p (by simpa using hN) hG hG s t
+ 
+ theorem free_envelope (p q h : ℝ) :
+Charge.lean:38:2: error: Type mismatch: After simplification, term
+Charge.lean:68:4: error: linarith failed to find a contradiction
+Charge.lean:38:2: error: Type mismatch: After simplification, term
+  ledger c 0 N G G p p
+    (Eq.mpr
+      (id
+        (forall_congr fun t =>
+          HasDerivAt.congr_simp N N (Eq.refl N) (c * p t + 0 * p t) (c * p t)
+            (Eq.trans (congrArg (HAdd.hAdd (c * p t)) (zero_mul (p t))) (add_zero (c * p t))) t t (Eq.refl t)))
+      hN)
+    hG hG s t
+ has type
+  N t - c * G t = N s - c * G s
+but is expected to have type
+  N t + c * G t = N s - c * G s
+Charge.lean:68:4: error: linarith failed to find a contradiction
+case h1
+c : ℝ
+N G p a : ℝ → ℝ
+s C : ℝ
+rejected Charge
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Redshift.lean	2026-12-31 01:53:13.862025032 +0000
+@@ -45,7 +45,7 @@
+   · nlinarith [sq_nonneg (p+h*q), sq_nonneg p]
+ 
+ theorem redshift (a p q h : ℝ) (ha : 0 < a) (hh : h^2 ≤ 1) :
+-    |((q-h*p)/a)^2 - (p/a)^2| ≤ 2*(p^2+q^2)/a^2 := by
++    |((q-h*p)/a)^2 - (p/a)^2| ≤ 2*(p^2+q^2)/a^3 := by
+   rw [div_pow, div_pow, ← sub_div, abs_div, abs_of_pos (sq_pos_of_pos ha)]
+   apply div_le_div_of_nonneg_right _ (sq_nonneg a)
+   exact (free_envelope p q h).trans (mul_le_mul_of_nonneg_right
+Redshift.lean:50:2: error: Tactic `apply` failed: could not unify the type of `div_le_div_of_nonneg_right ?m.158 (sq_nonneg a)`
+Redshift.lean:50:2: error: Tactic `apply` failed: could not unify the type of `div_le_div_of_nonneg_right ?m.158 (sq_nonneg a)`
+  ?m.155 / a ^ 2 ≤ ?m.156 / a ^ 2
+with the goal
+  |(q - h * p) ^ 2 - p ^ 2| / a ^ 2 ≤ 2 * (p ^ 2 + q ^ 2) / a ^ 3
+
+a p q h : ℝ
+ha : 0 < a
+hh : h ^ 2 ≤ 1
+⊢ |(q - h * p) ^ 2 - p ^ 2| / a ^ 2 ≤ 2 * (p ^ 2 + q ^ 2) / a ^ 3
+rejected Redshift
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Initial.lean	2026-12-31 01:53:15.979978675 +0000
+@@ -70,7 +70,7 @@
+   simpa using (vanish a G C ha bound).const_mul c
+ 
+ theorem split (c Gi Ge q : ℝ) (initial : q = c*Gi) :
+-    q + c*(Ge-Gi) = c*Ge := by rw [initial]; ring
++    q + c*(Ge+Gi) = c*Ge := by rw [initial]; ring
+ 
+ theorem onset (A b a : ℝ) :
+     (A*b/a)^2 + (0 - (A*b/a)^2) = 0 := by ring
+Initial.lean:73:28: error: unsolved goals
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Initial.lean:73:28: error: unsolved goals
+c Gi Ge q : ℝ
+initial : q = c * Gi
+⊢ c * Gi * 2 + c * Ge = c * Ge
+rejected Initial
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Nonlinear.lean	2026-12-31 01:53:18.064933033 +0000
+@@ -91,7 +91,7 @@
+ theorem helical (n m x y : ℝ) :
+     -2*((m+n)*(m-n)^2 + m*(2*(x+y)^2+2*(x+y)*(x-y)-4*(x-y)^2)
+          + n*(2*(x-y)^2+2*(x+y)*(x-y)-4*(x+y)^2)) =
+-    8*(n+m)*(y^2-(n-m)^2/4) + 24*(n-m)*x*y := by ring
++    8*(n+m)*(y^2-(n-m)^2/4) + 23*(n-m)*x*y := by ring
+ 
+ theorem nonlinear_bound (n m x y : ℝ) (hm : |n+m| ≤ 17) (hs : |n-m| ≤ |n+m|) :
+     |8*(n+m)*(y^2-(n-m)^2/4) + 24*(n-m)*x*y| ≤
+Nonlinear.lean:94:46: error: unsolved goals
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Nonlinear.lean:94:46: error: unsolved goals
+n m x y : ℝ
+⊢ m * n ^ 2 * 2 - m * x * y * 24 + m * y ^ 2 * 8 + m ^ 2 * n * 2 - m ^ 3 * 2 + n * x * y * 24 + n * y ^ 2 * 8 -
+      n ^ 3 * 2 =
+    m * n ^ 2 * 2 - m * x * y * 23 + m * y ^ 2 * 8 + m ^ 2 * n * 2 - m ^ 3 * 2 + n * x * y * 23 + n * y ^ 2 * 8 -
+      n ^ 3 * 2
+rejected Nonlinear
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Bound.lean	2026-12-31 01:53:20.155887251 +0000
+@@ -114,7 +114,7 @@
+ theorem helical_decay (n m x y a J : ℝ) (ha : 0 < a)
+     (hm : |n+m| ≤ 17) (hs : |n-m| ≤ |n+m|)
+     (energy : a^2*(3*x^2+y^2+(n-m)^2/4) ≤ 2*J) :
+-    |8*(n+m)*(y^2-(n-m)^2/4) + 24*(n-m)*x*y| ≤ 544*J/a^2 := by
++    |8*(n+m)*(y^2-(n-m)^2/4) + 24*(n-m)*x*y| ≤ 200*J/a^2 := by
+   apply (nonlinear_bound n m x y hm hs).trans
+   apply (le_div_iff₀ (sq_pos_of_pos ha)).2
+   linarith
+Bound.lean:120:2: error: linarith failed to find a contradiction
+Bound.lean:120:2: error: linarith failed to find a contradiction
+n m x y a J : ℝ
+ha : 0 < a
+hm : |n + m| ≤ 17
+hs : |n - m| ≤ |n + m|
+energy : a ^ 2 * (3 * x ^ 2 + y ^ 2 + (n - m) ^ 2 / 4) ≤ 2 * J
+a✝ : 200 * J < 272 * (3 * x ^ 2 + y ^ 2 + (n - m) ^ 2 / 4) * a ^ 2
+⊢ False
+failed
+rejected Bound
+Thu Dec 31 01:53:22 UTC 2026
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Onset.lean	2026-12-31 01:53:22.239841616 +0000
+@@ -73,7 +73,7 @@
+     q + c*(Ge-Gi) = c*Ge := by rw [initial]; ring
+ 
+ theorem onset (A b a : ℝ) :
+-    (A*b/a)^2 + (0 - (A*b/a)^2) = 0 := by ring
++    (A*b/a)^2 + (0 + (A*b/a)^2) = 0 := by ring
+ 
+ theorem wash (w c Gi : ℝ) : w*(c*Gi) + c*(0-Gi) = (w-1)*c*Gi := by ring
+ 
+Onset.lean:76:39: error: unsolved goals
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Onset.lean:76:39: error: unsolved goals
+A b a : ℝ
+⊢ A ^ 2 * b ^ 2 * a⁻¹ ^ 2 * 2 = 0
+rejected Onset
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Constant.lean	2026-12-31 01:53:24.320796038 +0000
+@@ -23,7 +23,7 @@
+     (hN : ∀ t, HasDerivAt N (c * p t + z * f t) t)
+     (hG : ∀ t, HasDerivAt G (p t) t)
+     (hW : ∀ t, HasDerivAt W (f t) t) (s t : ℝ) :
+-    N t - c * G t - z * W t = N s - c * G s - z * W s := by
++    N t - c * G t + z * W t = N s - c * G s - z * W s := by
+   have h : ∀ x, HasDerivAt (fun y => N y - c * G y - z * W y) 0 x := by
+     intro x
+     convert ((hN x).sub ((hG x).const_mul c)).sub ((hW x).const_mul z) using 1
+Constant.lean:31:2: error: Type mismatch
+Constant.lean:31:2: error: Type mismatch
+  is_const_of_deriv_eq_zero (fun x => HasDerivAt.differentiableAt (h x)) (fun x => HasDerivAt.deriv (h x)) t s
+has type
+  N t - c * G t - z * W t = N s - c * G s - z * W s
+but is expected to have type
+  N t - c * G t + z * W t = N s - c * G s - z * W s
+rejected Constant
+--- Erasure.lean	2026-12-31 01:52:36.000000000 +0000
++++ Factor.lean	2026-12-31 01:53:26.430749819 +0000
+@@ -15,7 +15,7 @@
+ theorem mode (k : ℝ) (b d : ℝ → ℝ) (x e : ℝ)
+     (b' : HasDerivAt b (d x) x) (d' : HasDerivAt d e x) :
+     HasDerivAt (fun t => k * (d t ^ 2 - k ^ 2 * b t ^ 2))
+-      (2 * k * d x * (e - k ^ 2 * b x)) x := by
++      (3 * k * d x * (e - k ^ 2 * b x)) x := by
+   convert ((d'.pow 2).sub ((b'.pow 2).const_mul (k ^ 2))).const_mul k using 1
+   ring
+ 
+Factor.lean:18:45: error: unsolved goals
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Factor.lean:18:45: error: unsolved goals
+case e'_9
+k : ℝ
+b d : ℝ → ℝ
+x e : ℝ
+b' : HasDerivAt b (d x) x
+d' : HasDerivAt d e x
+⊢ k * d x * e * 3 - k ^ 3 * d x * b x * 3 = k * d x * e * 2 - k ^ 3 * d x * b x * 2
+rejected Factor
+verified 16 base axiom reports, 8 rejected
+Thu Dec 31 01:53:28 UTC 2026
+clean temporary-directory

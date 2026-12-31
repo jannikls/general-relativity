@@ -1,0 +1,34 @@
+\def\figwidth{490pt}\def\figheight{173pt}\input{common}
+\scene{
+\node[anchor=west] at (3,162) {\textbf{(a)}\quad Orbit space};
+\node[anchor=west] at (244,162) {\textbf{(b)}\quad Signed response};
+\draw[guide] (237,3)--(237,168);
+\begin{scope}[shift={(111,36)}]
+\draw[axis,->] (-100,0)--(108,0) node[right] {$z$};
+\draw[axis,->] (0,0)--(0,104) node[above] {$\rho$};
+\foreach \a/\b in {56/33.332,72/56.205,91/79.095}{
+ \draw[slate!68,line width=.6pt] (\a,0) arc[start angle=0,end angle=180,x radius=\a pt,y radius=\b pt];}
+\foreach \sg in {-1,1}{
+ \foreach \k in {0.4,0.8}{
+ \draw[slate!47,line width=.55pt,dashed] plot[samples=60,domain=0:1.4] ({\sg*\k*45* (exp(\x)+exp(-\x))/2},{45*sqrt(1-\k*\k)*(exp(\x)-exp(-\x))/2});}}
+\draw[ink,line width=1.2pt] (-45,0)--(0,0);
+\draw[red,line width=1.2pt] (0,0)--(45,0);
+\foreach \x/\lab in {-45/-1,0/0,45/1}{
+ \fill[ink] (\x,0) circle (1.85pt);\node[below] at (\x,-3) {$\lab$};}
+\node[ink] at (-22,10) {$W_+$};
+\node[red] at (22,10) {$W_-$};
+\node[slate] at (-82,-11) {$\phi$};
+\node[slate] at (82,-11) {$\phi$};
+\node[slate] at (0,-28) {Two equal adjacent rods};
+\end{scope}
+\foreach \x/\lab in {285/-10^{-2},330/-10^{-4},372/0,414/10^{-4},459/10^{-2}}{
+ \draw[guide] (\x,33)--(\x,143);
+ \node[slate,below] at (\x,30) {$\lab$};}
+\foreach \y/\lab/\x/\col in {130/11/464.205/ink,103/21/303.846/red,76/31/427.961/ink,49/33/412.987/ink}{
+ \node at (258,\y) {$K_{\lab}$};
+ \draw[\col,line width=1.1pt] (372,\y)--(\x,\y);
+ \fill[\col] (\x,\y) circle (2.5pt);}
+\draw[axis] (372,32)--(372,143);
+\foreach \x in {350,394}{\draw[slate] (\x,32)--+(2,5) (\x+3,32)--+(2,5);}
+\node[slate] at (372,7) {Logarithmic magnitude on each side};
+}

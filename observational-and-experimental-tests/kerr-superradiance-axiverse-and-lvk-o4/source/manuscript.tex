@@ -1,0 +1,961 @@
+% Use pdfLaTeX with REVTeX 4.2, Palatino and the Pazo math fonts.
+% Run pdflatex manuscript, bibtex manuscript, then pdflatex manuscript three times.
+% The bibliography is supplied for systems that use precompiled references.
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Certified four-dimensional Kerr scalar superradiance subintervals for electromagnetic black-hole spins and exploratory O4a/O4b gravitational-wave population tests}}
+\newcommand{\wi}{w_{\rm I}}
+\renewcommand{\wr}{w_{\rm R}}
+\newcommand{\wh}{\Omega_{\rm H}}
+\newcommand{\crit}{w_{\rm req}}
+\newcommand{\floorw}{w_{\rm floor}}
+\newcommand{\occ}{N_{\Delta}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\sun}{M_{\odot}}
+\newcommand{\eff}{\chi_{\rm eff}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\cf}{\mathrm{CF}}
+\newcommand{\sg}{\sigma_0}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\columnsep}{18pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title{Certified four-dimensional Kerr scalar superradiance subintervals for electromagnetic black-hole spins and exploratory O4a/O4b gravitational-wave population tests}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+How much of a mass window inferred from a black-hole spin can be checked at \emph{every} scalar mass? For a minimally coupled test scalar on subextremal Kerr, we enclose the infinite radial continued fraction and bound its residual along polynomial approximations to the spectrum. In the sectors $\ell=m=1$ through $4$, we obtain 42 continuous fast-growth subintervals in 13 of 16 scenarios for 9 of 11 electromagnetic sources. The 322 intervals include $[4.46245,4.49694]\times10^{-12}\eV$ for M33 X-7 and $[3.53773,3.56120]\times10^{-17}\eV$ for Ark 564. The wider numerical windows have paired endpoint tests and partial interior coverage. For M87*, replacing the leading growth law at fixed assumptions moves the estimated lower edge of a two-mass intersection by $+16.18205\%$. These linear timing results condition on specified spins and clocks. We separately test a mass-dependent contraction of projected spins on public merger summaries. Scanning 84 O4a events gives $p=0.211689$ under stratified permutations preserving spin clustering. On 97 disjoint O4b events the fixed predictor loses 4.83765 nats to the formation baseline, with 4.569 nats lost on GW241011 alone. This exploratory prediction supplies neither a population Bayes factor nor evidence for a reproducible depletion signal.
+\end{abstract}
+\maketitle
+
+\section{What a spin can test}\label{intro}
+
+A black hole with a measured spin supplies a boundary condition on a possible evolutionary history. The most direct calculation one can make with it is much simpler than the history. Hold the geometry fixed, put a scalar field of specified rest energy on it, and ask whether a bound mode could amplify a small occupation to an appreciable angular momentum within an allotted time. Even this question contains two distinct difficulties. The mode must obey boundary conditions at a horizon and at infinity, and the sign of a very small growth rate relative to a positive threshold must be controlled between sampled masses.
+
+Consider the following disparity. For the 322 level at the reference parameters of M33 X-7 the estimated window runs from about $1.10$ to $4.74$ in units of $10^{-12}\eV$. The uniform demonstration given here covers a length of about $0.0345$ in those units. An observation can motivate a search over the whole window, but a reader who needs an interval with a verified growth floor should use the shorter range. The distinction survives an arbitrarily fine plot of a numerical growth curve.
+
+A second question arises with mergers. If many spins appear small, it is tempting to interpret a mass scale selected by those data as the imprint of extraction. Yet the effective inspiral spin measures a signed projection, and a model can gain predictive density simply by putting more weight near the center of the observed distribution. We use a deliberately restrictive experiment to see whether a mass pattern chosen on one release predicts a later release. The high-spin calculation and the merger test share a dimensionless coupling. Their evidentiary content is different.
+
+\subsection{Relation to earlier calculations}
+
+Detweiler's weak-binding analysis~\cite{detweiler} supplies the small-coupling point of departure. Leaver developed the continued-fraction construction for Kerr modes~\cite{leaver}, and Dolan treated massive scalar bound states with a three-term recurrence~\cite{dolan}. The normalization of the small-coupling rate warrants particular care in view of the slow-rotation analysis of Pani et al.~\cite{pani} and the matching calculation of Bao, Xu, and Zhang~\cite{bao}. Throughout, a rate for a field amplitude and a rate for an occupation differ by a factor of two, even once the amplitude convention is settled.
+
+There is also a rigorous existence theory. Shlapentokh-Rothman constructed growing finite-energy solutions on subextremal Kerr~\cite{sr}. The existence of such solutions, the mass range admitting unstable states, and a quantitative lower bound on growth over a prescribed range are distinct mathematical questions. Richartz, Rosa, and Berti investigate bounds on unstable masses, including higher modes~\cite{richartz}. Here the threshold depends on the object, the time allowance and the angular momentum assigned to the cloud. A positive imaginary part alone can miss this threshold by many orders of magnitude.
+
+Astrophysical uses of the instability include spin extraction, collapse and gravitational radiation~\cite{abh}, relativistic scalar and vector comparisons~\cite{cardoso}, surveys of black-hole spins~\cite{stott} and heavy quasar applications~\cite{unal}. Davoudiasl and Denton applied the argument to the newly imaged M87*~\cite{dd}. Hoof, Marsh, Sisk-Reyn\'es, Matthews, and Reynolds used continued fractions and statistical spin constraints, including M33 X-7~\cite{hoof}. Witte and Mummery evolved several relativistic levels and investigated X-ray systematics~\cite{witte}. The object selection, method of separation, and idea of comparing linear rates all have precedents. The contribution pursued here is a set of finite-time inequalities with explicit domains and independently replayable numerical inputs.
+
+A field drawn from an axion spectrum can interact with itself, with other levels or with other fields. The mass-counting analysis of Stott and Marsh~\cite{stottmarsh} and the compactification analysis of Mehta et al.~\cite{mehta} illustrate the additional structure required to turn an interval into a statement about an ensemble. Even a single self-interacting field can redistribute occupation between levels and reach a quasi-equilibrium~\cite{bg}. The number of states required in an evolution calculation is itself under study~\cite{cannizzaro}.
+
+Ng et al.\ proposed inference from the spins of merging binaries~\cite{ng}, studied a distinct multiband search~\cite{ngmulti} and analyzed GWTC-2~\cite{ngtwo}. The problem of separating formation and evolution therefore predates the fourth observing run. The later data have led to sharply different inferences~\cite{ning,kou}. We return to these studies after deriving the event-level score, so that one can see precisely what is held fixed.
+
+\subsection{Guide to the claims}
+
+Sections~\ref{physical}--\ref{sources} specify the finite-time question and the measurements. Sections~\ref{equations}--\ref{tubes} give the analytic argument needed to interpret the machine checks. Sections~\ref{catalog}--\ref{evolution} apply it and compare rate laws. Sections~\ref{sample}--\ref{debate} concern gravitational waves. The numerical tables at the end separate the interval catalog, the samples around estimated edges, the analytic comparisons, the slow witnesses, the interaction prescriptions and the event contributions.
+
+\begin{definition}
+A \emph{fast subinterval} is a closed interval of rest energies for which every energy admits a separated scalar mode satisfying Eq.~\eqref{test}, at the specified scenario and angular index. Local multiplicity refers to the order of a zero in a stated frequency disk. A \emph{window} denotes a numerical estimate based on tracing a level between candidate crossings.
+\end{definition}
+
+The definition places the existential quantifier for the mode \emph{inside} the quantifier over masses. This order makes it possible to join verified pieces without assuming an ordering of complex eigenvalues. It also indicates which conclusions would require additional spectral information.
+
+\section{Physical units and the finite-time test}\label{physical}
+\subsection{From rest energy to coupling}
+
+Write $M$ for the numerical mass in solar units, $a$ for the magnitude of the dimensionless spin and $g$ for the gravitational time of that mass. Positive $m$ is oriented with the hole. We measure the particle mass by its rest energy $\mu$. With a physical angular frequency $\omega$ we set
+\begin{align}
+ g&=(4.925490947\times10^{-6}\,\mathrm{s})M,\\
+ \hbar_*&=6.582119569\times10^{-16}\eV\,\mathrm{s},\\
+ u&=\alpha=g\mu/\hbar_*,\quad w=g\omega=\wr+\ii\wi .
+ \label{units}
+\end{align}
+The decimals define the conversion in the calculation. The time scale follows the nominal solar mass parameter~\cite{iau}. A year is $31\,557\,600$ seconds. The reduced Planck constant has already converted angular frequency to energy. A further division by $2\pi$ would change all horizontal coordinates.
+
+In units of $g$ the horizon angular velocity is
+\begin{equation}
+ \wh(a)=\frac{a}{2(1+\sqrt{1-a^2})}.
+ \label{omegaH}
+\end{equation}
+For $0<a<1$, consider the convention $\exp(-\ii\omega t+\ii m\phi)$. The ingoing wave has frequency shifted by $m\wh$ along the horizon generator. In the real-frequency scattering problem a positive energy wave below this threshold can carry negative Killing energy into the hole. A massive field supplies confinement through spatial decay. For complex frequencies we impose the growing-mode and real-part inequalities directly and verify the decaying sheet separately. The sign of a scattering flux is insufficient to calculate a bound-state growth time.
+
+\subsection{Angular momentum and the clock}
+
+For a unit initial occupation, quadratic observables grow as $\exp(2\wi t/g)$ in the linear approximation. A quantum of azimuthal number $m$ carries axial angular momentum $m\hbar$. Neglecting the mass change in the spin parameter gives the local budget
+\begin{align}
+ \occ &= 8.35\times10^{75}M^2\,\Delta a/m, \label{budget}\\
+ \Delta a &= \min\{0.1,a/2,(1-a)/2\}. \label{da}
+\end{align}
+The coefficient approximates the squared solar mass in unreduced Planck units. The last term of Eq.~\eqref{da} permits an initially higher spin, and the middle term reduces the assigned step for slow rotation. For the matched M87* comparison alone we adopt $\Delta a=1-a$. A spin increment here is a prescribed budget. Its size carries no assurance that a particular experiment could resolve it.
+
+For a clock $T$ in seconds, define $L=\log\occ$ and $t_\Delta=gL/(2\wi)$ when $\wi>0$. Our test is
+\begin{equation}
+ \begin{aligned}
+ 0&<\wr<\min\{u,m\wh(a)\},\\
+ \wi&>\crit,\qquad \crit=\frac{gL}{2T}.
+ \end{aligned}\label{test}
+\end{equation}
+All budgets used below have $L>0$. A short clock raises the target linearly. A change of angular-momentum budget acts only through the logarithm. In particular, if a seed has occupation $N_0$ between unity and $\occ$, the logarithm appropriate to the same constant-rate calculation is $L-\log N_0$. An initially empty classical field remains empty in the homogeneous linear equation. The unit seed specifies how we translate a growth rate into a time.
+
+\begin{proposition}\label{margin}
+Let the real-part tests hold on a closed energy interval and let $\wi>\floorw>0$ there. For fixed $M$, $\Delta a$ and $m$, every time allowance
+\begin{equation}
+ T'\ge T_{\rm suff}:=\frac{g\log\occ}{2\floorw}
+ \label{clockchange}
+\end{equation}
+passes the growth test. In particular $\floorw/\crit=T/T_{\rm suff}$.
+\end{proposition}
+\begin{proof}
+The logarithm is positive, so taking the reciprocal of the positive lower bound gives $t_\Delta<T_{\rm suff}$. Substitution gives the ratio.
+\end{proof}
+
+This provides a way to reuse a certificate when only the clock changes. A change in the assumed black-hole mass also moves the coupling at a given physical energy. A change in spin perturbs the operator itself. Neither change is represented by simply adjusting the right-hand side of Eq.~\eqref{test} on the original eV interval.
+
+\subsection{A kinematic inverse and its limits}
+
+For $x=\wr/m$ on $[0,1/2]$, put
+\begin{equation}
+ \mathcal R(x)=\frac{4x}{1+4x^2}.
+\end{equation}
+If $0\le x<y\le1/2$, the numerator of $\mathcal R(y)-\mathcal R(x)$ over the common positive denominator is $4(y-x)(1-4xy)>0$. Substituting Eq.~\eqref{omegaH} gives $\mathcal R(\wh(a))=a$ for $0\le a\le1$. Hence $x<\wh(a)$ is equivalent on this branch to $\mathcal R(x)<a$. Continuing the inverse past its turning point would invalidate the implication. Moreover, even on the correct branch $x$ itself depends on spin. The inverse at one frequency cannot describe an entire trajectory through the mass-spin plane.
+
+A useful sufficient test for uncertain inputs follows by interval order. Suppose $0\le g\le g_+$, $0<L\le L_+$, $0<T_-\le T$ and $w_-\le\wi$. Then
+\begin{equation}
+ g_+L_+<2w_-T_-\ \Longrightarrow\ gL<2\wi T.
+ \label{boxtest}
+\end{equation}
+The premise forces $w_->0$. This fact is important when interchanging the lower and upper time bounds. The lemma would apply to a uniform spectral enclosure over a joint mass and spin region. Our spectral enclosures vary $u$ at fixed $a$, and the physical conversion uses a specified $M$. The distinction is relevant even when the reported observational error bars are small.
+
+\section{Electromagnetic inputs}\label{sources}
+
+Table~\ref{scenarios} specifies the sixteen calculations. The same row can be useful as an example of a rapidly growing mode and be a poor basis for a particle limit. We describe how masses and spins enter the rows before discussing any growth rates.
+
+\begin{table*}[t]
+\caption{\label{scenarios}Fixed inputs. The last column gives sectors $m$ with a continuous fast piece, using $\ell=m$. The shorthand in the first column also labels the numerical tables. The NGC mass is shown rounded here. Times in this table are in millions of years. Related rows describe alternatives for the same object.}
+\centering\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrl@{}}
+\toprule
+Scenario & Interpretation & $M$ & $a$ & $T$ & $\Delta a$ & Sectors\\
+\midrule
+Cyg X-1 & Aligned continuum & 21.2 & 0.9985 & 4.8 & 0.00075 & 1--4\\
+Cyg alt. & Free inclination & 21.2 & 0.87 & 4.8 & 0.065 & 1--4\\
+Cyg short & Jet clock & 23.4 & 0.87 & 0.05 & 0.065 & 1--4\\
+GRS & GRS 1915+105 & 12.4 & 0.92 & 45 & 0.04 & 1--4\\
+M33 X-7 & Corrected continuum & 15.65 & 0.84 & 3 & 0.08 & 1--4\\
+M33 stress & Joint input change & 17.1 & 0.79 & 2 & 0.1 & 1--4\\
+LMC X-1 & Continuum & 10.91 & 0.92 & 5 & 0.04 & 1--4\\
+MAXI & MAXI J1820+070 & 8.48 & 0.14 & 45 & 0.07 & 1\\
+\midrule
+NGC 1365 & Reflection & $1.99526\times10^7$ & 0.97 & 45 & 0.015 & 1--4\\
+Ark 564 & Reflection & $2.3\times10^6$ & 0.90 & 45 & 0.05 & 1--4\\
+Sgr A* & Flow model & $4.0\times10^6$ & 0.80 & 45 & 0.1 & 1--3\\
+M87* low & Matched, lower mass & $5.8\times10^9$ & 0.8 & 1000 & 0.2 & 1\\
+M87* high & Matched, higher mass & $7.2\times10^9$ & 0.8 & 1000 & 0.2 & 1\\
+M87* ref. & Flow model & $6.5\times10^9$ & 0.50 & 45 & 0.1 & ---\\
+Fairall 9 & Reflection & $2.55\times10^8$ & 0.60 & 45 & 0.1 & ---\\
+OJ 287 & Primary, orbit model & $1.8348\times10^{10}$ & 0.381 & 45 & 0.1 & ---\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Binary masses and continuum fits}
+
+A continuum fit identifies a thermal emitting area under a disk model. Mapping that area to a radius in gravitational units requires a mass, a distance and an inclination. Mapping the radius to a spin requires further assumptions about the inner boundary and emission. Changing the inclination can therefore move the inferred spin while leaving the dynamical mass estimate in place.
+
+Cygnus X-1 illustrates the size of this effect. The radio and binary analysis gives $21.2\pm2.2\,\sun$~\cite{miller}. With alignment, the continuum analysis quotes a lower spin bound of $0.9985$ at three standard deviations~\cite{zhao}. Allowing the inclination to vary gives a fit at $0.87^{+0.04}_{-0.03}$, while a warm layer can admit substantially smaller spins~\cite{zdz}. Evaluating the lower bound at equality avoids assigning a density above the cut. In particular we make no assumption that a fixed energy remains fast as $a$ is increased.
+
+The first two Cygnus rows use $4.8$ Myr, the lower end of a stellar model range discussed by Witte and Mummery~\cite{witte}. The third pairs $23.4\,\sun$ with the alternative spin and a $50$ kyr interval motivated by the jet discussion in their Table III. The short interval tests a possible duration of activity. The donor lifetime, duration of a jet and time since the most recent spin change need not agree. Since two inputs change together, the third row alone cannot identify a causal clock effect.
+
+For GRS 1915+105 we use the abstract mass $12.4^{+2.0}_{-1.8}\,\sun$ of Reid et al.~\cite{reid} and the conservative $0.92$ cut from their preliminary continuum inference. The uncertainty over the disk model remains material~\cite{mills}. The allowance here is capped at $45$ Myr, shorter than an evolutionary age of several billion years. For LMC X-1 we take $10.91\pm1.41\,\sun$ and a donor age of about $5$ Myr~\cite{lmc}. The spin analysis gives $0.92^{+0.05}_{-0.07}$ with a different mass error of $1.54\,\sun$~\cite{gou}. We pair the central values only. At a common spin the two systems offer a useful test of the scaling from dimensionless frequency to physical time.
+
+The eclipsing system M33 X-7 has a dynamical mass $15.65\pm1.45\,\sun$~\cite{orosz}. The erratum by Liu et al.~\cite{liu} corrects the disk-model flags and gives $a=0.84\pm0.05$. We use the long end of the $2$--$3$ Myr range for the reference calculation. The M33 stress row simultaneously raises the mass, lowers the spin and shortens the clock. It samples one plausible direction of change without specifying a covariance matrix. The difference between the two certified intervals is therefore a sensitivity diagnostic.
+
+MAXI J1820+070 broadens the range of spins. We take the jet-inclination solution, $8.48^{+0.79}_{-0.72}\,\sun$ and $0.14\pm0.09$~\cite{maxi}. Other dynamical choices can allow retrograde rotation. The assigned $45$ Myr is hypothetical. This example tests whether the numerical method can distinguish a very small growth rate from a still smaller threshold at low spin.
+
+\subsection{Nuclear masses and orientation}
+
+In the absence of an object-specific clock we adopt $45$ Myr as a fiducial Eddington growth time at nominal efficiency $0.1$, following the scales considered in Refs.~\cite{hoof,witte}. A duty cycle, accretion rate and efficiency are needed to turn such a scale into an individual history. The assumption is especially uncertain for weakly accreting sources.
+
+For M87* the imaging mass is $(6.5\pm0.2\pm0.7)\times10^9\,\sun$, separating statistical and systematic components~\cite{ehtmass}. Image morphology and jet power restrict classes of flow models~\cite{ehtmodel}. For Sgr A* we adopt the imaging value $4.0^{+1.1}_{-0.6}\times10^6\,\sun$~\cite{sgrmass}. Variability challenges some of the flow fits~\cite{sgrmodel}. A joint modeling program favors spin magnitudes of about $0.5$--$0.94$ for M87* with a retrograde flow and approximately $0.8$--$0.9$ for Sgr A* with a prograde flow~\cite{janssen}. The identifiability of the latter spin depends strongly on the model~\cite{marazzo}.
+
+In using $0.5$ and $0.8$ we specify the sense of the scalar's azimuthal dependence relative to the hole. In particular a retrograde disk does not imply a counterrotating scalar in these tests. The two higher-spin M87* rows have a different purpose. They isolate the effect of replacing a growth formula under the assumptions of a previous comparison~\cite{dd}. Combining all three as independent measurements would count the same image multiple times.
+
+\subsection{Reflection, reverberation and binary motion}
+
+For NGC 1365, the velocity-dispersion scaling gives $\log_{10} M=7.3$ with statistical and systematic uncertainties of $0.4$ and $0.3$ respectively~\cite{risaliti}. We take $M=19952623.1496888$ as the numerical input and the reflection limit $a>0.97$ at its boundary~\cite{walton}. The explicit decimal fixes the conversion for reproducibility. The proxy uncertainty is much larger than its final decimal place.
+
+Ark 564 combines an X-ray reverberation mass $2.3^{+2.6}_{-1.3}\times10^6\,\sun$~\cite{lewin} with a lower limit of $0.9$ from high-density disk reflection~\cite{jiang}. Alternative treatments of the inner flow can leave the spin poorly determined. The calculation below is useful precisely because its statement can be detached from a claim that the observational errors are narrow.
+
+The reverberation mass of Fairall 9 is $(255\pm56)\times10^6\,\sun$~\cite{peterson}. A Suzaku analysis obtains $0.60\pm0.07$ with the disk reaching the innermost stable circular orbit~\cite{schmoll}. The primary in OJ 287 is different again. The binary-impact interpretation gives $(18348\pm7.92)\times10^6\,\sun$ and $0.381\pm0.004$~\cite{dey}. Small scatter among orbital solutions measures precision within that model. It omits uncertainty over the engine and over treating the hole as isolated.
+
+No row supplies a measurement of the time for which the quoted spin has persisted. In particular, picking a value lower than a best fit, truncating a lifetime, or choosing a small spin budget does not in general produce a conservative joint confidence limit. Those changes affect different sides of Eq.~\eqref{test}.
+
+\section{The separated boundary problem}\label{equations}
+
+Set the gravitational radius and time to unity in this section. For a test scalar the field equation is $(\Box_g-u^2)\Phi=0$, with the metric indicated by the subscript. In Boyer--Lindquist coordinates write $\Phi=e^{-\ii wt+\ii m\phi}S(x)R(r)$, $x=\cos\theta$. Define
+\begin{align}
+ b&=\sqrt{1-a^2},&r_\pm&=1\pm b,\nonumber\\
+ d&=2b,&\Delta&=(r-r_+)(r-r_-),\\
+ k&=\sqrt{u^2-w^2},&e&=a^2k^2 .
+\end{align}
+The branch condition is $\Re k>0$. Positive real binding on a trial frequency can be lost when the frequency is enlarged to a complex neighborhood, so this condition is checked on the actual enclosures.
+
+\subsection{Separation and the angular branch}
+
+With a regular angular function the separation constant $\lambda$ is an eigenvalue of
+\begin{equation}
+ \mathcal A_e=-\partial_x(1-x^2)\partial_x+
+ \frac{m^2}{1-x^2}+e x^2 .
+ \label{angular}
+\end{equation}
+The derivative acts on the entire product to its right in the first term. Put $K=(r^2+a^2)w-am$. In the same convention the radial equation reads
+\begin{align}
+ &(\Delta R')'+\mathcal V R=0,\nonumber\\
+ &\mathcal V=\frac{K^2}{\Delta}-u^2r^2-\lambda-a^2w^2+2amw .
+ \label{radial}
+\end{align}
+If one shifts the angular eigenvalue by a constant, one must compensate for it in the radial potential. Keeping the two formulas together fixes that convention.
+
+\begin{lemma}\label{angularlemma}
+In the equatorial parity space generated by spherical harmonics with $\ell=m,m+2,\ldots$, the circle of radius $3$ about $\lambda_0=m(m+1)$ encloses one simple eigenvalue of $\mathcal A_e$ for $|e|<3$ and $1\le m\le4$. This branch is holomorphic in $e$.
+\end{lemma}
+\begin{proof}
+At zero coupling the gap to the second level in the same parity space is $4m+6\ge10$. On the circle the unperturbed resolvent has norm at most $1/3$. Multiplication by $e x^2$ has norm at most $|e|$ and preserves parity. Neumann inversion keeps the contour in the resolvent set along the segment from zero to $e$. The contour projection varies holomorphically and has constant rank one. Applying the operator to its range gives the claimed simple branch.
+\end{proof}
+
+This argument uses self-adjointness only for the unperturbed operator. In particular it applies when the unknown frequency, hence $e$, has an imaginary part. Using the full angular spectrum without separating parity would waste part of the gap.
+
+To compute an enclosure define
+\begin{equation}
+ g_j=\frac{(j+1)^2-m^2}{(2j+1)(2j+3)}.
+\end{equation}
+Multiplication by $x$ connects neighboring degrees with weights $\sqrt{g_j}$ and $\sqrt{g_{j-1}}$. Applying it twice yields a tridiagonal matrix on the chosen parity space. Its diagonal $v_j$ and squared off-diagonal $q_j$ are
+\begin{align}
+ v_j&=j(j+1)+e(g_j+g_{j-1}),\nonumber\\
+ q_j&=e^2 g_jg_{j+1}.
+\end{align}
+The square is algebraic. Substituting $|e|^2$ for $e^2$ would change the analytic problem.
+
+Let $f_j$ be the first diagonal entry of the inverse of the block starting at $j$, shifted by $-\lambda$. At $J_0=m+44$ the compressed resolvent obeys
+\begin{equation}
+ |f_{J_0}|\le\frac{1}{J_0(J_0+1)-\lambda_0-6}<10^{-3}.
+\end{equation}
+Indeed, the displacement of $\lambda$ from the center and the perturbation norm cost at most three each. The same gap argument guarantees inverses for all the compressed blocks beginning at $m+2$ or higher. Schur complementation gives
+\begin{equation}
+ f_j=(v_j-\lambda-q_j f_{j+2})^{-1},\quad
+ \lambda=v_m-q_m f_{m+2}.
+ \label{schur}
+\end{equation}
+Start with the rectangle enclosing the spectral circle and a complex box enclosing the bound on $f_{J_0}$. A downward pass and the first row enclose the true $\lambda$ whenever the divisions succeed. Repeating this argument gives inclusion after each of the 32 passes used here. The proof does not depend on the speed or even the asymptotic convergence of a fixed-point iteration. A broad final ball can make the radial test inconclusive.
+
+\subsection{Horizon factor and radial coefficients}
+
+Use the compact radial coordinate $z=(r-r_+)/(r-r_-)$. Define
+\begin{align}
+ P&=(2r_+ w-am)/d,\quad p=-\ii P,\nonumber\\
+ Q&=P-2w,\quad H=1+k-w^2/k,\quad t_k=kd .
+\end{align}
+The Frobenius index $p$ selects ingoing behavior. The asymptotic factor includes a power as well as an exponential. In the notation adapted from Leaver and Dolan~\cite{leaver,dolan} write
+\begin{equation}
+ R=z^p(r-r_-)^{-H}e^{-kr}\sum_{n\ge0}c_nz^n .
+ \label{ansatz}
+\end{equation}
+Here $H=1+(u^2-2w^2)/k$. Near the outer horizon $z$ is proportional to $r-r_+$, and $P$ is the shifted frequency times the coefficient of the logarithm in the tortoise coordinate. In horizon-penetrating coordinates the singular phase cancels against that in the separated time and azimuthal factors. At large radius a bounded power series in Eq.~\eqref{ansatz} suffices to enforce decay.
+
+For clarity, $n$ in the following recurrence indexes coefficients. We reserve $n_{\rm p}$ for a principal quantum number. Put
+\begin{align}
+ B&=1+2p,\quad A=1+B,\nonumber\\
+ U&=2(2p+H+t_k),\nonumber\\
+ V&=-B(H+t_k)+4P r_+w-u^2r_+^2\nonumber\\
+   &\hspace{12mm}-\lambda-a^2w^2+2amw,\nonumber\\
+ E&=2(p+H-1),\quad J=(p+H-1)^2+Q^2 .
+ \label{coeffs}
+\end{align}
+Use $\alpha_n=n^2+An+B$, $\beta_n=-2n^2-Un+V$ and $\gamma_n=n^2+En+J$. The recurrence is
+\begin{equation}
+ \alpha_n c_{n+1}+\beta_n c_n+\gamma_n c_{n-1}=0
+ \label{rec}
+\end{equation}
+with $c_{-1}=0$ and $c_0=1$. One way to recover the coefficients is to note that $\Delta\partial_r=d\,z\partial_z$, where $d\,z$ denotes the product of $d$ and $z$. Thus the derivative term in Eq.~\eqref{radial} is $(1-z)^2\partial_z(z\partial_z R)$. Conjugate the equation by the prefactor in Eq.~\eqref{ansatz}. Acting on $z^n$ leaves powers $n-1,n,n+1$ with respective coefficients $\alpha_{n-1},\beta_n,\gamma_{n+1}$. Matching equal powers gives Eq.~\eqref{rec}. In particular the constant row is $Bc_1+V=0$.
+
+Because $\alpha_n=(n+1)(n+B)$, either $\Re B>0$ or $|\Im B|>0$ is sufficient to avoid resonant division throughout the recurrence. The calculation requires one of these alternatives on every parameter box. Neither the extremal limit $d=0$ nor the unbound threshold $k=0$ is included.
+
+\section{An enclosure for the infinite radial tail}\label{tail}
+
+A finite tridiagonal determinant could give a useful locator and still move a weak growth rate across the timing threshold. We instead enclose all sufficiently late ratios at once, identify the solution of interest inside this enclosure, and transport it back to the horizon. Each step has a different role in excluding a false zero.
+
+\subsection{Uniform disk inclusion}
+
+For $n\ge1$ abbreviate $(\alpha_n,-\beta_n,\gamma_n)/n^2$ by $(a_n,d_n,h_n)$. Let
+\begin{equation}
+ \mathcal T_n(v)=\frac{h_n}{d_n-a_nv},\qquad
+ T_n=\mathcal T_n(T_{n+1}).
+ \label{ratio}
+\end{equation}
+The intended relation is $c_n=T_nc_{n-1}$. Ratios are defined by backward maps, which also give a product solution if a coefficient vanishes. At $x=1/n$ the three scaled coefficients are quadratic polynomials with constant terms $1,2,1$. For real $x$ put
+\begin{align}
+ D(x)&=|d_n|^2-|a_n|^2-|h_n|^2,\nonumber\\
+ W(x)&=D(x)^2-4|a_n|^2|h_n|^2 .
+\end{align}
+
+\begin{lemma}\label{unit}
+Let the polynomials $D$ and $W(x)/x$ have strictly positive interval lower bounds on $[0,1/N]$. Every map $\mathcal T_n$ for finite $n\ge N$ then sends the closed unit disk into its interior.
+\end{lemma}
+\begin{proof}
+The constant term of $W$ vanishes identically since $D(0)=2$. For finite $n$ the hypotheses give $D(x)>2|a_n||h_n|$, hence $|d_n|>|a_n|+|h_n|$. The denominator stays away from zero and its modulus exceeds $|h_n|$ throughout the disk.
+\end{proof}
+
+The calculation constructs the polynomials of squared moduli by adding squares of the real and imaginary coefficient polynomials. It checks the constant term before dropping it. Evaluating $W$ itself on an interval containing zero could never establish a strict lower bound. Conversely, testing a list of large integers would leave an uncontrolled tail.
+
+\subsection{Which solution lies in the disk?}
+
+The limiting map has a double fixed point at unity. Strict disk inclusion for each finite step by itself supplies no uniform contraction factor. The term of order $n^{-1/2}$ resolves this degeneracy. Let $s=\sqrt{2kd}$ with $\Re s>0$ and $v_n=n^{-1/2}$. The identity
+\begin{equation}
+ U-A-E=2kd=s^2
+\end{equation}
+determines the first correction.
+
+\begin{lemma}\label{minimal}
+On a compact checked neighborhood with the stated branch tests, the late recurrence has a holomorphic solution of Eq.~\eqref{ratio} with
+\begin{equation}
+ T_n=1-sv_n+O(v_n^2).
+ \label{asymptotic}
+\end{equation}
+It belongs to the unit disk for sufficiently large $n$. Under Lemma~\ref{unit} its value at $N$ is enclosed by that disk.
+\end{lemma}
+\begin{proof}
+Put $b_n=1-sv_n$. Since $0<v_n-v_{n+1}\le v_n^3/2$, the two consecutive centers differ by $O(v_n^3)$. Expanding
+\begin{equation}
+ h_n-b_n(d_n-a_nb_{n+1})
+\end{equation}
+cancels the constant and linear terms, and the quadratic coefficient is $E-U+A+s^2=0$. The denominator tends to unity. Thus the image of the next center misses $b_n$ by at most $C v_n^3$ for a uniform $C$.
+
+Consider disks about $b_n$ of radii $K_0 v_n^2$ with $K_0$ fixed. On the input disk,
+\begin{equation}
+ |\mathcal T_n'|=\frac{|a_n h_n|}{|d_n-a_nv|^2}
+ =1-2\Re(s)v_n+O(v_n^2).
+\end{equation}
+The minimum of $\Re s$ on the compact set is positive. Choose $K_0$ so that this minimum times $K_0$ exceeds $C$, and then take $n$ sufficiently large. The contraction of the input radius absorbs the center error. These disks are therefore backward invariant. The derivative product tends to zero because $\sum_n v_n$ diverges. Starting farther and farther out at the analytic centers gives a locally uniformly Cauchy sequence at each fixed late index. Its limit is holomorphic and satisfies Eq.~\eqref{asymptotic}. Finally $|b_n|=1-\Re(s)v_n+O(v_n^2)$ places the entire small disk inside the unit disk eventually. Lemma~\ref{unit} transports inclusion down to $N$.
+\end{proof}
+
+The asymptotic proof permits an unspecified sufficiently late starting index. It need not agree with the finite $N$ selected for computation. The polynomial tests bridge all intervening indices. This avoids inferring a truncation error from the difference between two numerical depths.
+
+\subsection{Finite propagation and the determinant}
+
+Let an input ratio lie in a disk of center $T$ and radius $r$. Set $D_0=-\beta_n-\alpha_nT$ and $q=|\alpha_n|r$. For $h=|D_0|^2-q^2>0$, inversion of a circle gives the output center and radius
+\begin{equation}
+ T'=\frac{\gamma_n\overline{D_0}}{h},\qquad
+ r'=\frac{|\gamma_n|q}{h}.
+ \label{circle}
+\end{equation}
+This follows by writing $|\gamma_n-D_0 y|\le q|y|$ and completing the square in $y$. For a small disk it is convenient to center at $Y=\gamma_n/D_0$ and use the radius $|Y|q/(|D_0|-q)$. A positive lower bound on the gap is required. The radius of the computed complex ball for the new center is added to the image radius before recentering at its midpoint. Omitting this addition would discard uncertainty at each step.
+
+We start at $N$ with $T=0$, $r=1$, and descend to $1$. Successful pole tests throughout this descent give a holomorphic function
+\begin{equation}
+ F(w,u)=V+B T_1.
+ \label{det}
+\end{equation}
+The interval operations used to enclose $F$ include conjugation and absolute values. Holomorphy refers to the underlying ratio solution, established before these operations, rather than to the chosen centers of the bounding disks.
+
+\begin{proposition}\label{zero}
+Under the preceding branch, tail and pole hypotheses, a zero of Eq.~\eqref{det} supplies a solution of Eq.~\eqref{radial} that is ingoing at the future horizon and exponentially decaying at spatial infinity.
+\end{proposition}
+\begin{proof}
+Set $c_0=1$ and form consecutive products of $T_j$. Equation~\eqref{ratio} enforces the rows $n\ge1$, and the zero enforces the first row. Unless the sequence terminates, summing the logarithms in Eq.~\eqref{asymptotic} gives
+\begin{equation}
+ |c_n|=\exp\{-2\Re(s)\sqrt n+O(\log n)\}.
+\end{equation}
+The power series converges absolutely up to $z=1$. Its value at $z=0$ is unity, so the selected horizon branch is nontrivial. Boundedness at the other end, together with $\Re k>0$, ensures exponential decay in Eq.~\eqref{ansatz}.
+\end{proof}
+
+One can also examine the defect $c_n-T_nc_{n-1}$ of an arbitrary solution of the late rows. It propagates forward with multiplier $(-\beta_n-\alpha_n T_{n+1})/\alpha_n=1+s/\sqrt n+O(1/n)$. A nonzero defect eventually grows without bound. This explains the numerical sensitivity of forward recurrence. The positive assertions here require only Proposition~\ref{zero}, with no completeness claim about other sectors.
+\section{Certifying a local eigenfrequency}\label{local}
+
+The locator and the proof address different questions. For the locator we seek an approximation to a zero with modest computational cost. For the proof a complex neighborhood must avoid every obstruction to analyticity, a boundary inequality must count the zeros, and the resulting frequency set must lie on the appropriate side of the physical thresholds. In particular a great many stable digits of $\wr$ do not ensure even the sign of $\wi$.
+
+\subsection{Trial variables}
+
+In the weak-binding regime $w$ is close to $u$. A useful variable is
+\begin{equation}
+ \nu=\frac{2w^2-u^2}{k},\quad
+ k=\frac{2u^2}{\nu+\sqrt{\nu^2+8u^2}} .
+\end{equation}
+Indeed, substitution of $w^2=u^2-k^2$ gives the quadratic $2k^2+\nu k-u^2=0$. Rationalizing its small positive root avoids subtracting two comparable quantities. The weak-coupling starting value is near $n_{\rm p}=m+1$. The numerical continuation moves along successive $u$ values, interpolates the trial $\nu$, and seeks candidate maxima and crossings. A binary64 evaluation can guide a search even if the imaginary part has lost relative accuracy. Weak lower crossings receive additional midpoint refinement in selected sectors.
+
+For a fixed trial value, a center $z_0$ in the frequency plane is obtained from $\sqrt{u^2-k^2}$. The symbol $z_0$ now denotes a frequency, distinct from the radial coordinate. The proof recomputes the sheet, angular eigenvalue and determinant. It selects a trial depth from $\Re s$ and increases it as needed. Neither the trial depth nor the continuation history is a hypothesis of the final zero count.
+
+\subsection{Cauchy bounds in two variables}
+
+Assume $|F|\le B_0$ on a closed complex bidisk of common radius $\rho$ about $(z_0,u_0)$, with analyticity in a neighborhood. Complex rectangular arithmetic encloses the circular domains. For $0<h<\rho/2$, calculate the forward secant in $w$ at fixed $u_0$. Write $\lambda_1$ for its midpoint and $\epsilon_1$ for its enclosure radius plus $2B_0 h/\rho^2$. The Taylor coefficients at order $j$ are bounded by $B_0/\rho^j$, so summing the discarded geometric series gives
+\begin{equation}
+ |F_w(z_0,u_0)-\lambda_1|\le\epsilon_1 .
+\end{equation}
+This step treats the uncertainty of the two evaluations before division by $h$. Making the secant arbitrarily short at fixed precision would eventually make its ball less useful.
+
+Let $c$ be the proposed root center and $r$ its radius. Put $D_c=|c-z_0|+r<\rho/2$. Suppose $|u-u_0|\le\epsilon<\rho/2$. At fixed $w$ on the proposed circle, varying $u$ costs at most $2B_0\epsilon/\rho$ by the same coefficient estimate. We retain a looser factor of four in the check. At fixed $u_0$ the terms of order two and higher in $w-z_0$ are bounded by $2B_0(D_c/\rho)^2$.
+
+\begin{proposition}\label{localtest}
+Set $R_c=|F(z_0,u_0)+\lambda_1(c-z_0)|$. If
+\begin{align}
+ R_c+\epsilon_1D_c+2B_0(D_c/\rho)^2
+ &+4B_0\epsilon/\rho\nonumber\\
+ &<|\lambda_1|r,
+ \label{rouche}
+\end{align}
+then for each such $u$ the disk $|w-c|<r$ contains exactly one zero counted with multiplicity.
+\end{proposition}
+\begin{proof}
+Subtract $\lambda_1(w-c)$ from $F(w,u)$. The preceding bounds control the absolute difference on the circle by the left side of Eq.~\eqref{rouche}. The right side is the boundary modulus of the linear function. Rouch\'e's theorem gives the assertion.
+\end{proof}
+
+A midpoint Newton update supplies $c$. If another update is required, the new working disk is checked for containment in the original bounded disk. Without this check the Cauchy bound from the first evaluation could have been applied outside its domain. The implementation requires the ratio of the two sides of Eq.~\eqref{rouche} to be less than $0.9$. This provides slack beyond the strict theorem.
+
+\subsection{What survives decimal export}
+
+The reported frequency rectangle is centered on decimal coordinates $\widehat c$ with a common component radius $\widehat r$. The export requires
+\begin{equation}
+ r+|c-\widehat c|<\widehat r,\qquad
+ 0<\widehat\epsilon<\epsilon.
+\end{equation}
+Each local record thus has a nonzero coupling radius. Real-part and timing comparisons use the widened rectangle. If its imaginary part lies entirely below $\crit$, the record is slow. It can include zero or even have a positive center. A fast record also has to satisfy the horizon and binding tests. An enclosure straddling a required threshold cannot be promoted on the basis of its midpoint.
+
+For example, the M33 X-7 322 center at $u=0.524621897137$ has $\wr\simeq0.5157707013$ and $\wi\simeq2.73811822\times10^{-10}$. Its exported radius is $2.76549940\times10^{-15}$ and the coupling radius is $4.46936371\times10^{-18}$. The next subsection's uniform method is essential. Even a collection of accurate local records with radii of this order would cover very little of a mass axis on astrophysical scales.
+
+\section{Continuous subintervals}\label{tubes}
+\subsection{Following the binding energy}
+
+The dangerous variation in an independent pair of boxes for $u$ and $w$ is transverse to the level. Near weak binding, moving both by nearly the same amount has little effect on $k^2$, yet separate interval evaluation of $u^2$ and $w^2$ can lose that cancellation. We introduce a coordinate following the binding defect. For a real center $u_0$ and positive half-width $\delta$, set
+\begin{align}
+ y&=u_0+\delta t,\qquad w=y-P_4(t)+x,\nonumber\\
+ G(t,x)&=F(y-P_4(t)+x,y).
+\end{align}
+Here $P_4$ is a polynomial of degree at most four, fitted to the defect at five trial locations $-1,-1/2,0,1/2,1$. Its stored coefficients are frozen midpoints. A bad fit can defeat the ensuing estimate, but proof of accuracy of the fitting procedure is unnecessary.
+
+On $|t|\le R_0=7$ and $|x|\le X$, the identity
+\begin{equation}
+ k^2=(P_4(t)-x)(2y-P_4(t)+x)
+\end{equation}
+retains the cancellation. A successful evaluation verifies $\Re k>0$, angular separation, nonresonance, tail inclusion, finite pole gaps and $|G|\le B_g$ on the product domain. The width starts at $0.00002$ in $u$ and can be halved, with corresponding powers of two applied to the polynomial coefficients. The transverse bound $X$ is chosen on the scale of the defect change. All that matters to the proof is the checked domain and its resulting bound.
+
+\subsection{Interpolation with a contour remainder}
+
+For $n_c=20$, take $\theta_j=(2j+1)\pi/(2n_c)$ and $t_j=\cos\theta_j$, $0\le j<n_c$. Given values $v_j$, the coefficients of the interpolant in the first-kind Chebyshev basis are
+\begin{equation}
+ A_l(v)=\frac{2-\mathbf 1_{l=0}}{n_c}
+ \sum_{j=0}^{n_c-1}v_j\cos(l\theta_j).
+ \label{dct}
+\end{equation}
+We use the full constant coefficient in the interpolant. Since every basis function has absolute value at most unity on $[-1,1]$, the coefficient norm bounds the real-segment supremum.
+
+\begin{lemma}
+For a function analytic on the checked disk and bounded there by $B_g$, the uniform interpolation error on the real segment is at most
+\begin{equation}
+ E_c=\frac{B_g R_0}{R_0-1}
+ \frac{2}{[2(R_0-1)]^{n_c}}.
+ \label{interp}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The monic node polynomial $Q_c$ is $2^{1-n_c}$ times the Chebyshev polynomial of degree $n_c$. Thus $|Q_c(t)|\le2^{1-n_c}$ on the segment. Every factor of $Q_c(\zeta)$ has modulus at least $R_0-1$ on $|\zeta|=R_0$. The contour remainder for interpolation of $f$ is
+\begin{equation}
+ \frac{1}{2\pi\ii}\oint
+ \frac{Q_c(t)f(\zeta)}{Q_c(\zeta)(\zeta-t)}\dd\zeta .
+\end{equation}
+This follows by taking residues at $t$ and the nodes, with continuity at a node. Bounding the contour length and the remaining denominator gives Eq.~\eqref{interp}.
+\end{proof}
+
+Take $v_j=G(t_j,0)$. The bound for the residual is $S=\sum_l |A_l(v)|+E_c$. For the derivative use secants $d_j=[G(t_j,h)-G(t_j,0)]/h$, now with $0<h<X/2$. Cauchy's estimate in $x$ gives a bound $B_g/X$ for the derivative on the $t$ circle and at most $2B_gh/X^2$ for the bias at each node. A node perturbation of modulus $\xi$ changes the constant coefficient by at most $\xi$ and each other coefficient by at most $2\xi$. Thus the full transform costs at most $2n_c\xi$ in coefficient norm.
+
+With $\lambda_1$ now the midpoint of $A_0(d)$ and $\rho_0$ its radius, put
+\begin{align}
+ \eta={}&\rho_0+\sum_{l=1}^{n_c-1}|A_l(d)|\nonumber\\
+ &+E_c/X+4n_c B_g h/X^2 .
+\end{align}
+Then $|G_x(t,0)-\lambda_1|\le\eta$ simultaneously for $-1\le t\le1$. The interpolation applies to the residual and its derivative. No prior analyticity assumption on a fitted eigenfrequency as a function of mass enters the argument.
+
+\subsection{A uniform zero count}
+
+\begin{theorem}\label{uniform}
+Under the preceding product-domain tests, suppose $0<r<X/2$ and
+\begin{equation}
+ S+\eta r+2B_g(r/X)^2<|\lambda_1|r .
+ \label{strip}
+\end{equation}
+For every real $t$ in the segment there is precisely one zero of $G(t,\cdot)$ in $|x|<r$, counted with multiplicity. If the enclosing frequency tube satisfies Eq.~\eqref{test}, its projection onto the energy axis is a fast subinterval.
+\end{theorem}
+\begin{proof}
+Fix $t$ and expand in $x$. The bound on the product domain controls the sum beyond first order by $2B_g(r/X)^2$. The other two terms bound the residual and the linear error on the circle. Compare with $\lambda_1 x$ by Rouch\'e's theorem. The bounds hold uniformly, so $t$ was arbitrary. Proposition~\ref{zero} identifies the solution, and $\mu=\hbar_*y/g$ is increasing in $y$.
+\end{proof}
+
+The implementation requires a ratio below $0.95$ in Eq.~\eqref{strip}. It checks the entire real tube with the outer frequency radius included. In particular its upper real part is required to be below $u_0-\delta$, a sufficient test slightly stronger than testing $\wr<y$ pointwise. It exports a decimal $\floorw$ strictly between the threshold and the lower imaginary bound. Lower bounds from different pieces can be combined by taking the minimum.
+
+\subsection{Joining and rounding}
+
+For each scenario and sector, sort the pieces by lower endpoint and require that each right endpoint reaches the next left endpoint. Decimal centers and half-widths are exact rationals at this step. For the two long examples the step between consecutive centers is $0.00004$ and the half-width is $0.00002$. Neighbors touch exactly. Binary rounding of the centers before joining could therefore make an apparent gap, or hide one.
+
+On a joined interval $[u_-,u_+]$, a printed lower energy must be at least $\hbar_*u_-/g$, and a printed upper energy at most $\hbar_*u_+/g$. Both orientations are verified, with an additional inward rounding in the printed catalog. Rounding a lower limit to the nearest decimal without checking the direction could assert coverage beyond a boundary. The principle is reversed for a sufficient minimum coupling reported as a threshold that the reader should exceed.
+
+Within one piece simplicity gives local analytic continuation by the implicit function theorem. At a join there may be two enclosing disks. The proof of the union uses the existence of a qualifying mode at the common mass. It does not identify the two disks with one another. A global branch claim would require additional matching or spectral counting.
+
+\section{The fast-growth catalog}\label{catalog}
+
+\begin{theorem}[Fixed-input catalog]\label{main}
+For the decimals in the scenario table and its machine-readable mass column, each of the 42 rows of \tabref{energy} gives a fast subinterval for the minimally coupled scalar on four-dimensional vacuum Kerr. The angular indices are $\ell=m$. There are 13, 10, 10 and 9 such rows at $m=1,2,3,4$ respectively.
+\end{theorem}
+\begin{proof}
+The finite verification uses the coefficient and enclosure algorithms of Secs.~\ref{equations}--\ref{tubes}. Each of the 242 piece records passes Eq.~\eqref{strip}, the real-part tests and the exported floor test at both precisions. Theorem~\ref{uniform} applies to each. The independent rational union check groups them by scenario and sector, verifies contact and both conversion inequalities, and returns the rows of \tabref{energy}. Grouping alternative scenarios by object gives nine distinct objects. The replay procedure and its trust assumptions are given in Sec.~\ref{replay}.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/margins.pdf}
+\caption{\label{figmargin}Timing margins across the 13 scenarios with at least one passing piece. The horizontal coordinate measures decades by which the certified floor exceeds the required imaginary part. Burgundy marks margins below one decade. A dash means that the search produced no certified fast piece in that sector. The short mark close to zero for Sgr A* in 433 is a positive result. Clocks and spin budgets vary across rows.}
+\end{figure*}
+
+The width and margin of an interval encode different information. Width measures the range actually covered. The margin in \figref{figmargin} measures how much the fixed clock could be shortened while retaining the floor test. The greatest margins often occur in stellar systems. At fixed $u,a,m$ the dimensionless equation is unchanged by rescaling $M$, but $\crit$ increases as $M$ times a logarithm at fixed clock and budget. This is one reason the same dimensionless level is harder to exploit for some galactic nuclei.
+
+\subsection{Two resolved 322 intervals}
+
+For M33 X-7 the 101 pieces cover
+\begin{equation}
+ 0.522601897137\le u\le0.526641897137.
+\end{equation}
+The smallest archived floor is $2.049013552\times10^{-10}$ against $\crit\simeq7.20979\times10^{-17}$. For Ark 564 the corresponding limits are
+\begin{equation}
+ 0.608885934393\le u\le0.612925934393
+\end{equation}
+with a lower bound of $1.12665813\times10^{-9}$ and $\crit\simeq7.99431\times10^{-13}$. Shortening the energy intervals inward gives, in the same order,
+\begin{align}
+ &[4.46245,4.49694]\times10^{-12}\eV,\nonumber\\
+ &[3.53773,3.56120]\times10^{-17}\eV .
+ \label{examples}
+\end{align}
+The remaining 40 intervals use one uniform piece each. The extra resolution for the two examples reflects a choice of computational effort. An especially broad verified interval should not be read as a measure of the quality of the spin determination.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/tiles.pdf}
+\caption{\label{figtiles}The 322 examples. Each dashed segment spans an estimated numerical window, with endpoints in the energy units of the lower axis. The burgundy portion is expanded below. The staircases show separate lower bounds on $\wi$ for 101 adjoining pieces, with different vertical scales. Their small variations measure changes in the certified bounds, not a reconstruction of the actual growth curve. Axis ticks are rounded for orientation.}
+\end{figure*}
+
+The central occupation times obtained from the local frequencies are about $0.790$ yr and $23\,908$ yr, compared with $3$ Myr and $45$ Myr. The floors in \figref{figtiles} are lower than the central rates. Applying Eq.~\eqref{clockchange} to the floors gives sufficient clocks below $1.06$ yr and $32\,000$ yr for the respective full pieces joined in Eq.~\eqref{examples}. These estimates have a direct physical qualification. They are times for the linear equation with constant coefficients to reach the specified budget. There is no estimate here of how long the hole then spends spinning down through a moving resonance.
+
+\subsection{Checks near either edge}
+
+The 64 sector and scenario combinations each supply one central test or probe. The successful 42 have four additional tests each. Thus $64+4\cdot42=232$ local checks, of which $3\cdot42=126$ are fast and 106 slow. Around each low estimate we normally sample at relative offsets of about $\pm0.2\%$ and around each high estimate at $\pm0.02\%$. Table~\ref{brackets} gives the actual pairs. For M33 X-7 in 322, for example, the low pair has couplings $0.128206279384$ and $0.128720132207$. The first is slow, the second fast. Near the upper edge the fast sample at $0.555047370139$ precedes a slow one at $0.5552694335$.
+
+Such pairs are useful even when there is no theorem connecting the two roots. They check the orientation of a proposed crossing and expose unit, sign or gross location errors. To deduce a crossing of one continuous level by the intermediate value theorem one would first have to identify both witnesses with that level. Uniqueness of the crossing would require still more information. In particular the entire space between the inner witnesses has no uniform proof.
+
+An independent numerical calculation provides a caution about quoting digits. At the nominal low 211 edge of M33 X-7, near $u=0.02604723$, we find $\wi/\crit\simeq0.996867$. Rates on opposite sides of threshold occur at $0.0260565$ and $0.0260568$. The displacement is about $0.036\%$, inside the separation of the two test points. We keep the original susceptibility template for the merger experiment. Substitution of either refined value changes no component memberships on its grid in either observing period. This test pertains to 211 and leaves the 322 proof untouched.
+
+\subsection{Marginal and slow cases}
+
+Sgr A* in 433 has the smallest certified floor ratio, about $1.11147$. A shortening of the clock by a modest fraction can therefore remove the guarantee from this particular bound. The MAXI 211 central rate exceeds threshold by a factor of about $3.63$ at its illustrative lifetime. In both cases an object-specific time estimate would be more informative than increasing the precision of the mode center.
+
+For Fairall 9 the 211 probe gives about $0.515$ of the required growth. OJ 287 and the reference M87* calculation also contribute no fast interval. Table~\ref{slow} reports all 22 central or probe records below threshold. Several imaginary parts are smaller than their own radius. They still yield a strict upper test when the threshold is sufficiently large. None of these rows proves the absence of another faster root. A probe outside the nominal search range of $10^{-21}$--$10^{-10}\eV$ can serve as a check on a slow level without enlarging the claimed survey.
+
+\section{Replacing a rate law at fixed inputs}\label{rates}
+
+\subsection{Two normalizations and a leading limit}
+
+For M87*, Davoudiasl and Denton~\cite{dd} take the dimensionless occupation rate to be $a u^9/24$. Its low threshold and hard upper boundary are
+\begin{equation}
+ u_{\rm L}=(48\crit/a)^{1/9},\qquad u_{\rm H}=\wh .
+ \label{leading}
+\end{equation}
+The hard boundary replaces $\wr$ by $u$. Binding can move the kinematic boundary outwards, whereas finite growth time can narrow the available region. These effects need not move the estimated high edge in the same direction.
+
+We also compare to the expression for $\wi$ in Eqs.~(7)--(9) of Hoof et al.~\cite{hoof}. Write $n_{\rm p}=m+1$, $D_m=ma-2r_+u$ and
+\begin{align}
+ C_m&=\frac{2^{4m+2}(n_{\rm p}+m)!}{n_{\rm p}^{2m+4}}
+ \left[\frac{m!}{(2m)!(2m+1)!}\right]^2,\nonumber\\
+ W_m&=C_m D_m u^{4m+5}
+ \prod_{j=1}^m[j^2(1-a^2)+D_m^2].
+ \label{printed}
+\end{align}
+We call this the printed law and also test $W_m/2$. For $m=1$ the product tends to unity at $u=0$, so $W_1\sim a u^9/24$ for the \emph{amplitude}. Halving yields the same coefficient for the \emph{occupation}. This separates the matching normalization discussed in Refs.~\cite{pani,bao} from the factor of two for a quadratic observable. Using $W_1/2$ at finite $u$ still differs from Eq.~\eqref{leading}.
+
+The comparison roots are isolated as follows. Put $x=u/(m\wh)$ and $p_m=4m+5$. Up to a positive constant the analytic rate is $x^{p_m}P_m(x)$ with $D_m=ma(1-x)$ in the product. Recursively subdivide $[0,1]$. A range excluding the threshold discards a box. Otherwise, away from zero, a fixed strict sign of
+\begin{equation}
+ p_m P_m(x)+xP'_m(x)
+\end{equation}
+establishes strict monotonicity on that box. Opposite endpoint signs then isolate a single crossing for bisection. Equal strict signs discard the box. All remaining boxes must subdivide successfully. This gives either two roots or no roots for each analytic comparator in the data. The argument exploits the polynomial form of the comparator. It cannot supply the missing global sign information for the exact continued fraction.
+
+\subsection{The two-mass intersection for M87*}
+
+Take $a=0.8$, $T=1$ Gyr and $\Delta a=0.2$ at each of the two masses in \tabref{m87}. Given low and high estimates $l_i,h_i$ in energy units, define $l_\cap=\max_i l_i$ and $h_\cap=\min_i h_i$. The smaller mass controls the lower end and the larger mass the upper end for both calculations. We use $100(E_{\cf}/E_{\rm L}-1)$ for the percentage change of an edge, where the subscript L here denotes the leading prescription.
+
+\begin{table}[t]
+\caption{\label{m87}M87* 211 comparison. Masses are in $10^9\,\sun$, energies in $10^{-21}\eV$. CF denotes estimated crossings of the relativistic continued fraction. The last row intersects the first two.}
+\centering\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Leading}&\multicolumn{2}{c}{CF}\\
+$M$ & Low & High & Low & High\\
+\midrule
+5.8 & 2.80765 & 5.76008 & 3.26198 & 5.80082\\
+7.2 & 2.31722 & 4.64006 & 2.70280 & 4.67116\\
+$\cap$ & 2.80765 & 4.64006 & 3.26198 & 4.67116\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Using the unshortened estimates gives
+\begin{equation}
+ \delta_{\rm low}=+16.18205\%,\quad
+ \delta_{\rm high}=+0.67029\% .
+ \label{shift}
+\end{equation}
+These digits identify a reproducible numerical comparison. They should not be interpreted as physical precision. The comparison isolates the change of growth and edge prescription under common inputs. Against the published rounded pair $[2.9,4.6]$~\cite{dd} the shifts would instead be $+12.48\%$ and $+1.55\%$. That calculation also reflects choices about the input range, rate uncertainty and rounding.
+
+The CF intersection is $[3.26198,4.67116]\times10^{-21}\eV$ to the shown precision. It describes the overlap of two estimated windows. The certified pieces at the two masses are narrow and separate, near $5.315$ and $4.281$ in the same units. It would be incorrect to take the numerical intersection as a common certified interval, even before asking about intermediate black-hole masses. The nominal lower-spin, shorter-clock case in \tabref{scenarios} asks a different question altogether.
+
+\subsection{Dependence on the sector}
+
+Table~\ref{comparison} compares all successful windows with both versions of Eq.~\eqref{printed}. Relative to the printed expression the Cygnus X-1 544 edges move by $+11.99\%$ and $+21.81\%$. For the same mode in M33 X-7 they move by $-3.49\%$ and $+3.03\%$. In NGC 1365 the 433 shifts are $-9.28\%$ and $+27.04\%$. Thus even the sign of a correction can depend on the object.
+
+In the 544 sector of NGC 1365, Ark 564 and the short Cygnus scenario, and in the 433 sector of Sgr A*, the printed approximation has no passing window while a relativistic piece passes. Conversely the leading 211 prescription opens a window for Fairall 9 despite the slow central witness. Extrapolation of a weak-binding formula to couplings of order unity is useful for diagnosing this behavior but has no controlled error estimate here.
+
+For comparison, changing the Cygnus spin interpretation at fixed mass and clock moves the estimated 211 upper edge from about $3.109$ to $1.859$ in $10^{-12}\eV$. The change is about $40\%$. Rate improvements and astrophysical model changes are separate sources of variation. In particular Hoof et al.~\cite{hoof} already use numerical continued fractions in their analysis, and Witte and Mummery~\cite{witte} incorporate coupled relativistic levels. Equation~\eqref{shift} does not correct either posterior or any published population posterior.
+
+\section{What the linear calculation leaves open}\label{evolution}
+\subsection{Collapse prescriptions}
+
+One can propagate a lower rate bound through a specified interaction model without establishing that model dynamically. For illustration use the collapse parametrization associated with Eqs.~(17)--(18) of Ref.~\cite{hoof},
+\begin{align}
+ N_{\rm crit}={}&5\times10^{78}
+ \left(\frac{M}{10}\right)^2
+ \frac{n_{\rm p}^4}{u^3}
+ \left(\frac{f_a}{E_{\rm P}}\right)^2,\nonumber\\
+ E_{\rm P}={}&1.22\times10^{19}\GeV .
+\end{align}
+Here $E_{\rm P}$ denotes the unreduced Planck energy. For a fixed $f_a$ the smallest critical occupation over a piece occurs at its largest $u$. Equating that occupation to $\occ$ gives the sufficient scale $F_0$ for avoiding collapse before reaching the assigned budget. In this expression the explicit $M^2$ cancels between the two occupations. The dependence on mass through $u$ remains essential at fixed $\mu$.
+
+Now suppose identical growth and collapse episodes contribute additively to the extraction, with immediate reseeding and negligible time in the collapse. In the fractional cycle approximation put $q=N_{\rm crit}/\occ\le1$. An occupation $q\occ$ is reached after a time proportional to $\log(q\occ)$, and the prescribed number of cycles is $1/q$. A sufficient test is
+\begin{equation}
+ (2T\floorw/g)q>\log(q\occ).
+ \label{cycle}
+\end{equation}
+On $q\occ>e^{1}$ the derivative of $\log(q\occ)/q$ is $[1-\log(q\occ)]/q^2<0$. A sign-changing bracket with the passing end $q_+$ therefore gives the sufficient scale $F_0\sqrt{q_+}$. Smaller $u$ raises $q$, so the same bound applies until $q=1$, beyond which the free test applies. Table~\ref{collapse} reports both scales rounded upward.
+
+For M33 X-7 in 322 the two sufficient values are $4.235\times10^{16}$ and $2.404\times10^{13}\GeV$. At Ark 564 they are $4.203\times10^{16}$ and $1.100\times10^{15}\GeV$. Their separation quantifies sensitivity to how occupation is recycled. The time cost of a finite reset, loss of angular momentum back into the hole, an integer number of cycles or a different seed would change Eq.~\eqref{cycle}. A simple multiplier on a fixed logarithm also differs from changing the target occupation inside that logarithm.
+
+\subsection{From growth to a possible inconsistency}
+
+The evolution would have to remain favorable as extraction changes both the mass and the horizon frequency. At a saturation point the superradiant condition can cease to hold before the proposed budget is reached. Accretion can replenish angular momentum. A companion can mix growing and damped modes. Scattering between levels can redirect occupation, and depletion through radiation can compete with collapse~\cite{abh,bg,witte,cannizzaro}. Independent linear calculations for four values of $m$ do not close such a system.
+
+To claim exclusion one would need a defensible initial state, an evolution law and duration, and a model of how accurately the present spin is known. A forward calculation would then predict a distribution of observables to compare with the measurements. The narrow results here can serve as checks on the linear part of such a calculation. They assign no exclusion probability. No string compactification or entire axiverse is excluded here. Such an inference would require at least a mass matrix, a coupling distribution and a specified ensemble.
+
+\section{Merger spins and release membership}\label{sample}
+
+\subsection{Which spin is being measured?}
+
+Let $m_1\ge m_2$ now denote source-frame component masses in solar units. The subscripts distinguish these masses from the azimuthal index. For spin magnitudes $a_j$ and tilts $\theta_j$ relative to the orbital angular momentum, put
+\begin{equation}
+ \eff=\sum_{j=1}^2 b_j a_j\cos\theta_j,\qquad
+ b_j=\frac{m_j}{m_1+m_2}.
+ \label{eff}
+\end{equation}
+An equal-mass pair with equal and opposite projected spins has zero effective spin even if the magnitudes are large. A population near zero could therefore contain small magnitudes, broad tilt distributions, cancellations, or a combination of all three. The remnant inherits orbital angular momentum as well. A large remnant spin gives no direct measure of the time the progenitors spent at large spin.
+
+For context, 36 entries from the GWTC-3 paper and 86 from GWTC-4.0 supply 122 paired mass and remnant rows~\cite{gwtcthree,gwtcfour}. These are separate from the sample used for scoring. Among the 116 with $m_2>5$ the median reported remnant spin is $0.69$. An instructive contrast is GW250114, whose dedicated analysis places the primary at or below $0.24$ at the quoted credibility and gives remnant spin $0.68\pm0.01$~\cite{gwsmall}. For GW231123 the corresponding estimates are $0.90^{+0.10}_{-0.19}$ and $0.84^{+0.08}_{-0.16}$~\cite{gwbig}. The dedicated and catalog summaries need not have identical uncertainty intervals. We use one portal version per event in each scoring sample.
+
+Aswathi et al.~\cite{aswathi} and Caputo, Franciolini, and Witte~\cite{caputo} examine the implications of GW231123 for boson models. Our examples illustrate spin observables without supplying the progenitor lifetime needed in a survival argument. Assigning a common lifetime to the remnants would conflate the time before merger with the time since formation of a new hole.
+
+\subsection{An explicit partition}
+
+We use individual GWOSC release lists, with complete record fingerprints checked against the December 2026 event portal snapshot~\cite{gwosc}. GWTC-4.1 updates the O4a list. GWTC-5.0 supplies the O4b list. The term GWTC-5 in a cumulative population study usually denotes a larger sample. The distinction matters when comparing counts.
+
+\begin{table}[t]
+\caption{\label{flow}Sequential cuts on individual release records. Columns after the total give missing inputs, $m_2\le5$, reported $p_{\rm astro}<0.9$, and retained events. The first two lists are the confident releases. The older O4a list is a sensitivity check only.}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+GWTC & Total & Missing & Mass & Purity & Used\\
+\midrule
+2.1 & 54 & 0 & 3 & 8 & 43\\
+3 & 35 & 0 & 3 & 11 & 21\\
+4.0 & 129 & 45 & 2 & 0 & 82\\
+4.1 & 140 & 54 & 2 & 0 & 84\\
+5.0 & 161 & 64 & 0 & 0 & 97\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+First require both mass medians, the median of $\eff$, and its two signed uncertainty offsets. Then require $m_2>5$. Finally impose $p_{\rm astro}\ge0.9$ wherever the probability is available. Ten entries of the first list lack the probability and are assessed without that cut. The mass cut is a proxy for a binary black hole. It uses no integration over the probability of either object being below the boundary.
+
+As \tabref{flow} shows, absent inputs remove 54 of 140 O4a records and 64 of 161 O4b records before a mass cut. All 82 eligible GWTC-4.0 names occur among the 84 eligible GWTC-4.1 names. We never pool these two lists. The training sample of 64, scan sample of 84 and prediction sample of 97 have 245 distinct event names in total. The 519 checked release records include the older overlapping list and records rejected by the cuts. We checked the 492-entry cumulative snapshot separately and added no events from it.
+
+In the 148 training and scan events the median of the medians is $0.05$. There are 94 medians within $\pm0.1$, and 127 quoted intervals cover zero. Of 147 nonzero medians, 95 are positive and 52 negative. A two-sided binomial sign test of symmetry gives $p\simeq0.000490$. A positive asymmetry might reflect formation, selection or measurement. The sign statistic uses no mass scale and cannot establish a mass-dependent extraction process.
+
+\section{An exploratory prediction rule}\label{rule}
+\subsection{Formation baseline}
+
+Let $x_i$ be the reported effective-spin median and $l_i<0<h_i$ its signed offsets. Define the working noise scale
+\begin{equation}
+ s_i=\frac{h_i-l_i}{2\Phi^{-1}(0.95)}
+ \label{noise}
+\end{equation}
+using the standard normal distribution function $\Phi$. This symmetrizes a nominal $90\%$ interval. A posterior width already depends on the event prior and the data. Treating it as a fresh observational noise scale can double count uncertainty. The resulting Gaussian model also extends beyond the physical spin endpoints.
+
+For two independent projected spins of common mean $\mu_0$ and standard deviation $\sg$, the proxy for $x_i$ has mean and variance
+\begin{align}
+ q_{i0}&=\mu_0\sum_j b_{ij}=\mu_0,\nonumber\\
+ v_{i0}&=s_i^2+\sg^2\sum_j (b_{ij})^2 .
+ \label{formation}
+\end{align}
+The dimensionless $\mu_0$ is unrelated to particle rest energy. We fit it jointly with $\sg$ on the earlier sample by minimizing
+\begin{equation}
+ \frac12\sum_i\left[\log v_{i0}+
+ \frac{(x_i-q_{i0})^2}{v_{i0}}\right].
+\end{equation}
+We allow the mean to vary from $-0.5$ to $0.5$ and the scale from $0.005$ to $0.7$. The optimum is interior, at $\mu_0\simeq0.07300981$ and $\sg\simeq0.04554025$. In a separate fit we set the mean to the inverse-variance weighted average at each trial scale and minimize over the scale alone. This recovers the same fit to the accuracy needed below.
+
+\subsection{A mass-dependent contraction}
+
+For a proposed particle energy $\mu$, let $I_{ij}$ indicate that $g(m_j)\mu/\hbar_*$ lies in the frozen numerical M33 X-7 211 window in dimensionless units. The bounds used in the code are
+\begin{align}
+ u_{\min}&=0.026047233872831747,\nonumber\\
+ u_{\max}&=0.2750851775870328.
+\end{align}
+Their digits fix a binary membership rule. This is the estimated susceptibility window, much wider than the uniformly certified 211 interval. Transferring that template to a binary with unknown spins and ages is an exploratory ansatz.
+
+For $f$ in $\{0.25,0.50,0.75\}$ set $c_{ij}=b_{ij}(1-f I_{ij})$. The alternative moments are
+\begin{align}
+ q_i&=\mu_0\sum_j c_{ij},&
+ v_i&=s_i^2+\sg^2\sum_j (c_{ij})^2 .
+\end{align}
+We retain the original total mass in the denominator of $b_{ij}$. Renormalizing $c_{ij}$ to sum to one would erase the intended change of mean. The transformation reduces both intrinsic scatter and the magnitude of the mean. It leaves the noise proxy fixed.
+
+Use natural logarithms and let the gain of one event be
+\begin{align}
+ d_i={}&\frac12\left[\log\frac{v_{i0}}{v_i}
+  +\frac{(x_i-q_{i0})^2}{v_{i0}}
+  -\frac{(x_i-q_i)^2}{v_i}\right].
+ \label{gain}
+\end{align}
+The scan statistic is
+\begin{equation}
+ S_A=\max\left(0,\max_{\mu,f}\sum_{i\in A}d_i\right).
+\end{equation}
+A zero-gain baseline is always available. We scan 221 logarithmically spaced energies from $10^{-21}$ to $10^{-10}\eV$, including both endpoints. Only 48 grid energies affect any O4a component, yielding 144 nonempty templates counting the contraction factors. Distinct grid energies can give identical memberships. The simulations preserve these coincidences.
+
+For computation, the coefficient of $x_i^2$ in $d_i$ is $(1/v_{i0}-1/v_i)/2$ and the coefficient of $x_i$ is $q_i/v_i-q_{i0}/v_{i0}$. These can be prepared once for every event and template. An independent check evaluates the normal log densities directly. Agreement tests the signs of both the normalization and residual terms, especially important when the proposed variance is smaller than the baseline variance.
+
+\section{Scan calibration and later prediction}\label{prediction}
+
+\subsection{Two null experiments}
+
+The O4a maximum is $+3.24539$ nats at $\mu\simeq3.54813\times10^{-12}\eV$ and $f=0.75$, affecting 14 events. GW230731\_215307 supplies $+1.33390$ nats. Removing it and repeating the search leaves a maximum near $+1.91149$. The rescan matters because the winner is selected from the same data.
+
+The first null experiment draws independent normals from Eq.~\eqref{formation} with masses, noise and fitted training parameters held fixed. Each draw repeats the entire maximization. The tail fraction is $0.035198$ after the add-one correction. But 56 of the 84 medians lie within $\pm0.1$, whereas the central $95\%$ range under this experiment is 31--49, with median 40. The very feature rewarded by reducing variance is poorly reproduced by the fitted distribution.
+
+In the second experiment sort the widths stably and split the ordered records into four groups of 21. Permute medians independently within groups, holding masses and widths at their destinations. The count inside every fixed spin interval is then exactly preserved, both globally and within each stratum. A tie at the median width boundary makes the stable ordering relevant. With the full scan repeated on each permutation, 4233 of 20\,000 draws reach or exceed the observed gain. The corrected estimate is
+\begin{equation}
+ \widehat p=\frac{4233+1}{20000+1}=0.211689\ldots .
+ \label{perm}
+\end{equation}
+Its conditional Monte Carlo standard error is about $0.00289$. The archived experiment uses seed 20261230 and continues the generator after the Gaussian draws. Two additional blocks of 100\,000 permutations give 20\,679 and 20\,665 exceedances. They support the scale of the tail estimate.
+
+\begin{table}[t]
+\caption{\label{sense}Sensitivity of the scan. The first four rows use conditional Gaussian simulation. The last four use an independent permutation seed with the indicated number of width groups. Every row repeats the search.}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Experiment & Gain (nats) & Tail\\
+\midrule
+Reference Gaussian & 3.2454 & 0.0352\\
+Half noise widths & 3.1529 & 0.0584\\
+Older O4a list & 3.2454 & 0.0349\\
+Without purity cut & 3.7879 & 0.0193\\
+\midrule
+One group & 3.2454 & 0.1575\\
+Two groups & 3.2454 & 0.2140\\
+Four groups & 3.2454 & 0.1988\\
+Seven groups & 3.2454 & 0.1465\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Changing the noise proxy changes the fitted intrinsic scatter. In particular halving the widths increases the fitted scale to about $0.14147$. Omitting the purity cut increases the training sample to 83. The sensitivity checks in \tabref{sense} are overlapping analyses. Choosing the most favorable entry would introduce a further search that none of the reported tails calibrates.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/prediction.pdf}
+\caption{\label{figpred}Predictive gain relative to formation. (a) O4a scores at nonempty grid energies, connected for readability. The dot marks the selected template. (b) Contributions on O4b sorted by gain with the rule fixed. The negative extreme is GW241011 and the largest positive contribution is GW240925. The 70 unaffected events contribute exactly zero. The two panels have different vertical scales.}
+\end{figure*}
+
+\subsection{Disjoint events, fixed parameters}
+
+We now fix both predictors, including the O4a energy, strength and template. The O4b statistic is the sum in Eq.~\eqref{gain} without a maximization or truncation at zero. Among 97 retained events, 27 are affected. We obtain
+\begin{equation}
+ D_B=\sum_{i\in B}d_i=-4.8376483\ldots\ \text{nats}.
+\end{equation}
+The conditional Gaussian upper tail is $0.625219$. It estimates the probability of a gain at least this large under the proxy baseline. It gives no probability that the baseline is true. The later check was added after examining O4a. Disjoint names and fixed parameters make a useful predictive split without constituting preregistration.
+
+Figure~\ref{figpred} and \tabref{influence} show the concentration of the result. Twelve positive terms sum to about $+2.873$ nats, and fifteen negative terms sum to $-7.710$ nats. In four events both components are selected, with combined gain $+0.940$. In the other 23 only the secondary is selected, with combined gain $-5.777$. Since the primary is at least as massive, a high energy near the top of the scan can move it past the high-coupling boundary while the secondary remains inside.
+
+\subsection{Why GW241011 matters}
+
+GW241011 and GW241110 are two mergers with unequal masses and high component spins studied by LVK~\cite{asymmetric}. The two events enter our sum with opposite signs. The first has a portal mass pair of $19.5$ and $5.96$ in solar units. Only the secondary is inside the template. The effective-spin median of GW241011 is $0.50$, with signed offsets $-0.04$ and $+0.06$. Equation~\eqref{noise} gives $s_i\simeq0.03040$. In the baseline the mean and total standard deviation are about $(0.07301,0.04748)$. The contraction moves them to $(0.06019,0.04634)$.
+
+Both predictors are very far from this median on their own noise scales. Even a modest reduction of the mean and standard deviation increases the squared standardized residual substantially. Substituting the unrounded quantities gives
+\begin{align}
+ d_{\rm GW241011}&=-4.56860\ \text{nats},\nonumber\\
+ D_B-d_{\rm GW241011}&=-0.26905\ \text{nats}.
+ \label{influenceeq}
+\end{align}
+Thus one event contributes about $94\%$ of the net loss. Removing any one term leaves the sum negative, yet the magnitude plainly depends on that term. This is a fixed-predictor deletion diagnostic, with no refitting or new energy choice. By contrast GW250114 has neither component selected at this energy and contributes exactly zero. Its importance in another model cannot be inferred from that zero.
+
+\section{Interpretation in the GWTC debate}\label{debate}
+
+\subsection{The conditioning in the score}
+
+Permuting within error groups answers a conditional question. If the measured medians were exchangeable among the destinations in each group, how often could a search of this size exploit the observed clustering as well as it did? The permutation fixes the empirical distribution within a group but breaks its association with the component masses. If spin and mass ratio are related through a formation channel, the null can fail without any scalar. Width grouping alone cannot control mass ratio, signal strength, redshift or the dependence of spin uncertainty on spin itself.
+
+Selection enters at several points. The sensitivity of the search depends on the masses and aligned spins. Availability of parameter estimation supplies an additional filter, as the missing counts in \tabref{flow} make clear. A prior on component spin magnitudes and directions induces a nonuniform prior on $\eff$ even at fixed masses. The induced prior changes with mass ratio. Shrinkage of weakly measured events, correlations in the likelihood and rounding of posterior summaries can all survive the stratification. The permutation tail provides a useful check on the narrower Gaussian experiment without validating a physical distribution.
+
+For contrast, let $\vartheta$ contain the masses, spins and other source parameters, and let $\Lambda$ denote population parameters. Conditional on a detection count $N_d$, a schematic selection-aware likelihood has the form~\cite{pop}
+\begin{align}
+ \mathcal L(\Lambda)&\propto
+ \frac{\prod_i\int p(d_i^{\rm obs}\mid\vartheta)
+ p(\vartheta\mid\Lambda)\dd\vartheta}
+ {\xi(\Lambda)^{N_d}},\nonumber\\
+ \xi(\Lambda)&=\int p_{\rm det}(\vartheta)
+ p(\vartheta\mid\Lambda)\dd\vartheta .
+ \label{hierarchy}
+\end{align}
+Here $d_i^{\rm obs}$ denotes strain data, distinct from the scalar score $d_i$. Using event posterior samples to evaluate an integral in the numerator requires accounting for the event prior. A marginal likelihood would integrate the population likelihood against hyperpriors as well. The fixed O4b log-density difference on posterior summaries has neither hierarchical parameter integration nor selection normalization. Exponentiating it cannot yield the evidence ratio in Eq.~\eqref{hierarchy}.
+
+\subsection{Opposing population results}
+
+Ning, Safdi, and Welch~\cite{ning} analyze 257 mergers hierarchically and report no evidence for superradiant axions. They quote a model-dependent $95\%$ exclusion extending approximately from $1.7\times10^{-14}$ to $3.3\times10^{-12}\eV$. We have reproduced neither that inference nor its confidence limits. In particular a failure of a fixed prediction gives no corresponding bound at the mass of its selected template.
+
+Kou, Mandic, Ding, and Tian~\cite{kou} model a dispersion in spin induced by the environment around a superradiant evolution prediction. Their Table I reports $\ln B=9.1$ for GWTC-4.0 and $7.8$ for the full GWTC-5.0 analysis. On removing both GW241011 and GW250114 the latter value rises to $9.5$. The full GWTC-5.0 preferred mass is near $0.71\times10^{-12}\eV$. These figures refer to integrated evidence relative to their baseline. Their simultaneous deletion of two events changes an inference with fitted parameters. Our decomposition in Eq.~\eqref{influenceeq} removes a single summand at fixed parameters. A shared influential event does not make the two operations equivalent.
+
+The models can assign different likelihoods even to the same well-measured high spin. A distribution with environmental scatter can leave probability away from a predicted saturation curve. The contraction here works in the opposite direction on the dispersion of a selected projected spin. A high effective-spin event in the mask is penalized twice, through a shift of the mean and a reduction of the variance. Nor does agreement with a null result on the absence of a detection imply agreement on which particle masses are disfavored. Our experiment cannot adjudicate the two hierarchical analyses.
+
+Other channels condition on different observables. Khalaf et al.~\cite{khalaf} study the rate at low mass ratio in a galactic-nucleus scenario. Baryakhtar, Henry, and Mondino~\cite{henry} use continuous-wave limits for Galactic vector clouds. Neither the binary rate nor the continuous-wave amplitude is measured by Eq.~\eqref{gain}. A joint analysis would have to specify how the population, environments and field content are shared.
+
+\section{Verification and data availability}\label{replay}
+
+\subsection{Numerical checks and their dependencies}
+
+The companion archive contains the decimal input tables, frequency rectangles, interval records, reduction code and replay instructions. Arbitrary-precision balls are evaluated through python-flint 0.9.0. Each of three recorded runs contains $232+242=474$ checks per precision. At 256 and 512 bits this gives 948 per host. Two architectures also completed fresh full replays. The reduction requires matching keys, decisions, interval widths and floors, and consistency of frequency centers within their radii. Repetition can expose platform sensitivity. It cannot remove a common algebraic or library error.
+
+A separate C++ driver uses Arb to check the timing inequalities on the exported records and the horizon comparison on fast point records. It also exercises the binary64 locator. Both architectures passed Release builds and builds with AddressSanitizer and UndefinedBehaviorSanitizer (ASan/UBSan). The locator's real-frequency discrepancy was below $1.68\times10^{-13}$ in these checks. Its imaginary part is never proof input. The Python proof paths were repeated under sanitizer runtimes. Instrumentation covered the compiled driver and locator. The interpreter, installed libraries and prebuilt wheels received runtime coverage only, with leak detection disabled.
+
+Independent numerical checks expand the regular angular factor after removing $(1-x^2)^{m/2}$ in even powers of $x$. Its coefficients satisfy
+\begin{align}
+ (j+1)(j+2)b_{j+2}&=(j+m)(j+m+1)b_j\nonumber\\
+ &\quad-\lambda b_j+ e b_{j-2} .
+\end{align}
+They reconstruct the radial recurrence by applying the differential operator to individual monomials and compare two finite depths. The nine tested centers lie inside their respective rectangles. Analytic binding-energy starts recover all four M33 centers and Ark 322. These checks test sources of error distinct from those of the uniform argument. They have no interval authority of their own.
+
+The verifier rejects optimized Python execution with assertions disabled. The logarithmic mass grid can differ by one last binary place across platforms. For the scan only, two grid masses must be finite and positive and differ by at most the smaller of their binary64 units in the last place. The certificate CSV comparisons retain exact equality. Event scores tolerate small floating-point changes in the fit. These tolerances do not enter a spectral assertion.
+
+\subsection{Formal scope}
+
+Lean 4.37.1 checks six theorems. Three establish monotonicity on the physical branch, inversion of the horizon formula and the strict Regge test. The others cover rearrangement of the occupation inequality, nondecrease under a cycle multiplier at fixed nonnegative logarithm, and Eq.~\eqref{boxtest}. All six compile with no admitted proofs and only propositional extensionality, classical choice and quotient soundness in the axiom reports. Six live alterations were rejected, changing the horizon denominator, extending the branch, admitting equality, dropping the occupation factor, weakening the box premise and permitting a negative logarithm.
+
+Formalization ends at these elementary statements. The spectral analysis uses the mathematical arguments in this paper, correct execution of the supplied code and enclosing arithmetic. No claim is made of a formal verification of Arb, the observational inputs or the population analysis.
+
+\subsection{Public records}
+
+The archive identifies 42 source PDFs by URL, byte length and SHA-256. All 42 fingerprints were verified and the 122 remnant rows regenerated. The articles themselves are omitted. Each of the 519 release records has a versioned identifier, a source URL and a digest over the complete canonical record. The compact projections retain the fields used for offline replay. The December snapshot's all-events member is necessary for the older O4a comparison. Substituting an earlier snapshot can change fields at common event names. The archived table order fixes the treatment of tied widths.
+
+This work uses data from the Gravitational Wave Open Science Center, a service of LIGO Laboratory, the LIGO Scientific Collaboration, the Virgo Collaboration and KAGRA. The source manifest records the electromagnetic references and the separate origins of masses and spins. A matching digest verifies the identity of a research copy. It conveys no assessment of the underlying observational model.
+
+\section{Conclusions}
+
+The interval calculation makes the extent of its guarantee measurable. For a specified hole and clock one can take a row of \tabref{energy}, choose any mass in it and retain a strictly positive margin above the occupation threshold. The gap between that statement and a full numerical window is substantial even in the two most extensively resolved examples. Verifying a physical exclusion would additionally require following a changing black hole through an uncertain environment.
+
+The merger test exposes a different gap. A model that improves the fit to a cluster of small effective spins can lose its apparent advantage once the clustering is preserved in the null experiment. It can also fail on later events for a reason concentrated in one large positive spin. The negative fixed score and the sensitivity to GW241011 are both part of the result. A comparison of population explanations requires the event likelihoods, selection function, formation distributions and evolution assumptions to be varied together.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\clearpage
+\onecolumngrid
+\appendix
+\section{Numerical tables}\label{atlas}
+\makeatletter
+\newcommand{\datacaption}[2]{\def\@captype{table}\caption{#2\label{#1}}\par\smallskip}
+\let\inputrows\@@input
+\makeatother
+\newcommand{\sheet}[4]{\begingroup\centering\footnotesize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{#1}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}#2@{}}
+\toprule #3\\\midrule
+\inputrows #4.tex 
+\bottomrule
+\end{tabular*}\par\endgroup}
+\datacaption{energy}{Certified scalar energies. Multiply both endpoints by $10^p\eV$. The lower endpoints are rounded up and the upper endpoints down. $K$ counts the joined pieces. The lower bound on $\wi$ is shortened downward. The threshold and the margin $\floorw/\crit$ are descriptive roundings of the original values. Each row uses the parameters in \tabref{scenarios}.}
+\sheet{1.01}{lrrrrrrrr}{Scenario & $m$ & Lower & Upper & $p$ & $K$ & $\floorw$ & $\crit$ & Margin}{energy}
+
+\clearpage
+\datacaption{brackets}{Two-sided local tests in dimensionless coupling $u$. Read from left to right in increasing $u$. Each pair lies on opposite sides of its numerical edge estimate. The two middle columns are separate witnesses. Taking their span would generally include unverified masses. The full frequency rectangles and positive coupling radii accompany the decimal centers in the data release.}
+\sheet{1.06}{lrrrrr}{Scenario & $m$ & Low, slow & Low, fast & High, fast & High, slow}{brackets}
+
+\clearpage
+\datacaption{comparison}{Estimated relativistic windows and fractional edge shifts in percent. Multiply both energies by $10^p\eV$. The two pairs of shifts use Eq.~\eqref{printed} and half that expression for the amplitude. A dash means that the analytic law has no passing interval. These values are numerical estimates and carry no claim of uniform interior coverage. The separate leading prescription of \tabref{m87} has a different high boundary.}
+\sheet{1.06}{lrrrrrrrr}{Scenario & $m$ & $p$ & Low & High & Printed low & High & Half low & High}{comparison}
+
+\clearpage
+\datacaption{slow}{Local checks for the 22 remaining combinations. The imaginary center $\widehat w_{\rm I}$, rectangle radius $\widehat r$ and threshold are shown to limited precision. Decisions compare the upper edge of the unshortened rectangle with the threshold. The last column uses the center alone and is included to show scales. A very small central value can be unresolved in sign.}
+\sheet{1.25}{lrrrrrr}{Scenario & $m$ & $u$ & $\widehat w_{\rm I}$ & $\widehat r$ & $\crit$ & Center$/\crit$}{slow}
+\subsection{Reading a negative result}
+For example, the Fairall 9 test in the first sector resolves an imaginary part that is positive and too small to pass. The MAXI test in the third sector has a radius much larger than the magnitude of the imaginary center. Its entire rectangle is nevertheless below the threshold. Both statements are strict failures of the chosen timing criterion for the enclosed root. Only the former gives positive growth by this comparison.
+
+The underlying rows include both trial maxima and probes. A probe was retained when an extremum could not be located reliably in ordinary floating-point arithmetic. The exported label records this distinction. Neither label implies a validated global maximum. An absence theorem would need to control all relevant radial levels throughout a specified mass range and to exclude narrow intervals missed by continuation.
+
+\clearpage
+\datacaption{collapse}{Exact joined coupling endpoints and conditional interaction scales. $F_0$ and $F_{\rm cyc}$ are sufficient values of $f_a$ in GeV for the no-early-collapse and repeated-cycle prescriptions, respectively, rounded upward. They use the full upper coupling and the smallest archived floor on the interval. The mode assignment $n_{\rm p}=m+1$ enters the interaction model.}
+\sheet{1.06}{lrrrrr}{Scenario & $m$ & $u_-$ & $u_+$ & $F_0$ & $F_{\rm cyc}$}{collapse}
+
+\clearpage
+\datacaption{influence}{All affected O4b events, ordered by gain. Masses are source-frame values in solar units. The fourth column identifies the affected components. $x$ is the effective-spin median and $s$ the noise proxy. The baseline mean is common. The remaining columns show the baseline standard deviation, alternative mean and standard deviation, and gain in nats. Scores use unrounded inputs.}
+\sheet{1.16}{lrrlrrrrrr}{Event & $m_1$ & $m_2$ & Hit & $x$ & $s$ & $\sqrt{v_0}$ & $q$ & $\sqrt v$ & $d$}{influence}
+\subsection{Reconstructing the deletion calculation}
+Let $D$ denote the sum of all the unrounded terms in this table. The other retained events have $q=q_0$ and $v=v_0$ and hence vanish identically in Eq.~\eqref{gain}. For a removed set $J$ the fixed gain is $D-\sum_{i\in J}d_i$. The most favorable single deletion removes the first row. The least favorable removes the final row. This ordering would generally change if the baseline were retrained or the energy selected again. The companion event file retains all 97 rows to allow either membership or arithmetic to be checked without inferring the omitted zeros.
+\clearpage
+\twocolumngrid
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

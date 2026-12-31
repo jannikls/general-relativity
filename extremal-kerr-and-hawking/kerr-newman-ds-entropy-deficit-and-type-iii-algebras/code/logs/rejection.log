@@ -1,0 +1,334 @@
+Mutant.lean:14:2: error: ring failed, ring expressions not equal
+x y a Q m : ℝ
+hxy : x < y
+f : (x ^ 2 + a ^ 2) * (1 - x ^ 2) - 2 * m * x + Q ^ 2 = 0
+g : (y ^ 2 + a ^ 2) * (1 - y ^ 2) - 2 * m * y + Q ^ 2 = 0
+⊢ y * m - x * m = 0
+Mutant.lean:23:2: error: ring failed, ring expressions not equal
+x y a Q m : ℝ
+hxy : x < y
+f : (x ^ 2 + a ^ 2) * (1 - x ^ 2) - 2 * m * x + Q ^ 2 = 0
+g : (y ^ 2 + a ^ 2) * (1 - y ^ 2) - 2 * m * y + Q ^ 2 = 0
+⊢ y * x ^ 2 - y * x ^ 2 * a ^ 2 - y * x ^ 4 - y ^ 2 * x + y ^ 2 * x * a ^ 2 + y ^ 4 * x = 0
+Mutant.lean:31:2: error: ring failed, ring expressions not equal
+x y a Q : ℝ
+c : a ^ 2 + Q ^ 2 = x * y * (1 - a ^ 2 - x ^ 2 - y ^ 2 - x * y)
+⊢ Q ^ 2 = 0
+Mutant.lean:40:2: error: ring failed, ring expressions not equal
+x y a m : ℝ
+t : 2 * m = (x + y) * e x y a
+this : 0 < X a
+⊢ -(a * m) = 0
+Mutant.lean:54:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (z x y a / (2 * X a)) ^ 2
+in the target expression
+  (d x y a ^ 2) ^ 2 - q a Q ^ 2 * d x y a ^ 2 - (a * (x + y) * d x y a / X a) ^ 2 =
+    d x y a ^ 2 * (z x y a / (3 * X a)) ^ 2
+
+x y a Q m : ℝ
+t : 2 * m = (x + y) * e x y a
+c : a ^ 2 + Q ^ 2 = x * y * (e x y a - x * y)
+this : 0 < X a
+h : d x y a ^ 2 - q a Q ^ 2 - (a * (x + y) / X a) ^ 2 = (z x y a / (2 * X a)) ^ 2
+⊢ (d x y a ^ 2) ^ 2 - q a Q ^ 2 * d x y a ^ 2 - (a * (x + y) * d x y a / X a) ^ 2 =
+    d x y a ^ 2 * (z x y a / (3 * X a)) ^ 2
+Mutant.lean:61:2: error: linarith failed to find a contradiction
+case h1
+u v : ℝ
+a✝ : ((u ^ 2 + √(u ^ 4 + 4 * v ^ 2)) / 2) ^ 2 - u ^ 2 * ((u ^ 2 + √(u ^ 4 + 4 * v ^ 2)) / 2) - v ^ 2 < 1
+⊢ False
+failed
+Mutant.lean:69:2: error: linarith failed to find a contradiction
+u v : ℝ
+h : u ^ 2 ≤ √(u ^ 4 + 4 * v ^ 2)
+a✝ : u ^ 2 < (u ^ 2 + √(u ^ 4 + 4 * v ^ 2)) / 2
+⊢ False
+failed
+Mutant.lean:76:2: error: ring failed, ring expressions not equal
+u v b : ℝ
+h : E u v ^ 2 - u ^ 2 * E u v - v ^ 2 = 0
+⊢ -(b * u ^ 2 * 2) + b * E u v * 2 + u ^ 2 * E u v * 2 - E u v ^ 2 * 2 = 0
+Mutant.lean:87:4: error: linarith failed to find a contradiction
+case left
+u v b r : ℝ
+hb : 0 < b
+h : P u v (b ^ 2) = b ^ 2 * r ^ 2
+le : 0 ≤ P u v (b ^ 2) ↔ E u v ≤ b ^ 2
+eq : P u v (b ^ 2) = 0 ↔ b ^ 2 = E u v
+he : ext u v ^ 2 = E u v
+hn : 0 ≤ ext u v
+this : E u v ≤ b ^ 2
+a✝ : ext u v < b
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:98:69: error: unsolved goals
+x y a m : ℝ
+t : 2 * m = (x + y) * e x y a
+⊢ x * a ^ 2 * y ^ 2 + x * y ^ 2 + x * y ^ 4 + x ^ 2 * a ^ 2 * y + x ^ 2 * y - x ^ 2 * y ^ 3 * 2 - x ^ 3 -
+                  x ^ 3 * a ^ 2 -
+                x ^ 3 * y ^ 2 * 2 +
+              x ^ 4 * y +
+            x ^ 5 -
+          a ^ 2 * y ^ 3 -
+        y ^ 3 +
+      y ^ 5 =
+    x * a ^ 2 * y ^ 3 * 2 + x * y ^ 3 * 2 - x ^ 2 * y ^ 4 * 3 - x ^ 3 * a ^ 2 * y * 2 - x ^ 3 * y * 2 + x ^ 4 +
+                x ^ 4 * a ^ 2 +
+              x ^ 4 * y ^ 2 * 3 -
+            x ^ 6 -
+          a ^ 2 * y ^ 4 -
+        y ^ 4 +
+      y ^ 6
+Mutant.lean:113:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(?b / ?a)
+in the target expression
+  Hp a m x / (4 * π * L * (x ^ 2 + a ^ 2)) = Hp a m y / (4 * π * L * (y ^ 2 + a ^ 2)) ↔ z x y a = 0
+
+x y a m L : ℝ
+hx : 0 < x
+hxy : x < y
+hl : 0 < L
+t : 2 * m = (x + y) * e x y a
+hy : 0 < y
+hg : 0 < y - x
+hh : 0 < (y - x) ^ 2 * (x + y)
+⊢ Hp a m x / (4 * π * L * (x ^ 2 + a ^ 2)) = Hp a m y / (4 * π * L * (y ^ 2 + a ^ 2)) ↔ z x y a = 0
+Mutant.lean:132:2: error: linarith failed to find a contradiction
+case h1
+L : ℝ
+hl : 0 < L
+u v : ℝ
+he : (L * u) ^ 4 + 4 * (L ^ 2 * v) ^ 2 = (L ^ 2) ^ 2 * (u ^ 4 + 4 * v ^ 2)
+hn : 0 ≤ L * ext u v
+hn' : 0 ≤ ext (L * u) (L ^ 2 * v)
+h : ext (L * u) (L ^ 2 * v) ^ 2 = (L * ext u v) ^ 2
+a✝ : ext (L * u) (L ^ 2 * v) < L ^ 2 * ext u v
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:137:44: error: unsolved goals
+L G x y a : ℝ
+hx : 0 < X a
+⊢ -(π * L ^ 2 * G⁻¹ * a ^ 2 * (1 + a ^ 2)⁻¹) + π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ -
+        π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ * x ^ 2 -
+      π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ * y ^ 2 =
+    π * L ^ 2 * G⁻¹ * a ^ 2 * (1 + a ^ 2)⁻¹ * (-3 / 2) + π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ * (3 / 2) +
+        π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ * x ^ 2 * (-3 / 2) +
+      π * L ^ 2 * G⁻¹ * (1 + a ^ 2)⁻¹ * y ^ 2 * (-3 / 2)
+Mutant.lean:155:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * π * L ^ 2 / G * ?m.217 ≤ 2 * π * L ^ 2 / G * ?m.218
+in the target expression
+  2 * π * L ^ 2 / G * ext (q a Q) (j a m) ≥ 2 * π * L ^ 2 / G * d x y a ∧
+    (2 * π * L ^ 2 / G * d x y a = 2 * π * L ^ 2 / G * ext (q a Q) (j a m) ↔ T L a m x = -T L a m y)
+
+x y a Q m L G : ℝ
+hl : 0 < L
+hg : 0 < G
+hx : 0 < x
+hxy : x < y
+f : H a Q m x = 0
+g : H a Q m y = 0
+u : ext (q a Q) (j a m) ≤ d x y a
+v : d x y a = ext (q a Q) (j a m) ↔ z x y a = 0
+hc : 0 < 2 * π * L ^ 2 / G
+⊢ 2 * π * L ^ 2 / G * ext (q a Q) (j a m) ≥ 2 * π * L ^ 2 / G * d x y a ∧
+    (2 * π * L ^ 2 / G * d x y a = 2 * π * L ^ 2 / G * ext (q a Q) (j a m) ↔ T L a m x = -T L a m y)
+Mutant.lean:166:2: error: linarith failed to find a contradiction
+case h1
+x y a : ℝ
+h : z x y a = 0
+this : 0 < X a
+a✝ : x * y < (1 - a ^ 2 - x ^ 2 - y ^ 2) / 2 - a ^ 2
+⊢ False
+failed
+Mutant.lean:179:2: error: linarith failed to find a contradiction
+case h1
+x y a Q : ℝ
+h : z x y a = 0
+c : a ^ 2 + Q ^ 2 = x * y * (e x y a - x * y)
+this : 0 < X a
+s : e x y a ^ 2 - 4 * Q ^ 2 - 4 * a ^ 2 * (1 + a ^ 2) = 0 ^ 2
+a✝ : e x y a ^ 2 < 2 ^ 2 * (Q ^ 2 - (1 + a ^ 2) * a ^ 2)
+⊢ False
+failed
+Mutant.lean:188:2: error: linarith failed to find a contradiction
+case h1
+x y a m : ℝ
+t : 2 * m = (x + y) * e x y a
+h : z x y a = 0
+H : (m / X a ^ 2) ^ 2 + j a m ^ 2 = d x y a ^ 2
+a✝ : (m / X a ^ 2) ^ 2 < d x y a ^ 2 + j a m ^ 2
+⊢ False
+failed
+Mutant.lean:199:2: error: linarith failed to find a contradiction
+case h1
+x y a Q m : ℝ
+t : 2 * m = (x + y) * e x y a
+h : z x y a = 0
+c : a ^ 2 + Q ^ 2 = x * y * (e x y a - x * y)
+H : (d x y a ^ 2) ^ 2 - q a Q ^ 2 * d x y a ^ 2 - j a m ^ 2 = 0
+a✝ : j a m ^ 2 < d x y a ^ 2 * (d x y a ^ 2 + q a Q ^ 2)
+⊢ False
+failed
+Mutant.lean:209:2: error: ring failed, ring expressions not equal
+x y a m : ℝ
+t : 2 * m = (x + y) * e x y a
+h : z x y a = 0
+hs : (x + y) ^ 2 = 1 + a ^ 2
+⊢ x * a ^ 2 - x ^ 2 * y + x ^ 3 - a ^ 2 * y = 0
+Mutant.lean:219:2: error: ring failed, ring expressions not equal
+x y a : ℝ
+h : z x y a = 0
+c : a ^ 2 + 0 ^ 2 = x * y * (1 - a ^ 2 - x ^ 2 - y ^ 2 - x * y)
+t : (x + y) ^ 2 = 1 + a ^ 2
+⊢ -a ^ 2 - a ^ 4 = 0
+Mutant.lean:231:2: error: ring failed, ring expressions not equal
+x y a : ℝ
+h : z x y a = 0
+c : a ^ 2 + 0 ^ 2 = x * y * (e x y a - x * y)
+ha : 0 < a
+hx : 0 < x
+hxy : x < y
+hy : 0 < y
+ht : 0 < y - x
+hr : (x ^ 2 + a ^ 2) * (y ^ 2 + a ^ 2) = 2 * a ^ 2 * (1 + a ^ 2)
+⊢ a ^ 2 * x ^ 2 - a ^ 2 * y ^ 2 + a ^ 4 * x ^ 2 - a ^ 4 * y ^ 2 = 0
+Mutant.lean:240:2: error: linarith failed to find a contradiction
+r : ℝ
+hr : 0 < r
+ht : 4 * (r + r ^ 2) < 1
+hs : √2 ^ 2 = 2
+hp : 0 ≤ √2
+h : 2 * r + 1 < √2
+a✝ : (3 - 3 * √2) / 4 ≤ r ^ 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:245:54: error: unsolved goals
+n x : ℝ
+⊢ n * log (1 + n) - n * log n - n * x = n * log (1 + n) * 2 - n * log n * 2 - n * x * 2
+Mutant.lean:255:30: error: linarith failed to find a contradiction
+case mpr
+n x : ℝ
+hn : 0 < n
+h : n * (rexp x - 1) ≤ 2
+a✝ : 1 + n < rexp x * n
+⊢ False
+failed
+Mutant.lean:263:30: error: linarith failed to find a contradiction
+case mp.h1
+n x : ℝ
+hn : 0 < n
+h : 1 + n = rexp x * n
+a✝ : n * (rexp x - 1) < 2
+⊢ False
+failed
+Mutant.lean:263:30: error: linarith failed to find a contradiction
+case mpr.h1
+n x : ℝ
+hn : 0 < n
+h : n * (rexp x - 1) = 2
+a✝ : 1 + n < rexp x * n
+⊢ False
+failed
+Mutant.lean:273:9: error: Application type mismatch: The argument
+  hg
+has type
+  g ≤ 2
+but is expected to have type
+  g ≤ 1
+in the application
+  And.intro hg
+Mutant.lean:279:20: error: Application type mismatch: The argument
+  hx
+has type
+  0 ≤ x
+but is expected to have type
+  x ≤ 0
+in the application
+  abs_of_nonpos hx
+Mutant.lean:285:56: error: unsolved goals
+x : ℝ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:290:49: error: unsolved goals
+b c u v w m : ℝ
+⊢ b * w - b * m * u - w * c + m * c * v = b * w - b * m * u + w * c + m * c * v
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:295:58: error: unsolved goals
+case e_snd
+b c u v t : ℝ
+⊢ b * u - b * t + t * c - c * v = b * u + b * t - t * c - c * v
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:303:73: error: unsolved goals
+x a y : ℝ
+hx : 0 < x
+hy : 0 < y
+⊢ -(a * x ^ 2) + a * y ^ 2 - a ^ 3 * x ^ 2 + a ^ 3 * y ^ 2 = -(a * x ^ 2) + a * y ^ 2 + a ^ 3 * x ^ 2 - a ^ 3 * y ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:310:67: error: unsolved goals
+b : ℝ
+⊢ b * (-2 / 3) = -b
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:317:79: error: unsolved goals
+x : ℝ
+hx : x ≠ 0
+h : rexp x - 1 ≠ 0
+h' : 1 - rexp x ≠ 0
+⊢ -rexp x + rexp x ^ 2 = 2 - rexp x * 3 + rexp x ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutant.lean:327:46: error: unsolved goals
+b c j : ℝ
+hb : 0 < b
+⊢ b * j * c * 12 - b ^ 2 * j ^ 2 * 12 = b * j * c * 12 - b ^ 2 * j ^ 2 * 12 + c ^ 2
+Mutant.lean:332:2: error: linarith failed to find a contradiction
+x : ℝ
+a✝ : rexp x + rexp (-x) < 3
+⊢ False
+failed

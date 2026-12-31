@@ -1,0 +1,1512 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[letterpaper,margin=1in,columnsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Tail-bounded continuum sign changes and the near-extremal inner-horizon limit for coupled graviton-photon perturbations of four-dimensional Reissner-Nordstrom black holes}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.6em}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\vv}{T_{vv}}
+\newcommand{\tv}{T_{vv}^{U,\mathrm{c}}}
+\newcommand{\tu}{T_{uu}^{U,\mathrm{c}}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\RN}{Reissner--Nordstr\"om}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+\title{Tail-bounded continuum sign changes and the near-extremal inner-horizon limit
+\texorpdfstring{$-59/(5544\pi^2)$}{-59/(5544 pi squared)} for coupled graviton--photon perturbations
+of four-dimensional \RN{} black holes}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+We study the angularly averaged flux of canonical radiative master fields on a fixed, asymptotically flat \RN{} geometry. In the Unruh prescription the ingoing component changes sign across two charge intervals of width $9\times10^{-11}$, from negative to positive near $Q/M=0.9384340482$ and from positive to negative near $0.9878044854$. We also refine the positive-to-negative scalar transition discovered by Zilberman, Levi and Ori. A conserved current on the analytically continued radial solution eliminates the phase-sensitive interference term. This gives a product of an exterior transmission probability and an interior occupation difference. Bounds on a monodromy trace, a positive transfer matrix and the residuals of radial and frequency approximations enclose the entire sum and integral at the bracket endpoints. With $M=\hbar=1$ and $d=\sqrt{1-Q^2}$ we prove $\tu=o(d^{10})$ and $\tv/d^{10}\to-59/(5544\pi^2)$. The exterior rates of Brown, Iliesiu, Penington and Usatyuk already fix the order and magnitude of the component difference. The interior current and a summable majorant identify the absolute influx. The proposed low-charge crossing near $0.59760$ remains open. The observable is a subtracted canonical flux and carries no assertion of a local quantum Einstein--Maxwell stress tensor.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:first}
+
+A positive luminosity at infinity constrains the flux at the Cauchy horizon. It leaves a sign question unanswered. The conserved luminosity determines a \emph{difference} of null components. Adding the same function of charge to both components would preserve that information, while moving their zeros. This distinction matters even arbitrarily close to extremality, where both components can be very small.
+
+We address the sign question for radiative gravitational and electromagnetic perturbations of a spherical charged black hole. The two sectors mix already in the classical equations. We specify the observable by quantizing canonically normalized real oscillators of the reduced problem, prescribing their covariances and comparing the resulting flux with a common inner affine reference. The geometry stays fixed. All statements below are conditional on this choice of fields, state and subtraction.
+
+There are two reasons for studying this particular problem. First, the cancellation in the subtracted observable can extend over many multipoles. A cutoff in angular momentum or frequency can leave an apparent zero whose location drifts with the cutoff. Second, the leading modes in the low-temperature emission problem have different angular momenta and the same order in temperature. Their contribution to a given inner component depends on the limiting interior scattering as well as on exterior transmission. The same current relation resolves both issues.
+
+\subsection{Statements}
+
+Write $Q$ for the charge in units of mass, so the numbers below are values of $Q/M$ in physical units. We take $M=\hbar=1$, $0<Q<1$ and set
+\begin{equation}\label{eq:basic}
+ q=Q^2,\; d=\sqrt{1-q},\; p=1+d,\; m=1-d .
+\end{equation}
+The horizon radii are $r_+=p$ and $r_-=m$. We use positive surface gravity magnitudes $\kappa_+=d/p^2$ and $\kappa_-=d/m^2$. Superscripts $U,\mathrm{c}$ and $U,\mathrm{s}$ specify the Unruh prescription for the coupled fields and for one real massless minimally coupled scalar, respectively. Section~\ref{sec:state} defines the components, including the angular normalization.
+
+\begin{theorem}[Continuum brackets]\label{th:brackets}
+For the prescription of Secs.~\ref{sec:fields} and \ref{sec:state}, the two ingoing fluxes are continuous on $[0.93,0.992]$. The endpoint signs in Table~\ref{tab:brackets} are strict. Each open interval contains at least one zero of the indicated flux. The two coupled intervals are disjoint.
+\end{theorem}
+
+\begin{table}[t]
+\caption{\label{tab:brackets}Charge brackets. Signs refer to the lower and upper endpoints in that order. The coupled labels identify proposed crossings, without assigning a rank among all roots.}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Field & Lower $Q/M$ & Upper $Q/M$ & Signs\\
+\midrule
+Coupled \#2 & 0.93843404816 & 0.93843404825 & $-,+$\\
+Coupled \#3 & 0.98780448535 & 0.98780448544 & $+,-$\\
+Scalar & 0.96502052040 & 0.96502052049 & $+,-$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/signs.pdf}
+\caption{\label{fig:signs}Continuum intervals at the six endpoints. The caps span the outward bounds of the primary calculation. The unit changes at the upper coupled bracket. No line interpolates between charges. A separation from the central rule certifies a sign even when the interval is too narrow to resolve at this scale.}
+\end{figure*}
+
+The width of each bracket is exactly $9/10^{11}$. This gives a ten-decimal-place scale for localization. It does not imply a common rounded value at every point of the bracket. Even a very short sign bracket allows additional roots or a zero of odd multiplicity greater than one. The argument supplies neither a derivative bound nor a total zero count. In particular, the proposed coupled crossing \#1 near $0.59760$ has no certified endpoint pair. Its retained frequency integration remains open.
+
+\begin{theorem}[Absolute near-extremal flux]\label{th:limit}
+With the same conventions the coupled sum satisfies
+\begin{align}
+ \lim_{d\downarrow0}\frac{\tu}{d^{10}}&=0,\label{eq:outlimit}\\
+ \lim_{d\downarrow0}\frac{\tv}{d^{10}}
+ &=-\frac{59}{5544\pi^2}.\label{eq:abs}
+\end{align}
+In particular $\tv<0$ sufficiently close to extremality.
+\end{theorem}
+
+The word \emph{absolute} distinguishes a specified component from the luminosity difference. We retain its sign. The result gives no effective charge beyond which the sign is fixed. It is a limit along subextremal backgrounds and assigns no state to the exactly extremal geometry.
+
+\subsection{What exterior emission fixes}
+
+The numerical value on the right of Eq.~\eqref{eq:abs} has a direct exterior antecedent. Page~\cite{Page} studied low-energy dipole absorption. Brown, Iliesiu, Penington and Usatyuk~\cite{Brown}, in Eqs.~(3.6)--(3.9) and Appendix~A.3, give the semiclassical emission probabilities and powers including gravitational and electromagnetic conversion. Their outgoing dipole and two quadrupole powers have a common factor $\pi^9 p^8 T_{\rm H}^{10}$ with
+\begin{equation}
+ 2\pi T_{\rm H}=\frac{d}{p^2}.
+\end{equation}
+Divide by the inner area $4\pi m^2$ and then by $d^{10}$. As $m,p\to1$ the remaining rational factor is
+\begin{equation}\label{eq:brown}
+ \frac{1}{4096}
+ \left(\frac{62848}{2079}+
+ \frac{3968+15872}{1485}\right)=\frac{59}{5544}.
+\end{equation}
+The remaining power of $\pi$ is $\pi^{-2}$. Here $4096=4\cdot 2^{10}$ comes from the area and temperature conversions. Thus their work already fixes the positive magnitude and order-ten scaling of $\tu-\tv$ in these units.
+
+Our problem is to rule out an outgoing contribution of that same order. We do so by deriving a mode identity and proving uniform domination. We also obtain the two surviving transmission factors directly, to check that the canonical rotation and multiplicities give the same power. This comparison uses the fixed-geometry semiclassical rates in Ref.~\cite{Brown}. It makes no extrapolation of a physical evaporation history through the regime in which a single emission appreciably changes the geometry.
+
+
+\subsection{Scalar comparison and neighboring problems}
+
+Zilberman, Levi and Ori~\cite{ZLO} discovered and oriented the positive-to-negative transition of the Unruh ingoing flux near $Q/M=0.9650$ for the massless minimally coupled scalar in asymptotically flat RN. Their Fig.~1 and the discussion of Eqs.~(9)--(13) distinguish it from the outgoing Unruh transition near $0.9671$ and the thermal transition near $0.9675$. Our scalar row refines the location of their first transition. Its purpose here is also to test the treatment of the monopole against a known physical example. Zilberman and Ori~\cite{ZO} provide a direct precedent for near-extremal scalar scattering and the distinction between the individual components and their difference.
+
+Multiple changes of sign are known in other models. Casals, Pisani and Taylor~\cite{Casals} report two changes at scalar mass $\mu_{\rm s}M=0.1$, with a positive high-charge regime around and above $0.9925$. In the present problem the field content, the low multipoles and even the limiting sign differ. A pair of crossings by itself would identify none of these features.
+
+Hollands, Wald and Zahn~\cite{HWZ} analyze the quantum instability of the Cauchy horizon in RN--de Sitter. Hollands, Klein and Zahn~\cite{HKZ} compute the scalar stress coefficient there, including its sign dependence on parameters. Klein, Zahn and Hollands~\cite{KZH} study the charge current. These works motivate careful specification of the horizon coordinate, the state and the observable. State-independence results in a cosmological geometry would require separate hypotheses in the asymptotically flat problem.
+
+McMaken and Hamilton~\cite{MH} and Ravuri and McMaken~\cite{RM} investigate radiation seen by infalling observers in charged and charged cosmological geometries. An effective temperature probes redshifts along a trajectory. Our subtraction instead compares two covariances for a null derivative on one horizon. Alberti and Zahn~\cite{AZ} obtain near-extremal results for a charged scalar. Charge carried by a matter field and a quantized radiative electromagnetic degree of freedom enter different radial systems. The trace-anomaly analysis of Arrechea, Neri and Liberati~\cite{ANL} includes vector examples in a thermal setting. There is consequently a substantial history of electromagnetic and quantum inner-horizon calculations beyond the minimally coupled scalar.
+
+\subsection{Strategy of proof}
+
+At frequency $\omega$ write $t$ for the exterior transmission probability. Let $A$ be the reflected amplitude inside and $n_-$ the occupation removed by the inner comparison. The subtracted occupation has the simple form
+\begin{equation}\label{eq:introid}
+ \calN_v-n_-=t\bigl(|A|^2-n_-\bigr).
+\end{equation}
+A real current evaluated after continuation through the upper half of the complex radial plane fixes the interference term in $\calN_v$. Separately, a trace around the two horizons controls the modulus in Eq.~\eqref{eq:introid}. At low frequency one can afford a growing trace by gaining more from tunneling. At high frequency the thermal factors alone can absorb the growth.
+
+Sections~\ref{sec:current}--\ref{sec:continuity} prove the analytic identity and continuity. Sections~\ref{sec:bands}--\ref{sec:numbers} turn these estimates into finite upper bounds and validate the integrals that remain. The endpoints are enclosed before invoking continuity. Sections~\ref{sec:throat}--\ref{sec:moments} give the independent analytic proof of Theorem~\ref{th:limit}. Section~\ref{sec:checks} describes the numerical and formal tests and the assumptions that remain outside them.
+
+\section{Canonical radiative fields}\label{sec:fields}
+
+\subsection{Geometry and radial equation}
+
+Set $\Delta=(r-p)(r-m)$ and $f=\Delta/r^2$. The orbit metric in the usual static chart is $-f\dd t_{\rm K}^2+f^{-1}\dd r^2$, where $t_{\rm K}$ is Killing time. Choose
+\begin{equation}\label{eq:tortoise}
+ x=r+\frac{p^2}{2d}\log|r-p|
+     -\frac{m^2}{2d}\log|r-m|.
+\end{equation}
+Thus $x_r=1/f$. A common additive constant in all real intervals is harmless. Independent choices would require compensating changes in the phase of a two-mode correlation. We use $v=t_{\rm K}+x$ and $u=t_{\rm K}-x$. On the interior interval $x$ increases from $-\infty$ at $p$ to $+\infty$ at $m$ as $r$ decreases.
+
+With time dependence $\e^{-\ii\omega t_{\rm K}}$, every odd mode and the scalar satisfy
+\begin{align}
+ (f\psi_r)_r+(\omega^2/f-U)\psi&=0,\label{eq:radial}\\
+ U=\frac L{r^2}-\frac b{r^3}+\frac H{r^4},\qquad
+ L&=\ell(\ell+1).\label{eq:pot}
+\end{align}
+In the tortoise coordinate this is $\psi_{xx}+(\omega^2-V)\psi=0$, with $V=fU$. We write $\lambda=\ell+1/2$, so $L=\lambda^2-1/4$. The channel index $\alpha$ in Table~\ref{tab:fields} distinguishes two axial eigenvalues and the scalar equation. The latter follows from $\Phi=r^{-1}\psi Y_{\ell k}$ and $U=L/r^2+f'/r$. The label $k$ denotes the magnetic harmonic index and will be summed.
+
+\begin{table}[t]
+\caption{\label{tab:fields}Radial inputs. Here $\beta_\ell=\sqrt{9+4q(L-2)}$. Copies count real polarizations before magnetic degeneracy. Channel zero belongs to a separate observable.}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\alpha$ & $\ell_{\min}$ & $b$ & $H$ & Copies\\
+\midrule
+$1$ & $1$ &$3-\beta_\ell$ & $4q$ & $2$\\
+$2$ & $2$ &$3+\beta_\ell$ & $4q$ & $2$\\
+$0$ & $0$ &$-2$ & $-2q$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kinetic normalization and mixing}
+
+Our physical input is the classical reduction of the constraints. Its foundations include Zerilli~\cite{Zerilli}, Moncrief~\cite{Mon1,Mon2,Mon3} and Chandrasekhar~\cite{Chandra}. The Hamiltonian treatment by Neuser and Thiemann~\cite{NT} facilitates the comparison of canonical variables. We detail the odd-sector kinetic check because a relative rescaling of the two modes before diagonalization would leave eigenvalues unchanged while corrupting a flux computed from the resulting amplitudes.
+
+Put $\mu=L-2$. For a unit transverse vector harmonic $X_A$, integration by parts on the unit sphere gives
+\begin{align}
+ \int |\nabla_A X_B|^2\dd\Omega &= L-1,\\
+ \int \nabla_A X_B\nabla^B\bar X^A\dd\Omega &=-1.
+\end{align}
+The second identity uses transversality and the unit Ricci curvature. Squaring the sum and the difference of the two index orders gives $2\mu$ and $2L$, respectively. In a real harmonic basis the orbit shift $h_a$ and magnetic amplitude $a_{\rm mag}$ then have the following reduced quadratic density, up to the common action normalization. Write $H_o=\epsilon^{ab}\nabla_a h_b$ and $a_0=a_{\rm mag}$ in this paragraph.
+\begin{align}
+ \mathcal L_o={}&\tfrac12 r^4 H_o^2-\tfrac12\mu r^2 h_a h^a
+      -2(\nabla a_0)^2 \nonumber\\
+ &-2La_0^2/r^2-4Q a_0 H_o .\label{eq:odd}
+\end{align}
+The Maxwell mixed components give the factor two in the derivative term. The background electric field contributes a cross term through the shift correction to the horizontal Maxwell tensor. Integration by parts gives its curl form in Eq.~\eqref{eq:odd}. A reversal of harmonic orientation can change the sign convention for this term.
+
+For $\mu>0$, replace the terms involving $H_o$ by
+\begin{equation}
+ P H_o-\frac{(P+4Qa_0)^2}{2r^4}.
+\end{equation}
+Varying $P$ recovers the original curl terms. Varying the shift after an integration by parts gives instead the kinetic density $-(\nabla P)^2/(2\mu r^2)$. Set
+\begin{equation}
+ A_{\rm c}=2a_0,\qquad P=-\sqrt\mu\, r g_{\rm c}.
+\end{equation}
+After the change to $t_{\rm K},x$ both kinetic coefficients are $1/2$ in the standard real-field convention. In the gravitational entry the cross derivative from $r g_{\rm c}$ contributes $2f/r^2-f'/r$ to $\mu/r^2$. The odd matrix in the order $(A_{\rm c},g_{\rm c})$ is therefore
+\begin{align}
+ V^-&=f\left[\left(\frac L{r^2}+\frac{4q}{r^4}\right)
+ {\bf1}-\frac{\bm B}{r^3}\right],\label{eq:matrix}\\
+ \bm B&=\begin{pmatrix}0&2Q\sqrt\mu\\2Q\sqrt\mu&6\end{pmatrix}.
+\end{align}
+The matrix is real symmetric and constant in $r$. Its diagonalization is an orthogonal rotation of both the fields and their conjugate momenta. In particular it preserves the sum of kinetic fluxes. The eigenvalues obey
+\begin{equation}\label{eq:quadratic}
+ b(b-6)=4q(L-2).
+\end{equation}
+The neutral limit gives the Maxwell potential and the Regge--Wheeler potential~\cite{RW}. This is a check on the relative coefficient of the curvature term. For nonzero charge an eigenchannel generally contains both kinds of perturbation.
+
+The dipole requires returning to the shift equation before division by $\mu$. It sets $P$ constant. Removing stationary rotation leaves $b=0$ and the radiative electromagnetic dipole. In the monopole sector a shift of the background parameters supplies no oscillator. These exclusions determine the lowest powers of $d$ in Theorem~\ref{th:limit}.
+
+\subsection{Even parity and the exceptional horizon phase}
+
+For each radiative eigenvalue set $e=b/\mu$ when $\mu>0$. Rationalizing the smaller root gives $e=-4q/(3+\beta_\ell)$ and hence $e=-2q/3$ at the dipole. Define
+\begin{equation}\label{eq:W}
+ c=\frac{L}{2e},\qquad
+ W=c+\frac{e f}{r(r+e)} .
+\end{equation}
+The relation $\mu e^2-6e-4q=0$ implies
+\begin{equation}\label{eq:dar}
+ V^-=W^2-W_x-c^2,\qquad V^+=V^-+2W_x ,
+\end{equation}
+where $V^-$ now denotes one eigenvalue of Eq.~\eqref{eq:matrix}. For comparison with the polar form of the classical reduction, put $n=\mu/2$ and define
+\begin{align}
+ \varpi&=nr+3-2q/r,\nonumber\\
+ w_p&=\frac{rf(2nr+3)}{\varpi^2}+\frac{nr+1}{\varpi},\\
+ u_p&=(2nr+3)w_p+\varpi-nr-1
+              -\frac{2nr^2 f}{\varpi}.\nonumber
+\end{align}
+Substitution gives $V^+=f[u_p+(3-b)w_p]/r^3$. For example one can clear denominators and replace $4q$ by $\mu e^2-6e$ in each coefficient. This also covers the surviving polar dipole, for which $c=-3/(2q)$, in agreement with the separate dipole reduction~\cite{Burko}.
+
+The first-order map $\partial_x+W$ takes solutions of the odd equation to even ones. Its inverse on solutions is $(-\partial_x+W)/(\omega^2+c^2)$. We use this meromorphic continuation at any apparent pole of the polar variable. Allowing an additional boundary condition at the pole would change the problem. The inverse is nonsingular at all real positive frequencies considered here.
+
+At infinity and at $p$ the value of $W$ tends to $c$. At $m$ the limiting constant $c_i$ requires care. If $e=-m$, the factor $r-m$ cancels before taking the limit. The root relation and $q=m(2-m)$ give $\mu=2/m-4$, so
+\begin{equation}\label{eq:exception}
+ c_i=\begin{cases}
+ -c,&e=-m,\quad (L+2)d=L,\\
+ c,& e\ne-m .
+ \end{cases}
+\end{equation}
+Indeed, in the coincident case $W-c$ tends to $(p-m)/m^2=-2c$. Only the smaller root can have this pole. Since $L\ge2$, the corresponding charge is at most $\sqrt{3}/2$. None of the integrations in Theorem~\ref{th:brackets} reaches that set. We retain the phase distinction because the mode reduction has a wider domain than the brackets.
+
+
+\section{Scattering and the horizon observable}\label{sec:state}
+
+\subsection{Real waves and currents}
+
+Unless a complex continuation is specified, $\omega$ is real and strictly positive. Normalize the exterior up solution by unit incidence from the past outer horizon. With $\sim$ denoting plane-wave data for both the function and its first $x$ derivative, write
+\begin{equation}\label{eq:exterior}
+ \psi_{\rm up}\sim
+ \begin{cases}
+ \e^{\ii\omega x}+R\e^{-\ii\omega x},&r\to p^+,\\
+ T\e^{\ii\omega x},&r\to+\infty .
+ \end{cases}
+\end{equation}
+The interior solution that is incoming at the outer horizon satisfies
+\begin{equation}\label{eq:interior}
+ \psi_{\rm int}\sim
+ \begin{cases}
+ \e^{-\ii\omega x},& r\to p^-,\\
+ A\e^{\ii\omega x}+B\e^{-\ii\omega x},&r\to m^+ .
+ \end{cases}
+\end{equation}
+In particular $A$ multiplies the opposite exponential at $m$. In what follows
+\begin{equation}
+ a=|A|^2,\qquad t=|T|^2,\qquad r_{\rm R}=|R|^2.
+\end{equation}
+
+
+For clarity, existence of these normalized solutions needs only elementary real scattering theory. At an integrable end the free Green kernel for the second-order equation on a half-line has modulus at most $1/\omega$. The $n$th Volterra iterate is bounded by the $n$th power of the integrated absolute potential divided by $\omega^n n!$. Differentiation gives the derivative data. At both horizon ends $V$ decreases exponentially in $|x|$ and at positive infinity it is $O_\ell(x^{-2})$. Equivalently, on each end one integrates $|U|\abs{\dd r}$. Normalizing a solution outgoing at positive infinity to unit incident coefficient is legitimate by positivity of its current there.
+
+With the current convention
+\begin{equation}
+ \mathcal J[\psi]=\omega^{-1}\Im(\bar\psi\psi_x)
+\end{equation}
+the two identities are
+\begin{equation}\label{eq:unitarity}
+ t=1-|R|^2,\qquad |B|^2=1+a.
+\end{equation}
+The different signs reflect the boundary conditions. The interior solution starts with a single negative-current wave. Reading $|A|^2$ as a probability bounded by one would already fail at this step. Reciprocity of the exterior transmission magnitudes follows by taking the Wronskian of the two opposite unit-incidence solutions.
+
+\subsection{Parity factors in the scattering basis}
+
+Apply $\partial_x+W$ to Eq.~\eqref{eq:exterior} and divide by $c+\ii\omega$. For Eq.~\eqref{eq:interior} divide by $c-\ii\omega$. The resulting multipliers of the three amplitudes are
+\begin{align}
+ R&\longmapsto R\frac{c-\ii\omega}{c+\ii\omega},\nonumber\\
+ A&\longmapsto A\frac{c_i+\ii\omega}{c-\ii\omega},\\
+ B&\longmapsto B\frac{c_i-\ii\omega}{c-\ii\omega}.\nonumber
+\end{align}
+Since $c_i^2=c^2$, each factor has modulus one and their product is exactly one. This proves equality of the probabilities and of $RAB$, including the exceptional case in Eq.~\eqref{eq:exception}. Equality of transmission probabilities alone would have been insufficient for the state-dependent interference. The parity sum can now be performed by a factor two for every coupled mode.
+
+\subsection{Unruh covariance}
+
+Introduce the positive constants and arguments
+\begin{align}
+ x_0=\frac{\pi p^2}{d},\quad z_0=\frac{\pi m^2}{d},\quad
+ S&=x_0+z_0,\label{eq:S}\\
+ X=x_0\omega,\quad Z=z_0\omega,\quad X-Z&=4\pi\omega .
+\end{align}
+The two Bose occupations are
+\begin{equation}
+ n_+=\frac1{\e^{2X}-1},\qquad n_-=\frac1{\e^{2Z}-1}.
+\end{equation}
+In a real harmonic basis suppress all diagonal frequency and angular delta functions. Let $b_{\rm up},b_{\rm P},b_{\rm in}$ denote the up, partner and infinity oscillators. The first pair has occupation $n_+$ in each slot and anomalous covariance
+\begin{equation}
+ \langle b_{\rm up} b_{\rm P}\rangle
+       =\sqrt{n_+(1+n_+)}.
+\end{equation}
+We choose phases so this number is positive. The uncorrelated in oscillator is empty. This specifies the state input at the level used by the calculation. The partner enters the field on this branch with a creation operator.
+
+Let $T_{\rm in}$ be the transmission amplitude from infinity. The ingoing oscillator at $m$ is
+\begin{equation}
+ b_v=B(Rb_{\rm up}+T_{\rm in}b_{\rm in})
+        +\bar A b_{\rm P}^\dagger .
+\end{equation}
+Equations~\eqref{eq:unitarity} give its canonical commutator since $|T_{\rm in}|^2=t$. Consequently its occupation is
+\begin{align}
+ \calN_v={}&n_+|RB|^2+(1+n_+)|A|^2\nonumber\\
+ &+2\sqrt{n_+(1+n_+)}\,\Re(RAB)\nonumber\\
+ ={}&\frac{|RB+\e^X\bar A|^2}{\e^{2X}-1}.\label{eq:N}
+\end{align}
+A thermal in oscillator at the outer temperature would add $t n_+ |B|^2$. The positive term is absent in all the endpoint calculations here.
+
+The corresponding oscillator of positive norm in the opposite direction has the coefficients $B$ on the partner and $\bar A$ on the adjoint of the combination in parentheses, up to a common phase. Its occupation is
+\begin{align}
+ \calN_u={}&n_+|B|^2+(1+|R|^2n_+)a\nonumber\\
+ &+2\sqrt{n_+(1+n_+)}\,\Re(RAB).
+\end{align}
+Subtracting Eq.~\eqref{eq:N} leaves
+\begin{equation}\label{eq:gap}
+ \calN_u-\calN_v=t n_+.
+\end{equation}
+This elementary derivation fixes the positive sign of the outgoing luminosity difference before any use of analytic continuation.
+
+\subsection{Common affine subtraction}
+
+For a canonical real oscillator use the null wave $\e^{-\ii\omega v}/\sqrt{4\pi\omega}$. One derivative in each argument of the two-point function gives $\omega/(4\pi)$. Subtracting the affine reference removes the vacuum term, leaving twice the occupation difference. The angular sum and inner area give $(2\ell+1)/(4\pi m^2)$. These factors also recover the single-scalar convention of Ref.~\cite{ZLO}. We prescribe the same comparison occupation $n_-$ for the two directions.
+
+\begin{definition}\label{def:flux}
+Let $\mathcal C$ consist of the allowed pairs $(\ell,\alpha)$ in either the coupled or the scalar problem. Write $g_\alpha=2$ for a coupled channel and $g_0=1$. The canonical flux for $y=u,v$ is
+\begin{align}
+ T_{yy}^U&=\sum_{\mathcal C} w_{\ell\alpha}
+  \int_0^\infty\omega(\calN_y-n_-)\dd\omega,\label{eq:flux}\\
+ w_{\ell\alpha}&=\frac{g_\alpha(2\ell+1)}{8\pi^2m^2}.
+\end{align}
+The subtraction is made mode by mode before the sum and the frequency integration.
+\end{definition}
+
+The definition keeps the oscillators of the classical radiative reduction and their canonical current. It does not construct a local gauge-invariant graviton stress tensor, a Hadamard state of the full constrained field theory, or the nonlinear metric response to the flux. Those extensions would require a local reconstruction and renormalization analysis. Even within this definition a switch to a different incident state or a different comparison occupation could change the absolute sign.
+
+Let $C>0$ and choose the inner affine coordinate $V_-=-C\e^{-\kappa_- v}$. A squared null derivative transforms with factor
+\begin{equation}
+ \left(\frac{\dd v}{\dd V_-}\right)^2
+            =\frac{1}{\kappa_-^2 V_-^2}.
+\end{equation}
+The coefficient of the inverse square carries the same signs as $\vv$. The near-extremal power in Theorem~\ref{th:limit} refers to the $v$ convention before this conversion. In particular multiplying by $\kappa_-^{-2}$ changes the leading power in $d$.
+
+\section{Current on the continued solution}\label{sec:current}
+
+The phase convention in Eq.~\eqref{eq:N} matters. Real-axis conservation fixes their separate magnitudes but leaves one real interference term. We find that term by continuing the up solution to negative real radius through the upper half-plane. This continuation is an operation on the differential equation. It assigns no physical exterior to negative values of the area radius.
+
+\subsection{The apparent singularity at the origin}
+
+\begin{lemma}\label{lem:origin}
+For each scalar and odd channel of Table~\ref{tab:fields}, all radial solutions are meromorphic near $r=0$. Analytic continuation around zero has identity monodromy. The real current has the same value immediately on the two sides.
+\end{lemma}
+
+\begin{proof}
+For the scalar write $\psi=r\chi$. Its equation is
+\begin{equation}
+ (\Delta\chi_r)_r+
+ \left(\frac{\omega^2 r^4}{\Delta}-L\right)\chi=0 .
+\end{equation}
+Since $\Delta(0)=q>0$ this is an ordinary point.
+
+For an axial channel multiply Eq.~\eqref{eq:radial} by $r^4$. The respective coefficients of the second and first derivatives are $r^2\Delta$ and $2r^2-2qr$. The coefficient of the field includes $\omega^2 r^6/\Delta$, so frequency enters the recurrence only six places back. For the smaller exponent take
+\begin{equation}
+ \psi=\sum_{k\ge-1}a_k r^k,\qquad a_{-1}=1 .
+\end{equation}
+Up to and including $k=4$ the recurrence reads
+\begin{align}
+ 0={}&q(k+1)(k-4)a_k\nonumber\\
+ &+[b-2(k-1)(k-3)]a_{k-1}\nonumber\\
+ &+[(k-2)(k-3)-L]a_{k-2}.
+\end{align}
+Coefficients below $-1$ vanish. The first four steps, using Eq.~\eqref{eq:quadratic}, give
+\begin{align}
+ 4qa_0=b-6,\qquad &a_1=0,\nonumber\\
+ 6qa_2=-La_0,\qquad &4qa_3=ba_2.
+\end{align}
+At the resonance the would-be obstruction is
+\begin{equation}
+ (b-6)a_3+(2-L)a_2=0 ,
+\end{equation}
+again by Eq.~\eqref{eq:quadratic}. Thus there is a second independent series and no logarithm. Convergence follows from regular singular point theory.
+
+On the real line the current has a Laurent expansion obtained by conjugating the coefficients of one factor. Constancy on the positive side forces every nonconstant Laurent coefficient to vanish. The same expansion on the negative side gives the same constant. This argument uses no conservation of a Hermitian current along a complex path.
+\end{proof}
+
+
+\subsection{Boundary condition at negative infinity}
+
+The other ingredient is control at the irregular end. A formal expansion in inverse radius does not by itself specify the absence of an incoming exponential after rotation. For the solution outgoing at positive infinity strip $\e^{\ii\omega x}$ and denote the remaining function by $y$. Its Volterra equation uses the kernel
+\begin{equation}\label{eq:kernel}
+ \frac{\e^{2\ii\omega[x(r')-x(r)]}-1}{2\ii\omega}
+ \,U(r')\dd r'
+\end{equation}
+integrated from $r$ toward infinity. In the upper half-plane take the logarithms continued from $r>p$. For $|r|$ large integrate vertically along $r+\ii s$, $s\ge0$. Since $\Re(1/f)>0$ there, the imaginary part of $x$ increases and the exponential has modulus at most one. Moreover
+\begin{equation}
+ \int_0^\infty |U(r+\ii s)|\dd s
+ \le C_\ell\int_0^\infty\frac{\dd s}{|r|^2+s^2}.
+\end{equation}
+The Neumann series converges locally uniformly, with a factorial majorant from the ordered variables. Deforming between neighboring vertical rays is justified term by term. The horizontal segments at large height give vanishing contributions by inverse-square decay. Differentiating the kernel removes the constant term and gives the same order of bound for the stripped $x$ derivative. We obtain, uniformly up to the two real boundaries at infinity,
+\begin{equation}
+ y=1+O_{\ell,\omega}(|r|^{-1}),\qquad
+ y_x=O_{\ell,\omega}(|r|^{-1}).
+\end{equation}
+At positive infinity these conditions identify the real outgoing Jost solution by uniqueness. The radial coefficients have no singularities in the open upper half-plane, so the continuation used at negative infinity is the same solution.
+
+Both logarithms acquire $\ii\pi$ on the negative axis. The imaginary shift in $x$ is $\pi(p^2-m^2)/(2d)$. The continued up solution has current $t\e^{Z-X}$ there, calculated using real $x$ on the negative interval. Lemma~\ref{lem:origin} transports this value to $0<r<m$.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/paths.pdf}
+\caption{\label{fig:paths}Two different uses of complex continuation. (a) A schematic path above the real singularities fixes the current of the outgoing Jost solution. The closed ellipse used for the absolute trace may include zero because its monodromy is trivial. (b) The frequency ellipse over a real octave has center $3/2$ and semiaxes $5/6$ and $2/3$ in units of its lower frequency $a$. The dashed lines indicate the sector used for the horizon divisors. Only the Wronskians and the thermal exponential need analytic interpolation bounds.}
+\end{figure*}
+
+\subsection{Elimination of the interference}
+
+\begin{proposition}[Two-horizon identity]\label{prop:factor}
+With the phases of Eqs.~\eqref{eq:exterior} and \eqref{eq:interior}, the two subtracted occupations satisfy
+\begin{align}
+ \calN_v-n_-&=t(a-n_-),\label{eq:factor}\\
+ \calN_u-n_-&=t(a+n_+-n_-).\label{eq:ufactor}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Put $s=\e^X$, $h=\e^Z$ and $C_R=\Re(RAB)$. Across the upper semicircle at $p$ the positive and negative exponentials acquire the factors $s^{-1/2}$ and $s^{1/2}$. The continued solution between the horizons is therefore $s^{-1/2}\bar\psi_{\rm int}+s^{1/2}R\psi_{\rm int}$ on the real interval. At $m$ the opposite logarithmic residue gives $h^{1/2}$ and $h^{-1/2}$, respectively. The two amplitudes immediately to its left are
+\begin{equation}
+ \sqrt{h/s}\,(\bar B+sRA),\qquad
+ \frac{\bar A+sRB}{\sqrt{sh}} .
+\end{equation}
+Their squared difference equals $th/s$. Multiply by $sh$ and bring the right side to the left. With $r_{\rm R}=1-t$ the result is
+\begin{align}
+ 0={}&h^2(1+a+s^2r_{\rm R}a+2sC_R-t)\nonumber\\
+ &-a-s^2r_{\rm R}(1+a)-2sC_R .
+\end{align}
+Define $P=r_{\rm R}(1+a)+s^2a+2sC_R$. Regrouping yields
+\begin{equation}
+ (h^2-1)P=(s^2-1)\big[(h^2-1)ta+r_{\rm R}\big].
+\end{equation}
+Divide by the two positive factors on the left and right, using $\calN_v=P/(s^2-1)$. This gives $\calN_v=ta+(1-t)n_-$. Equation~\eqref{eq:gap} gives the second line of the proposition.
+\end{proof}
+
+Equation~\eqref{eq:factor} locates a cancellation before summation. A mode with very poor exterior transmission contributes little even if the two parts of Eq.~\eqref{eq:N} are substantial. Equally important, the sign of the individual density for $\omega>0$ is fixed by the comparison of the reflected interior intensity with $n_-$. A separate bound on the magnitude of the original interference term would discard this structure.
+
+\subsection{Trace of the physical transfer}
+
+We can now obtain a global bound. Scattering by monodromy has a broader history, including Castro, Lapan, Maloney and Rodriguez~\cite{Castro}. Here the transfer of interest encircles both horizons counterclockwise. Use the ordered basis of negative and positive exponentials with the connections made along the interior interval. The corresponding diagonal monodromies and basis change are
+\begin{align}
+ D_p&=\diag(s,s^{-1}),\qquad D_m=\diag(h^{-1},h),\nonumber\\
+ P_m&=\begin{pmatrix} B&\bar A\\ A&\bar B\end{pmatrix},
+ \qquad \det P_m=1 .
+\end{align}
+Thus the physical trace $\tau=\tr(D_pP_m^{-1}D_mP_m)$ is
+\begin{align}
+ \tau&=2(1+a)\cosh(X-Z)-2a\cosh(X+Z)\nonumber\\
+ &=2\cosh(X-Z)-4a\sinh X\sinh Z .\label{eq:trace}
+\end{align}
+Conjugation by a change of base point leaves this trace invariant. A circuit also enclosing zero has the same trace by Lemma~\ref{lem:origin}. The modulus equality between the two parities permits use of the odd equation alone.
+
+Subtracting $n_-$ gives
+\begin{equation}\label{eq:trace2}
+ a-n_-=\frac{2\e^{-X}\cosh Z-\tau}
+                   {4\sinh X\sinh Z}.
+\end{equation}
+Since $X>Z>0$, the first term in the numerator lies between zero and two. Introduce
+\begin{equation}
+ D_{\rm th}(\omega)=(1-\e^{-2X})(1-\e^{-2Z}).
+\end{equation}
+The basic absolute bound on the unweighted density is
+\begin{equation}\label{eq:mother}
+ \omega t|a-n_-|\le
+ \frac{\omega t(2+|\tau|)\e^{-S\omega}}{D_{\rm th}(\omega)}.
+\end{equation}
+Near zero we can replace the reciprocal denominator by
+\begin{equation}\label{eq:recip}
+ D_{\rm th}^{-1}\le
+ (1+A_0/\omega)(1+B_0/\omega),
+\end{equation}
+where $A_0=1/(2x_0)$ and $B_0=1/(2z_0)$. This follows because $\e^u-1\ge u$ for $u>0$. Away from zero monotonicity of $D_{\rm th}$ gives a sharper bound. The weights $w_{\ell\alpha}$ have yet to be applied in Eq.~\eqref{eq:mother}.
+
+\section{Trace growth and exterior transmission}\label{sec:continuity}
+
+We first prove estimates uniform in charge. These establish continuity and provide the angular control for the extremal limit. The numerical estimates will then use the same differential inequalities with variable scales and much smaller constants.
+
+\subsection{An elliptic contour}
+
+Set, with $\xi$ complex,
+\begin{equation}
+ r=1+d\cosh\xi,\quad D=d\sinh\xi,\quad G=r^2/D .
+\end{equation}
+In this coordinate $\Delta=D^2$, $r_\xi=D$ and $x_\xi=G$. The coefficient of $\psi_\xi$ in the second-order equation with unit leading term is
+\begin{equation}
+ \gamma=(r-1)/D-2D/r .
+\end{equation}
+Putting $v_{\rm L}=\sqrt D\,\psi/r$ removes this derivative. In fact $G^2 fU=L-b/r+H/r^2$. Adding $\gamma_\xi/2+\gamma^2/4$ to this expression gives
+\begin{align}
+ (v_{\rm L})_{\xi\xi}&=(\lambda^2 C-\omega^2G^2)v_{\rm L},\\
+ \lambda^2 C&=\lambda^2-\frac{b+2}{r}
+      +\frac{H+2q}{r^2}-\frac{d^2}{4D^2}.\label{eq:liou}
+\end{align}
+This transformation exhibits a cancellation in the scalar case. Both $b+2$ and $H+2q$ vanish.
+
+Run $\xi=\xi_0+\ii\theta$ from $\theta=0$ to $2\pi$, where $y=d\cosh\xi_0>1$. With $w=\sqrt{y^2-d^2}$ the path satisfies
+\begin{align}
+ r&=1+y\cos\theta+\ii w\sin\theta,\nonumber\\
+ D&=w\cos\theta+\ii y\sin\theta .
+\end{align}
+It encloses $p,m$ and zero. The change of dependent variable is periodic up to a common sign on the two data components. This sign can change the trace but leaves $|\tau|$ invariant. It is essential here to use an absolute estimate after changing basis.
+
+\begin{lemma}[Energy on a contour]\label{lem:energy}
+For $v_{\theta\theta}=-\nu^2 P v$, $\nu>0$, and differentiable real $g>0$, the upper logarithmic growth of the Euclidean norm of $(gv,v_\theta/\nu)$ is bounded by
+\begin{equation}\label{eq:growth}
+ |(\log g)'|+\frac{\nu|P-g^2|}{2g}.
+\end{equation}
+At an upward discontinuity in $g$ a factor $g_{\rm new}/g_{\rm old}$ suffices. A downward change costs at most one.
+\end{lemma}
+
+\begin{proof}
+The diagonal entries of the generator are $g'/g$ and zero. The off-diagonal entries are $\nu g$ and $-\nu P/g$. The Hermitian part of the purely off-diagonal matrix has eigenvalues $\pm\nu |g^2-P|/(2g)$. Differentiate the squared norm and integrate. The jump statement follows by acting with a real diagonal matrix on the two components.
+\end{proof}
+
+\subsection{A common thermal margin}
+
+Take $y=3/2$. For $0.93\le Q<1$, both $D$ and $r$ are bounded away from zero on this family, including its limit as $d\downarrow0$. The corresponding $G$ is bounded above and below in modulus and has uniformly bounded logarithmic variation. Use Lemma~\ref{lem:energy} with $\nu=1$,
+\begin{equation}
+ P=\lambda^2 C-\omega^2G^2,\qquad
+ g^2=\lambda^2+\omega^2|G|^2 .
+\end{equation}
+Equation~\eqref{eq:liou} and $|b|\le 2\lambda+4$ imply $\lambda^2|C-1|=O(\lambda+1)$. Since $G^2+|G|^2=2G\Re G$, the rate apart from variation is bounded by $O(1)+\omega|\Re G|$. The constant is independent of the mode. Replacing $|\Re G|$ by $|G|$ and applying Cauchy--Schwarz gives
+\begin{align}
+ \int_0^{2\pi}|G|\dd\theta
+ &\le 2\pi\sqrt{\frac{1+4y^2+y^4}{y^2-d^2}}<17.\label{eq:17}
+\end{align}
+Here $|D|^2\ge y^2-d^2$ and $|r|^2\le1+2y\cos\theta+y^2$. The numerator under the square root is the mean square of the latter upper bound. The last inequality follows at the largest $d$ in the range.
+
+For the transfer around the entire contour the initial and final norms agree, and the absolute trace is at most twice the operator norm. We conclude that
+\begin{equation}\label{eq:uniftrace}
+ |\tau|\le C_0 \e^{17\omega}.
+\end{equation}
+On the same interval $S=2\pi(1+d^2)/d>17$ with a uniform strict margin. For large frequency this leaves exponential decay. As $\omega\downarrow0$ the two factors in Eq.~\eqref{eq:recip} require a separate gain from transmission.
+
+\subsection{One exterior barrier}
+
+Write $P_0=Lr^2-br+H$, so $V=\Delta P_0/r^6$. We need a single forbidden interval for the comparison argument. For $\ell\ge10$ the bounds on $b$ and $|H|\le4$ give $P_0>0$ for $r\ge p$. The logarithmic slope is
+\begin{equation}
+ \frac{r V'}{V}=\frac r{r-p}+\frac r{r-m}-4+
+                     \frac{br-2H}{P_0}.
+\end{equation}
+The derivative of the first two fractions is at most $-2/r^2$, using $p+m=2$. The derivative of the last fraction has numerator $-bLr^2+4LHr-bH$ over $P_0^2$. Multiplying its absolute value by $r^2$ gives the bound
+\begin{equation}
+ \frac{|b|+4|H|+|bH|/L}
+ {L\big(1-(|b|+|H|)/L\big)^2}<2 .
+\end{equation}
+For instance insert $2\lambda+4$ and $4$ for the two absolute coefficients. After division by $L$ the numerator decreases with $\ell$ and the remaining squared denominator increases. The bound at $\ell=10$ suffices. The slope decreases from positive infinity to a negative limit, proving the assertion.
+
+For a fixed finite mode at a specified charge we instead check the sign pattern of a polynomial. If $\Delta P_0=\sum_{k=0}^4 c_k(r-p)^k$ and $c_5=0$, the coefficients of $r^7 V'$ are
+\begin{equation}\label{eq:descartes}
+ (k-6)c_k+(k+1)p c_{k+1}.
+\end{equation}
+The first coefficient is positive. The interval evaluation verifies one sign variation, omitting exact zeros. Descartes' rule together with the end signs gives one exterior maximum. This test includes the scalar monopole, for which the leading degree is smaller.
+
+\begin{lemma}[Transmission bound]\label{lem:trans}
+Let $M_f$ propagate $(\psi,\psi_x)$ across the forbidden region between two turning points of a positive single barrier. If $C_f=(M_f)_{21}>0$, then
+\begin{equation}\label{eq:det}
+ t\le16\omega^2/C_f^2 .
+\end{equation}
+For a lower bound on $C_f$ one may omit any ordered pieces of the forbidden interval.
+\end{lemma}
+
+\begin{proof}
+Take the two solutions with unit incidence from opposite ends. In an allowed region the energy
+\begin{equation}
+ E=|\psi_x|^2+(\omega^2-V)|\psi|^2
+\end{equation}
+obeys $E_x=-V_x|\psi|^2$. It decreases toward the barrier from each end. At an end the limiting energy of two waves with amplitudes $a_+,a_-$ is $2\omega^2(|a_+|^2+|a_-|^2)$, bounded by $4\omega^2$ for these solutions. Thus each derivative has magnitude at most $2\omega$ at either turning point.
+
+Assemble the solutions as columns of the initial data matrix. Its absolute determinant is $2\omega\sqrt t$ by their Wronskian at infinity. Take the determinant of the row of initial derivatives and the row of final derivatives. Its magnitude is both $C_f\,2\omega\sqrt t$ and at most $8\omega^2$. This gives Eq.~\eqref{eq:det}.
+
+Inside the forbidden interval the generator has zero diagonal and off-diagonal entries $1,V-\omega^2\ge0$. Ordered iteration shows that every forward transfer dominates the identity entrywise. Replacing one such factor by the identity decreases or preserves every entry of the product.
+\end{proof}
+
+The proof requires monotonicity on the two allowed ends and a connected forbidden region. Interior extrema strictly above the energy are immaterial. We use this observation at small frequency for the finite modes when a charge varies continuously.
+
+\subsection{Continuity of the integrated flux}
+
+\begin{proposition}\label{prop:cont}
+The sums of integrals in Definition~\ref{def:flux} converge absolutely and depend continuously on charge for $0.93\le Q\le0.992$.
+\end{proposition}
+
+\begin{proof}
+First consider the large multipoles. On $3\le r\le4$ the function $f/r^2$ has a uniform positive lower bound. For sufficiently small fixed $\epsilon>0$ and $\omega\le\epsilon\lambda$ we therefore have $V-\omega^2\ge c\lambda^2$ there for all sufficiently large $\ell$. The length of this segment in $x$ is bounded below. Exponentiating the constant comparison matrix gives a lower bound proportional to $\lambda\sinh(c'\lambda)$ for the lower left entry. By Lemma~\ref{lem:trans},
+\begin{equation}
+ t\le C\omega^2\e^{-c''\ell}
+       \quad(\omega\le\epsilon\lambda).
+\end{equation}
+Combining with Eqs.~\eqref{eq:mother}, \eqref{eq:recip} and \eqref{eq:uniftrace} yields a majorant proportional to
+\begin{equation}
+ \lambda\e^{-c''\ell}\omega(1+\omega)^2\e^{-\eta\omega},
+ \quad \eta>0 .
+\end{equation}
+Above $\epsilon\lambda$ take $t\le1$. Half of the exponential in frequency suffices to sum the angular degeneracy, leaving an integrable function of frequency. The lower endpoint in that region stays away from zero.
+
+For every remaining mode $U$ is positive outside $p$. For the larger axial root, $P_0$ increases for $r\ge1$ and $P_0(1)>0$ follows from $b\le2\ell+4$, $\ell\ge2$ and $4q\ge4(0.93)^2$. For the smaller root it follows from $b\le0$. The scalar numerator contains $2(r-q)>0$ even at $\ell=0$. On our compact charge interval the ends are uniformly monotone sufficiently close to $p$ and sufficiently far out. This follows by the first nonvanishing term at each end, since $d$ is bounded below and the leading far power has positive coefficient. The intervening compact region has a positive minimum. For all sufficiently small frequencies the forbidden set thus connects the monotone ends. A fixed subinterval in it gives $t=O(\omega^2)$ by Eq.~\eqref{eq:det}. This is enough at zero. At frequencies bounded away from zero the trace estimate again suffices.
+
+The outgoing difference adds $tn_+$ in occupation units, which obeys the same integrability requirements. For fixed positive $\omega$ and fixed mode the horizon and infinity data are continuous in charge by uniform convergence of the end integral equations and continuous dependence of the ordinary transfer on compact subintervals. The nonzero incident coefficient permits normalization throughout. Dominated convergence for counting measure times $\dd\omega$ finishes the proof.
+\end{proof}
+
+Continuity here is a property of the specified infinite expression. No interpolation in charge, and no smallness assumption on a charge derivative of the numerical error, enters the proof.
+
+
+\section{Explicit remainder bounds}\label{sec:bands}
+
+For the numerical proof we need sharper bounds than Eq.~\eqref{eq:uniftrace}. We now specify the finite comparisons that replace it. A ball $[b\pm r]$ denotes the closed real interval with midpoint $b$ and nonnegative radius $r$. For complex arithmetic we enclose the real and imaginary parts separately. A strict comparison is accepted only when the corresponding intervals permit it.
+
+\subsection{Contour cells and scale changes}
+
+In Eq.~\eqref{eq:growth} use either of the pairs
+\begin{align}
+ \nu=\lambda,\quad &P=C-(\omega/\lambda)^2G^2,\nonumber\\
+ \nu=\omega,\quad &P=(\lambda/\omega)^2 C-G^2.
+\end{align}
+The first pair is useful on intervals of direct frequency ratio and the second on intervals of inverse ratio. Partition the upper half of the ellipse into equal angle cells. In each cell enclose $r,D,C,G$ on the whole cell and the indicated closed ratio interval. Choose a constant dyadic scale $g_i>0$ from an approximate magnitude of $P$. The numerical choice only changes the sharpness of the estimate. The evaluation of $|P-g_i^2|/(2g_i)$ uses the fixed scale and a full interval enclosure.
+
+Let $I$ be twice the upper sum of the rate without $\nu$, including cell widths. The lower half has the same bounds in reverse order by conjugation. If $J$ is the product of upward scale ratios along the first half, the total jump product is
+\begin{equation}
+ K=J^2 g_{\rm first}/g_{\rm last}.
+\end{equation}
+Indeed, on traversing an adjacent pair in opposite directions the two changes together cost the larger scale divided by the smaller. Multiplication over all pairs gives the formula. Lemma~\ref{lem:energy} now yields
+\begin{equation}\label{eq:celltrace}
+ |\tau|\le 2K\e^{\nu I}.
+\end{equation}
+
+For an angular cutoff $N$ put $\Lambda=N+1/2$ and $\delta_\Lambda=1/\Lambda$. From the exact radical identity
+\begin{equation}
+ 9+4q(L-2)=4q\lambda^2+9d^2
+\end{equation}
+one obtains, for $\lambda\ge\Lambda$,
+\begin{align}
+ |b|/\lambda^2&\le B_\Lambda,\nonumber\\
+ B_\Lambda&=3\delta_\Lambda^2+
+ \delta_\Lambda\sqrt{4q+9d^2\delta_\Lambda^2}.
+\end{align}
+The scalar obeys the same bound. The coefficient of $1/r$ in $C$ ranges between $\pm(B_\Lambda+2\delta_\Lambda^2)$ and that of $1/r^2$ lies in $[0,6q\delta_\Lambda^2]$. We also enclose $1/\lambda^2$ by $[0,\delta_\Lambda^2]$ in the last term of Eq.~\eqref{eq:liou}. These independent intervals enlarge the set of possible modes but cover the full infinite family. Below the angular cutoff the coefficients are evaluated for the individual mode.
+
+\subsection{A column of the real transfer}
+
+Use real $\xi>0$ in the exterior and propagate $(\psi,\psi_x/\lambda)$. Its two off-diagonal entries are $\lambda G$ and
+\begin{equation}
+ \lambda\left[
+ \frac{L-b/r+H/r^2}{\lambda^2 G}
+       -\left(\frac{\omega}{\lambda}\right)^2G\right].
+\end{equation}
+For $0<\omega/\lambda\le1/10$ enclose the entries from below by $\lambda A_i,\lambda B_i$ on each cell. The lower bound in the second entry uses $H\ge-2q$ and the same $B_\Lambda$ as above. Keep only cells with strictly positive lower entries. The omitted segments between any two kept cells are forbidden by the single-peak property. Dropping the initial and final forbidden pieces is also allowed by Lemma~\ref{lem:trans}.
+
+On a retained width $h_i$, write $k_i=h_i\sqrt{A_iB_i}$. The comparison transfer is
+\begin{equation}
+ \begin{pmatrix}
+ \cosh(\lambda k_i)&\sqrt{A_i/B_i}\sinh(\lambda k_i)\\
+ \sqrt{B_i/A_i}\sinh(\lambda k_i)&\cosh(\lambda k_i)
+ \end{pmatrix}.
+\end{equation}
+Entrywise comparison follows by iterating the integral equation with nonnegative terms. Start the column at $(1,0)$ and apply these matrices at $\Lambda$. Let $c_f>0$ be a lower bound for its second entry after the last cell. The logarithmic derivative of each nonzero matrix entry for $\lambda\ge\Lambda$ is at least $k_i\tanh(\Lambda k_i)$. A product of entries acquires the sum of these rates, and a sum of such positive products retains the common bound. Restoring the physical derivative gives
+\begin{align}
+ C_f&\ge\lambda c_f\e^{r_*(\lambda-\Lambda)},\label{eq:col}\\
+ r_*&=\sum_i k_i\tanh(\Lambda k_i).
+\end{align}
+The primary calculation tests $256$ cells of width $1/64$ starting at $\xi=1/64$. It is enough to find a useful subinterval of the forbidden region. No interval Newton step for a turning point is needed.
+
+\subsection{The low angular contribution}
+
+All angular bounds use a common weight
+\begin{equation}
+ W_{\rm ang}=\frac1{2\pi^2m^2}
+\end{equation}
+for at most four real oscillators, followed by the degeneracy $2\lambda$. In the band $0<\omega\le W_\lambda=\lambda/10$ insert Eqs.~\eqref{eq:recip}, \eqref{eq:det}, \eqref{eq:celltrace} and \eqref{eq:col} into Eq.~\eqref{eq:mother}. Apart from $\omega$-independent factors we must bound
+\begin{align}
+ P(W)&=\int_0^W\omega(\omega+A_0)(\omega+B_0)\dd\omega\nonumber\\
+ &=\frac{W^4}{4}+\frac{(A_0+B_0)W^3}{3}
+             +\frac{A_0B_0 W^2}{2}.
+\end{align}
+In particular
+\begin{align}
+ P(W)&\le\tfrac12 W^2(W+A_0)(W+B_0)\nonumber\\
+ &\le\tfrac12(W+A_0)^2(W+B_0)^2.\label{eq:half}
+\end{align}
+Only the two shifted factors were replaced by endpoint values in the first inequality. Integrating the leading $\omega$ supplies the half that cancels the two in $2\lambda$. A rectangle for the whole integrand would lose that half.
+
+After dropping $\e^{-S\omega}$ and using $2+|\tau|\le2(1+K)\e^{\lambda I}$, the first term of the upper series, before $W_{\rm ang}$, can be taken as
+\begin{equation}
+ \frac{32(1+K)\e^{\Lambda I}}{\Lambda c_f^2}
+  (W_\Lambda+A_0)^2(W_\Lambda+B_0)^2 .
+\end{equation}
+The decay rate per angular step is $2r_*-I$. The polynomial factors grow by at most $(1+1/\Lambda)^3$ per step. In particular the fourth powers of the shifted linear factors must be combined with the inverse $\lambda$ from the barrier and degeneracy before counting the degree.
+
+\subsection{Direct and inverse ratio bands}
+
+For each of the fifteen hundredths $[a_h,e_h]$ in $\omega/\lambda$ from $0.10$ to $0.25$, use $t\le1$ and the direct ratio estimate. The thermal denominator is bounded from below by $D_{\rm th}(a_h\Lambda)$. The frequency integral of $\omega$ on the band is at most $(e_h\lambda)^2$. After including $2\lambda$ and before $W_{\rm ang}$ a valid bound is
+\begin{equation}
+ \frac{4\lambda(1+K)(e_h\lambda)^2}
+      {D_{\rm th}(a_h\Lambda)}
+ \e^{-(Sa_h-I)\lambda}.
+\end{equation}
+The low and direct bands use $y=1.65$ and $384$ angular cells per half contour.
+
+The rest is divided into one hundred intervals in $\lambda/\omega$, each of width $1/25$, covering $[0,4]$. For a given interval with upper endpoint $e_h$ let $D_h=S-I$. We require $D_h>0$ and use the exact primitive
+\begin{align}
+ \mathcal M(D_h,t_0)&=\int_{t_0}^\infty \omega\e^{-D_h\omega}\dd\omega
+ \nonumber\\
+ &=\frac{1+D_ht_0}{D_h^2}\e^{-D_ht_0}.
+\end{align}
+A bound for this band is
+\begin{equation}
+ \frac{4\lambda(1+K)}{D_{\rm th}(\Lambda/e_h)}
+    \mathcal M(D_h,\lambda/e_h).
+\end{equation}
+Extending the integral of a positive majorant beyond the band requires no assertion about the trace off that band. Each inverse band retains its own rate $D_h/e_h$. The minimum reported rate is a diagnostic.
+
+\begin{table}[t]
+\caption{\label{tab:mesh}Contour parameters for the inverse bands. Index $k$ denotes the interval $[k/25,(k+1)/25]$ in $\lambda/\omega$. The last column gives the number of cells per half contour in the primary calculation.}
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $y$ & Cells\\
+\midrule
+$0$--$6$ & $1.05$ & $1536$\\
+$7$--$16$ & $1.07$ & $1536$\\
+$17$--$33$ & $1.15$ & $512$\\
+$34$--$61$ & $1.22$ & $512$\\
+$62$--$83$ & $1.38$ & $512$\\
+$84$--$99$ & $1.5$ & $512$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each of the three constructions the program bounds the ratio of successive angular terms by
+\begin{equation}
+ \rho_{\rm ang}=(1+1/\Lambda)^3\e^{-\eta},
+\end{equation}
+where $\eta$ is the corresponding certified decay rate. It checks $\rho_{\rm ang}<1$ before dividing the first term by $1-\rho_{\rm ang}$. Summing all bands and multiplying by $W_{\rm ang}$ gives a single nonnegative angular cost. The different contour choices in Table~\ref{tab:mesh} affect the size of the bound, with no change in the physical trace under deformation.
+
+\subsection{Remainders below the angular cutoff}
+
+For $\ell<N$ the implementation checks Eq.~\eqref{eq:descartes} and uses the actual channel weight. Each row has an integer marker $j$ and two positive upper bounds. An ordinary marker gives the lower integration edge $a_j=2^{j-10}$. The two costs cover $[0,a_j]$ and $[F,\infty)$, respectively. Neither interval has to be approximated by a last point sample.
+
+The lower bound for the transfer uses the unscaled derivative and the top frequency of the interval. The real mesh has step $1/64$ and tests indices $1$ through $1099$. The low contour uses $y=2.7$ and $192$ cells per half. Denoting the resulting lower entry by $c_{\rm low}$, the following looser version suffices for a single mode before its weight,
+\begin{equation}
+ \frac{32(1+K\e^{\lambda I})}{c_{\rm low}^2}
+       a_j^2(a_j+A_0)(a_j+B_0).
+\end{equation}
+For the larger-root $\ell=9$ mode of the lower coupled bracket the interval is split in half. The upper half retains $\e^{-S a_j/2}$ and uses the barrier at $a_j$. The lower half uses its own barrier. The high remainder uses sixteen equal cells in $\lambda/\omega$ from zero to $\lambda/F$, $y=2.45$ and $256$ contour cells per half. Each uses the preceding inverse-band primitive.
+
+Marker $99$ means that the entire mode is covered by estimates. The first cost covers zero through $\lambda/15$, followed by the $28$ intervals
+\begin{equation}
+ [i\lambda/150,(i+1)\lambda/150],
+          \qquad 10\le i<38 .
+\end{equation}
+For these intervals use $y=1.78$ with $128$ contour cells per half. Through $i=22$ the smaller of one and the available transmission upper bound at the top of the interval is used. Thereafter one suffices. The thermal bound uses the lower endpoint. The second cost starts at $38\lambda/150$ and runs to infinity. Thus exclusion from the panel list is allowed only with an explicit replacement estimate.
+
+\subsection{A separate far-frequency check}\label{sec:uv}
+
+There is an alternative estimate for the high-frequency end of all modes below $N$. It is useful for cross-checking the contour calculation and for understanding why a very small far tail alone cannot settle a sign. Set
+\begin{equation}
+ s=\log\frac{p-r}{r-m},\qquad
+ r=\frac{p+m\e^s}{1+\e^s},\qquad x_s=\frac{r^2}{2d}.
+\end{equation}
+Move the path to $s=u-\ii\theta$ with $\theta=1.4$. Both real and imaginary parts of $r$ are positive on the shifted line. The imaginary part of $x$ increases there and tends to $-m^2\theta/(2d)$ at the inner end. Along this path
+\begin{align}
+ |r|&\ge m\cos(\theta/2),\nonumber\\
+ \int\frac{|\dd r|}{|r|^2}
+ &=\left(\frac1m-\frac1p\right)\frac{\theta}{\sin\theta}.
+\end{align}
+Indeed, putting $t=\e^u$ reduces the integral to $(p-m)\int_0^\infty\dd t/|p+m t\e^{-\ii\theta}|^2$. Completing the square gives the stated factor.
+
+For both field choices we can use
+\begin{align}
+ L&\le\Lambda^2,\qquad |H|\le4q,\nonumber\\
+ |b|&\le3+\sqrt{4q\Lambda^2+9d^2}.
+\end{align} Together with the preceding inequalities this bounds the integral of $|U\dd r|$ by a number $J$. In the stripped incoming Volterra equation the forward exponential has modulus at most one before subtraction. Its solution costs at most $\e^{J/\omega}$. In the integral for the reflected coefficient the remaining factor is $\e^{-2\ii\omega x}$. Deformation is valid on the closed strip since there are no singularities and the end arcs vanish by exponential decay of $\dd r/\dd s$ with bounded stripped data. Thus for $\omega\ge F_{\rm uv}$,
+\begin{equation}\label{eq:shift}
+ |A|\le \frac{J}{2F_{\rm uv}}\e^{J/F_{\rm uv}}
+       \e^{-\theta m^2\omega/d}.
+\end{equation}
+Squaring and integrating using $\mathcal M$, adding the $n_-$ integral and using at most $N^2$ magnetic states per real field gives the supplementary ultraviolet column. Its cutoff is
+\begin{equation}
+ F_{\rm uv}=1000d/m^2+200\Lambda.
+\end{equation}
+The actual sign calculation uses the high costs starting at the ends of the panels. The supplementary column has a much higher cutoff and is never substituted for those costs.
+
+
+\section{Validated radial data}\label{sec:radial}
+
+We next construct enclosures on a compact octave of positive frequency. There are two separate error problems. The first is to compute real-frequency data at a finite set of nodes. The second is to justify interpolation between the nodes. An estimate of analytic growth sufficient for the second problem may be far too large to propagate errors efficiently in the first.
+
+\subsection{Two Wronskians}
+
+Strip the ingoing phase by writing $\psi=\e^{-\ii\omega x}y$ and set $D_1=fy_r$. The stripped system is
+\begin{equation}\label{eq:stripped}
+ y_r=D_1/f,\qquad (D_1)_r=Uy+2\ii\omega D_1/f .
+\end{equation}
+At each horizon use the solution with $y=1$, $D_1=0$ there, regular after stripping. For the outgoing infinity data reverse the sign of $\ii\omega$ in the system. Denote by $Y_p,Y_m,Y_\infty$ the resulting pairs $(y,D_1)$, with the point of evaluation specified below.
+
+In the interior we evaluate $\calI=\det(Y_p,Y_m)$ at $r=1$. The corresponding physical Wronskian differs by $\e^{-2\ii\omega x}$. Outside the event horizon match the ingoing solution to the outgoing infinity solution and put
+\begin{equation}
+ \calE=y_p(D_\infty+2\ii\omega y_\infty)-D_p y_\infty .
+\end{equation}
+Here $D_p$ and $D_\infty$ denote the second data entries at the matching point. The opposite phases cancel. Evaluating the physical Wronskians at the asymptotic ends gives
+\begin{equation}\label{eq:wrons}
+ |\calI|^2=4\omega^2 a,\qquad
+ |\calE|^2=4\omega^2/t .
+\end{equation}
+For the second equality an outgoing unit solution at infinity has incident magnitude $1/\sqrt t$ at $p$. In the first equality the regular ingoing solution at $m$ isolates the opposite coefficient $A$.
+
+Set $d_0=\e^{-2z_0\omega}$. The density before angular weighting becomes
+\begin{equation}\label{eq:quotient}
+ h(\omega)=\omega
+ \frac{|\calI|^2(1-d_0)-4\omega^2d_0}
+      {|\calE|^2(1-d_0)}.
+\end{equation}
+This representation avoids division by a small transmission amplitude in the interior calculation. Most importantly, only three analytic functions, $\calI,\calE,d_0$, require interpolation estimates in complex frequency. The squared moduli and the division will be treated on the real axis.
+
+\subsection{Polynomial steps and residual forcing}
+
+Clearing denominators in Eq.~\eqref{eq:stripped} gives the polynomial operator
+\begin{align}
+ \calP y={}&r^2\Delta y_{rr}
+ +(2r^2-2qr-2\ii\omega r^4)y_r\nonumber\\
+ &+(-Lr^2+br-H)y.
+\end{align}
+For a step from $r_c$ to $r_c+h_r$ use $\zeta=(r-r_c)/h_r$ and a polynomial $\sum_{j=0}^n c_j\zeta^j$. The recurrence balances coefficients of $h_r\calP y$. On an ordinary step the initial two coefficients encode $y$ and $D_1$. The residual equation at degree $i$ fixes $c_{i+2}$. At a horizon the leading second-derivative coefficient vanishes at $\zeta=0$ and degree $i$ fixes $c_{i+1}$. These identities hold algebraically for the exact coefficients enclosed by the arithmetic.
+
+Let $R_i$ be the remaining coefficients of $h_r\calP y$. With $i_0=n-1$ on ordinary steps and $i_0=n$ at a horizon, the integrated forcing in the second equation of \eqref{eq:stripped} is bounded by
+\begin{equation}\label{eq:res}
+ S_1=\frac1{r_{\min}^4}
+       \sum_{i=i_0}^{n+3}\frac{|R_i|}{i+1}.
+\end{equation}
+One takes the lower radius on a real ordinary step. At a horizon the absolute series analysis below uses $r_{\min}=r_h-|h_r|$ for the inverse-power convolution. For a step increasing away from the horizon the implementation uses the actual lower real radius in its real forcing sum. We give the real-path justification separately below. The sum ends at $n+3$ because the coefficient of $y_r$ has degree four. Low residual coefficients are zero by construction. Treating accumulated dependency widths in their repeated evaluation as a new independent forcing would obscure this fact.
+
+\subsection{Horizon series and a real error estimate}
+
+Let $r_h$ be the initial horizon and $r_o$ the other one. Take $t_0=|h_r|<\min(2d,r_h)$ and write
+\begin{align}
+ B_h&=1+\frac{r_o^2}{2d(2d-t_0)},\nonumber\\
+ A_h&=\frac{r_h^2}{2d}+t_0 B_h,\nonumber\\
+ T_h&=K_h U_{\rm abs}(r_h-t_0),\\
+ U_{\rm abs}(r)&=\frac{L+|b|/r+|H|/r^2}{r^2}.\nonumber
+\end{align}
+Here $K_h=1$ on the real axis and $K_h=2$ on the sector $|\arg\omega|\le\pi/4$. The regular part of $1/f$ after extracting the pole has absolute-series bound $B_h$, by partial fractions. For the coefficient of positive order $n$ in $D_1$ the nontrivial divisor is $n\pm\ii\omega r_h^2/d$. Its modulus is at least $n$ on the real axis and at least $n/\sqrt2$ in the sector, as seen by minimizing over $|\omega|$.
+
+For $|\omega|\le W$ let $Y(t),D_*(t)$ be the absolute series for $y,D_1$ at displacement $t$. Coefficient comparison in Eq.~\eqref{eq:stripped} yields
+\begin{align}
+ Y'&\le A_hD_*/t,\nonumber\\
+ D_*'&\le T_h Y+2K_h W B_h D_*.
+\end{align}
+The data are $(1,0)$. First use the inequalities for partial sums, then pass to the monotone limit. In $Y+k(t)D_*$ with $k(t)=\sqrt{A_h/(T_h t)}$ the derivative of the weight is favorable. The remaining rate is at most $\sqrt{A_hT_h/t}+2K_h W B_h$. Its integral is finite at zero, giving
+\begin{align}
+ Y(t_0)+k(t_0)D_*(t_0)&\le \e^{G_h},\label{eq:germ}\\
+ G_h&=2\sqrt{A_hT_ht_0}+2K_hWB_ht_0.\nonumber
+\end{align}
+This proves absolute convergence and the analytic bound used later. In an absolute Taylor estimate of the residual, multiplication by the series for $r^{-4}$ costs $(r_h-t_0)^{-4}$, since each extra convolution index increases the integration divisor.
+
+For real $\omega$ a direct inhomogeneous comparison works with the actual radius along the step. Let $\eta,\delta$ be errors in the two stripped variables with zero horizon data. In the equation for $\delta$ the pole term $2\ii\omega\delta/f$ rotates the error without changing its modulus. Parametrize the step by $t=|r-r_h|$. At points of differentiability, or using upper derivatives at zeros,
+\begin{align}
+ (|\eta|)'&\le A_h|\delta|/t,\nonumber\\
+ (|\delta|)'&\le T_h|\eta|+|\mathcal F(t)| ,
+\end{align}
+where $\mathcal F$ is the signed residual divided by $r^4$. The comparison starts at zero because both data sets are regular there and $k(t)|\delta|=O(\sqrt t)$. For a forcing monomial of degree $i$ the additional weight $k(t)$ increases its integrated bound relative to $k(t_0)$ by $(i+1)/(i+1/2)\le2$. Thus a valid terminal error in this norm is
+\begin{equation}
+ 2k(t_0) S_1
+ \exp\big(2\sqrt{A_hT_ht_0}+2\omega B_ht_0\big).
+\end{equation}
+The last positive term in the exponent is optional in the real comparison. This proof permits the actual minimum along an increasing real step in Eq.~\eqref{eq:res} while retaining the full disk bound for analytic data. A split horizon step applies the estimate only on the initial piece and ordinary transfer on the remaining pieces.
+
+\subsection{Ordinary steps, recentering and infinity}
+
+For a physical error $e$ use the Euclidean norm of $(ge,e_x)$ on a real step. Its homogeneous rate per unit $|x|$ is at most
+\begin{equation}
+ \frac{|g^2-\omega^2|+|V|}{2g}.
+\end{equation}
+The phase has unit modulus. The stripped forcing bound also applies in the physical norm since $|f|\abs{\dd x}=\abs{\dd r}$. Put $J_s=\int U_{\rm abs}\abs{\dd r}$ over the step and choose $g^2=\omega^2+J_s/|\Delta x|$. The resulting exponent is $J_s/g$. Restoring stripped data costs at most $1/g$ in value and $1+\omega/g$ in the second entry per unit physical norm.
+
+In long exterior marches the calculation recenters at midpoint data. When the norm changes, the previous error is multiplied by $\max(1,g/g_{\rm old})$. Removing radii $\delta y,\delta D_1$ from the starting ball adds at most
+\begin{equation}
+ (g+\omega)|\delta y|+|\delta D_1|
+\end{equation}
+before the next propagation. These two costs are carried forward separately from the local recurrence. This permits small input balls without assuming that rounding has disappeared.
+
+At infinity strip $\e^{\ii\omega x}$ and use a finite series $\sum_{n=0}^{n_f}c_n r^{-n}$ with $c_0=1$. The recurrence, with negative indices zero, is
+\begin{align}
+ 2\ii\omega n c_n={}&[n(n-1)-L]c_{n-1}\nonumber\\
+ &+[b-2n(n-2)]c_{n-2}\nonumber\\
+ &+[qn(n-3)-H]c_{n-3}.
+\end{align}
+For the three following orders set the coefficients outside the truncation to zero and call the right sides $F_n$. The residual contains $F_n r^{-n-1}$ in the stripped equation. Its integrated absolute bound from $R$ to infinity is
+\begin{equation}
+ S_\infty=\sum_{n=n_f+1}^{n_f+3}\frac{|F_n|}{nR^n}.
+\end{equation}
+The physical error and its derivative tend to zero at infinity. Propagating back with $g=\omega$ multiplies the residual cost by $\exp[J(R)/(2\omega)]$, where
+\begin{equation}\label{eq:J}
+ J(R)=L/R+|b|/(2R^2)+|H|/(3R^3).
+\end{equation}
+Only the residual of a finite series was used. No assertion about convergence of the inverse-power expansion at the irregular end is necessary.
+
+
+\section{Frequency interpolation with a residual test}\label{sec:frequency}
+
+\subsection{Data on a Bernstein ellipse}
+
+In this section $a$ denotes the lower frequency of an octave $[a,2a]$. The symbol $a$ for the reflected intensity is suppressed. Map the circle $|\zeta|=3$ by
+\begin{equation}
+ \frac{\omega}{a}=\frac32+\frac{\zeta+\zeta^{-1}}4 .
+\end{equation}
+Throughout the closed ellipse we have
+\begin{equation}
+ \Re\omega\ge2a/3,\quad |\Im\omega|\le2a/3,\quad |\omega|\le7a/3 .
+\end{equation} It lies in the sector of Eq.~\eqref{eq:germ}. The match at $r=1$ has displacement $d$ from each horizon. Since $d<m$ at every integrated charge, the analytic horizon estimate applies to both disks. For a pair of germ bounds $(Y_p,D_p)$, $(Y_m,D_m)$ at these displacements one obtains
+\begin{equation}
+ M_{\calI}=Y_p D_m+Y_m D_p
+\end{equation}
+as an upper bound on the modulus. The analytic solution with incoming phase stripped is selected by its recurrence even at complex frequency. The determinant involves no conjugation in this continuation.
+
+For the exterior Wronskian the horizon estimate starts us at $r_0=p+d$. Choose
+\begin{equation}
+ R=8+(\ell+1)/a,\qquad
+ g(r)=(\ell+4)\sqrt{\Delta}/r^2.
+\end{equation}
+The radius $R$ used for an analytic supremum may differ from the matching radius for a node. Invariance of the physical Wronskian allows this freedom. From $f|U|\le g^2$ the generator of $(gy,D_1)$ in Eq.~\eqref{eq:stripped} has upper logarithmic rate
+\begin{equation}
+ \frac{\ell+4}{\sqrt\Delta}+
+ \frac{2|\Im\omega|}{f}+|(\log g)'|.
+\end{equation}
+Indeed, the two off-diagonal magnitudes are bounded by $g/f$ and the real part from $2\ii\omega/f$ is bounded above by $2|\Im\omega|/f$. Define
+\begin{align}
+ H(r)&=\log(r-1+\sqrt\Delta),\nonumber\\
+ G_0&=(\ell+4)[H(R)-H(r_0)]\nonumber\\
+ &\quad+\frac{4a}{3}[x(R)-x(r_0)],\\
+ V_0&=\sqrt{\frac{\Delta(R)}{\Delta(r_0)}}(R/r_0)^2 .
+\end{align}
+The first two rate terms integrate to at most $G_0$. The variation factor $V_0$ includes useful slack. In fact $(\log g)'=(r-1)/\Delta-2/r$. Both positive quantities being subtracted are at least $1/r$ outside $p$. Bounding the absolute difference by their sum overestimates the integral by at least $2\log(R/r_0)$. Thus the actual variation multiplier is at most $V_0(r_0/R)^2$.
+
+\subsection{Outgoing ray and its frequency dependence}
+
+A ray tilted into the upper half radius plane is needed when $\Im\omega<0$. Put
+\begin{equation}
+ \theta=\max(0,-\arg\omega),\qquad
+ \tan\phi=\tfrac32\tan\theta
+\end{equation}
+and continue from $R$ along $r=R+t\e^{\ii\phi}$, $t\ge0$. Both factors of $f=(1-p/r)(1-m/r)$ have nonnegative argument. Bounding the arguments by the ratios of imaginary to real parts gives
+\begin{align}
+ \arg f
+ &\le \frac{2t\sin\phi}{(1-p/R)|r|^2}\nonumber\\
+ &\le \frac{\sin\phi}{(R-p)(1+\cos\phi)}
+ \le \sin(\phi-\theta).
+\end{align}
+The middle bound maximizes $t/|r|^2$ at $t=R$. For the last one use $\sin(\phi-\theta)=\sin\phi\cos\theta/3$, $R\ge8$ and $\theta\le\pi/4$. It follows that $\Im(\omega x)$ is nondecreasing along the ray. For positive imaginary frequency the real ray already works.
+
+Although the optimizing angle depends on frequency, the solution is analytic. Locally one can use a fixed admissible ray with strict angular slack, introducing a small tilt also near the real boundary. In overlaps, deform between the rays at finite radius and then take that radius to infinity. The closing arc contributes $O(1/R_{\rm far})$ by inverse-square decay and the bounded forward exponentials. This argument applies successively to the ordered Volterra iterates using their factorial bounds. The resulting germs agree and recover the real outgoing data.
+
+Since $\dd |r|/\dd t\ge\cos\phi$, the integrated absolute potential on the ray is bounded by $J(R)\sec\phi$. To control the exponential in the outgoing estimate we need the sharper combination of angle and frequency given by the following lemma.
+
+\begin{lemma}\label{lem:ellipse}
+Throughout the frequency ellipse,
+\begin{equation}
+ \frac{\sec\phi}{|\omega|}\le \frac{3}{2a}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $v=\Re\omega/a$ and $h=|\Im\omega|/a$. The ellipse equation gives
+\begin{align}
+ v&\ge\frac32-\frac56\sqrt{1-9h^2/4}
+       \ge\frac23+\frac{15h^2}{16},\nonumber\\
+ v^2&\ge\frac49+\frac54 h^2 .
+\end{align}
+Use the weak bound $v^2\ge4/9$ in the denominator of the angle estimate and the stronger bound in its last step. Then
+\begin{align}
+ \sec^2\phi&\le1+\frac{9h^2}{4v^2}
+       \le1+\frac{81h^2}{16}\nonumber\\
+       &\le\frac94(v^2+h^2).
+\end{align}
+Taking square roots proves the claim.
+\end{proof}
+
+The dependence on the ellipse is important. Higher inverse powers in $U$ give greater weight to the start of the ray, where $\dd t/\dd |r|$ is largest. An average for the inverse square alone would underestimate the contribution of the higher powers.
+
+We can now apply Lemma~\ref{lem:ellipse} to the kernel in Eq.~\eqref{eq:kernel}. The outgoing stripped amplitude is at most $\exp[3J(R)/(2a)]$. Its stripped derivative costs at most this bound times $J(R)\sec\phi$, since differentiation removes $1/\omega$ from the kernel. We have $\sec\phi\le\sqrt{13}/2<(R/r_0)^2$. The slack in $V_0$ therefore covers the derivative as well. If $W=7a/3$ and $N_0=g(r_0)Y_p+D_p$ bounds the starting norm, the two-by-two determinant is bounded by
+\begin{align}
+ M_{\calE}={}&N_0V_0\exp\left(G_0+\frac{3J(R)}{2a}\right)\nonumber\\
+ &\times\left(1+\frac{J(R)+2W}{g(R)}\right).
+\end{align}
+The third analytic function $d_0$ has modulus at most one. These are all the complex majorants needed for a panel.
+
+\subsection{A real polynomial certificate}
+
+At $n+1$ extrema of the degree-$n$ Chebyshev polynomial use frequencies $\omega_i=a(3+\cos(\pi i/n))/2$. A function of modulus at most $M$ on the parameter-three ellipse has Chebyshev coefficients bounded by $2M3^{-k}$ for $k\ge1$, by the Laurent integral on the circle. An omitted term aliases to one polynomial of norm at most one on the real interval. Summing both the omitted terms and their aliases gives the interpolation error
+\begin{equation}
+ 4M\sum_{k>n}3^{-k}=2M3^{-n}.
+\end{equation}
+This holds for the complex Wronskians themselves. The evaluation balls at the nodes supply the coefficient enclosures of the interpolants, distinct from this analytic truncation estimate.
+
+In the Laurent variable the real coordinate is $(\zeta+\zeta^{-1})/2$. The symmetric extension of the $n+1$ samples to $2n$ periodic entries gives the coefficients by a discrete Fourier transform. Divide the transform by $2n$ and split the Nyquist term equally between indices $-n$ and $n$. The symmetric pair of frequency coefficients at $\pm1$ is $a/4$ at each index, with constant term $3a/2$. Products are ordinary Laurent convolutions with the full degree retained.
+
+Denote the interpolants by $I_n,E_n,D_n$, and on the real interval form $J_n=|I_n|^2$ and $K_n=|E_n|^2$ by squaring the two real components. For the Laurent coefficient norm $\norm{\cdot}_1$, let $b_I$ be the sum of the norms of the real and imaginary polynomials for $I_n$. If the complex interpolation error is $e_I$, then
+\begin{equation}
+ \big||\calI|^2-J_n\big|\le e_I(2b_I+e_I)=e_J.
+\end{equation}
+Define $e_K$ analogously and let $e_D=2\cdot3^{-n}$. The Laurent norm bounds the supremum on the unit circle, hence on the entire real octave.
+
+Let $Q_n$ be any real polynomial proposed for $h$. The implementation interpolates midpoints of the nodal quotient balls, but certification uses the residual
+\begin{align}
+ \mathcal R_n={}&Q_n K_n(1-D_n)\nonumber\\
+     &-\omega J_n(1-D_n)+4\omega^3D_n .
+\end{align}
+All its coefficients are enclosed. In replacing $K_n(1-D_n)$ by the true product, the cost is at most $e_K+\norm{K_n}_1 e_D$. This follows by first multiplying the squared-norm error by the \emph{exact} factor $1-d_0\in(0,1)$, then multiplying the exponential error by the interpolated polynomial. The same order of subtraction works for $J_n$.
+
+\begin{proposition}[Panel enclosure]\label{prop:panel}
+Let $k_0$ be the constant Laurent coefficient of $K_n$, and put $b=2a$. Define
+\begin{align}
+ k_*&=\max\{4a^2,2k_0-\norm{K_n}_1-e_K\},\nonumber\\
+ E_*&=\norm{\mathcal R_n}_1+4b^3 e_D\nonumber\\
+ &\quad+\norm{Q_n}_1(e_K+\norm{K_n}_1e_D)\nonumber\\
+ &\quad+b(e_J+\norm{J_n}_1e_D).
+\end{align}
+The error in integrating $Q_n$ over the octave is at most
+\begin{equation}\label{eq:panel}
+ \frac{a E_*}{k_*(1-\e^{-2z_0a})}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The preceding product estimates bound the numerator of $Q_n-h$ after clearing the exact denominator by $E_*$. On the real interval $|\calE|^2\ge4a^2$ by Eq.~\eqref{eq:wrons}. A second lower bound follows by subtracting all nonconstant coefficient magnitudes from $k_0$ and allowing $e_K$. Since $k_0\ge0$, this is $2k_0-\norm{K_n}_1-e_K$. The exponential factor is bounded below by its value at $a$. Division and multiplication by the panel length give Eq.~\eqref{eq:panel}.
+\end{proof}
+
+Finally the mean of $T_j$ on $[-1,1]$ is zero for odd $j$ and $1/(1-j^2)$ for even $j$, by integration of $\cos(j\theta)\sin\theta$. This computes the mean of $Q_n$ directly from its coefficients in ball arithmetic. We add the uniform error to the mean and multiply by the width and $w_{\ell\alpha}$. A possible complex zero of $\calE$ in the ellipse never enters this reasoning. The analytic interpolation concerned $\calE$ itself. The quotient was tested solely on the real segment.
+
+
+\section{Endpoint enclosures and sign changes}\label{sec:numbers}
+
+\subsection{Plan of the finite sum}
+
+Table~\ref{tab:values} gives the complete numerical result. All charges are exact terminating decimals. For each row, $N$ starts the angular remainder and $L_{\rm p}$ denotes the last multipole treated with panels. The panels range from $2^{j-10}$ up to $F$, with consecutive octave indices and a base of $1/1024$. Each term in a panel file already includes the angular and polarization factors. The radial functions have been integrated before the files are combined.
+
+\begin{table*}[t]
+\caption{\label{tab:values}Outward enclosures of the absolute ingoing component in the stated units. The first seven rows are coupled, the last two scalar. The primary column uses the printed interval centers and radii with both finite-mode and angular costs. The second uses a higher-order replay with independent interval remainder estimates. $P$ counts included panels. Each displayed interval must be multiplied by its row unit.}
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}r r r r r c r r@{}}
+\toprule
+$Q/M$ & $N$ & $L_{\rm p}$ & $F$ & $P$ & Unit & Primary & Higher order\\
+\midrule
+$0.93$ &34&6&4&91& $10^{-6}$ &$[-7.034,-6.482]$ &$[-6.943,-6.574]$\\
+$0.96$ &28&5&4&79& $10^{-7}$ &$[7.830,7.857]$ &$[7.834,7.853]$\\
+$0.992$ &18&5&1&64& $10^{-11}$ &$[-2.71559,-2.71538]$ &$[-2.71549,-2.71548]$\\
+\addlinespace
+$0.93843404816$ &32&13&8&151& $10^{-14}$ &$[-1.701,-1.656]$ &$[-1.685,-1.671]$\\
+$0.93843404825$ &32&13&8&151& $10^{-14}$ &$[1.983,2.028]$ &$[1.999,2.013]$\\
+$0.98780448535$ &22&7&2&87& $10^{-18}$ &$[4.346,4.738]$ &$[4.480,4.605]$\\
+$0.98780448544$ &22&7&2&87& $10^{-18}$ &$[-4.512,-4.120]$ &$[-4.379,-4.253]$\\
+\midrule
+$0.96502052040$ &26&9&4&86& $10^{-14}$ &$[2.564,2.638]$ &$[2.584,2.618]$\\
+$0.96502052049$ &26&9&4&86& $10^{-14}$ &$[-2.745,-2.671]$ &$[-2.725,-2.691]$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+At each bracket endpoint start the scalar monopole at $j=-12$. Start the dipole at $-2$, the quadrupole at zero and the octupole at $3$. Thereafter use $\min(\ell+1,10)$. At $0.93$ and $0.96$ the first index is $\ell$. At $0.992$ the five first indices are $0,2,3,3,5$. Files for two larger-root modes at the last charge also contain the earlier triples
+\begin{equation}
+ (\ell,\alpha,j)=(2,2,0),\ (2,2,1),\ (3,2,2).
+\end{equation}
+Their data are checked but excluded since those frequency intervals have already been assigned to the low cost. All other raw intervals are included exactly once. Counting the first three rows gives $234$ panels. The coupled bracket pairs contribute $302$ and $174$, and the scalar pair contributes $172$. There are $882$ retained panels in $125$ files with $885$ raw rows.
+
+One can also check completeness independently of the files by counting the required edge rows. There are $2N-3$ coupled pairs below $N$, allowing for the single dipole, or $N$ scalar entries. Summing over the nine charges gives $407$. Each ordinary entry is paired with all indices from its prescribed start up to but excluding $10+\log_2 F$. The replacement marker is required at every multipole above $L_{\rm p}$ and below $N$. An omitted octave, even one containing a very small integral, would invalidate this accounting.
+
+\subsection{Exact reduction}
+
+At a fixed charge let $b_i,r_i$ denote the printed panel midpoints and radii, $e^-_k,e^+_k$ the upper ends of the edge bounds and $A_N$ the upper end of the angular estimate. All are rational when read from the decimal strings. Form
+\begin{align}
+ B&=\sum_i b_i,\qquad P_r=\sum_i r_i,\nonumber\\
+ E_f&=\sum_k(e^-_k+e^+_k),\qquad
+ E_{\rm all}=P_r+E_f+A_N.
+\end{align}
+The triangle inequality and the domain partition give
+\begin{equation}\label{eq:reduce}
+ B-E_{\rm all}\le \vv\le B+E_{\rm all}.
+\end{equation}
+The two positive remainder bounds in an edge row are error costs of unknown sign. They must enlarge the radius in both directions. The rational comparison uses the full strings before outward rounding. The shorter console strings in the ball-arithmetic reduction may have wider radii.
+
+\begin{table*}[t]
+\caption{\label{tab:budget}Upper bounds on the primary costs in Eq.~\eqref{eq:reduce}, in physical flux units. A pair row gives simultaneous caps for its two endpoints. The final column is a conservative lower bound on $|B|$ for each row or pair. The comparison uses full decimal records.}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Charge or bracket & $P_r$ & $E_f$ & $A_N$ & $|B|$ exceeds\\
+\midrule
+$0.93$ & $2.158\times10^{-18}$ & $2.755\times10^{-7}$ & $1.962\times10^{-23}$ & $6.758\times10^{-6}$\\
+$0.96$ & $1.191\times10^{-10}$ & $1.176\times10^{-9}$ & $7.873\times10^{-25}$ & $7.843\times10^{-7}$\\
+$0.992$ & $9.190\times10^{-16}$ & $5.883\times10^{-17}$ & $9.521\times10^{-31}$ & $2.715\times10^{-11}$\\
+Coupled \#2 & $3.872\times10^{-20}$ & $2.203\times10^{-16}$ & $2.947\times10^{-23}$ & $1.678\times10^{-14}$\\
+Coupled \#3 & $1.261\times10^{-20}$ & $1.829\times10^{-19}$ & $6.883\times10^{-36}$ & $4.316\times10^{-18}$\\
+Scalar & $1.294\times10^{-17}$ & $3.486\times10^{-16}$ & $1.547\times10^{-24}$ & $2.601\times10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:budget} separates the sources of uncertainty. At the upper coupled bracket the finite-mode remainder is the largest cost. The two leading retained channel integrals there are much larger than the total. For example at $0.98780448535$ the dipole gives about $-6.026\times10^{-11}$ and the larger-root quadrupole about $6.024\times10^{-11}$. Their sum alone would have the wrong sign. The smaller-root quadrupole and the next multipoles are indispensable at this precision. The leading extremal modes by themselves cannot certify a finite-charge sign.
+
+\begin{proof}[Proof of Theorem~\ref{th:brackets}]
+The analytic costs of Sec.~\ref{sec:bands} and Proposition~\ref{prop:panel} apply to disjoint interiors of the covering intervals. Outward arithmetic verifies the required strict transfer, geometric and denominator tests. Equation~\eqref{eq:reduce} gives the primary column of Table~\ref{tab:values}. The last six rows lie strictly to opposite sides of zero in the pairs of Table~\ref{tab:brackets}, as illustrated in Fig.~\ref{fig:signs}. Proposition~\ref{prop:cont} and the intermediate value theorem give a zero strictly inside each interval. Subtracting the exact decimal endpoints gives $9\times10^{-11}$ in all three cases.
+\end{proof}
+
+The broader samples also certify a positive coupled value between two negative ones. They do not determine the sign throughout either intervening interval. The upper sample is consistent with the eventual sign of Theorem~\ref{th:limit}, without proving that the asymptotic regime starts there.
+
+\subsection{The low-charge obstruction}
+
+At $Q/M=0.50$ and $0.597596689$ the angular estimates starting at $N=100$ and $48$ are below $1.21\times10^{-24}$ and $1.21\times10^{-20}$, respectively. Independent angular bounds are below $2.40\times10^{-27}$ and $1.06\times10^{-21}$. The far-frequency checks start above $68000$ and $30000$ in physical frequency. Neither estimate encloses the finite modes over the long intervening range.
+
+There is also a geometric obstruction to reusing the present interpolation bound unchanged. Both charges have $d>m$. A disk centered at the inner horizon with radius $d$ reaches through $r=0$ before the point $r=1$ is covered. Meromorphicity sufficed for the current argument. It does not imply the regular stripped series bound on this disk. An alternative continuation estimate and a complete integration for the retained modes are needed. We therefore assign no sign near the first proposed coupled crossing.
+
+
+\section{The near-extremal throat}\label{sec:throat}
+
+We return to the coupled fields and prove Theorem~\ref{th:limit} without using a finite-charge sign. Put $\omega=d\sigma$ and keep $\sigma>0$ fixed initially. Then $X=\pi p^2\sigma$ and $Z=\pi m^2\sigma$ both approach $\pi\sigma$. Write
+\begin{equation}
+ n_{\rm B}(\sigma)=\frac{1}{\e^{2\pi\sigma}-1}.
+\end{equation}
+The interior quantity $a=|A|^2$ again denotes the reflected intensity. The scaled ingoing summand per $\dd\sigma$, including both parities, is
+\begin{equation}\label{eq:scaled}
+ \frac{2\ell+1}{4\pi^2m^2}\,
+        \sigma\,\frac{t}{d^8}(a-n_-).
+\end{equation}
+The outgoing expression adds $n_+$ inside parentheses. Two powers of $d$ have been supplied by $\omega\dd\omega$. We must still extract eight powers from transmission and prove that the extraction is valid in a sum over all modes.
+
+\subsection{Polynomial transmission through the interior}
+
+In $s=(r-1)/d$ the physical equation reads
+\begin{equation}
+ \left(\frac{s^2-1}{r^2}\psi_s\right)_s
+ +\left(\frac{\sigma^2r^2}{s^2-1}-U\right)\psi=0 .
+\end{equation}
+As $d\downarrow0$, at fixed $s$ the potential $U$ tends to $L-b(0)+4$, where $b(0)$ now denotes the value at zero gap. The radical in Table~\ref{tab:fields} becomes $2\ell+1$. Hence
+\begin{equation}\label{eq:j}
+ U\longrightarrow j(j+1),\qquad
+ j=\begin{cases}
+ \ell+1,&\alpha=1,\\
+ \ell-1,&\alpha=2 .
+ \end{cases}
+\end{equation}
+In particular $j\ge1$ throughout the coupled problem.
+
+After stripping the ingoing phase, the limiting regular germ at $s=1$ solves
+\begin{equation}
+ (s^2-1)y''+(2s-2\ii\sigma)y'-j(j+1)y=0 .
+\end{equation}
+With $(a)_k$ the rising factorial its solution is
+\begin{align}
+ P_j(s)&={}_2F_1\left(-j,j+1;1-\ii\sigma;\frac{1-s}{2}\right)
+ \nonumber\\
+ &=\sum_{k=0}^j
+ \frac{(-j)_k(j+1)_k}{(1-\ii\sigma)_k k!}
+ \left(\frac{1-s}{2}\right)^k .\label{eq:poly}
+\end{align}
+Termination at $j$ leaves a regular function at the other horizon. The finite binomial sum gives
+\begin{equation}
+ P_j(-1)=(-1)^j\frac{(1+\ii\sigma)_j}{(1-\ii\sigma)_j},
+ \qquad |P_j(-1)|=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:reflection}
+For each fixed coupled mode and $\sigma>0$,
+\begin{equation}
+ \lim_{d\downarrow0}|A(d,d\sigma)|=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The stripped equations in $s$ use the pair $y$ and $(s^2-1)y_s/r^2$. The singularities at $s=\pm1$ remain two units apart. On a fixed small disk about either one, $1+ds$ is bounded away from zero for all sufficiently small $d$. After extracting the simple pole the coefficients have common absolute-series bounds. The divisors $n\pm\ii\sigma r_h^2$ have modulus at least $n$. The comparison giving Eq.~\eqref{eq:germ}, applied to these scaled variables, bounds both local solutions on a common smaller disk. Coefficientwise convergence thus gives convergence of the data there, including derivatives.
+
+Transfer across the remaining compact segment is continuous in the coefficients. On the inner side the two physical basis waves have a nonzero scaled Wronskian of magnitude $2\sigma$. One may remove constant phase factors in this basis without affecting the scattering magnitudes. Solving the resulting two-by-two system is continuous for every $\sigma>0$. By Eq.~\eqref{eq:poly} the limiting stripped outer wave is regular at $s=-1$ and hence proportional there to the inner ingoing germ. Its opposite-wave coefficient vanishes.
+\end{proof}
+
+It follows at once that $a-n_-\to-n_{\rm B}$ and $a+n_+-n_-\to0$. This fact is local in mode and scaled frequency. It would leave open a contribution from frequencies or angular momenta that diverge along the limit.
+
+\subsection{Uniform bound for the interior difference}
+
+Equation~\eqref{eq:uniftrace} is useful here precisely because it has no growing angular factor. For sufficiently small $d$, $m$ stays bounded below and $Sd=2\pi(1+d^2)$. In Eq.~\eqref{eq:trace2} the exponent after insertion of the trace bound is at most $-[2\pi(1+d^2)-17d]\sigma$. This is bounded above by $-c\sigma$ for some $c>0$ independent of the mode. The two reciprocal factors in Eq.~\eqref{eq:recip} are each bounded by $1+C/\sigma$. Thus
+\begin{align}
+ |a-n_-|+n_+
+ &\le C(1+\sigma^{-2})\e^{-c\sigma}.\label{eq:uniform}
+\end{align}
+In particular Eq.~\eqref{eq:uniform} controls both directions at once. The singular power at zero is deliberately loose. It will be absorbed by exterior transmission.
+
+\section{Exterior matching and uniform domination}\label{sec:matching}
+
+\subsection{Two Euler systems}
+
+We need an upper bound valid throughout a small two-parameter region as well as a pointwise asymptotic coefficient on fixed rays $\omega=d\sigma$. These have different proofs. Begin with the physical exterior equation. Set $z=r-1$ and propagate $\bm Z=(\psi,z\psi_r)^{\mathsf T}$ in $\log z$. With $f=(z^2-d^2)/(1+z)^2$ the matrix is
+\begin{equation}\label{eq:logmat}
+ M(z)=\begin{pmatrix}
+ 0&1\\
+ z^2(U-\omega^2/f)/f & 1-zf'/f
+ \end{pmatrix}.
+\end{equation}
+At fixed $\ell$, $b(d)-b(0)=O_\ell(d^2)$. In the throat overlap $K(d+\omega)\le z\le\epsilon$ the constant comparison matrix has lower row $(j(j+1),-1)$ and the same upper row as Eq.~\eqref{eq:logmat}. The difference has norm at most
+\begin{equation}
+ C_\ell\big[z+(d^2+\omega^2)/z^2\big].
+\end{equation}
+Indeed, $z^2/f=(1+z)^2/(1-d^2/z^2)$ and $zf'/f=2/(1-d^2/z^2)-2z/(1+z)$. The frequency term gives $O(\omega^2/z^2)$ there. On the far overlap $R\le z\le\delta/\omega$, the lower row is $(L,1)$ up to $O_\ell(z^{-1}+\omega^2 z^2)$. Integration against $\dd z/z$ bounds the two perturbation costs by
+\begin{align}
+ \eta_{\rm T}&\le C_\ell(\epsilon+K^{-2}),\nonumber\\
+ \eta_{\rm F}&\le C_\ell(R^{-1}+\delta^2).\label{eq:cost}
+\end{align}
+The constants are independent of the lengths of the two logarithmic intervals.
+
+\begin{lemma}[Normalized transfer]\label{lem:euler}
+Let a diagonalizable constant matrix $M_0$ have two real eigenvalues $\alpha>\beta$, and let $\Phi$ be the forward transfer of $M_0+E$ across length $h$. Set $\eta=\int_0^h\norm{E}\dd s$ and $C=\sup_{u\ge0}\norm{\exp[(M_0-\alpha{\bf1})u]}$. Then
+\begin{equation}
+ \norm{\e^{-\alpha h}\Phi-\e^{(M_0-\alpha{\bf1})h}}
+ \le C^2\eta\e^{C\eta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Variation of constants for the normalized transfer gives a free term of norm at most $C$ and a convolution whose kernel norm is at most $C\norm E$. Gr\"onwall bounds the normalized transfer by $C\e^{C\eta}$. Substitution back into the convolution gives the claimed difference.
+\end{proof}
+
+The free normalized transfer tends to the growing eigenprojection. In the two cases the eigenvalue pairs are $(j,-j-1)$ and $(\ell+1,-\ell)$. For a matrix with upper row $(0,1)$ the growing projection on initial data $(1,0)$ is
+\begin{equation}
+ \frac{-\beta}{\alpha-\beta}(1,\alpha).
+\end{equation}
+Both entries are positive for every mode under consideration. This is the reason to retain a vector estimate as the two overlap regions grow.
+
+\subsection{Transmission bound for fixed modes}
+
+\begin{proposition}\label{prop:fixed}
+For each coupled mode and sufficiently small $d+\omega$,
+\begin{equation}\label{eq:fixed}
+ t\le C_\ell \omega^{2\ell+2}(d+\omega)^{2j}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $\epsilon,\delta$ small and $K,R$ large so the two errors of Lemma~\ref{lem:euler} are smaller than the positive projection margins. For small enough $d+\omega$ both overlaps are long and forbidden. For the throat this follows from $U\to j(j+1)>0$ and $\omega^2/f=O(K^{-2})$ near its lower cut. At large radius $\omega^2 r^2$ is bounded by a small multiple of $L$. Between the two regions positivity of the extremal potential on compact exterior subsets gives the same conclusion. In particular at the larger root $P_0(1)=j(j+1)>0$ and $P_0$ increases there and beyond. The potential increases near $p$ uniformly for small $d$ since $\Delta'=2z$ and $\Delta=O(z^2)$, with positive smooth remaining factor. It decreases for sufficiently large $r$ by the leading inverse square. Thus the relevant turning points lie on the two monotone ends.
+
+Start with physical column $(1,0)$ at the first lower cut. This is also $(1,0)$ in the logarithmic variables. At $z=\epsilon$ the first entry is at least a constant times $(d+\omega)^{-j}$ and the derivative is positive. Positivity of the forbidden transfer carries this lower value to $R$ in the physical variables. At $R$ the logarithmic derivative entry is again nonnegative. Dropping that entry for a lower bound and applying the second comparison gives
+\begin{equation}
+ z\psi_r\ \ge c_\ell(d+\omega)^{-j}\omega^{-\ell-1}
+ \quad\text{at } z=\delta/\omega .
+\end{equation}
+The change back to $\psi_x$ multiplies this entry by $f/z$, bounded below there by a positive constant times $\omega$. The full forbidden column dominates the one just constructed. Lemma~\ref{lem:trans} proves Eq.~\eqref{eq:fixed}.
+\end{proof}
+
+\subsection{Summability over the moving frequency range}
+
+The constants in Eq.~\eqref{eq:fixed} need not be uniform in $\ell$. For $\ell\ge10$ the far region alone suffices. Put $H_0=\lambda/(40\omega)$. When $H_0\ge2$ consider
+\begin{equation}
+ 10\le r\le\lambda/(4\omega).
+\end{equation}
+Here $f\ge0.8$, $f\le1$, $|b|\le2\lambda+4$, and $\omega^2\le\lambda^2/(16r^2)$. Substitution gives $V-\omega^2\ge\lambda^2/(4r^2)$. In radial distance the two off-diagonal entries for $(\psi,\psi_x)$ dominate those for the equation $v''=\lambda^2 v/(4r^2)$. With data $(1,0)$ at $10$, the comparison solution is
+\begin{align}
+ v(r)&=\frac{-\beta (r/10)^\alpha+\alpha(r/10)^\beta}
+                   {\alpha-\beta},\nonumber\\
+ \alpha,\beta&=\tfrac12(1\pm\sqrt{1+\lambda^2}).
+\end{align}
+The derivative at the right side is at least $c\lambda H_0^{(\lambda-1)/2}$ with an absolute $c>0$. Indeed the prefactor is $-\alpha\beta/[10(\alpha-\beta)]$ and $1-H_0^{\beta-\alpha}$ stays bounded below. Therefore
+\begin{equation}
+ t\le C\omega^2\lambda^{-2}H_0^{1-\lambda}.
+\end{equation}
+
+Extract six powers of $H_0^{-1}$ and recall $\omega=d\sigma$. Together with $t\le1$ in the complementary region this gives
+\begin{equation}\label{eq:large}
+ \frac{t}{d^8}\le C\frac{\sigma^8}{\lambda^8}
+ \begin{cases}
+ 2^{7-\lambda},& H_0\ge2,\\
+ 1,&H_0<2 .
+ \end{cases}
+\end{equation}
+In the second line we used $\lambda<80d\sigma$. Multiplication by $\lambda\sigma$ and Eq.~\eqref{eq:uniform} leaves an integrable function of $\sigma$ times $\lambda^{-7}$. This covers in particular the moving range $\sigma\gtrsim\lambda/d$ where the fixed-mode small-frequency estimate would give no information.
+
+For the remaining finite list use Eq.~\eqref{eq:fixed} in its domain. After division by $d^8$ the right side is bounded by
+\begin{equation}
+ C_\ell d^{2(\ell+j-3)}
+     \sigma^{2\ell+2}(1+\sigma)^{2j}.
+\end{equation}
+We have $\ell+j\ge3$. Outside the domain of that bound, $d(1+\sigma)$ is bounded below, so $d^{-8}\le C_\ell(1+\sigma)^8$ and $\sigma$ is separated from zero for all sufficiently small $d$. Thermal decay again suffices. We have proved domination of both scaled components on counting measure times $\dd\sigma$.
+
+\begin{corollary}\label{cor:out}
+The outgoing component obeys $\tu=o(d^{10})$. Only the smaller-root dipole and the larger-root quadrupole can contribute to the leading scaled ingoing flux.
+\end{corollary}
+\begin{proof}
+For each fixed mode $t/d^8$ stays bounded at fixed positive $\sigma$. Lemma~\ref{lem:reflection} makes the parentheses in Eq.~\eqref{eq:ufactor} tend to zero. The established domination permits passage through the integral and the sum. For the ingoing component the fixed-mode estimate tends to zero if $\ell+j>3$, leaving precisely $(\ell,\alpha)=(1,1),(2,2)$.
+\end{proof}
+
+This proves the interior statement needed in addition to the known power difference. We next compute the coefficient directly to identify the normalization of each surviving mode.
+
+
+\section{Matching constants and thermal moments}\label{sec:moments}
+
+\subsection{From the outer horizon to a fixed radius}
+
+Fix $\sigma>0$ and use the physical exterior solution of unit ingoing amplitude at $p$. Its incident coefficient at positive infinity has modulus $1/\sqrt t$. The leading coefficient of $s^j$ in Eq.~\eqref{eq:poly} is
+\begin{equation}
+ c_j=\frac{(2j)!}{2^j j!(1-\ii\sigma)_j}.
+\end{equation}
+This fixes the growing data at the throat end of the exterior problem. To make the matching precise, take $s=A_{\rm T}\gg1$ fixed and first let $d\downarrow0$. Convergence of the local germ and ordinary transfer out to this fixed point follow as in Lemma~\ref{lem:reflection}. Up to a constant phase the limiting logarithmic data there are
+\begin{equation}
+ c_j A_{\rm T}^j\left[(1,j)^{\mathsf T}
+                    +O_\sigma(A_{\rm T}^{-1})\right].
+\end{equation}
+The derivative of the stripped phase introduces only a relative $O_\sigma(A_{\rm T}^{-1})$ in the second entry, since $\omega z/f$ tends to $\sigma A_{\rm T}/(A_{\rm T}^2-1)$. A phase may be chosen so the limiting phase tends to one as $A_{\rm T}\to\infty$.
+
+Apply Lemma~\ref{lem:euler} from $z=d A_{\rm T}$ to $\epsilon$. The integrated error is bounded by
+\begin{equation}
+ C_\ell\left(\epsilon+\frac{1+\sigma^2}{A_{\rm T}^2}\right).
+\end{equation}
+After multiplication by $d^j$, the data at $\epsilon$ therefore have main term $c_j\epsilon^j(1,j)^{\mathsf T}$. The error divided by $\epsilon^j$ tends to zero as $A_{\rm T}\to\infty$, $\epsilon\to0$, after the fixed-cut limit in $d$. This order of limits avoids assuming that an expansion on compact sets in $s$ remains uniform out to $s\sim d^{-1}$.
+
+At $d=\omega=0$ the two needed static solutions with unit leading far coefficient are
+\begin{align}
+ p_1(r)&=\frac{(r-1)^2(r+2)}{r},\nonumber\\
+ p_2(r)&=\frac{(r^2-1)(2r^2+r+2)}{2r}.\label{eq:static}
+\end{align}
+For the dipole $L=2,b=0$ and for the quadrupole $L=6,b=8$, with $H=4$ in both equations. Substituting into $(f p_\ell')'=U p_\ell$ verifies Eq.~\eqref{eq:static}. Near the double root they begin as $N_\ell z^j$ with
+\begin{equation}
+ N_1=3,\qquad N_2=5.
+\end{equation}
+Their far behavior is $r^{\ell+1}(1+O(r^{-1}))$. For transport from $\epsilon$ to a fixed exterior radius the limiting static transfer costs at most $C_\ell\epsilon^{-j}$. To see this, apply the same normalized bound at zero gap and zero frequency up to a fixed small radius and then use compact transfer. The factor $\epsilon^j$ in the incoming data cancels this cost, also in the error. Hence at every fixed exterior radius, modulo phase,
+\begin{equation}
+ d^j\psi\longrightarrow (c_j/N_\ell)p_\ell
+\end{equation}
+with its first derivative. The argument identifies the normalization of the static solution and controls the possible admixture of the second solution.
+
+\subsection{From a fixed radius to infinity}
+
+Use the second overlap from $z=R$ to $\delta/\omega$ at fixed large $R$ and small $\delta$. Introduce $\rho=\omega z$ and multiply the already scaled solution by $\omega^{\ell+1}$. The logarithmic data at $\rho=\delta$ have main term
+\begin{equation}
+ \frac{c_j}{N_\ell}\delta^{\ell+1}(1,\ell+1)^{\mathsf T}.
+\end{equation}
+In the limit superior the error is bounded by $C_{\ell,\sigma}\delta^{\ell+1}(R^{-1}+\delta^2)$. This uses the far expansion of Eq.~\eqref{eq:static} and the second cost in Eq.~\eqref{eq:cost}. At fixed $0<\delta<B$ the scaled equation converges on $[\delta,B]$ to
+\begin{equation}
+ y_{\rho\rho}+\left(1-\frac{L}{\rho^2}\right)y=0 .
+\end{equation}
+At $B$ one can recover incident and outgoing amplitudes up to an error controlled by the Volterra cost beyond that point,
+\begin{equation}
+ \frac{1}{\omega}\int_{1+B/\omega}^\infty
+ U_{\rm abs}(r)\dd r=O_\ell(B^{-1}).
+\end{equation}
+This control is uniform as $d\to0$. The tortoise phase at fixed $B$ can be absorbed in unit moduli, since the transfer at infinity is used only for the magnitude of the incident coefficient. Equivalently one can match to the two Jost columns whose deviations from the free columns are $O_\ell(B^{-1})$ in the scaled value and derivative norm. Their determinant stays separated from zero at large $B$.
+
+In the limiting centrifugal equation, propagation from $\delta$ to one costs $O_\ell(\delta^{-\ell-1})$ by the far Euler estimate, now with integrated perturbation from $\rho^2$. The prefactor of the data error again cancels this loss. Let $R\to\infty$ and $\delta\to0$ after taking the fixed-cut limit. The regular solution selected by these data is
+\begin{equation}
+ \frac{c_j}{N_\ell}(2\ell+1)!!\,\rho j_\ell(\rho),
+\end{equation}
+where $j_\ell$ is the spherical Bessel function. Indeed $\rho j_\ell(\rho)$ starts as $\rho^{\ell+1}/(2\ell+1)!!$ and at infinity equals $\sin(\rho-\ell\pi/2)+O(1/\rho)$. These normalizations follow from $j_0(\rho)=\sin\rho/\rho$ and the spherical Bessel recurrence. In particular its incident magnitude is $1/2$.
+
+Restoring the scaling and taking reciprocal incident power gives
+\begin{equation}\label{eq:tlimit}
+ t\sim\frac{4N_\ell^2\sigma^{2\ell+2}}
+ {[(2\ell+1)!!]^2|c_j|^2}\,d^{2(\ell+1+j)} .
+\end{equation}
+The two limits of $t/d^8$ are consequently
+\begin{align}
+ \mathcal T_1(\sigma)&=\tfrac49\sigma^4(1+\sigma^2)(4+\sigma^2),\nonumber\\
+ \mathcal T_2(\sigma)&=\tfrac49\sigma^6(1+\sigma^2).\label{eq:twoT}
+\end{align}
+The quadrupole here is one eigenchannel. In the physical outputs of Ref.~\cite{Brown} its two weights sum to $4/45+16/45=4/9$. They must not be added as two further independent copies of Eq.~\eqref{eq:twoT}.
+
+\subsection{The coefficient}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/spectrum.pdf}
+\caption{\label{fig:spec}Positive densities contributing to the magnitude of the limit. The plotted functions are $10^3\sigma n_{\rm B}$ times $3\mathcal T_1/4$, $5\mathcal T_2/4$ and their sum. The minus sign of the ingoing flux comes from the limiting subtracted occupation. Only the displayed frequency window is plotted. The moment calculation integrates to infinity.}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+Corollary~\ref{cor:out} proves Eq.~\eqref{eq:outlimit}. Insert Eqs.~\eqref{eq:twoT} and \eqref{eq:uniform} and Lemma~\ref{lem:reflection} into Eq.~\eqref{eq:scaled}, using the summable majorant from Sec.~\ref{sec:matching}. Since $m\to1$, the limit is
+\begin{align}
+ &-\frac{1}{4\pi^2}\int_0^\infty
+  \sigma(3\mathcal T_1+5\mathcal T_2)n_{\rm B}\dd\sigma
+ \nonumber\\
+ &\quad=-\frac{12I_5+20I_7+8I_9}{9\pi^2},\label{eq:answer}
+\end{align}
+where $I_k=\int_0^\infty\sigma^k n_{\rm B}(\sigma)\dd\sigma$. The integrand prior to the overall negative sign is shown in Fig.~\ref{fig:spec}. Expanding the Bose factor as a sum of positive exponentials justifies termwise integration by monotone convergence. Thus
+\begin{equation}
+ I_k=\frac{k!\,\zeta(k+1)}{(2\pi)^{k+1}}.
+\end{equation}
+Using the even zeta values gives
+\begin{equation}
+ I_5=\frac1{504},\qquad I_7=\frac1{480},\qquad I_9=\frac1{264}.
+\end{equation}
+The dipole supplies $(12I_5+15I_7+3I_9)/9=491/66528$ and the quadrupole $(5I_7+5I_9)/9=31/9504$. Their sum is $59/5544$. Restoring $-1/\pi^2$ proves Eq.~\eqref{eq:abs}. Its strict negativity yields the final sign assertion.
+\end{proof}
+
+Equations~\eqref{eq:brown} and \eqref{eq:answer} are two ways to compute the same magnitude. The equality for the individual component depends on Eq.~\eqref{eq:ufactor}, reflectionlessness of the scaled interior and uniform control of the limiting exchange. In charge units the small factor is $d^{10}=(1-Q^2)^5$. The scalar monopole changes the power counting, so this conclusion concerns the coupled sum alone.
+
+
+\section{Reproducibility and proof boundaries}\label{sec:checks}
+
+\subsection{Data and arithmetic}
+
+The accompanying archive contains the radial solver, interval integration and remainder programs, exact reduction and comparison scripts, formal source and transcripts. The input inventory passed all $180$ SHA-256 checks before release preparation. The public copy has its own manifest with portable paths and neutral names for the three numerical series. The supplementary comparisons are sealed separately. These digests establish file identity relative to a trusted manifest. The proof of an enclosure rests on the estimates, the implementation and the arithmetic.
+
+The primary computation uses C++17 and FLINT real and complex balls. Floating-point heuristics select step counts, quadrature degrees and scales. A proposed choice becomes useful only through an enclosure with positive divisors and the requisite strict comparisons. The retained panels comprise $338$ at $256$ bits and $544$ at $512$ bits. The three numerical series each contain fifteen charge and cutoff pairs at both precisions, giving $90$ angular records. There are also seven reduction copies. The three thermal moments and final coefficient were evaluated via zeta at both precisions in each series, giving six records. Repetition of the same algorithm is a consistency check on execution.
+
+The distributed regeneration reproduced all $125$ panel files exactly. Six edge files initially agreed byte for byte. In the other three, different machine choices of norm scale changed $151$ upper-bound rows. Their reductions retained every sign. Repeating those three with the original scale choices reproduced the stored files. Two positive upper estimates for the same cost need not intersect as intervals about their respective numerical values.
+
+For a higher-order replay all $885$ raw rows were evaluated at $512$ bits, with a minimum interpolation degree of $112$, increased guard and at least sixteen extra Taylor orders in the principal radial calculation. All $885$ intervals overlap their respective primary intervals and $883$ have smaller radii. This test shares the radial solver and the ball library. The second column of enclosures in Table~\ref{tab:values} combines these panels with a separate implementation of the remainders.
+
+That implementation computes the fifteen angular and ultraviolet estimates and all $407$ finite-mode rows at $192$ bits, starting with charges and the coverage plan. It uses twice the real mesh density, different contour meshes, the product of adjacent jump ratios and the polynomial primitive in Eq.~\eqref{eq:half} before relaxation. It integrates the direct-band frequency weight, uses twenty inverse cells per finite mode and subdivides the retained low intervals with $j\ge9$ into quarters. These independent bounds preserve every sign. Both sets of nine displayed enclosures were checked by exact rational comparisons.
+
+\subsection{Independent scattering diagnostic}
+
+An independent implementation uses $z=1/r$ and $h(z)=z^2(1-2z+qz^2)$. The stripped equation becomes
+\begin{equation}
+ (h y_z)_z+2\ii\omega y_z=(L-bz+Hz^2)y .
+\end{equation}
+The outgoing expansion at $z=0$ uses the opposite sign. The code matches the interior solutions halfway between the reciprocal horizon radii, restores the tortoise phases and evaluates both Eq.~\eqref{eq:N} and Eq.~\eqref{eq:factor} by Gauss--Legendre integration. It uses its own recurrence and quadrature. The original and reduced expressions share nodal scattering data in this test.
+
+The progression in precision matters. Orders $32$ and $64$ resolved the signs while missing some very small balls. At $112$ nodes and tighter radial settings six misses remained on $[2,4]$. Increasing binary128 quadrature to $180$ and $264$ nodes did not settle the disagreement. We therefore recomputed \emph{all} $90$ panels on that octave using $224$-bit MPFR and $160$ nodes. Together with the other $792$ estimates this gives $882$ of $882$ independent reduced point values inside the primary intervals. The largest current discrepancy was below $4\times10^{-30}$ and the largest weighted density discrepancy below $8.6\times10^{-32}$. At any of the nine charges the integrated direct and reduced values differed by less than $2.1\times10^{-33}$.
+
+These point values carry no independent rigorous radial truncation bound. They are sensitive to coordinate, phase and normalization mistakes. The actual interval evidence uses the residual analysis, the interval replays, the two sets of remainder bounds and the exact reduction.
+
+\subsection{Tests with altered inputs and equations}
+
+A control compilation of the larger-root quadrupole at $0.93843404816$ on octave $8$ overlapped its reference interval. Seven recompilations changed one ingredient at a time, comprising the root assignment, charge term, temperature, mixing polynomial, parity weight, horizon area and Bose exponent. All $7$ gave intervals disjoint from the control enclosure.
+
+The standalone verifier rejected all $20$ deliberately corrupted copies with the authentic manifest. It checks hashes before reduction, requires assertions, and verifies the mode inventory, starts, excluded indices, bases, precisions, degree constraints, edge costs, moments and formal reports. This test includes a missing panel under optimized Python. In a separate experiment that also rewrote the corresponding digest, $18$ of $20$ corruptions were rejected. A tiny substituted panel and a suppressed positive edge cost passed the structural and sign checks after that rewrite. This distinction is why a matching, independently obtained release digest and regeneration of the enclosures serve different purposes.
+
+\subsection{Formal coverage}
+
+The Lean 4.37.1 file contains $44$ supporting theorem declarations and two auxiliary definitions. All $44$ compile without proof holes. Every report lists the same three standard axioms, namely \code{propext}, \code{Classical.choice} and \code{Quot.sound}. All $12$ live changes to the statements failed on mathematical goals. Table~\ref{tab:lean} records the division of labor.
+
+\begin{table}[t]
+\caption{\label{tab:lean}Formal coverage in source order. The sign and limit implications carry explicit hypotheses.}
+\centering\small
+\begin{tabular}{@{}r p{.74\columnwidth}@{}}
+\toprule
+Range & \raggedright Contents\tabularnewline
+\midrule
+1--9 & \raggedright Horizons, temperatures, roots, indicial and resonance algebra, angular weights\tabularnewline
+10--15 & \raggedright Trace, current polynomial, conditional factorization and multiplicities\tabularnewline
+16--23 & \raggedright Determinants, transfer inequalities, geometric cost, division and polynomial identities\tabularnewline
+24--28 & \raggedright Strict signs given errors and intermediate values given continuity and signs\tabularnewline
+29--35 & \raggedright Static polynomials, cleared equations, probabilities and spectrum\tabularnewline
+36--44 & \raggedright Rational moments, negativity, power identity and conditional limit subtraction\tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+The clean proofs do not read numerical balls. The classical reduction, state, complex continuation, contour estimates, radial error propagation, quadrature, continuity in charge, evaluation of Bose integrals, matching and interchange of limits remain outside Lean. In particular neither an unconditional statement of Theorem~\ref{th:limit} nor any concrete numerical bracket is claimed as a machine-checked theorem. The continuum argument depends on the written analysis. The computer-assisted part additionally assumes correct execution of the compiler, interval library and reduction programs.
+
+\section{Conclusion}
+
+A single interference term links two questions that otherwise look different. Continuation of the current fixes it, exposing exterior transmission in the subtracted inner density. This permits a low-frequency tunneling estimate and a high-frequency trace bound to meet on the same integral. The resulting sign brackets survive every included source of uncertainty, even when the cancellation involves several multipoles beyond the two leading modes.
+
+In the scaled limit the same identity makes the outgoing occupation difference tend to zero. A uniform tail estimate is needed to preserve that statement after the angular sum and frequency integral. With it, the known exterior power gives the leading absolute inner influx. Open problems include the low-charge integral, the number and multiplicities of the zeros and a local reconstruction of the coupled quantum stress.
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

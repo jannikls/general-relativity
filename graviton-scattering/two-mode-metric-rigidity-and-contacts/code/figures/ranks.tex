@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,tikz}
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{brick}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\begin{document}
+\pagestyle{empty}
+\setbox0=\hbox{\begin{tikzpicture}[font=\small,slate,line cap=round,line join=round]
+\begin{scope}[x=5.55cm,y=.92cm]
+\node at (-.115,3.75){$w$};
+\node at (1.15,3.75){pp rank};
+\foreach \row/\w/\a/\b/\n in {3/8/3/3/3,2/10/1/1/7,1/12/3/6/19,0/14/1/8/43}{
+\fill[slate!17] (0,\row-.22) rectangle (1,\row+.22);
+\fill[brick] (0,\row-.22) rectangle ({\b/\n},\row+.22);
+\fill[navy] (0,\row-.22) rectangle ({\a/\n},\row+.22);
+\node at (-.115,\row){$\w$};\node at (1.15,\row){$\b/\n$};}
+\foreach \x/\v in {0/0,.25/25,.5/50,.75/75,1/100}{
+\draw[slate!60](\x,-.45)--(\x,-.52) node[below]{\v\%};}
+\draw[slate!60](0,-.45)--(1,-.45);
+\foreach \x/\c/\l in {-.14/navy/Plane,.24/brick/Additional pp,.84/slate!17/Invisible}{
+\fill[\c] (\x,-1.45) rectangle (\x+.046,-1.17);
+\node[anchor=west] at (\x+.06,-1.31){\l};}
+\end{scope}
+\end{tikzpicture}}
+\pdfhorigin=0pt \pdfvorigin=0pt
+\pdfpagewidth=\wd0 \pdfpageheight=\dimexpr\ht0+\dp0\relax
+\shipout\box0
+\end{document}

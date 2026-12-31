@@ -1,0 +1,113 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+fa33cb7759ad2155764c9a0ec805a3fc154ab20d53cec10b1a26f07a8f2aa48d  Proof.lean
+'RingLaw.bardeen_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.twin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.rn_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.kerr_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.kernel_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.kernel_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.gamma_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.shell_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.global_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.polar_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.hayward_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.exp_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+mutating schwarz gamma 1 = Real.pi => gamma 1 = 2*Real.pi
+mutating optimizer (x-t)^2*(2*x+t) => (x-t)^2*(2*x-t)
+mutating shell 4*(1-e)-(x+1)*(x-2)^2 := by ring => 4*(1-e)+(x+1)*(x-2)^2 := by ring
+mutating polar (hr : 2 < r) => (hr : 1 < r)
+mutating hayward < 6*t/(1+t) => < 5*t/(1+t)
+mutating RN 2*t < 21/10 => 4*t < 1/10
+mutating separation 1-U ≤ 21/10 => 1-U ≤ 3
+mutating envelope y x e ≤ (3*t+2) => y x e ≤ (3*t+1)
+mutating finite (hv : u ≠ v) => (hv : u = v)
+17b42b273522041b1bda145a22faa26f377e2c128a5f9cdb2203b883f4da0971  BadRN.lean
+BadRN.lean:143:2: error: linarith failed to find a contradiction
+t : ℝ
+h : 0 < t
+u : t ≤ 1 / 4
+hh : 0 < 1 - t
+h1 : t ^ 2 ≤ t / 4
+h2 : t ^ 3 ≤ t ^ 2 / 4
+REJECTED BadRN.lean
+5da2e87f1d52e6243203ff2b1978df430b3e3e3ff6ec33fd246e4f9a94b24a82  Badenvelope.lean
+Badenvelope.lean:74:2: error: linarith failed to find a contradiction
+x t e : ℝ
+hx : 0 < x
+ht : 0 < t
+he : t ^ 3 / (3 * t + 2) ≤ e
+h0 : 0 < e
+hn : 0 ≤ (x - t) ^ 2 * (2 * x + t)
+REJECTED Badenvelope.lean
+5ab9d9592a4a97d89a98f0b7695421d14f0a39df22089ec77420faec72d955c2  Badfinite.lean
+Badfinite.lean:132:2: error: Tactic `apply` failed: could not unify the type of `hv`
+  u = v
+with the goal
+  False
+
+b c u v : ℝ
+hb : 0 < b
+REJECTED Badfinite.lean
+c1903cd3097fdf06f679034c2e09e312b1ec52b9c0f7a27ff10c281214c32aad  Badhayward.lean
+Badhayward.lean:124:2: error: linarith failed to find a contradiction
+t : ℝ
+h : 0 < t
+u : t ≤ 8 / 125
+hh : 0 < 1 - 2 * t
+hh2 : 0 < 1 - t * 2
+h1 : t ^ 3 ≤ t ^ 2
+REJECTED Badhayward.lean
+ecb261b7cb5bfb77d6685cd17fb9eacec9699e1655e3b1e467e2603014c65aaf  Badoptimizer.lean
+Badoptimizer.lean:63:27: error: unsolved goals
+x t : ℝ
+ht : 0 < t
+⊢ -(t * x ^ 2 * 3) + t ^ 3 + x ^ 3 * 2 = -(t * x ^ 2 * 5) + t ^ 2 * x * 4 - t ^ 3 + x ^ 3 * 2
+Badoptimizer.lean:74:2: error: linarith failed to find a contradiction
+x t e : ℝ
+hx : 0 < x
+REJECTED Badoptimizer.lean
+688cea72fe7fd70b05866fe425a27d635dd9a78028034ec5f3270525b37ea2c7  Badpolar.lean
+Badpolar.lean:102:27: error: linarith failed to find a contradiction
+r s : ℝ
+hr : 1 < r
+hs : r < s
+h3 : s ≤ 3
+a✝ : r ^ 2 - 3 ≤ 0
+⊢ False
+REJECTED Badpolar.lean
+6c14842d41a196116750ae304d3a525a616c69263988ec3f6e26f6f4de6d958d  Badschwarz.lean
+Badschwarz.lean:48:41: error: unsolved goals
+h : kernel 1 = fun x => 1
+⊢ π * (1 / 2) = π
+Badschwarz.lean:89:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * π
+in the target expression
+  gamma (q (y x e)) ≤ π
+REJECTED Badschwarz.lean
+ab34267578b389ed167444cfe2076291c54493700a49f40f361938981b5a55ba  Badseparation.lean
+Badseparation.lean:114:27: error: linarith failed to find a contradiction
+case inl
+D U K : ℝ
+hk : 21 / 10 * (1 - D) < 1 - K ∧ 1 - K < 3 * (1 - D)
+h : U = K
+hm : 1 - U ≤ 3 * (1 - D)
+⊢ False
+REJECTED Badseparation.lean
+0ff0e55493a6c3ad61275e6cd9edce2e65a80ee547a1e5ae4e41cdc392926873  Badshell.lean
+Badshell.lean:59:55: error: unsolved goals
+x e : ℝ
+⊢ x ^ 2 * 3 - x ^ 3 - e * 4 = 8 - x ^ 2 * 3 + x ^ 3 - e * 4
+'RingLaw.bardeen_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.twin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.rn_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingLaw.kerr_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+REJECTED Badshell.lean
+PASS

@@ -1,0 +1,23 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\definecolor{navy}{HTML}{14305C}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{crimson}{HTML}{8C2D19}
+\pagestyle{empty}
+\begin{document}
+\newbox\canvas
+\setbox\canvas=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,text=navy,
+ every node/.style={inner sep=1pt,outer sep=0pt},line width=.95pt,
+ line cap=round,>=Stealth,guide/.style={slate!32,line width=.8pt},
+ markA/.style={circle,fill=navy,inner sep=0pt,minimum size=6pt},
+ markB/.style={diamond,fill=crimson,inner sep=0pt,minimum size=8pt}]
+\input{\jobname-body.tex}
+\end{tikzpicture}}
+\pdfpagewidth=\wd\canvas
+\pdfpageheight=\dimexpr\ht\canvas+\dp\canvas\relax
+\pdfhorigin=0pt\pdfvorigin=0pt
+\shipout\box\canvas
+\end{document}

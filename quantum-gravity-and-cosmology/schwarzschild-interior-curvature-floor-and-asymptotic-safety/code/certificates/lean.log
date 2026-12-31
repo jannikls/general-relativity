@@ -1,0 +1,504 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+'CoreBounds.squareFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.upperAtTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.arcDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.defectSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.arcBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.noUpcrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.compareArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.matchRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.hiddenTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.hermitianDelay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.tadpole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.waldEinstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.lawDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.proxyGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.requiredTemperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.runningTuning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.spectralMismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.fixedEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.boxThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.coldBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.canonicalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.coexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.logGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.entropySlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.fluxBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.sectionalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.delayCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.freeCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.uniqueTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.scalarMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.waldUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.sameCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoreBounds.firstLawFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+MUTATION squareFlux 4*(d^2 + r*e*b) -> 5*(d^2 + r*e*b) exit 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mut0.lean:6:65: error: unsolved goals
+r b d e : ℝ
+⊢ -(r * e * b * 5) + r ^ 2 * e ^ 2 - d ^ 2 + b ^ 2 * 4 = -(r * e * b * 4) + r ^ 2 * e ^ 2 + b ^ 2 * 4
+ 
+MUTATION upperAtTurn u ≤ 1 := -> u ≤ 1/2 := exit 1
+Mut1.lean:11:2: error: linarith failed to find a contradiction
+u v : ℝ
+hp : 0 < u
+hv : 2 * u ≤ v
+h : u * v ≤ 2
+a✝ : 1 / 2 < u
+⊢ False
+failed
+ 
+MUTATION arcBudget : -z ≤ w := -> : z ≤ w := exit 1
+Mut2.lean:31:29: error: linarith failed to find a contradiction
+p u U z w : ℝ
+hU : 0 < U
+hu : U ≤ u
+hz : 0 < z
+hw : (w ^ 2 + 4 * (1 + p ^ 2)) * u ^ 2 ≤ 24
+he : (z ^ 2 + 4 * (1 + p ^ 2)) * U ^ 2 = 24
+a : U ^ 2 ≤ u ^ 2
+b : (w ^ 2 + 4 * (1 + p ^ 2)) * U ^ 2 ≤ (w ^ 2 + 4 * (1 + p ^ 2)) * u ^ 2
+c : (w ^ 2 - z ^ 2) * U ^ 2 ≤ 0
+h : w < z
+a✝ : w ^ 2 - z ^ 2 ≤ 0
+⊢ False
+failed
+Mut2.lean:83:71: error: Application type mismatch: The argument
+  he
+has type
+  (z x ^ 2 + 4 * (1 + p x ^ 2)) * U x ^ 2 = 24
+but is expected to have type
+  ((-z x) ^ 2 + 4 * (1 + p x ^ 2)) * U x ^ 2 = 24
+in the application
+  arcBudget (p x) (u x) (U x) (-z x) (w x) hU hu ?m.507 hw he
+ 
+MUTATION noUpcrossing : f b ≤ max (f a) 0 := -> : f b < max (f a) 0 := exit 1
+Mut3.lean:41:35: error: 'change' tactic failed, pattern
+  m < f b
+is not definitionally equal to target
+  max (f a) 0 ≤ f b
+Mut3.lean:42:37: error: 'change' tactic failed, pattern
+  m < f b
+is not definitionally equal to target
+  max (f a) 0 ≤ f b
+Mut3.lean:62:2: error: 'change' tactic failed, pattern
+  m < f b
+is not definitionally equal to target
+  max (f a) 0 ≤ f b
+Mut3.lean:79:2: error: Tactic `apply` failed: could not unify the conclusion of `cmp`
+  u b - U b < max (u a - U a) 0
+with the goal
+  u b - U b ≤ max (u a - U a) 0
+
+Note: The full type of `cmp` is
+  (∀ x ∈ Ico a b, 0 < u x - U x → (p x - 2) * u x - D x * (w x + p x - p x ^ 2) ≤ 0) → u b - U b < max (u a - U a) 0
+
+u U p w z D : ℝ → ℝ
+a b : ℝ
+hab : a < b
+hc : ContinuousOn (fun x => u x - U x) (Icc a b)
+hd : ∀ x ∈ Ico a b, HasDerivWithinAt (fun x => u x - U x) ((p x - 2) * u x - D x * (w x + p x - p x ^ 2)) (Ici x) x
+hdata :
+  ∀ x ∈ Ico a b,
+    p x ≤ 2 ∧
+      0 < U x ∧
+        0 < z x ∧
+          0 ≤ D x ∧
+            (w x ^ 2 + 4 * (1 + p x ^ 2)) * u x ^ 2 ≤ 24 ∧
+              (z x ^ 2 + 4 * (1 + p x ^ 2)) * U x ^ 2 = 24 ∧ D x * (-z x + p x - p x ^ 2) = (p x - 2) * U x
+ha : u a ≤ U a
+cmp : (∀ x ∈ Ico a b, 0 < u x - U x → (p x - 2) * u x - D x * (w x + p x - p x ^ 2) ≤ 0) → u b - U b < max (u a - U a) 0
+⊢ u b - U b ≤ max (u a - U a) 0
+ 
+MUTATION compareArc : u b ≤ U b := -> : u b < U b := exit 1
+Mut4.lean:78:4: error: Type mismatch
+  sub_nonpos.mp h
+has type
+  u b ≤ U b
+but is expected to have type
+  u b < U b
+ 
+MUTATION matchRadius 96*m^2 ≤ -> 97*m^2 ≤ exit 1
+Mut5.lean:89:2: error: linarith failed to find a contradiction
+R m U H : ℝ
+hm : 0 < m
+h : 2 * m ≤ H * U * R ^ 3
+h1 : 0 ≤ (H * U * R ^ 3 - 2 * m) * (H * U * R ^ 3 + 2 * m)
+a✝ : 24 * H ^ 2 * U ^ 2 * R ^ 6 < 97 * m ^ 2
+⊢ False
+failed
+ 
+MUTATION hermitianDelay = L^2-x^2-y^2 -> = L^2-x^2+y^2 exit 1
+Mut6.lean:97:2: error: linarith failed to find a contradiction
+case h1
+L x y : ℝ
+a✝ : (L - √(x ^ 2 + y ^ 2)) * (L + √(x ^ 2 + y ^ 2)) < L ^ 2 - x ^ 2 + y ^ 2
+⊢ False
+failed
+ 
+MUTATION waldEinstein (F-w*R/3) -> (F-w*R/5) exit 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mut7.lean:102:53: error: unsolved goals
+A R w F : ℝ
+⊢ A * F * 4 + A * w * R * (-4 / 3) + w * 64 = A * F * 4 + A * w * R * (-4 / 5) + w * 64
+ 
+MUTATION lawDefect = (q-p)/2 -> = (q+p)/2 exit 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mut8.lean:105:45: error: unsolved goals
+p q : ℝ
+hp : p < 1
+⊢ -p + q = p + q
+ 
+MUTATION requiredTemperature : p = -5/3 -> : p = -4/3 exit 1
+Mut9.lean:114:75: error: linarith failed to find a contradiction
+case h1
+p : ℝ
+h : 3 / 4 * (1 - p) = 2
+a✝ : p < -4 / 3
+⊢ False
+failed
+ 
+MUTATION runningTuning : q = 5/8 -> : q = 3/8 exit 1
+Mut10.lean:116:66: error: linarith failed to find a contradiction
+case h2
+q : ℝ
+h : 2 - 2 * q = 3 / 4
+a✝ : 3 / 8 < q
+⊢ False
+failed
+ 
+MUTATION spectralMismatch (d-1)/d < 2 -> (d-1)/d > 2 exit 1
+Mut11.lean:119:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.25 / d < ?m.24
+in the target expression
+  (d - 1) / d > 2
+
+d : ℝ
+hd : 1 < d
+⊢ (d - 1) / d > 2
+ 
+MUTATION fixedEta : eta = -2 -> : eta = -1 exit 1
+Mut12.lean:124:2: error: linarith failed to find a contradiction
+case h1
+g eta : ℝ
+hg : g ≠ 0
+h : (2 + eta) * g = 0
+this : 2 + eta = 0
+a✝ : eta < -1
+⊢ False
+failed
+ 
+MUTATION boxThreshold q < 5/3 -> q < 4/3 exit 1
+Mut13.lean:126:87: error: linarith failed to find a contradiction
+case mp
+q : ℝ
+a✝¹ : 3 * (1 + q) / 4 < 2
+a✝ : 4 / 3 ≤ q
+⊢ False
+failed
+ 
+MUTATION coldBox 8*G^3 -> 9*G^3 exit 1
+Mut14.lean:133:2: error: linarith failed to find a contradiction
+E L G : ℝ
+he : 0 < E
+hg : 0 < G
+h : 2 * G * E ≤ L
+hl : 0 < L
+t : (2 * G * E) ^ 3 ≤ L ^ 3
+a✝ : 1 * L ^ 3 < 9 * G ^ 3 * E ^ 2 * E
+⊢ False
+failed
+ 
+MUTATION coexistence *u*u^3 = (8/3) -> *u*u^3 = (7/3) exit 1
+Mut15.lean:141:2: error: ring failed, ring expressions not equal
+u : ℝ
+h : 3 - 8 * u + 5 * u ^ 4 = 0
+⊢ u * (1 / 3) + u ^ 5 * (-1 / 3) = 0
+ 
+MUTATION logGrowth k*(b-a) ≤ F b - F a -> k*(b-a) < F b - F a exit 1
+Mut16.lean:151:2: error: Type mismatch
+  (le_div_iff₀
+        (lt_of_not_ge fun a_1 =>
+          Mathlib.Tactic.Linarith.lt_irrefl
+            (Eq.mp
+              (congrArg (fun _a => _a < 0)
+                (Mathlib.Tactic.Ring.of_eq
+                  (Mathlib.Tactic.Ring.Common.add_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf a rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => a ^ Nat.rawCast 1 * Nat.rawCast 1 = a ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (a ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf b rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => b ^ Nat.rawCast 1 * Nat.rawCast 1 = b ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (b ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul b (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (a ^ Nat.rawCast 1 * Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (b ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.sub_congr
+                        (Mathlib.Tactic.Ring.Common.atom_pf b rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => b ^ Nat.rawCast 1 * Nat.rawCast 1 = b ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (b ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.atom_pf a rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => a ^ Nat.rawCast 1 * Nat.rawCast 1 = a ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (a ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.sub_pf
+                          (Mathlib.Tactic.Ring.Common.neg_add
+                            (Mathlib.Tactic.Ring.Common.neg_mul a (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Eq.refl (Int.negOfNat 1)))))
+                            Mathlib.Tactic.Ring.Common.neg_zero)
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_gt (a ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (b ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                      (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                      (Mathlib.Tactic.Ring.Common.sub_pf Mathlib.Tactic.Ring.Common.neg_zero
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (a ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + (b ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero a (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero b (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+              (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt hab)
+                (Mathlib.Tactic.Linarith.sub_nonpos_of_le a_1))))).mp
+    h
+has type
+  k * (b - a) ≤ F b - F a
+but is expected to have type
+  k * (b - a) < F b - F a
+ 
+MUTATION fluxBarrier F r ≤ 2*r^3 -> F r < 2*r^3 exit 1
+Mut17.lean:174:2: error: linarith failed to find a contradiction
+F g : ℝ → ℝ
+r : ℝ
+hr : 0 < r
+hc : ContinuousOn F (Icc 0 r)
+h0 : F 0 = 0
+hd : ∀ x ∈ Ioo 0 r, HasDerivAt F (g x) x
+hb : ∀ x ∈ Ioo 0 r, g x ≤ 6 * x ^ 2
+B : ℝ → ℝ := fun x => 2 * x ^ 3 - F x
+v : ∀ x ∈ Ioo 0 r, HasDerivAt B (6 * x ^ 2 - g x) x
+c : ContinuousOn B (Icc 0 r)
+m : F r ≤ 2 * r ^ 3
+a✝ : 2 * r ^ 3 ≤ F r
+⊢ False
+failed
+ 
+MUTATION sectionalCap Real.sqrt 10 - 6 -> Real.sqrt 10 - 7 exit 1
+Mut18.lean:180:2: error: linarith failed to find a contradiction
+u : ℝ
+hu : 0 ≤ u
+h : u ≤ 1 - u - (2 - u) ^ 2 / 8
+a : √10 ^ 2 = 10
+b : 0 ≤ √10
+a✝ : 2 * √10 - 7 < u
+⊢ False
+failed
+ 
+MUTATION delayCriterion x^2+y^2 ≤ L^2 -> x^2+y^2 < L^2 exit 1
+Mut19.lean:185:2: error: Type mismatch
+  and_iff_right hl
+has type
+  0 ≤ L ∧ ?m.90 ↔ ?m.90
+but is expected to have type
+  0 ≤ L ∧ x ^ 2 + y ^ 2 ≤ L ^ 2 ↔ x ^ 2 + y ^ 2 < L ^ 2
+ 
+MUTATION freeCoefficient B < c*x^n -> B < 0*c*x^n exit 1
+Mut20.lean:190:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.43 / ?m.42 * ?m.42
+in the target expression
+  B < 0 * ((B + 1) / x ^ n) * x ^ n
+
+x B : ℝ
+n : ℕ
+hx : 0 < x
+⊢ B < 0 * ((B + 1) / x ^ n) * x ^ n
+ 
+MUTATION uniqueTrace F b < F a -> F b > F a exit 1
+Mut21.lean:200:2: error: linarith failed to find a contradiction
+F D : ℝ → ℝ
+a b : ℝ
+hab : a < b
+hc : ContinuousOn F (Icc a b)
+hd : ∀ x ∈ Ioo a b, HasDerivAt F (D x) x
+h : ∀ x ∈ Ioo a b, D x < 0
+c : ℝ
+hc' : c ∈ Ioo a b
+eq : D c = (F b - F a) / (b - a)
+hh : F b - F a < 0 * (b - a)
+a✝ : F b ≤ F a
+⊢ False
+failed
+ 
+MUTATION scalarMass (t/q-r)/3 < 0 -> (t/q-r)/3 > 0 exit 1
+Mut22.lean:205:2: error: linarith failed to find a contradiction
+t q r : ℝ
+ht : t < 0
+hq : 0 < q
+hr : 0 < r
+a : t / q < 0
+a✝ : (t / q - r) / 3 ≤ 0
+⊢ False
+failed
+ 
+MUTATION waldUnit 1-r/12 -> 1+r/12 exit 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mut23.lean:208:58: error: unsolved goals
+t r w P : ℝ
+⊢ -(t * 16) + P * w * 64 + P * w * r * (-16 / 3) = -(t * 16) + P * w * 64 + P * w * r * (16 / 3)
+ 
+MUTATION sameCounts B*y^3 < -> B*y^3 > exit 1
+Mut24.lean:212:2: error: linarith failed to find a contradiction
+A B y : ℝ
+hy : 0 < y
+h : B < A * y ^ 5
+a✝ : B * y ^ 3 ≤ A * (y ^ 4) ^ 2
+⊢ False
+failed
+ 
+MUTATION firstLawFloor c*(b^2-a^2) ≤ -> c*(b^2-a^2) < exit 1
+Mut25.lean:232:2: error: linarith failed to find a contradiction
+S T : ℝ → ℝ
+a b c : ℝ
+hab : a < b
+hc : ContinuousOn S (Icc a b)
+hd : ∀ x ∈ Ioo a b, HasDerivAt S (1 / T x) x
+ht : ∀ x ∈ Ioo a b, 0 < T x ∧ 2 * c * x * T x ≤ 1
+F : ℝ → ℝ := fun x => S x - c * x ^ 2
+d : ∀ x ∈ Ioo a b, HasDerivAt F (1 / T x - 2 * c * x) x
+v : ContinuousOn F (Icc a b)
+m : 0 * (b - a) ≤ S b - c * b ^ 2 - (S a - c * a ^ 2)
+a✝ : S b - S a ≤ c * (b ^ 2 - a ^ 2)
+⊢ False
+failed
+ 
+MUTATION arcDirection -z + p - p^2 < 0 -> -z + p - p^2 > 0 exit 1
+Mut26.lean:15:2: error: linarith failed to find a contradiction
+p z : ℝ
+hz : 2 < z
+a✝ : -z + p - p ^ 2 ≤ 0
+⊢ False
+failed
+ 
+MUTATION defectSlope D*(w + p - p^2) ≤ 0 -> D*(w + p - p^2) < 0 exit 1
+Mut27.lean:21:2: error: linarith failed to find a contradiction
+p u U z w D : ℝ
+hp : p ≤ 2
+hu : U ≤ u
+hw : -z ≤ w
+hD : 0 ≤ D
+h : D * (-z + p - p ^ 2) = (p - 2) * U
+a✝ : 0 ≤ (p - 2) * u - D * (w + p - p ^ 2)
+⊢ False
+failed
+Mut27.lean:83:2: error: Type mismatch
+  defectSlope (p x) (u x) (U x) (z x) (w x) (D x) hp hu (arcBudget (p x) (u x) (U x) (z x) (w x) hU hu hz hw he) hD hs
+has type
+  (p x - 2) * u x - D x * (w x + p x - p x ^ 2) < 0
+but is expected to have type
+  (p x - 2) * u x - D x * (w x + p x - p x ^ 2) ≤ 0
+ 
+MUTATION hiddenTrace 4 - 4*(n:ℝ) < 0 -> 4 - 4*(n:ℝ) > 0 exit 1
+Mut28.lean:93:2: error: linarith failed to find a contradiction
+n : ℕ
+hn : 3 ≤ n
+h : 3 ≤ ↑n
+a✝ : 4 - 4 * ↑n ≤ 0
+⊢ False
+failed
+ 
+MUTATION tadpole 0 * a ≠ 2*a -> 0 * a = 2*a exit 1
+Mut29.lean:99:57: error: linarith failed to find a contradiction
+case h1
+a : ℝ
+ha : 0 < a
+a✝ : 0 * a < 2 * a
+⊢ False
+failed
+ 
+MUTATION proxyGrowth 2 ≤ (2-p+q) -> 3 ≤ (2-p+q) exit 1
+Mut30.lean:112:2: error: linarith failed to find a contradiction
+p q : ℝ
+hp : p < 1
+h : 0 ≤ p
+law : q = p
+a✝ : 2 - p + q < 3 * (1 - p)
+⊢ False
+failed
+ 
+MUTATION canonicalObstruction A*E^2/2 ≤ -> A*E^2/2 < exit 1
+Mut31.lean:137:2: error: linarith failed to find a contradiction
+A β E : ℝ
+he : 0 < E
+h : 2 * β ≤ A * E
+a✝ : A * E ^ 2 - β * E ≤ A * E ^ 2 / 2
+⊢ False
+failed
+ 
+MUTATION entropySlope 2/(C*t) ≤ -> 2/(C*t) < exit 1
+Mut32.lean:156:35: error: unsolved goals
+A T C t : ℝ
+ha : 0 < A
+ht : 0 < T
+hC : A ≤ C
+ht' : T ≤ t
+hh : A * T ≤ C * t
+⊢ 0 ≤ ?m.67
+ 
+PASS 33 proofs 33 rejections

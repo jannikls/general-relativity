@@ -1,0 +1,68 @@
+>>> kernel
+--- bounds.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:28.518809325 +0000
+@@ -25 +25 @@
+- B S("1.21"),F("0.794"),Y=C*S*sq(r);
++ B S("1.21"),F("0.790"),Y=C*S*sq(r);
+tests/negative.sh: line 6: 949903 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  kernel
+REJECT rc=134
+>>> washout
+--- bounds.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:30.090823021 +0000
+@@ -8 +8 @@
+- B out= -12/x;
++ B out= -11/x;
+tests/negative.sh: line 6: 949916 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  seesaw
+REJECT rc=134
+>>> temperature
+--- bounds.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:32.843847009 +0000
+@@ -22 +22 @@
+- B m("2.435323e18"),as("2.10e-9"),g("106.75"),obs("8.7e-11"),ts("131.7"),td("1.6e13");
++ B m("2.435323e18"),as("2.10e-9"),g("106.75"),obs("8.7e-11"),ts("141.7"),td("1.6e13");
+tests/negative.sh: line 6: 949929 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  freeze
+REJECT rc=134
+>>> rate
+--- bounds.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:35.629871287 +0000
+@@ -79 +79 @@
+- B rate("0.858"),lambda("2.588e-48"),hi=159,lo=90;
++ B rate("0.658"),lambda("2.588e-48"),hi=159,lo=90;
+tests/negative.sh: line 6: 949942 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  memory
+REJECT rc=134
+>>> curvature
+--- helical.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:38.534896604 +0000
+@@ -76 +76 @@
+- f[Q]=(-8)*q;return f;
++ f[Q]=(-7)*q;return f;
+tests/negative.sh: line 6: 949955 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  constraint at 0.00781250000000000000
+REJECT rc=134
+>>> coupling
+--- helical.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:40.487913625 +0000
+@@ -51 +51 @@
+-   f[F+i]=e[i];f[E+i]=2*d[i]*e[i]+p[i]*(force-C*v*mag[i]);
++   f[F+i]=e[i];f[E+i]=2*d[i]*e[i]+p[i]*(force+C*v*mag[i]);
+tests/negative.sh: line 6: 949968 Aborted                 (core dumped) ./mutant "$@" > trial 2>&1
+  what():  constraint at 0.00781250000000000000
+REJECT rc=134
+>>> yield
+--- helical.cpp	2026-12-31 01:54:23.000000000 +0000
++++ mutant.cpp	2026-12-31 01:56:42.380930125 +0000
+@@ -190 +190 @@
+-   B kap=B(28)/79*3/(384*sq(pi())),Y=kap*544*J/(sq(aS)*entropy);
++   B kap=B(28)/79*3/(384*sq(pi())),Y=kap*272*J/(sq(aS)*entropy);
+u [-1.579654191868e-12 +/- 1.99e-25] up_over_H [-4.9661956e-16 +/- 5.12e-24] delta [0.0747916105676448866 +/- 4.90e-20] J [4.94754900933816e-8 +/- 4.44e-23] rho_comoving [480250767.536738825 +/- 3.67e-10] a_sph [3555913752475732.95 +/- 1.59e-3] entropy [332986311615408.524 +/- 3.52e-4] Y_bound [8.96708766441444e-55 +/- 2.78e-70] eta_bound [6.31282971574777e-54 +/- 4.37e-69]
+internal checks accepted this mutant
+external consistency check REJECT, reported / required [0.50000000000000 +/- 1.05e-15]
+>>> modes integral 2 -> 3
+tests/negative.sh: line 45: 949993 Aborted                 (core dumped) ./modes 256 > trial 2>&1
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  defect
+REJECT rc=134

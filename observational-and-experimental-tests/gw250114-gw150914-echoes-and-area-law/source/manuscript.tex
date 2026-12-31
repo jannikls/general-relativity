@@ -1,0 +1,1053 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Blind-calibrated delayed-echo limits, ringdown onset sensitivity, area-law consistency, and polarization diagnostics in public GW250114 and GW150914 strain}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[2]
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\Ms}{M_{\odot}}
+\newcommand{\bA}{\mathcal A}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\ssec}{\,\mathrm{s}}
+\newcommand{\first}{GW250114}
+\newcommand{\second}{GW150914}
+\newcommand{\qnm}{\ensuremath{220}}
+\newcommand{\qpair}{\ensuremath{220+221}}
+\newcommand{\rankp}{\widehat p}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\FIR}{\mathcal F}
+\newcommand{\casehead}{&\first&\second\\\midrule}
+\newcommand{\tighttab}{\small\setlength{\tabcolsep}{2.7pt}\renewcommand{\arraystretch}{1.13}}
+\begin{document}
+\raggedbottom
+\title{Blind-calibrated delayed-echo limits, ringdown onset sensitivity, area-law consistency, and polarization diagnostics in public GW250114 and GW150914 strain}
+\author{Jannik Schilling}
+\noaffiliation
+\date{31 December 2026}
+\begin{abstract}
+How large a delayed copy of a binary black hole merger could escape a search in the two LIGO detectors? We fit a common-phase copy model to public Hanford and Livingston strain and calibrate its maximum over delays and relative copy amplitudes against 1,024 coincident noise epochs per event. The empirical tail ranks are 0.422439 for GW250114 and 0.420488 for GW150914. The two-event maximum gives $432/1{,}025=0.421463$, with no evidence for an echo. In a shuffled, label-blind injection test at first-copy amplitude 0.10, recovery is 65.23\% and 1.07\%, respectively. Inverting the projection errors yields conditional 90\% upper endpoints of 0.12803 and 0.57085. Strong correlations between adjacent trials and residual 60 Hz power limit the interpretation of nominal coverage. The bounds refer to the fitted strain response. Microscopic reflectivity requires a propagation and barrier model. Both events exhibit a Kerr-like fundamental. An additional decaying component improves the early GW250114 fit, with a pronounced dependence on onset and treatment of the remnant parameters. Tying the frequencies to Kerr precludes an independent spectroscopy test. Full-signal Kerr areas and separate GW250114 inspiral and ringdown marginals are consistent with area growth. Both signs of circular polarization occur across the allowed sky samples in a two-detector inversion.
+\end{abstract}
+\maketitle
+
+\section{What the two events can resolve}\label{sec:intro}
+
+Two detector records can give nearly the same noise rank and place very different limits on a delayed signal. This happens for GW250114 and GW150914. At a tenth of the fitted merger amplitude, the search recovers hundreds of copies of the more recent event. The earlier event gives only two more threshold crossings than the zero-amplitude control. A null result without this comparison would convey little about what the detectors could have seen.
+
+The two systems are well suited to the comparison. Their detector-frame remnant masses and spins give similar oscillation frequencies and damping times. The scale of the recorded merger relative to nearby noise differs considerably. The detection and subsequent tests of GW150914 established the observational setting for such comparisons \cite{abb,abbtests}. The discovery analysis of GW250114 examined the Kerr remnant and area increase, and a companion study investigated the spectrum as the analysis start moved away from merger \cite{discovery,spec}. Here those measurements enter as physical context and as sources of some of the reference parameters.
+
+We work in the space of detector strain. A return is specified by a waveform, an arrival time, and the relative complex responses of Hanford (H1) and Livingston (L1). Even the normalization of a delayed component needs a definition. A wave incident on a potential barrier, a field near a hypothetical surface and a waveform reaching a detector after a round trip can have very different amplitudes. We use a coefficient that can be injected directly into the public strain. Section~\ref{sec:amplitude} gives its relation to a physical transfer problem.
+
+\subsection{Order of inference}
+
+Our primary experiment has one statistic for a pair of events. We form two matched-filter coordinates for each candidate return. We maximize their length within an event and retain the larger of the two event maxima. A separate set of questions concerns sensitivity. We ask how often an injected signal crosses a threshold and how large a signal could be consistent with the observed projections. These operations use different order statistics of the same background.
+
+\begin{table}[htbp]
+\caption{\label{tab:headline}Echo measurements. The two columns have separate calibrations. Each rank includes the observation. Recovery requires strict threshold crossing anywhere in the bank.}
+\centering\tighttab
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+Maximum &5.64625&9.34248\\
+Background median &5.47047&9.08257\\
+Rank numerator &433&431\\
+Empirical $\rankp$ &0.422439&0.420488\\
+Reversed L1 numerator&116&335\\
+Hits at $A=0.10$ &668&11\\
+Localized hits at $A=0.10$ &661&3\\
+Conditional $U_{90}$ &0.12803&0.57085\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:headline} gives the individual outcomes. For the pair, 431 background maxima equal or exceed the observed maximum. Including the observation gives
+\begin{equation}
+ \rankp_{\rm pair}=\frac{432}{1{,}025}=0.421463
+ \label{eq:headline}
+\end{equation}
+to six decimal places. There is no excess. The two individual ranks are strongly related to this outcome because the larger raw score comes from GW150914 in almost every background pair. The family rank is especially insensitive to moderate returns in GW250114.
+
+\paragraph{Noise calibration.}
+The Spearman correlations between adjacent trials are 0.647 and 0.734. Three frequency bins around $60\Hz$ account for about 65\% and 87\% of the predicted single-lag projection variance, respectively. The analysis retains a Hanford transient with a network maximum of 509.779. These facts matter even for an empirical calibration with real strain. In particular, counting distinct epochs does not establish how many independent noise realizations have been observed. The nominal 90\% statement in this paper is conditional. We have no demonstration of 90\% coverage at either event epoch.
+
+\paragraph{Status of blinding.}
+The scoring step sees an array of shuffled data without the injection labels. The generator and decoder use reproducible seeds and local hash commitments. The analysis was resumed with the echo outcome known. The fixed plan, common routines and echo code were preserved. The blind exercise assesses the ability of a specified implementation to recover hidden injections. Its records supply neither an independent time stamp for the plan nor evidence that all possible prior choices were made without knowledge of these publicly studied events.
+
+\subsection{Three related measurements}
+
+An oscillation close to the peak poses a different problem from a delayed copy. A short change in the cut can move appreciable merger power into or out of a damped basis. We therefore repeat the fit across a sequence of cuts and distinguish an exactly specified fundamental from one fitted to the data. The extra component is tied to the same Kerr parameters as the fundamental. Its gain is a measurement of fit improvement within a nested family.
+
+The remnant parameters also enter the horizon area. We keep three constructions distinct. Full inspiral--merger--ringdown (IMR) samples retain the dependence between the progenitors and the remnant induced by the model. A separate post-peak point fit can be combined with a typical initial area to illustrate sensitivity to the numerator. For GW250114 the release additionally allows comparison of inspiral and ringdown area distributions from separated cuts. They answer different questions about the classical increase law \cite{ha,isiarea,discovery}.
+
+Finally, the same near-opposition of H1 and L1 that helps define a coherent echo response is tempting to interpret as a statement about handedness. We vary the sky position, propagation delay and fitted phase in an explicit inversion. The sign of a circular statistic then depends on both detector geometry and the quadrature convention. This calculation tests the stability of an inference from the two channels.
+
+Only the echo experiment in Eq.~\eqref{eq:headline} has the primary status specified above. The onset scan, area calculations, polarization inversion and perturbations of the noise treatment are follow-up analyses. They reuse observations and fitted quantities. We do not multiply their ranks or treat their agreement as independent evidence.
+
+\section{Relation to earlier searches}\label{sec:context}
+
+\subsection{What constitutes an echo}
+
+In the search of Abedi, Dykaar and Afshordi \cite{ada}, delayed trains combine shifted waveforms with damping, phase choices and a delay motivated by propagation close to a compact object. The subsequent enlargement of the background by Westerweck and collaborators \cite{wester} illustrates how the empirical significance can change when more noise is sampled. A high match at a selected lag cannot be interpreted without the distribution of similarly selected matches in noise.
+
+Lo, Li and Weinstein \cite{lo} studied Bayesian template selection and injection recovery in simulated and measured noise. Their distinction between a search statistic and the ability to recover a class of signals is central here. We choose a finite-bank maximum and measure efficiency directly at a grid of amplitudes. There is no integration over a prior volume in delay or amplitude.
+
+Barrier transmission can reshape successive returns. Uchikata and collaborators \cite{uch} allowed frequency dependence and phase freedom in a catalog search. Tsang and collaborators \cite{tsang} took a different route, using a more flexible description of morphology and comparisons with noise and glitches. These approaches place different demands on the data. A narrow family can gain power if its phases add coherently. It can also miss signals that a flexible representation retains.
+
+\subsection{Direct overlap with GW250114 searches}
+
+Wu, Zhang, Huang and Ren \cite{wu} studied this pair alongside GW231226 in a search for long-lived modes. They report null results and limits on network signal strength and an initial strain scale. The coherent accumulation time matters for that scale. For a slowly damped oscillation, many cycles can enter at nearly the initial amplitude. The norm of one tapered merger copy has a different relation to its peak.
+
+The prompt component discussed by Lu and collaborators \cite{lu} motivates a further distinction. Prasad, Sarkar and Sarkar \cite{prasad} investigated a delayed response to a direct wave in GW250114 with a specified near-horizon transfer description. Excitation of that wave, transmission back through the potential and the component retained by the analysis all enter the relation between their amplitude and ours. Comparing two dimensionless limits by size alone would omit these factors.
+
+There is also a direct software precedent for the exact event pair. Sentenac's November 2026 public \emph{GWTC Analysis} implementation \cite{sent} uses a fitted IMRPhenomXPHM signal, damped trains, event-dependent delay ranges and repeated binary fits on off-source data. It combines information through summed deviances. An unusually good match in both events can raise a sum even if neither event is individually exceptional. Our maximum instead responds to the larger single score. Fixing the binary response also changes what nuisance variation the backgrounds include.
+
+Thus the contribution here is the particular calculation and its checkable record. It includes a short-copy bank with explicit support, a paired empirical maximum, shuffled injections, an inversion of per-cell projection errors and diagnostics of the calibration. We make no priority claim for the event pair, the use of off-source noise, a null search or an amplitude limit.
+
+\subsection{Onset as part of the measurement}
+
+For GW150914, Isi and collaborators \cite{isi} investigated a peak-start fundamental and overtone and tested spectral consistency. Cotesta, Carullo, Berti and Cardoso \cite{cot} emphasized sensitivity to the cut and to noise near the signal. Finch and Moore \cite{finch} incorporated uncertainty in start and sky position into frequency-domain inference. These are distinct ways of treating time. Listing fits at fixed cuts reveals sensitivity, whereas marginalizing a likelihood averages over plausible cuts with specified weights. One operation cannot be recovered by averaging ranks from the other.
+
+The GW250114 analyses \cite{discovery,spec} give direct motivation for studying an early two-mode reference and a later fundamental. Several mechanisms can improve a short early fit. Higher multipoles in an effective one-body analysis \cite{chandra}, quadratic contributions \cite{wang} and an initially driven transient \cite{aa} offer concrete alternatives to a free overtone interpretation. The search for stable finite windows by Li \cite{li} and the RingCWB analysis of Kumar, Dutta Roy and Klimenko \cite{kumar} give other ways to assess the signal. We compare neither the likelihoods nor the evidences of these models.
+
+Sky uncertainty affects the mapping of a detector time to a common cut, as investigated by Dey and collaborators \cite{dey}. Assumptions on polarization can also change the allowed mode amplitudes \cite{khusid}. We expose some of this dependence by letting the real quadratures vary independently between detectors in the post-peak fits. This choice sacrifices angular information. A separate calculation shows what happens when we try to recover that information using a released sky distribution.
+
+\section{Data, clocks and noise samples}\label{sec:data}
+
+\subsection{Public inputs}
+
+We use public strain from the Gravitational Wave Open Science Center (GWOSC) \cite{o4,o1} at $f_s=4096\Hz$. Each of the four HDF5 objects spans $4096\ssec$ on its nominal clock. A file's nominal length can be a poor measure of usable time. For GW250114, for example, less than a third of that interval contributes coincident good seconds.
+
+Table~\ref{tab:epochs} specifies the time coordinate. For event $e$ and detector $d$, define $x_{ed}[n]$ as $10^{21}$ times the dimensionless strain at the integer GPS second in the table plus $(i_d+n)/f_s$. The factor improves numerical scaling and cancels in the strain coefficient. The index $i_d$ is the nearest integer to the specified fractional anchor in samples. We place each background at its own integer second with exactly the same detector offsets. Thus $n=0$ represents an aligned reference within a pair. It need not coincide with a geocentric peak.
+
+The GW250114 fractions approximate the detector times in the public parameter release. The GW150914 H1 anchor follows the ringdown example of Ref.~\cite{example} with an approximate $6.9\ms$ detector separation. The nearest-sample operation affects the actual delay. For example, the GW150914 anchors differ by 29 samples after rounding. We use that integer difference when applying a sky-dependent correction. Moving the peak to maximize the delayed score would introduce another search parameter.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:epochs}Clocks and selection. GPS entries are integer seconds. The spectrum interval includes the left endpoint and excludes the right. Indices in a detector pair are ordered H1, L1.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+File start &1420877824&1126256640\\
+Event second &1420878141&1126259462\\
+H1 fraction (s)&0.2190&0.4230\\
+L1 fraction (s)&0.2165&0.4161\\
+$i_H,i_L$&897, 887&1733, 1704\\
+Spectrum start &1420877827&1126256832\\
+Spectrum end &1420877955&1126256960\\
+Good H1 (s)&1285&4095\\
+Good L1 (s)&1275&3907\\
+Coincident (s)&1275&3907\\
+Eligible epochs&1111&3743\\
+Drawn epochs&1024&1024\\
+Nearest epoch (s)&14&17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also use data from the GW250114 release \cite{z25} and the GWTC-2.1 release \cite{z15}. In the former we select the reweighted NRSur7dq4 series, based on the surrogate family of Ref.~\cite{sur}. For the latter we use the mixed cosmological-prior series for GW150914. The analysis retains 19,990 and 3,337 full-signal rows. A separate archive from Ref.~\cite{z25} supplies the split area measurements. The two releases encode different waveform and prior choices. We condition on them throughout.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:pe}Medians used to construct the response. Masses are in detector-frame solar masses. The two aligned components specify the template, while spin magnitudes enter the progenitor areas. The last row is a duration in milliseconds.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+$m_1/\Ms$&36.42811&37.99003\\
+$m_2/\Ms$&34.99425&32.95578\\
+$\chi_{1z}$&$-0.02239$&$-0.04968$\\
+$\chi_{2z}$&$-0.03018$&$-0.00662$\\
+$M_f/\Ms$&68.06465&67.63111\\
+$\chi_f$&0.67613&0.68443\\
+$t_M=GM_f/c^3$&0.33525&0.33312\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The template uses marginal medians (Table~\ref{tab:pe}). That vector gives a reproducible waveform even when no individual posterior row has exactly those entries. It carries no guarantee of being the maximum-likelihood binary. For a nonlinear derived distribution, such as a ratio of areas, we transform complete rows instead. In particular, applying a nonlinear function to the medians and then attaching the original posterior spread would be inconsistent.
+
+\subsection{Transport and identity of the data}
+
+The acquisition manifest contains the two event descriptions, four detector file records, four strain objects and three parameter or area products. We checked the strain objects against their original sizes and SHA-256 digests through the public Open Science Data Federation (OSDF) archive \cite{osdf}. All four matched. The release products matched both the stored SHA-256 values and the provider's MD5 fields. The seven numerical inputs total 606,869,982 bytes. No change of waveform data accompanies a change of download route.
+
+This distinction is operationally important. Direct requests to GWOSC returned server errors during verification, and some archive responses terminated before the advertised length. The reader accepts a replacement only after verification of the full payload. It can reuse the six frozen discovery records, so a change in formatting of a live API response need not change a numerical replay. We retain the URL and digest associated with each of the original records. Repeated digest fields are an acquisition record. They cannot by themselves prove that two transfers occurred.
+
+The two sample rates allow a further check with different sensitivities to data-handling mistakes. An incorrect clock origin, detector interchange or downsampling convention could survive a replay of a single mistaken local input. Agreement between independently read sample rates tests such mistakes. Since both derive from the same observation, agreement cannot validate an absolute calibration. Appendix~\ref{app:rates} specifies the extent of this check.
+
+\subsection{Good seconds and exclusions}
+
+We evaluate quality on integer seconds before selecting any time offsets. In each detector we require finite samples throughout the second, the data bit and all three compact-binary quality categories. We require the flags excluding compact-binary, burst and detector-characterization hardware injections. No additional veto is imposed on the basis of the magnitude of the fitted output. We intersect the detector masks and exclude the event second and the 12 neighbors on either side.
+
+The first remaining continuous stretch of at least 134 seconds supplies the noise spectrum. We move three seconds into the stretch and take 128 seconds. We then exclude that block with two seconds of margin on either side. An eligible integer epoch must have one good second before it and two after it in the remaining mask. These extra requirements account for the fractional detector anchors and the sample support of all primary operations.
+
+Within each event we select $N=1024$ different eligible seconds without replacement. The NumPy default generator seeds are 59114 and 59115 in event order. The original draw order determines the family pairing. A trial uses coincident data from both instruments with the event's alignment. Independent time slides of the detectors could destroy a real intersite correlation. They would also constitute a different ensemble of background observations.
+
+The dense sampling of eligible epochs in GW250114 has two consequences. The empirical distribution describes much of the available local record. Conversely, randomizing the draw order does little to address a slow variation in that record. For a study of dependence we undo this permutation by sorting on integer GPS time and examining actual separations.
+
+\subsection{Spectral estimation}
+
+Write $S_d(f)$ for the one-sided power spectral density (PSD) in scaled strain units. We use four-second Hann segments, a two-second step and constant detrending. For a segment $x_b$ with mean $\bar x_b$ and window $w$, let
+\begin{align}
+ X_b(k)&=\sum_{n=0}^{L_s-1} w_n(x_b[n]-\bar x_b)
+            e^{-2\pi\ii kn/L_s},\\
+ I_b(k)&=\frac{\eta_k |X_b(k)|^2}{f_s\sum_n w_n^2}.
+\end{align}
+Here $L_s=4f_s$ in sample units. The factor $\eta_k$ is two in the interior and unity at the endpoints. The frequency grid has spacing $0.25\Hz$. We form the corrected median of 63 periodograms, with the spectral floor applied after correction,
+\begin{align}
+ b_{63}&=\sum_{j=32}^{63}\frac{1}{j},\\
+ S_d(f_k)&=\max\left(10^{-12},
+                \frac{\med_b I_b(k)}{b_{63}}\right).
+ \label{eq:median}
+\end{align}
+The archived spectra restore physical units by multiplying by $10^{-42}$.
+
+The factor $b_{63}$ is the expected median for a sample of 63 independent unit-mean exponentials. The successive minimum spacings have expectations equal to the inverse number of remaining variables. Summing through the middle order statistic gives the stated factor. This is the correction used in the estimator. Adjacent tapered periodograms overlap and a line need not behave as an exponential variate. We use the same estimator in every replay without assuming that its correction makes every Fourier bin an unbiased measurement of a stationary spectrum.
+
+Median averaging reduces the influence of a short disturbance in a few segments. A persistent narrow line is a different case. Even a well-resolved peak in $S_d$ need not be suppressed by a short filter designed from that PSD. This is one reason to examine the response of the actual finite filter.
+
+\section{A return defined in detector strain}\label{sec:amplitude}
+
+\subsection{Transfer and normalization}
+
+Let $h_d$ be the two-row template defined below and put $v_\phi=(\cos\phi,\sin\phi)^\tr$. In detector $d$ the injected return is
+\begin{align}
+ u_d[n] &= v_\phi^\tr h_d[n],\\
+ s_d[n]&=A\{u_d[n-D]+g\,u_d[n-2D]\}.
+ \label{eq:copy}
+\end{align}
+Here $A\geq0$ is dimensionless, $D$ is a delay in samples and $g$ is a real signed relative amplitude. Both detectors share the phase direction. The second copy has the same direction with an optional sign reversal, and vanishes at $g=0$. The norm of the total return generally changes with $g$ at fixed $A$.
+
+The strain in Eq.~\eqref{eq:copy} is referenced to a fitted and tapered merger. A different choice of reference changes the numerical coefficient. Even a noiseless detector would not establish a unique near-horizon response from $A$. To illustrate the missing information, write a possible returning field schematically as
+\begin{equation}
+ \widetilde s_d(f)=
+ \mathcal D_d(f)\,\mathcal T(f)\,\mathcal R(f)\,
+          \widetilde h_{\rm in}(f).
+ \label{eq:transfer}
+\end{equation}
+The incident field, local reflection operator, propagation through the exterior potential and detector projection appear separately. They may act on several angular components. An echo time can be included in the propagation phase. Multiple returns may entail additional reflections.
+
+For scalar factors, multiplying the incident field by any nonzero constant and dividing the reflection coefficient by the same constant leaves Eq.~\eqref{eq:transfer} unchanged. Even with a fixed incident field, redistribution of phase between the barrier and the reflector affects interpretation. To infer a microscopic reflectivity one must predict these factors and project the resulting waveform through the actual filters. A squared strain coefficient does not in general measure a reflected energy fraction.
+
+\subsection{Delay grid and a scale comparison}
+
+We scan all integer delays from the floor of $0.18 f_s$ through the ceiling of $0.42 f_s$, with times measured in seconds. The inclusive set is
+\begin{align}
+ {\cal D}&=\{737,\ldots,1721\},\\
+ {\cal G}&=\{-0.5,0,0.5\}.
+\end{align}
+This gives 985 delays and 2,955 cells. The extreme first arrivals are 179.93 and 420.17 ms after outward rounding. We neither fit a continuous delay between samples nor favor one part of the interval when taking the maximum.
+
+The proximity of the two systems in remnant parameters can be illustrated with a conventional logarithmic travel-time estimate of the kind motivating delayed-train models \cite{ada}. Put $s=\sqrt{1-\chi_f^2}$ and $M_\ell=GM_f/c^2$. The particular coordinate-cutoff prescription saved with the parameters is
+\begin{equation}
+ \Delta t_{\rm ex}=4t_M(1+1/s)
+         \log\!\left[\frac{M_\ell(1+s)}{\ell_P}\right],
+\end{equation}
+with $\ell_P=1.616255\times10^{-35}\,\mathrm{m}$. Its sample medians are 291.38 and 291.41 ms. These are illustrative values. Source-frame conventions, a different radial cutoff or a frequency-dependent group delay would change the physical interpretation. This calculation neither selects the winning delay nor enters the empirical rank.
+
+\subsection{Finite filter}
+
+Define $b(f)$ as the product of two squared sine tapers. With $C(x)=\min(1,\max(0,x))$ and frequencies in Hz, write
+\begin{align}
+ b(f)={}&\sin^2\!\left[\frac{\pi}{2}C\!\left(\frac{f-32}{18}\right)\right]
+ \nonumber\\[-2pt]
+ &{}\times\sin^2\!\left[\frac{\pi}{2}C\!\left(\frac{560-f}{120}\right)\right].
+\end{align}
+The gain is flat from 50 to 440 Hz before spectral weighting. The target for a filter on the second difference is
+\begin{align}
+ S_{\Delta,d}(f)&=S_d(f)\,[2\sin(\pi f/f_s)]^4,\\
+ W_d(f)&=b(f)\sqrt{\frac{2/f_s}{\max(S_{\Delta,d}(f),10^{-32})}}.
+ \label{eq:weight}
+\end{align}
+Take the inverse real discrete Fourier transform of $W_d$, keep its samples from $-164$ to $164$ and multiply by a Tukey window of shape 0.6. Convolve with $(-1,2,-1)$ to obtain the symmetric 331-tap impulse response $k_d$. We write $\FIR_d x=k_d*x$ with the center at zero.
+
+The difference operation suppresses low-frequency leakage and annihilates an affine function away from edges. In an ideal spectral construction its magnitude would compensate the corresponding factor in the denominator of Eq.~\eqref{eq:weight} away from the floor. Truncation intervenes before that compensation. As a result the realized filter can differ substantially from a binwise division by the square root of the spectrum. In particular, orthonormality of filtered templates in the Euclidean metric will not imply whiteness of projected noise.
+
+\subsection{Fit to the primary}
+
+Generate a face-on IMRPhenomD waveform \cite{phen} at the component medians in Table~\ref{tab:pe}, using a start frequency of $20\Hz$ and a reference distance of 400 Mpc. Denote the two real waveforms by the column $y[n]$. Place its origin at the largest Euclidean length of the pair. The arbitrary distance normalizes a basis. It is absorbed by the fit.
+
+Find two real coefficients per instrument by minimizing
+\begin{equation}
+ \sum_{n=-532}^{24}
+  \left|(\FIR_d x_d)[n]-c_d^\tr(\FIR_d y)[n]\right|^2
+ \label{eq:primary}
+\end{equation}
+over $c_d=(a_d,b_d)^\tr$. Each detector can adjust its own amplitude and phase. Thereafter the delayed signal uses the fitted responses together. Let $w_T$ be a Tukey window of shape 0.28 supported on the 307 samples $[-196,111)$. Set
+\begin{equation}
+ h_d[n]=w_T[n]
+ \begin{pmatrix}a_d&b_d\\-b_d&a_d\end{pmatrix}y[n].
+ \label{eq:taper}
+\end{equation}
+This fixes the reference amplitude in Eq.~\eqref{eq:copy}. An ordinary rotation of both input quadratures with compensating coefficients preserves the fit. Changing the waveform or allowing an independent rotation of a later copy can change the sensitivity.
+
+The two fitted response vectors are close to opposition (Table~\ref{tab:coeff}). The relative detector weights differ between events. In particular, H1 contributes appreciably more to the GW150914 primary fit than L1. This will matter for a control that changes the sign in only one instrument.
+
+\subsection{Network coordinates and support}
+
+Fully convolve each row of $h_d$ with $k_d$, obtaining the $2\times637$ matrix $w_d$. Define
+\begin{align}
+ K&=\sum_d w_dw_d^\tr,\qquad
+ Q_d=K^{-1/2}w_d,\\
+ \sigma_{\min}&=\sqrt{\lambda_{\min}(K)}.
+\end{align}
+This symmetric choice gives $\sum_d Q_dQ_d^\tr=I_2$. Both measured eigenvalues are positive. Their near equality makes the response quite insensitive to a common phase rotation. We nevertheless use the smaller singular value when bounding the amplitude.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:coeff}Primary response and network normalization. Fit norms refer to the filtered primary interval. Singular values refer to the shorter, tapered and fully convolved template.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+$a_H$ &0.05212&0.36459\\
+$b_H$ &$-0.61105$&0.57008\\
+$a_L$ &$-0.17762$&$-0.29485$\\
+$b_L$ &0.70450&$-0.34600$\\
+H1 fit norm &48.33884&24.46831\\
+L1 fit norm &54.03946&13.97793\\
+$\sigma_{\min}$ &70.97771&27.37788\\
+$\sigma_{\max}$ &71.13164&27.43968\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a shift $j$ define the two-vector $s(j)$ by contracting each row of $Q_d$ against the corresponding shifted segment of $\FIR_d x_d$ and summing over detectors. In this expression $s(j)$ denotes a projection, distinct from the injected strain $s_d[n]$. For a cell $c=(D,g)$ put
+\begin{align}
+ z_c &=\frac{s(D)+g\,s(2D)}{\sqrt{1+g^2}},\\
+ T&=\max_{c\in{\cal D}\times{\cal G}}\norm{z_c}_2 .
+ \label{eq:max}
+\end{align}
+The norm maximizes a scalar product over every unit direction in the two-dimensional orthonormal basis. We therefore include phase maximization in every noise trial. The value of $T$ has no universal conversion to a Gaussian significance.
+
+\begin{lemma}\label{lem:support}
+The response of Eq.~\eqref{eq:max} to a signal in its own cell is $A\sqrt{1+g^2}K^{1/2}v_\phi$. No sample used in fitting the primary through Eq.~\eqref{eq:primary} enters a delayed projection directly.
+\end{lemma}
+\begin{proof}
+The two filtered copies start $D$ samples apart, and $D\geq737>637$. Their filtered supports are disjoint. At the matching shift the projection of a unit copy is $\sum_d Q_d w_d^\tr v_\phi=K^{1/2}v_\phi$. The second term contributes the same vector multiplied by $g^2$ before normalization.
+
+The filter radius is 165. At shift $j$ the template uses raw offsets $[-196,110]$ relative to $j$. Full filtering extends its support by 165 on either side. Contraction against filtered data adds another 165. Thus the raw interval is $[j-526,j+440]$. Across the bank the earliest index is 211 and the latest is 3882. The primary fit ends at $24+165=189$. Both delayed endpoints lie strictly inside the one-second data vector.
+\end{proof}
+
+A distinction between template support and noise support is essential here. The effective raw projection kernel has 967 samples. At the shorter delays the raw kernels of the two copies can overlap. Their noise coordinates may therefore covary even though the deterministic filtered copies are disjoint. The empirical calibration uses the actual linear combinations, including this covariance. Time separation from the primary also leaves open statistical dependence through the fitted coefficients and the common PSD.
+
+\section{Blind calibration and observed ranks}\label{sec:blind}
+
+\subsection{Construction of the challenge}
+
+For each event the generator takes the Cartesian product of the background indices and the five amplitudes in Table~\ref{tab:recovery}. The default random generator is initialized with 970142 for GW250114 and 970143 for GW150914. A permutation of the product assigns one row to each trial and amplitude. In shuffled order the generator draws delays uniformly on $\mathcal D$, ratios uniformly on $\mathcal G$, and phases uniformly on $[0,2\pi)$. It adds Eq.~\eqref{eq:copy} to the paired raw data before filtering.
+
+The draw order affects reproducibility. A change to the loop order can leave the distribution unchanged while changing which phase and lag are paired with a particular noise transient. The key records the background index, amplitude, delay, relative amplitude and phase. A phase and delay are generated even for a null row, where their values have no observational meaning.
+
+The generator hashes the batch, key, plan and the two routines that define the score. The scorer checks the batch and code commitments, processes the shuffled detector vectors and saves the maximum, delay, ratio and L1-reversed maximum. It commits the score file before the decoder opens the key. Decoding checks the label and score commitments. Finally, open scoring on the original backgrounds must reproduce the zero-amplitude results after the permutation is inverted.
+
+The experiment contains 5,120 rows per event but only 1,024 different noise epochs. A comparison among amplitudes is paired through the noise. Even at fixed amplitude the epochs can be correlated. Treating every row across amplitudes as a new independent trial would exaggerate precision. Blinding also has a limited meaning here. A process with access to the generator could reconstruct the key. The separation limits inadvertent label use by the scoring algorithm and makes its behavior checkable.
+
+\subsection{Ordering the observations}
+
+Let $T_{e,i}$ be the maximum in noise trial $i$ and $T_{e,*}$ the observed one. Define
+\begin{align}
+ R_e &= 1+\sum_{i=1}^{N}{\bf1}\{T_{e,i}\geq T_{e,*}\},\\
+ \rankp_e&=\frac{R_e}{N+1}.
+ \label{eq:rank}
+\end{align}
+The comparison includes ties. Under exchangeability of all $N+1$ scores this yields a conservative upper-tail test, with equality at attainable levels in the absence of ties. The numerator is well defined even if the required symmetry fails. We retain the notation $\rankp$ for the empirical fraction in both cases.
+
+For each paired row, including the observation, take
+\begin{equation}
+ T_{{\rm pair},i}=\max(T_{\rm GW250114,i},T_{\rm GW150914,i}).
+\end{equation}
+Apply Eq.~\eqref{eq:rank} once more to this sequence. The trials over lag, signed ratio, phase and the two events enter the null distribution through this operation. There is no separate independent-trials factor for the number of grid cells. Conversely, this comparison gives no correction for other waveform families, earlier searches of public events or choices made in the follow-up analyses.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/echo.pdf}
+\caption{\label{fig:echo}Noise rank and injection recovery. (a) Ordered off-source scores plotted against the percentage at least as large. The filled circle and open square mark the two on-source scores. The arrow records the one GW250114 trial above the displayed range, included in all counts. (b) Fraction above the event-specific threshold. Lines connect sampled amplitudes as a visual guide. The zero-amplitude markers coincide. Large differences in recovery coexist with similar on-source ranks.}
+\end{figure*}
+
+\subsection{Which event controls the pair}
+
+For GW250114 we find the maximum at $(D,g)=(1327,-0.5)$ and the GW150914 maximum at $(1433,+0.5)$. Their empirical ranks are $433/1025$ and $431/1025$. Both maxima lie in the central part of their own background distributions (Fig.~\ref{fig:echo}). The central 90\% of the noise maxima span 4.20805 to 6.89102 for GW250114 and 7.23288 to 10.88110 for GW150914. Even these central intervals are widely separated relative to their widths.
+
+At the common threshold $T_{{\rm pair},*}=9.34248$ to the precision shown, one background pair exceeds in GW250114 alone, 429 in GW150914 alone and one in both. The union gives $1+429+1=431$ background exceedances. The extra count in Eq.~\eqref{eq:rank} gives Eq.~\eqref{eq:headline}. Using the rounded score to recompute a rank can change a comparison near equality. The counts here use unrounded values.
+
+In 1,018 of the 1,024 noise pairs GW150914 supplies the larger score. This is a property of the score scale after filtering. A weak echo in GW250114 could increase its individual maximum without appreciably changing the pair. One could design a different statistic based on within-event percentiles, which would have to be calibrated with its own treatment of the estimated distributions. We retain the specified raw maximum.
+
+The effect of arbitrary row alignment can be bounded without repeatedly running the filters. At the observed family threshold there are two exceedances in the first list and 430 in the second. Their intersection can contain between zero and two rows. By inclusion and exclusion the family numerator must therefore lie between 431 and 433 for \emph{any} permutation of one list. All three possibilities occur among cyclic shifts. This small numerical range concerns pairing alone. It says little about what would happen with different noise stretches.
+
+\subsection{Detection and localization}
+
+Let $T^{(0)}_{(k)}$ be the ascending order statistic of the decoded zero-amplitude scores. The event-specific threshold is
+\begin{align}
+ k_{\rm hit}&=\lceil 0.99(N+1)\rceil=1015,\\
+ t_{\rm hit}&=T^{(0)}_{(k_{\rm hit})}.
+\end{align}
+An injection counts as a hit if $T>t_{\rm hit}$. Localization additionally requires the winning lag to lie within eight samples of the injected delay, about $1.953\ms$. The sign of $g$ need not be recovered for this localization criterion.
+
+The nominal one-percent threshold leaves nine strictly larger zeros in each list. This follows from the construction with distinct scores. Those nine rows provide no independent validation of a false-alarm probability. The control is valuable for another reason. It tests that inserting a row with zero amplitude, shuffling and rescoring have left the original noise maximum intact.
+
+At $A=0.10$, the fractions of hits are $668/1024=65.23\%$ and $11/1024=1.07\%$ to the precision shown. Almost all GW250114 hits also localize. In GW150914 only three of the eleven hits do so. At $A=0.05$ none of the ten GW150914 hits localizes. Thus a threshold crossing somewhere in this broad delay interval can be a poor indication that the injected feature determined the maximum.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:recovery}Decoded injections. Each event and amplitude has 1,024 rows. The last column for each event counts hits localized in delay. The thresholds are 7.529651 and 11.752976.}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GW250114}&\multicolumn{2}{c}{GW150914}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$A$&Hits&Localized&Hits&Localized\\
+\midrule
+0&9&---&9&---\\
+0.05&55&44&10&0\\
+0.10&668&661&11&3\\
+0.20&1024&1023&111&101\\
+0.50&1024&1023&919&910\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The location of the sensitivity transition has a simple scale explanation. In the absence of noise, a copy with $g=0$ has score at its true cell between $A\sigma_{\min}$ and $A\sigma_{\max}$. At a tenth of full amplitude these scales are close to seven and three in the two events. Adding a half-amplitude second copy multiplies both scales by $\sqrt{1.25}$. For GW250114 this change can put the noiseless response across the threshold. In GW150914 even the larger scale lies well below its threshold. Noise can help or hinder recovery in either event.
+
+\subsection{Changing the detector sign}
+
+For a separate control we replace the sum in $s(j)$ by H1 minus L1 and repeat the full maximization. The observed reversed scores are 6.61288 and 9.27470 with ranks $116/1025$ and $335/1025$. A larger reversed score for GW250114 is possible because the two maximizations can choose different cells. The control does not validate an alternative echo phase or provide an additional opportunity to claim detection.
+
+To understand the test, write $K_d=w_dw_d^\tr$. In a noiseless trial the reversed projection at the matching cell contains the matrix
+\begin{equation}
+ K^{-1/2}(K_H-K_L)
+\end{equation}
+in place of $K^{1/2}$. The control suppresses a matched signal efficiently only if the two detector contributions are well balanced along the injected direction. A single dominant detector can carry much of the response through either sign choice.
+
+A direct perturbation test at delay 1200, ratio $-0.5$ and zero phase confirms the effect. The matched unit scores are 79.36821 and 30.66110. Flipping only L1 retains 10.0\% and 50.0\% of the respective maxima. Shifting L1 by four samples retains 89.5\% and 92.4\%, and shifting by eight retains 62.5\% and 75.6\%. These fractions use a fresh maximization with the original bank. They describe the chosen injection and cannot be used as uniform corrections for arbitrary phase or timing errors.
+
+\section{Conditional inversion of the noise radius}\label{sec:bound}
+
+\subsection{A cellwise construction}
+
+A detection threshold concerns the largest score in the entire bank. A bound on a signal can instead use the noise seen by the projection at its true index. The index is unknown, but we can compute a candidate bound for every allowed value. Denote the observed vector by $z_{c,*}$ and its off-source counterparts by $z_{c,i}$. Define
+\begin{align}
+ k&=\lceil0.90(N+1)\rceil=923,\\
+ r_c&=\operatorname{ord}_{k}
+       \{\norm{z_{c,i}}_2:1\leq i\leq N\},\\
+ U_c&=\frac{\norm{z_{c,*}}_2+r_c}
+                {\sigma_{\min}\sqrt{1+g^2}},\\
+ U_{90}&=\max_c U_c.
+ \label{eq:upper}
+\end{align}
+Here the order runs from smallest to largest. The stored delay scan gives the observed norm, radius and endpoint in every cell. The radius is computed from all noise projections at that cell, including trials whose winning cell is elsewhere.
+
+\begin{proposition}\label{prop:bound}
+Condition on the estimated response and common analysis inputs. Suppose the only added return has the form of Eq.~\eqref{eq:copy} in a fixed cell $c_0$ with arbitrary fixed phase. Suppose also that the norm of the additive noise projection at $c_0$ is exchangeable with its $N$ calibration counterparts under this conditioning. Then
+\begin{equation}
+ \Pr\{A\leq U_{90}\mid\text{inputs}\}
+                 \ \geq\ \frac{923}{1025}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\epsilon$ for the projected noise at $c_0$. Under exchangeability, random tie breaking gives its norm a uniform rank among all $N+1$ entries. If that rank is at most $k$, the norm is at most the $k$th smallest of the other $N$ norms. Using a weak inequality in the latter comparison includes any additional ties. Hence $\Pr(\norm{\epsilon}_2\leq r_{c_0})\geq k/(N+1)$ under the stated conditioning.
+
+By Lemma~\ref{lem:support} and the singular value bound, on this event
+\begin{align}
+ A\sqrt{1+g_0^2}\,\sigma_{\min}
+ &\leq \norm{z_{c_0,*}-\epsilon}_2 \nonumber\\
+ &\leq \norm{z_{c_0,*}}_2+r_{c_0}.
+\end{align}
+Thus $A\leq U_{c_0}\leq U_{90}$. The same argument applies separately to every possible true cell and phase.
+\end{proof}
+
+There is no assertion that all 2,955 noise balls contain their respective errors at once. The proof uses one true signal and its own projection. Taking the maximum over possible indices makes an upper envelope for that unknown signal. If several unrelated returns are present, one can project onto the cell of another and interfere destructively. Such interference violates the stated additive single-family model. Nor is the pair of endpoints a joint 90\% confidence region.
+
+\subsection{Why the endpoint can move away from the winner}
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:endpoint}Cells that maximize the detection statistic and the amplitude envelope. Norm and radius are evaluated at the envelope cell.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+Winning delay &1327&1433\\
+Envelope delay &1328&1433\\
+Envelope $g$ &$-0.5$&$+0.5$\\
+Observed norm &5.604733&9.342481\\
+Noise radius &4.554936&8.130958\\
+\midrule
+$U_{90}$ &0.12803&0.57085\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A cell with a slightly smaller observed norm can have a larger error radius or a smaller response floor. In GW250114 the limiting cell is one sample later than the score maximum. For GW150914 the two coincide (Table~\ref{tab:endpoint}). The distinction prevents a common shortcut in which a single maximizing template is selected first and only its amplitude error is reported. The hypothesis needed by Proposition~\ref{prop:bound} concerns the true cell. An estimated winner need not be that cell.
+
+The relative size of the two limits has two sources. Both limiting cells have $|g|=0.5$, so their relative-amplitude factors cancel. The larger sum of observed norm and noise radius in GW150914 multiplies the effect of its smaller response. Using the full precision of the scans gives
+\begin{equation}
+ \frac{U_{90}(\mathrm{GW150914})}
+      {U_{90}(\mathrm{GW250114})}=4.45883
+\end{equation}
+to the digits shown. In this specific convention the GW250114 limit is about $4.5$ times tighter. The comparison involves neither an intrinsic source luminosity ratio nor an ordering of bounds for different echo models.
+
+\subsection{Power and coverage answer separate questions}
+
+An efficiency curve asks for the probability of a threshold crossing at a specified amplitude, averaged here over sampled phases, lags, ratios and measured backgrounds. The endpoint asks which amplitudes could be hidden by an error of the calibrated size at a possible true cell. The former depends on the maximum under noise. The latter uses a sum of two norms and a lower bound on the response. The constructions need not agree at any chosen efficiency.
+
+For example, the GW150914 injection at $A=0.50$ crosses the threshold in 919 trials. The observed endpoint exceeds that amplitude. Noise can oppose a signal in its own two-dimensional projection, and the direction of the unknown phase is unrestricted. A conservative envelope permits this cancellation even when it is uncommon in a random-phase experiment. One cannot read $U_{90}$ as the amplitude for 90\% recovery.
+
+The conditioning deserves particular care. The response is fitted from the event, and its mass and spin inputs come from full-signal inference. Even if the primary fit and echo projections use disjoint time samples, their errors can be statistically related. The proof requires exchangeability after conditioning on those choices. There is no assertion of an independent primary fit, exact waveform calibration, or frequentist coverage averaged over an unknown distribution of mismatch.
+
+\subsection{A boundary of the argument}
+
+Suppose the actual unit return projected at a nominated cell differs from the modeled vector by a vector of known norm at most $\delta$. Write $b_c=\sigma_{\min}\sqrt{1+g^2}$. The reverse triangle inequality then supplies the response floor $b_c-\delta$. A positive lower bound would allow the preceding calculation to be repeated with that smaller denominator, provided the same noise condition held. When $\delta$ is unconstrained, the argument supplies no finite mismatch correction.
+
+A delay between grid samples, dispersion, an evolving polarization state or an independent phase of the second copy all pose such problems. A change to the primary normalization also changes the meaning of $A$ itself. We have no calibrated $\delta$ for these alternatives. The timing and sign experiments measure particular losses and do not close this gap. This is why the reported endpoints are restricted to the specified waveform, grid and detector response.
+
+\section{Noise diagnostics after unblinding}\label{sec:noise}
+
+\subsection{The realized spectral response}
+
+To examine what survives the filter, form the kernel $a_{d,q}$ by convolving the normalized filtered quadrature $Q_{d,q}$ with the time-reversed $k_d$. This moves the filtering operation from the data to the template by the adjoint identity. With the full support established above, no boundary term enters. Let $\widehat a_{d,q}$ denote its discrete Fourier transform on the PSD grid.
+
+In a linear stationary model with independent detector noise the predicted contribution of a set of bins $B$ to the sum of the two coordinate variances is proportional to
+\begin{align}
+ J(B)&=\Delta f\sum_{k\in B}\sum_{d,q}
+       S_d(f_k)|\widehat a_{d,q}(f_k)|^2,\\
+ \rho(B)&=J(B)/J(\text{all}).
+\end{align}
+This diagnostic concerns a single shifted copy. It omits possible intersite cross spectra. A two-copy response additionally weights frequencies according to relative phase at the second lag. Maximization over the bank is nonlinear, so $\rho$ cannot be read as a fraction of the observed maximum caused by the line.
+
+For $B$ consisting of 59.75, 60 and 60.25 Hz the ratios are 64.65\% and 86.97\%. A high-resolution PSD can assign a very small desired gain to a narrow set of bins. Windowing its inverse transform in time spreads the frequency response. The suppression near a sharp feature can then be much weaker than the target. Large residual variance near the line is compatible with the intended broad passband.
+
+A nearly monochromatic component also offers a mechanism for dependence. Over a shift of one second a tone at precisely 60 Hz completes an integer number of cycles. Its contribution to a fixed linear projection can recur with almost the same phase. Slow changes in amplitude or frequency can make nearby maxima similar over multiple epochs. We test this explanation by changing the treatment of the tones while leaving the originally reported statistic intact.
+
+\subsection{Consecutive trials and tone fits}
+
+Order the noise epochs by their integer GPS times $t_i$. Form two lists of maxima, $T_i$ and $T_{i+1}$, retaining a pair only when $t_{i+1}-t_i=1\ssec$. Rank the two lists separately and compute their Pearson correlation in rank space. There are 944 such pairs for GW250114 and 278 for GW150914. A single epoch can enter both lists. The coefficients in Table~\ref{tab:tones} are descriptive, with no independent-pairs significance attached.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:tones}Sensitivity to fitting sinusoids. Each block gives the adjacent Spearman coefficient and the event rank numerator out of 1,025. Only the original row enters the reported search.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GW250114}&\multicolumn{2}{c}{GW150914}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Tones (Hz)&Corr.&Rank&Corr.&Rank\\
+\midrule
+Original&0.647&433&0.734&431\\
+60&0.061&737&0.244&626\\
+60 and 180&0.055&740&0.061&596\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each detector and epoch, including the observation, construct a matrix $B$ of sine and cosine columns over samples 211 through 3882. Fit with a diagonal Hann weight $H$ and replace the segment $x$ by
+\begin{equation}
+ x-B(B^\tr H B)^{-1}B^\tr H x .
+\end{equation}
+The weighted fit reduces the contribution of the ends of the interval. After removing the 60 Hz pair the correlation drops more in GW250114. Adding the 180 Hz pair leaves coefficients close to zero in both records. The result supports a substantial contribution from narrow lines. Small correlation at one separation is insufficient to establish exchangeability.
+
+An exploratory unweighted fit on second differences gave an instructive failure. Estimating the 60 Hz coefficients on the differenced segment and subtracting the corresponding tones from the original samples raised the background medians to 36.53 and 22.55. The event rank numerators became 489 and 21. Edge leakage in such a fit can produce large spurious amplitudes when the differencing response is small. We retain this adverse result alongside the Hann-weighted check. Neither procedure was specified in the original calibration.
+
+Any projection that removes a tone also removes the component of a true return along that tone. The response matrix and injection efficiencies would have to be recomputed for the new operation. In particular we do not use a smaller noise median from these fits with the original $\sigma_{\min}$ to claim an improved bound.
+
+\subsection{A large transient}
+
+One GW250114 trial dominates the far tail. Trial 965 at GPS second 1420878785 has maximum 509.779. The next largest is 11.373. The separate H1 and L1 projection lengths at the winning cell are about 511.29 and 2.57. The network length need not equal their sum because the vectors have direction. This check locates the dominant detector without attributing a physical cause to the disturbance.
+
+The same trial accounts for the lone localization failure in GW250114 at each of the two largest injected amplitudes. At $A=0.20$ the injected and recovered lags are 1321 and 1181. At $A=0.50$ they are 1094 and 1180. The similar recovered delays despite the different injections indicate that the disturbance dominates both fits. A hit criterion alone counts both trials as successful.
+
+Removing just the largest background in each list as a sensitivity check gives endpoints 0.127883 and 0.570566. An order statistic well below the maximum is relatively insensitive to a single very large observation. This stability neither justifies deleting the trial nor makes upper-tail extrapolation reliable. All primary results include it.
+
+\subsection{Calibration across time}
+
+We used two time splits. In the first, the earlier 512 epochs supply the 462nd ascending radius at each cell. The later 512 test it at one random cell per epoch, with 467 and 458 projections inside. Across cells the median fraction inside is 0.91406 and 0.89648. These aggregate results look close to the intended scale, but averaging across time can hide periods of lower coverage.
+
+In the second split, each chronological quarter of 256 epochs is withheld in turn. On the other 768 epochs we use the 693rd order statistic. We measure the frequency of inclusion of the withheld projections, averaging over all cells. We also evaluate the observed envelope using the reduced calibration. Table~\ref{tab:quarters} gives both quantities and, for comparison, the rank of the observation computed using only the withheld quarter.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:quarters}Chronological quarters. $R$ has denominator 257. The third column gives the mean percentage of held-out noise projections inside their cell radii. $U$ is calibrated on the complementary epochs.}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Quarter&$R$&Inside (\%)&$U$\\
+\midrule
+\multicolumn{4}{c}{GW250114}\\
+1&154&80.93&0.12498\\
+2&48&95.80&0.12963\\
+3&114&90.76&0.12844\\
+4&120&91.12&0.12750\\
+\midrule
+\multicolumn{4}{c}{GW150914}\\
+1&74&94.32&0.57240\\
+2&143&85.80&0.56911\\
+3&130&87.31&0.56593\\
+4&87&91.92&0.57420\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the limiting GW250114 cell, just 76.95\% of the earliest quarter lies within the corresponding radius. The cells reuse data and many differ by a single sample. Their number must not be used to assign a tiny sampling error to the mean inclusion fraction. The variation between quarters challenges the time symmetry needed to interpret the rank.
+
+A fresh-seed challenge inserted copies at amplitudes 0.10, 0.50 and 1 into the withheld data. In every quarter and amplitude the full envelope covered at least 252 of the 256 injected amplitudes. This can coexist with poor coverage of an individual noise radius. The triangle inequality is one-sided, a large noise vector can reinforce a signal, and the envelope can be set by another cell. The check is reassuring about the arithmetic of the bound under matched injections. It cannot certify the noise distribution at an observed merger.
+
+Finally, greedy chronological selection with at least four seconds between retained epochs gives ranks $118/274$ and $230/563$, and endpoints 0.12918 and 0.56978. The modest endpoint changes are useful evidence of numerical stability in these records. A fixed thinning interval alone has no demonstrated relation to the longest noise correlation time. We therefore keep the original conditional interpretation.
+
+\section{Post-peak signal model}\label{sec:ring}
+
+\subsection{Which samples enter a fit}
+
+The delayed search can afford a symmetric filter because the earliest return is well separated from the primary fit. The ringdown problem has no such separation. A symmetric filter at the onset would use data from the very part of the merger the cut is intended to exclude. We therefore construct a finite-interval estimator from the covariance of differences taken entirely within the interval.
+
+Let $h$ denote a start in units of $t_M$ at the median remnant mass. In detector $d$ take the vector
+\begin{align}
+ j_h&=\operatorname{round}(h\,t_M f_s),\\
+ X_{d,h}&=(x_d[j_h],\ldots,x_d[j_h+255])^\tr.
+\end{align}
+The 256 samples span a nominal $62.5\ms$. The starts $4,6,8,10.5,12,16,20$ include the two reference regimes motivated by Ref.~\cite{discovery}. They round to the same sequence of integer offsets for both systems. The cut is fixed in detector time as the fitted mass varies. Moving the data window during a grid search would change the residual being minimized.
+
+Each window starts at a specified offset from the same rounded detector anchors used for the echo analysis. No detector delay is inferred from the post-peak data in this step. An error in the anchor changes how much early structure enters the fit. Free sinusoidal coefficients absorb a change of time origin for an exact damped sinusoid, but they cannot recover samples that a later cut has removed.
+
+\subsection{Difference covariance}
+
+For the remainder of this section let $B$ be the $254\times256$ second-difference matrix with nonzero entries $(1,-2,1)$ starting at column $i$ in row $i$, indexing from zero. The null space consists of a constant and a linear trend. The fit deliberately discards these two directions in each detector.
+
+Apply a lower floor to the scaled spectrum before differentiation,
+\begin{align}
+ s_{0,d}&=0.1\,\med_{200\leq f\leq350}S_d(f),\\
+ S^{\rm reg}_d(f)&=\max(S_d(f),s_{0,d}),
+\end{align}
+where the frequency bounds are in Hz. This regularizes the strong roll-off approaching the Nyquist frequency. The differenced spectrum is
+\begin{equation}
+ D_d(f)=S^{\rm reg}_d(f)[2\sin(\pi f/f_s)]^4 .
+\end{equation}
+The first 254 samples of its inverse real transform determine a Toeplitz covariance,
+\begin{align}
+ c_d[n]&=\frac{f_s}{2}\operatorname{irfft}(D_d)[n],\\
+ (C_d)_{ij}&=c_d[|i-j|].
+\end{align}
+The factor $f_s/2$ converts the one-sided density to the inverse-transform convention. The covariance is restricted to differences on the observed interval. We never identify the two ends of the data vector.
+
+Using a lower triangular Cholesky factor, put
+\begin{equation}
+ C_d=L_dL_d^\tr,\qquad W^{\rm cut}_d=L_d^{-1}B .
+ \label{eq:cut}
+\end{equation}
+We solve triangular systems and retain only the lower triangle of the factor. The same operator acts on the detector data and on every model column. Its output row $i$ depends only on differences through row $i$, hence only on samples through $i+2$. We timestamp it at $i+2$. Direct checks found zero weight above this allowed offset in all four operators.
+
+The word causal here refers to this support on the released samples. The preparation and downsampling of public strain, the spectral estimate, anchor selection and the external remnant information are outside the statement. In particular a finite-interval calculation cannot undo an upstream zero-phase filter.
+
+\subsection{Numerical conditioning}
+
+The difference covariance has small eigenvalues even after spectral regularization. The largest observed condition number is approximately $4.99\times10^{10}$. An accurate factor reconstruction is necessary but does not by itself ensure a small error after whitening. For that reason we evaluate both
+\begin{align}
+ e_C&=\frac{\norm{L_d L_d^\tr-C_d}_F}{\norm{C_d}_F},\\
+ e_I&=\max_{ij}|(L_d^{-1} C_d L_d^{-\tr}-I)_{ij}|.
+\end{align}
+The original double-precision results have $e_C<4.55\times10^{-16}$ and $e_I<3.14\times10^{-9}$. Recomputing the covariance with a real cosine transform in a separate implementation gives $e_I<9.61\times10^{-9}$. Different accumulation orders are visible in the last digits of powers and gains.
+
+These diagnostics apply to the covariance used in the fit. Even an exact identity after whitening an assumed covariance would leave the question of whether nearby noise follows that covariance. We retain off-source comparisons for the projected powers. The line fractions in Sec.~\ref{sec:noise} apply to the echo filter. They cannot be transferred numerically to Eq.~\eqref{eq:cut}.
+
+\subsection{The tied Kerr basis}
+
+We use the prograde Kerr modes with $(\ell,m)=(2,2)$ and overtone index $n=0,1$, abbreviated 220 and 221. For each frequency $f_n$ and amplitude decay time $\tau_n$ the two real columns are
+\begin{equation}
+ e^{-t/\tau_n}\cos(2\pi f_nt),\qquad
+ e^{-t/\tau_n}\sin(2\pi f_nt),
+\end{equation}
+with $t$ measured from the first raw sample in the window. LALSimulation supplies the complex frequencies. At fixed dimensionless spin the oscillation frequencies scale inversely with detector mass and the decay times scale directly with it. Table~\ref{tab:frequencies} evaluates them at the reference parameters.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:frequencies}Reference Kerr shapes. These are functions of the median remnant parameters. Taking medians of frequencies computed row by row gives slightly different values.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+$f_{220}$ (Hz)&247.98&251.23\\
+$\tau_{220}$ (ms)&4.106&4.094\\
+$f_{221}$ (Hz)&242.22&245.55\\
+$\tau_{221}$ (ms)&1.358&1.354\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $Y_d=W^{\rm cut}_d X_{d,h}$ and form the whitened design matrix. Apply a reduced QR decomposition with the fundamental columns first. Denote by $Q_{d,0}$ the first two orthonormal columns and by $Q_{d,1}$ the next two. The latter span what remains of the second mode after removing its projection onto the fundamental. For a common remnant $\theta=(M,\chi)$ write
+\begin{align}
+ P_0(\theta)&=\sum_d\norm{Q_{d,0}^\tr Y_d}_2^2,\\
+ P_{01}(\theta)&=P_0(\theta)+
+                \sum_d\norm{Q_{d,1}^\tr Y_d}_2^2,\\
+ \Delta(\theta)&=P_{01}(\theta)-P_0(\theta).
+ \label{eq:delta}
+\end{align}
+Each mode adds two real coefficients per instrument. Independent detector coefficients allow arbitrary amplitude and phase in each channel. These are projection powers in a noise metric, with no conversion to radiated energy.
+
+For a fixed fundamental of the specified form, the whitened signal lies in the column space of $Q_{d,0}$. Its contribution to $Q_{d,1}^\tr Y_d$ vanishes by orthogonality. Thus an off-source noise projection is an appropriate comparator for fixed $\Delta$ under that particular null, subject to the noise assumptions. It would be inappropriate to infer a unique cause of the residual from orthogonality. A small frequency error in the fundamental can also put power into $Q_{d,1}$.
+
+\section{Dependence on the start of ringdown}\label{sec:onset}
+
+\subsection{Fixed reference}
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:cut}Fixed extra power and rank numerator $R$ at every cut. The second column gives the offset in samples. All local denominators are 1,025.}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{GW250114}&\multicolumn{2}{c}{GW150914}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$h$&$j_h$&$\Delta$&$R$&$\Delta$&$R$\\
+\midrule
+4&5&60.93&1&15.33&4\\
+6&8&69.18&1&9.03&58\\
+8&11&57.23&2&1.00&926\\
+10.5&14&8.46&65&3.47&486\\
+12&16&2.96&588&5.32&257\\
+16&22&1.83&778&2.02&741\\
+20&27&1.51&824&3.54&470\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $h=10.5$ both cuts start 14 samples, or $3.418\ms$, after the anchor. The fixed fundamental powers are 491.88 and 51.29. In each event all 1,024 noise powers lie below the observed one. A Kerr-like fundamental is visible in both records. A comparison with noise alone cannot distinguish that interpretation from other signals with similar projection on a short damped basis.
+
+The largest reference fundamental power across cuts and events is 966.52, with family rank $1/1025$. The extra power behaves differently (Table~\ref{tab:cut}). For GW250114 it peaks at $h=6$ and falls from 69.18 to 8.46 by $h=10.5$. For GW150914 the earliest cut gives 15.33, followed by much less stable gains. The windows overlap extensively. Their seven ranks describe the dependence of a single record on the cut.
+
+We take the maximum fixed gain over starts and events inside each background pair, just as for the observation. Two background maxima reach the observed value, giving $3/1025$. Both are associated with GW250114 and occur at adjacent GPS seconds 1420879091 and 1420879092. We count two sampled epochs. Their adjacency argues against treating the tail as two independent realizations of the same kind of extreme fluctuation.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/onset.pdf}
+\caption{\label{fig:onset}Sensitivity to the analysis start. (a) Gain in projection power with both frequencies tied to a fixed remnant. The connecting segments guide the eye. (b) Gain after separately optimizing each model over the remnant grid. Vertical bands span the fifth to 95th percentiles from fitted fundamental injections, with horizontal marks at their medians. Symbols denote the observations. Numbers give the local rank numerators out of 1,025. Panel scales differ.}
+\end{figure*}
+
+\subsection{Profiling the remnant parameters}
+
+The fundamental need not have exactly the mass and spin of the full-signal medians. To test sensitivity to this constraint we evaluate both models on a Cartesian grid. Detector masses run from 40 to $100\,\Ms$ in steps of $0.5\,\Ms$. Spin runs from zero to 0.95 in steps of 0.01. The 121 masses and 96 spins give 11,616 possible remnants. The profile gain is
+\begin{equation}
+ G=\max_\theta P_{01}(\theta)-\max_\theta P_0(\theta).
+ \label{eq:profile}
+\end{equation}
+In general this differs from maximizing $\Delta(\theta)$. A badly fitting fundamental can make a large fixed gain at a grid point of little relevance to either optimum.
+
+A useful identity separates the two adjustments. For the reference $\theta_r$ put $L_b=\max_\theta P_b(\theta)-P_b(\theta_r)$ for each model $b$. Then
+\begin{equation}
+ G=\Delta(\theta_r)+L_{01}-L_0 .
+\end{equation}
+The reference need not lie on the finite grid. At $h=6$ for GW250114, the single-mode fit gains 43.97 from allowing the remnant to move. The two-mode fit gains only 0.62. This accounts for much of the reduction from the fixed improvement to the profiled value. The single-mode optimum moves to $78.5\,\Ms$ and spin 0.76, while the two-mode optimum is at $69\,\Ms$ and 0.71.
+
+This behavior has a local explanation. If $H_0(\theta)$ is the whitened fundamental design and $\beta$ its coefficient vector, a small parameter displacement adds a linear combination of $(\partial_\theta H_0)\beta$ to the signal. These tangent vectors need not be orthogonal to the projected overtone columns. A fit that moves in mass and spin can absorb residual structure otherwise attributed to a second mode. Conversely, adding a rapidly decaying term can move the best fundamental back toward the full-signal reference.
+
+\subsection{Injection of a fitted fundamental}
+
+The cancellation behind Eq.~\eqref{eq:delta} does not give the null distribution of Eq.~\eqref{eq:profile}. The two fitted subspaces now depend on the noise. At $h=6$ and 10.5 we take the best grid fundamental and its fitted detector coefficients, inject the prediction into every off-source window, and optimize both grids again. Linear whitening makes addition of the whitened prediction equivalent to adding the corresponding windowed signal before Eq.~\eqref{eq:cut}.
+
+The early GW250114 improvement remains unusual against this fitted null (Fig.~\ref{fig:onset}). By the later reference its gain lies inside the central range of injected gains. The GW150914 comparison lies well within that range at both starts. The local ranks in Table~\ref{tab:refit} depend on estimated nuisance parameters. They supply a diagnostic of a plug-in null, with no exact simple-null guarantee or additional combined significance.
+
+\subsection{Resolution and limits of mode identification}
+
+At the late reference the best fundamental for each event has detector mass $72\,\Ms$, with spins 0.72 and 0.73. The corresponding frequencies are 243.15 and 245.32 Hz. In the fitted fundamental injections the middle 90\% of mass estimates span $[65.5,79.5]\,\Ms$ in the louder event. In GW150914 the corresponding interval is $[52.075,95.925]\,\Ms$. Interpolated sample percentiles can fall between grid nodes. These spreads describe a repeated estimator conditional on a fitted input. They are distinct from posterior credible intervals.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:refit}Profiled gain and fitted-null comparison. The interval gives the fifth and 95th percentiles of the injected trial gains. Edge counts concern fundamental-only refits on the grid boundary.}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$&$G$&Null interval&$R$&Edge\\
+\midrule
+\multicolumn{5}{c}{GW250114}\\
+6&25.83&$[0.82,10.63]$&2&0\\
+10.5&7.71&$[0.99,10.80]$&167&1\\
+\midrule
+\multicolumn{5}{c}{GW150914}\\
+6&4.22&$[1.16,10.68]$&540&37\\
+10.5&3.71&$[1.45,11.84]$&637&83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both the scatter and the boundary counts matter for the weaker signal. At $h=10.5$ the GW150914 two-mode optimum is at $94.5\,\Ms$ and spin 0.95, the upper edge. Its long fitted decay time cannot be treated as a sharply determined property of the source. We keep boundary solutions in the tables. Discarding them would create an apparent concentration of well-behaved fits.
+
+Only six samples separate the two reference starts. Over that time a mode with the reference 221 damping time loses a large fraction of its amplitude. A rapidly declining gain is thus compatible with an early overtone. It is also compatible with prompt merger structure disappearing from the retained data, a change in the best fundamental, an unmodeled harmonic or an unfavorable local noise projection. The tied frequencies give no independent spectroscopy test. Such a test would require additional spectral freedom, control of the onset uncertainty and a comparison with physically distinct early signals \cite{spec,chandra,wang,aa}.
+
+\section{Kerr areas and the increase law}\label{sec:area}
+
+\subsection{Observable and assumptions}
+
+For stationary Kerr endpoints, in geometric units the outer radius and dimensional spin parameter are $r_+=M(1+\sqrt{1-\chi^2})$ and $a=M\chi$. The area is
+\begin{align}
+ \bA(M,\chi)&=4\pi(r_+^2+a^2)\nonumber\\
+ &=8\pi M^2(1+\sqrt{1-\chi^2}).
+ \label{eq:kerr}
+\end{align}
+The classical increase law under the hypotheses of Hawking's theorem \cite{ha} motivates the comparison
+\begin{equation}
+ \mathcal R_A=\frac{\bA(M_f,\chi_f)}
+ {\bA(m_1,\chi_1)+\bA(m_2,\chi_2)} .
+\end{equation}
+We use the magnitudes of the dimensionless spins. Replacing a magnitude by the projection along the orbital angular momentum would in general overestimate the area. A common redshift rescales all masses in a row by the same factor. Its square cancels in the ratio.
+
+This construction identifies the distant progenitors and the settled remnant with Kerr black holes and uses inferred parameters to compute areas. No detector samples a horizon cross section. The distinction between a consistency calculation and a test using independently estimated initial and final parameters therefore depends on how those parameters were inferred.
+
+\subsection{Full-signal rows}
+
+For each event we compute the ratio within every joint row of the parameter release. Sorting the ratios gives the quantiles in Table~\ref{tab:areas}. In neither sample is there a row with $\mathcal R_A\leq1$. This result is consistent with the classical direction of area change under the adopted IMR model. The remnant in such a model is linked to the progenitors through general relativity. The absence of violations is partly a property of that link.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:areas}Area ratios. Full-signal rows use the joint IMR samples. The other rows are independent products of GW250114 marginals. The quantiles describe the respective empirical distributions.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Construction&5\%&Median&95\%\\
+\midrule
+GW250114 IMR&1.56520&1.58081&1.61760\\
+GW150914 IMR&1.56201&1.67063&1.96122\\
+\midrule
+220 at 10.5&1.39457&1.70558&2.13424\\
+220+221 at 6&1.29251&1.57702&1.98228\\
+Reweighted pyRing&1.44297&1.74803&2.18263\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference in widths between the two full-signal rows reflects the different information and modeling in the releases. Drawing the initial and final areas independently from the same IMR analysis would break the within-row dependence. It would also leave the physical model linking the two estimates in place. We preserve the joint rows and make no probability claim about violations in an unconstrained gravity model.
+
+\subsection{Changing the source of the numerator}
+
+One can replace the numerator by the area of a grid optimum from Sec.~\ref{sec:onset}. Dividing by the median IMR initial area gives 1.72606 and 1.84844 for the late fundamental, and 1.59479 and 1.61440 for the early two-mode reference. The denominator is fixed in each of these comparisons. The spread between the estimates shows how the inferred remnant enters the ratio.
+
+For small changes in the remnant parameters, with $s=\sqrt{1-\chi_f^2}>0$, direct differentiation gives
+\begin{equation}
+ \dd\log\bA_f=2\,\frac{\dd M_f}{M_f}
+       -\frac{\chi_f}{s(1+s)}\,\dd\chi_f .
+\end{equation}
+A larger mass raises the area and a larger spin lowers it at fixed mass. Frequency and decay time can induce correlated changes of these fitted quantities. Attaching separate error bars for mass and spin and combining them in quadrature would generally lose this information. The fitted injections retain their correlation, but hold the initial area fixed. These mixed estimates therefore serve as a sensitivity check only.
+
+\subsection{Products of separated marginals}
+
+For GW250114 we can also use the publicly released inspiral area series ending at $-40$ total-mass times \cite{discovery,z25}. This cut uses the binary mass convention in the release. The positive ringdown cuts use remnant mass time. The inspiral series contains 8,175 initial areas $a_i$. For each of three separately released final series $b_j$ we form the product of empirical marginals. Its cumulative distribution is
+\begin{equation}
+ \widehat F(r)=\frac{1}{n_i n_f}
+   \sum_{i=1}^{n_i}\sum_{j=1}^{n_f}
+         {\bf1}\{b_j\leq r a_i\}.
+ \label{eq:areaCDF}
+\end{equation}
+This assumes independent pairing of the two marginals. Common calibration, sky or other nuisance information could correlate estimates even when the time intervals are disjoint.
+
+All initial areas are positive, so for a given $r$ the inner count can be evaluated by an upper-bound search in sorted final areas. We sum these integer counts, then invert the empirical distribution by bisection. The quantile convention is the smallest $r$ for which $\widehat F(r)$ reaches the requested probability. A second calculation enumerating every ratio and selecting order statistics agrees. For the two series with accompanying mass and spin, the stored final areas also agree pointwise with Eq.~\eqref{eq:kerr}.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:pairs}GW250114 product counts in Eq.~\eqref{eq:areaCDF}. The last column counts equality or decrease. The same 8,175 inspiral samples enter all three rows.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Final series&$n_f$&Pairs&$\bA_f\leq\bA_i$\\
+\midrule
+220&4000&32,700,000&3740\\
+220+221&8000&65,400,000&34,543\\
+pyRing&2000&16,350,000&712\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three rows of Table~\ref{tab:pairs} account for 114,450,000 pair evaluations. These are repeated combinations of far fewer marginal samples. To see the consequence, hold a particular $a_i$ fixed. All ratios in its row shift together if that single area changes. The same dependence occurs down each column through $b_j$. A binomial analysis with the pair count as sample size would substantially misrepresent the uncertainty.
+
+Small ratios occur more often in the early two-mode series than in the late single-mode series. Even so, the fifth percentiles in Table~\ref{tab:areas} exceed unity throughout. The three final series use information from the same event. They cannot be combined as three experiments. For GW150914 we use the full-signal initial distribution only. The separated analysis by Isi and collaborators \cite{isiarea} has different data cuts and inference, and its reported probabilities cannot be assigned to these samples.
+
+\section{Detector phase and circular polarization}\label{sec:pol}
+
+\subsection{From two complex coefficients to a signed ratio}
+
+For a real fit $a u+b v$, use $z=a-\ii b$ so that $\re[z(u+\ii v)]=a u+b v$. For the primary, $u,v$ are the IMR quadratures. For the late fundamental they are the decaying cosine and sine. A useful measure of departure from opposition is
+\begin{equation}
+ \alpha=\arg(-z_L z_H^*) .
+\end{equation}
+At the rounded reference delays the primary values are $-0.162$ and $+0.137$ rad. The late fundamental gives $-0.077$ and $+0.163$ rad. The sign of this detector phase alone cannot identify the sign of a circular component at the source.
+
+For each released sky draw compute the real antenna factors at polarization angle zero, using right ascension, declination and sidereal time at the sampled geocentric epoch. After adjusting the delay, solve
+\begin{equation}
+ \begin{pmatrix}z_H\\z_L\end{pmatrix}=
+ F\begin{pmatrix}P\\X\end{pmatrix},\qquad
+ F=\begin{pmatrix}F_H^+&F_H^\times\\
+                   F_L^+&F_L^\times\end{pmatrix}.
+\end{equation}
+Here $P$ and $X$ are the two complex polarization coefficients in the chosen waveform basis. We define
+\begin{align}
+ v_{\rm circ}=\frac{V}{I}
+ &=\frac{|P-\ii X|^2-|P+\ii X|^2}
+         {|P-\ii X|^2+|P+\ii X|^2}\nonumber\\
+ &=\frac{2\im(P^*X)}{|P|^2+|X|^2}.
+ \label{eq:circular}
+\end{align}
+For $(P,X)=(1,\ii)$ this convention gives $+1$. The statistic is bounded by unity in magnitude because twice the product of two magnitudes cannot exceed the sum of their squares. A proper real rotation of the polarization basis preserves both the denominator and the oriented numerator. Complex conjugation reverses the numerator.
+
+\subsection{Geometry of a change of sign}
+
+An identity following from the reality of $F$ makes the ambiguity explicit,
+\begin{equation}
+ \im(z_H^*z_L)=\det(F)\,\im(P^*X).
+ \label{eq:orientation}
+\end{equation}
+The terms proportional to $|P|^2$ and $|X|^2$ are real. The two remaining terms have opposite imaginary parts, yielding the determinant. For a nonsingular response and nonzero numerator, the sign therefore depends on the product of the signs of $\det(F)$ and $\im(z_H^*z_L)$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/geometry.pdf}
+\caption{\label{fig:geometry}Empirical medians and fifth to 95th percentiles. (a) Full-signal ratios appear above the separator. The lower rows pair the GW250114 inspiral marginal with three different final marginals. The dashed line marks equality. (b) Signed circular statistic using the sky-dependent delay for every draw. Each interval spans zero. Quantile bars show neither the shape of the distribution nor a probability of parity violation.}
+\end{figure*}
+
+This identity separates two reasons for a change of inferred sign. The orientation of the detector response can differ across the sky. A timing correction can also move the detector phases across exact opposition, reversing the imaginary part while the orientation is fixed. Near opposition even a small phase error can matter. At fixed delay the sign may then be largely a map of detector orientation.
+
+Reversing L1 at fixed geometry changes the sign on the left of Eq.~\eqref{eq:orientation}. The magnitude of $V/I$ need not be preserved because the inferred total intensity changes. This distinction makes an L1 sign reversal a useful algebraic check. In addition, we forward-project both circular basis states, reconstruct them, verify the forward residual and check conjugation of the inferred amplitudes.
+
+\subsection{Timing treatment}
+
+For each sky draw compute the geometric H1 minus L1 delay $\tau_{\rm sky}$ from the projected detector baseline. The residual relative to the sample anchors is
+\begin{equation}
+ \delta=\tau_{\rm sky}-(i_H-i_L)/f_s .
+\end{equation}
+The median sky delays are 2.4493 and 7.0113 ms. H1 is held fixed. In the primary fit we evaluate the L1 template at $t+\delta$ using a cubic spline. We compute filtered least-squares coefficients over an offset grid with spacing $1/32$ sample from $-6$ to $+6$ samples and interpolate the coefficients between adjacent nodes. Every sampled offset is bracketed.
+
+For the fundamental, a complex exponential shifted in time changes by a constant complex factor. The coefficient representing the same data in the shifted basis changes by the inverse factor,
+\begin{equation}
+ z_L\ \longmapsto\
+ z_L\exp[(1/\tau_{220}-2\pi\ii f_{220})\delta].
+\end{equation}
+This adjusts phase and amplitude for the fixed waveform. It keeps the original data interval. Sliding the start and fitting a new data vector would be another experiment.
+
+\subsection{All skies, conditioning and added noise}
+
+We evaluate every sky draw in the two releases. The median spectral condition numbers of $F$ are 11.88 and 7.47. The maxima are about 19,331.6 and 138.1. A small singular value can amplify coefficient error dramatically. Normalizing the circular statistic keeps its magnitude finite, while the underlying reconstructed amplitudes can be poorly determined.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:signs}Numbers with $V/I>0$ under different treatments. The first three rows in each block use all skies. The last uses only draws with condition number at most ten.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\casehead
+All draws&19,990&3337\\
+Well conditioned&5548&2951\\
+\midrule
+\multicolumn{3}{c}{Primary}\\
+Fixed delay&7497&3315\\
+Sky delay&7496&3097\\
+With added noise&7509&2566\\
+Condition cut&2204&2755\\
+\midrule
+\multicolumn{3}{c}{Late fundamental}\\
+Fixed delay&7497&3315\\
+Sky delay&8357&2958\\
+With added noise&8937&2513\\
+Condition cut&2204&2643\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a sensitivity test we add one paired coefficient error from a randomly chosen off-source epoch to each draw. We sample with replacement using seeds 6681 and 6682, keeping the detector pair together. The primary error is evaluated at the same template shift as the observed fit. For the late fundamental we apply the same complex delay correction to the off-source error as to the fitted coefficient. These perturbations represent noise added to coefficients already inferred from noisy data. They are unsuitable as samples of a posterior for the latent polarization.
+
+Table~\ref{tab:signs} shows that both signs survive a cut on conditioning. For GW250114 the primary positive count changes little on adjusting the delay. The fundamental is more sensitive. For GW150914 the primary positive count falls substantially under added noise. The median primary $V/I$ is about $-0.878$ for GW250114 and $+0.772$ for GW150914 with geometry alone, but the distributions extend across zero (Fig.~\ref{fig:geometry}). A large median magnitude can coexist with a substantial subset of opposite signs.
+
+\subsection{What the inversion leaves undetermined}
+
+At a fixed nonsingular sky, two complex data coefficients determine two complex unknowns exactly. The inversion leaves no independent complex residual against which to check a propagation law. In addition, the input sky draws come from analyses that already used the signal and imposed source assumptions. Fractions across these draws measure sensitivity to that particular geometry ensemble.
+
+This conclusion is specific to the inversion. Physical waveform symmetries, extra detectors, better localization or an external orientation constraint could provide further information \cite{dey,khusid}. We make no universal impossibility claim about polarization inference with two detectors. The sign changes here establish neither parity violation nor its absence.
+
+The measurements also concern radiation observed at distant detectors. They do not reconstruct an incident field on the remnant, identify horizon generators across cuts, or transport an angular pattern onto the horizon. An observable involving a lasting change of horizon geometry would require those additional ingredients. No horizon-memory measurement follows from Eq.~\eqref{eq:circular}.
+
+\section{Discussion and conclusions}
+
+Similar empirical ranks can mask a large difference in sensitivity. In the two-event experiment a delayed copy at $A=0.10$ is recovered in nearly two thirds of the GW250114 trials and barely one percent of the GW150914 trials. Yet the latter event controls the family maximum in most noise pairs. The unexceptional rank $432/1025$ and the contrast in sensitivity are both needed to interpret the null result.
+
+The two strain limits of 0.12803 and 0.57085 follow from a finite-sample argument with a precise premise about projected noise. The measured dependence in time, strong residual line contribution and variation of held-out radius inclusion prevent us from assigning unconditional coverage to either result. The stability of the upper envelope under several changes of calibration makes it useful as a conditional summary. It does not repair the missing premise.
+
+A new search could address these limitations prospectively. One would define a line treatment on data reserved for development, include the treatment in the template response and freeze the procedure before selecting evaluation blocks. With sufficient independent stretches, blocks could be separated on the basis of measured noise evolution. The entire chain, including the primary fit, could then be challenged with shifted delays, dispersive returns and altered intersite responses. These changes would permit a direct study of mismatch and nuisance dependence. Choosing the most favorable of the present exploratory controls would instead introduce an uncalibrated selection.
+
+The post-peak analysis places the echo result in context. A short-lived excess over a fixed fundamental in GW250114 depends strongly on how much of the early signal enters the fit. The improvement persists at the early reference when we allow the remnant parameters to vary, but diminishes substantially at the later start. The imposed Kerr relations, the limited time interval and competing prompt contributions prevent identification of a unique additional free mode. A late-time copy of the merger and this early extra power probe different physical regimes.
+
+The inferred Kerr areas are consistent with growth under the respective full-signal and separated-marginal constructions. The two-channel inversion admits either circular sign across the released skies. Neither the area bookkeeping nor a signed phase relation supplies the propagation map needed to convert the delayed-copy bound into a statement about microscopic horizon physics.
+
+\section*{Data and code availability}
+
+The accompanying archive contains the analysis and verification programs, the search plan, compact derived measurements, injection keys and commitments, figure sources and a digest manifest. Public strain is identified by the original GWOSC event and file records and OSDF mirror paths \cite{o4,o1,osdf}. Full-signal and split products are identified by Zenodo records 16877102 and 6513631 \cite{z25,z15}. The numerical inputs remain with the originating services. Only the small derived tables and provenance records are needed for the offline arithmetic checks.
+
+\begin{acknowledgments}
+This work uses data and software from the Gravitational Wave Open Science Center, provided by the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration. We acknowledge the observatory teams and the agencies supporting these facilities, the public release teams and the Open Science Data Federation.
+
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Independent sample-rate comparison}\label{app:rates}
+
+The primary calculation uses the four complete 4 kHz objects. We also obtained the on-source windows in each of the corresponding 16 kHz releases using HTTP byte ranges. For each requested HDF5 block the range reader checks the returned start, end, object length and payload size. A missing block stops the read. No missing strain is interpolated. The dataset start and sample interval must agree with the intended event and a rate of $16{,}384\Hz$.
+
+We extract 13 seconds beginning six seconds before the integer event second. The first reduction applies zero-phase antialias filtering and decimation by four. For comparison with the native lower-rate data we apply the same forward and backward Butterworth bandpass from 40 to 550 Hz to both series, and remove two seconds at each end. For the remaining nine seconds, let $x$ be the lower-rate release and $y$ the reduction. We record the normalized discrepancy
+\begin{equation}
+ e=\norm{y-x}_2/\norm{x}_2
+\end{equation}
+and the centered correlation. We repeat the comparison with a separate polyphase filter using a Kaiser window. The differences in Table~\ref{tab:rate} show the importance of specifying a downsampling convention even for strongly correlated records.
+
+\begin{table}[htbp]
+\centering\tighttab
+\caption{\label{tab:rate}Relative discrepancy $e$ in the central bandpassed windows. The decimated series in every channel has correlation above 0.999999999 with the public 4 kHz series.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Event&Site&Decimation&Polyphase\\
+\midrule
+GW250114&H1&$6.86\times10^{-15}$&0.00682\\
+&L1&$6.09\times10^{-15}$&0.00741\\
+GW150914&H1&$3.07\times10^{-10}$&0.00826\\
+&L1&$4.53\times10^{-11}$&0.00710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bandpass is confined to the comparison. For the analysis check we substitute the decimated event samples, refit the primary and rescore using the complete 4 kHz noise calibration. The event maxima become 5.64625344 and 9.34248139 at the quoted precision. The winning delays, second-copy ratios, ranks and rounded amplitude endpoints are unchanged. Recomputing the fixed post-peak powers at all seven cuts also preserves the reported gains to their tabulated precision.
+
+A separate attempt to recover the full training intervals at high rate succeeded for both GW250114 detectors and for GW150914 L1. A required GW150914 H1 range was unavailable. For uniformity all event substitutions use the native 4 kHz spectra. These checks do not establish whole-object hashes for the larger files or duplicate the full background experiment at the higher rate.
+
+\section{Numerical cross-checks}\label{app:checks}
+
+\subsection{Alternative projection calculation}
+
+A separate implementation reads the quality bits by name, regenerates the eligible times and recomputes the windowed periodograms and median correction. It uses a Cholesky normalization of the two quadratures. To see why this is a useful check, let $S$ and $T$ be two nonsingular matrices satisfying
+\begin{equation}
+ SKS^\tr=TKT^\tr=I .
+\end{equation}
+Then $TS^{-1}$ is orthogonal. The two coordinates may differ, but a common orthogonal transformation preserves their length, the signed sum of the two copy projections up to the same rotation, and the maximizing cell.
+
+The second calculation contracts a complex kernel against raw strain. Its real and imaginary parts implement the two effective projections. Selected lags are checked by direct dot products. The calculation shares the LAL waveform and frequency providers, detector data and reference conventions. It tests indexing, filtering and numerical implementation conditional on those common inputs.
+
+Both recreated label digests agree. Across 10,240 shuffled challenges all winning delays and ratios agree, with maximum absolute score differences below $4.59\times10^{-10}$ and $1.59\times10^{-12}$, respectively. All 5,910 observed cell summaries across the two events were compared. Noiseless tests at both delay endpoints, all three relative amplitudes and two phases recover the expected phase-dependent norms in all 24 cases. These tests are particularly sensitive to offsets introduced by a change between valid and full convolutions.
+
+\subsection{Checks outside the echo calculation}
+
+The second implementation builds the post-cut covariance from a cosine transform and compares fitted residual sums of squares and projected powers. It repeats the full-grid fits for the injected fundamental trials. The largest absolute difference in refit gain is below $5.01\times10^{-5}$. All four fitted-null ranks agree. Direct products of the area samples check the sorted counting method. Explicit detector tensor contractions and a two-by-two determinant solution check the antenna response and circular sign convention.
+
+The compact verifier can reconstruct the order of the injected labels, validate their hashes, compare zero rows with open scores, recompute rank and recovery arithmetic, check the envelope, and verify grid structure and selected controls. It cannot reconstruct an entire area distribution from the inspection extracts, or infer the original projection radii from maxima alone. Full checks require the pinned inputs. The verifier rejects nonfinite numerical tables and inconsistent counts and requires assertions to be enabled.
+
+\subsection{Precision and reproducibility}
+
+A complete replay on a different computing platform regenerated the 56 compact input and result products. Eighteen agreed byte for byte. Numerical comparisons used absolute and relative tolerances of $2\times10^{-6}$ each, with separate checks on discrete outcomes. The largest absolute difference in the blind score tables was below $6.4\times10^{-11}$. The check of the stored score digests uses the actual archived bytes. Regenerated floating-point batches and score files can have different hashes even when all winners agree.
+
+A reproducible label digest is therefore a different statement from a portable digest of a raw injected batch. The latter depends on waveform generation and floating-point operations. We preserve the original commitments and the distinction between historical integrity and numerical reproduction. These scientific checks use floating-point signal processing and integer counts. They provide no interval-arithmetic certification of the detector model or its statistical assumptions.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

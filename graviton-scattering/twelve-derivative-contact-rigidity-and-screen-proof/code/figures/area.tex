@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\begin{document}
+\pagestyle{empty}
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth,navy,font=\small,line width=.9pt]
+
+\path[use as bounding box] (0,0) rectangle (234,165);
+\coordinate (O) at (21,22);
+\coordinate (B) at (129,58);
+\coordinate (D) at (187,74);
+\coordinate (R) at (163,146);
+\fill[rust!8] (O)--(B)--(R)--cycle;
+\draw[slate!55,thin,->] (10,22)--(225,22) node[below left,slate] {$\mathrm{Re}$};
+\draw[slate!55,thin,->] (21,10)--(21,155) node[right,slate] {$\mathrm{Im}$};
+\draw[navy,->] (O)--(B) node[midway,below=4pt] {$\beta_\lambda$};
+\draw[->,slate] (B)--(D) node[below right=-1pt] {$D\beta_\lambda$};
+\draw[rust,->] (D)--(R) node[midway,right=2pt] {$im\lambda\beta_\lambda$};
+\draw[navy,->] (B)--(R);
+\draw[rust,densely dashed,thin] (O)--(R);
+\draw[slate,thin,dotted] (B)--++(-24,72)--(R);
+\draw[slate,thin] (B)++(-7.5,-2.5)--++(-2.5,7.5)--++(7.5,2.5);
+\draw[navy,->] (O)++(18.435:51) arc(18.435:40.93:51);
+\node[rust,anchor=east] at (99,129) {$\Delta\mathcal A$};
+\draw[rust,thin] (100,129)--(113,129)--(118,84);
+\fill (O) circle (1.45pt) node[below left] {$0$};
+\fill (B) circle (1.65pt);
+\end{tikzpicture}}
+\pdfpagewidth=\wd0 \pdfpageheight=\dimexpr\ht0+\dp0\relax
+\hoffset=-1in \voffset=-1in \shipout\box0
+\end{document}

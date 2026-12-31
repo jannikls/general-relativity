@@ -1,0 +1,1053 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.6em}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Four-Dimensional Yang-Mills Weak-to-Strong RG Bridge: All-L>=2 Determinant Doubling, Character Flows, and Balaban Cell Obstructions}}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\ab}{\mathrm{U}(1)}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\MK}{\mathcal M}
+\newcommand{\bal}{Ba{\l}aban}
+\newcommand{\arsh}{\operatorname{arsinh}}
+\newcommand{\arth}{\operatorname{artanh}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\wt}{\widetilde}
+\newcommand{\defect}{\mathcal E}
+\begin{document}
+\title{Four-Dimensional Yang-Mills Weak-to-Strong RG Bridge:\texorpdfstring{\\}{ }
+All-\texorpdfstring{$L\ge 2$}{L>=2} Determinant Doubling, Character Flows,\texorpdfstring{\\}{ }
+and Balaban Cell Obstructions}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+A potential-moving bound on each of two partition functions can lose the entire signal in their ratio.
+We express this loss for a center twist on a four-dimensional torus as an integral of connected plaquette responses.
+Four independent translations of the twist give an exact cancellation at the homogeneous end of the power-four path.
+A count with five choices per exposed link bounds the positive loss exponentially in the area in explicit strong-coupling windows.
+At weak coupling the $\su$ ratio at fixed side $L$ is asymptotic to
+$G_L\beta^{-3/2}/\log\beta$ at every fixed decimation depth.
+We prove $\log(G_{2L}/G_L)>1/(65L^2)$ for every integer $L\ge2$.
+Matching the ordinary pressure instead changes the limiting power to $23/8$ and can reverse the comparison.
+Interval calculations follow the full character density through ten steps on $82$ orbits.
+Four longer $\su$ trajectories reach a sufficient flux test, whereas the equal-mean circle trajectories miss it through step $24$.
+For straight two-link constraints a stationary periodic field has a negative mode at plaquette deficit $1-\cos(\pi/16)$.
+We distinguish this obstruction from positive estimates on two partially pinned cells.
+The comparison along the full trajectory and the four-dimensional continuum Yang--Mills mass gap remain open.
+\end{abstract}
+\maketitle
+
+\section{The comparison that blocking must preserve}\label{intro}
+
+Consider a torus of side $2L$ with two choices of plaquette signs. The first is periodic. In the second, a stack of plaquettes carries a center twist. Suppose a block transformation replaces both partition functions by upper bounds with the same bulk factor. The bulk factor cancels on division. The two errors in the bounds survive, and their difference may be larger than the winding signal. The problem is especially acute at strong coupling, where the desired signal itself decays exponentially in $L^2$.
+
+This paper studies this difference for two concrete scale-two transformations. One raises the face density to the fourth power before convolution. The other chooses the power by matching the ordinary free energy. They share the same integration geometry. Their weak-coupling answers differ even in sign on some volumes. The unresolved part of the bridge is a bound on the loss along one sequence of successively blocked measures.
+
+Write $R=Z^-/Z$ for the twisted-to-ordinary ratio, $P=(1+R)/2$ and $p=1-P$.
+A subscript on $R$ will usually denote the side. Along a path we use arguments $R(t)$ to avoid confusing time and size.
+If $P_{\rm f}$ and $P_{\rm c}$ are the fine and coarse values, define the signed loss
+\begin{equation}\label{loss}
+ \defect_N=-d_N=\log P_{\rm c}-\log P_{\rm f},\qquad N=2L.
+\end{equation}
+A positive loss means that the coarse odd fraction is too small to bound the fine one directly. We study the positive part of this error. It enters additively when comparing odd fractions, so a sequence of small one-sided estimates would suffice. Throughout, couplings are dimensionless and the lattice spacing is fixed.
+
+\newpage
+\begin{mainthm}[Flux comparison]\label{mainA}
+For the power path of Sec.~\ref{path}, the loss is the integral in \eqref{pathid}, with the four-face covariance formula \eqref{quartet}. For Wilson input put
+\[
+ (d,\rho)=
+ \begin{cases}
+ (1,5\tanh\beta)&\su,\\
+ (2,5I_1(\beta)/I_0(\beta))&\ab .
+ \end{cases}
+\]
+For $0<\rho<1$, $A=N^2$ and any positive endpoint power,
+\begin{equation}\label{unif}
+ p_{\rm f}\le \frac{dA}{5}\rho^A,\qquad
+ (\defect_N)_+\le \frac{2dA}{5}\rho^A
+ \le\frac{4d}{5e|\log\rho|}\exp(-2|\log\rho|L^2).
+\end{equation}
+The constants are independent of side. At zero coupling both quantities vanish.
+\end{mainthm}
+
+\begin{mainthm}[Determinant comparison]\label{mainB}
+Let $f_\beta$ be the $\su$ Wilson density and $\MK$ the normalized power-four transformation in \eqref{mk}. For every fixed integer $L\ge2$ and fixed integer $k\ge0$,
+\begin{gather}
+ R_L(\MK^k f_\beta)\sim G_L\frac{\beta^{-3/2}}{\log\beta},\qquad
+ \log\frac{G_{2L}}{G_L}>\frac{1}{65L^2},\notag\\
+ \label{weakmain}\lim_{L\to\infty}G_L=0.73407944423989290411602897745093660818\ldots .
+\end{gather}
+The limit is of the leading coefficients. The threshold for an actual ratio comparison can depend on both $L$ and $k$.
+\end{mainthm}
+
+\begin{mainthm}[Finite character trajectories]\label{mainC}
+For $\su$ Wilson inputs $\beta=2.3,3,4,6$, the first positive depths at which all nonconstant coefficients of $\MK^k f_\beta$ lie below their Wilson values at $0.8232$ are respectively $6,9,13,21$. The sufficient center test of Sec.~\ref{enter} first holds at $8,11,14,22$. For the four $\ab$ inputs with the same initial fundamental means, neither the common fundamental cutoff nor this center test is reached in the first $24$ steps.
+\end{mainthm}
+
+\begin{mainthm}[Dependence on the constraint]\label{mainD}
+On the periodic $8^4$ lattice, fixing the straight products in Sec.~\ref{negative} admits a stationary background with maximum plaquette deficit $1-\cos(\pi/16)$ and a strictly negative constrained second variation. A second background in a strictly smaller ball also has a negative direction. On the open $2^4$ cell, the different fibers in Sec.~\ref{cells} admit explicit positive relative Hessian estimates for $\beta>0$.
+\end{mainthm}
+
+The numerical parts use interval arithmetic. The statements about signs in the large-$\beta$ limit additionally require the singular saddle analysis in Sec.~\ref{saddles}. The character comparison concerns an upper bound on the partition function. It gives no unconditional estimate of $p$ for the initial Wilson measure. Section~\ref{chain} states the missing implication in a form that can be tested one scale at a time.
+
+\subsection{Relation to earlier work}
+
+Tomboulis explicitly proposed bounding endpoints and interpolating back, including a zero lower choice \cite{tomb}. Ito and Seiler \cite{ito,ito2} isolated the difficulty with continuation of a common parameter and the role of a modified exponent. The example of escape of a root in their second paper is credited there to Kanazawa. Two parameters separated by inverse volume, as allowed in \cite{kan}, can still leave an order-one discrepancy against an extensive logarithmic derivative. We keep the original integer convolution and state the scalar range condition separately. The finite-volume loop estimate associated with Tomboulis and Yaffe \cite{ty,kan2} is an explicit hypothesis wherever used below.
+
+The exceptional periodic zero modes and the $\su$ logarithm have a history in weak-coupling expansions \cite{coste,fodor,asano}. The determinant normalization and pressure power used here also occur in the author's earlier finite-torus calculations. We derive them in full to fix the counting of singular orbits. Our comparison uses a periodic denominator, unlike a calculation with a magnetic twist imposed throughout and two compact directions \cite{misumi}. The all-integer estimate concerns this particular ratio of Laplacian products.
+
+Eriksson's Theorem~4.1 \cite{vortex} combines sign domination and a prefix-free encoding for vortex surfaces. The reported four-dimensional counting factor is about $42.90$. We choose one required face at an exposed link of a minimal chain, which gives five. Related work on bipartite slabs \cite{slab} uses different retained variables. The first Wilson matching shift and the heat curvature shift in Sec.~\ref{drift} agree with Eriksson's power-first formulas \cite{driftref}. We follow the subsequent changes of the full density. Tensor coarse graining and Fisher zeros give a different approach to the same comparison problem \cite{meurice}.
+
+Finally, \bal's background fields minimize an action subject to prescribed averages and regularity conditions \cite{balaban,balaban2}. We use explicit pinned links and straight products. This difference is essential to interpreting a negative mode. For the larger program and its continuum requirements see \cite{dts}. The comparisons here make no claim of priority for the general methods.
+
+\section{Two coarse measures and a scalar interpolation}\label{setup}
+
+\subsection{Haar conventions and the center sector}
+
+Let $\Lambda_M=(\Z/M\Z)^4$ with $M\ge2$. Each positive link carries an independent Haar variable before weighting. Reverse traversal uses the inverse. At $M=2$ keep the two parallel positive links distinct. For the positively oriented $ij$ face at $x$ put
+\begin{equation}
+ U_p=U_i(x)U_j(x+\hat i)U_i(x+\hat j)^{-1}U_j(x)^{-1},
+ \qquad X(U)=\begin{cases}\tfrac12\tr U&\su,\\ \cos\theta& U=e^{\ii\theta}\in\ab.\end{cases}
+\end{equation}
+Write $X_p=X(U_p)$. The stack $S_{uv}$ consists of the $12$ faces based at $x_1=u,x_2=v$. Its sign field $\tau$ equals $-1$ there and $+1$ elsewhere. For a strictly positive central probability density $f$ define
+\begin{equation}
+ Z_M^\eta(f)=\int\prod_p f(\eta_p U_p)\prod_e\dd U_e,\quad
+ R_M(f)=\frac{Z_M^\tau(f)}{Z_M^1(f)},\quad
+ f_\beta(U)=\frac{e^{\beta X(U)}}{F(\beta)},\quad F(\beta)=\int e^{\beta X}\dd U .
+\end{equation}
+The pattern of minus signs is closed on cubes. In circle variables it tests parity of the flux, as opposed to averaging over every phase in the group.
+
+Use $s=1$ for $\su$ and $s=0$ for the circle. An integer label $j$ denotes twice spin for $\su$ and frequency for the circle. For $\su$ put $d_j=j+1$, and for the circle put $d_j=1$ and include both signs of each positive frequency. With $\chi_j$ the character and the negative coefficients copied from positive ones,
+\begin{equation}\label{fourier}
+ f=\sum_j d_j c_j\chi_j,\qquad c_0=1,\qquad
+ c_j(f_\beta)=\frac{I_{|j|+s}(\beta)}{I_s(\beta)},\qquad u(\beta)=c_1(f_\beta)=\frac{F'(\beta)}{F(\beta)} .
+\end{equation}
+Indeed, the class measure on $\su$ is $(2/\pi)\sin^2\theta\dd\theta$ and $\chi_j=\sin((j+1)\theta)/\sin\theta$. Cosine orthogonality and the Bessel recurrence give $F=2I_1/\beta$, with continuous value one at zero. On the circle $F=I_0$. Convolution multiplies the $c_j$ by Schur orthogonality. Integer pointwise powers have nonnegative coefficients when the input does, by decomposition of tensor products.
+
+\begin{lemma}[Sector bounds]\label{transfer}
+For these positive densities with nonnegative Fourier coefficients, $0<R_M\le1$.
+\end{lemma}
+\begin{proof}
+Choose direction one as time and gauge away the nonwrapping time links. The remaining integrations project onto spatial gauge invariants. The temporal convolution $K$ on spatial links is positive by \eqref{fourier}. It commutes with the projection. If $D$ denotes multiplication by the spatial weight, the transfer operator $D^{1/2}KD^{1/2}$ on invariants is positive. Its kernel is square integrable, so its $M$th power is trace class. Place the twist on the seam by the link changes of Sec.~\ref{path}. Multiplication of the spatial $2$-links crossing the cut by the central sign gives an involution commuting with $K$, $D$ and gauge averaging. Inserting it in the trace changes the sum of the two nonnegative sector traces to their difference. The integral with the twist is strictly positive by its integrand.
+\end{proof}
+
+\subsection{Retaining a skeleton}
+
+Set $N=2L$, $V=L^4$ with integer $L\ge2$ unless the side-one coarse test is explicitly specified. For an $ij$ face let $r_p$ be one if both coordinates transverse to $ij$ are even and zero otherwise. The retained faces tile coarse squares, four per square. Give them weight $f^a$ and delete the others. One obtains
+\begin{align}
+ Z_{\rm c}^{\eta}(a)&=\mathcal N_a^{24V} Z_L^{\eta'}(g_a),&
+ \mathcal N_a&=\int f^a\dd U,& g_a&=(f^a/\mathcal N_a)^{*4},\label{power}\\
+ \MK f&=g_4,&
+ g_a(f_\beta)&=f_{a\beta}^{*4},&
+ \mathcal N_a(f_\beta)&=F(a\beta)/F(\beta)^a .\label{mk}
+\end{align}
+Here the star denotes convolution. To verify \eqref{power}, integrate an internal edge shared by two tiles. After reversing one edge in the two words, its Haar integral joins the words with the convolution of their densities. Repeating on a dual tree of the four tiles leaves the outer word, with the remaining redundant internal variable integrating to one. The two boundary links on each coarse edge enter only through their product, which is Haar. The product of twist signs on a tile block is the coarse stack sign $\eta'$. The exponent counts $4\cdot6V$ retained fine faces.
+
+Average the log weight at $a=4$ over the $16$ skeleton origins. Each face is retained four times and the average equals the original log weight. Jensen and stack translation give
+\begin{equation}\label{jensen}
+ Z_{2L}^{\eta}(f)\le \mathcal N_4^{24V} Z_L^{\eta'}(\MK f)
+\end{equation}
+for each sector separately. The inequalities iterate on divisible tori. If the two logarithmic slacks are $b_-$ and $b_+$, the change in $\log R$ is $b_- - b_+$. Knowing that each slack is nonnegative leaves their difference undetermined.
+
+The second choice of power solves $Z_{\rm c}^1(a)=Z_{2L}^1(f_\beta)$ on $[1,4]$. We call this the pressure match. It fixes only the ordinary partition function. Below we prove existence in the strong window for $L\ge4$ and eventually at fixed $L$ at weak coupling. For a general density noninteger powering need not preserve Fourier positivity. Our real powers refer to Wilson input.
+
+\subsection{What a common interpolation parameter requires}\label{scalar}
+
+Return to $a=4$. Interpolate linearly between density one and $g=\MK f$ by $f_\alpha=1-\alpha+\alpha g$. Write $r=R_{2L}(f)$, $\rho_*(\alpha)=R_L(f_\alpha)$,
+$z=\log Z_{2L}^1(f)$, $y(\alpha)=\log Z_L^1(f_\alpha)$, $B=24V\log \mathcal N_4$ and
+\begin{equation}\label{D}
+ \Dlt=\log r-\log\rho_*(1).
+\end{equation}
+The sign convention here is opposite to that for the loss in \eqref{loss}, because the fine value comes first. The magnitudes also differ.
+
+\begin{proposition}[Endpoint and range]\label{range}
+Suppose $0<r\le1$. If $\Dlt\ge0$, there is an $\alpha\in[0,1]$ with $\rho_*(\alpha)=r$. The condition is necessary for an antitone path, and strict antitonicity gives uniqueness. At an interior $\alpha$ with $B>0$, simultaneous equality of the ordinary and twist-averaged log partitions with common bulk term $B\exp[-t(1-\alpha)/\alpha]$, $t\ge0$, holds exactly when
+\begin{equation}\label{condition}
+ \rho_*(\alpha)=r,\qquad 0<x=\frac{z-y(\alpha)}B\le1 .
+\end{equation}
+Then $t=-\alpha\log x/(1-\alpha)$.
+\end{proposition}
+\begin{proof}
+Both integrals are polynomials in $\alpha$ and the denominator stays positive. The path starts at one, so the intermediate value theorem applies. Order yields the converse, and strict order excludes two roots. Subtract the ordinary equation from the averaged one. The extra terms are the logarithms of $(1+r)/2$ and $(1+\rho_*)/2$. They agree exactly at a ratio match. The remaining bulk equation has range $(0,1]$ after division by $B$, and inversion gives the stated $t$.
+\end{proof}
+For instance $1-2\alpha(1-\alpha)$ crosses $3/5$ twice although both endpoint values exceed it. Also $z=y$ would require an infinite $t$ at an interior match. This specialization of the reverse route of \cite{tomb}, Eqs.~(5.22)--(5.24) and Appendix~C, uses a zero lower endpoint and a free nonnegative parameter. It does not settle continuation on a prescribed compact parameter set.
+
+\section{A signed integral and four translations}\label{path}
+
+\subsection{The sign and the measure}
+
+Fix the endpoint power $a>0$, even when its value comes from a pressure equation. Put
+\begin{equation}\label{At}
+ w_p(t)=1+t(ar_p-1),\quad
+ A_t^\eta=\sum_p w_p(t)(\beta\eta_pX_p-\log F),\quad
+ B^\eta=\partial_t A_t^\eta,\quad Z^\eta(t)=\int e^{A_t^\eta}\dd U .
+\end{equation}
+Use $\langle\cdot\rangle_{t,\eta}$ for normalized expectation. Omit the sign superscript for the ordinary sector. The two endpoints are those of \eqref{power}. A constant common to the log weights changes neither $R(t)$ nor its logarithmic derivative.
+
+\begin{proposition}[Signed path]\label{signed}
+At every finite side,
+\begin{align}
+ \defect_N&=\int_0^1 q(t)\Delta(t)\dd t,\qquad
+ q(t)=\frac{R(t)}{1+R(t)},\label{pathid}\\
+ \Delta(t)&=\partial_t\log R(t)=\langle B^\tau\rangle_{t,\tau}-\langle B\rangle_t,\\
+ p_{\rm f}&\le p_{\rm c}+(\defect_N)_+,\qquad
+ (\defect_N)_+\le-\log P_{\rm f}\le 2p_{\rm f}.\label{budget}
+\end{align}
+\end{proposition}
+\begin{proof}
+On the compact link space the actions and their derivatives are bounded locally uniformly in $t$. Differentiation under the integral gives the two insertions. Differentiating $\log[(1+R)/2]$ supplies the factor $q$, and integration gives \eqref{pathid}. No derivative of the choice of $a$ enters. If $P_{\rm c}\le P_{\rm f}$ the first inequality in \eqref{budget} is immediate. Otherwise $P_{\rm c}-P_{\rm f}\le\log P_{\rm c}-\log P_{\rm f}$ because both are at most one by Lemma~\ref{transfer}. Finally $P_{\rm f}\ge1/2$ and $-\log P_{\rm f}\le(1-P_{\rm f})/P_{\rm f}$.
+\end{proof}
+The last argument needs the sector bounds only at the two ends. A bound on the positive part suffices for transmission of an upper estimate of $p$. Reversing the path would reverse this interpretation.
+
+\subsection{Moving the sheet with the couplings fixed}
+
+To pass from $S_{uv}$ to $S_{u+1,v}$, change the signs of the $2$-links based at $(u+1,v,*,*)$. A $12$ face acquires a minus sign exactly when it belongs to one of the two stacks. Any other face has zero or two changed links. The $1$-links at $(u,v+1,*,*)$ move the other coordinate. Periodic wrapping preserves this coboundary calculation, including the two parallel edges at side two. Haar invariance therefore transports the Gibbs weight and any function of the \emph{corrected} traces together. The $w_p$ stay attached to their original faces.
+
+Partition all faces of each orientation into quartets by keeping the in-plane base coordinates fixed and choosing both transverse coordinates in a pair of the form $\{2h,2h+1\}$. In one quartet $p_0$ is retained and $p_1,p_2,p_3$ are deleted at $t=1$. For each insertion separately move its twist to a stack $S_i$ missing $p_i$. For a $12$ face it suffices to change one in-plane coordinate. Other orientations automatically miss every such stack. Under the ordinary measure define
+\begin{equation}
+ H_i=\exp\left(-2\beta\sum_{p\in S_i}w_p X_p\right),\qquad
+ C_i=\cov_t(X_{p_i},H_i).
+\end{equation}
+Then $\langle H_i\rangle_t=R(t)$ and
+\begin{equation}
+ \langle \tau_{p_i}X_{p_i}\rangle_{t,\tau}-\langle X_{p_i}\rangle_t
+ =\frac{\langle X_{p_i}H_i\rangle_t}{R(t)}-\langle X_{p_i}\rangle_t
+ =\frac{C_i}{R(t)} .
+\end{equation}
+This argument allows four different changes of variables because the expression is a sum of expectations. One can also choose a common stack missing all four insertions. Multiplying by the coefficients $(a-1,-1,-1,-1)$ yields the contribution
+\begin{equation}\label{quartet}
+ q(t)\Delta_{\rm quartet}(t)=
+ \frac{\beta}{1+R(t)}\left(aC_0-\sum_{i=0}^3 C_i\right).
+\end{equation}
+Thus the normalizing scalar, the sign on the inserted face and the product of means have all canceled. The remaining correlation is with a winding sheet.
+
+At $t=0$ translation invariance followed by a slide makes the four covariances identical. For $a=4$ the cancellation is then exact in each quartet. For $0<t<1$ transverse translation by one changes the couplings. At $t=1$ a deleted face has a transverse coordinate odd. Choose a bounding edge whose other in-plane coordinate is also odd. No retained face uses a link with two odd coordinates transverse to that link. Haar integration over this idle variable kills the deleted insertion in each sector. Consequently
+\begin{align}
+ \Delta(0)&=(a/4-1)\beta\partial_\beta\log R_N(f_\beta),\label{left}\\
+ \Delta(1)&=\frac{a-1}{a}\left.x\partial_x\log R_L(f_x^{*4})\right|_{x=a\beta}.
+ \label{right}
+\end{align}
+These two weights will recur in the weak limit. The calculation does not furnish a bound on the size of the connected covariance in the interior.
+
+\subsection{Checks of geometry and normalization}
+
+For a two-dimensional torus the transverse condition is empty and the corresponding power is one. Gluing all faces leaves one commutator of global holonomies. In each irreducible representation of dimension $d_j$, integration of its character on the commutator gives $1/d_j$, canceling the remaining dimension. Thus the two partitions are $1+d\sum_{j\ge1}(\pm1)^j c_j^{N^2}$ with $d$ as in Theorem~\ref{mainA}. Blocking changes $c_j$ to $c_j^4$ and $N^2$ to $N^2/4$, giving zero loss term by term.
+
+In four dimensions the independent finite check constructs the two row moves from each of $N^2$ stack positions and tests every positive face. This is $12N^6$ sign tests and $6N^4/4$ disjoint quartets at each $N=2,4,6,8$. The algebra of the four integral changes also has a formal proof. A small-volume calculation in Appendix~\ref{small} exhibits opposite signs at the two ends of the same path.
+
+\section{A uniform bound from one exposed link}\label{strong}
+
+We prove \eqref{unif} in three steps. Positivity of individual character coefficients alone would not justify dropping a closed surface from a non-Abelian spin sum. We first obtain a positive surface measure where this operation is legal.
+
+\subsection{Sign domination}
+
+Adjoin independent link signs $\sigma_e$ and one independent twist bit $\xi$, all uniform before weighting. For fixed Haar links $U$ the conditional weight is proportional to
+\begin{equation}
+ \exp\left(\sum_p J_p M_p\right),\qquad
+ J_p=\beta X_p,\qquad M_p=\Big(\prod_{e\in\partial p}\sigma_e\Big)\,\xi^{\id_{p\in S}} .
+\end{equation}
+Here the exponent of $\xi$ is taken once per face. Integrating out $U$ after absorbing the link signs gives
+\begin{equation}
+ \E\xi=\frac{Z-Z^-}{Z+Z^-}=\frac{p}{1-p}.
+\end{equation}
+Equivalently one averages the conditional sign mean with Haar measure tilted by the conditional sign partition function. Dropping this tilt would change the ensemble.
+
+\begin{lemma}[Replica inequality]
+For any finite collection of sign monomials $M_p$ and any test monomial $M$, one has $|\langle M\rangle_J|\le\langle M\rangle_K$ if $K_p\ge |J_p|$ for each $p$.
+\end{lemma}
+\begin{proof}
+Take independent $J$ and $K$ configurations $x,y$ and substitute $x=yz$ componentwise. At fixed $z$ the $y$ couplings are $K_p+J_pM_p(z)\ge0$. Every monomial has nonnegative mean for these couplings, by expanding the factors $1+M_p(y)\tanh(K_p+J_pM_p(z))$ and summing signs. The two observables $M(y)\pm M(x)$ become $M(y)(1\pm M(z))$. Both expectations are nonnegative.
+\end{proof}
+Apply the lemma with $M=\xi$ and $K_p=\beta$ for $\su$. The bound is uniform in the lifted configuration, so the tilt causes no additional constant. For a general strictly positive density $k$, the same argument works with
+\begin{equation}\label{centerratio}
+ \tanh K=\sup_U\left|\frac{k(U)-k(-U)}{k(U)+k(-U)}\right|.
+\end{equation}
+Indeed the two face weights have geometric mean independent of the bit and logarithmic half-difference $J_p$. Compactness and positivity put the supremum below one for a continuous density.
+
+\subsection{Removal in two positive expansions}
+
+For the ferromagnet expand each exponential in hyperbolic tangents. The link sums force a closed binary face set. Summing $\xi$ leaves even intersection with $S$ in the denominator and odd in the numerator of its mean. A set of odd parity contains an inclusion-minimal odd closed set $C$. A nonempty proper closed subset of $C$ would either itself be odd or leave an odd closed complement. Both possibilities contradict minimality. Removing $C$ leaves an even set and is injective for fixed $C$. Summing first over remainders bounds $p/(1-p)$, hence $p$, by the sum of $(\tanh K)^{|C|}$ over the minimal sets.
+
+For $\ab$ expand directly in integer charges. Haar integration requires zero oriented link boundary. The odd fraction $p$ is the weight with odd flux divided by the total, with weights $\prod_p I_{|n_p|}(\beta)/I_0(\beta)$. Extract a minimal odd closed subchain $C$ conformal to the original chain, meaning that each face keeps its sign and uses at most the available number of units. There is again no proper nonempty closed conformal piece. Removing $C$ is injective for fixed $C$. Each deleted unit costs at most $u=I_1/I_0$. To see this, put $r_k(x)=I_{k+1}(x)/I_k(x)$. The relations
+\begin{equation}\label{riccati}
+ r_k'=1-r_k^2-(2k+1)r_k/x,\qquad r_k(x)\sim x/(2k+2)
+\end{equation}
+follow from the Bessel recurrences. The larger index starts lower and has strictly smaller derivative at a positive contact, so it remains lower. The remainder sum is bounded by the total. This proves the circle estimate with weight $u^{|C|}$, where length counts multiplicity.
+
+\subsection{A prefix-free count}
+
+All $A$ parallel stacks have the same intersection parity with a closed chain, since the change of stack is a coboundary. They are disjoint. Thus $|C|\ge A$. Choose a seed in the reference stack, with at most $dA$ possibilities including its sign for integer chains. Fix orders of links and incident faces. At the first link with nonzero boundary in the partial chain, take one further unit of $C$ that reduces this boundary. In the binary case one incident face is used already. In the integer case the required sign is forced and a face contributing to the current surplus cannot supply that sign. Equal copies require no choice. Either way at most five of the six incident faces are available.
+
+Use the first eligible member of $C$ in the known list of allowable faces. Record its position in that list. Given a seed and the word so far, the decoder knows the partial chain and the list, without knowing $C$. It stops at first closure, which by minimality is precisely the end. For each seed the complete words therefore give disjoint cylinders in the space of infinite five-letter sequences. In particular
+\begin{equation}
+ \sum_{C\ {\rm at\ a\ fixed\ seed}}5^{-(|C|-1)}\le1,\qquad
+ \sum_C(\rho/5)^{|C|}\le (dA/5)\rho^A .
+\end{equation}
+This argument also covers arbitrarily long integer chains. Combining it with \eqref{budget} and maximizing $A\exp(-A|\log\rho|/2)$ proves Theorem~\ref{mainA}.
+
+The two upper endpoints of the strict windows in their respective Wilson couplings are
+\[
+ \beta_{\mathrm{SU}}=\frac12\log(3/2)=0.20273255405408219\ldots,\qquad
+ \beta_{\mathrm{U}}=0.40827722426035304\ldots .
+\] The latter corresponds to $\su$ coupling $0.82222470125206972\ldots$ at equal $u$. Even the hypothetical replacement of $\tanh\beta$ by $u$ in the $\su$ argument would give $5u>1$ at $0.8232$. We use that number only as a coefficient benchmark.
+
+
+\subsection{Existence of a pressure match at small positive coupling}\label{root}
+
+The estimate \eqref{unif} did not require a match. To verify the matched specialization we give the needed comparison of ordinary partitions. The two ingredients will also be useful for the scalar range problem.
+
+\begin{lemma}[Independent faces]\label{ind}
+On a periodic four-torus with $V=L^4$ vertices one can select $3V-3$ faces whose holonomies are independent Haar variables in a tree gauge. In particular for any nonnegative class function $k$,
+\begin{equation}\label{holder}
+ \int\prod_p k(U_p)\dd U\le
+ \left(\int k^h\dd U\right)^{3V-3},\qquad h=\frac{2V}{V-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set nonwrapping time links to one. Starting at the bottom slice, the nonseam time faces solve successively for all spatial links above it. On the seam choose the faces above a spanning tree of the spatial base. With the root wrapping link given, these solve for the other wrapping links. Recurse on the bottom slice. Each change of variable is multiplication and possibly inversion of one new Haar link conditional on the earlier variables. In dimension $j$ with base size $M=L^{j-1}$ the number added is $(j-1)(L-1)M+M-1$. Starting from zero in one dimension gives the claimed count. Average over translates and axis permutations, so each face has inclusion frequency $1/h$. Apply generalized H\"older to the geometric mean of the corresponding products of $k^h$. Fixed signs on the faces do not change the estimate.
+\end{proof}
+
+For the reverse estimate on side $N$, one may delete all crossings in one direction and successively cut the remaining three into intervals of two sites. Here is a transfer proof of the direction of the inequalities. On any still periodic axis write $T=K^{1/2}DK^{1/2}$ on the gauge invariant space. The constant vector $\id$ has norm one and $K\id=\id$. For $b=1,2$ and $N/b$ integral,
+\begin{equation}
+ \tr T^N\ge\langle \id,T^N\id\rangle
+ \ge \langle \id,T^b\id\rangle^{N/b}.
+\end{equation}
+The second inequality is scalar Jensen in the spectral measure. The open slab on the right has $b$ layers, with no closing weight. Apply $b=1$ first and $b=2$ on each remaining axis. The result contains $N^4/8=2V$ independent open unit three-cubes. The boundary of each is a sphere, with partition at least $1+m u^6$, where $m=4,2$ for $\su,\ab$, respectively. Indeed gluing the six faces on a sphere gives one dimension squared per representation, with both fundamental charges counted on the circle. Hence
+\begin{equation}\label{finebulk}
+ V^{-1}\log Z_N^1(f_\beta)\ge2\log(1+m u^6)\ge m u^6
+\end{equation}
+in the stated windows.
+
+At $a=1$ the bulk factor is one. By \eqref{riccati}, $c_j\le u^j$ for $j\ge1$. Since $u\le1/5$, summing the geometric series with weights bounded by $(j+1)^2$ gives for $k=f_\beta^{*4}$
+\[
+ \|k-1\|_\infty\le5u^4,\qquad \int(k-1)^2\dd U\le5u^8 .
+\]
+For $L\ge4$ we have $h\le2.01$, and $(x^h)''<2.1$ on $[0.992,1.008]$. Taylor expansion about one in \eqref{holder} bounds the coarse log per site by $3\cdot1.05\cdot5u^8<m u^6$ for $u>0$.
+
+At four use \eqref{jensen}. Between the two powers the normalized coarse partition is nondecreasing. Indeed the Bessel ratios increase in their argument by \eqref{riccati} (at a stationary point $r_k''=(2k+1)r_k/x^2>0$). Their products increase as well. Vary all faces of one orientation at once, taking one of its axes as time. The temporal convolution increases in positive operator order in the common representation basis. Sandwich by $D^{1/2}$ and use eigenvalue monotonicity in the trace. Repeat for the other orientations. Finally $\partial_a\log \mathcal N_a=\beta u(a\beta)-\log F(\beta)>0$ for $a\ge1$ by strict convexity of $\log F$. Thus the pressure match is unique for arbitrarily small \emph{positive} coupling in the window. At zero every power matches.
+
+\section{What the strong series says about the sign}\label{series}
+
+The exponential bound does not determine the sign. We now compare the leading winding terms, keeping the side fixed. Near zero, a label of magnitude $j$ costs order $u^j$ by the positive Bessel series. Analyticity on a fixed neighborhood of zero follows from compactness and $F(0)=1$. Terms at bounded degree involve finitely many labels.
+
+\begin{lemma}[Minimal sheet]\label{sheet}
+For fixed $M\ge2$,
+\begin{equation}
+ p_M(f_\beta)\sim dM^2 u^{M^2}\quad(\beta\downarrow0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Link sign invariance forces the odd labels to form a binary cycle. To contribute to the difference of sectors it must meet each parallel stack oddly. Equality in the minimum degree $M^2$ leaves one fundamental $12$ face per projected square and no other faces. At every boundary link parity then forces the next square to have the same transverse position. There are $M^2$ positions. On an oriented sheet the edge integral cancels one representation dimension per edge, while each face and each vertex supply one. The torus has Euler characteristic zero. The two Abelian orientations are distinct and the $\su$ fundamental is self-dual. Division by the vacuum partition preserves the leading term.
+\end{proof}
+
+The $\su$ fundamental after one ordinary step is $u(4\beta)^4\sim(4u)^4$. Higher labels cost order $\beta^{4j}$. Hence
+\begin{equation}
+ \frac{p_L(\MK f_\beta)}{p_{2L}(f_\beta)}\longrightarrow\frac{4^{4L^2}}4>1 .
+\end{equation}
+Both ordinary MK and plain Wilson doubling therefore give $\Dlt>0$ near zero, with the appropriate coarse input. For the interpolation of Sec.~\ref{scalar}, the coarse normalized log is $O_L(\beta^8)$ uniformly in $\alpha$, because a single nonconstant face integrates to zero. The fine log has a positive leading term of order six, while $B$ has order two by Taylor expansion of $\log F$. Thus the interior range test holds.
+
+To justify the vacuum order on side $N\ge4$, a used link must occur at least twice. A support consisting only of even labels and costing at most six has at most three faces and an exposed edge. For a nonempty odd cycle intersect it halfway between layers normal to an axis used by some face. Each nonempty intersection is a graph cycle of length at least four. Within degree six only one layer crossing is possible. Its two ends require a filling in each of the adjacent slices. Each filling must be one square, forcing the crossing to consist of its four walls. The resulting elementary cube has positive amplitude $m u^6$. There are four cubes per site. This proves the claimed order and coefficient.
+
+\begin{proposition}[Pressure-matched expansion]\label{pressurestrong}
+For fixed $N=2L\ge8$, the ordinary pressure match and its odd fractions satisfy
+\begin{align}
+ a&=1+\tfrac{16}{3}u^4+O_N(u^6),\label{as}\\
+ p_{\rm f}&=d A u^A(1+4A u^4+O_N(u^6)),\\
+ p_{\rm c}&=d (A/4)u^A(1+\tfrac{16}{3}A u^4+O_N(u^6)).
+\end{align}
+In particular $\defect_N>0$ for sufficiently small positive coupling at this side.
+\end{proposition}
+\begin{proof}
+On the fine even torus the total odd parity in each orientation is a multiple of the even area, by stack translation. The vacuum log per fine site is $4m u^6+O_N(u^8)$. After convolution the coarse normalized log begins at order at least $24$. The derivative of the bulk log per fine site at one is
+\[
+ \tfrac32(\beta u-\log F)=\tfrac{3m}{4}u^2+O(u^4).
+\]
+Divide the matching equation by $u^2$ and use the implicit function theorem at $a=1$ to get \eqref{as}.
+
+For the first correction to a winding sheet record above each base square the set of heights of its odd $12$ faces. A change across a base edge costs at least one mixed wall projecting to that edge. Any nonconstant set map changes across at least four edges. Indeed each partially filled row or column of a level set has at least two transitions. A strip costs at least $2N$, and a cut of four isolates a single square or its complement. With four extra units there can thus only be a single exceptional tile, moved by one transverse step and joined back by the four walls. This gives $4A$ choices. With a constant set of heights there is just one plane within the budget. Any additional closed odd support needs at least six squares. At most two new even faces would fit, but each off-plane square shares at most one edge with the sheet and one with the other new square. The remaining links rule this out. On the sheet itself two incident labels must agree by orthogonality.
+
+Each displaced sheet still glues to a torus. The vacuum denominator affects relative order six and higher. On the coarse torus the leading plane has weight $d\,u(a\beta)^A$ per position. A single additional label unit cannot close, and two units cost at least eight fine powers. The change in $u(a\beta)$ from \eqref{as} gives the stated coefficient.
+\end{proof}
+Thus $\log(p_{\rm f}/p_{\rm c})=\log4-(4/3)A u^4+O_N(u^6)$. The factor four is a transverse placement count. The correction favors the coarse fraction. The remainder depends on $N$, so this expansion cannot locate a transition at $A$ of order $u^{-4}$.
+
+
+\section{The singular weak-coupling integral}\label{saddles}
+
+Here $V=L^4$ and the group is $\su$, identified with the unit quaternions with round metric. Write $H=(2\pi^2)^{-1}$ for the Haar density relative to volume. In this section remove all common single-face factors and use
+\begin{equation}
+ \wt Z^\eta=\int e^{-\beta S^\eta}\dd U,\qquad
+ S^\eta=\sum_p(1-\eta_pX_p).
+\end{equation}
+A calculation solely on the smooth part of the ordinary flat set misses a logarithm. We evaluate a full normal slice at a central orbit. This also fixes the normalization needed when comparing two sizes.
+
+\subsection{Flat sets, stabilizers and the nonzero spectrum}
+
+Trivialize transport on a cut box. Interchanging two steps changes a flat transport by the prescribed central plaquette sign. The four torus generators commute except for the first two in the twisted sector, which anticommute. Conversely constant cut links realizing these relations realize the required signs. A conjugating element for the generators at one vertex extends by transport to the other vertices, since the path signs cancel in the intertwining relation. This proves classification up to simultaneous conjugation.
+
+An anticommuting pair consists of orthogonal pure unit quaternions. Conjugation is transitive on their ordered frames. Their common centralizer is $\{\pm1\}$, so the two remaining generators give four different orbits. Ordinary commuting tuples lie in a circle. Away from the $16$ central tuples their stabilizer is that circle and the moduli are four angles modulo simultaneous sign. The axis of any noncentral entry supplies a smooth local frame.
+
+The differential of a corrected face word at flatness is covariant curl $d_1$. The action Hessian is $d_1^*d_1$ and the orbit differential is covariant gradient $d_0$. In adjoint parallel frames the boundary holonomies commute. For one color with boundary phases $2\pi\phi_i$ the two symbols are multiplication and exterior multiplication by
+\begin{equation}
+ w_i=\exp(2\pi\ii(k_i+\phi_i)/L)-1,\qquad
+ \lambda_\phi(k)=|w|^2=4\sum_i\sin^2(\pi(k_i+\phi_i)/L).
+\end{equation}
+On a nonzero frequency the orbit volume acquires $|w|$. The three transverse singular values are each $|w|$, giving $|w|^{-3}$ after Gaussian integration. Together they leave $\lambda_\phi(k)^{-1}$. Complexification counts the eigenvalues with the real multiplicities. At zero frequency one infinitesimal stabilizer and four harmonic links remain.
+
+Let $D_j(L)$ denote the product of $\lambda_\phi(k)$ over momenta modulo $L$ when the first $j$ shifts are $1/2$ and the others zero. Omit the zero only in $D_0$. We suppress the side when it is fixed. The three twisted colors have shifts of types $1,1,2$. Each orbit has gauge volume $H^{-V}/2$ before applying its orbit Jacobian. Multiplying by $H^{4V}$ and integrating $9V$ normals gives
+\begin{equation}\label{zt}
+ \wt Z^\tau\sim\frac{2H^{3V}}{D_1^2 D_2}\left(\frac{2\pi}{\beta}\right)^{9V/2}.
+\end{equation}
+On a compact part of the ordinary regular locus the invariant color gives kernel dimension $3V-1+4$, exactly the orbit and moduli dimensions. This part contributes $O_L(\beta^{-(9V-3)/2})$. Both calculations follow by a finite cover of normal tubes, a positive uniform lower normal eigenvalue on compact pieces and Gaussian rescaling. Outside a neighborhood of all flats the contribution is exponentially small.
+
+\subsection{A tube around a central tuple}
+
+Central sign changes identify all $16$ tubes isometrically. In the normal exponential coordinates at the identity orbit split the fiber into constant links $A_\mu\in\R^3$ and mean-zero transverse variables $Y\in\ker d_0^*$ of dimension $9V-9$. The orbit volume is
+\begin{equation}
+ H^{1-V}V^{-3/2}D_0^{3/2}.
+\end{equation}
+Indeed, the diagonal stabilizer scales each of its three lengths by $\sqrt V$, and the nonzero gradient Jacobian is $D_0^{3/2}$. The normal fiber is integrated once at each orbit point. There is no further division by the stabilizer action on its vectors. The link volume has the additional factors $H^{4V}$, $V^6\dd^{12}A$ for the twelve constant coordinates, Euclidean $\dd Y$ and a smooth Jacobian equal to one at the origin.
+
+For fixed small $A$, translation invariance forces the $Y$ gradient at $Y=0$ to vanish, since the mean-zero space contains no invariant vector. Continuity gives a uniform positive lower bound on the $Y$ Hessian in a smaller tube. Rescale $Y$ by $\beta^{-1/2}$. A quadratic bound on the action increment and bounded third derivatives give a uniform Gaussian approximation with the factor
+\begin{equation}
+ (2\pi/\beta)^{(9V-9)/2}D_0^{-9/2}.
+\end{equation}
+The remaining multiplier of $e^{-\beta S^1(A,0)}$ is continuous, equal to one at zero, plus a uniform $o(1)$. A smooth cutoff equal to one near the orbit can be used. The outer transition region has at most the ordinary regular order.
+
+The quaternion commutator gives an exact constant-link action in a new variable,
+\begin{equation}\label{quartic}
+ S^1(A,0)=2V\sum_{\mu<\nu}|v_\mu\times v_\nu|^2,\qquad
+ v_\mu=\frac{\sin|A_\mu|}{|A_\mu|}A_\mu .
+\end{equation}
+The change of variables has unit Jacobian at zero. Write the $3$ by $4$ matrix $v=r\omega$, and call the sum of squared minors on the unit sphere $P_*(\omega)$. Its zero set is the rank-one manifold $nu\trp$ for $n\in S^2,u\in S^3$, modulo simultaneous sign. The differential gives the product metric, of quotient volume $4\pi^3$. By orthogonal row and column transformations reduce to the matrix with only its first entry equal to one. The six entries off the first row and column are orthonormal normals within the sphere. The quadratic part of $P_*$ is their squared norm. Hence
+\begin{equation}
+ J(t)=\int_{S^{11}} e^{-tP_*}\dd\omega\sim 4\pi^6 t^{-3},\qquad
+ J(t)\le C(1+t)^{-3}.
+\end{equation}
+The estimate follows by integration in finitely many normal charts and exponential decay outside. For $t=2\beta V r^4$ the radial measure is $t^2\dd t/[4(2\beta V)^3]$. Up to any fixed small positive radius $r_0$ this gives
+\begin{equation}
+ \int_0^{r_0} J(2\beta V r^4)r^{11}\dd r
+ \sim\frac{\pi^6}{8(\beta V)^3}\log\beta .
+\end{equation}
+A fixed annulus costs only $O_L(\beta^{-3})$. To freeze the continuous multiplier, bound its oscillation on an arbitrarily small ball, take the large-$\beta$ limit and then shrink the ball. Combining the factors from all central orbits gives
+\begin{align}
+ \wt Z^1&\sim H^{3V}\left(\frac{2\pi}{\beta}\right)^{(9V-3)/2}
+             \frac{\pi V^{3/2}}{8D_0^3}\log\beta,\label{z0}\\
+ G_L&=32\sqrt{2\pi}\frac{D_0(L)^3}{L^6D_1(L)^2D_2(L)} .\label{det}
+\end{align}
+Dividing \eqref{zt} by \eqref{z0} proves the asymptotic in \eqref{weakmain} for Wilson input. This accuracy does not determine an additive constant in the logarithmic denominator.
+
+\subsection{Stability at fixed depth}\label{depth}
+
+Divide each single-face kernel by its peak at the identity. At any fixed ordinary MK depth $k$ it has local form
+\begin{equation}\label{local}
+ e^{-\beta |X|^2/2}(1+o(1)),\quad |X|\le C\log\beta/\sqrt\beta,\qquad
+ \text{and global bound}\quad C_k e^{-c_k\beta |X|^2},
+\end{equation}
+where $X$ here is an angular logarithm and $C$ is any fixed constant. For Wilson input both claims follow from the cosine expansion and the chord bound. For induction power by four and integrate three increments, fixing the fourth by the product constraint. The sum of the four distances is at least the output distance. Reserve half the Gaussian decay for that distance and integrate the remaining three Gaussians at cost $O(\beta^{-9/2})$. At the identity integration on three balls of radius $\beta^{-1/2}$ gives the corresponding lower bound.
+
+For an output in the local ball, discard increments outside a sufficiently larger logarithmic ball. The global estimate makes this error negligible even against the smallest retained local Gaussian. The Baker--Campbell--Hausdorff error in the exponent is $O_k(\log^3\beta/\sqrt\beta)$ and the Haar Jacobians converge uniformly. Four Euclidean increments of covariance $I/(4\beta)$ add to covariance $I/\beta$. Division at the peak proves \eqref{local}. In the full lattice integral one bad face now costs faster than any power, while both sector integrals have polynomial size. Finitely many good faces have joint relative error $o(1)$. This proves the fixed-depth extension. The constants in this argument need not be uniform in the number of faces or the depth.
+
+
+\section{Determinant doubling at every integer side}\label{doubling}
+
+\subsection{Eliminating one momentum}
+
+Factor the quotient in \eqref{det} as $(D_0/D_1)^3(D_1/D_2)$. In each quotient change one axis from periodic to antiperiodic. For a transverse triple $v$ write
+\begin{equation}
+ x_L(v)=2L\arsh\sqrt{\sum_{i=1}^3\sin^2(\pi v_i/L)},\qquad
+ \ell(x)=2\log\tanh(x/2).
+\end{equation}
+For $y=x_L/(2L)$ each eigenvalue along the chosen axis is $2\cosh(2y)-2\cos\theta$. Factoring over the roots of $z^L=\pm1$ gives $4\sinh^2(Ly)$ in the periodic product and $4\cosh^2(Ly)$ in the antiperiodic one. At the zero triple the primed periodic product is $L^2$, by differentiating $z^L-1$ at one. Its partner is four. Thus $(L^2/4)^3$ cancels the side power in \eqref{det}. With $B_L=[-L/2,L/2)^3$, $\mathcal P=\Z^3\setminus\{0\}$ and $\mathcal A=(1/2,0,0)+\Z^3$,
+\begin{equation}\label{prod}
+ \log G_L=\log(\sqrt{2\pi}/2)+
+ 3\sum_{v\in\mathcal P\cap B_L}\ell(x_L(v))+
+ \sum_{v\in\mathcal A\cap B_L}\ell(x_L(v)).
+\end{equation}
+
+\subsection{One retained mode pays for all new modes}
+
+The half-open cubes nest, even when a grid point lies on a face. Every old term increases strictly. Indeed $L\sin(\pi|v_i|/L)$ increases for each nonzero component, and $L\arsh(s/L)$ increases for fixed $s>0$ by strict concavity. Apply the latter after the Euclidean norm of the three scaled sines.
+
+Keep only the gain at $v=(1/2,0,0)$. For $z=\pi/(2L)$, concavity gives $2\arsh(s)\ge\arsh(2s)$ and $2\sin(z/2)\le1$. The derivative of $\arsh$ exceeds $1/2$ on $[0,1]$. The sine chord bound therefore yields
+\begin{align}
+ x_{2L}-x_L&\ge L(2\sin(z/2)-\sin z)
+ =4L\sin(z/2)\sin^2(z/4)\ge Lz^3/\pi^3=\frac{1}{8L^2}.
+\end{align}
+Both arguments are at most $\pi$ and $\ell'(x)=2/\sinh x>4e^{-\pi}>1/8$ there. This one gain exceeds $1/(64L^2)$.
+
+Each new point has a coordinate of absolute value at least $L/2$. Consequently $x_{2L}\ge4L\arsh(1/\sqrt2)>5L/2$. For $x\ge5$,
+$-\ell(x)=4\arth(e^{-x})<5e^{-x}$. Counting with multiplicity gives at most $32L^3$ new points, so the cost is below $160 L^3 e^{-5L/2}$. Relative to the single gain bound it costs at most
+\begin{equation}\label{margin}
+ 10240 L^5 e^{-5L/2}\le 10240\cdot10^5 e^{-25}<1/65\qquad(L\ge10).
+\end{equation}
+The value at ten is $0.01422125451772315\ldots$ and consecutive ratios are at most $(11/10)^5 e^{-5/2}<1$. This leaves strictly more than $(1-1/65)/(64L^2)=1/(65L^2)$.
+
+For $2\le L\le9$ use the upper endpoint of $G_L$ and lower endpoint of $G_{2L}$ in $1-G_L/G_{2L}$, a lower bound for the logarithmic gain. The eight rational endpoint tests all exceed $1/(65L^2)$. A separate four-dimensional product computes the following stronger bounds by taking logarithms directly.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+$L$ & 2&3&4&5&6&7&8&9\\
+\midrule
+$L^2\log(G_{2L}/G_L)>$ &4.8409&8.8407&8.4891&7.1559&6.1295&5.5070&5.1441&4.9242\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Thus the small cases and \eqref{margin} exhaust all integer sides. No fitted finite-size remainder is used.
+
+\subsection{The limit and two truncations}
+
+Extend the grid summands by zero outside $B_L$. The sine chord and the chord of $\arsh$ on $[0,\sqrt3]$ imply $x_L(v)\ge4\arsh(\sqrt3)|v|/\sqrt3$. This gives a summable exponential majorant on both grids. The limit in \eqref{prod} replaces $x_L$ by $2\pi|v|$ and removes the box. In particular it is finite after taking logs, hence $G_\infty>0$.
+
+For a reproducible enclosure retain $\|v\|_\infty<23$. In shell $j\le\|v\|_\infty<j+1$, either grid has at most $(2j+3)^3$ points. With the two weights the omitted log cost in that shell is at most $20(2j+3)^3e^{-2\pi j}$. The ratio of successive bounds is below $8e^{-2\pi}<1/2$. Add twice the first bound as a radius before exponentiation. In a separate calculation retain Euclidean length below $30$, collecting multiplicities by $4|v|^2$. The same enclosing cube count bounds the omitted log by $40\cdot63^3e^{-60\pi}<1.373\cdot10^{-75}$. The first calculation gives the interval
+\begin{equation}\label{ginterval}
+ G_\infty\in 10^{-42}[g,g+1],\qquad
+ g=734079444239892904116028977450936608181552 .
+\end{equation}
+The independent enclosure lies inside it. The direct calculation of \eqref{det} for every side from $2$ through $64$ also agrees with the reduced products wherever both were evaluated. This proves Theorem~\ref{mainB}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/spectrum.pdf}
+\caption{\label{figdet}Finite-side coefficients from the complete momentum products. Left, $G_L$ approaches the dashed infinite-side value. Right, the scaled log gain for integer $L$ through $32$. The horizontal line marks $1/65$. The proof beyond the finite range uses one shifted mode and an exponential bound on added modes.}
+\end{figure}
+
+\section{Weak comparison depends on the power}\label{powerweak}
+
+\subsection{Ratio and bulk at a moving root}
+
+For $f=\MK^k f_\beta$, with $k$ fixed, Theorem~\ref{mainB} gives
+\begin{equation}
+ \lim_{\beta\to\infty}\bigl[\log R_{2L}(f)-\log R_L(\MK f)\bigr]
+ =\log(G_{2L}/G_L)>0 .
+\end{equation}
+Plain doubling has the same limit, as does shifting the coarse Wilson coupling by any fixed additive constant. Both endpoint ratios vanish, so eventually the match of Proposition~\ref{range} is interior. It remains to check the bulk range, since the matching $\alpha$ can move.
+
+Restoring the $6V$ normalized peaks of size comparable to $\beta^{3/2}$ in \eqref{z0} gives
+\begin{equation}\label{logs}
+ \log Z_L^1(f)=(9V/2+3/2)\log\beta+\log\log\beta+O_{L,k}(1).
+\end{equation}
+Also $\int f^4\asymp\beta^{9/2}$ by \eqref{local}, so the fine log $z$ and the scalar $B$ of Sec.~\ref{scalar} have coefficients $72V+3/2$ and $108V$ on $\log\beta$.
+
+Expand the diluted coarse product by subsets of omitted faces. For $m\ge4$ omissions, a translate and permutation of the independent family in Lemma~\ref{ind} loses at most $\lfloor m(3V-3)/(6V)\rfloor$ of its members by averaging. Integrate the remaining independent factors at cost one and bound the rest by their peaks. The resulting exponent is at most
+\begin{equation}
+ \tfrac32\big(3V+3-m+\lfloor m(3V-3)/(6V)\rfloor\big)\le9V/2 .
+\end{equation}
+For one to three omissions use the cube identity. When the other five faces are present, parallel transport expresses a missing face as a product of their conjugates or inverses. A face belongs to four cubes. Another face blocks at most one except at side two, where an opposite parallel face can block two. To block all four with two opponents requires opposite translates in both transverse directions. Those translates cannot both be blocked in turn, since they differ in two directions. Thus the missing set can be peeled in an order restoring one face at a time. Triangle and Cauchy inequalities bound the full squared-distance sum by a fixed multiple of the retained one. The global Gaussian bound in \eqref{local} then gives the full ordinary integral at a constant multiple of $\beta$ with $m$ peak factors lost.
+
+For fixed $\alpha>0$ the full term, weighted by $\alpha^{6V}$, dominates. Thus for fixed interior $\alpha$,
+\begin{equation}
+ \frac{z-y(\alpha)}B\longrightarrow
+ \frac{72V+3/2-(9V/2+3/2)}{108V}=\frac58 .
+\end{equation}
+Uniformly in $\alpha$ the expansion gives $y\le(9V/2+3/2)\log\beta+O_{L,k}(\log\log\beta)$. Keeping the empty term for $\alpha\le1/2$ and the full one otherwise gives $y\ge-6V\log2$ eventually. Since $72V+3/2<108V$, the required bulk quotient is strictly between zero and one even at a moving root. The fixed-$\alpha$ limit need not follow from these uniform bounds.
+
+\subsection{The ordinary pressure equation}
+
+For Wilson input and $1\le a\le4$ the scalar in \eqref{power} contributes $36V(a-1)\log\beta+O_L(1)$ by the single-face Laplace estimate. The coarse normalized kernel has leading precision $a\beta/4$ by convolution. Its ordinary log has the coefficient in \eqref{logs}. The local estimates are uniform on this compact power interval. Comparing coefficients with $72V+3/2$ proves that the endpoints straddle the fine log for large $\beta$. Strict increase as in Sec.~\ref{root} gives a unique root and
+\begin{equation}
+ a\longrightarrow a_\infty=1+\frac{72-9/2}{36}=\frac{23}{8}.
+\end{equation}
+At this power the coarse ratio has the extra factor $(32/23)^{3/2}$ because the two logarithms of precision have ratio tending to one. Since $\log(1+R)=R+O(R^2)$,
+\begin{equation}\label{signedweak}
+ \lim_{\beta\to\infty}\beta^{3/2}\log\beta\,\defect_N
+ =W_N=(32/23)^{3/2}G_{N/2}-G_N .
+\end{equation}
+For comparison with the undiluted MK step, the following values are rounded to eight decimal places.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$N$&8&12&16&24&32\\
+\midrule
+$W_N$&$-0.02290234$&$0.27038155$&$0.36896771$&$0.42829053$&$0.44727260$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Taking $N\to\infty$ after the weak limit leaves $G_\infty[(32/23)^{3/2}-1]>0$. This is compatible with a fixed-$\beta$ area bound whose exponent or onset deteriorates as $\beta$ increases.
+
+\subsection{Why the endpoint needs a separate calculation}\label{fold}
+
+There is an additional singular limit along the actual path. At $t<1$ put $h=1-t+a_\infty t/4$, $b=a_\infty t/(1-t)$. In one color of shift type $j$ let $\Pi_j$ be the orthogonal projection onto the curl image compressed to the retained faces. Define
+\begin{equation}
+ D_j^*(t)=\log\det(I+b\Pi_j),\qquad S_*=2D_1^*+D_2^*-3D_0^* .
+\end{equation}
+Then on compact subintervals of $0\le t<1$ the leading ratio and insertion are
+\begin{equation}\label{inside}
+ \lim_{\beta\to\infty}\frac{R(t)}{R(0)}
+ =h^3(1-t)^{-9/2} e^{-S_*/2},\qquad
+ \lim_{\beta\to\infty}\Delta(t)=3h'/h+\frac9{2(1-t)}-S_*'/2 .
+\end{equation}
+Indeed, restrict the weighted Hessian to the original nonzero normals. The rectangular determinant identity gives the factor $(1-t)^{\rank d_1}\det(I+b\Pi_j)$ relative to its unweighted determinant. The orbit Jacobian is unchanged. The twisted nonzero rank exceeds the ordinary central rank by nine. The leading constant-mode curls in \eqref{quartic} are constant two-forms. Their weighted inner product with an ordinary curl vanishes by summation by parts, because each weight is independent of its own two in-plane coordinates. Their squared norm is multiplied by $h$. In the normal integration this orthogonality removes the possible quadratic-in-$A$ linear source for $Y$. Higher terms in that source contain the constant curvature times $O(|A|)$, so completing the square changes its squared norm by relative $O(|A|^2)$. The radial integral consequently supplies $h^{-3}$ to the ordinary leading term.
+
+For differentiation remove the action constants and let $t$ vary in a small complex neighborhood of a compact interior interval. The real parts of all weights have a common positive lower bound. After division by each sector's unweighted asymptotic scale, domination by the positive integral at that lower stiffness gives a locally bounded analytic family. Real convergence, normal families and Cauchy's formula give derivative convergence wherever the limiting denominators are nonzero.
+
+In a face-centered Fourier basis the projection at nonzero momentum is $(s\wedge)(s\wedge)^*/|s|^2$ with $s_i=2\sin(\pi(k_i+\phi_i)/N)$. Set the zero block to zero. Folding by translations of two groups $16$ aliases. A retained $ij$ row combines four aliases with fixed $i,j$ bits and coefficient $1/2$, producing a $24$ by $24$ Gram matrix. Positive-pivot elimination and its derivative give the numerical check of \eqref{inside}. At zero the result is $27/64$, also obtained from \eqref{left}. At $t=1$, idle links remain Haar and \eqref{right} gives $-3(a_\infty-1)/(2a_\infty)=-45/46$ by varying the retained stiffness in the same local analytic argument. At $N=12$, for example, the interior limiting insertion at $t=0.99999999$ is positive. We do not integrate \eqref{inside} across this endpoint to obtain \eqref{signedweak}.
+
+
+\section{Iteration of the character density}\label{enter}
+
+There are two experiments. The first uses the same numerical couplings in the two groups. The second matches the fundamental means and follows the trajectories longer. Neither fits the intermediate densities back to a Wilson family.
+
+\subsection{The map and a norm for its tail}
+
+Keep one copy of each nonnegative index. Put $a_j=d_j c_j$ and let $w_j=d_j$ for $\su$, $w_0=1$, $w_j=2$ for positive circle frequencies. The norm is $\sum_j w_j|a_j|$. In $\su$ the product of labels $i,j$ contains each index $|i-j|,|i-j|+2,\ldots,i+j$ once. On the circle one adds signed indices, counting both opposite pairs at zero. Positivity and evaluation at the identity give submultiplicativity of the norm, with equality for nonnegative sequences. Squaring twice yields the amplitudes $q_j$ of $f^4$, so
+\begin{equation}\label{update}
+ c'_j=\left(\frac{q_j}{d_j q_0}\right)^4.
+\end{equation}
+All infinite products used in this description are absolutely convergent in the norm, starting from the Wilson series.
+
+\begin{lemma}[Propagation of omitted mass]\label{tail}
+Suppose the retained amplitudes through $K$ have norm bounded by $M$ and the remaining mass is at most $T$. Form the fourth power of the retained polynomial through $4K$, with amplitudes $\widehat q_j$. Put
+\begin{equation}
+ e=4T(M+T)^3,\qquad U=\sum_{K<j\le4K}w_j|\widehat q_j|.
+\end{equation}
+Enlarge each retained $\widehat q_j$ by $e/w_j$, including the scalar. If $D>0$ is a lower bound for the enlarged scalar, the new omitted mass is at most $((U+e)/D)^4$.
+\end{lemma}
+\begin{proof}
+A telescoping product bounds the fourth-power error in norm by $e$. For a single exact label the output mass $w_jd_j c'_j$ is the fourth power of $w_jq_j/q_0$ divided by $(w_jd_j)^3$. Sum over the high indices and majorize the sum of fourth powers by the fourth power of the sum.
+\end{proof}
+
+For the first experiment use $K=124$. By the positive series for $I_j$, the ratio of successive initial omitted masses is bounded by
+\[
+ r=\frac{\beta}{2(K+2+s)}\left(\frac{K+3}{K+2}\right)^2<1/10.
+\]
+Use the first omitted weighted term divided by $1-r$. The implementation adds the fusion ranges by parity and accumulates downwards with interval subtractions. At every step the preceding tail is carried into both the numerator and denominator. An independent implementation with $K=132$ uses positive range sums and initializes consecutive Bessel ratios backwards from $[0,x/(2H+2)]$ at order $H$, using $r_i=x/(2(i+1)+xr_{i+1})$. A third check with $118$ retained positive indices uses directed decimal arithmetic and symmetric Laurent polynomials.
+
+\subsection{The ten-step records}
+
+Each group is evaluated at the couplings $\beta\in\{j/2:1\le j\le40\}\cup\{2.3\}$. Recording steps zero through ten gives $902$ rows, comprising $82$ initial states and $820$ updates. The records contain $2706$ nonconstant coefficients at labels one through three and all $820$ signed changes of
+\begin{equation}\label{eff}
+ K_{\rm eff}(f)=-\frac{\dim G}{2\log c_1(f)} .
+\end{equation}
+At each recorded state the propagated tail is less than $10^{-50}c_1$. This relative criterion matters at small input. For $\su$ at $\beta=0.5$ the step-ten fundamental is $1.15539757727596128\ldots\times10^{-172500}$.
+
+The first change of \eqref{eff} is positive for $38$ of the $41$ non-Abelian inputs, and every change from step two through step ten is negative for all $41$ inputs. On the circle the number of positive changes falls from $40$ at step one to $37$ at step ten. The sign of a first step is therefore a poor substitute for a trajectory. In particular the asymptotic changes in Sec.~\ref{drift} are fixed-depth limits.
+
+There is also a symbolic enclosure on the whole interval $1/2\le\beta\le20$. Start with $H_0=e^{\beta X}$ and iterate $H_{k+1}=(H_k^4)^{*4}$ without normalization. Write $A_{j,k}$ for the amplitude divided by $d_j$. The normalized coefficient is $A_{j,k}/A_{0,k}$. With $m=16^k$ input copies, all Taylor coefficients are nonnegative by fusion. Truncate globally after degree $256m$ to obtain $P_{j,k}$. The cutoff is finite since order $n$ carries no label exceeding $n$. For $0\le j\le3$ the highest label at order $j$ initially supplies at least $(1/4)^j/(j!\,d_j)\ge1/2000$. Keeping label $j$ in one factor and zero in the other three of each product gives $P_{j,k}\ge2000^{-m}$ using degree at most $3m$. Positivity gives
+\[
+ 0\le A_{j,k}(\beta)-P_{j,k}(\beta)\le2^{-256m} A_{j,k}(2\beta)\le 2^{-256m}e^{40m}.
+\]
+Thus $P_{j,k}/P_{0,k}$ bounds the answer up to a multiplicative factor $1+(2000e^{40}2^{-256})^m$ in either direction. The large polynomials are specified by this construction. Only the pointwise records were numerically evaluated.
+
+\subsection{Entry at equal initial means}
+
+Put $p_j=w_jd_jc_j$ here only, and sum these masses over positive odd and positive even labels to get $O$ and $E$. The absolute character bound $|\chi_j|\le d_j$ yields
+\begin{equation}\label{center}
+ 5O+E<1\quad\Longrightarrow\quad
+ \sup_U\left|\frac{f(U)-f(-U)}{f(U)+f(-U)}\right|
+ \le\frac{O}{1-E}<\frac15 .
+\end{equation}
+This is sufficient for the sign estimate \eqref{centerratio} at that density. The other test uses the $\su$ Wilson benchmark at $0.8232$, whose fundamental is $0.2002245631455311\ldots$. Match the circle input by $u_{\ab}(\beta')=u_{\su}(\beta)$. The derivative of the tilted mean is a strictly positive variance, ensuring a unique inverse.
+
+\begin{table}[tb]
+\caption{\label{entries}Equal-mean comparison. The middle columns give the first passing depths for the $\su$ upper comparator. The circle column at right gives the fundamental at the last tested depth. Decimal inputs in the second column are rounded displays of interval inversions.}
+\centering
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$\beta$ & $\beta'$ & All labels & $5O+E<1$ & $\su$ $c_1$ at $k=1$ & $\ab$ $c_1$ at $k=24$\\
+\midrule
+2.3&1.09571694&6&8&0.502522&0.601184\\
+3&1.39067926&9&11&0.593854&0.676948\\
+4&1.77958334&13&14&0.679187&0.741641\\
+6&2.47929981&21&22&0.774719&0.810138\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/flows.pdf}
+\caption{\label{figflow}Fundamental coefficient of the iterated density. Numbers on both panels give the initial $\su$ coupling. Open circles mark the first crossing of the dashed benchmark. The left curves stop at the first sufficient center test. Each right curve is followed through step $24$. Segments join discrete observations.}
+\end{figure}
+
+For Table~\ref{entries} the first output is initialized directly at $c_j(f_{4\beta})^4$. Bound the initial tail by twice the first omitted weighted fourth power of the Bessel majorant $(2\beta)^j s!/(j+s)!$, valid here by the ratio test. Subsequent steps use $K=256$. On $\su$ the Laurent coefficient at frequency $n\ge0$ is $\sum_{j\ge n,\ j\equiv n\bmod 2}(j+1)c_j$. Square twice, subtract the coefficient at $n+2$ from that at $n$ and divide by $n+1$ to recover the normalized representation convention before scalar division. Lemma~\ref{tail} encloses every prior omission. The independent repetition uses cutoff $220$. The $151$ positive-depth records include $55$ non-Abelian and $96$ circle steps. In both groups a previous failure of \eqref{center} follows from the partial masses alone. At a pass one may charge the entire missing mass five times.
+
+\subsection{Closing the unbounded label range}
+
+For $\su$ the computation checks $p_j<5^j/j!$ up to $256$ after every step. At a candidate crossing it also compares $c_1$ directly and the labels $2$ through $256$ with the lower Wilson bound $e^{-0.8232}(0.4116)^j/(j+1)!$. This follows from the first term of the Bessel series and $F(\beta)\le e^\beta$.
+
+For $j\ge257$ the first output mass is bounded by $(j+1)^2(20^j/j!)^4$. This is below the envelope at $257$, and its ratio relative to that envelope decreases since
+\[
+ \left(\frac{j+2}{j+1}\right)^2\frac{20^4}{5(j+1)^3}<1 .
+\]
+For the induction a product giving label $j$ must have total degree at least $j$. Under the envelope, the total available mass is at most the tail of $e^{20z}$ at $z=1$, hence at most $2\cdot20^j/j!$. The scalar normalizer is at least one by Jensen. After convolution the mass is bounded by
+\begin{equation}
+ (2\cdot20^j/j!)^4<\frac{0.4^j}{3(j+1)!}<\frac{e^{-0.8232}(0.4116)^j}{(j+1)!}.
+\end{equation}
+The first inequality is checked by integers at $257$ and persists since $(20/(j+1))^4(j+2)/0.4<1$ decreases. This also propagates the envelope. Earlier steps already miss the fundamental cutoff. These comparisons prove Theorem~\ref{mainC}. A bound for the comparator at entry says nothing about the difference of the two logarithmic slacks in \eqref{jensen}. The finite circle test likewise does not determine the ultimate fate of the circle flow.
+
+
+\section{The drift of the full density}\label{drift}
+
+Let $d_G=3,1$ be group dimension. In angular metric the heat kernel of $\Delta/2$ at time $t$ has fundamental coefficient $e^{-d_G t/2}$. The eigenvalues of $-\Delta$ are $j(j+2)$ for $\su$ and $j^2$ on the circle. This explains the definition \eqref{eff}. The expansion below separates the first Wilson step from the later nearly Gaussian steps.
+
+\begin{proposition}[Fixed-depth change]
+For every fixed $k\ge0$,
+\begin{equation}\label{driftr}
+ \lim_{\beta\to\infty}\big(K_{\rm eff}(\MK^{k+1}f_\beta)-K_{\rm eff}(\MK^kf_\beta)\big)
+ =\begin{cases}
+ -1/4+(5/8)16^{-k}&\su,\\
+ (3/8)16^{-k}&\ab .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use a local logarithm $X$ of length $\theta$, $x=\sqrt\beta X$. Up to a scalar write the kernel as heat at time $1/K$, $K=\beta+O(1)$, multiplied by
+\begin{equation}
+ 1+\frac{q}{24\beta}|x|^4+o(\beta^{-1}).
+\end{equation}
+The local heat factor is $(\theta/\sin\theta)^s e^{-K\theta^2/2}$ up to a scalar and exponentially small images. Periodize the Gaussian for the circle. For the sphere differentiate the periodic Gaussian Fourier expansion and divide by $\sin\theta$ in the character formula, pairing opposite images at zero. Expanding cosine and $\log(\theta/\sin\theta)$ gives $K=\beta+s/3$, $q=1$ initially.
+
+Powering by four turns the pure heat part into heat of precision $4K-s$ to the required accuracy, since the excess amplitude has logarithm $3s\theta^2/6+O(\theta^4)$. Convolution of four pure heat kernels divides this precision by four exactly. For the perturbation each of the four scaled increments conditional on sum $x$ has limiting mean $x/4$ and covariance $3I/16$. The expectation of the sum of their fourth powers of length has quartic term $4|x/4|^4$. Its constant is immaterial and its quadratic part shifts $K$ by a bounded amount. Including powering gives $q'=4\cdot4q/4^4=q/16$.
+
+For precision of this calculation, on every logarithmic ball of Sec.~\ref{depth} the remainder can be taken $O(\beta^{-3/2}(1+\log\beta)^p)$ for some fixed $p$ at each step. Taylor's formula starts the induction. In the conditional integral the group law and Haar factors change the leading Euclidean density by relative $O(\beta^{-1/2}(1+\log\beta)^p)$. This multiplies the perturbation of order $\beta^{-1}$, since the pure heat term was convolved exactly. The discarded region is negligible by the larger-ball argument of \eqref{local}.
+
+The fundamental is the normalized expectation of $\cos\theta$. Subtracting the pure heat value leaves at leading order
+\[
+ -\frac{q}{48\beta^2}\cov(|x|^2,|x|^4)
+ =-\frac{q\,d_G(d_G+2)}{12\beta^2}
+\]
+by the first three moments of a standard Gaussian squared length. Normalization multiplies the remaining error by an additional factor of order $1-\cos\theta$ in the integral. Taking logs and inverting yields $K_{\rm eff}=K-(d_G+2)q/6+o(1)$. Apply this before convolution to the powered density, where the large parameter is $4\beta$ and $q$ is unchanged in the new scaling. Divide the resulting inverse time by four. Subtracting the original value gives $-s/4+(d_G+2)q/8$ with $q=16^{-k}$.
+\end{proof}
+
+At $k=0$ the $\su$ change is $3/8$. The heat curvature change alone is $-1/4$. The two first-step formulas agree with the integer area-factor calculation in \cite{driftref}, Theorem~3.1. Wilson matching and inverse effective time differ by an asymptotically constant offset, which drops out of a first difference. The factor $16^{-k}$ records what survives of the quartic term upon further iteration.
+
+\subsection{Comparison with the one-loop coefficient}
+
+For $\mathrm{SU}(n)$ use $\langle X,Y\rangle=-\tr(XY)/n$ and $\beta=2n/g^2$. The Killing form is $2n\tr(XY)$, so the Ricci tensor of the bi-invariant metric is $n^2/2$ times the metric. Equivalently the quadratic heat amplitude log is $n^2|X|^2/24$. Under power $b^2$ the extra amplitude reduces precision by $(b^2-1)n^2/12$ before dividing by $b^2$. Compare the resulting decrement to the pure-gauge one-loop input $\mu\,dg/d\mu=-11ng^3/(48\pi^2)+O(g^5)$ \cite{gw,politzer}. The respective decrements are
+\begin{equation}
+ C_{\rm heat}=\frac{n^2}{12}(1-b^{-2}),\qquad
+ C_{\rm loop}=\frac{11n^2}{12\pi^2}\log b.
+\end{equation}
+At $n=b=2$ the second is $0.25751180683317054683\ldots$, larger than the first by more than $0.00751$. For $b>1$ the slope $(1-b^{-2})/\log b$ strictly decreases from two to zero since $2\log b<b^2-1$. There is exactly one crossing above one,
+\begin{equation}
+ 11\log b_*=\pi^2(1-b_*^{-2}),\qquad b_*=1.92568097375227511110\ldots .
+\end{equation}
+Here real $b$ compares scalar formulas. No positive fractional convolution, nonperturbative running or twist inequality is inferred.
+
+\section{An Abelian test of the quantifiers}\label{circle}
+
+An order-two circle twist separates three questions. Plain doubling, one power-four step and a whole orbit need not give the same answer.
+
+\subsection{The action minimum}
+
+Each $12$ slice has corrected total angle $\pi$ modulo $2\pi$. For $n=L^2\ge4$ reduce the absolute angles to sum $\pi$, which cannot raise their cost. At a minimum a zero angle together with an angle strictly between zero and $\pi$ would allow a cost-decreasing transfer. The remaining boundary case costs two, above the equal split. Interior stationarity gives a common sine. One obtuse angle and $n-1$ supplementary acute angles would sum to more than $\pi$. Thus the minimum is the equal split.
+
+To realize it, undo the stack sign, leaving face phases of product one on a slice. Solve for links by leaf elimination on a dual spanning tree and copy the slice transversely. All other faces must be flat at the minimum. The cube relation forces the same sign of the angle on every slice. Both minimizing fibers are translates of the ordinary flat kernel of the link-to-face homomorphism, with positive normal Hessians. Consequently
+\begin{equation}
+ \log R_L(f_\beta)=-\beta E_L+O_L(1),\qquad
+ E_L=L^4(1-\cos(\pi/L^2)).
+\end{equation}
+Strict decrease of $\sin x/x$ on $(0,\pi/2]$ gives $E_{2L}>E_L$. The plain fine-minus-coarse log difference tends to minus infinity even if the coarse coupling is changed by a fixed additive constant.
+
+\subsection{The first power-four step}
+
+At coarse angle $t$, four Wilson increments at coupling $4\beta$ share the angle. Near the minimizing angles the kernel divided by its peak has leading form
+\begin{equation}
+ (\cos(t/4))^{-3/2}e^{-16\beta(1-\cos(t/4))}(1+o(1)).
+\end{equation}
+Indeed, keep the increments in the compact integral. Each slice now splits $\pi$ among $4L^2$ increments. The two constant corrected fields remain the only minimizing curvatures. The three internal sum-zero directions at each face give the prefactor, and the Schur complement leaves curvature $\cos(t/4)$. The minimum action is exactly $E_{2L}$.
+
+Put $V=L^4$, $z=\cos(\pi/(4L^2))$, $u_*=1-z$. At volume $M$ let $T_M$ be the projection onto $12$ faces compressed to the curl image. Its spectrum lies in $[0,1]$ and $\tr T_M=(M-1)/2$ by symmetry of six orientations and curl rank $3(M-1)$. Tangent and chord bounds give
+\begin{equation}
+ \frac{(M-1)u_*}{4}\le A_M=-\frac12\tr\log(I-u_*T_M)
+ \le-\frac{(M-1)\log z}{4}.
+\end{equation}
+The saddle multiplicities cancel between the two log ratios. Hence for \eqref{D},
+\begin{align}
+ \lim_{\beta\to\infty}\Dlt
+ &=A_{16V}-A_V+\frac32V\log z
+ \ge \frac{(16V-1)u_*+(7V-1)\log z}{4}>0 .
+\end{align}
+The last step uses $-\log z\le u_*/z$ and $z>1/2$. For $L=2$ the lower bound exceeds $0.68654$, whereas $E_4-E_2=0.2326767157\ldots$. The trace bounds squeeze the subsequent large-side limit to $9\pi^2/128$. Thus failure of plain doubling does not locate a failure of the first ordinary MK comparison.
+
+A separate Gaussian control keeps all harmonic sectors in compact Maxwell theory. For the parity modulation of Sec.~\ref{fold}, the constant curvature is orthogonal to exact forms and the determinants cancel. In four dimensions the harmonic energy has no side factor. The model ratio is
+\begin{equation}
+ \frac{\Theta_1(\beta h)}{\Theta_0(\beta h)},\qquad
+ \Theta_j(x)=\sum_{k\equiv j\bmod 2}e^{-\pi^2 x k^2/2}.
+\end{equation}
+The certificates include positive, side-independent losses for this harmonic model continued to $t=1$. The Wilson question at fixed coupling requires different input. Spreading the twist uniformly, then applying Jensen and reflection of angles to the retained ensemble, gives $R_L(g_a)\ge e^{-a\beta E_N/4}\ge e^{-a\beta\pi^2/8}$. Only one fourth of the $12$ planes carry the power $a$, and the ordinary sine mean vanishes. A positive limiting loss would follow if $a\le a_0$ eventually and $\limsup_N R_N(f_\beta)<e^{-a_0\beta\pi^2/8}$. This fine-sector upper bound is missing. In particular a Villain-model statement cannot simply be substituted for a Wilson bound on these tori \cite{guth,fs,garban}.
+
+
+\section{Two conditional estimates on an open cell}\label{cells}
+
+The character map retains only single-face interactions. A complementary question asks whether local minimization can control the variables integrated out in a block. It is important to specify the fiber before asking about its Hessian. Every edge of the open $\{0,1\}^4$ cell belongs to the topological boundary, so fixing the entire boundary leaves no variables.
+
+Take $\beta>0$ and use the action $S=\beta\sum_p(1-X_p)$, the product round metric and normalized Haar measure. Chord distance is the Euclidean distance of unit quaternions. Label vertices by bit masks. Edge $(x,j)$ goes to $x+j$ with bit $j\in\{1,2,4,8\}$ clear in $x$. Pin to one the $15$ tree edges for which all bits below $j$ are clear. Each nonzero vertex has one parent, obtained by clearing its lowest set bit. Boundary perturbations are measured in this fixed frame. Boundary-only faces enter the normalization.
+
+\subsection{Four free edges}
+
+Let the free set be $(1,2),(13,2),(2,4),(4,8)$, conditioning on the other thirteen nontree edges. Each free edge occurs in three faces. These triples are disjoint, and each triple contains one identity staple. This follows by listing each face as the word at $(x,i),(x+i,j),(x+j,i)^{-1},(x,j)^{-1}$ for clear bits $i<j$. Denote the three oriented staples by $C_{e,j}$, so the scalar part is $U_e\cdot C_{e,j}$ in $\R^4$. Put $H_e=\sum_j C_{e,j}$ and $r_e=|H_e|$.
+
+For all $r_e>0$ the unique minimizer is $U_{*,e}=H_e/r_e$. With $V_e=U_eU_{*,e}^{-1}$, boundary data $W$ and boundary-only action $S_b$,
+\begin{align}
+ S-S_{\min}&=\tfrac{\beta}{2}\sum_e r_e|V_e-1|^2,\\
+ \frac{Z(W')}{Z(W)}
+ &=e^{S_b(W)-S_b(W')}\prod_e\frac{F(\beta r_e(W'))}{F(\beta r_e(W))}.
+\end{align}
+These follow by translation of the Haar variables. The intrinsic Hessian in each tangent color on edge $e$ is $\beta r_e(1-|V_e-1|^2/2)$, since the acceleration of a round geodesic of speed $v$ is $-v^2 U_e$.
+
+Within a fixed circle define $W(h)$ by giving phase $h$ to $(3,4)$, $(9,2)$, $(1,8)$, phase $-h$ to $(5,2)$, $(1,4)$, $(3,8)$, and zero to the other boundary links. Start at $h_0=0.10$, allow arbitrary linkwise chord changes of at most $\eps$, and recompute the minimizer. Write $H_*=h_0+2\arcsin(\eps/2)$ and $c_\delta=1-\delta^2/2$.
+
+\begin{proposition}[Sharp relative estimate]\label{sharp}
+For $H_*<2\pi/9$ and $0\le\delta<\sqrt2$, the best uniform Hessian lower bound on $\max_e |V_e-1|\le\delta$ is
+\begin{equation}
+ \lambda_*=\beta c_\delta(1+2\cos(3H_*)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Both nonconstant staples per edge have distance at most $3H_*$ in angle from one, by bi-invariance. Project their sum with the identity staple onto the real axis. This gives $r_e\ge1+2\cos(3H_*)>0$. On $W(H_*)$ the first triple has phases $(0,-3H_*,3H_*)$, giving equality. Choose the relative chord on that edge equal to $\delta$. At $H_*=2\pi/9$ the staple sum vanishes and an entire link becomes free.
+\end{proof}
+Thus the supremal perturbation radius for strict positivity, $2\sin((2\pi/9-h_0)/2)$, is excluded. For a prescribed positive margin $M\le\beta c_\delta(1+2\cos(3h_0))$ the largest closed radius is
+\begin{equation}
+ 2\sin\left[\tfrac12\left(\tfrac13\arccos\left(\frac{M/(\beta c_\delta)-1}{2}\right)-h_0\right)\right].
+\end{equation}
+Strong convexity on this relative ball does not imply contraction of the background map. The two nonconstant staples of the first edge have disjoint supports. Shift the six input phases with signs chosen to add $3t$ to each staple phase. The minimizing phase has derivative $6\cos(0.3)/(1+2\cos(0.3))>1$. The radial derivative vanishes, so the conditional mean derivative is multiplied by $u(\beta r_e)$ and still exceeds $1.54$ at $\beta=2.3$.
+
+\subsection{Seven interacting links}
+
+Condition instead on the two spatial three-cubes in directions $1,2,4$. The eight joining links in direction $8$ form a cube graph of spins $U_i\in S^3$, with one pinned root and seven free vertices. Spatial links induce orthogonal left-right transports $T_{ij}$ with $T_{ji}=T_{ij}\trp$. The mixed energy is
+\begin{equation}
+ S_m/\beta=\frac12\sum_{\{i,j\}}|U_i-T_{ij}U_j|^2 .
+\end{equation}
+If each spatial link has chord at most $\eps$ from one, then $\|I-T_{ij}\|\le2\eps$. The constant competitor gives $S_m(U_*)/\beta\le24\eps^2$ at a minimum. The pinned scalar Laplacian has bottom $\gamma=3-\sqrt7$. Indeed the adjacency matrix on radial functions on layers $1,2,3$ is
+\begin{equation}\label{layers}
+ \begin{pmatrix}0&2&0\\2&0&1\\0&3&0\end{pmatrix}.
+\end{equation}
+The off-diagonal counts in row order are $2,2,1,3$. Its positive eigenvector at $\sqrt7$ lifts to a positive eigenvector on all seven vertices. Taking lengths of a vector field vanishing at the root and applying the reverse triangle inequality gives the same lower bound for the covariant form.
+
+At a stationary point the ambient gradient in units of $\beta$ is $b_i U_i$, with $b_i=(1/2)\sum_{j\sim i}|U_i-T_{ij}U_j|^2$. The quadratic Taylor identity and $U_i\cdot(U'_i-U_i)=-|U'_i-U_i|^2/2$ give
+\begin{equation}
+ S(U')-S(U_*)\ge\tfrac\beta2(\gamma-24\eps^2)\sum_i|U'_i-U_{*,i}|^2 .
+\end{equation}
+A positive coefficient implies global uniqueness of the constrained minimum. At any configuration the geodesic acceleration subtracts the diagonal $b_i$ from the covariant Hessian in these units. On a relative chord ball of radius $\delta$ per link, Minkowski on the three incident edges bounds $\sqrt{2b_i}$ by $\sqrt{48}\eps+2\sqrt3\delta$. Hence
+\begin{equation}\label{coupled}
+ \lambda/\beta\ge\gamma-6(2\eps+\delta)^2 .
+\end{equation}
+At $\delta=0.10$ the sufficient strict radius is $\eps<0.07149223\ldots$ and at $\eps=0.04$ the lower multiplier is $0.15984868\ldots$. No optimality is asserted for this graph estimate.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/cells.pdf}
+\caption{\label{figcell}The seven-variable fiber. Edges represent mixed faces. The filled vertex is the pinned joining link. In the shaded region below the sloping line, \eqref{coupled} gives a positive Hessian relative to the minimizing field. The marked point is $(\eps,\delta)=(0.04,0.10)$.}
+\end{figure}
+
+\begin{proposition}[Conditional normalization]\label{normbound}
+With all spatial faces included,
+\begin{equation}
+ e^{-120\beta\eps^2}\le Z(W)/Z(1)\le1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the upper bound expand the twelve mixed exponentials in powers of $\beta U_i\cdot T_{ij}U_j$ after extracting the constants. Absolute convergence permits termwise integration. At each free vertex odd moments vanish. For $U$ uniform on $S^3$,
+\begin{equation}
+ \E\prod_{\ell=1}^{2k} U_{a_\ell}
+ =\frac{\sum_{\pi}\prod_{\{r,s\}\in\pi}\delta_{a_r a_s}}
+ {4\cdot6\cdots(2k+2)} ,
+\end{equation}
+where $\pi$ runs over pairings. Split a standard four-dimensional Gaussian into independent radius and angle and use its even radial moment to obtain the denominator. The pairings join incident edge copies into strands. A closed strand gives the trace of a product of orthogonal transports or transposes, bounded in absolute value by four. A strand ending twice at the root gives a matrix element between unit vectors, bounded by one. Identity boundary attains all bounds with positive sign. The Taylor and pairing coefficients are nonnegative, and the remaining boundary factors are at most one. Summation proves the upper estimate.
+
+For the lower estimate apply Jensen under the trivial-boundary law. Simultaneous quaternion conjugation makes $\E U_iU_j\trp$ symmetric, since the scalar and imaginary subspaces are inequivalent irreducible real representations with scalar commutants. Thus only the symmetric part of $T_{ij}$ contributes. Its distance from identity is $\|I-T_{ij}\|^2/2\le2\eps^2$. Each spatial face costs at most $(4\eps)^2/2$ by the chord triangle inequality. The twelve faces of each kind cost at most $(12\cdot2+12\cdot8)\eps^2$ in total.
+\end{proof}
+The argument retains individual contractions. For example four fundamental characters around a mixed square at identity boundary integrate to $\chi_1(1)/2^3=1/4$ by gluing, even with one vertex pinned. This value cannot be a projection rank. The comparison controls one conditional normalization and supplies no distributional bound on the next boundary.
+
+
+\section{Negative modes for straight block products}\label{negative}
+
+\subsection{The constrained Hessian}
+
+On an even periodic lattice fix $U_\mu(x)U_\mu(x+\hat\mu)$ in each positive direction at each site $x$ with all coordinates even. Use the action in units of $\beta$ and define the plaquette deficit by
+\begin{equation}
+ \delta_{\rm pl}=\max_p(1-\eta_pX_p).
+\end{equation}
+This is different from the relative link chord $\delta$ in Sec.~\ref{cells}. A pair of prescribed product $P$ has the form $(U,U^{-1}P)$. The second coordinate is an isometry of the first, so a geodesic in the first factor gives a product geodesic in the fiber. Its left velocity $V$ determines the partner velocity $-U^{-1}VU$. Since the pairs are disjoint, this enforces every constraint for the entire curve. The quotient below uses the sum of squared velocities of \emph{all} links, including partners.
+
+For a set of axes $J=\{2\}$ or $\{2,3,4\}$, put $s=\sum_{j\in J}x_j\bmod L$, $\theta=m\pi/L^2$. Give the diagonal link $U_\mu(x)$ upper phase $\theta u_\mu(x)$ with
+\begin{equation}
+ u_j=x_1\quad(j\in J),\qquad u_1=-Ls\,\id_{\{x_1=L-1\}},
+\end{equation}
+and zero on unused directions. In a $1j$ plane the integer curl is one apart from the wrap corner where it is $1-L^2$. Even $m$ therefore gives ordinary periodic constant curvature. The odd single-plane case requires the indicated minus stack. These fields are stationary. The diagonal first variation telescopes and a charged first variation has zero trace.
+
+In charged coordinates $X(v)=\left(\begin{smallmatrix}0&v\\-\bar v&0\end{smallmatrix}\right)$ use left variations $\exp(tX(v))U$. The partner coordinate is $-e^{-2\ii\theta u_{\rm first}}v_{\rm first}$. Move insertions to the beginning of each plaquette word. On a forward edge use $z=e^{2\ii\theta h}v$ for the prefix integer phase $h$. On a reverse edge first subtract its integer from the prefix and use $z=-e^{2\ii\theta h}v$. For corrected angle $F_p$ the second derivative of the face action is
+\begin{equation}\label{charged}
+ \cos F_p\sum_i|z_i|^2+
+ 2\Re\left(e^{\ii F_p}\sum_{i<j}z_i\bar z_j\right).
+\end{equation}
+This follows by expanding the four exponentials in order, since $X(z)^2=-|z|^2I$ and $X(z_i)X(z_j)$ has top entry $-z_i\bar z_j$.
+
+\begin{table}[tb]
+\centering
+\caption{\label{trials}Stationary charged trials. The angle in each listed plane is $m\pi/L^2$. Only the first row uses a stack correction. The quotient is the action second derivative in units of $\beta$ divided by full speed squared. Values are rounded.}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrllrr@{}}
+\toprule
+$L$ & $m$ & Planes & Signs & $\delta_{\rm pl}$ & Quotient\\
+\midrule
+8&7&12&Stack&0.058455934817&$-0.063253518526$\\
+14&20&12&Periodic&0.050944252989&$-0.005246639437$\\
+16&26&12&Periodic&0.050471819407&$-0.001664067996$\\
+8&4&12, 13, 14&Periodic&0.019214719597&$-0.000322822229$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two columns of trial integers in the supplement give the real and imaginary parts of each free $v$. Read sites and then directions in lexicographic order, skipping second members of prescribed pairs. The reduced site is $(x_1,x_2,x_3\bmod2,x_4\bmod2)$ for one plane and $(x_1,s,x_2\bmod2,x_3\bmod2)$ for three. These data determine all parities, neighbors and link values. Each reduced site has the same number of lifts, so the common factor in the quotient cancels. There are $4L^2$ reduced sites and $L^2$ partner links, hence $15L^2$ free velocities.
+
+Table~\ref{trials} results from summing \eqref{charged} over all orientations. Independently, for the last row, differentiating matrix products on all $4096$ sites checks $1024$ constrained pairs through both derivative orders and $24576$ positive faces. It gives
+\begin{align}
+ \delta_{\rm pl}&=1-\cos(\pi/16)=0.01921471959676955\ldots ,\\
+ -0.00032282222867320&<S''/(\beta\|\dot U\|^2)<-0.00032282222867318 .
+\end{align}
+The shorthand $0.01921$ is a rounded display. In particular this witness does not lie in the closed ball with literal radius $0.01921$. The trial proves the existence of a negative mode even if there are also gauge zero modes.
+
+\subsection{A strictly smaller periodic ball}
+
+An explicit deformation tests whether the preceding radius could be sharp for the entire periodic ball. Write $(a,b)$ for the quaternion matrix with top row $(a,b)$ and second row $(-\bar b,\bar a)$. Set
+\begin{equation}
+ v=1/\sqrt{65537},\quad c=256v,\quad X=(c,\ii v),\quad Y=(c,v),
+ \quad W=YXY^{-1}X^{-1}.
+\end{equation}
+Here $\Re W=1-2v^4$. Write $W=\cos\alpha+J\sin\alpha$, $0<\alpha<\pi$, $J^2=-1$, and $T=\exp((4\pi-\alpha)J/64)$. Thus $T^{-64}=W$. With $i=x_1$ and $s=x_2+x_3+x_4\bmod8$, take $B_s=1$ except $B_7=Y$ and define
+\begin{equation}
+ A_0=X,\qquad A_{s+1}=B_s^{-1}T^{-8}A_s B_s .
+\end{equation}
+Periodicity follows from $A_8=Y^{-1}T^{-64}XY=X$. Use direction-one links equal to one except at $i=7$ where they are $A_s$. Each of the other directions has link $T^iB_s$. The transverse plaquettes are identity since each transverse step increments $s$. The $1j$ plaquettes are $T$ off the seam, and on the seam they are $A_sB_s A_{s+1}^{-1}(T^7B_s)^{-1}=T$. The new deficit is exactly $1-\cos((4\pi-\alpha)/64)$, strictly smaller.
+
+Reuse the free velocities of the last row and recompute each partner by the full adjoint action. To differentiate the noncommuting products store $(U,VU,-|V|^2U)$ on a forward link and apply the product rule twice. There are $16$ lifts of each reduced site. The resulting enclosures are
+\begin{align}
+ 0.01921462657198574&<\delta_{\rm pl}<0.01921462657198576,\\
+ -0.00025680108035953&<S''/(\beta\|\dot U\|^2)<-0.00025680108035951 .
+\end{align}
+The prescribed products are those induced by each background separately. This calculation proves Theorem~\ref{mainD} together with Sec.~\ref{cells}. It excludes sharpness of the first radius over the full periodic ball. We make no stationarity assertion for the deformation and give no optimum even in the stationary class. Neither calculation tests the prescribed multiscale averages of \bal.
+
+\section{The missing estimate on a common sequence}\label{chain}
+
+The comparator is known to enter an explicit strong window for several couplings. To see the remaining issue quantitatively, fix $k$ and take $N$ divisible by $2^k$. Put $f_j=\MK^j f_\beta$, $P_j=P_{N/2^j}(f_j)$ and $p_j=1-P_j$ in this section.
+
+\begin{proposition}[Finite iteration]
+Suppose $p_k\le C\exp[-\sigma(N/2^k)^2]$ and for every $j<k$ on the same sequence of sides
+\begin{equation}\label{missing}
+ (\log P_{j+1}-\log P_j)_+
+ \le C_j\exp[-\kappa_j(N/2^j)^2],
+\end{equation}
+with positive rates and finite nonnegative prefactors independent of $N$. Then
+\begin{equation}
+ p_0\le \left(C+\sum_{j<k} C_j\right)e^{-\nu N^2},
+ \qquad \nu=\min\left(\sigma/4^k,\min_{j<k}\kappa_j/4^j\right)>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Sum \eqref{budget} along the specified orbit. Each exponential is bounded by the one with the smallest rate in fine area units.
+\end{proof}
+For these positive densities there is still a path formula. In \eqref{At} replace the Wilson log by $\log f_j(\eta_p U_p)$ and in the slide use the product over the stack of $(f_j(-U_p)/f_j(U_p))^{w_p}$. The connected insertions now involve $\log f_j$. At $a=4$ the homogeneous end cancels again. What is missing is control of the integral on the incoming density at each intervening step. Matching pressure instead follows a different orbit. Exact integration of a complement generally also produces interactions among several faces.
+
+Suppose a finite-volume Tomboulis--Yaffe estimate $|W_N(S)|\le2p_0^{S/N^2}$ holds for the loop geometry and converges to the intended loop at each fixed area $S$. The proposition then gives $|W(S)|\le2e^{-\nu S}$. If every step instead has $R_j\ge R_{j+1}$, the sole rate loss is $4^{-k}$ from the seed. Likewise, assuming a one-step comparison to coupling $\beta-c$ for every $\beta\ge B_s$, $c>0$, with a uniform seed on $[B_s-c,B_s]$, taking $k=\lceil(\beta-B_s)/c\rceil$ gives
+\begin{equation}
+ \sigma4^{-k}\ge(\sigma/4)\exp[-2(\log2)(\beta-B_s)/c].
+\end{equation}
+These implications require the same sequence, a seed and the loop hypotheses. On a circle orbit admitting these inputs and known absence of an area law for the same action and geometry, universal success of the comparison would yield a contradiction. This conditional obstruction does not specify a failing step.
+
+The central open lattice problem here is \eqref{missing} outside the proved windows. A fixed-volume weak onset cannot supply it. Even such a lattice comparison would leave control of a continuum limit and a physical spectral gap to be established. The four-dimensional continuum Yang--Mills mass-gap problem remains open.
+
+
+\appendix
+\section{A finite-volume sign check with a remainder}\label{small}
+
+On the periodic $2^4$ multigraph the coarse side is one. Its plaquettes are the six commutators of four holonomies. This calculation tests the orientation of \eqref{pathid} and the vanishing of the deleted insertions. It also illustrates the precision needed when the two partition functions nearly agree.
+
+Normalize each weighted face by its own $F$, restoring the scalar separately for pressure matching. Write $r=u(\beta[1+(a-1)t])$, $s=u(\beta[1-t])$ in this appendix. Through total label degree six the ordinary and twisted approximants are
+\begin{equation}
+ Z_j^{[6]}=1+d(6-2j)(r^4+3s^4)+32m(s^6+s^3r^3),\qquad j=0,1 .
+\end{equation}
+Here $d$ counts fundamental torus labels and $m$ the sphere multiplicity. There are $24$ planes, four odd under the twist, and $64$ cubes. Half the cubes have three retained tiles and half none. The finite enumerator checks closed binary supports through degree six and rules out the other labels by exposed links or unequal two-link representation pairings. Retaining the full coefficient functions rather than Taylor polynomials preserves the face normalizations. The raw series error starts at degree eight by parity.
+
+For complex face arguments of modulus at most $R_*$, take real parts and use the $45$ independent faces from \eqref{holder}. The raw partition is bounded by $F(96R_*/45)^{45}$. Multiplying the approximant by the actual face normalizers replaces selected factors by $F'=Fu$. Positive Taylor coefficients before twist signs bound its modulus by $F(R_*)^{96}(1+24d\,u(R_*)^4+64m\,u(R_*)^6)$. Let $H$ be the sum of these bounds, take $R_*=0.40,0.28$ for the two groups and $z=1.01\beta/R_*$. For $1\le a\le1.01$, Cauchy's inequality in a common scaling variable bounds each homogeneous error term by $Hz^k$. For its $t$ derivative a complex displacement of radius $1/k$ costs at most $3k$, since $(1+1/k)^k<3$. The real normalizing product is at least one with logarithmic derivative bounded by $96\beta$. The resulting error radii are
+\begin{equation}
+ E=\frac{Hz^8}{1-z},\qquad E'=\frac{3Hz^8(8-7z)}{(1-z)^2}+96\beta E .
+\end{equation}
+Bisection with strict signs brackets the matching power. At $\su$ coupling $0.004$ the resulting loss lies in $[2.9861,3.0139]\times10^{-12}$.
+
+For a second computation on $|t-1/2|\le2$, remove common constants. The absolute log integrand is bounded by $M=206\beta$ in the two small tests and its Haar mean vanishes. The raw partitions and their average are within $e^M-1-M$ of one. Thus $|(\log P)'|\le 2\cdot96\beta e^M/(2+M-e^M)$. The $24$-node Gauss--Legendre rule is exact through degree $47$. Twice this supremum times $4^{-48}/(1-1/4)$ covers the integrated Taylor remainder and quadrature error. At the same coupling the quadrature gives $[2.8307,3.1693]\times10^{-12}$. The methods share the series remainder. Both intervals are positive and overlap. The same holds for the other three tests, at $\su$ coupling $0.001$ and at the two equal-mean circle inputs.
+
+For the retained endpoint, conditional integration of $(n+1)\chi_n([A,B])$ given $A$ yields $\chi_n(A)^2$. Its mean is one. Two such factors on disjoint pairs have mean one, while a shared holonomy gives $1+\min(n,m)$ by fusion. Retain labels through $12$ and terms with at most two nonconstant factors. The Bessel bound $c_n(x)\le(x/2)^n s!/(n+s)!$ with group index $s$ from \eqref{fourier} and $|x(c_n^4)'|\le4(n+1)c_n^4$ for $x<1$ bound the tails by twice the first omitted majorants. For three or more factors sum the remaining binomial terms in the mass norm, differentiating one factor for the derivative. This resolves $\Delta(1)<0$ at the matched small inputs even when the direct path derivative enclosure contains zero. The initial insertion is positive. The matched sign at $\su$ coupling $0.8$ and its circle counterpart is left open.
+
+\section{Reproducibility and scope of formal verification}\label{reproduce}
+
+The accompanying archive contains the full arithmetic sources, two precision logs per program, the integer trials, proof sources, statement edits, diagnostics and the figure generator. The principal interval programs use FLINT/Arb at $256$ and $512$ bits. On each of three systems we ran both optimized builds and builds with address and undefined behavior sanitizers. An independent implementation recomputes the determinant, character, sheet and deformation checks at both precisions with the three-plane trial integers as its only external numerical input. Output agrees byte for byte across systems at each precision. Two differences in the last displayed digits between precisions in the independent step-ten circle drifts at $18.5$ and $20$ have overlapping enclosures. The independent small-side check also pairs algebraic conjugates at side four and uses rational bounds for $\pi$.
+
+An integer interval followed by a decimal exponent in the main transcripts scales both endpoints by that power of ten. For the ten-step coefficients and drift magnitudes each printed number $y$ denotes a relative enclosure $y(1\pm10^{-42})$, checked by reading it back. The independent real fields use relative tolerance $10^{-45}$ except for the five longer-trajectory fields, which use $10^{-22}$. The archive gives the complete formats, including the distinction between an omitted-mass diagnostic and an observed coefficient.
+
+Lean $4.37.1$ with a pinned Mathlib revision checked $24$ declarations for scalar reduction and $19$ for the path and cell arguments. These include the endpoint and bulk implications, drift algebra and scalar crossing, conditional iteration, differentiation of compact exponential integrals, four changes of variables, covariance algebra and geodesic estimates. For each of the $43$ declarations a separate process inserted one renamed statement edit immediately before its original with the proof unchanged. All $43$ edits failed within the edited proof. The checks reject parser errors, unavailable identifiers and timeouts. The reported dependencies lie in the usual set of propositional extensionality, classical choice and quotient soundness.
+
+These tests measure sensitivity to the specified edits. The compact-group specialization, singular integral, surface count, infinite-label estimates and interval computations remain mathematical or computational inputs outside the proof kernel. The interval results rely on the arithmetic implementation and the stated tail estimates. Reproducibility across machines is a consistency check.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}
+

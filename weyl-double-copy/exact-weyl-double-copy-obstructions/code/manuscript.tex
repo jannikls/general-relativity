@@ -1,0 +1,1042 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Exact Four-Dimensional Curved-Space Weyl Double Copy Obstructions Across Vacuum Petrov Types III, II, and I}}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\del}{\partial}
+\newcommand{\db}{\bar\delta}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Aop}{\mathcal A}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Boxg}{\Box_g}
+\newcommand{\Lt}{\mathcal L}
+\newcommand{\tf}{\operatorname{tf}}
+\newcommand{\w}{\wedge}
+\newcommand{\biv}{\mathcal B}
+\newcommand{\sM}{\mathfrak m}
+\newcommand{\tPhi}{\tilde\Phi}
+\newcommand{\pPsi}{\mathcal P}
+\begin{document}
+\title{Exact Four-Dimensional Curved-Space Weyl Double Copy\texorpdfstring{\\}{ }
+Obstructions Across Vacuum Petrov Types III, II, and I}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+Can two source-free Maxwell fields on a vacuum spacetime reproduce its Weyl spinor in a single symmetrized product, up to a free scalar? In Petrov type III even one of the required fields is impossible. The logarithmic derivative forced by the two distinct principal directions has curl $ \dd\omega(\bar\delta,\Delta)=\Psi_3\ne0 $. The frame bracket supplies an essential connection term. The proof allows twist and requires no isometry.
+For type II we exclude both quadratic splittings in the Robinson--Trautman and nonparallel null-Killing families. For type I we obtain a direct Kasner contradiction, a characteristic-zero elimination for diagonal Bianchi class A, and six nonzero factor defects at each of two points in the Khan--Penrose interaction region. Analyticity of the candidate factors extends the last obstruction throughout that region.
+On Schwarzschild we separately exclude regular perturbative lifts with a nonzero first-order radiative extreme in a fixed finite set of angular harmonics. Time dependence is unrestricted. The results concern the original curved metric and leave sums, auxiliary backgrounds and asymptotic prescriptions open.
+\end{abstract}
+\maketitle
+
+\section{The alignment question}\label{intro}
+A Weyl spinor at one event always factors over the complex numbers. One can pair its four principal spinors, form two electromagnetic spinors and absorb any remaining normalization in a scalar. Moving to a neighboring event changes the question. Maxwell's equations now prescribe how the factors must vary. In type III the curvature that one wishes to reproduce measures the failure of this prescription to be integrable.
+
+Let $g$ be a four-dimensional Lorentzian metric with $\Ric(g)=0$, cosmological constant zero, and Levi-Civita connection $\nabla$. We work locally, with smooth fields, on open sets of fixed nonzero Petrov type. The equation of interest is
+\begin{equation}\label{target}
+ \Psi_{ABCD}=S^{-1}\Phi_{(AB}\tPhi_{CD)},\qquad
+ \nabla^{AA'}\Phi_{AB}=0,\qquad
+ \nabla^{AA'}\tPhi_{AB}=0 .
+\end{equation}
+Symmetrization has unit weight. The spinors are independently chosen and may coincide. They are test fields, so no electromagnetic stress tensor enters the vacuum equation. Both copies use $g$, the metric whose curvature is on the left. Complex amplitudes are allowed. A real Maxwell tensor is obtained by adjoining the conjugate chiral spinor.
+
+\begin{definition}\label{loose}
+The \emph{loose} problem requires only that the complex scalar $S$ in \eqref{target} be smooth and nowhere zero. The \emph{strict} problem additionally requires $\Boxg S=g^{ab}\nabla_a\nabla_b S=0$. These names refer only to the scalar equation in this paper.
+\end{definition}
+
+\begin{theorem}[Double alignment in type III]\label{main}
+On a vacuum type III open set there is no non-null source-free Maxwell test spinor whose two principal directions are the two distinct Weyl directions. Consequently \eqref{target} has no solution there, even in the loose problem. The conclusion includes twisting repeated directions.
+\end{theorem}
+
+Fayos and Sopuerta \cite{FS}, Sec.~5.2, Eqs.~(96)--(102), studied the regular Papapetrou field $\dd K^\flat$ of a Killing vector $K$. Their Killing integrability equations force $\rho=\tau=0$ in the attempted alignment, and their double-alignment argument contains $\Psi_3^2$. Within their class even alignment with the triple direction is obstructed. Theorem~\ref{main} removes the Killing assumption for double alignment. It requires the simple direction as well. A general test field sharing only the triple direction is a separate problem.
+
+Han \cite{Han}, Sec.~3.3 and the conclusions, constructs Dirac--Weyl data, a degenerate Maxwell field and an auxiliary scalar in non-twisting type III. Relations between individual components, including those in Eqs.~(3.106) and (3.117) there, leave the second field equation to be solved. Theorem~\ref{main} answers the mixed, same-curved-metric formulation of the question raised in that work. A Minkowski representative would obey different transport equations.
+
+\subsection{Extent of the exclusions}
+Table~\ref{domains} separates the exact results from the perturbative one. The metric hypotheses are part of each statement. In particular, type I has three possible pairings. Failure of a preferred pair alone would say little about the other two.
+
+\begin{table}[htbp]
+\caption{\label{domains}Domains and necessary conditions that fail. The final row assumes the regular jets of Sec.~\ref{waves}.}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Domain & Decisive condition & Section\\
+\midrule
+Vacuum III & Closure on a principal two-plane & \ref{iii}\\
+Robinson--Trautman II & Nonzero quadratic discriminant & \ref{rt}\\
+Nonparallel null-Killing II & Transverse profile equation & \ref{nk}\\
+Kasner I & Time independence of a spatial derivative & \ref{kasner}\\
+Diagonal class A I & Evolution of an eigenvalue ratio & \ref{classa}\\
+Khan--Penrose interior & Vanishing curl on an open set & \ref{kp}\\
+Schwarzschild radiation & Compatibility of spin equations & \ref{waves}--\ref{nullbranch}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The common strategy is to determine a projective factor before solving for its amplitude. A non-null factor specifies all four logarithmic derivatives. Their curl is invariant under a change of representative. When the metric has symmetries, the derivatives can simplify dramatically even though the amplitude is allowed to break every symmetry. The type II proofs also use the sum and product of two projective ratios. On Schwarzschild one must first account for the two inequivalent ways to split a type D background.
+
+\subsection{Relation to other copies}
+The radiation analysis of Luna, Monteiro, Nicholson, O'Connell and White \cite{Brem} precedes the type D Weyl construction of Luna, Monteiro, Nicholson and O'Connell \cite{Luna}. Godazgar, Godazgar, Monteiro, Peinador Veiga and Pope \cite{God} establish the curved vacuum type N square, with an additional flat interpretation for non-twisting waves. Their asymptotic analysis \cite{Asym} also records the curved type D scalar source. Zhao, Mao and Wu \cite{Zhao} derive the curved type D Maxwell square and its sourced scalar equation explicitly. We use both positive cases to fix conventions in Sec.~\ref{controls}.
+
+White's twistor construction \cite{White} and the work of Chac\'on, Nagy and White \cite{CNW} include algebraically more general examples under linearized equations. Locality of the position-space relation has its own hypotheses \cite{Local}. Hyper-Hermitian examples \cite{Hyper} allow a current in a different self-dual setting. Data at null infinity \cite{Asym,Kol,MZ} need obey only the corresponding asymptotic equations. None of these prescriptions imposes both Maxwell equations in \eqref{target} on a general reconstructed metric.
+
+Chawla and Keeler \cite{CK} study alignment with the principal tensor in a multi-Kerr--Schild description of Kerr--NUT--(A)dS and a further Weyl construction in five dimensions. A Penrose limit \cite{CFK} changes the curvature under test. Easson, Manton and Svesko \cite{EMS,EMSe} treat sources and Einstein--Maxwell theory. Sourced derivations \cite{AMW} and a five-dimensional black ring with a quadratic form in two fields \cite{Ring} illustrate the importance of specifying the field equations, dimension and algebraic operation together. A sum of products can succeed even when every individual partition of the target quartic fails.
+
+\section{From principal spinors to a differential test}\label{test}
+\subsection{The finite choices}
+In a normalized spin dyad $(o,\iota)$ let the index $j$ count contractions with $\iota$ in a symmetric spinor. On the auxiliary spinor $o+\xi\iota$ the curvature and Maxwell polynomials are
+\begin{align}
+ \pPsi(\xi)&=\Psi_0+4\Psi_1\xi+6\Psi_2\xi^2+4\Psi_3\xi^3+\Psi_4\xi^4,\label{quartic}\\
+ \mathcal F(\xi)&=\phi_0+2\phi_1\xi+\phi_2\xi^2 .
+\end{align}
+Restoring the first homogeneous variable includes every root at infinity. Evaluation on repeated spinors converts the symmetrized product into ordinary multiplication. The classical Petrov classification \cite{PR,Exact} therefore gives the following list, where letters stand for linear forms up to scale.
+\begin{equation}\label{alloc}
+\begin{array}{ccl}
+ \mathrm{I}&abcd &(ab,cd),\ (ac,bd),\ (ad,bc)\\
+ \mathrm{II}&aabc &(aa,bc),\ (ab,ac)\\
+ \mathrm{III}&aaab &(aa,ab)\\
+ \mathrm{D}&aabb &(aa,bb),\ (ab,ab)\\
+ \mathrm{N}&aaaa &(aa,aa)
+\end{array}
+\end{equation}
+Indeed, choose a two-element submultiset and take its complement. Remove repetitions under exchange of the fields. Distinct principal lines can be labeled smoothly after shrinking the patch. A continuous choice in this finite list is locally constant in these labels. A square requires every multiplicity to be even. In particular a type III product has two valence-two spinors, one of matrix rank one and the other of rank two.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/partitions.pdf}
+\caption{\label{figpairs}Pairings of the four slots. Equal letters denote coincident principal lines. The arcs distinguish the two Maxwell factors. Coincidences identify partitions under permutation of equal letters and interchange of factors. In type III only the null and non-null pair on the left is available.}
+\end{figure}
+
+\subsection{A projective Maxwell test}
+For a complex null coframe use $g=-2\ell n+2\sM\bar\sM$, with symmetric line-element products. The polynomial $a+b\xi+c\xi^2$ determines a chiral two-form
+\begin{equation}\label{form}
+ \biv(a,b,c)=-a\,n\w\bar\sM+\tfrac b2(\sM\w\bar\sM-\ell\w n)+c\,\ell\w\sM .
+\end{equation}
+For $U=(\ell+\xi\bar\sM)^\sharp$ and $V=(\sM+\xi n)^\sharp$, the three products $U^2,V^2,U\cdot V$ vanish. Direct contraction gives $\biv(U,V)=a+b\xi+c\xi^2$ and $R(U,V,U,V)=\pPsi(\xi)$ in vacuum. This ordered pair fixes the relative signs when moving between spinors and coordinates. On one chirality the Hodge operator is multiplication by a constant $\pm\ii$. Thus closure gives the full source-free equation.
+
+\begin{lemma}[Local multiplier]\label{mult}
+Let $B$ represent a smooth non-null projective factor. There is a unique complex one-form $\omega$ satisfying
+\begin{equation}\label{omega}
+ \omega\w B=-\dd B .
+\end{equation}
+A local nowhere-zero $h$ with $\dd(hB)=0$ exists precisely when $\dd\omega=0$. It is then unique up to a nonzero constant on a connected patch. The two-form $\dd\omega$ depends only on the projective factor.
+\end{lemma}
+\begin{proof}
+Non-nullity gives $B\w B\ne0$. At an event put the alternating form in a basis in which $B=e^1\w e^2+e^3\w e^4$. Wedging the four covectors with $B$ gives a basis of three-forms, proving invertibility. The equation for $h$ is $\dd h/h=\omega$. A closed $\omega$ has a primitive on a small ball and exponentiation gives $h$. Two solutions have constant quotient. Under $B\maps kB$ the right logarithmic derivative becomes $\omega-\dd k/k$, with unchanged curl.
+\end{proof}
+This is the chiral form of the Maxwellian two-plane criterion of Ferrando and S\'aez \cite{Rainich}. The multiplicative constant accounts for scale and duality. If both factors pass, their product determines $S$ in the loose problem by comparing any nonzero quartic coefficient. If one fails, varying $S$ cannot help. Null forms have a singular wedge map. The classical Mariot--Robinson and Goldberg--Sachs results \cite{Exact,GS} motivate their separate treatment. We need no smooth converse theorem for a null congruence.
+
+\subsection{Coordinate evaluation}
+For later use put $B_{ij}=B(\del_i,\del_j)$ and use the alternating symbol with $\epsilon^{0123}=1$. Define
+\begin{equation}
+ T^{ij}=\tfrac12\epsilon^{ijkl}B_{kl},\quad
+ h^j=\del_i T^{ij},\quad
+ \mathcal D=B_{01}B_{23}-B_{02}B_{13}+B_{03}B_{12}.
+\end{equation}
+Then $T^{ij}\omega_i=-h^j$ and $\omega_i=-B_{ij}h^j/\mathcal D$. These expressions use densities, so derivatives of coframe lengths enter $h^j$ even in coordinates adapted to the symmetries. To differentiate a solution of a matrix equation $M\omega=b$, solve
+\begin{equation}\label{diffsolve}
+ M\del_i\omega=\del_i b-(\del_i M)\omega .
+\end{equation}
+This procedure permits evaluation at an algebraic point without differentiating a large symbolic inverse. Freezing the coframe or the principal roots before taking these derivatives would give a different test.
+
+\section{Vacuum type III}\label{iii}
+\subsection{Adapted frame and slot derivatives}
+Choose $o$ along the triple principal direction. Then $\Psi_0=\Psi_1=\Psi_2=0$ and $P=\Psi_3\ne0$. The rotation $\iota\maps\iota+\lambda o$ fixes $P$ and adds $4\lambda P$ to $\Psi_4$. There is a unique choice for which $\Psi_4=0$. In this dyad the quartic is $4P\xi^3$, with a simple root at infinity. Its factors are proportional to $\xi^2$ and $\xi$. The latter is the only projective non-null factor.
+
+Write the connection and tetrad as
+\begin{align}
+ \nabla o &=a\,o+b\,\iota,\qquad \nabla\iota=c\,o-a\,\iota,\label{conn}\\
+ X_0&=D,\quad X_1=\delta,\quad Y_0=\db,\quad Y_1=\Delta .
+\end{align}
+Here $X_i=o\otimes e_{i'}$ and $Y_i=\iota\otimes e_{i'}$ for the same primed dyad. For a covariant symmetric spinor of valence $n$, differentiating every frame slot yields
+\begin{equation}\label{slots}
+ C_T(j)=T f_j-(n-2j)a_T f_j-(n-j)b_T f_{j+1}-j c_T f_{j-1}.
+\end{equation}
+The first term differentiates the contraction. The other terms subtract the derivatives of the $n-j$ copies of $o$ and the $j$ copies of $\iota$. Contracting the derivative with the alternating spinor gives $C_X(j+1)=C_Y(j)$ for $0\le j<n$, independently for each primed leg. We use $n=4$ for the vacuum Bianchi identity and $n=2$ for Maxwell.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the curvature only the slot $j=3$ survives. For instance, the comparison $C_X(2)=C_Y(1)$ gives $-2b_X P=0$. The next two comparisons give
+\begin{equation}\label{transport}
+ b_X=0,\qquad X\log P=-2a_X-2b_Y,\qquad
+ Y\log P=-2a_Y-4c_X .
+\end{equation}
+The first identity is the geodesic, shear-free condition. A doubly aligned test field has only $f=\phi_1\ne0$. Substitution in the two Maxwell comparisons prescribes
+\begin{equation}\label{req}
+ \omega(X)=X\log f=-2b_Y,\qquad
+ \omega(Y)=Y\log f=-2c_X .
+\end{equation}
+Throughout, $\dd\log f$ means $\dd f/f$, so a choice of logarithm on the entire region is unnecessary. Define $\omega$ by the right sides even in the absence of a solution.
+
+The key cancellation occurs only in two directions. Set
+\begin{equation}\label{eta}
+ \eta=\dd\log P-2\omega+2a,\qquad
+ \eta(Y_i)=0,\qquad \eta(X_i)=2b_{Y_i}.
+\end{equation}
+Taking $\eta$ to vanish as a one-form would discard the term that completes the curvature. Indeed, torsion freedom applied to the two $Y$ legs yields
+\begin{equation}\label{bracket}
+ [Y_0,Y_1]=c_{Y_0}X_1-c_{Y_1}X_0
+                 \pmod{\operatorname{span}(Y_0,Y_1)} .
+\end{equation}
+Every derivative of a primed basis spinor still carries the unprimed leg $\iota$ and hence drops out of this projection. Evaluation of the exterior derivative on the frame gives
+\begin{align}
+ (-2\dd\omega+2\dd a)(Y_0,Y_1)
+ &=\dd\eta(Y_0,Y_1)=-\eta([Y_0,Y_1])\notag\\
+ &=-2(c\w b)(Y_0,Y_1).\label{bracketterm}
+\end{align}
+
+To fix the sign let $g=-\epsilon\otimes\epsilon'$ with $\epsilon_{01}=\epsilon'_{0'1'}=1$ and $R_{abcd}=g(e_a,R(e_c,e_d)e_b)$, where $R(Z,W)=[\nabla_Z,\nabla_W]-\nabla_{[Z,W]}$. In vacuum the unprimed contribution to $R_{abcd}$ is $\Psi_{ABCD}\epsilon'_{A'B'}\epsilon'_{C'D'}$, together with the conjugate contribution. Raise the first slot and take half the trace on the primed endomorphism. The conjugate part has zero trace. On the two pairs this gives
+\begin{equation}\label{curv}
+ \mathcal R(Y_0,Y_1)=
+ \begin{pmatrix}\Psi_3&\Psi_4\\-\Psi_2&-\Psi_3\end{pmatrix},
+ \qquad
+ \mathcal R(X_0,X_1)=
+ \begin{pmatrix}\Psi_1&\Psi_2\\-\Psi_0&-\Psi_1\end{pmatrix}.
+\end{equation}
+The upper diagonal entry of the curvature of \eqref{conn} is $\dd a+c\w b$. Combining this with \eqref{bracketterm} gives the obstructing component
+\begin{equation}\label{curl}
+ \dd\omega(\db,\Delta)=(\dd a+c\w b)(Y_0,Y_1)=\Psi_3\ne0 .
+\end{equation}
+Equation \eqref{req} would make $\omega$ closed. This contradiction already concerns the non-null field alone. The sole unordered splitting in \eqref{alloc} requires it.
+\end{proof}
+
+\subsection{Frame independence and twist}
+Under a local spin boost $(o,\iota)\maps(ho,h^{-1}\iota)$ we have
+\begin{equation}
+ P'\!=h^{-2}P,\quad a'=a+\dd\log h,\quad b'=h^2b,\quad c'=h^{-2}c .
+\end{equation}
+The middle Maxwell component has weight zero. Thus $\eta$ is invariant. The two $Y$ legs acquire factors $h^{-1}\bar h$ and $h^{-1}\bar h^{-1}$, so both sides of \eqref{curl} transform by $h^{-2}$. The equality concerns one component of the two-form. Its nonvanishing is independent of the boost, including its derivatives. The unique triple root and the rotation fixing the simple root exhaust the remaining direction choices.
+
+In Newman--Penrose notation use $b_Y=(-\rho,-\tau)$, $c_X=(\pi,\mu)$ and $c_Y=(\lambda,\nu)$. The prescribed covector in $D,\delta,\db,\Delta$ order is $(2\rho,2\tau,-2\pi,-2\mu)$. The contribution from $\dd a$ on $Y_0,Y_1$ is $\Psi_3-\rho\nu+\tau\lambda$, and the bracket restores $\rho\nu-\tau\lambda$. Neither reality of $\rho$ nor vanishing of $\tau$ was used. This is how the proof covers twist. A sample of twist-free metrics alone could give no such conclusion.
+
+\subsection{A coordinate check}
+Let $b=\bar z$ in transverse coordinates and put
+\begin{align}
+ \ell&=\dd u,\quad n=\dd v+H\dd u+b^2\dd z+z^2\dd b,\quad \sM=\dd z,\\
+ H&=v(z+b)+zb^3+bz^3 .
+\end{align}
+This Kundt metric has vanishing Ricci tensor. The ordered null-plane contraction of Sec.~\ref{test} gives
+\begin{equation}
+ \pPsi=-4\xi^3+2b(3z-b)\xi^4 .
+\end{equation}
+The non-null line is represented by $\biv(0,1,-b(3z-b)/2)$. The skew inverse in Sec.~\ref{test} gives $\dd\omega=-\dd u\w\dd z$. Multiplying the representative by an arbitrary nonzero function of all four coordinates leaves this answer unchanged. In Sec.~\ref{rt} an expanding example gives another component check.
+
+\section{Positive controls and the scalar equation}\label{controls}
+\subsection{The type D square}
+In a principal dyad with only $\Psi_2$ present, \eqref{slots} gives $b_X=c_Y=0$ and
+\begin{equation}
+ X\log\Psi_2=-3b_Y,\qquad Y\log\Psi_2=-3c_X .
+\end{equation}
+Comparison with \eqref{req} gives the local Maxwell solution $\phi_1\propto\Psi_2^{2/3}$. Its square requires $S\propto\Psi_2^{1/3}$ by \eqref{quartic}. The two non-null factors can differ only by a constant multiplier. This transport also illustrates the classical type D hidden symmetry and spin lowering developed by Walker, Penrose, Hughston and Sommers, reviewed in Ref.~\cite{Hidden}. The curved scalar source is known from Eq.~(2.3) and Appendix E of Ref.~\cite{Asym} and Eqs.~(1)--(10) of Ref.~\cite{Zhao}. We give the sign conversion explicitly.
+
+The four derivatives of $\log S$ are $\rho,\tau,-\pi,-\mu$. Using $\Boxg/2=-\operatorname{Hess}(D,\Delta)+\operatorname{Hess}(\delta,\db)$ on scalars, the two frame derivatives required are
+\begin{align}
+ \nabla_D\Delta&=\pi\delta+\bar\pi\db-(\epsilon+\bar\epsilon)\Delta,\\
+ \nabla_\delta\db&=(-\beta+\bar\alpha)\db+\mu D-\bar\rho\Delta.
+\end{align}
+Here $\epsilon$ denotes the spin coefficient. Thus
+\begin{equation}
+ \frac{\Boxg S}{2S}=D\mu-\delta\pi-\pi\bar\pi+
+ (\epsilon+\bar\epsilon)\mu+(\bar\alpha-\beta)\pi-\bar\rho\mu .
+\end{equation}
+The vacuum Ricci identity is $D\mu-\delta\pi=\bar\rho\mu+\pi(\bar\pi-\bar\alpha+\beta)-\mu(\epsilon+\bar\epsilon)+\Psi_2$. Hence
+\begin{equation}\label{Ds}
+ \Boxg S=2\Psi_2 S .
+\end{equation}
+With the sign conventions of Ref.~\cite{Zhao} the equation is written $(\Box+2\Psi_2)S=0$. The source is nonzero in either convention. The strict homogeneous test excludes this square.
+
+For Schwarzschild, $\Psi_2=-M/r^3$ and $\mathcal F=\xi/r^2$ give $S=-1/(6Mr)$. With $F=1-2M/r$, the radial operator $r^{-2}\del_r(r^2F\del_r)$ gives $\Boxg(1/r)=-2M/r^4$. On Kerr the stationary axisymmetric operator is
+\begin{equation}
+ \frac{\del_r[(r^2-2Mr+a^2)\del_r]+\frac{1}{\sin\theta}
+ \del_\theta(\sin\theta\,\del_\theta)}{r^2+a^2\cos^2\theta}.
+\end{equation}
+Acting on $S=(r\pm\ii a\cos\theta)^{-1}$ it yields $-2MS^4$ for both signs. The other type D partition pairs opposite null fields. Equation \eqref{Ds} alone says nothing about that partition. Section~\ref{nullbranch} treats its strict scalar on Schwarzschild.
+
+\subsection{A type N wave}
+The general vacuum type N result is due to Ref.~\cite{God}. Here the slot rule gives $b_X=0$, $X\log\Psi_4=-4a_X-b_Y$ and $X\log\phi_2=-2a_X-b_Y$. For a concrete example take
+\begin{equation}
+ \ell=\dd u,\quad n=\dd v+[a(u)z^2+\bar a(u)b^2]\dd u,\quad \sM=\dd z .
+\end{equation}
+The quartic is $2a(u)\xi^4$. The null form $\dd u\w\dd z$ is closed, and $S=1/(2a(u))$ is harmonic wherever defined, since a function of $u$ alone has gradient along the parallel null direction. This exact radiative square explains why the type of the background matters when testing wave perturbations.
+
+\section{Type II with an expanding Robinson--Trautman congruence}\label{rt}
+For type II choose the repeated direction at $\xi=0$. The polynomial has the form $\xi^2(C_2+C_3\xi+C_4\xi^2)$ with $C_2\ne0$ and $C_3^2-4C_2C_4\ne0$. Either each field contains the repeated line once, or one field contains both copies. We call these the shared and null splittings, respectively. We treat two families in turn. The type II constructions for fluids in Refs.~\cite{Fluid,WangFluid,Wang} involve a near-horizon or gradient expansion, including a mixed product tested on flat Rindler space. Coupled non-aligned Maxwell solutions \cite{Coupled} also satisfy different equations.
+
+\begin{theorem}[Robinson--Trautman]\label{trt}
+On a vacuum Robinson--Trautman region of type II neither splitting solves \eqref{target}.
+\end{theorem}
+Use the standard expanding form \cite{RT,Exact} with $b=\bar z$, $P=P(u,z,b)>0$, and $r\ne0$,
+\begin{align}
+ \ell&=\dd u,\qquad n=\dd r+\left(\tfrac12 K-rU-\frac mr\right)\dd u,
+ &\sM&=\frac rP\dd z ,\label{rtmetric}\\
+ L&=\log P,\qquad U=L_u,& K&=2P^2 L_{zb} .
+\end{align}
+Subscripts denote partial derivatives, including Wirtinger derivatives. The mass aspect transforms under $u'=f(u)$, $r'=r/f'$, $P'=P/f'$ as $m'=m/(f')^3$. Since $\Psi_2=-m/r^3$, type II permits a constant nonzero $m$ locally. The massless branch is separate. Substitution of \eqref{rtmetric} into the Ricci tensor leaves only $\Ric_{uu}=(P^2K_{zb}+6mU)/r^2$, hence
+\begin{equation}\label{rtvac}
+ P^2 K_{zb}+6m U=0.
+\end{equation}
+Define the transverse quantities
+\begin{equation}
+ A=PK_z,\qquad a=\tfrac12(PA)_z,\qquad
+ c=-P^2\del_u(P_{zz}/P),\qquad J=c+\frac{A^2}{6m}.
+\end{equation}
+For example, the coefficient of $\xi^2$ before eliminating $K$ has numerator $-6m+r(K-2PP_{zb}+2P_zP_b)$ over $r^3$. The bracket vanishes by definition. The remaining contractions give
+\begin{align}
+ C_2&=-6m/r^3,\quad C_3=2A/r^2,\quad C_4=a/r^2+c/r,\label{rtc}\\
+ C_3^2-4C_2C_4&=24m(a+rJ)/r^5.\label{disc}
+\end{align}
+Thus the condition to preserve in both calculations is $a+rJ\ne0$.
+
+\subsection{Shared splitting}
+For one polynomial $B\xi+C\xi^2$ the form \eqref{form} is
+\begin{equation}
+ \frac B2\left(\frac{r^2}{P^2}\dd z\w\dd b-\dd u\w\dd r\right)
+ +\frac{rC}{P}\dd u\w\dd z .
+\end{equation}
+Three closure components give $B_b=0$, $(r^2B)_r=0$ and $2(rC)_r=-PB_z$. Integrating along the radial interval yields
+\begin{equation}
+ B=\frac Q{r^2},\qquad C=\frac gr+\frac{P Q_z}{2r^2},\qquad Q_b=0 ,
+\end{equation}
+where $Q,g$ are independent of $r$. The unused equation can only reduce this freedom. Neither $Q$ nor its partner vanishes, by $C_2\ne0$. Consequently the two ratios $w=C/B$ and $\tilde w=\widetilde C/\widetilde B$ are affine in $r$. Matching coefficients gives
+\begin{equation}
+ w+\tilde w=-\frac{Ar}{3m},\qquad
+ w\tilde w=-\frac{ar+cr^2}{6m}.
+\end{equation}
+Their intercepts have zero sum and zero product, so both vanish. The product then lacks a linear term and $a=0$. This comparison uses polynomial identities on an interval and requires no access to $r=0$.
+
+Put $h=P^2 K_z$. We have $h_z=0$ and \eqref{rtvac} reads $6mU=-h_b+2hL_b$. Since $P_{zz}/P=L_{zz}+L_z^2$,
+\begin{align}
+ 6m\del_u(P_{zz}/P)
+ &=6m(U_{zz}+2L_zU_z)\notag\\
+ &=2h(L_{zzb}+2L_zL_{zb})
+   =hK_z/P^2=K_z^2 .
+\end{align}
+Thus $c=-A^2/(6m)$, or $J=0$, contradicting \eqref{disc}. The differentiated vacuum equation is essential here. The matching of affine functions alone only removed $a$.
+
+\subsection{Null splitting}
+The second factor is now $\chi B$ with $B=\biv(C_2,C_3,C_4)$ non-null. Write $H=K/2-rU-m/r$. In coordinate order $(r,u,z,b)$ its independent nonzero entries, before any accidental component zeros, are
+\begin{equation}
+ B_{ru}=C_3/2,\quad B_{rb}=-r C_2/P,\quad
+ B_{uz}=rC_4/P,\quad B_{ub}=-HrC_2/P,\quad
+ B_{zb}=r^2 C_3/(2P^2).
+\end{equation}
+In particular the Pfaffian is $r^2(C_3^2-4C_2C_4)/(4P^2)$. Inserting these entries in \eqref{omega} and using $(PA)_z=2a$ gives
+\begin{equation}
+ \del_r\log\chi=-\frac{a}{r(a+rJ)},\qquad
+ \chi=X(u,z,b)(J+a/r).
+\end{equation}
+This expression includes $a=0$ or $J=0$ individually. Multiplying the $rub$ closure equation by $r^5$, the terms of degrees zero and one are
+\begin{equation}
+ [r^0]=\frac{24m^2 Xa}{P},\qquad
+ [r^1]=\frac{9mX(2mJ-Ka)}P .
+\end{equation}
+Indeed, the three differentiated terms are $\del_r(\chi B_{ub})-\del_u(\chi B_{rb})+\del_b(\chi B_{ru})$. Only the radial derivative reaches the displayed orders. Both coefficients must vanish with $X\ne0$. Again $a=J=0$, completing the proof of Theorem~\ref{trt}.
+
+\subsection{An expanding example at two masses}
+For $P=(z+b)^{3/2}$ on $z+b>0$, one has $K=-3(z+b)$, $a=-9(z+b)^2/2$, and $c=0$. At unit mass the discriminant is $36(z+b)^2[r(z+b)-3]/r^5$ and the non-null companion in the null splitting gives
+\begin{equation}
+ (\dd\omega)_{rz}=\frac{15}{2[r(z+b)-3]^2}.
+\end{equation}
+At $m=0$ use the type III representative $\biv(0,C_3,C_4)$ directly. Its curl has $(\dd\omega)_{ru}=-3(z+b)/(2r^2)$. A zero discriminant or a vanishing mass changes the algebraic question, so the two computations use different projective lines.
+
+\section{Type II with a nonparallel null Killing vector}\label{nk}
+\begin{theorem}[Null-Killing family]\label{tnk}
+In the nonparallel vacuum normal form below, every type II open subset excludes both splittings of \eqref{target}.
+\end{theorem}
+Use Dautcourt's coordinates \cite{Dautcourt}, Eqs.~(36) and (42), with $x^0=-v$, $x^1=u$, $x^2=x$, $x^3=y$ and profile $-2M$. Write $z=x+\ii y$, $b=\bar z$ and $x=(z+b)/2>0$. The coframe and profile equation are
+\begin{align}
+ \ell&=x\,\dd u,\quad n=\dd v+M\,\dd u,\quad
+ \sM=c\,\dd z,\qquad c=\frac{1}{\sqrt2\,x^{1/4}},\\
+ 0&=\mathcal E=4x M_{zb}+M_z+M_b,\qquad M=M(u,z,b).
+\end{align}
+Indeed $\Ric_{uu}=\sqrt x\,\mathcal E$ and the other Ricci components vanish. With $Q=M_z$ define $\sigma$ by
+\begin{equation}
+ \sigma=\tfrac83x^2 Q_z+2x Q,\qquad
+ C_2=\frac{3}{4x^{3/2}},\quad C_3=0,\quad C_4=C_2\sigma/x .
+\end{equation}
+Here $\sigma$ is a profile expression, unrelated to optical shear. Type II requires $\sigma\ne0$. A useful consequence of the vacuum equation is
+\begin{equation}\label{sig}
+ \sigma_b-\frac{3\sigma}{4x}+\frac Q2=\frac{2x}{3}\del_z\mathcal E=0 .
+\end{equation}
+We use $x_z=x_b=1/2$ throughout.
+
+\subsection{Shared splitting}
+One field can be written
+\begin{equation}
+ B=a\left(\dd u\w\dd v-\frac{c^2}{x}\dd z\w\dd b\right)+h\,\dd u\w\dd z,\qquad a\ne0 .
+\end{equation}
+Its polynomial is $-2a\xi/x+h\xi^2/(xc)$. Since $C_3=0$, the two ratios $w=h/a$ are opposites, with $\sigma=-x^{3/2}w^2/2$. Computing $\dd B$ gives
+\begin{equation}
+ a_v=a_b=0,\qquad h_v=a_z,\qquad h_b=\frac{a_u}{2x^{3/2}} .
+\end{equation}
+The nonzero square $w^2$ is independent of $v$, so $h_v=0$ and $a=a(u)$. Put $\beta=a_u/a$. Integration in $b$ gives $w=H(u,z)-2\beta/\sqrt x$, $H_b=0$. Equation \eqref{sig} then gives $Q=\beta w$. Returning to the definition of $\sigma$ and dividing by $\sqrt x$ yields
+\begin{equation}
+ \tfrac83\beta H_z x^{3/2}+\tfrac12 H^2 x-\tfrac23\beta^2=0 .
+\end{equation}
+The coefficients are annihilated by $\del_b$. Two such derivatives force $\beta H_z=0$, one more comparison gives $H^2=0$, and the constant term gives $\beta^2=0$. Hence $w=0$, impossible.
+
+\subsection{Null splitting}
+Up to scale the companion is
+\begin{equation}
+ B=Y[(\dd v+M\dd u)\w\dd b-\sigma\,\dd u\w\dd z] .
+\end{equation}
+The four components of $\dd B=0$ imply $Y_v=Y_u=Y_z=0$ and $\sigma_b+\lambda\sigma+Q=0$, where $\lambda=Y_b/Y$. In particular $\lambda_z=0$ and
+\begin{equation}\label{nkpref}
+ \left(\frac{3}{4x}+\lambda\right)\sigma=-Q/2 .
+\end{equation}
+The prefactor has nonzero $z$ derivative. We can therefore restrict to a smaller patch with $J=1+4x\lambda/3\ne0$. On that patch $Q\ne0$ by \eqref{nkpref} and $\sigma\ne0$. Choose a local square root of $J$. Substituting for $\sigma$ and integrating gives
+\begin{equation}
+ \frac{Q_z}{Q}=-\frac1x+\frac{\lambda}{3+4x\lambda},
+ \qquad Q=q x^{-2}\sqrt J,\qquad q_z=0.
+\end{equation}
+Differentiate $\mathcal E=0$ in $z$ to get $4xQ_{zb}+3Q_b+Q_z=0$. Multiplying its left side by $x^3J^{3/2}$ after substitution gives
+\begin{equation}
+ 2q+(4q\lambda-q_b)x+
+ \tfrac13(4q\lambda^2+2q\lambda_b-4q_b\lambda)x^2=0 .
+\end{equation}
+All coefficients are killed by $\del_z$. Applying $1-2x\del_z+2x^2\del_z^2$ isolates $2q$, contradicting $Q\ne0$. This local argument requires neither reflection across a boundary nor rationality of the profile. For instance $M=y^2-x^2/2$ obeys the profile equation and gives $\sigma=-(b+z)(b+5z)/4$. The proof makes no assertion for the remaining nonexpanding type II metrics.
+
+\section{Type I and a direct Kasner obstruction}\label{kasner}
+\subsection{Exhaustion by eigenvalue gaps}
+In type I the three projective partitions have a useful description on the complex space of chiral bivectors. Its bilinear metric is the complex Euclidean dot product in an orthonormal basis. The Weyl endomorphism is trace free and symmetric. Its distinct eigenvalues have orthogonal eigenvectors, each nonisotropic since otherwise it would be orthogonal to the entire basis.
+
+\begin{lemma}\label{axes}
+Choose an eigenvalue $L_1$ and let $A=L_2-L_1$, $B=L_3-L_1$. The partition with this kernel axis requires two projective vectors
+\begin{equation}\label{slope}
+ (0,1,k),\qquad (0,1,-k),\qquad k^2=-B/A .
+\end{equation}
+The three choices of kernel exhaust the pairings. Each has $k\ne0$ and $1+k^2\ne0$.
+\end{lemma}
+\begin{proof}
+The spinor product corresponds, up to scale, to $\tf[(f g^{\mathsf T}+g f^{\mathsf T})/2]$. Evaluating on a null vector $V$ gives $(f\cdot V)(g\cdot V)$, since the trace disappears. Conversely a quadratic vanishing on the null cone is proportional to the metric, so this determines the trace-free part. Before subtracting the trace, the symmetric product has rank at most two. A scalar shift of the Weyl matrix must therefore kill one eigenvalue. It kills only one since they are distinct. Its rank is two and its image is the span of $f,g$. In the eigenbasis the shifted matrix is proportional to $\diag(0,A,B)$. Both second components are nonzero. Normalize them to one. The off-diagonal equation makes the third components opposite and their product is $B/A$. The gaps are nonzero and unequal, proving the last assertions.
+\end{proof}
+The two required directions in bivector space combine eigenbivectors. Aligned Papapetrou solutions along individual eigenbivectors \cite{Aligned} have a different alignment condition.
+
+\subsection{Kasner}
+\begin{theorem}\label{tkasner}
+Every vacuum Kasner region of type I excludes \eqref{target}, with no homogeneity condition on either Maxwell field.
+\end{theorem}
+\begin{proof}
+Write
+\begin{equation}
+ g=-\dd t^2+\sum_{i=1}^3 t^{2p_i}\dd x_i^2,\qquad
+ t>0,\quad \sum_i p_i=\sum_i p_i^2=1 .
+\end{equation}
+The magnetic part vanishes and the electric eigenvalues times $t^2$ are $p_i(1-p_i)$ up to common sign. Relabel the exponents $a,b,c$ in kernel order. After removing the common factor the gaps are $A=(b-a)c$ and $B=(c-a)b$. Thus $k$ is constant on a chosen branch. With $E_i=t^{-p_i}\del_{x_i}$ take the first field as $\phi(0,1,k)$. The divergence and first curl component give
+\begin{equation}
+ E_2\phi+kE_3\phi=0,\qquad kE_2\phi-E_3\phi=0 .
+\end{equation}
+Both derivatives vanish by Lemma~\ref{axes}. For one chirality the two remaining components are
+\begin{align}
+ \del_t\log\phi+(a+c)/t-\ii k E_1\log\phi&=0,\notag\\
+ \del_t\log\phi+(a+b)/t+\ii E_1\log\phi/k&=0 .
+\end{align}
+Reversing chirality changes both signs of $\ii$. Taking the first equation plus $k^2$ times the second gives
+\begin{align}
+ \phi&=t^{-q}X(x_1),\qquad (1+k^2)q=k^2(a+b)+a+c,\\
+ X'/X&=\ii k(a+b-q)t^{a-1},\qquad
+ (1+k^2)(a+b-q)=b-c .
+\end{align}
+Type I forces $b\ne c$. A nonzero multiple of $t^{a-1}$ cannot be independent of time unless $a=1$, which forces $b=c=0$ and flatness. This holds for every kernel and either sign of $k$.
+\end{proof}
+
+The argument includes irrational exponents. The locally rotationally symmetric permutations of $(-1/3,2/3,2/3)$ are nonflat type D and admit the loose square of Sec.~\ref{controls}. Kent and Zimmerman \cite{Kent}, Eq.~(27), express Kasner curvature as a sum of three squares with separate denominators. They discuss Maxwell solutions on both metrics and a flat scalar test. The three-term sum escapes the partition argument. The curved Kantowski--Sachs realization of Easson and Manton \cite{Interior} also lies outside the type I family treated next.
+
+\section{Exact elimination for diagonal Bianchi class A}\label{classa}
+\begin{theorem}\label{ta}
+Consider a vacuum type I metric with a non-null orbit normal and a fixed diagonal invariant coframe of Bianchi class A, as in \eqref{coframe}. No local pair of Maxwell fields solves \eqref{target}.
+\end{theorem}
+The proof has two parts. Maxwell closure converts the eigenvalue gap ratio into an algebraic constraint along the normal flow. Differentiating that constraint forces the ratio to be constant. An additional equation then rules out constant ratios. We give the elimination with its normalizations so that the exceptional loci can be checked separately.
+
+\subsection{The normal flow}
+Use a complex orthonormal coframe, multiplying the timelike leg by $\ii$ so that $g=\sum_{a=0}^3(\theta^a)^2$. Take $\theta^0$ closed, let $D$ be its dual normal derivative and take cyclic $(i,j,k)$ in the following formulas.
+\begin{align}
+ \theta^i&=a_i\sigma^i,\qquad
+ \dd\sigma^i=n_i\sigma^j\w\sigma^k,\qquad
+ \dd\theta^i=H_i\theta^0\w\theta^i+N_i\theta^j\w\theta^k,\label{coframe}\\
+ H_i&=D\log a_i,\qquad N_i=\frac{n_i a_i}{a_j a_k},\qquad
+ R_i=N_i-\tfrac12\sum_jN_j,\qquad k_i=H_i+R_i .
+\end{align}
+The $a_i$ depend only on normal time and the $n_i$ are constants. Constant frame phases may be absorbed into the $n_i$. This covers either sign of the non-null normal in the specified diagonal form. A time-dependent rotation to an instantaneous eigenframe would introduce extra connection terms.
+
+Cartan's first equation gives $\omega_{i0}=H_i\theta^i$ and $\omega_{jk}=-R_i\theta^i$. In the difference $\Omega_{i0}-\Omega_{jk}$ of curvature forms, the differentiated terms give $\dd(k_i\theta^i)$ and the connection products contribute $k_j k_k\theta^j\w\theta^k$. Thus
+\begin{equation}
+ \Omega_{i0}-\Omega_{jk}=(Dk_i+k_iH_i)\theta^0\w\theta^i+
+ L_i\theta^j\w\theta^k,\qquad L_i=k_iN_i+k_jk_k .
+\end{equation}
+In vacuum curvature preserves chirality and the chiral block has zero trace. The two coefficients coincide and the eigenvalues are proportional to $L_i$. We obtain
+\begin{equation}\label{flow}
+ Dk_i=L_i-k_iH_i,\qquad DN_i=N_i(H_i-H_j-H_k),\qquad \sum_iL_i=0 .
+\end{equation}
+Changing a spatial coframe sign interchanges orientations, so the same calculation is available in the opposite chiral convention.
+
+Each $N_i$ either vanishes identically or stays nonzero on the connected interval by its scalar linear equation. If some $k_i$ vanished identically on a subinterval, \eqref{flow} would give $0=L_i=k_jk_k$. A second $k$ must then vanish on a smaller interval, since either one factor is identically zero or it is nonzero somewhere. Its eigenvalue also vanishes there, contrary to type I. The open sets on which individual $k_i$ are nonzero are therefore dense. We restrict to their intersection. Any open solution would restrict there as well.
+
+\subsection{Closure with spatial freedom}
+Select the first axis and abbreviate
+\begin{equation}
+ p=k_1,\quad v=k_2,\quad w=k_3,\quad A=L_2-L_1,\quad
+ z=\frac{L_3-L_1}{A},\qquad k^2=-z .
+\end{equation}
+In this section $z$ is a ratio. Type I gives $A z(1-z)\ne0$. Let $\Sigma_i=\theta^0\w\theta^i+\theta^j\w\theta^k$ and write $B=f(\Sigma_2+k\Sigma_3)$. For the spatial duals $E_i$ the two transverse equations together have determinant $\pm(1+k^2)$ as in Kasner, hence $E_2 f=E_3 f=0$. Keep both $u=D\log f$ and $x=E_1\log f$. From $H_j+H_k-N_i=k_j+k_k$ the remaining equations are
+\begin{equation}\label{mxA}
+ u+p+w+kx=0,\qquad u+p+v+D\log k-x/k=0.
+\end{equation}
+These equations determine $u,x$ from functions of normal time alone. They do not assume $x=0$.
+
+Differentiate the gaps using \eqref{flow}. In particular $DL_i=N_iDk_i+k_iDN_i+k_kDk_j+k_jDk_k$. Taking differences gives
+\begin{align}
+ a&=DA/A=-(1-z)p-2w-zv,\qquad
+ b=D(zA)/A=-(z-1)p-2zv-w,\notag\\
+ Z&=Dz=b-za,\qquad
+ G=w-p-z^2(v-p)=2z(w-v)-Z .\label{gaps}
+\end{align}
+Use $D\log k=Z/(2z)$ in \eqref{mxA}. Subtraction now yields
+\begin{equation}\label{x}
+ x=-\frac{kG}{2z(1-z)} .
+\end{equation}
+Since $\dd\log f=u\theta^0+x\theta^1$, exterior differentiation enforces
+\begin{equation}\label{twocond}
+ N_1x=0,\qquad Dx+H_1x=0 .
+\end{equation}
+The sign of $k$ changes $x$ by a sign and leaves both tests invariant.
+
+\subsection{Weights and projections}
+Give $k_i,N_i$ weight one, $A$ weight two and $z$ weight zero. For a homogeneous function of weight $d$ define $T=D+(d/2)\sum_iN_i$, acting by multiplication in its second term. Additivity of weights gives the product rule. Equation \eqref{flow} becomes
+\begin{align}
+ Tk_i&=2L_i-k_i^2-k_j k_k,\quad Tz=Z,\quad TA=A(a+\textstyle\sum_i N_i),\label{T}\\
+ (L_1,L_2,L_3)&=\tfrac A3(-1-z,2-z,2z-1),\qquad J=TG .
+\end{align}
+In particular computing $J$ requires only $Tp,Tv,Tw,Tz$. A ratio of weight zero has identical $T$ and $D$ derivatives. For a chosen weight-one scale $s\ne0$, its normalized variables $k_i/s,A/s^2$ evolve in the derivative $D/s$ by the quotient rule. Below the original letters are reused after each normalization.
+
+Write $\num$ for the numerator after rational cancellation. We retain only necessary equations. Clearing a nonvanishing denominator preserves vanishing along a solution, and a numerator that vanishes along a solution has vanishing derivative there. We use the Sylvester determinant $\Res_p(f,g)$, formed by shifted coefficient rows of $f$ followed by those of $g$. A common finite root forces this determinant to vanish by evaluation on descending powers of the root. This implication survives a degree drop at a solution. At a specialization used to prove nonidentity we preserve the degrees so that the specialized matrix has the original size.
+
+\subsection{The case of nonzero first structure coefficient}
+If $N_1\ne0$, \eqref{twocond} forces $G=0$. Set $s=v-p$, so $w=p+z^2s$. Differentiate before making this substitution. Equations \eqref{gaps} and \eqref{T} give
+\begin{equation}
+ 0=J=-2z(z-1)[A+3z(z+1)s^2],\qquad
+ Z=2z(z-1)(z+1)s .
+\end{equation}
+It follows that $s\ne0$, $z\ne-1$ and $Z\ne0$. Divide by powers of $s$, so in normalized coordinates $v=p+1$, $w=p+z^2$, $A=U=-3z(z+1)$. Evaluate
+\begin{equation}
+ S_1=T(v-p),\quad P=Tp-pS_1,\quad W=Z,\qquad
+ N_i=(L_i-k_jk_k)/k_i
+\end{equation}
+on this section of the flow. Differentiating $A/s^2=U(z)$ in the original variables, and then using the normalized clock, gives two necessary polynomial equations
+\begin{align}
+ E&=\num\left[U_z W-U(a+\textstyle\sum_iN_i-2S_1)\right]=0,\notag\\
+ E_1&=\num(E_pP+E_z W)=0 .
+\end{align}
+For reproducibility, after removing $3z(z+1)$ the first polynomial is
+\begin{align}
+ E/[3z(z+1)]={}&-4p^4+(-z^2+13z-1)p^3\notag\\
+ &+(2z^4+13z^3+3z^2+13z+2)p^2\notag\\
+ &+(2z^5+3z^4+11z^3+3z^2+2z)p+z^5+z^4+z^3 .
+\end{align}
+Using the full $E$, its resultant with $E_1$ at $z=3$ is
+\begin{equation}\label{detnonzero}
+ \left.\Res_p(E,E_1)\right|_{z=3}=306845548230073692404944806560913162240 .
+\end{equation}
+The supplement also expands the entire determinant in $\mathbb Q[z]$. Its zero set is finite. Continuity forces $z$ to be constant along a connected solution, contradicting $Z\ne0$.
+
+\subsection{The case of vanishing first structure coefficient}
+Now $N_1=0$ implies $L_1=vw\ne0$, so $z\ne-1$. There is no reason to divide by $G$. In fact $H_1=p+\sum_i N_i/2$ and $x$ has weight one. Thus $Dx+H_1x=Tx+px$. The exact polynomial condition is
+\begin{equation}\label{F}
+ F=2z(1-z)(pG+J)+(3z-1)ZG=0 .
+\end{equation}
+One can check the coefficient of $ZG$ without performing any elimination. Set $R=-G/[2z(1-z)]$, so $x=kR$. Direct differentiation gives
+\begin{equation}\label{direct}
+ -4z^2(1-z)^2\left[TR+\left(p+\frac Z{2z}\right)R\right]=F .
+\end{equation}
+The derivative of the denominator and the logarithmic derivative of $k$ both contribute. A check at $Z=0$ would lose this term entirely.
+
+Normalize by $v$, writing $t=w/v$, and set $v=1$, $w=t$, $A=-3t/(1+z)$. In the new clock use
+\begin{align}
+ P&=Tp-pTv,\qquad U=Tw-tTv,\qquad W=Z,\notag\\
+ \mathcal J h&=\num(P h_p+U h_t+W h_z).
+\end{align}
+All quantities on the right are evaluated after normalization. Let $f$ be the numerator of \eqref{F} on this section. The following two polynomials vanish along every admissible curve,
+\begin{equation}
+ R_1=\Res_p(f,\mathcal J f),\qquad R_2=\Res_p(f,\mathcal J^2 f).
+\end{equation}
+Their $(t,z)$ degrees are $(6,28)$ and $(10,36)$. The $16\times16$ Sylvester determinant in $t$ has the exact evaluations summarized in Table~\ref{witness}. Either proves it nonzero as a polynomial of $z$. This includes the structure pattern $(0,1,1)$, with no passage from finite fields to characteristic zero.
+\begin{table}[htbp]
+\caption{\label{witness}Integer witnesses for the second elimination. Signs refer to the displayed row order. Full integers and an independent matrix construction are supplied in the supplement.}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$z$ & $\deg_t R_1$ & $\deg_t R_2$ & $\operatorname{sign}\Res_t(R_1,R_2)$\\
+\midrule
+$2$ & $6$ & $10$ & $+$\\
+$3$ & $6$ & $10$ & $-$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Again $z$ is constant. Now $W=0$ fixes
+\begin{equation}
+ p=\frac{2tz-t+z^2-2z}{z^2-1}.
+\end{equation}
+Inserting this expression in $f$ and $\mathcal J W$ gives, after removal of nonzero prefactors $-4z^2,-2z$,
+\begin{align}
+ H&=(z^2-z+1)(t^2+1)+(z^2-4z+1)t=0,\notag\\
+ K&=((z-2)t+2z-1)((2z-1)t+z-2)=0 .
+\end{align}
+There is a short final certificate,
+\begin{equation}
+ (z-2)(2z-1)H-(z^2-z+1)K=-3(z-1)^2(z+1)^2t .
+\end{equation}
+The right side cannot vanish. In particular no exceptional value of a linear coefficient in $K$ was divided out. Cycling the axes exhausts Lemma~\ref{axes}, proving Theorem~\ref{ta}.
+
+\section{Six factors in the Khan--Penrose interaction region}\label{kp}
+\begin{theorem}\label{tkp}
+No open subset of the smooth interaction region of the Khan--Penrose collision admits \eqref{target}.
+\end{theorem}
+The collision of two impulsive plane waves \cite{KP} tests the prescription in a region with two independent coordinates in the curvature. Take $u,v>0$ and $u^2+v^2<1$. Set
+\begin{equation}
+ P=\arcsin u+\arcsin v,\qquad Q=\arcsin u-\arcsin v .
+\end{equation}
+Then $\cos P\cos Q=1-u^2-v^2$ and $\sin P=u\sqrt{1-v^2}+v\sqrt{1-u^2}$. The region becomes $|Q|<P<\pi/2$. Up to constant coordinate units and exchange of transverse axes the line element is
+\begin{align}
+ g&=e^{2A}(-\dd P^2+\dd Q^2)+e^{2X}\dd x^2+e^{2Y}\dd y^2,\label{kpmetric}\\
+ A&=\tfrac34\log\cos P-\tfrac14\log\cos Q,\notag\\
+ X,Y&=\tfrac12\log(\cos P\cos Q)\ \pm\operatorname{artanh}(\sin P).\notag
+\end{align}
+Let $p=\tan P$, $q=\tan Q$, $c=\sec P$ so $p>|q|$. Form the null coframe by taking the sum and difference of the first two orthonormal covectors divided by $\sqrt2$, and the combinations $(e^X\dd x\pm\ii e^Y\dd y)/\sqrt2$.
+
+\subsection{Curvature and analytic branches}
+For a direct curvature calculation denote the first two terms of the metric, in $P,Q$, by $h$. For $Z=X,Y$ the curvature with both fiber indices on the corresponding axis $i$ is $R_{aibi}=-e^{2Z}(\nabla^h_a\nabla^h_b Z+Z_a Z_b)$, $a,b=P,Q$. Also $R_{xyxy}=-e^{2X+2Y}h^{ab}X_aY_b$. These follow from $\Gamma^i_{ai}=Z_a$ and $\Gamma^a_{ii}=-e^{2Z}h^{ab}Z_b$. With $X_P,Y_P=-p/2\pm c$ and $X_Q=Y_Q=-q/2$, the Ricci contractions vanish and
+\begin{equation}
+ e^{2A}\pPsi(\xi)=\tfrac34[-c(p+q)+(3p^2+q^2+4)\xi^2-c(p-q)\xi^4].
+\end{equation}
+Divide by the constant coefficient to obtain $1+U\xi^2+V\xi^4$ with
+\begin{equation}
+ U=-\frac{3p^2+q^2+4}{c(p+q)},\qquad V=\frac{p-q}{p+q}>0 .
+\end{equation}
+The discriminant numerator $(3p^2+q^2+4)^2-4(1+p^2)(p^2-q^2)$ increases with $q^2$ from $5p^4+20p^2+16$. Hence $U<-2\sqrt V$. All four roots are distinct.
+
+The six projective factors split into three pairs. The even pair has polynomials $1+b_\pm\xi^2$. The other two pairs have opposite linear terms at a common quadratic coefficient,
+\begin{align}
+ b_\pm&=(U\pm\sqrt{U^2-4V})/2,\notag\\
+ \mathcal F_{e,\pm}&=1\pm\sqrt{2e-U}\,\xi+e\xi^2,\qquad e=\pm\sqrt V .
+\end{align}
+These formulas follow by matching the vanishing linear and cubic terms. Their square roots can be selected real analytically on the whole domain. Every quadratic is non-null, so \eqref{omega} gives six analytic covectors.
+
+\subsection{Two exact interior evaluations}
+The derivatives can be computed rationally before adjoining the displayed radicals. With $t=\tan(P/2)$ use
+\begin{equation}
+ p=\frac{2t}{1-t^2},\qquad c=\frac{1+t^2}{1-t^2},\qquad
+ \del_P=\frac{1+t^2}{2}\del_t,\quad \del_Q=(1+q^2)\del_q .
+\end{equation}
+For each polynomial construct $B$ using \eqref{form}. In the coordinate basis multiply its frame entries by the corresponding lengths $l_i l_j$, where $(l_0,l_1,l_2,l_3)=(e^A,e^A,e^X,e^Y)$. Take both derivatives in \eqref{diffsolve} before evaluation. For example, with $a_j=l_0\omega_j/l_j$, the component reported for $Px$ is
+\begin{equation}
+ \frac{l_0}{l_2}(\dd\omega)_{Px}
+   =\del_P a_2+(X_P-A_P)a_2 ,
+\end{equation}
+since $\del_x\omega_P=0$ for the prescribed covector. The $PQ$ component is unscaled. These normalizations remove only nonzero factors.
+
+\begin{table}[htbp]
+\caption{\label{collision}Absolute values of a nonzero component for each pair, rounded from exact radicals. The two signs in each pair give opposite components. The final two columns use the scaled $Px$ component.}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(p,q)$ & $(U,V)$ & Even, $PQ$ & $e=+\sqrt V$ & $e=-\sqrt V$\\
+\midrule
+$(3/4,5/12)$ & $(-422/105,2/7)$ & $0.9485219630$ & $6.6396141711$ & $1.1750434644$\\
+$(8/15,-1/5)$ & $(-1101/85,11/5)$ & $0.7109012639$ & $4.7725452751$ & $0.7352201489$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the two even defects at the first point are
+$\mp9194834113\sqrt{41371}/1971716706432$.
+For $e=\sigma\sqrt V$, $\sigma=\pm1$, the magnitude of the first-point scaled component is
+\begin{equation}
+ \frac{|888828905000092469\sqrt{15}+\sigma\,277814375483014217\sqrt{210}|}
+ {257637649640448(211+\sigma\,15\sqrt{14})^{3/2}} .
+\end{equation}
+The numerator cannot vanish because $\sqrt{14}$ is irrational. The companion calculation in \texttt{independent/kp.py} uses frame brackets and the Pfaffian inverse, evaluates both points exactly and compares the first with these radicals.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/collision.pdf}
+\caption{\label{figkp}The interaction region in tangent coordinates and the three pairs of defects from Table~\ref{collision}. Circles and diamonds identify the two interior points. Each marker on the right represents two choices with opposite signs. The horizontal axis measures the indicated component in the specified frame.}
+\end{figure}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{tkp}]
+On a smaller patch any smooth solution must select one of the analytic lines. The corresponding curl would vanish on that patch and hence identically on the connected analytic domain. Each line already fails at the first interior point. The second point independently tests the other sign of $Q$. This continuation argument applies to the explicit curl, so it imposes no analyticity assumption on a hypothetical multiplier. No statement about distributional matching across the incoming fronts is required.
+\end{proof}
+
+\section{Regular lifts through Schwarzschild}\label{waves}
+We now change the problem from exact backgrounds to jets of a family. The type D background has two splittings, and one of them allows a first-order extreme to arise as the square of a half-order field. An expansion only in integer powers for every variable would miss this possibility.
+
+\begin{theorem}[Radiative perturbations]\label{twave}
+On a Schwarzschild exterior patch with mass $M>0$, let the metric begin as $g_0+\eps g_1$ through order $\eps$, with $g_1$ a linearized vacuum perturbation. Assume that the two factors and $S$ admit termwise differentiable expansions in $\sqrt\eps$ through $\eps$, have nonzero regular background values and solve \eqref{target} through that order. In the principal frame specified below or its time reverse, a first-order extreme supported in a fixed finite set of spin-weighted spherical harmonics on the patch must vanish. For the opposite-null background splitting this conclusion holds for arbitrary smooth angular data.
+\end{theorem}
+
+A nonzero $\Psi_0^{(1)}$ or $\Psi_4^{(1)}$ is the radiative test here. Smooth time dependence can contain arbitrarily many temporal frequencies. The theorem leaves singular lifts, gauge and parameter changes with vanishing extremes, and isolated nonlinear spacetimes without such a family outside its conclusion.
+
+\subsection{Decoupled operators with a common normalization}
+Let $F=1-2M/r$, $r>2M$, $\dd R/\dd r=1/F$, $X=\del_R$, $T=\del_t$, $L=2(r-3M)/r^2$, and $\mu=\cos\theta$. In a principal Kinnersley tetrad
+\begin{align}
+ D&=(T+X)/F,\quad \Delta=(T-X)/2,\quad
+ \delta=\frac{\del_\theta+\ii\csc\theta\,\del_\varphi}{\sqrt2\,r},\notag\\
+ \rho&=-1/r,\quad \mu_{\rm NP}=-F/(2r),\quad
+ \gamma=M/(2r^2),\quad \beta=-\alpha=\frac{\cot\theta}{2\sqrt2\,r},\quad
+ \Psi_2=-M/r^3 .
+\end{align}
+The remaining spin coefficients vanish. To exhibit the normalization of the spin equations, start with the first two Maxwell comparisons from \eqref{slots},
+\begin{equation}
+ (D-2\rho)\phi_1=(\db-2\alpha)\phi_0,\qquad
+ \delta\phi_1=(\Delta+\mu_{\rm NP}-2\gamma)\phi_0 .
+\end{equation}
+The commutator $[D,\delta]=\rho\delta$ on scalars and $\delta\rho=0$ eliminate $\phi_1$. For gravity a first-order dyad rotation sets $\Psi_1^{(1)}=0$ since $\Psi_2\ne0$, leaving $\psi=\Psi_0^{(1)}$ unchanged. The lowest Bianchi equations become
+\begin{align}
+ (\db-4\alpha)\psi&=3\kappa^{(1)}\Psi_2,\qquad
+ (\Delta+\mu_{\rm NP}-4\gamma)\psi=3\sigma^{(1)}\Psi_2 .\label{linb}
+\end{align}
+The lower-left entry of \eqref{curv} on $D,\delta$ is $-\psi$ at first order. Evaluating $\dd b-2a\w b$ there, including the first-order bracket multiplying the background $b_{\db}=-\rho$, yields
+\begin{equation}
+ (D-2\rho)\sigma^{(1)}-(\delta-2\beta)\kappa^{(1)}=\psi .
+\end{equation}
+Use $D\log\Psi_2=3\rho$ and $\delta\Psi_2=0$ in \eqref{linb}. For $f_1=\phi_0$ and $f_2=\psi$ the two decoupled equations combine into
+\begin{align}
+ 0=\big[&(D-(2s+1)\rho)(\Delta+\mu_{\rm NP}-2s\gamma)\notag\\
+ &-(\delta-2(s-1)\beta)(\db-2s\alpha)-3(s-1)\Psi_2\big]f_s,\qquad s=1,2 .
+\end{align}
+This is the positive-spin Schwarzschild specialization of Teukolsky's equations \cite{Teuk}. Write $Y_s=rF^s f_s$, $Z=1-\mu^2$ and
+\begin{equation}
+ \Aop_s=-\del_\mu(Z\del_\mu)-\frac{\del_\varphi^2+2\ii s\mu\del_\varphi-s^2}{Z}.
+\end{equation}
+The inner radial factor acting on $f_s$ gives $(T-X)Y_s/(2rF^s)$. Expanding both products gives
+\begin{equation}\label{spinop}
+ \left[X^2-T^2+sL(X-T)-\frac F{r^2}
+ \left(\Aop_s-s(s-1)+\frac{6(s-1)M}{r}\right)\right]Y_s=0 .
+\end{equation}
+Denote the potential after replacing $\Aop_s$ by $\ell(\ell+1)$ by $U_s(\ell)$. We use the same polynomial expression for nonintegral arguments when extracting a leading coefficient.
+
+The orientation-preserving isometry $(t,\varphi)\maps(-t,-\varphi)$ takes $D$ to $-2\Delta/F$ and $\delta$ to $\db$. Interchanging principal legs thus exchanges the two extreme tests up to a nonzero radial boost and an angular reflection. This preserves the angular degree bound. It suffices to treat a nonzero $\psi$ on a smaller patch.
+
+\subsection{Branch A. Two proportional background factors}\label{square}
+The background middle components are independent constants times $r^{-2}$, so $S_0$ is a nonzero constant times $1/r$. At order $\sqrt\eps$ the Maxwell variations obey the unperturbed Maxwell equation because the metric has no variation at that order. Divide the respective fields by their background constants. The $\xi$ coefficient at half order forces the normalized $\phi_0$ variations to be opposite. At order $\eps$ the constant coefficient of the product then requires
+\begin{equation}\label{squareeq}
+ \psi=C r\phi_0^2,\qquad Y_2=C Y_1^2,\qquad C\ne0
+\end{equation}
+with constant $C$ and $\phi_0$ now the first half-order extreme. Indeed the constant coefficient vanishes at orders zero and one half. Neither a variation of the denominator nor a variation of a middle component can enter the indicated order. We have imposed no frequency or angular decomposition on the Maxwell field.
+
+\subsection{Elimination of the unknown square root}
+On a patch with $H=Y_2\ne0$ define
+\begin{equation}
+ \Lt H=(X^2-T^2+L(X-T))H+
+ \frac F{r^2}\left[\del_\mu(Z\del_\mu H)+
+ \frac{\del_\varphi^2H+2\ii\mu\del_\varphi H}{Z}\right].
+\end{equation}
+Substitute the local square root from \eqref{squareeq} in the $s=1$ equation. Multiplication by $4H^2$ after division by the root yields the identity
+\begin{equation}\label{cleared}
+ 2H\Lt H-(XH)^2+(TH)^2
+ -\frac F{r^2}\left[Z(\del_\mu H)^2+
+ \frac{(\del_\varphi H)^2+4H^2}{Z}\right]=0 .
+\end{equation}
+In particular the term $4H^2/Z$ persists for axisymmetric fields. Only known gravitational data and their derivatives remain.
+
+For a finite harmonic sum these identities continue algebraically in $\mu$ off $\pm1$ at fixed $t,R,\varphi$. To see what the highest degree measures, a spin harmonic has, up to convention for $m$ and a nonzero normalization, the form \cite{Harm}
+\begin{equation}\label{jacobi}
+ e^{\ii m\varphi}(1-\mu)^{\alpha/2}(1+\mu)^{\beta/2}
+ P_d^{(\alpha,\beta)}(\mu),\quad
+ \alpha=|m+s|,\quad \beta=|m-s|,\quad d=\ell-\max(|m|,s).
+\end{equation}
+The Jacobi polynomial has leading coefficient $2^{-d}\binom{2d+\alpha+\beta}{d}\ne0$. The endpoint factors supply degree $(\alpha+\beta)/2=\max(|m|,s)$, giving total degree $\ell$ on either fixed continuation sheet. Distinct azimuthal exponentials are linearly independent on every azimuthal interval.
+
+Let $2j$ be the largest occurring degree with coefficient not identically zero on the rectangle. Choose an azimuth and then a smaller time-radius rectangle on which the leading coefficient $h$ of $H$ is nonzero. There $H$ begins with $\mu^{2j}h$. Absorb $C$ in a normalization and choose locally $y^2=h$. The leading square root has power $\mu^j$ with $j\ge1$ possibly half integral. The $\varphi$ derivatives do not increase degree and their angular denominators lower it. On $\mu^d$ the leading coefficient of $-\del_\mu(Z\del_\mu)$ is $d(d+1)$. It follows from \eqref{cleared} and \eqref{spinop} that
+\begin{align}
+ (X^2-T^2+L(X-T)-U_1(j))y&=0,\notag\\
+ (X^2-T^2+2L(X-T)-U_2(2j))y^2&=0 .\label{leading}
+\end{align}
+The use of complex $\mu$ extracts a coefficient of a finite expression. It entails no continuation of the unknown Maxwell field, no analyticity in time or radius and no assumption of a harmonic with half-integral degree.
+
+\subsection{Radial compatibility for arbitrary time dependence}
+Use the commuting derivatives $D_\pm=X\pm T$ and set $p=D_-\log y$, $q=D_+\log y$. Dividing the first equation of \eqref{leading} by $y$ gives $D_+p+p(q+L)=U_1(j)$. Subtract twice this equation from the second logarithmic equation to obtain
+\begin{align}
+ p(q+L)&=V=\tfrac12[U_2(2j)-2U_1(j)]
+        =\frac F{r^2}(j^2-1+3M/r),\notag\\
+ D_+p&=D_-q=B=U_1(j)-V=\frac F{r^2}(j+1-3M/r).\label{system}
+\end{align}
+In particular $V>0$ even when $j=1$.
+
+\begin{lemma}\label{commutation}
+Suppose $p(q+\Lambda)=V$, $D_+p=D_-q=B$, with $V,B,\Lambda$ radial and $V$ nowhere zero. Write $C=XV/V$, $E=(B+X\Lambda)/V$. Then
+\begin{equation}\label{comm}
+ -(XE)p^2+(XC-2EB)p+CB-XB=0 .
+\end{equation}
+If $CB-XB$ is nowhere zero, then $p,q$ are independent of time on a rectangle.
+\end{lemma}
+\begin{proof}
+Differentiate $q=V/p-\Lambda$ by $D_-$ to get $D_-p=Cp-Ep^2$. Commuting $D_+$ past $D_-$ on $p$ gives \eqref{comm}. At each fixed $r$ the nontrivial polynomial has only finitely many complex roots. Continuity fixes one on a connected time interval. The ratio formula fixes $q$ as well.
+\end{proof}
+For \eqref{system}, $\Lambda=L$ and
+\begin{equation}
+ CB-XB=-\frac{3Mj(j+1)F^2}{r^3[3M+(j^2-1)r]}\ne0.
+\end{equation}
+Thus $Xp=Xq=B$. Integrating with $X=F\del_r$ gives
+\begin{equation}
+ p=a-\frac{j+1}{r}+\frac{3M}{2r^2},\qquad q=p+b
+\end{equation}
+with constants at the chosen azimuth. Now $r^4[p(q+L)-V]$ is a polynomial vanishing on a radial interval. Its constant coefficient is
+\begin{equation}
+ (3M/2)^2-6M(3M/2)+6M^2=-3M^2/4 ,
+\end{equation}
+which is impossible. No evaluation of the physical fields at the singularity or across a horizon is involved.
+
+\section{Opposite null factors and separation}\label{nullbranch}
+\subsection{Branch B. Radial transport}
+In this subsection denote the two Maxwell spinors by their components $f_i,g_i$, so $f_2$ here is a Maxwell component. Take $f_2^{(0)}g_0^{(0)}\ne0$ as the only nonzero background product. We can choose a local dyad in which $f_1=g_1=0$ through the working order. Indeed the two opposite infinitesimal null rotations change the middle components by the nonzero amplitudes $f_2^{(0)}$ and $g_0^{(0)}$ on independent axes. The resulting two-by-two system is invertible at each successive order.
+
+Now $\Psi_1=\Psi_3=0$ through that order. Since the metric starts changing at $\eps$, a tilt at $\sqrt\eps$ would produce a transverse middle curvature component proportional to the nonzero background $\Psi_2$. Hence no such tilt remains. The constant term of \eqref{target} forces $f_0=O(\eps)$. Matching the background $\xi^2$ term and the order-$\eps$ constant term gives
+\begin{equation}
+ \psi=6\Psi_2 f_0^{(1)}/f_2^{(0)}.
+\end{equation}
+Write $f_0,f_2$ for the indicated leading terms. The slot equations for each primed leg give
+\begin{align}
+ (Y_i-4a_{Y_i}+c_{X_i})\psi&=-3b_{X_i}^{(1)}\Psi_2,\notag\\
+ (Y_i-2a_{Y_i}+c_{X_i})f_0&=-b_{X_i}^{(1)} f_2,\notag\\
+ Y_i\log\Psi_2&=-3c_{X_i},\qquad X_i\log f_2=-2a_{X_i}-b_{Y_i}.
+\end{align}
+Here $X_i,Y_i$ denote tetrad legs as in Sec.~\ref{iii}, and $Y_2=rF^2\psi$ below remains the rescaled curvature. Eliminate $b_{X_i}^{(1)}$ to get $Y_i\log(\psi/f_2)=6a_{Y_i}+2c_{X_i}$. The radial equations are then
+\begin{equation}
+ D\log f_2=-1/r,\qquad
+ \Delta\log(\psi/f_2)=6\gamma+2\mu_{\rm NP}.
+\end{equation}
+Set $u=t-R$, $v=t+R$ and denote angles by $\Omega$. Integration along the opposite characteristics gives
+\begin{align}
+ f_2&=H(u,\Omega)/r,\qquad \psi/f_2=r^2F^{-3}G(v,\Omega),\notag\\
+ Y_2&=(r^2/F)H(u,\Omega)G(v,\Omega).\label{sep}
+\end{align}
+The angular equations could restrict this product further. The radial equations already suffice.
+
+\subsection{A second finite-angular contradiction}
+Since $X\log(r^2/F)=L$, \eqref{sep} gives $D_+D_-\log Y_2=XL$. Clear denominators by multiplying by $Y_2^2$. For finite angular support extract the leading coefficient $h$ of degree $\ell$ as before. With $p=D_-\log h$, $q=D_+\log h$ and $J=\ell(\ell+1)$, \eqref{spinop} implies
+\begin{equation}
+ D_+p=D_-q=B=XL,\qquad p(q+2L)=V=\frac F{r^2}(J-6M/r).
+\end{equation}
+Now $\ell\ge2$ guarantees $V>0$. Lemma~\ref{commutation} applies with $\Lambda=2L$ because
+\begin{equation}
+ CB-XB=-V X(B/V)=\frac{12MF^2(J-1)}{r^4(J-6M/r)}\ne0 .
+\end{equation}
+Time independence yields $p=L+a$, $q=L+b$. The constant coefficient of $r^4[(L+a)(3L+b)-V]$ is $96M^2$, contradicting vanishing on an interval. This finishes the finite-angular argument for both splittings.
+
+\subsection{Arbitrary smooth angular data in branch B}
+We can remove the harmonic restriction from this branch. At fixed angles shrink to a characteristic rectangle with $HG\ne0$, and set $a=D_-\log H$, $b=D_+\log G$. Substitute \eqref{sep} into \eqref{spinop} and divide by $Y_2$. The equation is
+\begin{equation}\label{sepidentity}
+ r^4\left[XL+(L+a)(3L+b)-\frac F{r^2}
+ \left(\frac{\Aop_2(HG)}{HG}-2+\frac{6M}{r}\right)\right]=0 .
+\end{equation}
+Every coefficient of this polynomial in $r$ is a finite sum of functions of $u$ times functions of $v$. Even the angular term has this property by the product rule and division by $HG$. Its presence means that one cannot simply regard the coefficients as constants while varying $r$. The coefficient of $r^0$ is $(-24+108+12)M^2=96M^2$. To use it we need the following independence statement.
+
+\begin{lemma}[Exterior separation]\label{lambert}
+On an open characteristic rectangle suppose
+\begin{equation}
+ \sum_{j=0}^d r^j\sum_{k=1}^{n_j} A_{jk}(u) B_{jk}(v)=0 ,
+ \qquad R=(v-u)/2=r+2M\log(r/(2M)-1)
+\end{equation}
+with $M>0$ and continuous coefficient functions. Then every coefficient $\sum_k A_{jk}B_{jk}$ vanishes on the rectangle.
+\end{lemma}
+\begin{proof}
+Remove zero coefficients and take a representation of minimal length for each remaining one. Both lists of functions at each degree are separately linearly independent. Otherwise a constant linear relation shortens the sum. Let $N=\sum_j n_j>0$. For each degree choose $n_j$ evaluation rows in $u$ making the square matrix of the corresponding $A$ functions invertible. This is possible because their evaluation vectors span the full space. By continuity the choices may be perturbed so all $N$ row points $u_i$ are distinct.
+
+The determinant of the matrix
+\begin{equation}
+ \mathcal M_{i,(j,k)}=A_{jk}(u_i)x_i^j
+\end{equation}
+is a nonzero polynomial in $N$ indeterminates. Indeed the monomial assigning each row its group's degree has coefficient the signed product of the chosen minors. It remains to justify substituting the dependent radii $x_i=r((v-u_i)/2)$, where $r$ here denotes the inverse of $R(r)$.
+
+Put $z=\exp(v/(4M))$ and $c_i=\exp(-1-u_i/(4M))$. The inverse is
+\begin{equation}\label{inverse}
+ x_i=2M[1+W_0(c_i z)] ,
+\end{equation}
+where $W_0$ is the principal inverse of $w\maps w e^w$. We show that these germs for distinct positive $c_i$ are algebraically independent over the constants. A polynomial relation on the positive interval would continue to a small positive base point. The principal germs are regular at zero. Fix $i$ and use a path in the upper half-plane to approach $-1/(e c_i)$, make a small circuit about this value and return along the access path. The simple critical point at $w=-1$ interchanges the selected principal branch with a nonprincipal one. For each other germ the small disk has no critical or zero value for its inverse problem. Its continued sheet extends through that disk and retracing the access path restores the principal germ.
+
+Now wind about zero at small radius. All other principal values remain fixed. The returned nonprincipal inverse has logarithmic branching at zero and takes infinitely many values under these windings \cite{DLMF}. A polynomial in the selected variable with the other values fixed must therefore have all coefficients zero. This holds for base points throughout a small positive interval. Induction on the number of variables removes the other germs. The affine change in \eqref{inverse} preserves algebraic independence.
+
+Consequently the evaluated determinant is real analytic in $v$ and cannot vanish identically. On its dense invertibility set the original relation on the chosen rows forces every $B_{jk}(v)=0$. Continuity gives the same on the whole interval, contrary to minimality.
+\end{proof}
+The only functions continued in this proof are the known inverse radii. Lemma~\ref{lambert} applied to \eqref{sepidentity} contradicts its nonzero constant coefficient, proving the smooth branch B assertion of Theorem~\ref{twave}.
+
+\subsection{The strict background scalar}
+On the unperturbed exterior the opposite null pair has $f_2=H/r$ and $g_0=G/(rF)$ from its radial Maxwell equations. Thus $S\propto(r/F)HG$. With $\lambda=X\log(r/F)=1/r-4M/r^2$ and $\Delta_{\mathbb S^2}$ the scalar spherical Laplacian, one obtains
+\begin{equation}\label{strictnull}
+ r^4 F\frac{\Boxg S}{S}
+ =r^4\left[X\lambda+(\lambda+a)(\lambda+b)+
+ \frac F r(2\lambda+a+b)+\frac{F\Delta_{\mathbb S^2}(HG)}{r^2HG}\right].
+\end{equation}
+The constant coefficient is $16M^2$. Lemma~\ref{lambert} again precludes a zero expression. Together with \eqref{Ds} this excludes both background partitions for the strict Schwarzschild problem. The perturbative obstruction in Theorem~\ref{twave} allowed a free scalar throughout.
+
+\section{Parity, modes and local wave checks}\label{parity}
+\subsection{Parity maps without a frequency division}
+It is useful to see how the extreme equations interact with the familiar Regge--Wheeler and Zerilli descriptions \cite{RW,Zerilli,Darboux}. Let the time factor be $e^{wt}$, $n=(\ell-1)(\ell+2)/2$, and write
+\begin{align}
+ V_o&=\frac F{r^2}\left[\ell(\ell+1)-\frac{6M}{r}\right],\qquad
+ d=\frac{3MF}{r(nr+3M)},\\
+ V_e&=\frac{2F[n^2(n+1)r^3+3n^2Mr^2+9nM^2r+9M^3]}{r^3(nr+3M)^2}
+      =V_o+2Xd.
+\end{align}
+For a master solution $X^2 f=(w^2+V)f$ take $g=L$ for odd parity and $g=L-2d$ for even parity. Define
+\begin{equation}
+ Z=(X+w)f,\qquad Y=Vf+(2w+g)Z,\qquad C=XV+gV=\pm6MF^2/r^4 ,
+\end{equation}
+with upper sign odd. Put $U=U_2(\ell)$. Direct differentiation gives
+\begin{equation}
+ V+Xg=U,\qquad XC+2LC=0,\qquad C+XU+(2L-g)U=0 .
+\end{equation}
+Thus $(X-w)Y=Cf+UZ$. Applying $X+w+2L$ to this equation yields $UY$, proving \eqref{spinop}. The map from $(f,Z)$ to $(Y,(X-w)Y)$ has determinant
+\begin{equation}\label{detpar}
+ VU-(2w+g)C=\frac{4F^2}{r^4}\left[n(n+1)\mp3Mw\right].
+\end{equation}
+No division by this factor was needed. At a special frequency a kernel of one map cannot establish the absence of a perturbation. Theorem~\ref{twave} tests a nonzero extreme directly, and time reversal gives the other test. We make no classification of the kernel of metric reconstruction \cite{Wald}.
+
+\subsection{A separated radial control}
+For comparison with the multimode proof, impose a separated Maxwell root in branch A. In the $e^{-\ii\omega t}$ convention set $\Delta_r=r(r-2M)$, $K=\omega r^2$ and let $R_s$ be the unrescaled radial function. The equation $R_s''+P_sR_s'+Q_sR_s=0$ uses
+\begin{equation}
+ P_s=(s+1)\frac{\Delta_r'}{\Delta_r},\qquad
+ Q_s=\frac{(K^2-2\ii s(r-M)K)/\Delta_r+4\ii s\omega r-\ell(\ell+1)+s(s+1)}{\Delta_r}.
+\end{equation}
+Use $\omega/2$ for the spin-one equation. If $v=R_1'/R_1$, $R_2\propto r R_1^2$ implies the simultaneous conditions
+\begin{align}
+ E&=2v^2+(4/r-2P_1+2P_2)v+P_2/r+Q_2-2Q_1=0,\notag\\
+ G&=\del_r E-(v^2+P_1v+Q_1)\del_v E=0 .
+\end{align}
+At $M=1$, $\omega=\ii w$, clearing $E,G$ by $2r^2(r-2)^2$ and $2r^3(r-2)^3$ respectively gives a $5\times5$ Sylvester determinant whose lowest term is $9437184\,r^6$. It is independent of frequency and both separation constants at this order. Halving the cleared cubic divides the determinant by four and gives $2359296\,r^6$. These coefficients describe the normalization of a nonidentity test. At $M=0$ the dipole-to-quadrupole resultant vanishes, an inconclusive control. The static spin-two quadrupole operator annihilates a constant and gives $6(r-M)/\Delta_r$ on $r$.
+
+\subsection{Superposed local data}
+For local master solutions the pair $(f,Xf)$ specifies the radial jet by the ordinary differential equation. Take $i=1,\ldots,96$ and
+\begin{equation}
+ M=(i+4)/19,\qquad r=M(3+i/13),\qquad \mu=1/3 .
+\end{equation}
+For the odd quadrupole take $(w,f,Xf)=(1/7,1,5/11)$. For the even octupole use the data $(-2/9,4/3,-3/5)$. Their axisymmetric angular factors are $1-\mu^2$ and $\mu(1-\mu^2)$. Add the jets before forming either residual. For $H=Y_2$ use the left side of \eqref{cleared} for branch A and
+\begin{equation}
+ H(X^2-T^2)H-(XH)^2+(TH)^2-(XL)H^2
+\end{equation}
+for branch B. The second expression follows by clearing $D_+D_-\log H=XL$. Both tests are quadratic, so interference terms survive addition. The independent rational calculation finds $288$ nonzero extremes with both residuals nonzero. Figure~\ref{figwave} shows the first sample. These are pointwise checks of local differential equations. They provide no global metric reconstruction.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{figures/waves.pdf}
+\caption{\label{figwave}Signed residuals at the first jet. Each panel has its own horizontal scale with a marked zero. The sum is formed on the fields and their derivatives. Its residual need not equal the sum of the two individual residuals.}
+\end{figure}
+
+\section{Reproducibility and limits of the certificates}\label{checks}
+\subsection{Symbolic and formal calculations}
+The companion archive contains seven symbolic programs. A fresh replay reproduced the seven archived outputs byte for byte with Python 3.12.3 and SymPy 1.14.0. The frame calculation in \texttt{geometry.py} and the exterior calculation in \texttt{cartan.py} connect metric and field conventions. The slot substitutions and controls are in \texttt{spin.py} and \texttt{extra.py}. The other three programs treat the class A projections, the collision and the wave operators. Recomputing the coefficient stream of the two Sylvester problems also restores the integer header used by the interval program.
+
+The independent calculations use the same symbolic library with different reductions. In the \texttt{independent} directory, \texttt{metric.py} contracts first-kind Christoffel symbols directly. The program \texttt{flow.py} differentiates the solved Maxwell ratio in the original clock and constructs the Sylvester matrices. The collision program \texttt{kp.py} uses $t=\tan(P/2)$. For the spin equations an independent test applies both operators to exponentials with arbitrary derivative parameters. Polynomial equality in these parameters checks every differential coefficient. The finite harmonic check verifies $157$ spin-one and spin-two harmonics through $\ell=8$. Equation \eqref{jacobi} supplies the general argument.
+
+One instructive negative control changes $3z-1$ in \eqref{F} to $3z+1$. The degrees and the constant-ratio contradiction can both survive that change. The direct differentiation \eqref{direct} rejects it before projection. The replay also explicitly refuses optimized Python, since an assertion-based check could otherwise disappear.
+
+\begin{table}[htbp]
+\caption{\label{leanmap}Scope of the 50 algebraic declarations in \texttt{lean/Weyl.lean}, in source order. The hypotheses of each declaration specify which differential inputs are assumed.}
+\centering
+\begin{tabular}{@{}rl@{}}
+\toprule
+Positions & Content\\
+\midrule
+1--10 & Root allocations, coefficients, rotation and boost\\
+11--16 & Type III transport, bracket, defect and rescaling\\
+17--23 & Type II radial matching, discriminant and transverse identities\\
+24--31 & Gaps, Kasner equations and class A constraints\\
+32--40 & Type D and N controls, wave products and indices\\
+41--50 & Constant ratio, wave compatibility, scalar and parity checks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lean 4.37.1 accepts all declarations in Table~\ref{leanmap}. Each axiom query reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. All ten separate mutations fail in their designated declarations. Rejection means that the supplied proof no longer checks. The formal file assumes its stated algebraic hypotheses. It does not construct spin manifolds, verify the resultant algorithm, prove analytic continuation or classify perturbations.
+
+\subsection{Interval replication}
+The FLINT/Arb computation uses the same C++ source and coefficient header on one arm64 and two x86-64 machines. At each precision the reports coincide across all three machines. The checks include both class A determinants at $z=3$, $3063$ rational Kasner parameter-axis cases, first-point collision radicals, the parity jets and $1728$ leading harmonic tests. The Kasner sweep uses
+\begin{equation}
+ (p_1,p_2,p_3)=\frac{(-u,1+u,u(1+u))}{1+u+u^2},\qquad
+ u=k/17,\quad -512\le k\le512 ,
+\end{equation}
+discarding repeated eigenvalues and cycling the axes. Both signs of the slope are covered by the squared condition. The wave compatibility grid uses $2j=2,\ldots,19$ at the $96$ mass-radius pairs.
+\begin{table}[htbp]
+\caption{\label{arb}Per machine and per precision, with FLINT 3.6.0 on arm64 and 3.0.1 on x86-64. The final column is the minimum relative accuracy among exclusions.}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Precision (bits) & Zero inclusions & Zero exclusions & Accuracy (bits)\\
+\midrule
+256 & 6772 & 9942 & 218\\
+512 & 6772 & 9942 & 474\\
+\bottomrule
+\end{tabular}
+\end{table}
+Every ball must be finite. At precision $p$ a zero inclusion also requires radius at most $2^{75-p}$ unless the result is exact zero. A zero-containing interval establishes consistency only. An exclusion certifies nonvanishing for that evaluated expression subject to the rounding implementation and its inputs. The repeated builds test portability of the same program. They cannot establish a universal exclusion by sampling.
+
+\section{Discussion}
+The shortest obstruction arises where the projective choice is most rigid. Type III forces a unique non-null line, and the curvature of its amplitude equation is read directly from the vacuum spin connection. The simple direction matters because it fixes the null rotation that would otherwise change this line. Dropping that direction would reopen the alignment problem.
+
+In the type II families, sharing the repeated direction couples two first-order systems through a sum and product. Placing the repeated direction twice in a null factor gives an invertible companion and a different proof. The type I results depend on a fixed diagonal normal flow or the analytic branches of a specific collision. Twisting type II, the remaining Kundt families, general type I, nondiagonal homogeneous geometries and null orbits require further arguments.
+
+For Schwarzschild the finite upper angular degree is a structural input to branch A. Approximation by finite sums would give no highest coefficient for an infinite spectrum and need not preserve an exact square relation. Branch B instead separates along the two null characteristics. Neither argument establishes an obstruction for finite-spin Kerr perturbations. More generally the results leave room for sourced, nonlocal, nonabelian, asymptotic and twistorial constructions, for several product terms, and for gauge dynamics on an auxiliary metric.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\clearpage
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

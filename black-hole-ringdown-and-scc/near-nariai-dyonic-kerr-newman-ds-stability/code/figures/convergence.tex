@@ -1,0 +1,20 @@
+\input{common}
+\startplot
+\path[use as bounding box] (0,0) rectangle (14.6,4.8);
+\begin{scope}[shift={(1.5,.75)},x=1.23cm,y=.465cm]
+\foreach \j in {0,2,4,6,8}{
+ \draw[gridline] (0,\j)--(10,\j);
+ \pgfmathtruncatemacro{\tick}{\j-14}
+ \node[left] at (0,\j) {$10^{\tick}$};
+}
+\draw[axis] (0,8)--(0,0)--(10.2,0);
+\foreach \j in {0,2,4,6,8,10}{
+ \pgfmathtruncatemacro{\tick}{6+\j}
+ \node[below] at (\j,0) {$\tick$};
+}
+\node[right] at (10.13,0) {$n$};
+\draw[curve] plot file {errors.dat};
+\draw[crimson,only marks,mark=*,mark size=2.25pt] plot file {errors.dat};
+\node[anchor=east,navy] at (9.97,7.23) {Absolute frequency difference};
+\end{scope}
+\finishplot

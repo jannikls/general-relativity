@@ -1,0 +1,1799 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Real-Axis Simplicity of Four-Dimensional Kerr Gravitational Quadrupole Overtones and Certified Excitation-Factor Cancellation}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ain}{A_{\rm in}}
+\newcommand{\aout}{A_{\rm out}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\res}{\operatorname*{Res}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\begin{document}
+\title{Real-Axis Simplicity of Four-Dimensional Kerr\texorpdfstring{\\}{ }
+Gravitational Quadrupole Overtones and\texorpdfstring{\\}{ }
+Certified Excitation-Factor Cancellation}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+Does the close approach of two damped Kerr frequencies produce a multiple pole
+at real spin? For massless vacuum perturbations with $(s,\ell,m)=(-2,2,2)$,
+we prove that the eight branches continued from Schwarzschild labels
+$n=0,\ldots,7$ are simple and pairwise distinct for $0\le a/M\le0.999$.
+The count of all zeros in a specified frequency rectangle is restricted to
+$0\le a/M\le10^{-8}$. With $M=1$, the minimum separation of branches 5 and 6
+lies between $0.06667299$ and $0.06667303$. We connect the pair to a
+transverse double zero at complex spin. For Teukolsky amplitudes with
+$r_*=r+2\log r+o(1)$, the individual excitation factors have moduli above
+$6.64$ and $7.12$ throughout $[0.895,0.901]$, yet the modulus of their
+sum lies between $0.48$ and $0.804$. The gap minimum, real projection
+of the double point and two amplitude maxima occupy four disjoint spin
+intervals. The proof combines infinite continued-fraction bounds on
+$1231$ panels, complex radial integration and interpolation of
+analytic logarithms. Source weights and conversion to strain can change
+the cancellation.
+\end{abstract}
+\maketitle
+
+\section{Four spins in one encounter}\label{intro}
+At spin $0.900$ two gravitational quasinormal modes of Kerr have
+excitation factors with real parts close to $3.74$ and $-3.75$.
+Their imaginary parts also oppose each other. The poles are close
+enough for this behavior to suggest a common explanation in terms
+of a nearby double pole. Yet only one real parameter can vary in the
+dimensionless vacuum problem. How closely do the frequency minimum
+and the two amplitude maxima locate that double pole, and can the
+frequencies actually coincide?
+
+The separated equations of Teukolsky \cite{teuk} and the series
+method of Leaver \cite{leaver} make this a particularly concrete
+spectral question. A root finder can resolve two roots at one spin
+to many digits. Between two such spins a zero could leave the search
+region, two labels could be exchanged, or a zero could acquire
+multiplicity. Even an exact list of the frequencies at the sampling
+points would leave a second question open. A residue involves the
+frequency derivative of an incident amplitude whose normalization
+is lost when one keeps only the equation for its zeros.
+
+We use $G_{\rm N}=c_{\rm light}=M=1$ throughout, writing $a$ for
+the dimensionless spin $a/M$ and $\omega$ for the frequency in mass
+units. The time and azimuthal convention is $\ee^{-\ii\omega t+2\ii\phi}$.
+Real axis always refers to \emph{spin}. All the tracked frequencies
+have positive real part and negative imaginary part. Write
+\begin{equation}
+ \J=[0,0.999],\qquad I=[0.895,0.901],\qquad
+ g(a)=|\omega_5(a)-\omega_6(a)|,\qquad B_n=B_{22n}.
+ \label{domains}
+\end{equation}
+Labels are assigned by increasing damping in a specified Schwarzschild
+window. They follow analytic continuation, including where the
+ordering by damping changes.
+
+\subsection{Results}
+
+\begin{theorem}[Continued branches]\label{th:real}
+For four-dimensional asymptotically flat vacuum Kerr, in the massless
+$s=-2$, $\ell=m=2$ problem, define the rectangle
+\begin{equation}
+ \RR=\{\,0.08<\Re\om<0.48,\quad -1.80<\Im\om<-0.04\,\}.
+ \label{window}
+\end{equation}
+For $0\le a\le10^{-8}$ there are exactly eight zeros in $\RR$ counted
+with multiplicity on the angular graph near $A=4$. The eight branches
+labeled $0$ through $7$ at $a=0$ continue analytically along $\J$.
+They are pairwise distinct there, and at every root the separated
+radial Wronskian has a nonzero total frequency derivative on the
+angular graph. Moreover,
+\begin{equation}
+ 0.06667299<\min_{a\in\J}g(a)<0.06667303,\qquad
+ \operatorname*{arg\,min}_{a\in\J}g(a)\subset[0.89690,0.89693].
+ \label{gap}
+\end{equation}
+\end{theorem}
+
+For the scattering problem, take $r_*-r-2\log r\to0$ at infinity.
+Let $\ain$ and $\aout$ multiply the unit radial waves with leading
+terms $r^{-1}\ee^{-\ii\om r_*}$ and $r^3\ee^{\ii\om r_*}$, respectively,
+in the ingoing horizon solution. In these units define
+\begin{equation}
+ B_n=\left.\frac{\aout}{2\om\,\D_\om\ain}\right|_{\om=\om_n(a)} ,
+ \qquad
+ \D_\om=\partial_\om-\frac{G_\om}{G_A}\partial_A ,
+ \label{definitionB}
+\end{equation}
+where $G=0$ is the angular matching equation. Section~\ref{sec:green}
+derives this formula and gives the changes needed for comparison
+with published tables.
+
+\begin{theorem}[Teukolsky factors]\label{th:band}
+The factors $B_5,B_6$ of Eq.~\eqref{definitionB} are analytic along $\J$.
+At every $a\in I$,
+\begin{align}
+ 6.64&<|B_5|<6.984, & 7.12&<|B_6|<7.608,\label{single}\\
+ 0.48&<|B_5+B_6|<0.804. &&\label{sum}
+\end{align}
+The heights and all locations of the two band maxima obey the
+bounds in Table~\ref{tab:landmarks}.
+\end{theorem}
+
+\begin{theorem}[Connection to a double zero]\label{th:ep}
+The unordered pair continued from branches 5 and 6 enters a common
+domain containing two zeros with multiplicity and a transverse
+quadratic coalescence. The latter has coordinates, rounded here,
+\begin{align}
+ a_* &\simeq 0.897667354711373+0.008630636534127\ii,\\
+ \om_* &\simeq 0.552886492130957-0.756132082273570\ii .
+ \label{star}
+\end{align}
+The two factors have opposite leading inverse-square-root singularities.
+Their sum extends holomorphically across $a_*$, as does their
+time-weighted sum for fixed time. The latter limit contains a
+term proportional to $t\ee^{-\ii\om_*t}$.
+\end{theorem}
+
+\begin{table}[tb]
+\caption{\label{tab:landmarks}Four ordered landmarks. Value bounds are
+strict. Spin enclosures include every attaining point in the indicated
+domain. The projection row records the imaginary part separately.
+The maxima use Teukolsky waves with $r_*=r+2\log r+o(1)$.}
+\centering
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Quantity & Spin enclosure & Value bounds\\
+\midrule
+Minimum of $g$ on $\J$ & $[0.89690,0.89693]$ & $(0.06667299,0.06667303)$\\
+$\Re a_*$ & $[0.89766735,0.89766736]$ & $\Im a_*\in(0.00863063,0.00863064)$\\
+Maximum of $|B_5|$ on $I$ & $[0.89894,0.89897]$ & $(6.98309,6.98310)$\\
+Maximum of $|B_6|$ on $I$ & $[0.89949,0.89953]$ & $(7.60766,7.60767)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The order in Table~\ref{tab:landmarks} rules out exact coincidence
+even if a bracket contains more than one extremizer. The cancellation is roughly tenfold. At $a=0.900$ the larger
+individual modulus is about $7.60249$ and the modulus of the sum
+is about $0.74225$. A uniform comparison follows by dividing the
+upper bound in Eq.~\eqref{sum} by each lower bound in Eq.~\eqref{single}.
+Those inequalities do not impose a factor of ten at every spin.
+
+The scope of simplicity is local in frequency and global along the
+specified real path. A further zero of the \emph{same analytic scalar
+problem} cannot collide with any of the eight without increasing its
+multiplicity. Other roots may occur elsewhere. In particular we make
+no enumeration in $\RR$ above $10^{-8}$, no comparison of
+multiplicities across angular sectors and no assertion at $a=1$.
+Theorems~\ref{th:band} and \ref{th:ep} concern separated scattering.
+A measured gravitational strain requires additional frequency-dependent
+weights.
+
+\subsection{Numerical and analytic precedents}
+
+Leaver's Green function analysis \cite{green} distinguishes pole
+contributions from cuts and other contour terms. High-accuracy Kerr
+spectra \cite{cook} and numerical calculations of Teukolsky and
+Sasaki--Nakamura factors \cite{bc,zbc} established practical ways
+to compute the two ingredients of Eq.~\eqref{definitionB}.
+Oshita \cite{osh} found a pronounced fifth-overtone feature near
+spin $0.9$ in a strain convention. The time origin is important
+in reconstructing the signal \cite{oc}.
+
+Motohashi \cite{moto,rd} studied this very pair, including its
+opposing complex factors, splitting and resonant profiles. Lo,
+Sabani and Cardoso \cite{lo} computed frequencies and factors through
+the seventh gravitational overtone up to $0.9999$. The distinction
+between a crossing of plotted paths and equality at the same spin
+is crucial here. Wu and Jin \cite{wu} obtained a sampled gap
+$0.066674$ at $0.897$ and a zero of their derivative diagnostic
+at $0.896911$. The latter lies in our primary bracket. A finer
+interval calculation in Sec.~\ref{sec:check} resolves the difference
+between that diagnostic and the minimizing set.
+
+Destructive interference for the Kerr pair is explicit in the
+work of Oshita, Berti and Cardoso \cite{obc}. Kubota and Motohashi
+\cite{km} show how a change of time origin or wave variable can
+change the apparent degree of cancellation. Their comparison of
+methods motivates a direct numerical test of our normalization in
+Sec.~\ref{sec:green}. Agreement at common nodes and control of the
+interval between them have different roles in the proof.
+
+The sheet structure and the codimension argument for repulsion
+have been developed for black-hole resonances \cite{yang}.
+Panosso Macedo and collaborators \cite{mac} give a time-domain
+analysis of coalescence in an environmental model. Nearly double poles,
+regular cluster responses, Jordan contributions and source sensitivity
+are studied in Refs.~\cite{nak,mor,zh,des}. Massive Kerr fields and
+Kerr--de Sitter give examples with extra real parameters
+\cite{cav,ross}. Work on pole skipping, Matsubara modes and complex
+scaling \cite{pole,matsu,scale} further illustrates the importance
+of specifying the pole family. We keep the massless, asymptotically
+flat vacuum equations throughout.
+
+The distinction from general resonance theory \cite{gw,st} is the
+multiplicity question for particular lower-half-plane roots. Our
+contribution is a computer-assisted proof for those labeled roots,
+the quantitative separation of the four spins, and simultaneous
+bounds for the two factors over a closed interval. The interpretation
+of the encounter and the linear transient have the antecedents just
+described.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/frequencies.pdf}
+\caption{\label{fig:freq}The eight continued frequencies. Left, the
+lines join centers of common-cell enclosures, labeled at the
+Schwarzschild end. The shaded region is enlarged at right. Right,
+the fifth and sixth branches from the fixed-spin scan, with dashed
+segments joining values at three equal spins. Distance along such
+a segment gives the complex gap in frequency coordinates. The
+curves serve as guides. Pairwise separation is tested on every
+closed cell.}
+\end{figure}
+
+\subsection{How the proof fits together}
+Two different counts enter Theorem~\ref{th:real}. A boundary winding
+anchors the numbering in Eq.~\eqref{window}. A local count with
+multiplicity then moves with each root, regardless of whether the
+root stays in that window. Figure~\ref{fig:freq} illustrates why a
+fixed window adapted to Schwarzschild would be inconvenient at
+large spin. Strict containment at a common endpoint identifies the
+same root on successive panels.
+
+The frequency calculation also supplies the angular slope needed to
+differentiate the physical Wronskian. We solve a second radial problem
+by integration from infinity to recover the wave normalization. For
+the passage from scattering nodes to the whole band we combine a
+coarse analytic growth bound with sharp point enclosures. Finally,
+continuation in imaginary spin identifies the two sheets near the
+double point. The real extrema are obtained independently of the
+local expansion there.
+
+\section{The separated problem and the two minimal solutions}\label{sec:eq}
+\subsection{Choice of waves and coordinates}
+
+Put $h=(1-a^2)^{1/2}$ with positive value for real subextremal spin.
+All subsequent complex continuations use this branch. Define
+\begin{align}
+ r_\pm&=1\pm h, & \Delta&=(r-r_+)(r-r_-),\\
+ K&=(r^2+a^2)\om-2a, & \lambda&=A+a^2\om^2-4a\om .
+\end{align}
+In the separation convention of Refs.~\cite{teuk,cook} the radial equation is
+\begin{equation}
+ \Delta R''-\Delta'R'+
+ \left(\frac{K^2+4\ii(r-1)K}{\Delta}-8\ii\om r-\lambda\right)R=0 .
+ \label{radial}
+\end{equation}
+For $u=\cos\theta$ and $c=a\om$, angular regularity is imposed at
+both ends of
+\begin{equation}
+ \frac{d}{du}\left[(1-u^2)\frac{dS}{du}\right]
+ +\left[c^2u^2+4cu-2+A-\frac{(2-2u)^2}{1-u^2}\right]S=0 .
+ \label{angular}
+\end{equation}
+The spherical quadrupole has $A=4$ at $a=0$. We continue this angular
+eigenvalue jointly with the radial frequency. Treating $A$ as fixed
+when differentiating the radial equation would give a different
+excitation factor.
+
+Introduce the coordinates and parameters
+\begin{equation}
+ z=\frac{r-r_-}{2h},\qquad x=1-\frac1z,\qquad
+ d=3-2\ii\om-\frac{2\ii(\om-a)}h,\qquad P=4\ii\om h .
+\end{equation}
+The outer horizon is $z=1$, or $x=0$. Write
+\begin{equation}
+ R=\Phi y,\qquad
+ \Phi=\ee^{\ii\om r}(2hz)^{3+2\ii\om}x^{(1+d)/2}.
+ \label{phi}
+\end{equation}
+Powers begin on positive exterior bases. The exponent at the horizon
+is $2-\ii(r_+\om-a)/h$. The ingoing solution $R_H=\Phi H$ has
+$H(0)=1$ in the $x$ coordinate. The continued outgoing wave
+$R_U=\Phi U$ has $U\to1$ in the sector specified below. In particular
+the factor $(2hz)^{2\ii\om}$ fixes a constant in the outgoing phase.
+This choice matters even in a calculation of absolute values.
+
+\subsection{Recurrences and their implementation}
+
+Both reduced series obey
+\begin{equation}
+ \alpha_k u_{k+1}+\beta_k u_k+\gamma_k u_{k-1}=0,\qquad
+ u_{-1}=0,\quad u_0=1 .
+ \label{rec}
+\end{equation}
+For the angular equation remove $\ee^{cu}(1+u)^2$ and expand in
+$1+u$. Equating coefficients gives
+\begin{equation}
+ \alpha_k=-2(k+1)(k+5),\quad
+ \beta_k=k^2+(5-4c)k+4-A-c^2-6c,\quad \gamma_k=2ck .
+ \label{angrec}
+\end{equation}
+For Eq.~\eqref{radial} expand $y$ in $x$ and write
+\begin{equation}
+ \alpha_k=k^2+Xk+Y,\quad \beta_k=-2k^2+Zk+V,\quad
+ \gamma_k=k^2+R_1k+T_0 .
+ \label{radrec}
+\end{equation}
+A compact specification of all six coefficients, useful for
+preserving cancellation in the large-$k$ steps, is
+\begin{align}
+ X&=d+1,\qquad Y=d,\qquad Z+2X=P+4\ii\om+6,\\
+ X+Z+R_1&=P,\qquad Y+V+T_0=\Xi, \\
+ V+2Y&=\Xi+d(1+4\ii\om)-20\ii\om,\\
+ \Xi&=4-A-c^2+dP/2-\ii P\om-P+4\om^2+10\ii\om .
+ \label{coeff}
+\end{align}
+For example, the coefficient of $u_{k+1}$ is $(k+1)(k+d)$.
+On each domain used to construct a horizon solution the tests
+exclude $d=0,-1,\ldots$.
+
+For later integration the very same substitution gives
+\begin{equation}
+ y_{zz}+\left(P+\frac Lz+\frac d{z-1}\right)y_z+
+ \frac{D+E/z}{z(z-1)}y=0,\quad
+ L=-R_1-1,\quad E=-(1+R_1+T_0),\; D=V-E .
+ \label{reduced}
+\end{equation}
+One check is to change variables back to $x$ after multiplication
+by $z(z-1)$. The coefficients of $y_{xx},y_x,y$ become
+$x(1-x)^2$, $d+(Z-2)x+(R_1+3)x^2$ and
+$V+(1+R_1+T_0)x$. Substitution of a monomial gives
+Eq.~\eqref{radrec}. The accompanying algebra routines verify the
+identities directly, removing $a^2+h^2-1$ by polynomial division.
+This tests both the compressed coefficients and the separated
+equations used for shooting.
+
+For either recurrence let $R_k$ denote the right ratio $u_k/u_{k-1}$
+of the minimal solution, and $L_k$ the left ratio $u_{k-1}/u_k$
+of the solution regular at the initial endpoint. The notation for
+ratios is local to the recurrence. The two sweeps meet at index $j$ according to
+\begin{align}
+ R_k&=-\frac{\gamma_k}{\beta_k+\alpha_k R_{k+1}},&
+ L_{k+1}&=-\frac{\alpha_k}{\beta_k+\gamma_k L_k},\quad L_0=0,\\
+ F_j&=\beta_j+\gamma_j L_j+\alpha_j R_{j+1}.
+ \label{match}
+\end{align}
+We denote the angular residual at $j=0$ by $G$ and the radial
+one by $F$ where the inversion is understood. Only where all
+required pivots are nonzero do we use $F_j$ as an analytic matching
+function. A separate determinant will remove this restriction for
+counting inside $\RR$.
+
+\section{Bounds for the infinite tails}\label{sec:tails}
+
+The two right sweeps have qualitatively different large-index
+behavior. In the angular equation the admissible ratio tends to zero.
+In the radial equation the limiting quadratic has a double root at
+one. Its first correction, of order $k^{-1/2}$, supplies the
+contraction. A fixed depth alone gives no uniform control of this
+correction as spin varies.
+
+\subsection{Angular regularity}
+
+Set $C_a=2(1+2|c|)$ and $U_K=2+12/K+10/K^2$ for a tail
+index $K$. A sufficient test is
+\begin{equation}
+ |5-4c|+\frac{|4-A-c^2-6c|}{K}+U_K C_a<K/2 .
+ \label{angtest}
+\end{equation}
+Indeed, if $|R_{k+1}|\le C_a/(k+1)$ for $k>K$, the correction
+to the leading $k^2$ in the denominator has modulus below $k^2/2$.
+Equation~\eqref{angrec} then gives $|R_k|\le C_a/k$. The
+Lipschitz bound between two admissible inputs is $O(1/k)$.
+Consequently the finite backward solutions converge locally
+uniformly to a unique holomorphic ratio. The program starts with
+a zero center and a disk of radius $C_a/K$, retaining the tail
+uncertainty when it begins the sweep.
+
+The resulting coefficients have factorial decay. Conversely, after
+the stated angular factors have been removed, a solution regular at
+both poles is entire in the finite plane. For $c\ne0$, a second,
+independent tail would have a Casoratian with the minimal solution
+whose successive modulus ratios are $|\gamma_k/\alpha_k|\sim |c|/k$.
+The minimal ratios are asymptotic to $-2c/k$ by
+Eq.~\eqref{angrec}. These two asymptotics would force at least
+geometric size along a subsequence of the second solution, inconsistent
+with an entire series. For $c=0$ the right ratios can be taken zero
+on the selected angular branch and the constant solution gives $A=4$.
+The continuation panels use $K=44$. The smaller frequency boxes
+used for jets employ $K=120$ and a separate tail test.
+
+\subsection{A radial invariant disk}
+
+Write $T=k^{-1/2}$, $T'=T/\sqrt{1+T^2}$ and use
+$\mathsf U,\mathsf V,\mathsf H$ for $\alpha_k,\beta_k,\gamma_k$
+divided by $k^2$. Thus $\mathsf U=1+XT^2+YT^4$ and similarly
+for the other two. Define
+\begin{align}
+ M(T)&=1+\sum_{j=1}^6 m_jT^j,\qquad
+ m_1=-c_1,\quad c_1=\sqrt{-P},\quad \Re c_1>0,\\
+ m_2&=(1/2-Z-2X)/2,\\
+ \mathcal E(T)&=\mathsf H+\mathsf V M(T)+\mathsf U M(T)M(T') .
+ \label{defect}
+\end{align}
+The coefficient of degree two is $P+(m_1)^2$. In degree $j+1$,
+$j\ge2$, the new coefficient $m_j$ has multiplier $2m_1$.
+Choose it to cancel that degree. In particular all degrees through
+seven vanish identically. For $m=M-1$ the evaluation uses
+\begin{equation}
+ \mathcal E=\mathsf H+\mathsf V+\mathsf U+
+ (\mathsf V+2\mathsf U)m(T)
+ +\mathsf U\big[m(T')-m(T)+m(T)m(T')\big].
+\end{equation}
+This groups together the combinations in Eq.~\eqref{coeff} before
+taking any absolute values.
+
+Let $b=1/\sqrt{N+1}$, where $N$ is the last index of the finite
+sweep. Substitute $T=2s/(1-s^2)$ so that $T'=2s/(1+s^2)$.
+The cleared expression
+$\mathcal P(s)=(1-s^2)^{10}(1+s^2)^6\mathcal E(T)$ is a
+polynomial. Since $0\le s\le b/2$, a bound for
+$|\mathcal E(T)|/T^2$ on the whole tail is
+\begin{equation}
+ \epsilon_N=\frac{(b/2)^6}{4(1-b^2/4)^{10}}
+ \sum_{j\ge8}|\mathcal P_j|(b/2)^{j-8}.
+ \label{err}
+\end{equation}
+The factor $1/4$ comes from division by $T^2$.
+The dropped low degrees are algebraic identities, independent of
+the radii obtained when evaluating their coefficients.
+
+\begin{lemma}[Radial tail]\label{lem:tail}
+Put $\mathcal L=-\mathsf V-\mathsf U M(T')$ and
+$\Gamma=(|\mathcal L|-|\mathsf U M(T)|)/T$, using the continuous
+extension at zero. Suppose uniformly on the parameter domain and
+$0\le T\le b$ that
+\begin{equation}
+ 0<e\le(\inf\Re c_1)/4,\qquad
+ \Re\mathcal L>|\mathsf U|eb,\qquad
+ \epsilon_N<e(\Gamma-|\mathsf U|e).
+ \label{invariant}
+\end{equation}
+Then the infinite right solution exists in
+$|R_k-M(k^{-1/2})|\le e/\sqrt k$ for $k\ge N+1$.
+Its coefficients, after any fixed normalization in the tail, decay
+at least as fast as $\exp(-c_2\sqrt k)$ for some $c_2>0$.
+\end{lemma}
+\begin{proof}
+Insert $M(T')+\delta$ with $|\delta|\le eT'$ into the right
+sweep. The output minus $M(T)$ has modulus bounded by
+\begin{equation}
+ \frac{\epsilon_N T^2+|\mathsf U M(T)|eT}
+ {|\mathcal L|-|\mathsf U|eT}<eT .
+\end{equation}
+The pivot has negative real part. Comparing two inputs in this disk
+gives the Lipschitz bound
+\begin{equation}
+ \frac{|\mathsf U\mathsf H|}{(|\mathcal L|-|\mathsf U|eT)^2}
+ =1-2(\Re c_1-e)T+O(T^2).
+\end{equation}
+On compact charts the coefficient of the deficit is bounded away
+from zero. Since $\sum_k k^{-1/2}$ diverges, products of the eventual
+bounds tend to zero uniformly. Starting farther out in the invariant
+disks therefore gives a Cauchy family at any fixed index. The locally
+uniform limit of the analytic approximants is analytic. Finally
+$|R_k|\le1-(\Re c_1-e)T+O(T^2)$ yields the asserted decay upon
+multiplication.
+\end{proof}
+
+To test Eq.~\eqref{invariant} even at $T=0$, write
+$\mathcal L=1+TL_1$ and $\mathsf U M=1+TV_1$. The expression
+\begin{equation}
+ \Gamma=\frac{2\Re(L_1-V_1)+T(|L_1|^2-|V_1|^2)}
+ {|1+TL_1|+|1+TV_1|}
+ \label{gain}
+\end{equation}
+has no small divisor. We use ball arithmetic for all coefficients
+and the entire real interval $[0,b]$. A second calculation expands
+$(1+T^2)^{-j/2}$ through eleven terms for each power of $T'$,
+majorizing the remaining terms by a geometric series with ratio
+$3b^2$. Direct subdivision of Eq.~\eqref{gain} then tests the same
+disk radius with a different defect estimate. On the real panels
+the largest resulting ratio of the defect bound to the right side
+of the last inequality in Eq.~\eqref{invariant} was below $0.998329$.
+The small margin explains why the sign and cancellation tests are
+kept inside the replay.
+
+\subsection{Finite propagation with correlated coefficients}
+
+For steps from $N$ down to a transition index $J$ keep centers
+$\alpha,\beta+2\alpha,\alpha+\beta+\gamma$ denoted by $A_1,B_1,C_1$,
+with error radii $d_A,d_B,d_C$. Let the input disk have center
+$m$ and radius $\delta$. The center computation uses
+\begin{equation}
+ d_0=B_1+A_1(m-2),\qquad y=-\frac{C_1-B_1+A_1}{d_0}.
+\end{equation}
+The denominator lower bound and next radius are
+\begin{align}
+ l&=|d_0|-d_B-|m-2|d_A-(|A_1|+d_A)\delta>0,\\
+ \delta'&=\operatorname{rad}(y)+
+ \frac{d_C+|y-1|d_B+|1+y(m-2)|d_A+|y|(|A_1|+d_A)\delta}{l}.
+ \label{compressed}
+\end{align}
+To see the gain, subtract $y$ times the perturbed denominator
+from the perturbed numerator. The coefficient of the perturbation
+of $B_1$ is $1-y$. Bounding the numerator and denominator separately
+would lose this small factor. The term $\operatorname{rad}(y)$
+accounts for replacing an arithmetic ball by its midpoint.
+At $J$ we switch to the polynomial enclosures of Sec.~\ref{sec:panels}.
+If $J=N$ no intervening disk step is necessary.
+
+\section{From the series zero to the scattering pole}\label{sec:order}
+
+A continued fraction can be multiplied by an analytic unit without
+changing its zeros. This freedom is useful for proving simplicity
+but dangerous for evaluating a residue. The first step is to show
+that the matching function and the physical Wronskian have the same
+local zero order. A separate computation will determine the
+normalization of the latter.
+
+\subsection{The choice at infinity}
+
+For damped frequencies on the positive-real-frequency branch the
+outgoing wave grows on the real exterior ray. Its leading asymptotic
+there alone would leave an ambiguity in an exponentially small
+component. In reduced variables choose a direction $v$ in the upper
+half-plane with $\Re(Pv)<0$. We use $v=-1+\ii$ on the shooting
+domains. The solution $U$ is obtained by integration from infinity
+on the translated ray $z+v[0,\infty)$. This is the continuation of
+the decaying prescription, rotating the ray from the upper-frequency
+half-plane while maintaining $\Re(Pv)<0$.
+
+The shooting ray by itself does not give a uniform distance bound
+for arbitrary starting points in the right half-plane. To obtain
+one, take a second ray. For $P$ in the first quadrant, choose a direction of argument
+$\theta$ strictly between $\pi/2-\arg P$ and $\pi/2$. Such a
+direction has $\Re v>0$ and $\Re(Pv)<0$. Its opposite lies strictly
+in the left half-plane. On compact parameter neighborhoods the
+angle can be fixed with positive slack, giving
+$|z+vt|\ge c_0(|z|+t)$ for $\Re z\ge1/2$, $t\ge0$, with $c_0>0$.
+The same construction works for $\Im P>0$ by choosing $\theta$
+sufficiently close to $\pi/2$. The Volterra estimate of
+Sec.~\ref{sec:shoot}, with a constant approximant and a sufficiently
+large starting radius, now gives
+\begin{equation}
+ U(z)=1+O(|z|^{-1}),\qquad U_z(z)=O(|z|^{-2})
+ \label{uasy}
+\end{equation}
+uniformly there. The bounds with $c_0$ follow by replacing the
+distance estimates in that argument by $c_0(|z|+t)$ and reducing
+$c_0$ if necessary for $z-1$. The iteration converges locally
+uniformly in the parameters. On the common upper sector these
+choices agree with the shooting ray by continuation within
+$\Re(Pv)<0$. Indeed a second solution would grow exponentially
+along a common direction, and the leading constant is fixed.
+
+More explicitly, reduction of order in Eq.~\eqref{reduced} gives
+a second solution locally as $U$ times a primitive of
+\begin{equation}
+ \frac{\ee^{-Pz}z^{-L}(z-1)^{-d}}{U(z)^2}.
+\end{equation}
+Along an interior direction close to the positive imaginary axis
+the exponential grows because $\Im P>0$. Integration by parts with
+Eq.~\eqref{uasy} gives a nonzero leading exponential times a power.
+Boundedness toward infinity in the indicated half-plane thus
+selects a one-dimensional space of solutions. For the real-axis
+charts the lower bound on $\Im P$ exceeds $0.08953$. At the
+complex point the sign also follows directly from its parameter
+enclosure.
+
+\subsection{Equivalence with multiplicity}
+
+\begin{proposition}\label{prop:order}
+Work locally on a simple angular graph, with nonresonant horizon
+exponent, regular matching pivots and the minimal radial tail of
+Lemma~\ref{lem:tail}. On the outgoing sheet just specified, at a
+matched zero the order in $\om$ of $F$ equals that of
+\begin{equation}
+ W=\Delta^{-1}(R_H R'_U-R'_H R_U),
+ \label{W}
+\end{equation}
+where primes are physical radial derivatives.
+\end{proposition}
+\begin{proof}
+The disk $|x|<1$ maps to $\Re z>1/2$. If the matching equation
+vanishes, the horizon series splices to the minimal tail. Its absolute
+convergence up to $|x|=1$ makes it bounded in the disk. In particular
+the growth test above rules out a component of the second solution.
+
+In the other direction $W=0$ makes the reduced horizon solution a
+multiple of $U$. It is bounded near infinity by Eq.~\eqref{uasy}
+and on the rest of the disk by ordinary continuation and horizon
+regularity. Cauchy's estimate makes its Taylor coefficients bounded.
+For two solutions $u_k,v_k$ of Eq.~\eqref{rec} the Casoratian
+$C_k=u_kv_{k+1}-v_ku_{k+1}$ satisfies
+\begin{equation}
+ C_k=(\gamma_k/\alpha_k)C_{k-1}.
+\end{equation}
+Beyond the finite numerator zeros, this multiplier is nonzero and
+$1+O(k^{-1})$. A nonzero Casoratian there can decay at most
+polynomially. One minimal and one bounded sequence would force
+stretched-exponential decay. Hence the bounded solution has the
+minimal right relation. Backward substitution through nonzero pivots
+propagates the relation even at a finite zero of $\gamma_k$.
+The left pivots give a nonzero coefficient at the matching index,
+so the splice is legitimate in both directions.
+
+For multiplicity repeat the argument modulo $(\om-\om_0)^p$ on the
+angular graph, for arbitrary positive integer $p$. Vanishing matching
+jets splice the normalized horizon jets to the analytic minimal tail.
+Uniform decay and parameter Cauchy estimates bound every retained
+jet in the disk. If there were a first nonzero incoming coefficient
+among these jets, the second solution would give exponential growth
+at precisely that order. Thus the Wronskian jets vanish.
+
+Conversely, vanishing Wronskian jets give outgoing proportionality
+to the same order. The parameter estimates for $U$ and regularity
+of $H$ again bound the horizon jets. Match a scalar multiple of the
+minimal tail order by order. After the lower coefficients in the
+frequency increment have matched, the next difference solves the
+homogeneous recurrence, since all terms differentiated on the
+coefficients multiply lower differences. The Casoratian argument
+fixes that order as well. This proves equality of the orders.
+\end{proof}
+
+Near a quadratic zero one can apply Weierstrass preparation in
+frequency to both functions. The unordered roots at nearby spins
+agree with multiplicity by Proposition~\ref{prop:order}, so the two
+monic factors coincide. The remaining analytic units can differ.
+The spin derivative and the quadratic frequency coefficient at the
+double zero are multiplied by the same nonzero number. Their ratio
+therefore transfers to the physical Wronskian. This observation
+will also fix the splitting coefficient in Sec.~\ref{sec:ep}.
+
+\section{Analytic continuation on closed spin panels}\label{sec:panels}
+
+\subsection{A moving frequency disk and a tilted angular disk}
+
+A panel supplies integer endpoints $l,u$ in units of $10^{-10}$
+and parameters for an affine predictor. The midpoint $a_0$ used in
+arithmetic is dyadic. We form an interval union of the two rational
+endpoint enclosures and increase the half-width $h_a$ until the
+disk centered at $a_0$ contains the complete union. With independent
+complex unit variables $\xi,\nu,\zeta$ define
+\begin{align}
+ a&=a_0+h_a\xi, \nonumber\\
+ \om&=w_0+p h_a\xi+r_\omega\nu,\label{chart}\\
+ A&=A_0+q h_a\xi+\sigma_A r_\omega\nu+t_A\zeta .\nonumber
+\end{align}
+The slopes $p,q,\sigma_A$ are proposals. In particular the tilt
+$\sigma_A$ need not be an exact derivative. It keeps the angular
+root near the center when frequency ranges over its entire disk.
+Both radii must be positive.
+
+An analytic function on this polydisk is represented by a polynomial
+of total degree at most three and a uniform remainder. For a polynomial
+$X$ write $X_j$ for the sum of absolute coefficient bounds of degree
+$j$ and $\norm X=\sum_j X_j$. For multiplication the part discarded
+from the polynomial has bound
+\begin{equation}
+ \mathcal T(X,Y)=\sum_{j+k>3}X_jY_k .
+\end{equation}
+One adds $e_X(\norm Y+e_Y)+\norm X e_Y$ for the two input errors.
+For division let $Z$ be the formal quotient through degree three
+and let $Y(0)$ denote the constant coefficient. The norm of the
+difference between the exact quotient and $Z$ is bounded by
+\begin{equation}
+ \frac{\mathcal T(Z,Y)+e_X+\norm Z e_Y}
+ {|Y(0)|-\sum_{j=1}^3 Y_j-e_Y}.
+ \label{divide}
+\end{equation}
+The denominator must be strictly positive. Equation~\eqref{divide}
+follows by forming the residual after multiplication by the
+denominator. All coefficient operations use complex balls.
+Discarded coefficient radii are added to the error at midpoint
+replacement.
+
+The half powers of $1-a^2$ deserve explicit treatment. Put
+\begin{equation}
+ d_1=\frac{2|a_0 h_a|}{|1-(a_0)^2|},\qquad
+ d_2=\frac{|h_a|^2}{|1-(a_0)^2|}.
+\end{equation}
+Both normalized binomial series are majorized coefficientwise by
+$(1-d_1 t-d_2t^2)^{-1}=\sum b_jt^j$. We check $d_1+d_2<1$.
+Summing $b_j=d_1b_{j-1}+d_2b_{j-2}$ gives the omitted norm after
+degree $K$ as at most
+$(b_{K+1}+d_2b_K)/(1-d_1-d_2)$ times the modulus of the constant
+prefactor. The $d_2b_K$ term accounts for the second step across
+the cutoff.
+
+\subsection{Successive applications of Rouché's theorem}
+
+Denote the pure linear polynomial coefficients of a model by square
+brackets, such as $[G]_\zeta$. Let $b_A$ be the ratio of the sum
+of the bounds for all other terms, including the error, to a lower
+bound for $|[G]_\zeta|$. If $b_A<1$, Rouché's theorem on $|\zeta|=1$
+gives precisely one angular zero counted with multiplicity for
+every $\xi,\nu$. It is simple, varies holomorphically and satisfies
+$|\zeta|\le b_A$. The last bound follows by solving for the linear
+term at a zero.
+
+Form the new residual
+\begin{equation}
+ Y_F=F-\frac{[F]_\zeta}{[G]_\zeta}G .
+\end{equation}
+At an angular zero it equals $F$. This subtraction reduces the
+cost of allowing an independent angular radius. Define $Q$ by
+comparing the remainder of $Y_F$ with its pure linear $\nu$ term
+in the same way. On $|\nu|=1$ the angular graph lies inside
+the tested polydisk. The condition $Q<1$ gives one radial zero
+counted with multiplicity for every $\xi$, now with $|\nu|\le Q$.
+In particular its total frequency derivative is nonzero. Taking
+the count with multiplicity avoids the need to extrapolate a
+derivative estimate from the center to the edges of a cell.
+
+\subsection{Joining the panels and separating the labels}
+
+Let $w,A_c$ be the first chart's affine centers at the shared
+endpoint, and let primes denote the second chart. Containment in
+the second uniqueness domain follows from
+\begin{align}
+ |w-w'|+r_\omega Q&<r'_\omega, \nonumber\\
+ |A_c-A'_c-\sigma'_A(w-w')|
+ +|\sigma_A-\sigma'_A|r_\omega Q+t_A b_A&<t'_A .
+ \label{fit}
+\end{align}
+These are the triangle inequalities after changing the angular tilt.
+At least one direction must pass, and the integer endpoints must
+agree exactly. With these conditions the same solution occurs in
+both charts and holomorphic uniqueness identifies their germs.
+An overlap of two enclosures alone would allow two different roots.
+
+\begin{table}[tb]
+\caption{\label{tab:panels}Continuation along $\J$. Joins compare
+successive panels on a single branch. The depths and transition
+indices are computed from the proposal rows and tested again at
+replay.}
+\centering
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+$n$ & 0&1&2&3&4&5&6&7&Total\\
+\midrule
+Panels &100&100&100&101&125&267&263&175&1231\\
+Joins  &99&99&99&100&124&266&262&174&1223\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The eight panel counts in Table~\ref{tab:panels} are checked before
+constructing the common partition. The radial depths range from
+$520$ to $2988$ and the transition indices from $59$ to $2988$.
+A second computation retains the dyadic chart parameters exactly
+across processes. It gives $b_A<0.076944$, $Q<0.678357$ and a
+worst attachment ratio below $0.652755$. For the last quantity take
+the larger of the two left-to-right ratios in Eq.~\eqref{fit} and
+then the better direction. The initial charts contain the exact
+angular value $4$ at zero spin. They also accommodate the whole
+small angular disk used for the count below on the initial spin
+segment.
+
+Sort the $958$ distinct endpoints, including $0$ and $9990000000$
+in the integer units. Each of the $957$ successive closed intervals
+fits a single panel on each branch. On that interval enclose the
+affine frequency center and add the root error $r_\omega Q$.
+For each of the $28$ pairs at least one of the real or imaginary
+coordinate projections is disjoint. The second computation gives
+a lower bound $0.0177012$ on the larger coordinate separation over
+all $26796$ comparisons. In particular the comparison tests sets
+of values on the entire cell, a stronger test than evaluation at
+the same spin. For the selected pair the direct modulus bounds are
+\begin{equation}
+ g>0.06662\quad\text{on }\J,\qquad
+ g>0.067\quad\text{on every cell extending outside }I .
+ \label{outside}
+\end{equation}
+The second inequality is essential when converting the band minimum
+to a global one.
+
+\section{Counting the initial roots}\label{sec:count}
+\subsection{A determinant holomorphic in the whole rectangle}
+
+For $0\le a\le10^{-8}$ and $\om\in\overline\RR$ we have $|c|<2\cdot10^{-8}$.
+On $|A-4|\le10^{-6}$ use angular disks $|R_k|\le5\cdot10^{-8}/k$,
+$k\ge1$. The leading pivot $k^2+5k$ can lose less than $k$
+by Eq.~\eqref{angrec}. Indeed the bound on the loss divided by
+$k$ is at most
+\begin{equation}
+ 4|c|+|4-A-c^2-6c|+24\cdot5\cdot10^{-8}<1 .
+\end{equation}
+The resulting lower bound $k^2+4k$ closes the disks. At index zero
+$|c|^2+6|c|+5\cdot10^{-7}<10^{-6}$ bounds the perturbation of
+$4-A$, proving existence of a single holomorphic angular graph on
+the rectangle.
+
+A bare inverted fraction can have poles inside a contour where
+all its boundary pivots are regular. Instead take the tridiagonal
+matrix of Eq.~\eqref{rec} for rows $0$ through $N=3600$, changing
+only the last diagonal entry to
+\begin{equation}
+ \beta_N+\alpha_N R_{N+1}.
+\end{equation}
+Here $R_{N+1}$ is the true infinite relation. On $10$ by $44$
+closed tiles of the rectangle the tail tests give an analytic
+terminal ratio, with uniqueness on overlaps. The determinant is
+therefore holomorphic throughout. Every null vector starts with
+a nonzero zeroth component, since all $\alpha_k$ are nonzero.
+The last row supplies the minimal condition. This determinant
+counts the spectral zeros and permits elimination to fail at
+intermediate pivots in the interior.
+
+\subsection{Boundary lifting}
+
+On the counterclockwise boundary factor the determinant into the
+left pivots, the match at $j=6$, and the right pivots. Above and
+including index $24$ the right pivots lie in the open left half-plane
+by the disk and tail estimates. They contribute zero winding.
+On each boundary piece the remaining $24$ factors are each assigned
+one of four open half-planes, with normals $1,\ii,-1,-\ii$.
+We allow shorter tail depths on the boundary, since the overlapping
+minimal solutions there are identical.
+
+For a single factor let the normals have labels $0,1,2,3$.
+The shared endpoint belongs to both successive half-planes, so
+opposite labels cannot occur. Lift successive labels by the unique
+increment in $\{-1,0,1\}$ congruent to their difference modulo
+four, including the closing edge. On each piece the argument stays
+strictly within a quarter turn of its lifted normal. At a join the
+two intervals of allowed angles overlap in the same lift. Thus
+the sum of increments divided by four is the winding. This reasoning
+applies simultaneously to the whole small spin interval.
+
+The adaptive subdivision uses $6453$ pieces and gives total winding
+eight. Repeating the count with $j=5$, depth $4000$ in the interior
+and edge depths $640$ and $1180$ gives $5088$ pieces. Counting
+oriented crossings of each of the four seams independently again
+gives eight. The tracked roots lie strictly inside on this segment
+and their damping order is strict at zero. These two counts and
+the continuation proof establish the labeling, simplicity and
+distinctness in Theorem~\ref{th:real}. Only the sharpened bound
+\eqref{gap} still requires the band calculation.
+
+\section{Teukolsky amplitudes and the pole of the radial kernel}\label{sec:green}
+
+\subsection{Flux normalization and sign}
+
+Fix the tortoise coordinate by
+\begin{equation}
+ \frac{dr_*}{dr}=\frac{r^2+a^2}{\Delta},\qquad
+ r_*=r+\frac{r_+}{h}\log(r-r_+)-\frac{r_-}{h}\log(r-r_-).
+ \label{tort}
+\end{equation}
+Then $r_*=r+2\log r+o(1)$. Write $R_D$ for an incoming solution
+and use the outgoing wave defined by Eq.~\eqref{phi}. With analytic
+continuation of the asymptotic waves understood, we have
+\begin{equation}
+ R_H=\ain R_D+\aout R_U,\qquad
+ R_D\sim r^{-1}\ee^{-\ii\om r_*},\qquad R_U\sim r^3\ee^{\ii\om r_*}.
+\end{equation}
+Multiplication of Eq.~\eqref{radial} by $\Delta^{-2}$ puts the
+derivative terms in the form $(\Delta^{-1}R')'$. Thus $W$ in
+Eq.~\eqref{W} is constant in $r$. Evaluation using the two waves gives
+\begin{equation}
+ W=2\ii\om\ain .
+ \label{flux}
+\end{equation}
+Indeed, the phase derivatives give $2\ii\om r^2 r_*'/\Delta$ in
+the limit and the derivatives of the powers cost $O(r^{-1})$.
+The same limit holds with arbitrary first subleading coefficients in
+the two asymptotic series. At $\ain=0$, uniqueness and the nonzero
+horizon normalization imply $\aout\ne0$. Adding a regular multiple
+of $R_U$ to the incoming basis has no effect on $\aout$ at this root.
+
+For a positive unit delta in the divergence equation the continuous
+solution with a unit flux jump is
+\begin{equation}
+ \widehat{\mathcal G}(r,r';\om)=
+ \frac{R_H(r_<)R_U(r_>)}{W},\qquad
+ r_<=\min(r,r'),\quad r_>=\max(r,r').
+\end{equation}
+A source in the original equation must carry the factor
+$\Delta(r')^{-2}$ in the source integral. Proposition~\ref{prop:order}
+gives a simple pole at each of our tracked zeros. On the angular graph,
+\begin{align}
+ \res_{\om=\om_n}\widehat{\mathcal G}
+ &=\frac{B_n}{\ii}R_U(r)R_U(r'),\\
+ B_n&=\left.\frac{\ii\aout}{\D_\om W}\right|_{\om_n}
+     =\left.\frac{\aout}{2\om\,\D_\om\ain}\right|_{\om_n}.
+ \label{residue}
+\end{align}
+Differentiation of the factor $\om$ in Eq.~\eqref{flux} contributes
+zero at the root. The same argument cancels even a frequency-dependent
+nonvanishing horizon normalization. Since the numerator and denominator
+are analytic and nonzero there, $B_n$ continues analytically along
+each tracked branch.
+
+For the inverse integral with measure $d\om/(2\pi)$ on a horizontal
+line above the poles, downward deformation is clockwise. The local
+contribution to the kernel is consequently
+\begin{equation}
+ -B_n R_U(r)R_U(r')\ee^{-\ii\om_n t}.
+ \label{sign}
+\end{equation}
+Changing the sign of the unit delta reverses this sign. This assertion
+is local to a deformation past the pole. It gives no completeness
+statement about a sum of modes and leaves the remaining contour,
+branch cuts and prompt terms separate.
+
+\subsection{Changing conventions}\label{sec:units}
+
+Suppose the tortoise coordinate is increased by $b$ with the
+physical solution held fixed. The outgoing coefficient acquires
+$\ee^{-\ii\om b}$ and the incoming coefficient $\ee^{\ii\om b}$.
+The derivative of the incoming phase again multiplies a zero.
+Consequently
+\begin{equation}
+ B_n^{(b)}= \ee^{-2\ii\om_n b} B_n,\qquad
+ |B_n^{(b)}|= \ee^{2b\Im\om_n}|B_n|
+ \label{shift}
+\end{equation}
+for real $b$. The product in Eq.~\eqref{sign} is unchanged by
+this rephasing of its two outgoing waves. A bare factor or the
+sum of two bare factors has no such invariance.
+
+The logarithms in Eq.~(6) of Lo, Sabani and Cardoso \cite{lo}
+divide each argument by $2M$. For $M=1$ the net shift from
+Eq.~\eqref{tort} is $-2\log 2$. Changing next to units $2M=1$
+sets $r=2\hat r$ and $\Omega=2\om$. The wave powers contribute
+$8$ and $1/2$ to the respective amplitudes, while
+$\om\partial_\om$ is invariant. Thus, for the Teukolsky factors,
+\begin{align}
+ B_{\rm Lo}&=\ee^{4\ii\om\log 2}B,&
+ B_{\rm Motohashi}&=16 B_{\rm Lo},\label{convert}\\
+ B_{\rm ZBC}&=\ee^{\ii\Omega(1-h)} B_{\rm Motohashi}.
+ \label{old}
+\end{align}
+The last expression is for the older tables of Zhang, Berti and
+Cardoso \cite{zbc}. The phase relative to the data of
+Ref.~\cite{rd} is discussed in Table~I and Eqs.~(2.20)--(2.21)
+of Ref.~\cite{km}. Each conversion acts at the frequency of
+its own pole before summation.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:conversion}Numerical normalization check at
+$a=0.900$. Rows use the same physical pair. Complex amplitudes and
+sum moduli are rounded separately. Only the first row uses the
+normalization of Theorem~\ref{th:band}.}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Convention & $B_5$ & $B_6$ & $|B_5+B_6|$\\
+\midrule
+Eq.~\eqref{tort} & $3.73803+5.87195\ii$ & $-3.74848-6.61413\ii$ & $0.74225$\\
+Lo et al. & $-44.20669+33.53908\ii$ & $58.84233-26.04268\ii$ & $16.44378$\\
+Motohashi & $-707.30710+536.62533\ii$ & $941.47729-416.68280\ii$ & $263.10052$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The difference in Table~\ref{tab:conversion} is large enough that
+even a rough comparison would fail without Eq.~\eqref{convert}.
+At the $33$ and $35$ common scan spins for branches 5 and 6,
+respectively, converting the enclosed values to the convention of
+Ref.~\cite{rd} gives maximum absolute differences below
+$4.6\cdot10^{-13}$ in the complex factors, including table rounding.
+For a control at $a=0$ the fundamental in the Lo convention is
+approximately $0.001599211-0.001054774\ii$, consistent with Table~I
+of Ref.~\cite{lo}. These are numerical comparisons with external
+data. None of the existence or enclosure tests assumes an external
+table is exact.
+
+In a change of master variable the conversion can depend on both
+$\om$ and $A$. For example, with matched coordinate constants the
+ratio from Eqs.~(46)--(47) of Ref.~\cite{zbc} for these waves is
+\begin{equation}
+ \frac{B_{\rm SN}}{B_{\rm T}}=
+ \frac{\lambda(\lambda+2)-12\ii M\om-12a\om(a\om-m)}
+      {16\om^4},
+\end{equation}
+where $a$ in this dimensional formula is the Kerr length and all
+quantities must be expressed in one system of units. At spin
+$0.8$ the fundamental, after Eq.~\eqref{old} and the corresponding
+variable change, gives approximately $-0.240807+0.150102\ii$ and
+$-0.091123+0.061346\ii$ for the Teukolsky and Sasaki--Nakamura
+tables, respectively \cite{bc,zbc}.
+
+There is a further distinction for strain. For identical radial
+amplitudes Eq.~(21) of Ref.~\cite{osh} includes $1/(\ii\Omega^2)$.
+The comparison with its table in Ref.~\cite{km} uses the phase
+allocation $(1-a^2)^{\ii\Omega}B_{\rm Motohashi}/\Omega^2$.
+At $0.9$ this gives magnitude and argument about $(21.75,2.61)$
+and $(20.84,-0.60)$, respectively. Retaining an additional
+$1/\ii$ shifts both arguments by $-\pi/2$. Such comparisons
+depend on where a global phase is assigned and on the time
+origin. We do not identify those tabulated strain phases with
+the separated residue of Eq.~\eqref{residue}.
+
+\section{Enclosing a scattering amplitude at fixed spin}\label{sec:shoot}
+
+The fixed-spin settings apply to the supplied nodes in
+$[0.84,0.96]$. The proof up to $0.999$ uses the continuation charts.
+These are different calculations. In particular the fixed-spin
+settings need not succeed on arbitrary new samples near the endpoint.
+
+\subsection{Spectral error and frequency jets}\label{sec:jets}
+
+To evaluate a residue we need a root box much smaller than the
+one used to join panels. Start with the affine center at the
+exact spin and refine a finite fraction. The resulting decimals
+are proposals for the following contraction test for the
+\emph{infinite} system.
+
+Let $X_0$ be a candidate center in $(\om,A,a)$. On a polydisk of
+radius $\rho$ take a finite analytic fraction with fixed terminal
+ratio equal to the midpoint of the initial right disk. Enclose
+all intermediate ratios and propagate the difference from the
+infinite fraction. A step at which both admissible denominators
+have modulus at least $l$ multiplies this difference by at most
+\begin{equation}
+ \frac{|\alpha_k\gamma_k|}{l^2}.
+ \label{lip}
+\end{equation}
+This follows by subtracting the two fractional linear expressions.
+Both factors in the denominator need the disk lower bound since
+neither solution need be at the disk center. Multiply the final
+error by $|\alpha_j|$ in the matching row.
+
+Let $\eps$ bound the residual error and $M_F$ bound the modulus of
+the infinite residual on the polydisk. For derivative order $k\le2$
+the uncertainty added to a finite center jet over a smaller box
+of radius $h_0<\rho/2$ is bounded by
+\begin{equation}
+ \frac{2\eps}{\rho^k}+3 h_0\,6M_F(2/\rho)^{k+1}.
+ \label{jets}
+\end{equation}
+The first term follows by Cauchy's estimate at the center.
+For variation integrate along the segment from the center and
+bound each next derivative on a disk of radius $\rho/2$.
+The factors $3$ and $6$ account for the coordinates and the largest
+factorial through third order. Mixed second derivatives of the
+finite fraction are obtained by polarization of the quadratic
+Taylor coefficients along coordinate pairs. A repeated second
+derivative is twice the corresponding coefficient.
+
+For a system $\mathcal V$ take a fixed preconditioner $P_0$ from
+the inverse center Jacobian. Using the maximum norm and its row
+sum matrix norm, require
+\begin{equation}
+ q=\sup_X\norm{1-P_0\mathcal V'(X)}_\infty<1,\qquad
+ \norm{P_0\mathcal V(X_0)}_\infty+q h_0<h_0 .
+ \label{contract}
+\end{equation}
+These inequalities make $X-P_0\mathcal V(X)$ a contraction into
+the box. In the fixed-spin test the active coordinates are $\om,A$
+and $\mathcal V=(F,G)$. We use $h_0=10^{-42}$, $\rho=10^{-7}$,
+and depth $5600$, increased to $9300$ for branch 5 above $0.93$.
+The small root enclosure must fit the appropriate tilted chart.
+We also enclose $A_\om=-G_\om/G_A$. Thus the subsequent integration
+uses the correct labeled root and the total derivative.
+
+\subsection{Outgoing data with a Volterra remainder}
+
+The match is at $z_m=3/2$. To construct the far data take
+$v=-1+\ii$, $z_0=z_m+vT$ and $z=z_0+vt$, $t\ge0$. Use
+$(T,n)=(48,72)$, increasing to $(80,112)$ above spin $0.91$.
+Let $B$ in this subsection be a lower bound for $|z_0|$.
+The tests $|z_0-1|>B$ and
+$\Re[(z_0-j)\bar v]>B$, $j=0,1$, imply $|z-j|\ge B+t$ by
+squaring. Put $\eta=-\Re(Pv)>0$.
+
+For $Y_n=\sum_{k=0}^n m_k z^{-k}$ use $m_0=1$, $m_{-1}=0$,
+with coefficients local to this asymptotic expansion. Multiply
+Eq.~\eqref{reduced} by $z^2(z-1)$ to obtain
+\begin{align}
+ P(k+1)m_{k+1}
+ &=\big[k(k+1)-k(L+d-P)+D\big]m_k\nonumber\\
+ &\quad+\big[(1-k)k+(k-1)L+E\big]m_{k-1}.
+ \label{asym}
+\end{align}
+The residual in the multiplied equation consists of
+$r_n z^{1-n}+s_n z^{-n}$, where $r_n$ is the right side at $k=n$
+and $s_n=[-n(n+1)+nL+E]m_n$. Only this finite identity is used.
+The asymptotic series need not converge.
+
+Set $e=U-Y_n$, $f=e_t$, $e(t)=-\int_t^\infty f(s)\dd s$.
+Writing the error equation as $f'+Pv f=G_f$, put the lower-order
+terms and the residual in $G_f$. The bounded solution is represented
+by
+\begin{equation}
+ f(t)=-\int_t^\infty \ee^{Pv(s-t)}G_f(s)\dd s .
+\end{equation}
+Use $\norm f=\sup_{t\ge0}(B+t)^2|f(t)|$. Then
+$|e(t)|\le\norm f/(B+t)$ and the exponential kernel costs at most
+$1/\eta$. The bounds used in the test are
+\begin{align}
+ q_\infty&=\frac{|v|(|L|+|d|)+|v|^2(|D|+|E|/B)}{B\eta}<1,\nonumber\\
+ \norm f&\le
+ \frac{|v|^2(|r_n|+|s_n|/B)B^{1-n}}{\eta(1-q_\infty)}.
+ \label{volterra}
+\end{align}
+The first inequality supplies a convergent integral iteration.
+The second bounds the inhomogeneous solution, hence the initial
+errors in $U,U_z$ by $\norm f/B$ and $\norm f/(|v|B^2)$.
+For their total frequency derivatives repeat the estimate on a
+complex polydisk enlarged by $10^{-5}$ in $(\om,A)$ and use
+Cauchy's factor $(1+|A_\om|)/10^{-5}$. This controls differentiation
+of the missing tail as well as that of the finite sum.
+
+\subsection{Inward transport and the horizon solution}
+
+We transport two columns of the local fundamental matrix, acting
+on the incoming data after each step. Each entry is a first-order
+frequency jet with norm $|u_0|+|u_1|$. In the local variable
+$\tau$ with $z=z_c+\delta z\,\tau$, normalize the leading constant
+of the multiplied equation to obtain
+\begin{equation}
+ \left(1+\sum_{j=1}^3 H_j\tau^j\right)y''+
+ \sum_{j=0}^3 Q_j\tau^j y'+\sum_{j=0}^1 U_j\tau^j y=0 ,
+\end{equation}
+where primes now denote $\tau$ derivatives. For $N=92$ require
+\begin{equation}
+ \sum_{j=1}^3 2^j |H_j|+
+ \sum_{j=0}^3 \frac{2^{j+1}\norm{Q_j}}N+
+ \sum_{j=0}^1 \frac{2^{j+2}\norm{U_j}}{N(N-1)}<1 .
+ \label{transport}
+\end{equation}
+Indeed the recurrence for the next Taylor coefficient only uses
+the preceding four. Divide by the next second-derivative multiplier
+and scale the coefficient of degree $k$ by $2^{k-N}$. The three
+sums bound the resulting recurrence norm. The maximum $E_0$ of
+the last four scaled norms therefore bounds all omitted scaled
+coefficients. At $\tau=1$ the omitted series costs at most $E_0$
+in value and $(N+2)E_0$ in derivative, before division by $\delta z$
+for the $z$ derivative.
+
+At the horizon compute the series independently forward to degree
+$290$ and evaluate at $x=1/3$. For the scaled coefficients $u_kx^k$
+the two-term maximum after two steps is at most $0.89$ times its previous value. In detail let
+$\delta=\norm X/N+\norm Y/N^2$ with $N=290$, using the jet norm
+on the recurrence coefficients. The tested inequality is
+\begin{equation}
+ x(2+\norm Z/N+\norm V/N^2)+
+ x^2(1+\norm{R_1}/N+\norm{T_0}/N^2)<0.89(1-\delta).
+\end{equation}
+Here $\delta<1$ permits inversion by a geometric majorant.
+The tail and the differentiated tail are bounded by summing
+the geometric series in pairs.
+
+Finally set $D_0=HU_z-UH_z$ at the match. At the root we have
+\begin{equation}
+ \aout=H/U,\qquad
+ \D_\om W=\frac{\Phi^2}{2h\Delta}\,\D_\om D_0 .
+\end{equation}
+The derivative of the prefactor multiplies $D_0=0$.
+The computed determinant ball must contain zero and have modulus
+below $10^{-8}$, and the factor radius must be below $10^{-8}$.
+Containing zero is a consistency check. Existence was already
+proved by Eq.~\eqref{contract}. The outgoing integration supplies
+an independent radial boundary check while sharing the enclosed
+spectral parameters with the continued fractions.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/factors.pdf}
+\caption{\label{fig:factors}Teukolsky factors with
+$r_*=r+2\log r+o(1)$. Left, the $58$ sampled pairs with lines
+as guides and the band $I$ shaded. Right, $B_5$ and $-B_6$ in
+that band. A gray segment joins values at equal spin, spaced by
+$0.001$ from $0.895$ to $0.901$. Its displacement in complex
+coordinates is the sum up to sign. The cancellation is local.
+At $0.960$ the modulus of the sum already exceeds $10$.}
+\end{figure}
+
+\section{A uniform bound between scattering samples}\label{sec:band}
+
+The two curves on the right of Fig.~\ref{fig:factors} suggest
+interpolating the complex amplitudes. Direct Cauchy estimates on a
+large complex domain can be extremely expensive for a wave propagated
+over a long distance. We only need a one-sided estimate for the
+real part of a logarithm. This changes exponential growth in a bound
+for the inverse factor into an additive cost in the interpolation
+constant.
+
+\subsection{Enlarged charts and a lower bound for the factor}
+
+Use twelve spin disks for each branch, with nominal centers
+\begin{equation}
+ a_k=0.89525+0.0005k,\qquad 0\le k<12 .
+\end{equation}
+The chart endpoints are $a_k\pm0.00201$. At $a_k$ strict containment
+attaches the enlarged chart to the real branch. Uniqueness and
+analytic continuation along the real overlap give the same branch
+on overlapping disks. Every point of $I$ lies within $0.00025$
+of a center. Thus a disk of radius $\rho=0.00175$ about any such
+point fits within a working radius $0.002001$ of a chart center,
+allowing for the dyadic rounding. The second test uses $0.002005$.
+The frequency bounds on these charts are $|\om|<1.1$.
+At a root the distance to the edge of the frequency disk for the
+angular graph is at least $r_\omega(1-Q)$.
+
+Temporarily match much closer to the horizon, at $z_b=1.0001$,
+$x_b=1-1/z_b$. The forward recurrence gives $|u_k|\le500^k$.
+Indeed we check
+$|\beta_k|+|\gamma_k|/500<500|\alpha_k|$ through the first
+$64$ rows and then bound all later rows by division by $k^2$ in
+Eq.~\eqref{radrec}. With $H_0=(1-500x_b)^{-1}$ this yields
+\begin{equation}
+ 0<2-H_0\le |H|\le H_0,\qquad |H_z|\le H_1=500(H_0)^2 .
+ \label{horlo}
+\end{equation}
+The lower bound follows from the constant term of $H$, which is one.
+
+For $z=z_b+vt$, $t\ge65$, both denominator distances are at least
+$t$. Apply the Volterra argument with constant approximant one
+and $B=65$. With $q_\infty$ evaluated for this choice put
+\begin{equation}
+ E_b=\frac{|v|^2(|D|+|E|/65)}{\eta(1-q_\infty)}.
+\end{equation}
+At $t=65$ we have $|U-1|\le E_b/65$ and
+$|U_z|\le E_b/(65)^2$. To transport inward use the maximum norm
+on $(U,U_z/3)$. The first-order system and the induced row sum norm
+give a logarithmic bound at $z_b$ of
+\begin{align}
+ K_b={}&\log(1+E_b/65+E_b/(65)^2)\nonumber\\
+ &+\int_0^{65}|v|\max\left(3,\,
+ |P|+\frac{|L|}{|z|}+\frac{|d|}{|z-1|}
+ +\frac{|D|+|E|/|z|}{3|z||z-1|}\right)\dd t .
+ \label{gronwall}
+\end{align}
+The computation takes an upper sum over segments, enclosing each
+segment by the union of its endpoints and checking positive lower
+bounds for both distances. This avoids evaluation of exponentially
+large waves in the derivative estimate.
+
+On the frequency disk let $f_b$ bound $|\Phi^2/(2h\Delta)|$
+at $z_b$. Then $|W|\le f_b(3H_0+H_1)\ee^{K_b}$.
+Apply Cauchy's estimate to $W$ at the root on the angular graph.
+For the other factor in $1/B_n$ use $1/\aout=U/H$ at the root,
+where Eq.~\eqref{horlo} applies. It follows that
+\begin{equation}
+ \log |1/B_n|
+ \le 2K_b+\log\frac{f_b(3H_0+H_1)}
+ {r_\omega(1-Q)(2-H_0)}<1100 .
+ \label{logbound}
+\end{equation}
+One copy of $K_b$ comes from the Wronskian derivative and the
+other from $U/H$. The last inequality is tested on all $24$
+charts. Simplicity and the nonvanishing horizon solution ensure
+that a holomorphic logarithm exists on each disk. Its imaginary
+additive constant still has to be fixed.
+
+\subsection{A derivative estimate that also controls phase}
+
+Take a continuous lift $f=\log B_n$ along $I$ and its local
+analytic extensions. By Eq.~\eqref{logbound} the harmonic function
+$1100+\Re f$ is positive. At each regular interpolation node
+$1<|B_n|<10$. Every point of $I$ is within $0.00005$ of one such
+node. Harnack's inequality on the disk about that node gives
+\begin{equation}
+ 1100+\Re f(a)
+ \le(1100+\log 10)\frac{\rho+0.00005}{\rho-0.00005}<1300 .
+\end{equation}
+Now center a disk at $a$ itself. For $k\ge1$ the $k$th Fourier
+coefficient of the real part on a circle of radius $s<\rho$ is
+$f^{(k)}(a)s^k/(2k!)$. Its modulus is bounded by the mean of the
+positive harmonic function. Letting $s$ increase to $\rho$ gives
+the Carathéodory bound
+\begin{equation}
+ \frac{|f^{(k)}(a)|}{k!}\le\frac{2600}{\rho^k}.
+ \label{carath}
+\end{equation}
+The estimate is independent of the chosen imaginary constant.
+
+For distinct real nodes $a_1,\ldots,a_k$ let $p$ be their
+interpolation polynomial. The divided difference at the nodes
+and $a$ is the integral of $f^{(k)}$ at convex combinations of
+its arguments over the standard simplex of volume $1/k!$.
+This representation works for complex values, without a common
+mean-value point for two real components. It gives
+\begin{equation}
+ |f(a)-p(a)|\le 2600\prod_{j=1}^k\frac{|a-a_j|}{\rho}.
+ \label{interp}
+\end{equation}
+No part of the argument presupposes a slow phase variation.
+
+The regular grid has $61$ nodes from $0.895$ to $0.901$ in
+steps of $10^{-4}$. Set the logarithm at $0.8975$ and add two
+nodes with positive offsets $10^{-7}$ and $10^{-5}$. For each
+new node form the prediction $p$ from at most five nearest
+already identified values. If $L$ is the candidate logarithm and
+$\epsilon$ the error from Eq.~\eqref{interp}, the test is
+\begin{equation}
+ |L-p|+\epsilon<2\pi .
+ \label{lift}
+\end{equation}
+An alternative value $L+2\pi\ii j$ within the prediction disk
+would give $2\pi|j|<2\pi$. Since an analytic lift exists, this
+excludes every choice except $j=0$. The small offsets initiate
+this induction before the longer grid steps. The program proceeds
+first to the right and then to the left. A second ordering
+that alternates outward gives a maximum left side below $0.437$.
+
+\subsection{Complex boxes and real extrema}\label{sec:extrema}
+
+For each of the $60$ regular grid intervals use $16$ consecutive
+nodes, centering the stencil where possible and shifting it at the
+edges. Divide the interval into ten closed cells of width $10^{-5}$.
+Translate the Newton polynomial to the midpoint of the cell and
+evaluate over the full cell. Add the error in Eq.~\eqref{interp}
+before exponentiation. Exponentiating the two real parts directly
+gives the individual magnitude enclosures. To enclose the sum we
+exponentiate the complex boxes, add in the complex plane and only
+then take the modulus. Taking absolute values before addition
+would discard precisely the relative phase at issue.
+
+A similar interpolation of $g$ itself would raise a question about
+analyticity of the modulus. Instead put $d_\om(a)=\om_5(a)-\om_6(a)$
+in this subsection and form
+\begin{equation}
+ \mathcal S(a)=d_\om(a)\overline{d_\om(\bar a)} .
+\end{equation}
+This function is holomorphic on the symmetric spin disks and agrees
+with $g^2$ on the real axis. Its modulus is below $(2\cdot1.1)^2<5$.
+Cauchy's estimate therefore gives Eq.~\eqref{interp} with $5$
+in place of $2600$. The positive square root of the real enclosure
+gives the required gap interval.
+
+\begin{lemma}[Enclosing all attaining points]\label{lem:extrema}
+Suppose closed cells $C_j$ cover a compact interval and a continuous
+real function $u$ takes values in $[l_j,h_j]$ on $C_j$. Then
+\begin{equation}
+ \max_j l_j\le\max u\le\max_j h_j,\qquad
+ \operatorname*{arg\,max}u\subset
+ \bigcup_{h_j\ge\max_k l_k} C_j .
+\end{equation}
+The corresponding minimum uses $\min_j l_j,\min_j h_j$ and
+the cells with $l_j\le\min_k h_k$.
+\end{lemma}
+\begin{proof}
+Every point in a cell with the greatest lower bound witnesses
+that lower bound. No maximizing point can occur where the upper
+bound is smaller. Apply the same reasoning to $-u$ for the
+minimum.
+\end{proof}
+
+For the $600$ closed cells, the lower endpoint of the enclosure for
+$\min_I g$ exceeds $0.06667299$ and its upper endpoint is below
+$0.06667303$. Retaining all candidate cells gives the first row
+of Table~\ref{tab:landmarks}. Equation~\eqref{outside} excludes
+a smaller or equal value anywhere outside the band, completing
+Theorem~\ref{th:real}. The corresponding maximum tests give the
+last two rows. The cellwise bounds on both factors and on their
+complex sum yield Eqs.~\eqref{single} and \eqref{sum}, completing
+Theorem~\ref{th:band}. This use of enclosures allows for a flat
+extremum or several distinct attaining points.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/landmarks.pdf}
+\caption{\label{fig:land}Three profiles on a common spin scale.
+The vertical lines mark the centers of the four spin enclosures
+in Table~\ref{tab:landmarks}. Open markers indicate the corresponding
+extrema to plotting precision. Curves join the regular grid values,
+with every fifth node marked. The two lower panels use Teukolsky
+amplitudes with $r_*=r+2\log r+o(1)$. The interval widths are
+resolved numerically in the table. The plotted nodes alone do
+not determine their ordering.}
+\end{figure}
+
+\section{The complex double point and its real branches}\label{sec:ep}
+
+\subsection{An augmented system}
+
+Return to the matching equations and now allow $a$ to vary
+complexly. To locate a double root after angular elimination solve
+\begin{equation}
+ \mathcal V=(F,G,F_\om G_A-G_\om F_A)=0
+ \label{aug}
+\end{equation}
+in the three variables $(\om,A,a)$. The last component is
+$G_A\D_\om F$. We use the center recorded in \code{ep.csv} as
+an initial proposal. The second attachment check verifies its sector label. The
+calculation uses inversion index $4$, radial depth $11000$, precision
+$860$ bits and Eq.~\eqref{contract} with $h_0=10^{-48}$ and
+$\rho=10^{-9}$. The enclosures of the first and second partial
+derivatives include both terms of Eq.~\eqref{jets}. In particular
+the third row of the Jacobian is computed from second derivatives
+of the infinite matching equations.
+
+For $\lambda_0=F_A/G_A$ and $v_0=(1,-G_\om/G_A)$ the tests give
+\begin{align}
+ G_A&\ne0,\qquad D_F=F_a-\lambda_0 G_a\ne0,\\
+ C_F&=\frac{1}{2}(F''-\lambda_0G'')[v_0,v_0]\ne0 ,
+ \label{reducedjet}
+\end{align}
+where the Hessians are in $(\om,A)$ with spin fixed. In
+differentiating twice, the angular equation supplies
+$G_A A_{\om\om}=-G''[v_0,v_0]$. This explains the subtraction
+in $C_F$. A choice of sign gives
+\begin{equation}
+ \kappa=\sqrt{-D_F/C_F}\simeq
+ 0.320193350958+0.121248370185\ii .
+ \label{kappa}
+\end{equation}
+The real and imaginary parts of the spin box, including the
+contraction radius, satisfy
+\begin{align}
+ 0.89693&<0.89766735<\Re a_*<0.89766736<0.89894,\nonumber\\
+ 0.00863063&<\Im a_*<0.00863064.
+ \label{epineq}
+\end{align}
+Thus the real projection lies strictly between the minimizing
+bracket and both maximizing brackets. This comparison uses the
+enclosed zero, independently of the rounded display in
+Theorem~\ref{th:ep}.
+
+\subsection{Attaching the unordered pair}
+
+A nearby double zero need not involve the two labels of interest.
+We identify them by continuing both branches along
+\begin{equation}
+ a=0.897667+\ii s,\qquad 0\le s\le0.008450 .
+ \label{vertical}
+\end{equation}
+At the starting spin both root enclosures attach to the
+corresponding real charts. Each branch has $14$ further panels
+with spin increment $\ii h_a\xi$ in Eq.~\eqref{chart}. Each join must pass the containment test, and the two roots must remain separated. For
+panel centers $w_5,w_6$ the separation test subtracts
+$\sum_{n=5,6}(|p_n|h_a+r_{\omega,n}Q_n)$ from $|w_5-w_6|$.
+A second enclosure at $176$ bits bounds the result below by
+$0.0091887$ throughout the vertical path.
+
+For the destination use one chart about the proposed double
+point, with zero central spin slopes and
+\begin{equation}
+ r_\omega=0.009,\qquad h_a=4r_\omega^2=0.000324,\qquad
+ t_A=24r_\omega^2 .
+\end{equation}
+The same angular argument applies. For the radial residual
+$Y_F$ now compare its pure $\nu^2$ term with \emph{all} the other
+terms, including the linear term. The ratio is below $0.740$.
+Rouché's theorem supplies exactly two roots with multiplicity
+throughout this spin disk. The small box validated by
+Eq.~\eqref{aug} lies inside the chart.
+
+The entry spin at the end of Eq.~\eqref{vertical} is within
+$0.000180637$ of the proposed center. Both distinct incoming
+zeros fit in the two-root domain, with containment ratios below
+$0.475265$ and $0.552383$, respectively. They exhaust its count.
+The vertical line reaches this domain and misses the real
+coordinate of $a_*$ by about $3.55\cdot10^{-7}$. No continuation
+along that exact line through the double zero is being asserted.
+
+The monic quadratic describing the pair has analytic coefficients
+in spin. For example its power sums follow by integration of
+$\om^k\partial_\om\log F$ around the frequency boundary on the
+angular graph. The discriminant is nonzero at entry, so its zeros
+are isolated. They can be avoided on a path to the specified
+double point until that point is reached. The identification is
+therefore of the unordered pair. This argument neither asserts
+that the disk contains just one branch value nor gives globally
+ordered individual sheets.
+
+\subsection{Local factors and their time dependence}
+
+On the angular graph use $W$ from Eq.~\eqref{W} and let
+$N=\ii\aout$. Subscripts in this subsection denote derivatives
+after angular elimination, evaluated at the double point when
+marked by a star. Put
+\begin{equation}
+ C=\frac{1}{2}W_{\om\om,*},\quad D=W_{a,*},\quad
+ J=\frac{1}{6}W_{\om\om\om,*},\quad E=W_{\om a,*},\quad
+ N_0=N_*,\quad N_1=N_{\om,*}.
+\end{equation}
+Proposition~\ref{prop:order} and Eq.~\eqref{reducedjet} imply
+$CD\ne0$ and $-D/C=\kappa^2$. The value $N_0$ is nonzero.
+Let $\sigma^2=a-a_*$. After substitution of $\om=\om_*+\sigma y$,
+division of $W$ by $\sigma^2$ gives a removable limit $Cy^2+D$
+with simple zeros $\pm\kappa$. The implicit function theorem
+yields convergent expansions
+\begin{align}
+ \om_\pm&=\om_*\pm\kappa\sigma-
+ \frac{E+J\kappa^2}{2C}\sigma^2+O(\sigma^3),\\
+ W_\om(\om_\pm,a)&=\pm2C\kappa\sigma+
+ 2J\kappa^2\sigma^2+O(\sigma^3).
+\end{align}
+Taking the quotient in Eq.~\eqref{residue} gives
+\begin{align}
+ B_\pm&=\pm c_{-1/2}/\sigma+c_0+O(\sigma),\nonumber\\
+ c_{-1/2}&=\frac{N_0}{2C\kappa},\qquad
+ c_0=\frac{N_1}{2C}-\frac{JN_0}{2C^2}.
+ \label{puiseux}
+\end{align}
+Changing the sign of $\sigma$ exchanges the two branches. The sum
+is even with removable singularity, so its first correction is
+$O(a-a_*)$. At fixed $t$ one obtains
+\begin{equation}
+ \sum_\pm B_\pm\ee^{-\ii\om_\pm t}
+ =\ee^{-\ii\om_*t}\left(2c_0-\ii t\,N_0/C\right)+O(a-a_*) .
+ \label{time}
+\end{equation}
+The same sign follows by taking the Laurent residue of
+$\ee^{-\ii\om t}N/W$ directly at the double pole. This is the
+time-weighted sum of the factors. For the positive unit source the
+overall sign and wave weights in Eq.~\eqref{sign} still apply.
+
+One can see the removability without expanding individual residues.
+Locally factor $W=U_0[(\om-\bar\om)^2-\delta_\om^2]$, with $U_0$
+an analytic unit, $\bar\om=(\om_++\om_-)/2$ the arithmetic mean
+and $\delta_\om=(\om_+-\om_-)/2$. The pair contribution is the
+symmetric divided difference of $N\ee^{-\ii\om t}/U_0$ at the two
+frequencies. Only even powers of $\delta_\om$ remain. This gives
+the same limit and completes Theorem~\ref{th:ep}.
+
+For an analytic source or observation weight $S$, replace $N$ by
+$SN$. The constant term involves $S_\om$ and a zero of $S$ at
+coalescence can remove the linear term. Angular projectors, propagation,
+initial data and curvature-to-strain conversion can all supply
+frequency-dependent weights. Even without them the linear envelope
+in Eq.~\eqref{time} multiplies a decaying exponential.
+
+At finite splitting the exact unweighted pair is
+\begin{equation}
+ \ee^{-\ii\bar\om t}\left[(B_++B_-)\cos(\delta_\om t)
+ -\ii(B_+-B_-)\sin(\delta_\om t)\right].
+\end{equation}
+Linear behavior requires $|\delta_\om t|\ll1$. A relative phase
+period, when defined, is $2\pi/|\Re(\om_+-\om_-)|$. Unequal
+damping changes the envelope. Neither a universal beat period
+nor a detector gain follows from the inverse complex gap.
+
+If only the leading singularity in Eq.~\eqref{puiseux} were
+retained, its modulus on the real axis would be proportional to
+$[(a-\Re a_*)^2+(\Im a_*)^2]^{-1/4}$. The regular terms can move
+the peak differently on the two sheets. In fact the certified
+quadratic chart has spin radius much smaller than the distance
+to the real axis. Extrapolating the displayed series to real spin
+would require information about its domain of convergence.
+The ordering in Fig.~\ref{fig:land} comes instead from the
+real-spin enclosures and Eq.~\eqref{epineq}.
+
+\section{Cross-checks and reproducibility}\label{sec:check}
+
+\subsection{A second interpolation and comparison with sampled gaps}
+
+The second band computation starts from the revalidated node balls
+and the enlarged charts. It forms Lagrange polynomials of degree
+$15$ in exact grid coordinates, translating the origin to each
+subcell before summing absolute coefficient bounds for the real
+and imaginary parts separately. It computes the squared gaps from
+the two complex frequencies at each node, rather than reading a
+rounded gap column. The proof of the error estimate remains
+Eq.~\eqref{interp}. Thus this calculation changes the interpolation
+method and interval subdivision while sharing the chart and node
+validation.
+
+The largest upper bound for $\log|1/B_n|$ in the second calculation
+is below $1022.671$. The $2400$ closed subcells give
+\begin{equation}
+ 0.48484<|B_5+B_6|<0.801956\qquad (a\in I)
+\end{equation}
+in the convention of Eq.~\eqref{tort}. Each recorded coarse cell
+was also tested for consistency with its four subcells. The
+new brackets in Table~\ref{tab:second} give strict interior
+containment in the primary ones. They do not prove uniqueness
+of the extrema.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:second}Outward bounds from the second interpolation.
+The gap is global by Eq.~\eqref{outside}. Both Teukolsky maxima are
+on $I$ in the convention of Eq.~\eqref{tort}.}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Extremum & Strict bounds & All attaining spins\\
+\midrule
+$\min g$ & $(0.06667300538,0.06667300651)$ & $[0.8969150,0.8969225]$\\
+$\max |B_5|$ & $(6.98309503,6.98309521)$ & $[0.8989525,0.8989600]$\\
+$\max |B_6|$ & $(7.60766638,7.60766660)$ & $[0.8995050,0.8995150]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $a=0.897$ the point calculation gives
+$g\simeq0.066674474$, consistent with the sampled value in
+Ref.~\cite{wu}. Their diagnostic zero at $0.896911$ lies slightly
+to the left of the finer minimum bracket. The quoted diagnostic carries no interval error bound. The sample and diagnostic
+probe different approximations to the minimum. Likewise an
+exceptional-point model such as Ref.~\cite{mac} can test the
+functional form in Eq.~\eqref{time} without predicting a numerical
+spin in the vacuum Kerr problem.
+
+\subsection{A numerical solution in physical radius}
+
+As a check independent of the continued fractions, remove only
+$(1+u)^2$ from the angular solution. The remaining equation is
+\begin{equation}
+ (1-u^2)y''+(4-6u)y'+(c^2u^2+4cu+A-4)y=0 .
+\end{equation}
+Match two Frobenius series from opposite poles at $u=0$.
+In physical radius multiply Eq.~\eqref{radial} by $\Delta$ and
+integrate the polynomial equation, starting at the horizon with
+exponent $2-\ii(r_+\om-a)/h$ and at complex infinity with
+$\ee^{\ii\om r}r^{3+2\ii\om}\sum_k c_k r^{-k}$. Solve for a zero
+of the weighted Wronskian by secants from coarse guesses and
+differentiate by a centered step $10^{-23}$, resolving the angular
+problem at both displaced frequencies. These computations use
+midpoints. They provide a numerical check of the amplitudes and
+derivative convention independent of the validated integration.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:shoot}Numerical checks near the four landmarks
+and at a control spin, in the Teukolsky convention of Eq.~\eqref{tort}.
+The rows are evaluations at the listed real spins. In particular
+the second row uses a rounded real coordinate, with zero imaginary
+spin. The unrounded numerical outputs were compared with fresh
+point enclosures before display rounding.}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$a$ & $g$ & $|B_5|$ & $|B_6|$ & $|B_5+B_6|$\\
+\midrule
+0.896915 & 0.066673008 & 6.890541881 & 7.446722271 & 0.576228821\\
+0.897667 & 0.066797845 & 6.946340550 & 7.527320512 & 0.614379656\\
+0.898955 & 0.067604382 & 6.983095054 & 7.600665077 & 0.683156621\\
+0.899510 & 0.068178842 & 6.976681182 & 7.607666524 & 0.714166514\\
+0.900000 & 0.068794182 & 6.960799842 & 7.602486016 & 0.742250808\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two runs change precision from $420$ to $570$ bits, Taylor
+order from $160$ to $202$, far-ray parameter from $56$ to $72$
+and match radius from $3$ to $4$. Both frequencies and factors
+in Table~\ref{tab:shoot} pass direct inclusion checks against
+the corresponding printed point balls, as do the sums and gaps.
+A separate midpoint test at the proposed complex spin also
+recovers the splitting in Eq.~\eqref{kappa} from the physical
+Wronskian, by centered differences of the angularly reduced
+function. These numerical tests supply no interval proof.
+
+A separate endpoint test illustrates the limitation of the fixed
+settings. At $0.999$ the ordinary sampler fails a denominator
+lower-bound test. The final continuation panels still pass.
+The supplemental calculation in the archive uses higher precision,
+deeper fractions and balanced products of transfer matrices to
+check that one endpoint. It supplies no interval of scattering
+samples beyond the stated scan and is unnecessary for the three
+theorems.
+
+\subsection{Data and arithmetic}
+
+The accompanying archive contains the decimal proposals, the
+programs for the proof, the regenerated tables, the second checks
+and the figure generator. The principal entry point is
+\code{verify\_all.py}. It requires enabled assertions. The release
+calculation used Python 3.12, python-flint 0.9.0 with FLINT 3.6.0
+and SymPy 1.14.0. Ball operations use Arb and Acb
+\cite{arb}. The continuation runs at $128$ bits, the scattering
+checks at $840$ bits and the augmented contraction at $860$ bits.
+The stated precisions are working parameters. The inequalities,
+including truncation and rounding errors, decide acceptance.
+
+\begin{table}[tb]
+\centering
+\caption{\label{tab:files}The four regenerated tables. Component
+columns record enclosing balls. Spin columns are integers, to
+be multiplied by the unit shown. The last two nodes in the
+third row initiate the lift.}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+File & Rows & Spin unit & Contents\\
+\midrule
+\code{panels.csv} & 957 & $10^{-10}$ & Eight frequencies and gap on closed cells\\
+\code{excitation.csv} & 58 & $10^{-6}$ & Two frequencies, factors, sum and gap\\
+\code{bandnodes.csv} & 63 & $10^{-7}$ & Regular grid and two added nodes\\
+\code{continuous.csv} & 600 & $10^{-7}$ & Factors, sum and gap on closed cells\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each real proposal row contains integer endpoints, a depth, an
+inversion, a transition index, five complex centers or slopes
+and two radii. The vertical rows use imaginary spin in millionths.
+The point record contains a sector label, numerical settings and
+the three proposed complex coordinates. All proposals are treated
+as untrusted inputs. The decimal balls in Table~\ref{tab:files}
+are outputs. In particular the winding count and the between-node
+estimates are recomputed from their defining inequalities.
+
+A source check excludes native floating literals and explicit native
+floating conversions from the main proof. An instrumented replay
+also checked the result types of division and power operations.
+Both runs regenerated identical tables. In separate negative
+controls the checks rejected a one-unit gap in the integer endpoints,
+a wrong but individually valid branch, a displacement in the angular
+coordinate alone, a shallow tail, coincident frequencies and a
+$2\pi\ii$ shift of one logarithm. The trust assumptions include
+the interval library, its language bindings and the correspondence
+between the analytic bounds and the programs. This is a
+computer-assisted proof with independently repeatable inequalities.
+
+\section{Conclusion}
+
+The separation of the two damped frequencies persists through the
+encounter. Its positive minimum is a statement about a continuous
+real parameter and a fixed labeling of the modes. The same labels
+enter a quadratic domain at complex spin, where the individual
+residues become singular and their joint response has a regular
+limit. These two statements are compatible because the double
+point is displaced from the real axis.
+
+The real-spin calculation distinguishes three ways to locate the
+encounter. One can minimize a frequency difference, project the
+complex double point or maximize a specified amplitude. Even the
+last prescription gives two answers. Their strict order in
+Table~\ref{tab:landmarks} and the simultaneous bound on the complex
+sum quantify the distinction for the stated curvature convention.
+Changing the normalization can move the amplitude maxima, and
+changing the source can suppress the linear transient. The
+frequency gap and the simplicity of the eight tracked poles
+require neither a source model nor a choice of detector response.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

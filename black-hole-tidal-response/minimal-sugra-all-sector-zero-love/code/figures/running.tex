@@ -1,0 +1,20 @@
+\def\figwidth{240pt}\def\figheight{164pt}\input{common}
+\scene{
+\node[anchor=west] at (0,154) {$20\beta_{ww}/(3b^3s^2)$};
+\foreach \v/\lab in {24/-1,76/0,128/1}{
+ \draw[guide] (27,\v)--(222,\v);
+ \node[left,slate] at (24,\v) {$\lab$};
+}
+\draw[axis,->] (27,17)--(27,144);
+\draw[axis,->] (27,76)--(229,76) node[right] {$\lambda$};
+\foreach \k/\lab in {60/-1,124/0,156/\tfrac12,188/1}{
+ \draw[guide,dashed] (\k,16)--(\k,137);
+ \node[below,slate] at (\k,15) {$\lab$};
+}
+\draw[ink,line width=1.15pt] plot[domain=-1.47:1.47,samples=91] ({124+64*\x},{24+52*\x*\x});
+\foreach \x in {60,188}{\filldraw[fill=white,draw=ink,line width=1.15pt] (\x,76) circle (2.65pt);}
+\fill[red] (124,24) circle (2.35pt) (156,37) circle (2.35pt);
+\node[red,above] at (124,29) {$-1$};
+\node[red,right] at (163,34) {$-3/4$};
+\node[ink,fill=white] at (124,109) {$\lambda^2-1$};
+}

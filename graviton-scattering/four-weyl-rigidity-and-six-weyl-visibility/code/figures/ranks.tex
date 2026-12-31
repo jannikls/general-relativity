@@ -1,0 +1,32 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,tikz}
+\usepackage[paperwidth=458pt,paperheight=172pt,margin=0pt]{geometry}
+\pagestyle{empty}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\begin{document}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,every node/.style={text=navy,inner sep=1pt,font=\small},line cap=round,line width=1pt]
+\begin{scope}[shift={(current page.south west)}]
+
+\node[anchor=west,font=\bfseries] at (4,161) {Independent conditions through weight $14$};
+\foreach \x/\col/\name in {10/navy/Base,118/rust/Additional with (A),276/slate!50/Additional with (T)}{
+\fill[\col] (\x,138) rectangle +(13,8);
+\node[anchor=west] at (\x+19,142) {\name};}
+\foreach \y/\w/\a/\b/\c in {118/8/3/0/0,95/10/3/4/0,72/12/10/2/7,49/14/24/2/17,16/{\le14}/40/8/24}{
+\node[anchor=east] at (38,\y) {$\w$};
+\begin{scope}[shift={(44,\y)},x=5.28pt]
+\fill[navy] (0,-7) rectangle (\a,7);
+\fill[rust] (\a,-7) rectangle (\a+\b,7);
+\fill[slate!50] (\a+\b,-7) rectangle (\a+\b+\c,7);
+\node[text=white] at (\a/2,0) {$\a$};
+\ifnum\b>0\node[text=white] at (\a+\b/2,0) {$\b$};\fi
+\ifnum\c>0\node at (\a+\b+\c/2,0) {$\c$};\fi
+\pgfmathtruncatemacro{\total}{\a+\b+\c}
+\node[anchor=west] at (\total+1,0) {$\total$};
+\end{scope}}
+\draw[slate!45,line width=.7pt] (6,33)--(452,33);
+\end{scope}\end{tikzpicture}
+\end{document}

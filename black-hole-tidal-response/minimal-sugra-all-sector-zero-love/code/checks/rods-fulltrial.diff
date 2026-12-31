@@ -1,0 +1,19 @@
+--- a/checks/rods.cpp
++++ b/checks/rods.cpp
+@@ -93,7 +93,6 @@
+ void accumulatePoly(Poly& f,const Poly& g,Ball q){for(auto& [k,c]:g)inc(f,k,c*q);}
+ void compute(int l,int m,int N){
+  Integrator I;
+- // Round the trial to 80 significant binary digits for cross-precision gap comparisons.
+  // Integer normalisation of H in the (3,1) calculation, restored below.
+  int scale=(l-m==2)?5:1;
+  Poly a{{{0,l-m,0},scale}};
+@@ -123,7 +122,7 @@
+  insist(arb_mat_solve(C,G,B,bits),"energy solve");
+  Poly f,h=R;
+  for(int i=0;i<d;i++){
+-   Ball c;arf_set_round(arb_midref(c.v),arb_midref(arb_mat_entry(C,i,0)),80,ARF_RND_NEAR);
++   Ball c;arb_get_mid_arb(c.v,arb_mat_entry(C,i,0));
+    accumulatePoly(f,basis[i],c);accumulatePoly(h,deriv[i],c);
+  }
+  arb_mat_clear(G);arb_mat_clear(B);arb_mat_clear(C);

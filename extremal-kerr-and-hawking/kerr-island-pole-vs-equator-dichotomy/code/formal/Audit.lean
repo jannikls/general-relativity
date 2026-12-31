@@ -1,0 +1,44 @@
+import Independent
+import Isl
+import Kqa
+#print axioms Cut.flux_max
+#print axioms Cut.comparison
+#print axioms Cut.strict_inside
+#print axioms Cut.reverse
+#print axioms Cut.error_bar
+#print axioms Cut.positive_flux
+#print axioms Cut.laplace_x
+#print axioms Cut.laplace_theta
+#print axioms Cut.potential
+#print axioms Cut.polar
+#print axioms Cut.bracket
+#print axioms Cut.equatorial
+#print axioms Cut.boson_strict
+#print axioms Cut.fermion_strict
+#print axioms Cut.first_law
+#print axioms Cut.clock
+#print axioms Cut.strong_floor
+#print axioms KerrAngleQES.weak_max
+#print axioms KerrAngleQES.strict_inside
+#print axioms KerrAngleQES.ah_outside_of_nec_violation
+#print axioms KerrAngleQES.protrusion_needs_positive_flux
+#print axioms KerrAngleQES.kerr_potential_bounds
+#print axioms KerrAngleQES.null_at_first_order
+#print axioms KerrAngleQES.nested_iff_inside
+#print axioms KerrAngleQES.qfc_iff_gsl
+#print axioms KerrAngleQES.ordering
+#print axioms KerrAngleQES.graviton_polar
+#print axioms KerrIsland.kappa_ratio
+#print axioms KerrIsland.wall_before_scrambling
+#print axioms KerrIsland.clock_spin
+#print axioms KerrIsland.clock_spin_two
+#print axioms KerrIsland.superradiant_occupation
+#print axioms KerrIsland.boson_relent_nonneg
+#print axioms KerrIsland.fermion_relent_nonneg
+#print axioms KerrIsland.gap_superradiant
+#print axioms KerrIsland.near_extremal_floor
+#print axioms KerrIsland.gap_amgm
+#print axioms KerrIsland.one_quantum_kick
+#print axioms KerrIsland.riccati_linear
+#print axioms KerrIsland.wall_before_page
+#print axioms KerrIsland.formal_collision_below_gap

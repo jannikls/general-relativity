@@ -1,0 +1,40 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mut19.lean:32:53: error: unsolved goals
+m : ℕ
+u x : ℕ → ℝ
+P N : Measure ℝ
+inst✝¹ : IsFiniteMeasure P
+inst✝ : IsFiniteMeasure N
+hP : ∀ᵐ (s : ℝ) ∂P, 0 < s
+hN : ∀ᵐ (s : ℝ) ∂N, 0 < s
+hx : ∀ j ∈ Finset.range m, 1 ≤ x j
+⊢ -((∑ j ∈ Finset.range m, u j) * 2) - ∑ x_1 ∈ Finset.range m, u x_1 * ∫ (s : ℝ), K (x x_1) s ∂P +
+      ∑ x_1 ∈ Finset.range m, u x_1 * ∫ (s : ℝ), K (x x_1) s ∂N =
+    ∑ x_1 ∈ Finset.range m, u x_1 * ∫ (s : ℝ), K (x x_1) s ∂P -
+      ∑ x_1 ∈ Finset.range m, u x_1 * ∫ (s : ℝ), K (x x_1) s ∂N
+Mut19.lean:65:2: error: linarith failed to find a contradiction
+m : ℕ
+u x : ℕ → ℝ
+P N : Measure ℝ
+c : ℝ
+inst✝¹ : IsFiniteMeasure P
+inst✝ : IsFiniteMeasure N
+hc : 0 < c
+hP : ∀ᵐ (s : ℝ) ∂P, c ^ 2 ≤ s
+hN : ∀ᵐ (s : ℝ) ∂N, c ^ 2 ≤ s
+hx : ∀ j ∈ Finset.range m, 1 ≤ x j
+ht : ∀ (s : ℝ), c ^ 2 ≤ s → -2 ≤ test m u x s ∧ test m u x s ≤ 0
+h : ∀ (z : ℝ), 1 ≤ z → 0 ≤ D P N z ∧ D P N z ≤ 1 / z
+hp : ∀ᵐ (s : ℝ) ∂P, 0 < s
+hn : ∀ᵐ (s : ℝ) ∂N, 0 < s
+a : ∫ (s : ℝ), test m u x s ∂P ≤ 0
+b : -2 * N.real Set.univ ≤ ∫ (s : ℝ), test m u x s ∂N
+f : -charge m u x ≤ ∑ j ∈ Finset.range m, u j * D P N (x j)
+a✝ : 2 * N.real Set.univ < gain m u - charge m u x
+⊢ False
+failed

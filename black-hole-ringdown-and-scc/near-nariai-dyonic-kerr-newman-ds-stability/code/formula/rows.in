@@ -1,0 +1,81 @@
+// At a synchronous horizon certify the first incompatible recurrence row.
+// Bounds are uniform in azimuth via a positive tail polynomial in |m|-2.
+#include <grproof/v5/assumption_ledger.hpp>
+#include <iostream>
+
+using namespace grproof;
+static Arb square(const Arb& x) {
+    Arb y;
+    arb_sqr(y.v,x.v,precision);
+    return y;
+}
+static Arb dec(int n) { return Arb(n)/100; }
+static Arb cell(int n,int span,int i,int count) {
+    return @box@;
+}
+static void keep(Arb& low, const Arb& v, const char* name) {
+    if (!(v>0)) throw std::domain_error(std::string(name)+" "+v.str());
+    arb_min(low.v,low.v,lower(v).v,precision);
+}
+int main() {
+    try {
+        require(precision==256,"precision");
+        const int nx=12, na=12, nd=24;
+        Arb obstruction=10, slope=10, collision=10;
+        v5::Ledger ledger;
+        int boxes=0, rows=0, tails=0;
+        for(int i=0;i<nx;i++) for(int l=0;l<na;l++) for(int n=0;n<nd;n++) {
+            const Arb x=@x@, a=@a@, delta=@delta@;
+            const Arb c=@c@,d=@d@,H=@H@,h=@h@;
+            const Arb q=@q@, Q=@Q@;
+            const Arb M=@M@;
+            const Arb b=@b@,k=@k@;
+            const Arb e=@e@;
+            require(@require@,"geometry");
+            ++boxes;
+            for(int zeta:{1,-1}) {
+                const Arb r=@r@;
+                const Arb A=@A@,O=@O@,P=@P@;
+                const Arb K=@K@,Kp=@Kp@;
+                const Arb U=@U@,T=@T@;
+                const Arb Up=@Up@;
+                const Arb g=@g@,gp=@gp@;
+                const Arb shift=@shift@;
+                require(@require_2@,"horizon/collision");
+                for(int sign:{-1,1}) for(int j:{0,1,2}) {
+                    const Arb L=@L@;
+                    const Arb den=@den@, F=@F@;
+                    require(@require_3@,"monotone in L");
+                    keep(collision,@keep@,"collision seed");
+                    const Arb cost=@cost@;
+                    const Arb bound=@bound@;
+                    keep(obstruction,@keep_2@,"synchronous obstruction");
+                    if(boxes==1 && zeta==1 && sign==-1 && j==0) {
+                        // Replace C by -C in the lower off-diagonal row of the first jet.
+                        const Arb mutant=@mutant@;
+                        require(@require_4@,"mutation sign");
+                        ledger.reject("lower_row_sign","nonpositive first row",[&] {
+                            require(@require_5@,"nonpositive first row");
+                        });
+                    }
+                    ++rows;
+                    if(j==2) {
+                        keep(slope,@keep_3@,"tail slope");
+                        ++tails;
+                    }
+                }
+            }
+        }
+        ledger.require("full_cover",boxes==3456 && rows==41472 && tails==13824);
+        ledger.ball("boxes",boxes);
+        ledger.ball("rows",rows);
+        ledger.ball("tails",tails);
+        ledger.lt("first_row",dec(50),obstruction);
+        ledger.lt("tail_slope",1,slope);
+        ledger.lt("collision_seed",dec(50),collision);
+        std::cout << ledger.record(nullptr) << "\nROWS PASS\n";
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << "\n";
+        return 1;
+    }
+}

@@ -1,0 +1,26 @@
+\input{preamble}
+\path[use as bounding box] (0,0) rectangle (470,163);
+\node[anchor=west] at (0,151) {\textsc{Field}};
+\node at (106,151) {$Q/M$};
+\node at (177,151) {Unit};
+\node at (335,151) {Enclosed $T_{vv}$ in row units};
+\draw[slate,line width=.7pt] (0,141)--(470,141);
+\foreach \x in {-5,-4,...,5}{
+ \draw[slate!23] (335+25*\x,18)--++(0,120);
+ \node at (335+25*\x,8) {$\x$};}
+\draw[slate,line width=.85pt] (335,18)--(335,138);
+\foreach \y in {58,98}{\draw[slate!45] (0,\y)--(470,\y);}
+\foreach \y/\field/\Q/\k/\lo/\hi/\col in {
+128/Coupled/0.93843404816/14/-1.701/-1.656/redink,
+108/Coupled/0.93843404825/14/1.983/2.028/navy,
+88/Coupled/0.98780448535/18/4.346/4.738/navy,
+68/Coupled/0.98780448544/18/-4.512/-4.120/redink,
+48/Scalar/0.96502052040/14/2.564/2.638/navy,
+28/Scalar/0.96502052049/14/-2.745/-2.671/redink}{
+ \node[anchor=west] at (0,\y) {\field};
+ \node at (106,\y) {$\Q$};
+ \node at (177,\y) {$10^{-\k}$};
+ \draw[\col,line width=1.1pt] (335+25*\lo,\y)--(335+25*\hi,\y);
+ \foreach \v in {\lo,\hi}{\draw[\col,line width=.9pt] (335+25*\v,\y-4)--++(0,8);}
+}
+\input{end}

@@ -1,0 +1,30 @@
+# Priority, source identity and public-record search
+
+**Search date 30 December 2026.** There is prior literature on the blurring objection and the failure of the vacuum field equations. The negative sign itself is explicitly mentioned by the authors. I found no separate indexed correction resolving the covariance subtraction or deriving the factor −2 in the restricted action, and no existing S5 or VLTI analysis with the precise templates used here. That is a search result with incomplete coverage. It establishes no first-discovery claim.
+
+## Bibliographic corrections
+
+| Identifier | Verified content and use |
+|---|---|
+| [1902.08207](https://arxiv.org/abs/1902.08207) | Verlinde & Zurek. Eqs. 23–29 give a shifted inverse spherical Laplacian and a proposal for transverse correlations. They explicitly leave the realistic frequency response for future work. In the cited v2, Sec. 8 anticipates uncorrelated successive crossings and leaves the sufficiency of transverse coherence for astronomical images open. |
+| [1911.02018](https://arxiv.org/abs/1911.02018) | Verlinde & Zurek on AdS/CFT modular fluctuations. The background and observable differ from a flat-space two-detector cross spectrum. |
+| [2012.05870](https://arxiv.org/abs/2012.05870) | Zurek's earlier pixellon model. Eqs. 27–30 give a logarithmic band dependence for one length, with a different occupation prescription. The arm-to-arm calculation is left open. |
+| [2208.01059](https://arxiv.org/abs/2208.01059) | Verlinde & Zurek on shockwave geometries, the relevant August paper. |
+| [2209.07543](https://arxiv.org/abs/2209.07543) | Li, Lee, Chen & Zurek. The 2022 INSPIRE author-pair search returns this record. [Journal copy](https://authors.library.caltech.edu/119082/1/PhysRevD.107.024002.pdf) · [DOI](https://doi.org/10.1103/PhysRevD.107.024002). |
+| [2305.11224](https://arxiv.org/abs/2305.11224) | Bub, Chen, Du, Li, Zhang & Zurek. Includes the translated-detector kernel, smooth IR example and limits of a vacuum interpretation. |
+| [2312.06757](https://arxiv.org/abs/2312.06757) | Lee, Zurek & Chen. [Journal copy](https://authors.library.caltech.edu/records/0fn8w-d0w51/files/PhysRevD.109.084005.pdf) · [DOI](https://doi.org/10.1103/PhysRevD.109.084005). All three retrieved arXiv versions carry the negative result. |
+
+## Earlier objections and later checks
+
+* [Kwon v1, April 2022](https://arxiv.org/pdf/2204.12080v1) already discusses the small-angle logarithm and excessive blurring from radial fluctuations cut off only at Planck scales. I checked the [original](https://arxiv.org/pdf/2204.12080v1) as well as the [later version](https://arxiv.org/pdf/2204.12080) to avoid dating a revision to the first submission. [Hogan, Kwon & Selub](https://arxiv.org/abs/2303.06563) compare angular scalings and argue from HST observations that a geontropic spectrum can blur images too much. They predate Lee et al.'s Eq. 16 and therefore could not be responding to that equation.
+* Li et al. (2022 preprint, 2023 journal) use the positive time kinetic term. Bub et al. p. 6 explicitly discuss non-vacuum behavior. This is prior acknowledgment of a constraint issue, distinct from checking the normalization of the quadratic EH variation.
+* Lee et al. (2023–24) explicitly flag the sign near (16). Their conclusion disputes Hogan, Kwon and Selub on UV subtraction. Rejecting a signed finite part as a variance does not by itself establish the earlier observational bound. [Lee's Caltech thesis](https://doi.org/10.7907/1dhs-2d96), [chapters IX–X](https://thesis.caltech.edu/16627/01/Thesis_Final.pdf), retains the scalar normalization and the signed regularization. [Zhang's 2025 thesis](https://inspirehep.net/files/8cf092f2c760618b96fdbe87fce8bbac) also treats the background and interferometry. I found no repair there.
+* [Carney, Karydas & Sivaramakrishnan](https://arxiv.org/abs/2409.03894) derive ordinary vacuum noise with Planck-scale length, and [Freidel & Oberfrank](https://arxiv.org/abs/2601.17849) discuss a formal analogy to Planck-temperature spin-2 noise. Neither provides a vacuum derivation of the postulated spin-0 mode. [Sharmila et al.](https://arxiv.org/abs/2505.22892) analyze classes of spacetime correlations. [Area fluctuations](https://arxiv.org/abs/2606.06372) discuss the length scaling. [Kim, Nugent and Wang](https://arxiv.org/abs/2610.26766) discuss temporal coherence and cite the blurring analysis. A citation or a similar scaling is insufficient to identify the same angular and temporal covariance.
+* [PRX 15, 011034](https://arxiv.org/abs/2404.07524) describes a projected photon-counting experiment. See also [control development](https://inspirehep.net/files/7c55980669f3624ba2ba4c186c3bc405), [2025 mirror work](https://dcc.ligo.org/LIGO-T2500248/public), [thermal noise](https://arxiv.org/abs/2605.16710), [2026 laser noise](https://dcc.ligo.org/LIGO-T2600323/public) and [2026 mirror work](https://dcc.ligo.org/LIGO-T2600489/public). These contain no GQuEST science exclusion I could identify. The independent [QUEST run](https://arxiv.org/abs/2410.09175) and [Patra thesis](https://inspirehep.net/files/427994cc83c4c5004bde75b13ac4b091) are discussed in the [fit report](HOLOMETER_LIGO_FIT.md).
+
+The [O4a](https://arxiv.org/abs/2508.20721) and [updated LVK](https://arxiv.org/abs/2608.23477) isotropic searches already include non-GR polarizations. Their overlap functions and source spectra differ from the pixellon model. [Afshordi et al.](https://arxiv.org/abs/2612.37854) find cancellation of low-frequency noise for massive-field vacuum stress fluctuations, a different state and mechanism.
+
+
+## Search limits
+
+The [source inventory](search/sources.tsv), [search index](search/index.txt) and [screening record](search/screen.tsv) give the provenance of the literature screen. Full-text searches, titles, citation sets and linked updates cannot rule out alternate terminology, unindexed revisions or unavailable data. No inference of priority follows from a negative search.

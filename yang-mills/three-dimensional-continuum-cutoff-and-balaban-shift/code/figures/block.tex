@@ -1,0 +1,36 @@
+\input{start}
+\node[panel] at (0,4.87) {(a)\quad One parity cell};
+\begin{scope}[shift={(1.0,1.0)},x={(1.78cm,0cm)},y={(.66cm,.85cm)},z={(0cm,1.32cm)}]
+\draw[slate!45] (0,1,0)--(1,1,0) (0,1,1)--(1,1,1) (0,0,1)--(1,0,1)
+  (1,0,1)--(1,1,1) (0,0,1)--(0,1,1);
+\draw[navy, line width=1.2pt] (0,0,0)--(1,0,0)--(1,1,0)
+ (0,0,0)--(0,1,0);
+\foreach \x in {0,1}\foreach \y in {0,1}{
+ \draw[navy,line width=1.2pt] (\x,\y,0)--(\x,\y,1);}
+\draw[wine,->,line width=1.2pt] (1,0,0)--(2,0,0) node[right] {$2e_1$};
+\draw[wine,->,line width=1.2pt] (0,1,0)--(0,2,0) node[above left] {$2e_2$};
+\draw[wine,->,line width=1.2pt] (0,0,1)--(0,0,2) node[above] {$2e_3$};
+\foreach \x in {0,1}\foreach \y in {0,1}\foreach \z in {0,1}{
+ \fill[navy] (\x,\y,\z) circle (1.85pt);}
+\node[below left] at (0,0,0) {$0$};
+\end{scope}
+\draw[navy,line width=1.2pt] (.42,.3)--(1.02,.3);
+\node[anchor=west] at (1.09,.3) {Tree};
+\draw[wine,line width=1.2pt,->] (2.53,.3)--(3.13,.3);
+\node[anchor=west,wine] at (3.2,.3) {Prescribed};
+\node[panel] at (6.5,4.87) {(b)\quad Additive shift at doubling};
+\foreach \x/\v in {8.15/-2,10.2/-1,12.25/0,14.3/1}{
+ \draw[guide] (\x,.86)--(\x,3.98);
+ \node[slate] at (\x,.51) {$\v$};}
+\draw[slate] (8,.86)--(14.65,.86) (12.25,.86)--(12.25,4.02);
+\draw[navy,line width=1.2pt] (7.02,4.2)--(7.6,4.2);
+\node[anchor=west] at (7.7,4.2) {Constrained};
+\draw[wine,line width=1.2pt] (11.06,4.2)--(11.64,4.2);
+\node[anchor=west,wine] at (11.75,4.2) {Wilson matching};
+\foreach \n/\y/\a/\b in {2/3.15/10.663/12.899,3/1.76/8.305/14.138}{
+ \node[anchor=west] at (6.45,\y) {$\mathrm{SU}(\n)$};
+ \draw[navy,line width=1.2pt] (12.25,\y+.13)--(\a,\y+.13);
+ \draw[wine,line width=1.2pt] (12.25,\y-.13)--(\b,\y-.13);
+ \fill[navy] (\a,\y+.13) circle (2.3pt);
+ \fill[wine] (\b,\y-.13) ++(-2pt,-2pt) rectangle ++(4pt,4pt);}
+\input{end}

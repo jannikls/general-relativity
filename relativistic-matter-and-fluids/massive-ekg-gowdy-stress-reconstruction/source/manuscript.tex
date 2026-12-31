@@ -1,0 +1,1342 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Stress histories, Gowdy waves and classical backreaction in four-dimensional massive Einstein-Klein-Gordon spacetimes}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\hyphenation{quo-tient quo-tients}
+\newcommand{\onehalf}{\pdfliteral direct {/Span << /ActualText <FEFF0031002F0032> >> BDC}\tfrac12\pdfliteral direct {EMC}}
+\newcommand{\onequarter}{\pdfliteral direct {/Span << /ActualText <FEFF0031002F0034> >> BDC}\tfrac14\pdfliteral direct {EMC}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scm}{\mathrm{sc}}
+\newcommand{\hs}{h_{\scm}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\gw}{g_{\rm w}}
+\newcommand{\jw}{j_{\rm w}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sn}[1]{\lVert #1\rVert}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\sgnset}[1]{\mathsf{#1}}
+\newcommand{\pa}{\partial}
+\newcommand{\tens}[2]{#1\,10^{#2}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\vct}[1]{\mathbf{#1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\pulses}{Eq.~\eqref{profile}}
+\newcommand{\probe}{x_\star}
+\newcommand{\pulsekey}{On the circle of length $12$, use \pulses\ with $S=c_0=1$, zero displacement and probabilities proportional to successive integers in the order \eqref{signs}.}
+\begin{document}
+\raggedbottom
+\title{Stress histories, Gowdy waves and classical backreaction in four-dimensional massive Einstein--Klein--Gordon spacetimes}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+A set of separated scalar pulses can carry exactly the same initial stress for every choice of relative signs. The subsequent interference presents two questions. How much of the stress record determines the metric? Does evolving the mean source on one geometry preserve the ordering of orbit expansions obtained at zero mass? We work in units $8\pi G=1$ on a marked torus with zero Killing twists. For smooth admissible histories and fixed gravitational Cauchy data, two covariant diagonal stresses determine the geometry. A linear equation recovers the inverse squared coordinate speed even in the presence of both Gowdy polarizations. One then solves a wave map and performs a quadrature. A vacuum family demonstrates why the initial wave data matter. For a finite classical mixture we compare separate Einstein evolutions with a fresh evolution of all fields on a common metric. At positive mass a three-pulse calculation resolves a mean squared orbit expansion below the common value alongside a larger mean Kretschmann scalar. The ordering changes with location and sampling time. The Jensen term remains nonnegative. We give independent refinements without a continuum error enclosure, test a scheduled inverse for known pulse profiles, and prove a nonlinear logarithmic estimate conditional on control of two norms. Fixed-mass late-time separation and uniform finite-order stress closure remain open.
+\end{abstract}
+\maketitle
+
+\section{What can a stress record determine?}\label{intro}
+
+Take a spacelike circle with several smooth, separated pulses of initial scalar velocity. Set the scalar displacement to zero. Changing the sign of a single pulse leaves every entry of the initial stress tensor unchanged. One can also keep the complete gravitational Cauchy data fixed across all branches. After the pulses meet, the signs enter through products of fields and derivatives. Geometry can then record information that was absent from the initial energy density.
+
+We study this experiment in four spacetime dimensions. Throughout, the signature is $(-,+,+,+)$, the cosmological constant is zero and
+\begin{equation}
+ 8\pi G=1,\qquad
+ \psi=\sqrt{\kappa}\,\psi_{\rm physical},
+ \qquad \kappa=8\pi G.
+ \label{units}
+\end{equation}
+The second convention specifies the conversion from a physical field in units with general $\kappa$. It applies to initial velocities too. Equivalently one can keep the physical field and put $\kappa$ in front of its stress tensor. Applying both conversions would change the experiment. The mass parameter $\mu$ in the Klein--Gordon equation is unchanged.
+
+\subsection{Three distinct questions}
+
+The first question concerns a single realized spacetime. A passive observer receives two functions on a marked two-dimensional quotient over a whole time interval. The components are covariant in a specified chart. The observer knows the initial gravitational data but has no access to the scalar signs. Which part of the future geometry is then ambiguous?
+
+The second question concerns evolution. A probability vector specifies the initial signs. One can evolve each sign choice on its own metric and average a scalar observable at the end. One can also evolve all the scalars on a single metric sourced by their weighted stresses. The same initial geometry makes it possible to measure the difference without also varying the initial circumference or the initial extrinsic curvature. The two constructions have different propagation operators at positive mass.
+
+The third question concerns the statistical information given to an observer. Suppose a detector receives only the mean of one angular stress on a line at finitely many times. With known profiles the detector can use a finite dictionary of forward solutions. A rank condition then governs what can be learned about the probabilities. This experiment supplies much less information than a complete stress history. Its answer depends on the dictionary and on the chosen times.
+
+\subsection{Origins of the equations and prescriptions}
+
+The starting point is Katharina Radermacher's coupled areal reduction \cite{rad}, Sec.~1.5, Eqs.~(5)--(13), and her future existence and uniqueness result, Theorem~1.2. Setting both Killing twists to zero gives the equations used here. Her smooth nonnegative potentials include the quadratic potential for one real scalar. The more detailed no-hair analysis for constant potential has different hypotheses. A future existence theorem for an arbitrary vector of fields or a quantitative bound on all higher derivatives does not follow from this citation.
+
+Javier Olmedo \cite{olmedo} treats the inhomogeneous massive scalar on a polarized Gowdy three-torus and explicitly discusses the loss of linearity due to the potential. Coupling to massive matter is therefore established even in a model with fewer gravitational variables. We will separate the direct gravitational source from the indirect response of both wave polarizations.
+
+Yuanzhang Cui \cite{cui}, Sec.~4.2, Eqs.~(4.5)--(4.7), explicitly gives the Bianchi-consistent interpretation of a second moment on one metric as classical multifield evolution. Columns of a factorization propagate together and their stresses add. Cui also distinguishes an average over separately evolved solutions. Appendix~D, Eqs.~(D.1)--(D.3), compares massless tori with equal initial mean stress and different subsequent circumferences. A first-shell field--momentum correlation changes sign. In our experiment the displacement vanishes identically and the complete initial gravitational pair agrees branch by branch. Both evolutions will be calculated for the same distribution of velocities.
+
+Our use of these results is quite specific. Replacing the scalar potential in the lapse equation by a combination of two observed stresses gives a particularly short inverse. The quantitative comparison then tests a sign question for one family of data. We make no priority claim for the reduced equations, the multifield construction or the general phenomenon of backreaction.
+
+\subsection{Related observation and averaging problems}
+
+The wave-map formulation and the distinction between the two polarizations and the Killing twists are familiar from the vacuum problem \cite{ring,review}. Ringstr\"om's construction from asymptotic data for expanding polarized solutions \cite{expand} prescribes information at infinite expansion. Here the wave data are supplied on a finite initial slice. The compact polarized massless scalar reduction of Barbero, G\'omez Vergel and Villase\~nor \cite{barbero} and the surface-symmetric evolution studied by Tegankong \cite{teg} provide related massless settings.
+
+We build on the massless sign experiment in the companion note \emph{What a fixed initial geometry lets us recover} (working manuscript, December 26, 2026). That note uses the same orbit expansion, obtains fixed-event recovery and polynomial moment bounds, and studies a generic late sampling inverse and exponential Jensen separation. The distinction between fixed event count and arbitrary finite joint laws will be important here. We derive the massless controls needed for the comparison below.
+
+A passive record on the entire marked slab is different from the active measurements of Kurylev, Lassas, Oksanen and Uhlmann \cite{klou}. In their problem the observer can introduce sources near a world line. Geometrization conditions such as those of Krongos and Torre \cite{kt} run in the opposite direction, testing a given metric for a matter interpretation. Our input already comes from a solution. We do not characterize all record pairs that could arise.
+
+Several notions of averaging are relevant to the physical interpretation. In Buchert's work on dust and perfect fluids \cite{buchone,buchtwo}, a spatial domain and its volume enter the definition of expansion. Our average runs over realizations at a single labeled orbit. Green and Wald \cite{gwone,gwtwo} study a weak limit under small-scale and energy assumptions, with an example involving polarized vacuum Gowdy spacetimes. Szybka and Wyr\k{e}bowski \cite{szy} exhibit exact waves with a massless scalar admitting a polarized Gowdy interpretation. Lott \cite{lott} considers a future rescaling of torus-symmetric vacuum solutions. We keep the pulse widths fixed and perform neither limiting operation.
+
+The motivation for distinguishing mean stresses from fluctuations also occurs in quantum field theory. Hu and Verdaguer \cite{hv} describe the noise kernel in stochastic gravity. Pinamonti and Siemssen study extended curvature and stress correlations \cite{psone} and cosmological existence with a conformally coupled massive quantum field \cite{pstwo}. All random sources below are finite classical mixtures of minimally coupled fields. They involve no quantum state, renormalization, noise kernel or claim about the accuracy of an Einstein--Langevin equation.
+
+\subsection{Organization and logical scope}
+
+Sections~\ref{geom}--\ref{passive} derive the identities and give the fixed-data inverse, including its failure without the wave data. Sections~\ref{stressstat} and \ref{exper} distinguish statistical recovery from local identities and define the sign experiment. Sections~\ref{waves}--\ref{results} describe the wave test and the two classical evolutions, with the numerical evidence for their comparison. Section~\ref{schedule} treats scheduled observations. Sections~\ref{bound} and \ref{weak} separate nonlinear growth from the weak-amplitude limit. The appendices give details for independent computation. Exact identities, estimates under hypotheses and numerical evidence will be stated separately.
+
+\section{Four-dimensional geometry in areal time}\label{geom}
+
+\subsection{The marked torus}
+
+Let $x\in\RR/L\mathbb Z$ and let $y,z$ have unit periods. Fix the generators of the two translations, the initial origin and orientation of $x$, and the transport of $x$ along slice normals. Write $s=1+t$ for the area of each symmetry orbit. We restrict to an expanding region where the area is a good time coordinate. With $\xi=(y,z)$ our ansatz is
+\begin{align}
+ g&=-N^2\dd t^2+X^2\dd x^2
+       +s\,m_{AB}\dd\xi^A\dd\xi^B,\label{metric}\\
+ m&=\bmat{Z&ZQ\\ ZQ&Z^{-1}+ZQ^2},
+ \qquad Z=e^P. \label{shape}
+\end{align}
+Capital orbit indices in \eqref{metric} are distinct from the scalar function $A=\log X$. All coefficients and fields depend only on $t,x$. The plane sector means $m=I_2$. Taking $Q=0$ alone retains a polarized wave $P$.
+
+The block form fixes the orthogonal planes to the orbits. Both Killing twists vanish. In particular $Q\ne0$ does not introduce a twist constant. Even in the twist-free class we use the displayed global marking, without additional holonomies in the spatial identifications. A solution with nonzero Killing twists lies outside this system.
+
+It is useful to split the scale and the coordinate speed,
+\begin{align}
+ c&=N/X,\qquad \ell=\log c,\label{clog}\\
+ H&=A+\onequarter{}\log s,\qquad h=H+\ell,\\
+ E&=e^{-2H},\qquad F=e^{-2h}.\label{EF}
+\end{align}
+Then $X^{-2}=\sqrt{s}\,E$ and $N^{-2}=\sqrt{s}\,F$. Null curves in the quotient obey $\dot x=\pm c$. The lapse itself is $N$. The distinction matters in interpreting a change in $\ell$, which measures a change in lapse relative to $X$.
+
+The area density of a marked orbit is $s$ since $\det m=1$. Along $n=N^{-1}\pa_t$ its expansion satisfies
+\begin{equation}
+ \Theta=n(\log s)=\frac{1}{sN},\qquad
+ \Theta^2=\frac{F}{s^{3/2}}.\label{theta}
+\end{equation}
+This is the trace of the orbit deformation along $n$. The longitudinal scale would add $A_t/N$ to the expansion of a full spatial volume element. In the comparison below the orbit has the same area in every solution. Its normal derivative can nevertheless depend on the solution. Equal values of $(t,x)$ need not correspond to equal elapsed proper times $\int_0^t N(\tau,x)\dd\tau$.
+
+For translation to Ref.~\cite{rad}, take its time variable to be $s$, set $\theta=x$ up to the period convention, and use
+\begin{equation}
+ \alpha=c^2,\quad \lambda=4h,\quad
+ \phi=\psi,\quad V(\phi)=\onehalf{}\mu^2\phi^2.
+ \label{translation}
+\end{equation}
+Both constants in its Eq.~(5) are zero. The letter $J$ below denotes matter flux. With this dictionary its Eq.~(6) gives $2\ell_t$, Eqs.~(7) and (8) give $4h_t$ and $4h_x$, and Eqs.~(9) and (10) supply the two wave equations. Equation~(11) is dependent and Eqs.~(12) and (13) give equivalent scalar equations. We give the four-dimensional calculation because a single index position or factor of the lapse changes the inverse.
+
+\subsection{Minimal stress and propagation}
+
+For the real field let $u=\psi_t$, $w=\psi_x$ and $M=\mu^2\psi^2$. We use
+\begin{align}
+ T_{ab}&=\psi_a\psi_b
+ -\onehalf{} g_{ab}\big(\psi_d\psi^d+M\big),\label{stress}\\
+ G_{ab}&=T_{ab},\qquad
+ (\Box_g-\mu^2)\psi=0 .
+\end{align}
+In particular the trace-reversed equation is $R_{ab}=\psi_a\psi_b+g_{ab}M/2$. This formulation makes the isotropy of the orbit source transparent. In covariant components one finds
+\begin{align}
+ 2T_{tt}&=u^2+c^2w^2+N^2 M,\label{tt}\\
+ 2c^2 T_{xx}&=u^2+c^2w^2-N^2 M,\label{xx}\\
+ T_{tx}&=uw,\qquad T_{AB}=sWm_{AB},\\
+ 2W&=N^{-2}u^2-X^{-2}w^2-M.\label{press}
+\end{align}
+All quotient--orbit entries vanish. In general $T_{yz}=sWZQ$ can be nonzero even though $T^A{}_B=W\delta^A_B$. Confusing these two forms would put a spurious source in the equation for $Q$.
+
+The determinant gives $\sqrt{-g}=scX^2$. The fluxes in the divergence of the gradient are $-su/c$ and $scw$. Consequently
+\begin{equation}
+ (su/c)_t=(scw)_x-scX^2\mu^2\psi . \label{flux}
+\end{equation}
+In terms of $p=u/c$, the first-order equations read
+\begin{align}
+ \psi_t&=cp,\qquad w_t=(cp)_x,\label{first}\\
+ p_t&=(cw)_x-p/s-c\mu^2 X^2\psi .\label{firstp}
+\end{align}
+They propagate $w=\psi_x$ from compatible data. Alternatively define
+\begin{align}
+ \D&=c\pa_x,\qquad
+ \D^2 f=c^2(f_{xx}+\ell_x f_x),\\
+ \LL f&=f_{tt}+(1/s-\ell_t)f_t-\D^2 f .
+\end{align}
+Multiplication of the wave equation by $-N^2$ gives $\LL\psi+N^2\mu^2\psi=0$. The two forms will supply different numerical implementations. In particular one can evolve the velocity directly while recomputing the spatial derivative.
+
+\subsection{Einstein tensor and orbit equations}
+
+We use the convention
+\begin{align}
+ R^a{}_{bcd}
+ &=\pa_c\Gamma^a_{db}-\pa_d\Gamma^a_{cb}
+ \nonumber\\
+ &\quad+\Gamma^a_{ce}\Gamma^e_{db}
+       -\Gamma^a_{de}\Gamma^e_{cb},\\
+ R_{bd}&=R^a{}_{bad} .
+\end{align}
+For upper $t$ the quotient Christoffel symbols in order $tt,tx,xx$ are
+\begin{equation}
+ (A_t+\ell_t,\ h_x,\ A_t/c^2).
+\end{equation}
+For upper $x$ they are $(c^2 h_x,A_t,A_x)$. Write $D_o=sm$ for the orbit matrix and $\gamma$ for the quotient metric. For a lower-case quotient index $i$ the remaining symbols follow from
+\begin{align}
+ \Gamma^i_{AB}&=-\onehalf{}\gamma^{ij}\pa_j(D_o)_{AB},\\
+ \Gamma^A_{iB}&=\onehalf{}(D_o^{-1}\pa_i D_o)^A{}_B .
+\end{align}
+In the latter expression the area part is proportional to the identity and the shape part has zero trace.
+
+Put $U=(P,Q)$ and use the hyperbolic metric
+\begin{equation}
+ U_i\cdot U_j=P_iP_j+e^{2P}Q_iQ_j .
+\end{equation}
+Indeed, writing $L_i=m^{-1}m_i$ yields $\tr(L_iL_j)=2U_i\cdot U_j$. The quadratic shape terms in the quotient equations are
+\begin{align}
+ \gw&=\onequarter{}(|U_t|^2+c^2|U_x|^2),\\
+ \jw&=\onehalf{} U_t\cdot U_x .
+\end{align}
+Substitution into the Ricci contraction yields, before imposing any matter equation,
+\begin{align}
+ G_{tt}&=H_t/s-\gw,\label{gt}\\
+ c^2G_{xx}&=h_t/s-\gw,\label{gx}\\
+ G_{tx}&=h_x/s-\jw.\label{gm}
+\end{align}
+The shape contribution has the same sign in both diagonal equations. It drops out of their difference.
+
+For the orbit block define
+\begin{align}
+ k&=(4s^2N^2)^{-1},\\
+ r&=N^{-2}(\D^2 h-A_{tt}+\ell_t A_t),\label{rdef}\\
+ E_P&=\LL P-e^{2P}(Q_t^2-c^2Q_x^2),\\
+ E_Q&=\LL Q+2(P_tQ_t-c^2P_xQ_x).
+\end{align}
+The result of the contraction is
+\begin{align}
+ G_{\rm orb}/s&=m\,\mathcal A+
+ \frac{m_P E_P+m_Q E_Q}{2N^2},\label{orb}\\
+ \mathcal A&=r+k+\frac{\ell_t}{2sN^2}
+ -\frac{|U_t|^2-c^2|U_x|^2}{4N^2} .
+\end{align}
+Here the subscripts on $m$ are partial derivatives in target coordinates. Taking the trace after multiplication by $m^{-1}$ gives $\mathcal A=W$. In the three independent entries of a symmetric matrix, the determinant of the columns $m,m_P,m_Q$ has square $4Z^2$. The two remaining equations are therefore
+\begin{equation}
+ E_P=E_Q=0 .\label{wave}
+\end{equation}
+The matter field changes the coefficients of this wave map even in the absence of a direct trace-free forcing term.
+
+\subsection{An evolution and its constraint}
+
+Use three weighted covariant components,
+\begin{equation}
+ b=sT_{tt},\qquad d=sc^2T_{xx},\qquad J=sT_{tx}.
+ \label{sources}
+\end{equation}
+Equations~\eqref{gt}--\eqref{gm} become
+\begin{align}
+ H_t&=b+s\gw,\qquad h_t=d+s\gw,\label{Hh}\\
+ h_x&=J+s\jw,\label{hx}\\
+ \ell_t&=d-b=-sN^2 M .\label{ell}
+\end{align}
+Only $b$ is immediately known from the diagonal record without a metric. The pressure term $d$ contains the very speed we seek to determine.
+
+For completeness let $\calC=h_x-J-s\jw$. Differentiating $h_t$ in space and subtracting the time derivative of the flux yields
+\begin{equation}
+ \calC_t=(d+s\gw)_x-(J+s\jw)_t
+ =\ell_t\calC .\label{resid}
+\end{equation}
+To see the cancellations, first use the scalar equation in $(suw)_t$. The derivative of the potential in $d_x$ cancels its term containing $\psi w$, leaving $-sN^2Mh_x-\ell_t J$. The derivatives of $c$ in the spatial gradient terms cancel in the flux difference. Using target covariant derivatives in the same calculation for $U$ yields $(s\gw)_x-(s\jw)_t=-\ell_t s\jw$. This proves \eqref{resid}. In particular $\calC/c$ is constant in time and the constraint propagates even when the speed becomes small.
+
+For the remaining trace one can substitute
+\begin{align}
+ A_{tt}&=(b+s\gw)_t+1/(4s^2),\\
+ h_{xx}&=(J+s\jw)_x
+\end{align}
+into \eqref{rdef}. Using \eqref{wave}, \eqref{ell}, the scalar equation and \eqref{hx} gives
+\begin{equation}
+ r=W-k+\frac{M}{2}
+     +\frac{|U_t|^2-c^2|U_x|^2}{4N^2} .
+\end{equation}
+This is exactly $\mathcal A=W$. Thus the evolution is consistent with the complete four-dimensional equations when the momentum constraint holds initially. Both the evolution identities and the off-shell contractions are tested by separate symbolic calculations in the accompanying code.
+
+\subsection{Why unit speed can fail}
+
+For $c=1$ throughout the slab, $G_{tt}=G_{xx}$ by \eqref{gt} and \eqref{gx}. The same difference of the two stresses is $X^2\mu^2\psi^2$. Hence $\mu>0$ forces $\psi=0$ everywhere, and differentiation gives zero velocity. Positive weights give the identical conclusion for every field in a finite mixture. Specifying $\psi=0$ just on the initial slice does not avoid this obstruction on any interval of evolution.
+
+In the plane sector $H$ is then constant. With $L_0=\pa_t^2-\pa_x^2$ one may check directly that
+\begin{equation}
+ G_{yy}=sX^{-2}[-L_0 A+1/(4s^2)] .
+\end{equation}
+For varying orbit shape vacuum waves remain possible. The obstruction is specific to insisting simultaneously on an affine area and conformal quotient coordinates. For example, retain the plane shape but use a free area $R$ with quotient $X^2(-\dd t^2+\dd x^2)$. The fiber trace of Ricci for radius $\sqrt R$ is $-\Box_\gamma R/R$. The trace-reversed orbit equation consequently gives
+\begin{equation}
+ L_0 R=X^2 M R .
+\end{equation}
+There is no obstruction to conformal coordinates with this evolving area. The choice made here retains the area clock and lets the speed change.
+
+\section{A passive inverse at fixed gravitational data}\label{passive}
+
+\begin{definition}
+A marked history on $[0,T]\times\Torus$ consists of the covariant functions $T_{tt},T_{xx}$ in the same chart as the initial data. It is admissible if it is realized by a smooth nondegenerate solution of \eqref{metric}--\eqref{shape} and the full Einstein--Klein--Gordon equations with the specified mass, orientation and gravitational data. We require positive $N,X$ and the same periodic marking.
+\end{definition}
+
+The data include the induced metric and extrinsic curvature. For the convention $K_{ij}^{\rm ext}=-(2N)^{-1}\pa_t g_{ij}$ on spatial indices, the orbit trace of $K^{\rm ext}$ is $-1/(sN)$. Thus the initial lapse can be read from the trace in this clock. Equivalently we specify the compatible initial $c$ in fixing the gauge. The trace-free part gives the normal shape velocity, which the lapse converts to coordinate velocity. In particular $H_0,c_0,U_0,U_{t,0}$ are common to candidate reconstructions.
+
+\begin{samepage}
+\raggedright
+\begin{theorem}[Passive Two-Component Quotient-Stress Reconstruction with Fixed Gravitational Data]\label{thmain}
+For fixed gravitational Cauchy data in the marked gauge, a smooth admissible history determines at most one spacetime metric on the slab. This holds for the massive plane sector and for unpolarized Gowdy solutions with zero Killing twists. The plane reconstruction consists of quadratures. The general reconstruction requires in addition a wave map with prescribed coefficients and initial data. Smooth metric invariants are determined at every marked event.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Fix $x$ and define
+\begin{equation}
+ I(t,x)=\int_0^t b(\tau,x)\dd\tau,\qquad
+ Y=c^{-2} .
+\end{equation}
+Although the two shape energies may be unknown, \eqref{Hh} gives
+\begin{equation}
+ Y_t=2bY-2sT_{xx} .\label{Yode}
+\end{equation}
+Multiplication by $e^{-2I}$ yields
+\begin{align}
+ e^{-2I(t,x)}Y(t,x)&=c_0(x)^{-2}
+ \nonumber\\[-2pt]
+ &\quad-2\int_0^t s T_{xx}e^{-2I}\dd\tau .
+ \label{Yquad}
+\end{align}
+Here and below the integrands use $s=1+\tau$ at the same $x$. Admissibility makes the right side positive. There is only one possible positive $c$, so the coefficients of \eqref{wave} are known throughout the slab. This step does not use a division by $\psi$, $M$ or a norm of the scalar gradient.
+
+Take two candidate wave maps and write $V=U^{(1)}-U^{(2)}$ in the coordinates $(P,Q)$. Compactness bounds both images and their first derivatives. Applying the mean value formula to the nonlinear terms gives
+\begin{equation}
+ V_{tt}-c^2 V_{xx}=L_0^{*} V+L_1^{*} V_t+L_2^{*} V_x
+\end{equation}
+with bounded matrix coefficients, including the lower-order terms from $\LL$. Use the ordinary Euclidean norm in these coordinates and set
+\begin{equation}
+ \mathcal E=\onehalf{}\int_{\Torus}
+ (|V|^2+|V_t|^2+c^2|V_x|^2)\dd x .
+\end{equation}
+In its derivative the $V_{xx}$ term cancels the $V_{xt}$ term by periodic integration by parts. The coefficient terms left from the principal part are
+\begin{equation}
+ \int_{\Torus}\big[c c_t |V_x|^2
+   -2c c_x V_t\cdot V_x\big]\dd x .
+\end{equation}
+The positive minimum of $c$ on this particular compact slab bounds these and all lower-order contributions by $C\mathcal E$. Initially $\mathcal E=0$, so Gronwall's inequality gives $V=0$. No uniform-in-time speed bound has been used.
+
+With $U$ known, the last integration is
+\begin{equation}
+ H=H_0+I+\int_0^t s\gw\dd\tau .\label{lastH}
+\end{equation}
+Equations~\eqref{clog}--\eqref{EF} recover $X,N$. In the plane sector the last integral vanishes. All metric derivatives are fixed by the smooth history, hence so are curvature invariants.
+\end{proof}
+
+\subsection{The two plane quadratures}
+
+For constant $H_0=\log S$ and $c_0=1$, the same argument gives the useful triangular form
+\begin{align}
+ H&=\log S+I,\qquad E=S^{-2}e^{-2I},\\
+ F&=S^{-2}-2\int_0^t sT_{xx}E\dd\tau,
+ \qquad c^2=E/F .\label{planequad}
+\end{align}
+Indeed $F=EY$ and $F_t=-2dF$. Spatial derivatives are unnecessary for $\Theta^2$ at a chosen point. The time record at that label suffices. For the unpolarized problem \eqref{Yquad} is still local in $x$, but the wave map transports information between labels.
+
+It is useful to distinguish uniqueness from range and stability. A prescribed pair of smooth functions can make the right side of \eqref{Yquad} vanish. Even a positive answer can violate the other Einstein equations or fail to arise from any real field. The theorem never asserts existence for arbitrary records. It also leaves undetermined the global sign of the field and other matter degeneracies that do not alter the metric.
+
+On a subset with $|I|\le R$ and $\int_0^t s|T_{xx}|\dd\tau\le L_1$, write $\delta$ for a difference of two records with common initial data. Direct subtraction gives
+\begin{align}
+ \sn{\delta E}_\infty
+ &\le 2S^{-2}e^{2R}\sn{\delta I}_\infty,\\
+ |\delta F|&\le 2L_1\sn{\delta E}_\infty
+ \nonumber\\
+ &\quad+2S^{-2}e^{2R}\int_0^t s|\delta T_{xx}|\dd\tau .
+\end{align}
+These estimates apply to plane values. For physical $b\ge0$ one may replace $e^{2R}$ by unity. Passing to $c$ requires a positive lower bound on $F$. Taking derivatives to obtain curvature needs further regularity. Supremum control of raw noisy data does not in general control those derivatives.
+
+\subsection{A vacuum test of necessity}\label{vacuum}
+
+Remove the initial wave velocities from the prescribed data. For $c=S=1$, $\psi=0$ and constant $a\in\RR$ take
+\begin{align}
+ P&=\log\cosh(a\log s),\\
+ Q&=\tanh(a\log s),\qquad H=(a^2/4)\log s .
+ \label{vac}
+\end{align}
+With $\eta=\log s$, the homogeneous wave equations become the geodesic equations $P_{\eta\eta}=e^{2P}Q_\eta^2$ and $Q_{\eta\eta}=-2P_\eta Q_\eta$. The displayed solution has $|U_t|^2=a^2/s^2$ and $\jw=0$, giving \eqref{Hh} and \eqref{hx}. At $s=1$ all intrinsic metrics agree, and all matter histories vanish for every $s$. But $Q_t(0)=a$ and $A_t(0)=(a^2-1)/4$.
+
+One can check the curvature without relying on the coordinate appearance of the off-diagonal entry. The orbit matrix has diagonal entries $\cosh(a\log s)$ and off-diagonal entries $\sinh(a\log s)$. A constant local rotation gives orbit scales $s^{(1+a)/2}$ and $s^{(1-a)/2}$. The longitudinal and time scales both equal $s^{(a^2-1)/4}$. Set $d_1=(a^2-1)/4$ and $d_{2,3}=(1\pm a)/2$. At $s=1$ the directional proper-time expansion rates are $d_i$ and their proper-time derivatives are $-(1+d_1)d_i$. Thus the full contraction is
+\begin{align}
+ \KK\big|_{s=1}
+ &=4\sum_i d_i^2(d_i-1-d_1)^2
+    +4\sum_{i<j}d_i^2d_j^2\nonumber\\
+ &=\onequarter{}(a^2-1)^2(a^2+3) .\label{vack}
+\end{align}
+The cases $a=1$ and $a=0$ give $0$ and $3/4$, respectively. The former contains a locally flat Milne factor. Thus even a curvature invariant is ambiguous when only the initial intrinsic geometry is fixed.
+
+The family \eqref{vac} is locally polarizable. There are also free data for genuinely unpolarized waves. Choose a smooth initial curve $(P(x),Q(x))$ outside any target geodesic, zero wave velocities, constant $h_0$ and vanishing matter. These data satisfy the momentum constraint and determine $H_t$ through \eqref{Hh}. Varying the curve changes free gravitational data invisible in the zero stress record. Neither construction is a counterexample to Theorem~\ref{thmain}.
+
+\section{Curvature, locality and statistical information}\label{stressstat}
+
+\subsection{The plane invariant}
+
+We first give an algebraic curvature formula useful when additional local stress components are available. In the plane orthonormal frame
+\begin{equation}
+ \big(N^{-1}\pa_t,X^{-1}\pa_x,
+       s^{-1/2}\pa_y,s^{-1/2}\pa_z\big)
+\end{equation}
+put $\rho=T_{tt}/N^2$, $p_1=T_{xx}/X^2$ and $j=T_{tx}/(NX)$. In addition to $R_{0101}=r$ and $R_{2323}=k$, the independent entries for $i=2,3$ are
+\begin{align}
+ a=R_{0i0i}&=k+\frac{A_t+\ell_t}{2sN^2},\\
+ b_1=R_{1i1i}&=\frac{A_t}{2sN^2},\\
+ e=R_{0i1i}&=\frac{ch_x}{2sN^2}.
+\end{align}
+Using the field equations once gives
+\begin{align}
+ 2a&=p_1+k,\quad 2b_1=\rho-k,\quad 2e=j,\\
+ r&=W-k+(\rho-p_1)/2.
+\end{align}
+These formulas follow also by inverting the frame contractions $G_{00}=k+2b_1$, $G_{11}=2a-k$, $G_{22}=r+a-b_1$ and $G_{01}=2e$. The Kretschmann scalar $\KK=R_{abcd}R^{abcd}$ is
+\begin{equation}
+ \KK=4(r^2+k^2+2a^2+2b_1^2-j^2).
+ \label{Kplane}
+\end{equation}
+The negative sign is compulsory. Each entry with a single temporal index contributes with Lorentzian sign, and both orders of the two bivectors occur. In particular $\KK$ is a contraction whose value must be checked before using it as a denominator.
+
+For a single massless field $\rho=p_1$ and $\rho^2-j^2=W^2$. Equation~\eqref{Kplane} reduces in this case to
+\begin{equation}
+ 12k^2-8kW+8W^2 .
+\end{equation}
+The simplification is unsafe for a mixture. In a massless orthonormal frame let $v$ and $z$ denote the vectors of temporal and spatial derivatives with probabilities absorbed as square roots. Then
+\begin{equation}
+ \rho^2-j^2-W^2=|v|^2|z|^2-(v\cdot z)^2.
+\end{equation}
+For two independent derivative directions this Gram determinant is strictly positive. Using the single-field identity would erase a contribution precisely on the geometry against which the comparison is made.
+
+For $m\ne I_2$, additional curvature components enter. For example in the orthogonal frame obtained by replacing the last two vectors by $\pa_y,\pa_z-Q\pa_y$, with squared lengths $sZ,s/Z$, one finds
+\begin{equation}
+ R_{01\,23}=-\frac{sZ}{2cX^2}(P_tQ_x-P_xQ_t).
+\end{equation}
+Appendix~\ref{tensorapp} describes the general contraction. We use \eqref{Kplane} only in the plane experiment. Theorem~\ref{thmain} suffices in either case if one differentiates the smooth recovered metric.
+
+\subsection{Local wave identities and first jets}
+
+A useful diagnostic is to ask whether a flat wave equation for a function of $H$ or $h$ has a source local in the stress. With $L_0=\pa_t^2-\pa_x^2$, for any smooth $f$ and any $v$ with $(v_t,v_x)=(a_0,z_0)$,
+\begin{align}
+ L_0 f(v)&=f'(v)(\pa_t a_0-\pa_x z_0)
+ \nonumber\\
+ &\quad + f''(v)(a_0^2-z_0^2) .\label{chain}
+\end{align}
+In the plane use $(b,J-\ell_x)$ for $H$ and $(d,J)$ for $h$. For example,
+\begin{align}
+ \frac{L_0 E}{E}
+ &=4[b^2-(J-\ell_x)^2]\nonumber\\
+ &\quad -2(b_t-J_x+\ell_{xx}),\\
+ \frac{L_0 F}{F}
+ &=4(d^2-J^2)-2(d_t-J_x).
+\end{align}
+In Gowdy add $(s\gw,s\jw)$ to each ordered pair. The flat operator is auxiliary. Its characteristics generally differ from those of the scalar.
+
+There is a concrete obstruction to eliminating all metric information from these expressions. At one chosen $s$ consider homogeneous plane data with
+\begin{equation}
+ u=U_*>0,\qquad \psi=-\frac{U_*}{\mu N},
+ \qquad w=0 .
+\end{equation}
+We can prescribe the positive scales $N,X$ at this event and solve the homogeneous evolution locally. The momentum constraint holds. Only $T_{tt}=U_*^2$ is nonzero. Put $q=3/(4s)+sU_*^2$. Substitution of $u_t=(\ell_t-1/s)u-N^2\mu^2\psi$ and the metric equations gives
+\begin{align}
+ b_t&=-s^2U_*^4-U_*^2/4,\\
+ W_t&=U_*^2(2\mu/N-q/N^2),\\
+ h_{tt}&=sN^2W_t .
+\end{align}
+All spatial derivatives of the components vanish. At the event $(T_{xx})_t=X^2W_t$ and $(T_{yy})_t=(T_{zz})_t=sW_t$.
+
+Choose $N=q/(2\mu)$, so that $W_t=0$. Varying $X$ leaves the full first stress jet unchanged. But $L_0E=E(4s^2U_*^4-2b_t)$ changes. Alternatively, keep $X$ fixed and take
+\begin{equation}
+ N^{-1}=\mu/q\pm d_*,\qquad 0<d_*<\mu/q.
+\end{equation}
+The same nonzero $W_t$ occurs for both choices by symmetry of the quadratic about its maximum. The jets again agree while $L_0h$ changes with $N^2$.
+
+For $L_0H$ itself, consider a spatial relabeling $x=x(\xi)$ with first derivative one and second derivative zero at the event. The transformed logarithm gains $\log x'$, whose second derivative there is $x'''$. This third derivative can vary while all ordinary first derivatives of covariant stress components remain the same. This example tests coordinate dependence. The preceding tests vary metric data. None of them constructs two stress laws on an entire slab at fixed gravitational data. They exclude a universal metric-independent first-jet formula of the indicated form.
+
+\subsection{From paths to laws}
+
+Let the records now be random, supported on smooth admissible histories with the same initial gravitational data. Knowing their joint distributions at \emph{all} finite sets of labels determines the law of the continuous record. Indeed, restrictions to a countable dense set suffice. Cylinder sets give the law there, and the supremum distance of two continuous records is the supremum on the same dense set. The Borel field of the separable continuous path space is therefore generated by the evaluations.
+
+On smooth paths, derivatives on the dense set are measurable limits of difference quotients. The same argument for each derivative and a countable intersection recover the measurable structure of the smooth topology. On each nondegenerate compact slab the quadratures are continuous in sufficiently strong norms. The wave-map step is locally continuous there by the differentiated energy argument of Theorem~\ref{thmain}, allowing the difference of the recovered speeds as a forcing term. Consequently the metric and its curvature laws are pushforwards of the stress law. In particular this argument takes no limit in which a rough path is assigned pointwise curvature.
+
+A single fixed number of event marginals is a different input. A time integral of a nonlinear function of previous integrals can involve evaluations at arbitrarily many labels. A path-law proof does not by itself replace such data with a fixed set of marginal orders. In the other direction, a representation by polynomials of measured components can give estimates even when the complete path law is unavailable.
+
+\subsection{A quantitative plane approximation}
+
+Define stress degree by counting factors of measured covariant components, allowing different labels and repeated labels. Integrals can be obtained as limits of finite sums on compact smooth families. Since $H$ is affine in $T_{tt}$, moments of $H^m$ require at most degree $m$. For $F$, suppose that on the family in question
+\begin{equation}
+ 0\le I\le R,\qquad \int_0^t s|T_{xx}|\dd\tau\le L_1 .
+\end{equation}
+For an integer $d_*\ge1$ replace $e^{-2I}$ in \eqref{planequad} by its Taylor polynomial through degree $d_*-1$ and call the answer $F_{d_*}$. The extra factor $T_{xx}$ makes the total degree at most $d_*$. The integral or Lagrange remainder gives
+\begin{equation}
+ |F_{d_*}-F|\le 2S^{-2}L_1\frac{(2R)^{d_*}}{d_*!} .
+ \label{taylor}
+\end{equation}
+This follows because $e^{-2I}\le1$ throughout the Taylor interval. With $M_F=\max(|F|,|F_{d_*}|)$, the difference of the $m$th powers is bounded by $mM_F^{m-1}$ times \eqref{taylor}. Thus degree $md_*$ suffices for the stated approximation to powers of the squared expansion.
+
+For curvature one may supplement the diagonal records by local $T_{tx}$ and $T_{yy}$. Then $\rho=\sqrt{s}F T_{tt}$, $p_1=\sqrt{s}E T_{xx}$, $W=T_{yy}/s$ and $j^2=sEF T_{tx}^2$. The same substitution in \eqref{Kplane} gives uniform polynomial approximations on bounded plane families. This algebraic use of further local components is distinct from differentiating the two recovered metric functions.
+
+\begin{proposition}[Exact moment criterion]\label{moment}
+On a compact Hausdorff family of admissible records let $V_d$ be the uniform closure of the span of stress monomials of degree at most $d$, including $1$. For a continuous real target $Y_*$, all these moments determine $\EE Y_*$ for every probability law on the family if and only if $Y_*\in V_d$.
+\end{proposition}
+
+\begin{proof}
+Uniform approximation implies determination. If $Y_*\notin V_d$, Hahn--Banach gives a bounded functional vanishing on $V_d$ and nonzero on $Y_*$. By the Riesz representation theorem it is a finite signed measure. Its positive and negative parts have equal and strictly positive mass because the constant function belongs to $V_d$. Dividing them by that mass gives two probability measures agreeing on the stated moments but differing on $Y_*$.
+\end{proof}
+
+On a finite dictionary, collapse identical records and let $r$ be the number remaining. Choose an evaluation distinguishing each pair. A linear combination of this finite list separates all records unless its coefficient vector lies on one of finitely many proper hyperplanes. Lagrange interpolation in the separating scalar represents any target on the records by a polynomial of degree at most $r-1$. For $n$ prescribed disjoint velocity pulses modulo global reversal, the bound is $2^{n-1}-1$. A full affine rank test can reduce this degree to one for the entire law.
+
+The growth of this interpolation bound with the dictionary size is an upper bound only. Similarly the infinite Taylor series on unrestricted inputs does not imply a lower bound on the solution set. The massless companion note's orders $m+1$ for $\Theta^{2m}$ and $2m+1$ for $\KK^m$, and its recovery at the same event count, have no general massive extension from these arguments. General finite-order closure for arbitrary smooth massive sign data at fixed geometry remains open.
+
+\section{The initial experiment}\label{exper}
+
+\subsection{Identical geometry for many fields}
+
+Start with $A=\log S$, $c=1$ and
+\begin{equation}
+ \psi=0,\qquad w=0,\qquad u=p=v(x).
+ \label{initial}
+\end{equation}
+Initially $J=M=0$. Take the same shape and shape velocity on each branch, with $\jw(0)=0$ to satisfy the momentum constraint for constant $h_0$. The initial constraint gives
+\begin{equation}
+ \ell_t=0,\qquad A_t=v^2/2+\gw-1/4 .
+\end{equation}
+The orbit derivative is $m+s m_t$. Thus equality of $v^2$ and the fixed wave data imply equality of the entire extrinsic curvature. This is stronger than equality of the mean density, and fixes the gravitational part of the comparison independently of the weights.
+
+The sign construction provides this equality pointwise. Each pulse is smooth, positive on an open interval and flat at its ends. There are gaps between supports. At each point at most one summand in the signed velocity is nonzero. Squaring removes its sign, while the initial angular stresses depend only on this square. Reversing all signs is an exact symmetry of the subsequent Einstein evolution. We quotient only by that symmetry in constructing the dictionaries.
+
+\subsection{Profiles, probabilities and probe}
+
+Set $L=12$ and $S=1$. For $n=2$ or $3$ label the pulses by $i=0,\ldots,n-1$. Let $\delta_{12}(x)$ be the representative of $x$ modulo $12$ in $[-6,6)$. Define
+\begin{align}
+ z_i&=\frac{\delta_{12}(x-12i/n)}{5.4/n},\\
+ \beta(z)&=
+ \begin{cases}
+  \exp[-2.8z^2/(1-z^2)],& |z|<1,\\
+  0,&|z|\ge1,
+ \end{cases}\nonumber\\
+ v_\sigma(x)&=\sum_{i=0}^{n-1}
+ \sigma_i(0.53-0.063i)\,\beta(z_i).
+ \label{profile}
+\end{align}
+The discontinuity in the distance convention is outside each support. Widths here are half-widths. In particular the three-pulse centers are $0,4,8$ and the support radius is $1.8$. Use the following ordered lists and probabilities,
+\begin{equation}
+\begin{array}{@{}c@{\;}c@{\;}c@{}}
+ n&\text{sign order}&\text{weights}\\
+ 2&({+}{+},{+}{-})&(1,2)/3\\
+ 3&({+}{+}{+},{+}{+}{-},{+}{-}{+},{+}{-}{-})&(1,2,3,4)/10 .
+\end{array}\label{signs}
+\end{equation}
+Denote the corresponding probabilities by $\pi_a$ in order starting at $a=1$. The files index the same branches starting at zero. The primary probe is
+\begin{equation}
+ \probe=1.5,\qquad (t,s)=(96,97).
+ \label{primary}
+\end{equation}
+A time given for this probe always denotes the coordinate $t$ with area $s=1+t$. The other samples spaced by $12$ are separated by a massless travel period. Because $c$ evolves with positive potential, this spacing is a sampling convention without a distinguished massive phase.
+
+Unit mass and the massless control use the normalized velocities in \eqref{units}. Unless the wave data are explicitly specified, the comparisons use the plane sector. The unpolarized test compares two individual sign choices with no averaging. It isolates the wave response from questions about averaging on a geometry.
+
+\section{Matter and both Gowdy polarizations}\label{waves}
+
+\subsection{The indirect coupling}
+
+At $\mu=0$ and $c_0=1$, \eqref{ell} forces $c=1$. The fixed initial wave data then determine the same wave map on every branch. The wave flux identity in \eqref{resid} reduces to $(s\gw)_x=(s\jw)_t$. With $\jw(0)=0$, put
+\begin{equation}
+ H_{\rm w}=\int_0^t s\gw\dd\tau .
+\end{equation}
+Its spatial derivative is $s\jw$, so subtracting $H_{\rm w}$ from $H$ gives precisely the two plane constraints for the same scalar field. The angular component must be corrected for both the shape and the scale. In fact $e^{2H_{\rm w}-P}T_{yy}$ is the plane angular stress. The squared expansion acquires a deterministic multiplicative factor $e^{-2H_{\rm w}}$.
+
+At $\mu>0$ the potential changes $\ell_t$. In turn $\ell_t$ enters the damping of $P,Q$, and $c$ sets their characteristic speeds. The shape energy in $H_t$ changes $N$ and therefore the effective scalar mass in $\LL\psi$. This is a two-way coupling. It persists despite the isotropic endomorphism $T^A{}_B$.
+
+There is a simple local illustration that allows nonzero scalar displacement. On a homogeneous initial slice of constant lapse exchange $(\psi,u)=(0,v)$ for $(v/(\mu N),0)$. Both have the same $b$ and zero flux. The shape data, spatial metric and extrinsic curvature can be kept fixed. But $\ell_t$ changes by $-sv^2$, changing $Q_{tt}$ by $-sv^2Q_t$ when $Q_t\ne0$. This test concerns initial acceleration. It leaves open whether the separated, zero-displacement sign choices can produce a visible wave difference.
+
+\subsection{A sign test with nongeodesic shape}
+
+Use \pulses\ for $n=3$ with signs $+++$ and $+-+$, and prescribe
+\begin{align}
+ P_0&=0.22\cos(\pi x/6),\\
+ Q_0&=0.15\sin(\pi x/6),\qquad U_{t,0}=0 .
+ \label{waveinit}
+\end{align}
+The initial image is a regular simple closed curve in the target plane. A complete hyperbolic geodesic is an embedded line, so no single geodesic contains this curve. A constant change of polarization axes cannot reduce it to one polarized field. Zero wave velocities ensure compatibility with the initially constant $h$.
+
+We solve the equations to $t=8$ on $384$ equidistant points with periodic Fourier derivatives. In the forward solve use $256$ classical fourth-order Runge--Kutta steps per unit time. Write $\delta$ for the first sign choice minus the second. At the final slice the maximum of $|\delta P|,|\delta Q|$ over all nodes is $0.00501323$ for $\mu=1$, while $\max|\delta\ell|=0.128116$. The latter is the logarithmic lapse-to-scale gap. Both gaps vanish exactly in the massless computation, in agreement with the analytic decoupling. Figure~\ref{figwave} shows the spatial structure.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/waves.pdf}
+\caption{\label{figwave}Differences at $t=8$ ($s=9$) on the marked circle. For the three pulses of \pulses\ the $+-+$ solution is subtracted from $+++$, with the same data \eqref{waveinit}. Left, the two shape coordinates at unit mass. Right, the change in $\ell=\log(N/X)$ and its massless control. These are individual solutions with no statistical weighting.}
+\end{figure*}
+
+\subsection{Reconstruction from stored diagonal stresses}
+
+At every forward time node save only the two arrays $T_{tt},T_{xx}$ for the inverse. Start again from the fixed wave data, $H=0$ and $Y=1$. Integrate \eqref{Yode}, \eqref{wave} and \eqref{lastH} in differential form. At each stage compute $c=Y^{-1/2}$ and $\ell_t=-Y_t/(2Y)$. The half-step times of both inverse meshes coincide with forward sample times. The inverse never consults the forward scalar, pressure in an orthonormal frame, or the forward wave variables.
+
+\begin{table}[b]
+\caption{\label{waverr}Final maximum errors for the massive sign test at $t=8$. The wave column includes both positions and both velocities. The rate is inverse steps per unit time. Entries are in units of $10^{-11}$.}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Signs&Rate&Wave&$H$&$\ell$\\
+\midrule
+$+++$&64&63.36&3.606&2.690\\
+$+++$&128&4.036&0.846&0.279\\
+$+-+$&64&129.84&4.376&3.037\\
+$+-+$&128&7.482&1.050&0.294\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $128$ inverse steps per unit time the maximum wave error is below $7.5\times10^{-11}$ and both metric logarithms are recovered within $1.1\times10^{-11}$ (Table~\ref{waverr}). The forward momentum residual is below $6\times10^{-10}$ across the four runs. These are same-grid consistency tests with different time steps. They would detect an erroneous pressure factor or missing shape energy, but they share the spatial discretization. The proof of uniqueness is the energy argument above.
+
+\section{Two classical evolutions}\label{compare}
+
+\subsection{The connection in the conservation law}
+
+Following the common-metric interpretation of Cui \cite{cui}, Sec.~4.2, let the fields on the shared spacetime be $\chi_a$. Reserve $\psi_a$ for solutions evolved separately. With the same initial conditions in each corresponding pair, the two systems are
+\begin{align}
+ G[g_a]&=T[\psi_a,g_a],\nonumber\\
+ (\Box_{g_a}-\mu^2)\psi_a&=0 ,\label{individual}\\
+ G[g_{\scm}]&=\sum_a\pi_a T[\chi_a,g_{\scm}],\nonumber\\
+ (\Box_{g_{\scm}}-\mu^2)\chi_a&=0 .\label{common}
+\end{align}
+The subscript $\scm$ denotes the common source geometry, with no quantum interpretation. The weights are positive constants summing to one. Absorbing $\sqrt{\pi_a}$ into $\chi_a$ gives an ordinary classical vector Klein--Gordon system. If centering is desired, split each atom into equal masses on the sign vector and its global negative. This leaves every stress and every geometry unchanged.
+
+There is an exact conservation check. Expand the derivative of \eqref{stress} before using the field equation. The mixed Hessian terms cancel since covariant derivatives commute on a scalar at second order. For any one metric,
+\begin{equation}
+ \nabla^\alpha T_{\alpha\nu}[\chi,g]
+  =[(\Box_g-\mu^2)\chi]\pa_\nu\chi .
+ \label{bianchi}
+\end{equation}
+Apply this formula to all $\chi_a$ using the \emph{same} connection. Linearity and the common field equations give zero divergence for the source of \eqref{common}. The Bianchi identity is respected locally, including the pressure terms. The $\ell_t$ factor in \eqref{resid} now reads
+\begin{equation}
+ -sN^2\mu^2\sum_a\pi_a\chi_a^2 .
+\end{equation}
+Each separately evolved stress is conserved with respect to its own metric. Applying a different covariant derivative to its coordinate components introduces connection differences. Inserting such an average into \eqref{common} would in general violate the reasoning behind \eqref{bianchi}. In the computation the common fields are advanced afresh from their initial data.
+
+In the plane comparison we use weighted scalar products for the common evolution, for example $|u|^2=\sum_a\pi_a(\pa_t\chi_a)^2$. Unweighted single-component products apply in a separate run. The same equations \eqref{Hh}--\eqref{ell} then represent either evolution. In particular \eqref{Kplane} takes the combined source on the shared metric before forming its squares. On the separate side the invariant is formed on each solution before taking the expectation.
+
+\subsection{An exact test of the ordering}
+
+At one marked event define
+\begin{align}
+ B_\mu&=\frac{\sum_a\pi_a\Theta_a^2}{\Theta_{\scm}^2}
+       =\frac{\sum_a\pi_a F_a}{F_{\scm}},\label{Bdef}\\
+ \calR_\mu&=\frac{\sum_a\pi_a\KK_a}{\KK_{\scm}}
+       \qquad(\KK_{\scm}\ne0) .\label{Rdef}
+\end{align}
+The first observable averages a squared expansion. Squaring an already averaged expansion would define a different observable. Both factors $s^{-3/2}$ cancel by the area prescription. In particular the relevant logarithm is $h$, which contains the speed.
+
+Set $\bar h=\sum_a\pi_a h_a$ and write
+\begin{align}
+ \Delta&=\bar h-\hs,\\
+ \JJ&=\log\sum_a\pi_a e^{-2(h_a-\bar h)}.
+\end{align}
+Extracting the exponential of the mean gives
+\begin{equation}
+ \log B_\mu=\JJ-2\Delta .\label{budget}
+\end{equation}
+Convexity of the exponential gives $\JJ\ge0$, with equality exactly when all positive-weight $h_a$ agree. Jensen's inequality holds throughout the experiment. A ratio below unity requires $2\Delta>\JJ$. Only the difference between the two prescriptions can supply this offset.
+
+The time derivative also has a useful exact form. Since $F_t=-2dF$ in the plane,
+\begin{equation}
+ \pa_t\log B_\mu
+  =2\left(d_{\scm}
+ -\frac{\sum_a\pi_a F_a d_a}{\sum_a\pi_a F_a}\right).
+ \label{Bdot}
+\end{equation}
+The pressure on the right is reweighted by the evolving geometry. Even equal initial stresses give no immediate sign for a subsequent pressure difference.
+
+At zero mass the speed is unity, the scalar propagator is independent of $H$, and $\chi_a=\psi_a$. The common equation for $h_t$ then averages the separate ones exactly. With identical initial data $\hs=\bar h$, so $B_0\ge1$. With fixed massless Gowdy wave data the same deterministic wave contribution cancels. At positive mass neither the propagator nor the shape response is generally common to the individual solutions. The difference $\Delta$ has no sign imposed by convexity.
+
+\subsection{How curvature can behave differently}
+
+The distinction is visible already in the structure of the observables. Equation~\eqref{Bdef} depends on integrated pressure through $h$. The algebraic expression for $\KK$ additionally samples the local pressure anisotropy, energy density and flux. A small change in $h$ at a chosen area need not bound a relative change of these quadratic combinations, especially if the common contraction is small. One must display the denominator and inspect the weighted branches.
+
+Nor does a ratio greater than unity by itself indicate an increase of curvature in time. Both its numerator and denominator may have fallen since an earlier event. The question concerns the difference between two prescriptions at the same event, with a second comparison of masses available only after specifying which observable and which prescription are held fixed.
+
+\section{Controlled finite-time comparison}\label{results}
+
+\subsection{An event with opposite expansion orderings}
+
+For clarity, specialize \pulses\ to the primary case. On the length-$12$ circle take zero displacement, $c_0=S=1$, and the three velocities supported within $1.8$ of $0,4,8$. The signed amplitudes multiply $\exp[-2.8z^2/(1-z^2)]$ inside $|z|<1$, with $z$ equal to signed distance divided by $1.8$. Their unsigned coefficients are $0.53,0.467,0.404$. In the order $+++,++-,+-+,+--$ use weights $(1,2,3,4)/10$. At $(t,x)=(96,1.5)$, $s=97$, the Fourier computations give
+\begin{align}
+ B_1&\simeq 0.9877520287<1,\nonumber\\
+ B_0&\simeq 1.52705759>1,\label{headline}\\
+ \calR_1&\simeq 3.39658981 .\nonumber
+\end{align}
+These are reproducible finite-time numerical results. The digits identify runs and resolve comparisons between discretizations. No rigorous enclosure of the continuum error is available. The massless value uses $384$ points and $128$ steps per unit time. The unit-mass values use $768$ points and $256$ steps per unit time.
+
+At this same massive event the separate and common squared expansions, respectively, are
+\begin{align}
+ \EE\Theta^2&\simeq 2.8109989855\times10^{-4},\\
+ \Theta_{\scm}^2&\simeq 2.8458549350\times10^{-4}.
+\end{align}
+The independently recorded logarithms give
+\begin{align}
+ \JJ&\simeq0.0036824090,\nonumber\\
+ \Delta&\simeq0.0080030024,\nonumber\\
+ \JJ-2\Delta&\simeq-0.012323596 .
+ \label{budgetnum}
+\end{align}
+Thus the nonlinear metric and lapse feedback outweighs the strictly positive Jensen contribution. There is no reversal of Jensen's inequality. Across the final slice the largest difference between corresponding separate and common fields is about $0.04582$ and the minimum speed over the geometries is $0.24177$. The difference in the two scalar solutions is dynamically resolved.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/samples.pdf}
+\caption{\label{figtime}Unit mass at $x=1.5$ and the indicated $t$, with $s=1+t$. \pulsekey\ Left, deviations from unity for $n=3$ (diamonds, weights $(1,2,3,4)/10$) and $n=2$ (squares, weights $(1,2)/3$). Right, the two terms subtracted in \eqref{budget} for $n=3$. The points are samples at interval $12$. Joining segments guide the eye and do not locate the continuum crossings.}
+\end{figure*}
+
+\subsection{The branch carrying the curvature mean}
+
+The corresponding curvature values are
+\begin{align}
+ \EE\KK&\simeq 1.2082115392\times10^{-6},\\
+ \KK_{\scm}&\simeq 3.5571311435\times10^{-7}.
+\end{align}
+Table~\ref{branch} gives the numerator before and after weighting. The $+-+$ realization contributes approximately $1.12743\times10^{-6}$, about $93.3\%$ of the numerator. The three other contractions are all smaller than the common value. A minority of the probability therefore determines the direction of the curvature comparison. Deleting the dominant branch from both prescriptions would also require re-solving the common geometry. Renormalizing just the displayed numerator would not perform that experiment.
+
+\begin{table}[tbp]
+\caption{\label{branch}Curvature at $(96,1.5)$, $s=97$, for the three pulses of \pulses\ at $\mu=1$, $S=c_0=1$. Both numerical columns use units of $10^{-7}$. The common line is a separate evolution with all four weights.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Branch&$\pi_a$&$\KK_a$&$\pi_a\KK_a$\\
+\midrule
+$+++$&0.1&0.912630&0.091263\\
+$++-$&0.2&0.838927&0.167785\\
+$+-+$&0.3&37.580963&11.274289\\
+$+--$&0.4&1.371946&0.548778\\
+\midrule
+Mean&&&12.082115\\
+Common&&3.557131&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Changing samples, labels and profiles}
+
+Table~\ref{timelines} makes the controls part of the comparison. The two massive expansion columns show opposite orderings at the same time for different pulse counts. In the three-pulse case the marked expansion is above the common value at $t=24$ and below it at $t=96$. In the two-pulse family it is below at $60$ and above at $96$. Figure~\ref{figtime} shows that the offset $2\Delta$ itself changes sign, while the Jensen term remains nonnegative.
+
+\begin{table*}[t]
+\caption{\label{timelines}Values at $x=1.5$, area $s=1+t$. \pulsekey\ The three-pulse signs carry $(1,2,3,4)/10$ and the two-pulse signs $(1,2)/3$. Both columns headed $B_0$ are massless. Curvature columns compare $\EE\KK$ and $\KK_{\scm}$ at unit mass. The massive Fourier grids are $768$ points at $256$ and $128$ steps per unit time for three and two pulses, respectively. Both massless controls use $384$ points at $128$ steps per unit time.}
+\centering
+\begin{tabular*}{.96\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Three pulses}&\multicolumn{3}{c}{Two pulses}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$t$&$B_0$&$B_1$&$\calR_1$&$B_0$&$B_1$&$\calR_1$\\
+\midrule
+12&1.002383&1.000850&1.01744&1.008141&1.002096&1.03564\\
+24&1.013727&1.003208&0.85969&1.045104&0.998158&1.14302\\
+36&1.037557&0.997321&1.27437&1.119060&0.999963&0.97701\\
+48&1.077715&0.999837&1.32154&1.237955&0.993170&2.11432\\
+60&1.139150&0.997404&0.47954&1.411847&0.989380&0.49326\\
+72&1.228359&0.998153&1.08986&1.653766&0.997111&0.95136\\
+84&1.353899&0.998472&1.60829&1.980611&0.989971&0.83271\\
+96&1.527058&0.987752&3.39659&2.414236&1.003528&0.65435\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+There is also no universal curvature surge. At $t=60$ the three-pulse numerator is smaller than the common curvature, as is the two-pulse numerator at the final probe. Moreover the primary final mean is smaller in absolute units than the three-pulse mean at $t=12$. Growth relative to the common solution need not mean growth relative to a previous slice, much less relative to a different mass.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figures/locations.pdf}
+\caption{\label{figspace}Location dependence at $t=96$, $s=97$, with $\mu=1$, $n=3$ and weights $(1,2,3,4)/10$. \pulsekey\ Dotted rules mark $x=1.5$. Left, the zero line denotes equal squared expansions. Right, the line at unity denotes equal curvatures. Both panels use the same $768$ labels with periodic closure.}
+\end{figure*}
+
+On the full $t=96$ slice, $s=97$, use the unit-mass three-pulse profile \eqref{profile} with weights $(1,2,3,4)/10$ in \eqref{signs}. Varying $x$ over the $768$ equally spaced labels gives
+\begin{align}
+ 0.98000&\ \text{to}\ 1.00393 &&\text{for }B_1,\nonumber\\
+ 0.64428&\ \text{to}\ 3.62802 &&\text{for }\calR_1.
+\end{align}
+About $82.3\%$ of nodes have $B_1<1$. The ratio of coordinate integrals of the mean and common curvatures is $2.05052$. These checks of label sensitivity (Fig.~\ref{figspace}) use uniform coordinate weights. They define neither a proper volume average nor a new observational measure on solutions. Even on this single slice the signs relative to unity depend on the label.
+
+\subsection{Two discretizations of the same experiment}
+
+The first solver evolves $(\psi,p,w,H,\ell)$ in double precision using \eqref{first} and \eqref{firstp}. It differentiates the two fluxes with the centered sixteenth-order periodic stencil
+\begin{align}
+ D_x f_i&=\frac{1}{\Delta x}
+ \sum_{j=1}^8 a_j(f_{i+j}-f_{i-j}),\\
+ a_j&=\frac{(-1)^{j+1}}{j}
+       \frac{\binom{16}{8-j}}{\binom{16}{8}} .
+\end{align}
+The time method uses the twelve stages of the eighth-order DOP853 update at fixed steps. Thus the label DOP853 does not imply use of an adaptive error controller for the PDE. Base steps satisfy $\Delta t=\Delta x$ on the recorded intervals. Fourier differentiation of the stored fields supplies independent momentum and gradient checks.
+
+The second solver evolves $(\psi,u,h,\ell)$ and differentiates by real Fourier collocation, setting the first-derivative Nyquist multiplier to zero. At each stage the computation is
+\begin{align}
+ q&=c\pa_x\psi,\qquad \psi_t=u,\nonumber\\
+ \ell_t&=-sN^2\mu^2|\psi|^2,\nonumber\\
+ h_t&=\onehalf{}\big[s(|u|^2+|q|^2)+\ell_t\big],\\
+ u_t&=c\pa_x q+(\ell_t-1/s)u-N^2\mu^2\psi .
+ \nonumber
+\end{align}
+Here the norm is taken over only the fields belonging to that metric. The three-pulse state has eight fields and five metrics. Classical fourth-order Runge--Kutta (RK4) advances them together. There is no independently evolved $w$, filtering, dealiasing or projection of the constraint. In particular the second derivative is obtained by successive differentiation with the intermediate multiplication by $c$.
+
+\begin{table*}[t]
+\caption{\label{refine}Refinement at $(t,x)=(96,1.5)$, $s=97$, for unit mass and $n=3$ with weights $(1,2,3,4)/10$. \pulsekey\ The last two columns evaluate \eqref{Rdef} from the matter and metric contractions. Steps are per unit time. The last row has no independent time-difference contraction.}
+\centering
+\begin{tabular*}{.98\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Points & Steps & $B_1$ & $\calR_1$ (source) & $\calR_1$ (metric)\\
+\midrule
+Fourier RK4&384&64&0.9877520212&3.39662933&3.39660320\\
+Fourier RK4&384&128&0.9877520281&3.39659120&3.39664677\\
+Fourier RK4&768&128&0.9877520281&3.39659196&3.39659175\\
+Fourier RK4&768&256&0.9877520287&3.39658981&3.39659250\\
+Stencil DOP853&1152&96&0.9877520287&3.39658967&\textemdash\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{refine} separates spatial and temporal refinement at the primary probe. The expansion ordering is much less sensitive to resolution than the curvature. In particular the last two source estimates of curvature from different methods should not be quoted as identical. They agree on the physical comparison by a wide margin even though the last displayed digits vary.
+
+\subsection{Independent geometric diagnostics}
+
+Every complete Fourier step through $t=96$ contributes to the momentum test at every node. The remaining geometric diagnostics use seven saved frames centered at each integer time from $1$ to $96$, with three further steps beyond the final event for the last stencil. Symmetric sixth-order differences supply first and second time derivatives. We evaluate the raw expressions for $r,a,b_1,e$ before substituting any source equation. This yields a second contraction from the metric alone. Comparing $h_t$ with the right side used to advance it at a single stage would have supplied no such check.
+
+\begin{table}[tbp]
+\caption{\label{resids}Absolute maxima on the three-pulse unit-mass Fourier run at $768$ points and $256$ steps per unit time. The first line samples every full step. Other lines use integer times and all grid points. Values are rounded upward.}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Residual&Separate&Common\\
+\midrule
+$h_x-J$&$5.14\,10^{-12}$&$4.50\,10^{-12}$\\
+$G_{\hat0\hat0}-\rho$&$8.34\,10^{-12}$&$7.92\,10^{-12}$\\
+$G_{\hat1\hat1}-p_1$&$8.01\,10^{-12}$&$7.59\,10^{-12}$\\
+$G_{\hat2\hat2}-W$&$1.41\,10^{-9}$&$8.06\,10^{-10}$\\
+KG acceleration&$7.80\,10^{-10}$&$7.80\,10^{-10}$\\
+$\KK_{\rm geom}-\KK$&$2.59\,10^{-10}$&$2.57\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{resids} reports absolute residuals. The $5.14\times10^{-12}$ momentum bound is the upward-rounded maximum of the reference Fourier run. In a separate floating-point environment the same calculation gave $5.19\times10^{-12}$ to three significant figures, with the same displayed primary source ratios in \eqref{headline}. The finite-difference run has its own residuals (Appendix~\ref{controls}). None of the maxima bounds a continuum norm between nodes.
+
+The geometric test initially failed its chosen tolerance. At $(96,1.5)$ for the three pulses of \pulses\ with probabilities $(1,2,3,4)/10$, an initial absolute tolerance of $5\times10^{-5}$ on the difference of the two curvature ratios was missed by about $5.6\times10^{-6}$ on the $384$-point, $128$-step massive run. For the massless control at the same event a ratio near $84$ produced an absolute discrepancy about $0.00083$. The diagnostic was subsequently scaled by $\max(1,|\calR_\mu|)$, with coefficients $2\times10^{-4}$ at $384$ points and $2\times10^{-5}$ at $768$. These were adjustments after observing the discrepancies.
+
+The actual differences in Table~\ref{refine} convey more information than passing the adjusted check. Both finer massive runs meet the original absolute target. Twice differentiating numerical data can amplify small errors. The resulting differences need not decrease monotonically as the time step shrinks. The largest absolute difference of the contractions at the final probe on the reference fine grid is $6.88\times10^{-13}$ rounded upward. Division by a small common curvature can still affect several digits of the relative diagnostic. We regard the opposite orderings as controlled numerical evidence against a universal rule, without claiming a computer-assisted continuum existence or sign proof.
+
+\section{Scheduled inversion of a classical mixture}\label{schedule}
+
+\subsection{The distinction between two means}
+
+Suppose the profiles, their order, the mass and the initial geometry are known. At a fixed $x$ let $Y_{ia}$ denote $T_{yy}$ at time $t_i$ on \emph{separate} solution $a$. The measured mean is $\bar Y_i=\sum_a\pi_a Y_{ia}$. Each template can be computed without knowing the weights. This gives linear dependence on the unknown probabilities despite the nonlinear evolution producing the templates.
+
+An angular stress on the common metric would generally depend on the weights through the solution of \eqref{common}. Treating that source as $\bar Y$ would amount to using the wrong observation equation. Similarly, a test of the passive inverse in Theorem~\ref{thmain} would require a realized history, while here only a mean of one component at specified times is given.
+
+\begin{proposition}[Identifiability for a fixed schedule]
+For $m$ known templates form the contrast matrix
+\begin{equation}
+ D_{ia}=Y_{ia}-Y_{im},\qquad 1\le a<m .
+ \label{contrast}
+\end{equation}
+All probability vectors are uniquely identifiable from the mean readings if and only if $D$ has column rank $m-1$.
+\end{proposition}
+
+\begin{proof}
+Eliminating the last probability gives
+\begin{equation}
+ Dq=\bar Y-Y_{:m},\quad
+ q=(\pi_1,\ldots,\pi_{m-1})^T .
+\end{equation}
+Full rank determines $q$, then $\pi_m=1-\vct 1^Tq$. If $Dv=0$ for nonzero $v$, append the coordinate $-\vct1^Tv$. Adding or subtracting a sufficiently small multiple of the extended vector to the uniform probability vector gives distinct interior points of the simplex with identical measurements.
+\end{proof}
+
+At least $m-1$ scalar readings are needed for this uniform claim. Boundary points of the simplex can have special properties even if rank fails. For two branches a single nonzero contrast suffices. For four branches an invertible square system with three readings leaves no residual degrees of freedom in the fit. Predicting unused times is therefore a substantially different test.
+
+\subsection{The measured contrasts and a prediction test}
+
+At $\probe=1.5$ use the three unit-mass pulses specified in \eqref{profile} and \eqref{signs}. Take $t_i=72,84,96$, with $s_i=1+t_i$. The reference templates come from $1152$ nodes with the finite-difference solver. To the displayed precision the contrast matrix is
+{\small
+\begin{equation}
+\setlength{\arraycolsep}{3pt}
+ D\simeq10^{-3}
+ \bmat{
+ -8.19489&-10.84004&-3.45806\\
+ -9.33518&38.10100&14.87564\\
+ -25.19004&-3.02298&57.27350
+ } .\label{matrix}
+\end{equation}}
+The subtracted column in these same units has entries $5.77478,-5.58623,12.06391$. For weights $(1,2,3,4)/10$ the observed means in units of $10^{-3}$ are $1.74986,5.56314,26.12236$. The calculations use unrounded templates.
+
+The singular values of $D$ are approximately $0.06556592$, $0.03868672$ and $0.00922579$. The largest divided by the smallest gives a spectral condition number of $7.10681$. In spectral norm the medium and fine stencil matrices differ by $2.20\times10^{-8}$. The discrepancy between the fine Fourier and stencil contrasts is \mbox{$1.88\times10^{-9}$}. Both changes are small compared with the least singular value. A perturbation below that singular value would preserve rank by the singular value inequality. The measured differences are diagnostics and do not enclose the error of either matrix relative to the continuum.
+
+For a prediction test take the three synthetic means from the finite-difference templates but construct both the fitting matrix and the subtracted last column from the independent Fourier solution. Solving once gives
+\begin{equation}
+ \widehat\pi\simeq
+ \bmat{0.100000033\\0.200000001\\0.300000017\\0.399999949}.
+\end{equation}
+Use these probabilities unchanged with the Fourier templates at five earlier times. Table~\ref{held} reports the differences, including their signs. All observations used in the fit come later than the five withheld times.
+
+The maximum withheld discrepancy is below $4.14\times10^{-9}$. Reversing the probabilities to $(4,3,2,1)/10$ gives a maximum weight error below $2.47\times10^{-8}$ and a withheld discrepancy below $2.21\times10^{-9}$. The comparison of two Fourier resolutions also gives full rank. For the two-pulse family at the same probe the absolute contrast at $t=96$ is $0.01924019$. Using a medium stencil dictionary to invert fine stencil means gives maximum probability errors below $3.40\times10^{-6}$ and $2.55\times10^{-7}$ for two and three pulses, respectively.
+
+\begin{table}[tbp]
+\caption{\label{held}Withheld means of $T_{yy}$ at $x=1.5$, $s=1+t$, $\mu=1$, for the three pulses of \pulses\ with probabilities $(1,2,3,4)/10$. The target uses the stencil templates. The last column gives the Fourier prediction minus the target before rounding.}
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$&$10^3$ target&$10^3$ prediction&$10^9$ error\\
+\midrule
+12&11.017951&11.017951&$+0.113$\\
+24&27.503567&27.503563&$-4.136$\\
+36&$-12.387863$&$-12.387862$&$+0.993$\\
+48&$-0.596135$&$-0.596134$&$+0.424$\\
+60&2.693422&2.693421&$-0.712$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity and failure of a schedule}
+
+With exact templates the response to additive perturbations of the three readings is the matrix
+\begin{equation}
+ R_\pi=\bmat{I_3\\-\vct1^T}D^{-1} .
+\end{equation}
+Its infinity norm, the largest absolute row sum, is $170.37$ to the shown precision. Multiplying the signs of the extremizing row by $10^{-4}$ gives a permitted error in each reading that moves one probability by about $0.0170$. These perturbations stay inside the simplex for the chosen law. Relative conditioning alone would miss this sensitivity to the absolute scale of the angular stress.
+
+If the dictionary is also perturbed, write $\delta D$ for the matrix change and $\delta y$ for the change in $\bar Y-Y_{:m}$. Then
+\begin{equation}
+ (D+\delta D)(\widehat q-q)=\delta y-\delta Dq .
+\end{equation}
+For $\sn{\delta D}_2<\sigma_{\min}(D)$ the error obeys
+\begin{equation}
+ \sn{\widehat q-q}_2\le
+ \frac{\sn{\delta y}_2+\sn{\delta D}_2\sn{q}_2}
+      {\sigma_{\min}(D)-\sn{\delta D}_2}.
+\end{equation}
+This elementary estimate clarifies why an invertible matrix can still be a poor design. With three consecutive observations separated by $12$ the spectral condition number is about $2.42$ for the window ending at $36$ and $74.76$ for the window ending at $48$. There is no monotone improvement with delay. These are known, synthetic dictionaries with no claim of blind profile recovery or generic noisy stability.
+
+There is an exact degeneracy even if one observes a whole time series. Center an even first pulse at the probe and place two equal side pulses at reflected positions. Take reflection-invariant gravitational data. Reflection exchanges $++-$ and $+-+$ while fixing the probe. By uniqueness their angular stresses there coincide at all times of common existence and every mass. Splitting a prescribed total probability between these two branches cannot be resolved from that line alone. Spatially resolved histories need not share this degeneracy.
+
+\subsection{Persistence of a finite schedule}
+
+\begin{proposition}\label{continuity}
+Consider the plane initial data \eqref{initial} for finitely many fixed smooth velocities. If a finite contrast schedule has full column rank at zero mass, it retains full column rank for sufficiently small positive $\mu S$ on the same finite slab.
+\end{proposition}
+
+\begin{proof}
+Subtract $\log S$ from both $H$ and $h$, leaving $\ell$ unchanged. Denote the shifted variables by $\widetilde H,\widetilde h$. Then
+\begin{equation}
+ \mu^2N^2=\lambda_* e^{2\widetilde h}/\sqrt s,
+ \qquad \lambda_*=(\mu S)^2 .
+\end{equation}
+The evolution depends only on $\lambda_*$, and $S^2T_{yy}$ is a smooth function of the shifted state and $\lambda_*$. Thus the common overall scale of the readings has no bearing on rank.
+
+To see the dependence on mass, consider the pair $(p,w)$ in \eqref{first} and \eqref{firstp}. The principal matrix on this pair has off-diagonal entries $c$ and zero diagonal. The remaining fields have zero characteristic speed. To handle $c_x$ without losing a derivative, adjoin $l=\ell_x$ with the evolution
+\begin{equation}
+ l_t=-2sN^2\mu^2
+  \left(J|\psi|^2+\ip{\psi}{w}\right) .
+\end{equation}
+This is obtained by differentiating \eqref{ell} and using $h_x=J$. Replace $c_x$ in the expanded fluxes by $cl$. For compatible solutions this system is equivalent to the original one. In fact the defects $w-\psi_x$, $l-\ell_x$ and $h_x-J$ satisfy a homogeneous system. To see the first two equations directly, differentiate $\psi_t=cp$ and \eqref{ell}. The first defect has derivative $cp(l-\ell_x)$ and the second is a linear combination of $h_x-J$ and $\ip{\psi}{w-\psi_x}$. The momentum calculation acquires only terms proportional to these same defects when $c_x$ and $\psi_x$ are replaced. Zero initial defects thus remain zero.
+
+Let $Z_*$ denote the enlarged state. In a bounded smooth neighborhood of the massless solution with positive $c$, commute up to $r-1$ spatial derivatives with the difference equations, $r\ge3$. The top transport term is integrated by parts using symmetry. In the coefficient difference times the background derivative, the latter has one more available derivative. On the circle the product bound in $H^{r-1}$ and embedding into $C^1$ control the commutators. With $e$ the $H^{r-1}$ norm of the state difference one obtains
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dt}e^2\le C e^2+C\lambda_*^2 .
+\end{equation}
+Here $C$ may depend on the slab and a higher norm of the background. The same symmetric energy estimate at order $r$ bounds the solution norm while its $C^1$ norm stays in the chosen neighborhood. Local smooth existence follows by freezing the coefficients successively, with this higher energy bound and contraction on a short interval in a lower norm. Starting from the common data, Gronwall gives $e\le C_T\lambda_*$. For small enough $\lambda_*$ this improves the neighborhood bound, allowing continuation to the last scheduled time. The same argument applies to a finite weighted vector of fields.
+
+Evaluation at the finitely many labels is continuous in the resulting lower norm. Choose a nonzero maximal minor at zero mass. Its determinant stays nonzero by continuity, proving the assertion.
+\end{proof}
+
+This statement neither specifies a mass threshold covering the numerical example nor keeps the threshold independent of the last sample time. It does not require analytic dependence on the parameter for compactly supported smooth pulses. A strict massless Jensen gap at a fixed event also persists for sufficiently small positive effective mass by the same continuity argument. Varying the mass as the event moves to the future is a different limit from keeping the mass fixed.
+
+\section{A conditional nonlinear growth estimate}\label{bound}
+
+\subsection{Why the logarithm of the lapse matters}
+
+For a finite positive mixture let $\pi_{\min}=\min_a\pi_a$ and $h_{\min}=\min_a h_a$ at a chosen event. One term in the sum for $B_\mu$ is at least $\pi_{\min}$ times the largest exponential, and the weighted sum is at most that exponential. Hence
+\begin{align}
+ 2(\hs-h_{\min})+\log\pi_{\min}
+ &\le\log B_\mu\nonumber\\
+ &\le 2(\hs-h_{\min}) .\label{minmax}
+\end{align}
+If the limits of $h_a/t$ and $\hs/t$ exist at a label, denote them by $\gamma_a$ and $\gamma_{\scm}$. Dividing by $t$ gives the rate $2(\gamma_{\scm}-\min_a\gamma_a)$. A bound on $H$ alone would leave the contribution of the coordinate speed open.
+
+For comparison, homogeneous isotropic oscillations of self-gravitating scalar fields are treated by Rendall \cite{rend}. The locally rotationally symmetric Bianchi III analysis of Fajman, Hei{\ss}el and Maliborski \cite{fhm} employs averaging and explicitly describes its reliance on a conjecture in the cited version. Fajman and Wyatt \cite{fw} obtain stability results near negative Einstein metrics. The derivatives and nonconstant speed of this torus experiment call for their own estimates. In particular a homogeneous dust approximation would need independent justification.
+
+\begin{theorem}[Logarithmic control on a plane slab]\label{growth}
+Fix $\mu>0$, $S>0$ and the plane initial conditions \eqref{initial}. For either a single smooth solution or a finite weighted vector on one metric put
+\begin{equation}
+ R_T=2+T+\sup_{[0,T]\times\Torus}
+           (b+|\D^2\psi|).
+ \label{normhyp}
+\end{equation}
+Here $\D=c\pa_x$, and all field norms and inner products are weighted in the vector case. There are constants independent of $T$ such that
+\begin{equation}
+ \sup_{[0,T]\times\Torus}|h|
+ \le C_{S,\mu}+C\log R_T .
+ \label{growthbound}
+\end{equation}
+Consequently if solutions exist to arbitrarily large times and $\log R_T=o(T)$ for the common solution and each separate solution, then uniformly in the spatial label
+\begin{equation}
+ h(t,\cdot)/t\longrightarrow0,\qquad
+ t^{-1}\log B_\mu(t,\cdot)\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $R=R_T$. We have $s\le R$ and
+\begin{align}
+ 2b&=s\big(|u|^2+|\D\psi|^2+N^2\mu^2|\psi|^2\big),\\
+ |\ell_t|&\le 2R,\qquad
+ |u|,\ |\D\psi|\le\sqrt{2R},\\
+ |\D h|&=s|\ip{u}{\D\psi}|\le b\le R .
+ \label{dhbound}
+\end{align}
+The last inequality uses the momentum constraint. Integrating from zero displacement gives $|\psi|\le\sqrt2 R^{3/2}$.
+
+\emph{Lower bound.} Since $F=e^{-2h}$ and $sN^2 F=\sqrt{s}$,
+\begin{equation}
+ F_t=-sF(|u|^2+|\D\psi|^2)
+      +\sqrt{s}\mu^2|\psi|^2 .
+\end{equation}
+Drop the nonpositive term and integrate to get $F\le S^{-2}+2\mu^2 R^{9/2}$. The logarithm gives the required lower bound on $h$.
+
+\emph{Control near large positive values.} Set
+\begin{equation}
+ L_*=|\log S|+12\log R,\qquad \delta=R^{-5}.
+\end{equation}
+Suppose $h(t,x)\ge L_*$. Hold this $t$ fixed and follow $x'(\xi)=c(t,x(\xi))$ from $x(0)=x$ for $0\le\xi\le\delta$. Smooth periodic coefficients give a flow on the whole segment. Its parameter derivative is $\D$. By \eqref{dhbound} the drop of $h$ is at most $R\delta=R^{-4}$. On this segment the potential term in $2b$ and $sN^2=\sqrt{s}\,e^{2h}$ imply
+\begin{equation}
+ |\psi|\le C_\mu R^{1/2}e^{-L_*}.
+ \label{smallf}
+\end{equation}
+This bounds values without making any assumption about the locations of scalar zeros.
+
+Taylor's formula along the flow gives
+\begin{align}
+ \delta |\D\psi(t,x)|
+ &\le |\psi(t,x(\delta))|+|\psi(t,x)|\nonumber\\
+ &\quad+\int_0^\delta(\delta-\xi)|\D^2\psi|\dd\xi .
+\end{align}
+It follows at the starting point that
+\begin{align}
+ |\D\psi|
+ &\le 2C_\mu R^{11/2}e^{-L_*}+R^{-4}/2
+ \nonumber\\
+ &\le C'_\mu R^{-4} .\label{smalld}
+\end{align}
+This use of the second derivative is essential to the argument. A field may be small at a point and still have a large derivative there. The segment is measured in the flow parameter, with no division by a uniform lower bound for $c$.
+
+\emph{Integration from the last crossing.} The Klein--Gordon equation yields the exact identity
+\begin{align}
+ 2h_t={}&\pa_t(s\ip{\psi}{u})+s|\D\psi|^2
+ \nonumber\\
+ &-s\ip{\psi}{\D^2\psi}
+ -s\ell_t\ip{\psi}{u} .\label{virial}
+\end{align}
+Indeed differentiating the product produces $\ip{\psi}{u}$, which cancels the $-u/s$ damping term, and the remaining mass term has exactly the sign required by $d$. This cancellation is pointwise in space.
+
+If $h(t,x)>L_*$, let $t_0$ be the last crossing of $L_*$ at the same $x$ before $t$. It exists since $h(0,x)=\log S<L_*$. Inequalities~\eqref{smallf} and \eqref{smalld} now hold at every point of the fixed-label interval $[t_0,t]$. The endpoint products $s|\ip{\psi}{u}|$ are each bounded by $C_\mu R^2 e^{-L_*}$. The integral of $s|\D\psi|^2$ costs at most $C_\mu R^{-6}$. The last two terms in \eqref{virial} have integrated absolute values at most
+\begin{equation}
+ C_\mu R^{7/2}e^{-L_*},\qquad
+ C_\mu R^4 e^{-L_*},
+\end{equation}
+respectively, using the interval length bound $R$. These powers are absorbed by the threshold choice. Thus $h(t,x)\le L_*+C_\mu$ for every such point. Combining the upper and lower bounds proves \eqref{growthbound}. Evaluate it at $T=t$ and apply \eqref{minmax} to conclude.
+\end{proof}
+
+\subsection{What the hypothesis leaves open}
+
+A polynomial bound on all the $R_T$ bounds $B_\mu$ and its reciprocal by powers of $1+t$. Conversely, if $|\log B_\mu|/t$ is bounded below by a positive constant on a sequence of events tending to the future, \eqref{minmax} and \eqref{growthbound} force exponential growth of at least one monitored supremum on a subsequence. Finiteness of the mixture allows one to fix the offending solution along a further subsequence.
+
+The estimate does not give the sign of $B_\mu-1$ or even convergence of the ratio. Its hypothesis concerns the unknown nonlinear solution. Smoothness on compact intervals supplies finite norms for each interval but says nothing about their growth as the intervals increase. The argument uses the plane momentum constraint, and the constants in \eqref{smallf} deteriorate as $\mu$ goes to zero. Neither a uniform small-mass estimate nor an unpolarized growth theorem follows. Unconditional suppression of the exponential separation at fixed positive mass remains open.
+
+\section{Taking the amplitude derivative first}\label{weak}
+
+\subsection{The first order at which feedback matters}
+
+Scale every velocity by $\epsilon$. On a fixed plane slab the first scalar variation is common to both prescriptions, since at zero amplitude $H=h=\log S$ and $c=1$. The metric variables are even under reversal of $\epsilon$. Smooth dependence to any fixed finite order follows by differentiating the enlarged evolution of Proposition~\ref{continuity} and using higher initial regularity for each differentiation. No convergent power series for all times is needed.
+
+Write $h_{2,a}$ and $h_{4,a}$ for coefficients, including the factorial denominators, so that
+\begin{equation}
+ h_a=\log S+\epsilon^2 h_{2,a}
+   +\epsilon^4 h_{4,a}+O_T(\epsilon^6).
+\end{equation}
+The common second-order coefficient is $\EE h_2$, since the sources at this order are quadratic in the same first scalar variations. Centering in \eqref{budget} removes the order-two term. The first possible Jensen contribution is $2\epsilon^4\Var(h_2)$. In full,
+\begin{align}
+ \log B_\mu&=2\epsilon^4\big[\Var(h_2)-\EE h_4
+                  +h_{4,\scm}\big]\nonumber\\
+ &\quad +O_T(\epsilon^6).
+ \label{quartic}
+\end{align}
+At the very order at which convexity generates a positive term, changes of the field propagator can also enter. The formula imposes no sign on the quartic coefficient. In particular a calculation of just the first scalar variation cannot decide the finite-amplitude ordering.
+
+\subsection{The oscillator and its energy}
+
+Use Fourier coefficients normalized by spatial average. Write $\xi=2\pi j/L$ for a wave number and $m_*=\mu S$. The first variation with initial unit velocity in that mode satisfies
+\begin{align}
+ f''+s^{-1}f'+(\xi^2+m_*^2s^{-1/2})f&=0,
+ \label{osc}\\
+ f(1)=0,\qquad f'(1)&=1 .
+\end{align}
+Primes denote $s$ derivatives. In this section $m_*>0$ unless a massless control is specified. With $y=\sqrt s f$ and
+\begin{equation}
+ q=\xi^2+m_*^2s^{-1/2}+(4s^2)^{-1}
+\end{equation}
+we have $y''+qy=0$. Define $J_\xi=y'^2+qy^2$. Two monotonicity identities give complementary information,
+\begin{equation}
+ J_\xi'=q'y^2\le0,\qquad
+ (J_\xi/q)'=-q'y'^2/q^2\ge0 .
+\end{equation}
+Since $J_\xi(1)=1$, for $\xi\ne0$ the limit $a_\mu(\xi)$ exists with
+\begin{equation}
+ \frac{\xi^2}{q(s)}J_\xi(s)\le a_\mu(\xi)
+ \le J_\xi(s)\le1 .\label{mono}
+\end{equation}
+The first inequality alone does not determine the zero mode. We also want a sharper bound on the late-time tail of the nonzero modes.
+
+\subsection{A bound on the action and the phase}
+
+Put $\omega=\sqrt q$, $\dd\tau=\omega\dd s$ and $z=q^{1/4}y$. Differentiation gives
+\begin{align}
+ z_{\tau\tau}+(1+\eta)z&=0,\\
+ \eta&=\frac{5(q')^2}{16q^3}-\frac{q''}{4q^2}.
+\end{align}
+For $I_z=z^2+z_\tau^2$ the equation implies
+\begin{equation}
+ |\pa_\tau\log I_z|
+ =\frac{2|\eta z z_\tau|}{I_z}\le|\eta| .
+ \label{action}
+\end{equation}
+For $b_*=|\xi|>0$, monotonicity of $-q'$ and positivity of $q''$ give
+\begin{align}
+ \int_{\tau(s)}^\infty|\eta|\dd\tau
+ &\le -q'(s)
+ \left[\frac{5(q(s)-b_*^2)}{16b_*^5}
+       +\frac{1}{4b_*^3}\right]\nonumber\\
+ &=:\mathcal T_\xi(s) .
+\end{align}
+Indeed, after the change back to $s$ the first integrand contains $(q')^2/q^{5/2}$, so one factor $-q'$ can be bounded by its starting value and the other integrated. The second uses the integral of $q''$. Since
+\begin{equation}
+ I_z=\sqrt q\,y^2+
+ \frac{(y'+q'y/(4q))^2}{\sqrt q},
+\end{equation}
+its limit for this mode is $a_\mu(\xi)/b_*$. Inequality~\eqref{action} now bounds $a_\mu(\xi)$ between
+\begin{equation}
+ b_* I_z(s)\exp\big(\pm\mathcal T_\xi(s)\big) .
+\end{equation}
+The two choices of sign give the upper and lower endpoints, which may be intersected with \eqref{mono}.
+
+For $\xi=0$, $\eta=O(s^{-3/2})$ and $\omega=O(s^{-1/4})$, so $|\eta|\dd\tau$ is integrable here too. The action stays bounded. Returning to $y$ gives $y=O(s^{1/8})$ and $y'=O(s^{-1/8})$. Therefore
+\begin{equation}
+ f=O(s^{-3/8}),\quad f'=O(s^{-5/8}),\quad
+ J_0\longrightarrow0 .
+\end{equation}
+In either case multiplication of $(z,z_\tau)$ by the inverse free oscillator rotation gives a vector with integrable derivative. Its limiting components supply the sine and cosine coefficients. Integrating the large-$s$ expansion of $\omega$ gives, for fixed nonzero $\xi$,
+\begin{align}
+ \tau_\xi&=b_*s+\frac{m_*^2}{b_*}\sqrt{s}
+       -\frac{(\mu S)^4}{8b_*^3}\log s+O(1),\\
+ \tau_0&=(4/3)m_*s^{3/4}+O(1) .
+\end{align}
+The square-root and logarithmic terms explain why massless periodic phase sampling cannot simply be transferred to fixed positive mass.
+
+\subsection{A slope for the second variation}
+
+\begin{proposition}
+For smooth periodic initial velocity $v$ and $m_*>0$, the plane second-order coefficients have a common, spatially uniform slope
+\begin{align}
+ \lim_{t\to\infty}\frac{h_2(t,x)}{t}
+ &=\lim_{t\to\infty}\frac{H_2(t,x)}{t}
+ \nonumber\\
+ &=\onehalf{}\sum_{\xi\ne0}|v_\xi|^2a_\mu(\xi).
+ \label{slope}
+\end{align}
+For the common geometry the coefficient is the probability-weighted mean of the separate coefficients.
+\end{proposition}
+
+\begin{proof}
+Spatially average the second-order time constraints. Parseval's identity gives each mode's contribution as $|v_\xi|^2/2$ times
+\begin{equation}
+ (y'-y/(2s))^2+
+  (\xi^2\pm m_*^2 s^{-1/2})y^2 .
+\end{equation}
+The positive sign is for $H_2$ and the negative one for $h_2$. For nonzero modes \eqref{mono} bounds $|y'|$ by one and $|y|$ by $1/|\xi|$. The displayed term tends to $a_\mu(\xi)$ for either sign. The zero-mode estimates make its contribution tend to zero. The nonzero wave numbers have a positive minimum magnitude, and smooth Fourier decay justifies summation. Ces\`aro integration proves the slope for the spatial averages.
+
+Let $\psi_1$ denote the first scalar variation. At second order the momentum equation gives
+\begin{equation}
+ (h_2)_x=s\psi_{1,t}\psi_{1,x}.
+\end{equation}
+For nonzero modes the bounds above and smooth summability give a uniform estimate of order $s^{-1/2}$ for each derivative. The zero mode contributes only to the time derivative, at $O(s^{-5/8})$. Thus $(h_2)_x$ stays bounded, and the difference from the spatial average is bounded by the period times that bound. Finally
+\begin{equation}
+ (H_2-h_2)_t=\sqrt{s}\,m_*^2\psi_1^2=O(s^{-1/4})
+\end{equation}
+even including the zero mode. The difference is sublinear. The same calculation with weighted inner products gives the common coefficient.
+\end{proof}
+
+\subsection{Numerical checks and order of limits}
+
+Table~\ref{rates} gives two calculations for the profiles \eqref{profile}. In the first, the variable $y$ is integrated to $s=256$ for $16$ positive modes. The initial coefficients use a $4096$-point transform. The remaining sampled power is bounded using $0\le a_\mu\le1$. A second tolerance and $12$ modes test the low-mode integration. In the independent calculation we integrate the damped $f$ directly through $s=1024$ for $32$ positive modes and compute the initial coefficients by quadrature on the pulse support. Parseval's identity estimates the omitted positive-frequency power after subtracting the mean and resolved coefficients. Both methods use the analytic tail bounds, with floating-point errors in their input values.
+
+\begin{table*}[t]
+\caption{\label{rates}Second-order slopes for individual signs in \pulses\ with $S=1$. Unit-mass endpoints are rounded outwards at the displayed precision from two sets of numerical inputs. The massless column uses the Bessel solution. These brackets do not enclose numerical quadrature or evolution error. No branch averaging is used.}
+\centering
+\begin{tabular*}{.96\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&Massless&\multicolumn{2}{c}{$16$ modes, $s=256$}&\multicolumn{2}{c}{$32$ modes, $s=1024$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Signs&Slope&Lower&Upper&Lower&Upper\\
+\midrule
+$++$ &0.01722741&0.01300646&0.01300722&0.01300680&0.01300690\\
+$+-$ &0.03276277&0.01892743&0.01893529&0.01893092&0.01893180\\
+$+++$&0.01580765&0.01351727&0.01351807&0.01351791&0.01351796\\
+$++-$&0.02759271&0.01918073&0.01918474&0.01918271&0.01918313\\
+$+-+$&0.02856966&0.01965021&0.01965449&0.01965231&0.01965276\\
+$+--$&0.02931435&0.02000808&0.02001257&0.02001026&0.02001074\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The positive numbers in \eqref{slope} for nonconstant velocities are compatible with Theorem~\ref{growth}. In one calculation the derivative at zero amplitude is taken first and time is then sent to infinity. In the other, the amplitude is kept fixed and the nonlinear norm hypothesis is imposed. The fixed-slab remainder in \eqref{quartic} provides no uniform interchange of those operations.
+
+At zero mass $\ell=0$ and the plane scalar solution is exactly linear in the initial velocity. The second-order metric coefficient is then the entire increment of $h$. For $\xi\ne0$ the unit mode has the Bessel representation given in Appendix~\ref{controls}. Its limiting energy is
+\begin{equation}
+ a_0(\xi)=\tfrac{\pi b_*}{2}
+     \big[J_0(b_*)^2+Y_0(b_*)^2\big] .
+\end{equation}
+Here $J_0,Y_0$ denote Bessel functions. The constant mode is $\log s$ and has zero time slope in the metric. The momentum equation again bounds the spatial oscillation of $h$ uniformly in time. Equation~\eqref{minmax} now gives twice the difference between the weighted mean and least of the massless slopes as the exponential rate of $B_0$. With unequal slopes and positive weights that rate is strictly positive. Continuity on each finite slab can preserve a large finite gap for suitably small mass. The allowed mass may shrink with that slab.
+
+\section{Conclusions}
+
+In this marked gauge the two diagonal stresses suffice because the shape energy enters both quotient equations in the same way. Their difference determines the coordinate speed from a scalar linear equation, and the initial gravitational data select the wave map that propagates with this speed. This order of reconstruction explains both the usefulness of the passive record and the precise ambiguity exposed by the vacuum family.
+
+In the classical comparison, separate evolution and common sourcing agree on the entire initial geometry. With a potential they produce different scalar fields even when their initial signs and weights match. The resolved reversal in the ordering of squared expansions comes from the mean logarithm of the lapse. The curvature comparison is especially sensitive to one realization. The dependence on event and pulse family is part of the result. It precludes interpreting this experiment as a universal law of massive suppression or curvature enhancement.
+
+The full-rank schedule recovers a known discrete law from very few readings but can lose this property under reflection symmetry. On general smooth families the polynomial approximation leaves the minimum order undecided. The central long-time problem is to control the growth of the energy and the second derivative in \eqref{normhyp}, or to exhibit data for which such control fails. Neither the finite-time runs nor the small-amplitude slopes decide that problem.
+
+\appendix
+\section{Independent tensor contractions}\label{tensorapp}
+
+The first symbolic implementation uses functions of the quotient coordinates and differentiates the metric entries. The second uses rational functions in independent jet variables. For example $X_t=XA_t$, $C_t=C\ell_t$ and $Z_t=ZP_t$ in the second calculation, with $C=c$. First partials differentiate to symmetric second jets, and the only derivative of $s$ that is nonzero is its first time derivative. A derivation on these variables is enough to construct every curvature entry. Neither implementation substitutes a matter evolution into the initial Einstein tensor calculation.
+
+In the rational implementation form the ordered set of six bivectors $(a,b)$ with $a<b$. Write $R$ for the matrix of the covariant tensor in that basis. For a matrix $B$ define the matrix of second minors by
+\begin{equation}
+ [B]_{ab,cd}^{(2)}=B_{ac}B_{bd}-B_{ad}B_{bc} .
+\end{equation}
+With $U=[g^{-1}]^{(2)}$ the contraction is
+\begin{equation}
+ \KK=4\sum_{I,J}R_{IJ}(URU)_{IJ}.
+\end{equation}
+The factor four restores the two possible orderings within each of the two antisymmetric pairs. As an independent check let the columns of $B$ be the orthogonal frame described after \eqref{Kplane}. Its squared lengths are
+\begin{equation}
+ (L_0,L_1,L_2,L_3)=(-1,1,sZ,s/Z).
+\end{equation}
+With $\widetilde R=([B]^{(2)})^T R[B]^{(2)}$ the equivalent result is
+\begin{equation}
+ \KK=4\sum_{a<b,\ c<d}
+       \frac{\widetilde R_{ab,cd}^2}{L_aL_bL_cL_d}.
+\end{equation}
+Both formulas are compared exactly as rational expressions. The calculation is repeated for the plane metric on its own and checked against the limit in which both polarizations and their derivatives vanish. The complete independent frame entries are supplied in \texttt{curvature.txt}.
+
+The component checks construct all sixteen entries of each of $G$ and $T$ in each sector. All four divergence components are compared to \eqref{bianchi}, before imposing the scalar equation. The checks then impose the appropriate field equations to test the momentum identity, orbit trace, inverse equation, homogeneous stress jets, massless wave flux and virial identity. These are algebraic checks, without a formal verification of analytic existence, regularity or the numerical limits.
+
+\section{Controls for the finite-difference evolution}\label{controls}
+
+\subsection{Massless Bessel solution}
+
+For $b_*=|\xi|>0$ the solution to \eqref{osc} at zero mass is
+\begin{align}
+ f(s)=\tfrac{\pi}{2}\big[&
+ J_0(b_*)Y_0(b_*s)\nonumber\\
+ &-Y_0(b_*)J_0(b_*s)\big].
+\end{align}
+The Wronskian gives the initial derivative one. The zero mode is $\log s$. The large-argument asymptotics of the two Bessel functions supply the limiting massless energy in Sec.~\ref{weak}. At $c=1$, the flat chain identity also provides a local check. With $Z_*=2T_{yy}/\sqrt s$ and $D_*=s(u^2-w^2)$, one has
+\begin{equation}
+ L_0 E=Z_*/s+Z_*D_* .
+\end{equation}
+Indeed $b_t-J_x=-(u^2-w^2)/2$ and $4(b^2-J^2)=D_*^2$. This simplification is special to the plane massless single field.
+
+On the length-$12$ circle the benchmark uses constant velocity $0.07$ plus cosines of indices $1,3,5$, respective coefficients $0.22,0.13,-0.08$ and phases $0.3,0.8,1.1$. The test uses $192$ nodes and compares the field and its derivatives with the Bessel solution. Integrating $H_t$ by separate adaptive quadrature also checks the metric. At $t=1,7,24$ the maximum state error in the reference calculation was below $2.73\times10^{-15}$. The quadrature estimate was below $3.6\times10^{-14}$ and both constraint diagnostics below $8\times10^{-14}$. At this scale roundoff differences across environments are visible.
+
+\subsection{A massive doublet}
+
+A different exact reduction tests the common source with two equally weighted fields,
+\begin{equation}
+ f(t)\cos(k_* x),\quad f(t)\sin(k_* x),
+ \quad k_*=4\pi/12 .
+\end{equation}
+Set $f(0)=0$, $f'(0)=0.8$, $\mu=1$ and initially $c=S=1$. Orthogonality of the field and its spatial derivative in the two-component space makes the momentum vanish. The summed quadratic terms are independent of $x$ and the metric remains homogeneous. With
+\begin{align}
+ C_*&=s(f'^2+c^2k_*^2f^2)/4,\qquad
+ V_*=sN^2 f^2/4,
+\end{align}
+the reference equations are
+\begin{align}
+ H'&=C_*+V_*,\qquad h'=C_*-V_*,\\
+ f''&=-(1/s+2V_*)f'-(c^2k_*^2+N^2)f .
+\end{align}
+Taylor integration with $36$ and $48$ decimal digits changes the reference state at $t=3$ by about $1.63\times10^{-29}$. At that time $H-h$ is about $0.15734$. The maximum error of the $192$-point reference PDE test is about $3.22\times10^{-15}$. In comparing states one must convert $f'$ to $f'/c$ for the evolved variable $p$. This doublet is a solver test outside the disjoint sign family.
+
+\subsection{Temporal and spatial differences}
+
+A short additional check evolves $(\psi,p,H,h)$ on a $768$-point Fourier mesh, recomputing $w$. For the common two-pulse geometry to $t=6$, the step counts $768,1536,3072,6144$ give maximum state differences from the stencil solution of approximately $4.57\times10^{-9}$, $2.85\times10^{-10}$, $1.78\times10^{-11}$ and $1.38\times10^{-12}$. This check alone does not reach the late probe. The direct-velocity solver in Sec.~\ref{results} supplies the long comparison.
+
+The long stencil runs start at $192$ nodes for two pulses and $288$ for three. Two doublings give $384$ and $768$ nodes in the first case, $576$ and $1152$ in the second. Run each medium grid again at half its time step. Comparing this run with the original medium run isolates the time change. Comparing it with the fine run at equal time step isolates the space change on common nodes. Samples are $3,6$ and multiples of $12$ up to $96$. Table~\ref{griddiff} reports the largest changes over these times, common nodes and applicable branches. The angular component is less well resolved than the squared expansion. A near-roundoff error in the doublet test cannot be assigned to general pulse observables.
+
+\begin{table}[tbp]
+\caption{\label{griddiff}Absolute changes for $\mu=1$ at the sampled times $t=3,6,12,24,\ldots,96$ on the whole circle. \pulsekey\ The two columns use weights $(1,2)/3$ and $(1,2,3,4)/10$. Last two rows are fine-run residuals. Entries are rounded upward.}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity&Two pulses&Three pulses\\
+\midrule
+Time, $B_1$&$1.44\,10^{-13}$&$2.10\,10^{-13}$\\
+Space, $B_1$&$4.39\,10^{-9}$&$8.92\,10^{-10}$\\
+Space, $\Theta^2$&$2.93\,10^{-12}$&$2.25\,10^{-12}$\\
+Space, $\KK$&$3.13\,10^{-11}$&$4.74\,10^{-11}$\\
+Space, $T_{yy}$&$1.93\,10^{-7}$&$6.51\,10^{-8}$\\
+$h_x-J$&$5.31\,10^{-11}$&$1.30\,10^{-11}$\\
+$\psi_x-w$&$3.41\,10^{-11}$&$7.44\,10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Time derivatives of the independent solution}
+
+For saved states $y_j$ at $t+j\delta t$, define $d_j=y_j-y_{-j}$ and $a_j=y_j+y_{-j}$. The first and second time differences used in the geometric checks are
+\begin{align}
+ D_t y&=\frac{45d_1-9d_2+d_3}{60\delta t},\\
+ D_t^2y&=\frac{270a_1-27a_2+2a_3-490y_0}
+                  {180(\delta t)^2}.
+\end{align}
+For $A_{tt}$ the second stencil acts on $h-\ell$ and the known clock contribution $1/(4s^2)$ is added analytically. For the acceleration residual the first stencil acts on $u$. This tests time differences against the right side evaluated at the central state. It leaves the spatial operator common to the test and the evolution. Cross-method comparisons therefore remain important.
+
+\section{Data and reproducibility}\label{data}
+
+The accompanying archive contains Python sources, the reference tables, independent computations, logs and figure generation. Running \texttt{reproduce.py} with the pinned packages creates a temporary working directory and regenerates the numerical tables from source. The program checks row identities, initial data conventions, agreement tolerances, the two primary ratios, the massless control and the branch fraction. Separate sign and finite-difference tables are kept in distinct locations. The independent measurement dictionary and the withheld predictions are available at full precision.
+
+For the analytic checks, exact rational jet calculations use SymPy. The independent doublet reference uses arbitrary-precision Taylor integration in mpmath. The dynamical calculations use NumPy, SciPy and compiled numerical loops in Numba. No interval arithmetic is used to establish a continuum sign. Numerical comparisons between environments use tolerances because reduction order, elementary functions and roundoff in time differences can vary. The table entries refer to the reference runs unless an alternative is explicitly identified. The computations in this paper use neither FLINT nor Arb. They do not produce rigorous spacetime error enclosures.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

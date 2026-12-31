@@ -1,0 +1,21 @@
+# Attribution and related work
+
+## Companion preprint and exploratory calculations
+
+Jannik Schilling, *Black Holes Remember the Handedness of Gravitational Waves* (companion preprint, 30 December 2026), defines the end map $\alpha=\Psi'$ and $B=\mu\Psi$ in Sections I.A and III.A. On the round background with $M=1$, $\mu=4$ and $\Delta\phi=B'/4$. The scalar used in its half-metric convention has the opposite sign at this order (Section II.D). The displacement potential denoted by $\Psi$ there differs from the odd radial wave in the present calculation.
+
+Equations (I.1), (III.3)–(III.8) and (A.5) give the loop, Lie derivative pairing, two parity channels, polynomial numerator and Legendre reduction. Equation (III.5) gives $B_{20}/B_{40}=-9\sqrt5$ for a nonzero loop. Section X.C, p. 23, Eq. (X.3), explicitly proposes the antipodal rule and the **circular** $\mathcal S_{20}/\mathcal S_{40}=-30\sqrt5$ shape. The outlook anticipates a separate helicity-flip contribution and puts this proposal outside the proofs and numerical tests of the companion.
+
+The exploratory note *Handedness at null infinity* credited there supplied the circular correction. A subsequent working note on the antipodal law proposed the interference term, the failure for mixed barriers and the extension of the shape to other polarizations. The present article gives the signed mixed-parity transfer from the sourced equation, compares it with the generator displacement and states the cross-multiplied identity through zeros. The inverse angular eigenvalues contribute the factor $20/6$ in the shape.
+
+The primary calculation had only the companion manifest. In the later comparison all three companion digests were checked and the article and archived TeX were read. The companion PDF has SHA-256 digest 83b90ad6d0660d62ec6dcb185f7de6709c88a6f7f2d00a9171bdc056b8015ea7. The digest identifies a file. It establishes no public priority date.
+
+## Other precedents
+
+- [Braga and Jimenez](https://arxiv.org/abs/2612.01409), Eq. (6.8) and Section 9.2, give the parity phase, its quadrupolar value and conversion of linear to circular polarization. The question here is how that conversion enters a specified quadratic boundary integral. See also [Dolan](https://arxiv.org/abs/0801.3805) on helicity reversal, [Glampedakis, Johnson and Kennefick](https://arxiv.org/abs/1702.06459) on the Darboux relation and [Katznelson, Minger and Profumo](https://arxiv.org/abs/2609.22644) on stochastic polarization transfer.
+- [Jia Du, Delong Kong, Pujian Mao, Yu Tian and Hongbao Zhang](https://arxiv.org/abs/2612.24812), Eq. (11) and Figs. 5–9, find an approximately cubic magnetic horizon octupole for their zero-angular-momentum packets. For spin-up data the dominant zonal $B_{30}$ is quadratic, with fitted exponent 1.9993 on both the apparent and event horizons (Fig. 9). These are direct nonlinear precedents. Neither scaling isolates this mixed-parity contribution to the time integral at infinity. A magnetic shear change can vanish while that integral is nonzero.
+- [Cipriani, Donnay, Heissenberg and Herres](https://arxiv.org/abs/2612.02377) treat electric and magnetic horizon memory for a plunging probe in linear theory and explicitly anticipate nonlinear memory from ingoing wave flux on p. 6.
+- [Seraj](https://arxiv.org/abs/2608.10093), Section 5, develops multiscale Kerr balance laws with the shear and Lie variation flux and angular momentum. [Ashtekar, Khera, Kolanowski and Lewandowski](https://arxiv.org/abs/2112.05608) treat second-order fluxes on perturbed non-expanding horizons. [Rahman and Wald](https://arxiv.org/abs/1912.12806) discuss comparison of horizon cuts. The generator identification and unaveraged integrated constraint here specify the observable.
+- Spin memory and its multipolar formulation go back to [Pasterski, Strominger and Zhiboedov](https://arxiv.org/abs/1502.06120) and [Nichols](https://arxiv.org/abs/1702.03300). Related work includes [Mitman et al.](https://arxiv.org/abs/2007.11562) on extracting memory and [Seraj and Oblak](https://arxiv.org/abs/2112.04535) on gyroscopic memory.
+
+The contribution concerns signed transfer to a projected second-order observable in a specified perturbative setting. These comparisons cannot establish exhaustive coverage or priority.

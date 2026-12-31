@@ -1,0 +1,1008 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Sharp All-Spin Kerr Photon-Ring Demagnification Bounds and an Exact Critical-Curve Degeneracy Counterexample for Space-VLBI Inference}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\asym}{\mathcal A}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\const}{\mathcal C}
+\newcommand{\capspin}{a_{\ast}}
+\newcommand{\rph}{r_{\rm ph}}
+\newcommand{\rg}{\theta_g}
+\newcommand{\ph}{\varphi}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\degr}{^{\circ}}
+\newcommand{\seq}[1]{Eq.~\eqref{#1}}
+\newcommand{\ssec}[1]{Sec.~\ref{#1}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\begin{document}
+\title{Sharp All-Spin Kerr Photon-Ring Demagnification Bounds and an Exact Critical-Curve Degeneracy Counterexample for Space-VLBI Inference}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+How much information about the exterior geometry survives in the size and successive narrowing of photon rings?
+We reduce the radial instability exponent per polar half-libration of a Kerr photon to a strictly decreasing function of one rational invariant. A cubic gives the sharp minimum for every subextremal spin cap. Over the entire shell for $0\le a/M\le0.9999$ the range is $[0.807067135593501380\ldots,\pi]$. Both equatorial endpoints attain the maximum. At known angular mass scale two orthogonal diameter extrema determine the Kerr parameters up to symmetries. For circular curves an inequality then excludes several static families. Yet a regular static metric with a triple inner horizon reproduces the full polar Kerr circle and its exponent exactly at the same mass and distance. We certify the match by interval contraction. Allowing different transparent equatorial annuli in the two geometries also permits simultaneous equality of two finite radial support widths. Two signals survive per half-period. Kerr advances farther in azimuth by $1.0569423663$ rad and the static ray takes longer by $0.0931985415\,GM/c^3$. Using either requires suitable markers. These statements concern metric rays and specified supports. Their application to space interferometry requires a source model and a measurement model.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{What can one infer from a narrowing ring?}\label{intro}
+
+Suppose an observer knows the angular size of one gravitational radius, recovers the entire critical curve, and measures at every point how fast a sequence of images converges to it. Could a static spherical black hole reproduce these data for a rotating Kerr black hole? At a generic Kerr inclination the answer is no. The unequal diameters already suffice. The more demanding experiment looks down the spin axis. There is then one radius and one contraction factor to match. Even at fixed mass and distance the answer changes when one frees a single parameter in a particular static metric.
+
+Within Kerr one can ask whether a set of data determines the parameters. Across metrics one asks whether the data select Kerr in the first place. Our example gives a unique Kerr spin conditional on that family, yet a different geometry gives precisely the same data. The distinction matters for very long baseline interferometry (VLBI), where resolving a finer angular scale need not resolve an ambiguity in the quantities inferred from it.
+
+The critical curve consists of limiting directions of rays asymptotic to bound photon motion. A dark region in a backlit experiment and the bright annulus in an accretion image require further physical choices \cite{GHW}. Johnson et al.\ \cite{Johnson} in 2020 related the half-orbit instability to the hierarchy of subrings, their narrowing and, under emission assumptions, their fluxes. Gralla and Lupsasca \cite{GL,Geo} in 2020 gave the Kerr lensing laws, including azimuthal advance and delay, and the separated geodesic solution. We use these conventions. Our first question concerns the range of the resulting dimensionless exponent, point by point. The answer depends on how one counts orbits.
+
+\subsection{Results and conventions}
+
+We measure lengths in $GM/c^2$, times in $GM/c^3$, and set $G=c=M=1$ in formulas. Thus $a$ below denotes the numerical spin $a/M$ in geometrized units. A distant observer has inclination $0\le i\le\pi/2$ after reflection. We fix the orientation of the horizontal screen axis and use $a\ge0$. The sources and geodesics occupy four-dimensional, stationary, asymptotically flat spacetimes. Light follows the metric null cone. Dispersion, polarization-dependent propagation, and effective optical metrics in nonlinear electrodynamics lie outside these hypotheses.
+
+Let $\gamma$ denote logarithmic radial growth over a polar half-period, $w=\exp(-\gamma)$ the limiting contraction, and $\tau,\delta$ the corresponding time and continuous azimuth increments. Three results connect these quantities to an inverse problem.
+
+\begin{enumerate}
+\item For every positive cap $\capspin<1$, the sharp minimum of $\gamma$ occurs at $r=1+t$ for the spin $\capspin$, where $t^3=(1-\capspin^2)(3t+2)$. The upper endpoint is $\pi$. The lower endpoint goes to zero as the cap goes to one. The bound is over the union of views.
+\item At the fixed angular scale $\rg=GM/(c^2D_{\rm dist})$, let $d_V,d_H$ be the largest and smallest projected diameters in mass units. Put
+\begin{equation}\label{observ}
+ D=\frac{d_V^2}{108},\qquad \asym=1-\frac{d_H}{d_V},
+ \qquad U=\left(\frac{\gamma_{\rm top}}{\pi}\right)^2 .
+\end{equation}
+The top is the point with upward normal. For rotating circular Kerr curves $21/10<(1-U)/(1-D)<3$. This separates their triplets $(D,\asym,U)$ from the nontrivial static black-hole branches of Reissner--Nordstr\"om (RN), Hayward, Bardeen, and a constrained branch with a triple inner root.
+\item Releasing the outer radius on the last branch gives an exact coincidence at $a^2=2187/3700$, $i=0$. Even the absolute radial widths of the second and third backward equatorial crossings can agree if the two geometries may use different source edges. The clock and azimuth increments still differ.
+\end{enumerate}
+
+Unless varied explicitly, the cap is $\capspin=9999/10000$. The all-spin result covers arbitrary subextremal caps, with continuous coverage below the stated cap for the numerical constants. The degenerate extremal horizon is excluded. We use ellipses for decimal prefixes, intervals for outward enclosures and rounded values in comparison tables.
+
+\subsection{Relation to the inverse problem in the literature}
+
+The normal-angle description, projected widths and circlipse fit are due to earlier work on interferometric shape \cite{Measure,Shape,GLM}. Figure 7 of Johnson et al.\ \cite{Johnson} already plots the diameter and asymmetry map. Paugnat et al.\ \cite{Pau}, especially their Eqs.~(24)--(28) and Sec.~6.3, explicitly anticipate inferring spin and inclination from the two extrema and discuss orientation ambiguities. We give a global monotonicity proof in the reduced domain. The visibility-derived first-ring diameter studied in 2023 by C\'ardenas-Avenda\~no and Lupsasca \cite{CA} can depend on baseline window and emission. Exact inversion of the limiting widths does not remove that dependence.
+
+Staelens et al.\ \cite{Sta} compare non-Kerr shapes, instability profiles and estimates from width ratios. Deich et al.\ \cite{Deich} discuss the dependence on parametrization. Angular statistics and inclination effects enter the comparisons of Walia et al.\ \cite{Walia} and Salehi et al.\ \cite{Salehi}. A mean over angle cannot bound the least unstable ray from below. Return maps \cite{Berens}, circular light-orbit rates and chaos bounds \cite{Gallo,Giat,Lee} address related stability questions. Walia, Georgiev and Chan \cite{Energy} directly constrain static demagnification through energy conditions and discuss degeneracy even at $\gamma=\pi$. Our shell optimization uses the Kerr radial and polar potentials. We compare the near-extremal limit with Pan \cite{Pan} in \ssec{limit}.
+
+Exact shadow degeneracies have been constructed, including for Kerr, by Lima Junior et al.\ \cite{Lima}. General limitations of size and polar inference and ambiguities of shape fits are discussed in Refs.~\cite{Broad,Metric,Beyond}. Parameter extraction and uniqueness from a curve segment \cite{Segment,Hioki} concern a different domain. In particular, uniqueness within rotating off-axis Kerr under rigid motions leaves the polar comparison across families open. Yan, Li and Yue \cite{YanP,Yan} derive exact relations and perturbative responses in separable spacetimes. Salehi and Broderick \cite{Curvature} connect polar instability to curvature.
+
+With an arbitrary radial function the inverse problem admits a simple freedom. One can change the metric away from a photon orbit while leaving its first two derivatives and value fixed there, taking care to avoid new accessible maxima. Here we insist on a specified low-dimensional family, an exterior orbit selected by a global root count, the same asymptotic scale, and a simultaneous match of two finite widths using one annulus per spacetime. This more restricted existence question motivates the construction. We make no claim of priority for the general strategy of using demagnification.
+
+
+\section{From the spherical photon to a transfer exponent}\label{geodesic}
+
+\subsection{The double root and its time parameter}
+
+Normalize the photon energy at infinity to unity and write $\lambda=L_z/E$ and $\eta=Q/E^2$ for the axial and Carter constants in that normalization. Mino time $\nu$ removes the factor $\Sigma=r^2+a^2\cos^2\theta$ from the separated equations, so the normalized affine increment is $\Sigma\dd\nu$. Put $b=a^2$, $\Delta(R)=R^2-2R+b$, and $\const=\eta+(\lambda-a)^2$. The potentials are \cite{GL,Geo}
+\begin{align}
+ \left(\frac{\dif R}{\dif\nu}\right)^2
+ &=\RR(R)=(R^2+b-a\lambda)^2-\Delta(R)\const,\label{radial}\\
+ \left(\frac{\dif\mu}{\dif\nu}\right)^2
+ &=\eta-S\mu^2-b\mu^4,\qquad
+ \mu=\cos\theta,\quad S=\eta+\lambda^2-b .\label{angular}
+\end{align}
+Here $R$ runs along a ray and $r$ labels the spherical orbit. The exterior condition is $x=r-1>\sqrt{1-b}$. At a radial double root, writing $P=(r^2+b-a\lambda)/\Delta(r)$ gives $\const=P^2\Delta(r)$ and $4rP=2xP^2$. The formal solution $P=0$ would require $\const=0$, whereas the polar equation gives $\const=(\dif\theta/\dif\nu)^2+(\lambda\csc\theta-a\sin\theta)^2$ and $P=0$ requires $a\lambda=r^2+b>b$. Thus $P=2r/x$ and, for $a>0$,
+\begin{equation}\label{constants}
+ \lambda=-\frac{r^2(r-3)+b(r+1)}{ax},\qquad
+ \eta=\frac{r^3[4b-r(r-3)^2]}{b x^2}.
+\end{equation}
+Taking the radial derivatives at \emph{fixed} constants gives
+\begin{align}
+ H&=x^3+1-b,\qquad
+ \kappa_r^2=\tfrac12\RR''(r)=2P\Delta(r)+4r^2-\const
+              =\frac{4rH}{x^2},\label{kappa}\\
+ S&=\frac{2r}{x^2}(2b+r^3-3r).
+\end{align}
+In particular $S>0$, since $2b+r^3-3r=x^3+3x^2-2(1-b)>0$. The angular potential is maximal at $\mu=0$, hence an admissible orbit requires and admits $\eta\ge0$. This recovers the shell inequality $4b\ge r(r-3)^2$ without assuming equatorial emission. Every such orbit has a real equatorial screen ordinate. At $a=0$ the shell reduces to $r=3$ with $\eta+\lambda^2=27$.
+
+The perturbation equation obtained from \seq{radial} is $\dif^2(R-r)/\dif\nu^2=\kappa_r^2(R-r)$ to linear order. Its growing solution gains a factor $\exp(\kappa_r G_\theta)$ between consecutive polar turning points separated by $G_\theta$. Equatorial circular orbits take the vanishing-amplitude limit. The quantity $\kappa_r$ by itself changes with the time parameter. Integrating growth over a specified return interval fixes the normalization needed for image comparison.
+
+\subsection{Half-libration, clock and angular lift}\label{lift}
+
+Define
+\begin{equation}
+ A_\theta=\frac{S+\sqrt{S^2+4b\eta}}2,\quad T=A_\theta-S,\quad
+ m=-T/A_\theta,\quad n_\theta=T/b.
+\end{equation}
+The angular polynomial factors as
+\begin{equation}
+ \eta-S\mu^2-b\mu^4=(n_\theta-\mu^2)(A_\theta+b\mu^2).
+\end{equation}
+Substitute $\mu=\sqrt{n_\theta}\sin t$. Throughout, $K(m), E(m),\Pi(n\mid m)$ use the Legendre \emph{parameter}. Their integrands on $[0,\pi/2]$ are $1/F$, $F$, and $1/[(1-n\sin^2 t)F]$, respectively, for $F=\sqrt{1-m\sin^2 t}$. We obtain
+\begin{equation}\label{growth}
+ G_\theta=\frac{2K(m)}{\sqrt{A_\theta}},\qquad
+ \gamma=\kappa_r G_\theta,\qquad w=e^{-\gamma}.
+\end{equation}
+On the orbit the time and azimuth equations reduce to
+\begin{align}
+ \frac{\dif t_{\rm BL}}{\dif\nu}
+ &=(r^2+b)P+a(\lambda-a)+b\mu^2
+   =\frac{r^2(r+3)}x+b\mu^2,\\
+ \frac{\dif\phi}{\dif\nu}
+ &=a(P-1)+\frac{\lambda}{1-\mu^2}.
+\end{align}
+Integration yields the transfer parameters in the convention of Gralla and Lupsasca \cite{GL}, Eqs.~(38)--(52),
+\begin{align}
+ \tau&=\frac{r^2(r+3)}{x}G_\theta+2\sqrt{A_\theta}\,[E(m)-K(m)],\label{time}\\
+ \delta&=\frac{a(r+1)}{x}G_\theta+
+ \frac{2\lambda}{\sqrt{A_\theta}}\Pi(n_\theta\mid m)
+       +2\pi\,\mathbf{1}_{\lambda<0}.\label{rotation}
+\end{align}
+At $\lambda=0$ replace the last two terms of \seq{rotation} together by $\pi$. Indeed evaluation of the angular polynomial at $\mu=1$ gives $(1-n_\theta)(A_\theta+b)=\lambda^2$. The singular endpoint contribution to $\Pi$ is asymptotic to $\pi/[2\sqrt{(1-n_\theta)(1-m)}]$. It follows by scaling $\pi/2-t$ by $\sqrt{1-n_\theta}$ in the endpoint integral. Multiplication by $2\lambda/\sqrt{A_\theta}$ gives the one-sided limits $\pm\pi$ before the lift. Directly setting the product equal to zero would lose a half-turn.
+
+The rate in Boyer--Lindquist time is $\gamma/\tau$. A rate per azimuthal revolution would involve a different interval again. At Schwarzschild the finite limits are
+\begin{equation}
+ (d,\gamma,\tau,\delta)=(6\sqrt3,\pi,3\sqrt3\pi,\pi).
+\end{equation}
+On the axis let $B_c$ denote the critical impact radius, so $\lambda=0$ and $B_c^2=\eta+b=(r^2+b)^2/\Delta(r)$. Directly integrating in $\theta$ gives
+\begin{align}
+ G_\theta&=\int_0^\pi\frac{\dd\theta}{\sqrt{B_c^2-b\sin^2\theta}}
+          =\frac{2}{B_c}K(b/B_c^2),\nonumber\\
+ \tau_K&=2B_c E(b/B_c^2),\qquad
+ \delta_K=\pi+\frac{2a(r+1)}{xB_c}K(b/B_c^2).\label{poleclock}
+\end{align}
+The time integrand after this change of variable is $\sqrt{B_c^2-b\sin^2\theta}$. This representation will determine the sign of a very small timing difference.
+
+\subsection{Which image relation uses this exponent?}
+
+Near a nondegenerate double root a transverse impact displacement adds a term linear in the displacement to the quadratic radial potential. The distance of closest approach on the scattering side therefore scales as its square root. Each of the incoming and outgoing legs contributes a logarithm with half the coefficient of the logarithm in impact space. For a transmitted ray the two halves of the integral across the bottleneck give the same total coefficient. More explicitly, integrating $(\kappa_r^2 s^2+\varepsilon)^{-1/2}$ from $-s_0$ to $s_0$ yields $-\log\varepsilon/\kappa_r+O(1)$ as $\varepsilon\downarrow0$. This explains why one gains a single factor $e^{-\gamma}$ in normal distance for an additional matched half-libration.
+
+For equatorial emission, match the successive orders at a fixed critical position. For generic source latitude, alternating offsets in the polar integral can require comparison within each parity family, giving $e^{-2\gamma}$ for a two-order step \cite{GL}. The azimuth $\delta$ enters the source relation. On axis it gives the limiting rotation of matched equatorial features modulo $2\pi$ in the chosen orientation. At inclination it need not rotate the entire screen rigidly. A polarization angle, a visibility phase, the position angle of a pixel and the normal angle of a support line are all distinct from this advance. These distinctions also prevent a direct identification of $w$ with a flux ratio without assumptions on the source.
+
+
+\section{A sharp bound over the entire Kerr shell}\label{envelope}
+
+\subsection{Elimination of the two orbital constants}
+
+The radial instability and polar duration vary together. Bounding them separately discards the correlation that fixes the sharp constant. Instead divide the angular potential by the appropriate powers of the radial rate. Set
+\begin{equation}\label{q}
+ e=1-b,\qquad y=\frac{(x+1)x^2}{x^3+e},\qquad q=\frac32 y-1 .
+\end{equation}
+Substitution from Eqs.~\eqref{constants} and \eqref{kappa} gives
+\begin{equation}\label{identities}
+ \frac{S}{\kappa_r^2}=q,\qquad
+ \frac{b\eta}{\kappa_r^4}=\frac{q^2-1}{12},\qquad
+ 2H(q-1)=4b-r(r-3)^2 .
+\end{equation}
+For example, the last relation follows by expanding $3(x+1)x^2-4(x^3+e)$. Multiplying it by $2H(q+1)=3rx^2$ gives the middle identity using $b\eta=r^3[4b-r(r-3)^2]/x^2$. The shell has $q\ge1$. Write
+\begin{equation}
+ v=\sqrt{(4q^2-1)/3},\qquad V=(v+q)/2,\qquad W=(v-q)/2 .
+\end{equation}
+Then $A_\theta/\kappa_r^2=V$ and $T/\kappa_r^2=W$. In particular the entire transfer exponent factors through a single function,
+\begin{equation}\label{Gamma}
+ \gamma=\Gamma(q)=\frac{2K(-W/V)}{\sqrt V}
+   =2\int_0^{\pi/2}
+ \left[\frac{v(1+\sin^2 t)+q\cos^2 t}{2}\right]^{-1/2}\dd t.
+\end{equation}
+For $q\ge1$ the denominator is positive and strictly increasing in $q$ at every angle, including $t=\pi/2$. Thus $\Gamma$ is strictly decreasing with $\Gamma(1)=\pi$. This argument avoids differentiating an elliptic integral whose parameter and prefactor both depend on the radius.
+
+\begin{theorem}[Sharp shell interval]\label{sharp}
+Let $0<\capspin<1$. There is a unique $t>0$ satisfying
+\begin{equation}\label{cubic}
+ t^3=(1-\capspin^2)(3t+2).
+\end{equation}
+For every exterior spherical photon in Kerr with $0\le a\le\capspin$,
+\begin{equation}\label{band}
+ \Gamma\left(\frac12+\frac1t\right)\le \gamma\le\pi .
+\end{equation}
+The lower endpoint requires $a=\capspin$, $r=1+t$. It occurs in the interior of the shell. At each nonzero spin both equatorial ends give the upper endpoint. The zero-spin case has $\gamma=\pi$ everywhere.
+\end{theorem}
+\begin{proof}
+The function $t^3/(3t+2)$ increases from zero to one on $[0,2]$ and increases thereafter. Hence $0<t<2$. The scalar $y$ obeys
+\begin{equation}\label{factor}
+ (3t+2)(x^3+e)-3t(x+1)x^2
+ =(x-t)^2(2x+t)+(3t+2)(\capspin^2-a^2).
+\end{equation}
+Both terms are nonnegative. It follows that $4/3\le y\le(3t+2)/(3t)$, with the upper equality requiring both terms on the right to vanish. Applying \seq{Gamma} proves the interval. At equality $t^2>t^3/(3t+2)$ places the orbit outside the horizon, and $1/2+1/t>1$ gives $\eta>0$. The equatorial observer can see this orbit. At fixed cap spin the exponent varies continuously along the shell to either equatorial endpoint, which also proves attainment of every intermediate value.
+\end{proof}
+
+For the specified cap, the positive root and \seq{Gamma} give
+\begin{align}
+ r_{\min}&=1.076392546306888612\ldots,\nonumber\\
+ 0.807067135593501380\ldots&\le\gamma\le\pi,\qquad
+ e^{-\pi}\le w\le\exp[-\Gamma(1/2+1/t)] .\label{numbers}
+\end{align}
+At six places $0.807067$ is a safe downward rounding. The largest $w$ occurs where the instability per step is weakest. Thus an extremum of the critical impact coordinate need not locate the region of slowest convergence on the image.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/envelope.pdf}
+\caption{\label{fig:env}The minimum and the shell ends. (a) The abscissa $4$ marks the adopted cap. The dashed continuation of the shell minimum to $5$ shows the effect of increasing the cap. The upper horizontal line in both panels is $\pi$. (b) The last $40\degr$ of normal angle in an equatorial view. Dots mark the interior minima. Both curves return to $\pi$ at $180\degr$ even though the rising interval becomes very narrow. Continuous lines illustrate the analytic formulas. The bounds use the factorization \eqref{factor}.}
+\end{figure}
+
+\subsection{Approach to the extremal limit}\label{limit}
+
+Let $\kappa=\sqrt{1-\capspin^2}$ here, distinct from $\kappa_r$. Equation~\eqref{cubic} implies $t\sim2^{1/3}\kappa^{2/3}$. Since $v/q\to2/\sqrt3$, factoring $q$ out of \seq{Gamma} and using dominated convergence gives
+\begin{align}
+ \Gamma(1/2+1/t)&\sim C_\infty\sqrt t,\nonumber\\
+ C_\infty&=2\int_0^{\pi/2}
+ \left[\frac{(2/\sqrt3)(1+\sin^2 s)+\cos^2 s}{2}\right]^{-1/2}\dd s .
+\end{align}
+The integrand after rescaling is bounded independently of $q\ge1$ since $v\ge q$. The minimum is of order $\kappa^{1/3}=(1-\capspin^2)^{1/6}$. In particular there is no positive all-subextremal floor. Already at $a=0.99999$ the minimizing orbit gives $\gamma=0.550024437538552\ldots$ (Fig.~\ref{fig:env}). Following an equatorial endpoint toward extremality instead keeps $\gamma=\pi$.
+
+Pan \cite{Pan}, Eq.~(13) and subsequent discussion, obtains the crossover in $X=(r-1)/\kappa^{2/3}$ and the minimum of $X+X^{-2}$ at $X=2^{1/3}$, including the leading exponent scaling. Pan also treats inclination restrictions. The overlap in the leading powers and location is explicit. Equation~\eqref{factor} addresses the full finite-cap problem without a limiting approximation. A self-posted manuscript by Pushpad \cite{Push} reports an interior minimum for $a=0.998$, $i=80\degr$, and the polar small-spin correction. We could not independently establish its posting chronology or peer-review status. We claim no priority for either qualitative observation.
+
+\subsection{A smaller interval on the axis}\label{polar}
+
+At $\lambda=0$ the exterior polar radius $r_0$ satisfies
+\begin{align}
+ b&=\frac{r_0^2(3-r_0)}{r_0+1},&
+ \frac{\dif b}{\dif r_0}&=-\frac{2r_0(r_0^2-3)}{(r_0+1)^2},\label{polarroot}\\
+ y_0&=\frac{r_0^2-1}{r_0^2-3},&
+ \frac{\dif y_0}{\dif r_0}&=-\frac{4r_0}{(r_0^2-3)^2}.
+\end{align}
+The relevant interval is $1+\sqrt2<r_0\le3$. The radius decreases and $y_0$ increases with spin, so the polar exponent decreases strictly. At the numerical cap the radius and exponent are
+\begin{equation}\label{polarend}
+ r_{0,*}=2.414384242149285853\ldots,\qquad
+ \gamma_{0,*}=2.431157706912835767\ldots .
+\end{equation}
+Inverting this shorter interval is useful when the angular scale is unknown. A polar measurement in the interval always has a Kerr spin interpretation if one allows arbitrary positive rescaling of the angular radius.
+
+\section{Projected widths and the identifiability of Kerr}\label{width}
+
+\subsection{Solving for the outward normal}
+
+For $\sin i\ne0$ the Bardeen impact coordinates are
+\begin{equation}
+ X=-\lambda/\sin i,\qquad
+ Y=\pm\sqrt{\eta+b\cos^2 i-X^2\cos^2 i}.
+\end{equation}
+The projected diameter in direction $(\cos\ph,\sin\ph)$ is the separation of two parallel supporting lines perpendicular to that direction \cite{Measure,Shape}. Thus $\ph$ measures the outward normal from positive $X$. The point on the curve generally has position angle $\operatorname{atan2}(Y,X)\ne\ph$. This matters even if one uses a translated image, because support widths are translation invariant and position angles need an origin.
+
+Set $\xi=\cos\ph$, and introduce the projected spin and its complementary square,
+\begin{align}
+ p&=a\sin i,\quad z=b-p^2,\quad J=r(r^2-z),\nonumber\\
+ N&=r^2(r-3)+z(r+1),\qquad f(r)=\frac{N}{2\sqrt J}.
+\end{align}
+For each $\xi$ solve $f(r)=p\xi$ outside the horizon. With $c=p(r+1)/x$ and $R_c=2\sqrt J/x$, the screen and support are
+\begin{align}
+ (X,Y)&=(c+R_c\xi,R_c\sin\ph),\label{screen}\\
+ h(\xi)&=R_c+c\xi,\qquad d(\xi)=h(\xi)+h(-\xi).\label{support}
+\end{align}
+These expressions have regular limits on axis and at Schwarzschild. We use $h$ for support only in the discussion of the screen.
+
+\begin{lemma}[Visible branch]\label{visible}
+Each normal selects one exterior orbit. For $p>0$ the selected radius increases strictly with $\xi$, and $h'(\xi)=c(r(\xi))$.
+\end{lemma}
+\begin{proof}
+For $p>0$ substitution in the impact coordinates gives $(X-c)^2+Y^2=R_c^2$ and $X'=2H/(p x^2)>0$, with primes here denoting radial derivatives. Put $s=(X-c)/R_c=f/p$. Then $R_c'=-c's$ and
+\begin{equation}
+ s'=\frac{X'-c'(1-s^2)}{R_c}>0\qquad (|s|\le1)
+\end{equation}
+since $c'=-2p/x^2$. At the horizon the continued expression $Y^2=4r^2\Delta/x^2-(X+p)^2$ is strictly negative, with $X=-2r/p$. Thus $s<-1$ there. At infinity $s>1$. Every relevant level is crossed once, since a second crossing would require a nonpositive derivative at some crossing. At $s=\xi$ the tangent is perpendicular to $(\xi,\sin\ph)$ by $R_c'=-c'\xi$. The positive horizontal derivative on the upper arc fixes the outward orientation, giving the support in \seq{support}. Its radial derivative at fixed $\xi$ vanishes there. Differentiating with respect to $\xi$ now leaves only $c$.
+
+For $p=0$, $N=0$ gives \seq{polarroot} with $b$ replaced by $z$. The right side of the radius relation exceeds one for $1<r<1+\sqrt2$ and decreases from one to zero on $[1+\sqrt2,3]$. This selects the polar root, or $r=3$ at $a=0$. The support is constant.
+\end{proof}
+
+\subsection{Two diameters suffice within Kerr}
+
+\begin{theorem}[Width extrema and inverse]\label{inv}
+For the limiting Kerr curve, $d_H=d(1)$ is minimal and $d_V=d(0)$ maximal. Equality holds precisely for $p=0$, when the entire curve is circular. At fixed $\rg$ the two extrema determine $(a,i)$ on the chosen domain except for the inclination at $a=0$.
+\end{theorem}
+\begin{proof}
+For $p>0$ and $\xi>0$, $d'(\xi)=c(r(\xi))-c(r(-\xi))<0$. At the top $N=0$. Eliminating $z$ in \seq{support} gives
+\begin{equation}\label{vertical}
+ z=\frac{r_0^2(3-r_0)}{r_0+1},\qquad
+ D=\frac{8r_0^3}{27(r_0^2-1)} .
+\end{equation}
+The second function has derivative $8r_0^2(r_0^2-3)/[27(r_0^2-1)^2]>0$, so $d_V$ fixes $r_0$, hence $z$. At fixed $z$ write $r_\pm=r(\pm1)$ for the two screen ends. Stationarity removes their derivatives and gives
+\begin{equation}\label{derivp}
+ \left.\frac{\partial d_H}{\partial p}\right|_z
+ =\frac{r_++1}{r_+-1}-\frac{r_-+1}{r_--1}<0
+ \qquad(p>0).
+\end{equation}
+Continuity at $p=0$ makes the inversion unique on the whole allowed interval $0\le p\le\sqrt{\capspin^2-z}$. Now $a=\sqrt{z+p^2}$ and, when $a>0$, $\sin i=p/a$.
+\end{proof}
+
+The proof also gives a consistency test. A measured $D$ outside $[D_*,1]$ is impossible in the capped family, where $D_*=0.863506446434186878\ldots$ comes from $r_{0,*}$. If $D$ passes, compute the two endpoint values of $d_H$ in the permitted $p$ interval and check the second measurement against them. Inverting noisy data near a circle is less straightforward. The derivative in \seq{derivp} vanishes at the pole. Thus global uniqueness alone gives no uniform linear error bound for recovering inclination. Reflection, rotation of the screen axes and the sense of the spin require separate conventions.
+
+\subsection{Sharp diameter and asymmetry bounds}
+
+At fixed $b$, increasing $p$ now decreases $z$. Stationarity again cancels the derivatives of the radii, giving
+\begin{align}
+ \left.\frac{\dif d_H}{\dif p}\right|_b
+ &=\sum_{\pm}\frac{2pr_\pm}{(r_\pm-1)\sqrt{J_\pm}}
+    +\frac{r_++1}{r_+-1}-\frac{r_-+1}{r_--1}\nonumber\\
+ &=2z\left(\frac1{r_+^2-z}-\frac1{r_-^2-z}\right)\le0 .
+\end{align}
+In the second line use $N_\pm=\pm2p\sqrt{J_\pm}$ and $N/(r^2-z)=r-3+2z(r-1)/(r^2-z)$. The smallest width at fixed spin is therefore equatorial. On the equator $z=0$, so \seq{derivp} gives the smallest width at the cap. On that same screen $d_V=6\sqrt3$ is maximal. This simultaneous attainment proves
+\begin{align}
+ 9.024395009351040416\ldots&\le d(\xi)\le6\sqrt3,\nonumber\\
+ 0&\le\asym\le0.131627185346276916\ldots .\label{globald}
+\end{align}
+The exact lower width is $h(1)+h(-1)$ at $(\capspin,\pi/2)$. The asymmetry endpoint follows by division by the vertical maximum.
+
+A curve close to a circlipse can still be far from circular. For instance at the cap and $17\degr$, $\asym$ is about $1.4815\%$, while the normalized full-width residual of a particular fit is at most $1.296\times10^{-6}$. Appendix~\ref{fit} describes the fit and gives uniform bounds over spin and normal angle at two inclinations. Such shape accuracy concerns the limiting curve alone.
+
+
+\section{A separating inequality for circular curves}\label{strip}
+
+\subsection{Static geometry at fixed mass}
+
+Consider an areal metric
+\begin{equation}\label{staticmetric}
+ \dif s^2=-A(r)\dif t^2+\frac{\dif r^2}{B(r)}+r^2\dif\Omega^2,\qquad
+ A,B>0\quad\text{outside the outer horizon}.
+\end{equation}
+Time has unit lapse at infinity. Denote the impact parameter by $\beta$ and use the plane of the ray. Conservation of energy and angular momentum gives
+\begin{equation}
+ \left(\frac{\dif r}{\dif\phi}\right)^2
+ =\frac{r^4 B}{A}\left(\frac1{\beta^2}-\frac{A}{r^2}\right).
+\end{equation}
+Let $\rph$ be the accessible unstable maximum of $A/r^2$. Expanding at the maximum with $\beta=B_c=r/\sqrt A$, the squared radial rate per azimuth is $-r^4(B/A)(A/r^2)''/2$. Advancing through $\pi$ gives the normalized observables, all evaluated at $\rph$,
+\begin{align}
+ 2A-rA'&=0,\qquad D=\frac{r^2}{27A},\qquad
+ U=\frac BA\left(A-\frac{r^2}2 A''\right),\label{static}\\
+ \gamma&=\pi\sqrt U,\qquad \delta_{\rm s}=\pi,\qquad
+ \tau_{\rm s}=\pi B_c .\label{staticdelay}
+\end{align}
+The last equation follows from $\dif t/\dif\phi=r^2/(A B_c)$. In particular the static time rate is $\sqrt U/B_c$. Matching $D$ fixes $B_c$, but a change to the second derivative of $A/r^2$ or to $B$ can change $U$ at fixed $B_c$.
+
+At exact circularity Theorem~\ref{inv} leaves one Kerr comparator if $D_*\le D\le1$. For a rotating comparator use
+\begin{equation}\label{L}
+ L=\frac{1-U}{1-D}.
+\end{equation}
+This coordinate measures the slope from the Schwarzschild point in the $(D,U)$ plane. It is undefined at that point. All comparisons below refer to the same angular gravitational radius.
+
+\begin{theorem}[Circular Kerr strip]\label{stripth}
+For every rotating polar Kerr solution under the cap,
+\begin{equation}
+ \frac{21}{10}<L_K<3 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Writing $r=r_0$ in \seq{polarroot} gives $q=(r^2+3)/[2(r^2-3)]$, with $1\le q\le2$. Let brackets denote uniform averaging over $[0,\pi/2]$. By convexity and by the minimum of the denominator,
+\begin{equation}
+ \frac1{V+W/2}\le U=\avg{(V+W\sin^2 t)^{-1/2}}^2\le\frac1V .
+\end{equation}
+Rationalizing gives $v-q=(q^2-1)/[3(v+q)]$. Using $q\le v\le2q$ and $q\le2$ yields
+\begin{equation}
+ \frac{q-1}{6}\le v-q\le\frac{q^2-1}{6q},\qquad
+ U_-=\frac1{q+(q^2-1)/(8q)}\le U\le
+ \frac1{q+(q-1)/12}=U_+ .
+\end{equation}
+It suffices to show positivity of
+\begin{equation}\label{stripcert}
+ \frac{1-U_+-(21/10)(1-D)}{3-r},\qquad
+ \frac{3(1-D)-1+U_-}{3-r}.
+\end{equation}
+Insert \seq{vertical} and cancel the common zero before testing endpoints. On $241/100\le r\le3$ both rational functions have positive denominators and positive numerators by the coefficient test in Appendix~\ref{coeffs}. Since $r<3$ and $D<1$ for positive spin, both required inequalities are strict.
+\end{proof}
+
+The constants in this strip suffice for separation. We make no optimality claim for them. The sharp constants in Theorem~\ref{sharp} pertain to a different question.
+
+\subsection{Charged and regular spherical branches}
+
+Set $B=A$ and take the metric functions
+\begin{align}
+ A_{\rm RN}&=1-\frac2r+\frac{Q^2}{r^2},&
+ A_{\rm H}&=1-\frac{2r^2}{r^3+2\ell^2},&
+ A_{\rm B}&=1-\frac{2r^2}{(r^2+g^2)^{3/2}} .
+\end{align}
+For these models use a local variable $s$ at the orbit as in Table~\ref{tab:models}. The squared couplings are $s r^2$, $s r^3/2$ and $s r^2$, respectively. Equation~\eqref{static} gives each entry after differentiating at fixed coupling. In particular a derivative taken at fixed $s$ before imposing stationarity would change the exponent.
+
+\begin{table}[tb]
+\caption{\label{tab:models}Exterior branches connected to Schwarzschild. The comparison column holds at nonzero coupling. The final column is the upper endpoint of the rational test interval for $s$.}
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Family & $s$ & $\rph$ & $D^{-1}$ & $1-U$ & $L$ & $s_{\rm test}$\\
+\midrule
+RN & $Q^2/r^2$ & $3/(1+2s)$ & $(1+2s)^2(1-s)$ & $2s$ & $<21/10$ & $1/4$\\
+Hayward & $2\ell^2/r^3$ & $3/(1+s)^2$ & $(1+s)^4(1-2s)$ & $6s/(1+s)$ & $>3$ & $8/125$\\
+Bardeen & $g^2/r^2$ & $3/(1+s)^{5/2}$ & $(1+s)^5(1-2s)$ & $5s/(1+s)$ & $<21/10$ & $14/125$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The black-hole ranges end at $Q^2=1$ or $\ell^2,g^2=16/27$, obtained by imposing a double horizon. The parameter increases strictly with $s$ up to the test endpoints. For RN the test reaches extremality exactly. For the other two branches it extends strictly beyond the extremal coupling. The lapse at the orbit is $(1-s)/3$ for RN and $(1-2s)/3$ for the other two. Thus the exterior orbit continuous from Schwarzschild cannot meet a horizon in the stated ranges. An additional larger orbit at the same coupling would have smaller $s$, contradicting monotonicity. Positivity of $U$ verifies instability.
+
+For each family $D$ decreases strictly. The signs in Table~\ref{tab:models} follow by subtracting the relevant line in the deficit plane and factoring the vanishing power of $s$. As an example the Hayward difference is
+\begin{equation}
+ 1-U-3(1-D)=
+ \frac{3s^2(4+2s-3s^2-2s^3)}{(1+s)^4(1-2s)}>0 .
+\end{equation}
+The quadratic zero explains why the upper line is particularly close near Schwarzschild. It also cautions against deciding the strict inequality by plotting nearly coincident curves.
+
+\subsection{A family with a triple inner horizon}\label{family}
+
+Use the rational family of Carballo-Rubio, Di Filippo, Liberati, Pacilio and Visser \cite{CR}, Eqs.~(12)--(15), with vanishing redshift function and $b_2=-u$. From here on $h$ denotes the outer horizon radius and $u$ the inner radius. Define
+\begin{equation}\label{metric}
+ N_s=(r-u)^3(r-h),\qquad F_s=N_s+2r^3-u r^2,\qquad A=B=N_s/F_s .
+\end{equation}
+For $0<u<h$ write $\alpha=2-3u-h$ and $a_2=3u(u+h)-u$. Completing squares in the denominator yields
+\begin{align}
+ F_s&=(r^2+\alpha r/2)^2+
+ u^3h\left(1-\frac{3h+u}{2uh}\,r\right)^2+\chi r^2,\nonumber\\
+ \chi&=a_2-\frac{\alpha^2}4-\frac{u(3h+u)^2}{4h}.\label{regular}
+\end{align}
+Consequently $\chi>0$ suffices for a pole-free function. At infinity $A=1-2/r+O(r^{-2})$ fixes the ADM mass, and $A=1+O(r^2)$ at the origin. The combinations $A''$, $A'/r$ and $(1-A)/r^2$ entering the orthonormal curvature stay finite there. The inner horizon is triple and the outer one simple. Regularity will mean this central curvature property and denominator control. We assume neither a matter realization nor dynamical stability. Zhang et al.\ \cite{Zhang} investigate images in an inner-extremal geometry. McMaken \cite{McM} gives a semiclassical instability caveat.
+
+\begin{proposition}[Constrained slice]\label{slice}
+On $h=2-3u$, $0<u\le1/10$, the metric \eqref{metric} has a unique exterior photon radius satisfying
+\begin{equation}
+ 3-\tfrac72 u<\rph<3-\tfrac{33}{10}u .
+\end{equation}
+Here $D$ decreases with $u$, $0<U<1$, and $L<21/10$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{regular} reduces the denominator test to positivity of $4(2-3u)(5-6u)-(6-8u)^2=4(1-u)(1-2u)$. The polynomial
+\begin{equation}\label{poly}
+ \mathcal P=\frac{(2A-rA')F_s^2}{2(r-u)^2}
+\end{equation}
+has one sign change in descending powers of $r-h$, and it has opposite signs at the two stated radii. Appendix~\ref{coeffs} supplies the coefficient tests. On the whole bracket put $r=3-ku$ with $33/10\le k\le7/2$. The same tests give positivity of $(1-D)/u$, $U$, $(1-U)/u$, $[(21/10)(1-D)-1+U]/u$ and the derivative of $A$ along the slice at fixed $r$. In these expressions $D$ and $U$ are the right sides of \seq{static} evaluated on the bracket. At the photon radius $\partial_r D=0$, so positivity of the lapse derivative gives strict decrease of $D$.
+\end{proof}
+
+\begin{corollary}
+At fixed scale each nonzero member of the four static ranges just considered lies outside the Kerr image in $(D,\asym,U)$. Each fixed point has positive distance from that image, yet the infimum of those distances along each static family is zero.
+\end{corollary}
+\begin{proof}
+Circularity forces $p=0$, and $D<1$ removes Schwarzschild. The inequalities exclude the polar comparator. The capped Kerr parameter set is compact and its image continuous. Taking the static coupling to zero gives the shared Schwarzschild limit.
+\end{proof}
+
+
+\section{An exact coincidence at the same mass and distance}\label{twin}
+
+\subsection{The matching problem}
+
+Free the outer radius $h$ in \seq{metric}. The photon radius is an unknown alongside the two metric parameters. Fix the polar Kerr target by
+\begin{equation}\label{target}
+ r_K=\frac{27}{10},\qquad a_K^2=\frac{2187}{3700},\qquad
+ D_K=\frac{8r_K^3}{27(r_K^2-1)},\qquad
+ U_K=\frac{1}{\pi^2}\Gamma\left(\frac{r_K^2+3}{2(r_K^2-3)}\right)^2 .
+\end{equation}
+The spin $a_K=0.768817976559\ldots$ follows from \seq{polarroot}. The target $U_K$ contains a complete elliptic integral. Replacing it by a terminating decimal would change the equation one needs to solve.
+
+\begin{theorem}[Static twin]\label{match}
+There exist $u,h$ with $0<u<h$ such that \seq{metric} is regular in the sense of \ssec{family} and has exactly one exterior photon radius. The parameters and radius have prefixes
+\begin{align}
+ u&=0.134495603396743145\ldots,\nonumber\\
+ h&=1.768656561158667164\ldots,\nonumber\\
+ \rph&=2.773878899950534758\ldots .
+\end{align}
+At the mass and distance of \seq{target}, the full centered critical curves coincide. At every angle their exponents and limiting contractions agree exactly.
+\end{theorem}
+
+\begin{proof}
+For $X=(r,u,h)$ use the residual
+\begin{equation}\label{residual}
+ \mathcal F(X)=\left(2A-rA',\ \frac{r^2}{27A}-D_K,\
+ A-\frac{r^2}2A''-U_K\right).
+\end{equation}
+All radial derivatives hold $u,h$ fixed. The following interval certificate establishes existence of an exact zero. The initial data are entries 50 through 61, numbered from one, in the accompanying file \texttt{src/seeds.tsv}. The first three give the center $m$ after rounding to binary midpoints at precision $P$. The next nine give a preconditioner $R$ in row order. For the closed cube $Q_P=\{X:\norm{X-m}_\infty\le\rho\}$, $\rho=2^{64-P}$, the tests at $P=256,512$ establish
+\begin{equation}\label{contract}
+ \norm{R\mathcal F(m)}_\infty<\rho/2,\qquad
+ \sup_{X\in Q_P}\norm{I-RJ_{\mathcal F}(X)}_\infty<1/2 .
+\end{equation}
+The second norm is the maximum absolute row sum. The implementation in \texttt{src/static.hpp} evaluates the quotient and its first two radial derivatives, then propagates a derivative in each of the three coordinate directions through these expressions over the full cube. It bounds every term before summing absolute values. The inequalities include uncertainty in the target and preconditioner. No accuracy assumption on the initial guess is necessary.
+
+For $T(X)=X-R\mathcal F(X)$, the mean value estimate on the convex cube gives
+\begin{equation}
+ \norm{T(X)-m}_\infty\le
+ \norm{R\mathcal F(m)}_\infty+\tfrac12\norm{X-m}_\infty<\rho .
+\end{equation}
+The map contracts there. Also $RJ_{\mathcal F}(m)$ is invertible by the second inequality of \seq{contract}, hence $R$ is invertible. The unique fixed point in the cube is therefore a zero of $\mathcal F$. The binary centers can differ at the two precisions. Both approximate the same decimal seed with rounding errors much smaller than the coarse radius $2^{-192}$. The fine cube of radius $2^{-448}$ lies inside the coarse one. This argument proves local uniqueness only.
+
+Over the certified box the tests give $0<u<h<r$ and $\chi>0$. The coefficient signs of \seq{poly} in descending powers of $r-h$ are $+,+,+,+,-,-,-$ (Appendix~\ref{coeffs}). Descartes' rule leaves precisely the one exterior root just found. Since $U_K>0$, it is unstable. The exterior potential vanishes at the horizon and tends to zero at infinity, so this is the accessible maximum. Equations~\eqref{static} and \eqref{residual} give identical $D$ and $U$. Both curves are circles about the line of sight, with constant positive $\gamma$, proving the assertions.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/separation.pdf}
+\caption{\label{fig:strip}Circular comparisons at fixed angular scale. The polar Kerr branch lies between the two dashed lines, meeting them at Schwarzschild. Points on the vertical guide have exactly the diameter in \seq{target}. The open circle locates the free two-parameter static solution on top of Kerr. The constrained slice and the other three static examples lie outside the strip. The lines leading to names serve only to label the points.}
+\end{figure}
+
+\subsection{What the certificate says about nearby solutions}
+
+The Jacobian in \seq{contract} is nonsingular at the zero. As one varies $r_K$ near $27/10$, the target is smooth and the implicit function theorem supplies a local branch of triples $(r,u,h)$ solving \seq{residual}. The strict horizon ordering, denominator bound and signs in the exterior root count persist by continuity. Thus the match of the two geometric quantities persists for nearby polar targets. This consequence of the certificate supplies neither a numerical size for that neighborhood nor a classification of all matching metrics.
+
+A separate calculation checks the root using the optical potential
+\begin{equation}
+ \mathcal H(r)=\frac{r^2}{A}=r^2+\frac{r^4(2r-u)}{(r-u)^3(r-h)},\qquad
+ C_K=\frac{(r_K^2+a_K^2)^2}{\Delta(r_K)} .
+\end{equation}
+At stationarity $\mathcal H''=2U/A^2$ for $A=B$. Thus another residual is
+\begin{equation}
+ \left(\mathcal H-C_K,\ \mathcal H',\ r^4\mathcal H''-2C_K^2 U_K\right).
+\end{equation}
+Starting near $(2.8,0.15,1.75)$ with a newly computed inverse Jacobian, the independent calculation uses a cube of radius $10^{-145}$. The largest displacement divided by that radius is below $3.3\times10^{-23}$ and the largest derivative row sum below $1.5\times10^{-142}$. The same calculation checks denominator positivity on 32 subintervals up to the horizon. For $r\ge h$ the two terms $N_s$ and $r^2(2r-u)$ in $F_s$ already have strictly positive sum. This second route checks the choice of residual and differentiation as well as the decimal transcription.
+
+\subsection{The two signals that survive}\label{signals}
+
+The common observables are
+\begin{align}
+ d_H=d_V&=10.006802138056227\ldots,\nonumber\\
+ \gamma&=2.816904070975603\ldots,\qquad
+ w=0.0597907644268359\ldots .
+\end{align}
+Figure~\ref{fig:strip} places this point among the equal-size comparators. Table~\ref{tab:equal} shows how much the contraction can change even when no diameter changes. The exponential amplifies small additive shifts of $\gamma$ into fractional shifts of $w$.
+
+\begin{table}[tb]
+\caption{\label{tab:equal}Equal-size comparisons for \seq{target}. The last two columns give model divided by polar Kerr minus one, in percent. Zeros in the twin row are exact.}
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Parameter & $\gamma$ & $w$ & $\Delta\gamma/\gamma_K$ & $\Delta w/w_K$\\
+\midrule
+Kerr & $a^2=2187/3700$ & 2.81690407 & 0.05979076 & 0 & 0\\
+RN & $Q^2=0.2129133773$ & 3.05817095 & 0.04697353 & $+8.5650$ & $-21.4368$\\
+Hayward & $\ell^2=0.4370241818$ & 2.74283034 & 0.06438785 & $-2.6296$ & $+7.6886$\\
+Bardeen & $g^2=0.2074733355$ & 2.93390856 & 0.05318874 & $+4.1537$ & $-11.0419$\\
+Slice & $u=0.05176049466$ & 2.96883879 & 0.05136292 & $+5.3937$ & $-14.0956$\\
+Twin & Theorem~\ref{match} & 2.81690407 & 0.05979076 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ray in a static metric makes a half-turn in its orbital plane. In Kerr, even at zero axial angular momentum, the term $a(P-1)$ survives. Equations~\eqref{poleclock} and \eqref{staticdelay} give, with $m_c=a_K^2/B_c^2$,
+\begin{align}
+ \delta_K-\delta_{\rm s}
+   &=\frac{2a_K(r_K+1)}{(r_K-1)B_c}K(m_c)
+    \simeq 1.0569423663\ {\rm rad},\label{gapangle}\\
+ \tau_{\rm s}-\tau_K
+   &= B_c[\pi-2E(m_c)]
+    \simeq 0.0931985415\,GM/c^3 .\label{gaptime}
+\end{align}
+In the last line the expression on the right of the equality is in mass units. The Kerr advance is $4.1985350198480648\ldots$ rad and the static advance is $\pi$. The gap is strictly between zero and $\pi$, so it also equals the shortest unsigned distance modulo $2\pi$. The Kerr and static delays in mass units are respectively $15.6254494999339729\ldots$ and $15.7186480414220394\ldots$.
+
+\begin{corollary}[Clock test]
+Every rotating polar Kerr solution has strictly shorter delay per half-libration than a spherical static photon orbit with the same $B_c$, using a common mass and asymptotic time normalization.
+\end{corollary}
+\begin{proof}
+For a rotating polar orbit $0<m_c<1$. The integrand of $E(m_c)$ is at most one everywhere and strictly smaller on an interval of positive length. Thus $2E(m_c)<\pi$. Equality at zero spin explains the Schwarzschild exception.
+\end{proof}
+
+A calibrated clock accordingly breaks the displayed degeneracy independently of the rotation. Both tests need a way to index repeated features or correlation peaks and to eliminate aliases. A stationary uniform circle supplies neither a clock nor an angular marker. Hadar et al.\ \cite{Hadar} develop the correlation approach for stochastic emission. Their method gives physical context for the increments, while Eqs.~\eqref{gapangle} and \eqref{gaptime} specify the geometric separations for this particular pair.
+
+
+\section{Finite crossings and a simultaneous two-width match}\label{finite}
+
+\subsection{A source prescription with an unambiguous width}
+
+The limiting law describes normal offsets near an orbit. At finite order the ray integrates the potential all the way to its source. Spherical images, higher-order gaps, hotspots, thick-ring visibility corrections and emission-dependent biases have been studied in Refs.~\cite{Wiel,Gaps,Hot,Jia,Urso,Bias}. To isolate a question that can be answered without a brightness fit, take a transparent, arbitrarily thin equatorial annulus viewed on axis. Assume nonzero emissivity over its entire radial support and that individual orders can be separated. Use Boyer--Lindquist radius in Kerr and areal radius for the static metrics. Equal numerical edges across the geometries specify a coordinate prescription. There is no assumption of equal proper radial thickness or of stable circular material orbits.
+
+Trace an inward ray backward from the observer. Number its equatorial crossings $n=0,1,\ldots$ starting with the first. For the impact radius $\beta_n(r_s)$ of an edge at $r_s$ define
+\begin{equation}\label{defwidth}
+ W_n(x,y)=\beta_n(y)-\beta_n(x),\qquad R_{21}=\frac{W_2}{W_1},
+ \qquad x<y .
+\end{equation}
+The width is the radial extent of the support of a single crossing. The profiles may have any positive intensity on that support. A full width at half maximum or a Gaussian width extracted from visibilities is a different observable. Our examples use
+\begin{equation}
+ {\rm A}=[2.16,2.40],\qquad {\rm B}=[2.45,2.60] .
+\end{equation}
+For each benchmark the edges lie outside the horizon and inside the exterior photon radius. In particular these are illustrative inner sources. Occultation, absorption or an optically thick photosphere can remove the crossings from view.
+
+\subsection{Exact travel equations}
+
+Write $v=1/r$ in the radial integrals. For the polar Kerr observer, $\lambda=0$ and $\eta=\beta^2-b$. The initial quarter-libration and $n$ additional half-librations require
+\begin{equation}\label{kerrtravel}
+ \int_0^{1/r_s}\frac{\beta\dd v}
+ {\sqrt{(1+bv^2)^2-(1-2v+bv^2)v^2\beta^2}}
+ =(2n+1)K(b/\beta^2).
+\end{equation}
+Indeed, dividing the incoming radial Mino integral by its $r^2$ scale under the change of variable gives the denominator in \seq{kerrtravel}. The polar integral from the axis to the equator is $K(b/\beta^2)/\beta$. The spherical counterpart follows from the azimuth equation,
+\begin{equation}\label{statictravel}
+ \int_0^{1/r_s}\frac{\beta\sqrt{A/B}\dd v}{\sqrt{1-A v^2\beta^2}}
+ =(2n+1)\frac{\pi}{2},
+ \qquad A=A(1/v),\quad B=B(1/v).
+\end{equation}
+At $b=0$ these agree in Schwarzschild. They refer to the subcritical inward branch, with $\beta<B_c$ and $\beta^2>b$ for the rotating rays.
+
+\begin{lemma}\label{impact}
+On the source intervals used here, each travel equation has a unique subcritical solution for the specified order. It is continuous and strictly increasing in $r_s$.
+\end{lemma}
+\begin{proof}
+At fixed $v$ a factor $\beta/\sqrt{P-Q\beta^2}$ has derivative $P/(P-Q\beta^2)^{3/2}>0$ for the positive $P$ here. The angular side is constant or decreases with $\beta$. For the spherical metric the travel angle starts at zero. In rotating Kerr the angular side diverges as $\beta\downarrow a$ while the radial integral remains bounded. In both cases the radial integral diverges logarithmically as $\beta\uparrow B_c$ because the path crosses the double root at criticality. The static maximum is the exterior one already counted. For polar Kerr the critical radius is the unique exterior stationary point of $(r^2+b)^2/\Delta$, by \seq{polarroot}. Thus there is no intervening obstruction. At a subcritical solution the integrals are smooth, the derivative of left minus right in $\beta$ is positive, and increasing $r_s$ decreases the upper limit. Implicit differentiation proves the claim.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/widths.pdf}
+\caption{\label{fig:widths}Limiting contraction (short vertical stroke) and finite support ratio for two specified sources (filled circle and open square). The two highlighted metrics have the same limiting contraction. For either of them moving the annulus shifts the ratio more than exchanging the metrics at fixed annulus. Schwarzschild supplies an independent control.}
+\end{figure}
+
+\begin{table}[tb]
+\caption{\label{tab:finite}Support ratios from the two travel equations. Entries in the last two columns are $100\,|R_{21,K}/R_{21,m}-1|/3$ for the same known annulus, exact circle and size, with model $m$ taken as true. The Schwarzschild control has a different size.}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & $R_{21}$ (A) & $R_{21}$ (B) & A tolerance (\%) & B tolerance (\%)\\
+\midrule
+Schwarzschild & 0.04862081 & 0.04727316 & --- & ---\\
+Polar Kerr & 0.06596172 & 0.06372784 & --- & ---\\
+RN & 0.05241821 & 0.05087950 & 8.612 & 8.417\\
+Hayward & 0.07204583 & 0.06914717 & 2.815 & 2.612\\
+Bardeen & 0.05944041 & 0.05753075 & 3.657 & 3.591\\
+Constrained slice & 0.05738089 & 0.05558747 & 4.985 & 4.881\\
+Static twin & 0.06682707 & 0.06449851 & 0.432 & 0.398\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The disjoint intervals behind Table~\ref{tab:finite} disprove a source-independent identity $R_{21}=w$ even in Schwarzschild, where $w=e^{-\pi}\simeq0.04321392$. The static twin shifts the Kerr ratio by $+1.312\%$ for A and $+1.209\%$ for B. Figure~\ref{fig:widths} shows the larger effect of moving the source. It is natural to ask if observing both widths in absolute units, instead of compressing them to a ratio, removes the freedom. The following test answers that question.
+
+\subsection{One annulus for both orders}
+
+\begin{theorem}[Simultaneous support widths]\label{both}
+At the mass and distance of Theorem~\ref{match} there exists a single transparent equatorial annulus in the static twin whose $W_1$ and $W_2$ both equal those of polar Kerr annulus A.
+\end{theorem}
+\begin{proof}
+Denote the twin impacts by $B_j(s)$ and the two Kerr target widths by $w_j^A$, $j=1,2$. Define $E_j(x,y)=B_j(y)-B_j(x)-w_j^A$. The certified brackets for the targets are
+\begin{align}
+ w_1^A&\in[0.05225992180510,0.05225992181490],\\
+ w_2^A&\in[0.00344715456639,0.00344715457361].
+\end{align}
+Four extra impact brackets suffice for the following outward witness intervals. Here both errors are multiplied by $10^5$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$[x,y]$ & $10^5 E_1$ & $10^5 E_2$\\
+\midrule
+$[2.16,2.376]$ & $[-29.060063,-29.060061]$ & $[3.174848,3.174850]$\\
+$[2.40,2.648]$ & $[24.458727,24.458729]$ & $[-5.910245,-5.910243]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $2.16\le x\le2.40$ set
+\begin{equation}
+ y(x)=B_1^{-1}(B_1(x)+w_1^A).
+\end{equation}
+The positive first-width error at the right witness guarantees that the argument is below $B_1(2.648)$ for the whole interval. By Lemma~\ref{impact} this is a continuous choice with $x<y(x)<2.648$ and $E_1=0$. The negative first-width error at the left witness requires $y(2.16)>2.376$, increasing the already positive second error. At the right endpoint $y(2.40)<2.648$ decreases the already negative second error. The intermediate value theorem applied to $E_2(x,y(x))$ gives the simultaneous zero.
+\end{proof}
+
+No floating estimate of the matching edges enters the proof. The two widths use the same edges within each geometry, and the two geometries may use different edges. Matching the differences of impact radii does not equate the four individual image-edge positions. In particular the result leaves open a test with positional information, measured brightness, polarization, variability or a full visibility function. For the stipulated observables with freely varying edges, arbitrarily fine precision alone cannot guarantee identification.
+
+\section{Scale, priors and conditional precision}\label{inference}
+
+\subsection{What changes when the angular scale floats?}
+
+Fix a spherical model with $\gamma_{0,*}\le\gamma_m\le\pi$. Section~\ref{polar} gives a unique matching polar Kerr spin and \seq{vertical} then fixes $D_K$. If $\rg$ is free, choose
+\begin{equation}\label{scale}
+ \frac{\theta_{g,K}}{\theta_{g,m}}=\sqrt{\frac{D_m}{D_K}} .
+\end{equation}
+The angular diameters, asymmetry and exponent agree exactly everywhere. At zero spin the inclination remains arbitrary. The construction imposes no mass prior. It shows why a fixed-scale separation may disappear even for the branches excluded by Theorem~\ref{stripth} and Proposition~\ref{slice}.
+
+\begin{table}[tb]
+\caption{\label{tab:scale}Rescaling for the four separated examples of Table~\ref{tab:equal}. The second and third columns locate exact matches of angular size and exponent when the mass-to-distance ratio is free. The last column gives the fractional diameter shift at the endpoint of the respective static branch, in percent.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Matching spin & $\theta_{g,K}/\theta_{g,m}$ & Endpoint shift (\%)\\
+\midrule
+RN & 0.42427191 & 0.97296195 & $-23.01996$\\
+Hayward & 0.83062613 & 1.00764867 & $-5.37355$\\
+Bardeen & 0.64049534 & 0.98728215 & $-12.93448$\\
+Constrained slice & 0.59140531 & 0.98333925 & $-7.10145$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The polar equation is strictly monotone, so signs at bracketing radii certify the matches in Table~\ref{tab:scale}. Restoring independent stellar-orbit information could exclude a required scale ratio. In particular the inference from an accurately calibrated angular mass scale differs from one using an unrestricted size nuisance parameter. Absolute time delays additionally require a calibration of mass itself.
+
+\subsection{Calibrated size summaries}
+
+For a circular angular diameter $d_{\rm ang}$ define $\Delta_{\rm size}=d_{\rm ang}/(6\sqrt3\,\rg)-1$. For the common geometric diameter in Theorem~\ref{match} this gives
+\begin{equation}
+ \Delta_{\rm size}=\sqrt{D_K}-1=-0.037095015310985\ldots
+                 \simeq-3.7095015311\% .
+\end{equation}
+Compare this value with selected Event Horizon Telescope (EHT) summaries. M87* Paper VI \cite{Mstellar}, Eqs.~(31)--(32), defines a calibrated mass-scale comparison $\theta_{g,{\rm EHT}}/\theta_{g,{\rm dyn}}-1$. The stellar-dynamical comparison gives $-0.01\pm0.17$. Treating this as a fractional diameter interval requires a transferable image-to-size calibration. For Sgr A*, Paper VI \cite{Galactic}, Table~2 and Sec.~5, gives the fiducial eht-imaging and GRMHD results $-0.08^{+0.09}_{-0.09}$ and $-0.04^{+0.09}_{-0.10}$ under the VLTI and Keck priors, respectively. These are alternative 68\% summaries for the same source.
+
+\begin{table}[tb]
+\caption{\label{tab:eht}Conditional size comparisons. The last column multiplies the chosen dimensionless diameter by the nominal angular scale. It is a prediction under that choice of scale. The rows contain no resolved subring-width measurements.}
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Calibration & Interval used & $\rg$ ($\mu$as) & $d_{\rm ang}$ ($\mu$as)\\
+\midrule
+M87*, stellar & $[-0.18,0.16]$ & 3.62 & 36.22\\
+Sgr A*, VLTI & $[-0.17,0.01]$ & 5.125 & 51.28\\
+Sgr A*, Keck & $[-0.14,0.05]$ & 4.92 & 49.23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The common shift lies inside all three intervals of Table~\ref{tab:eht}. With the same conditional calibration, extremal RN lies outside all three, and the Hayward, Bardeen and constrained-slice ranges lie inside. The last assertion follows from monotonicity and the endpoint shifts in Table~\ref{tab:scale}, using $u=0.1$ for the slice. No posterior is combined or refitted. Direct and lensed light can blend in a measured bright ring. A calibrated shadow estimate, a critical-curve diameter and a measured brightness diameter have different relations to the source.
+
+\subsection{A decision rule with a specified norm}\label{decision}
+
+Assume $D$ exact, a static model $m$ true, and a common tolerance $\sigma$ on fractional error in $O=\gamma_{\rm top}$ or $O=e^{-\gamma_{\rm top}}$ and absolute error in $\asym$. Use a rectangular test with half-width $3\sigma$ in these coordinates. For a target in the allowed size range the threshold is
+\begin{equation}\label{minimax}
+ \sigma_*=\frac13\min_{K:\ D_K=D_m}
+ \max\left\{\asym_K,\left|O_K/O_m-1\right|\right\}.
+\end{equation}
+A strictly smaller tolerance excludes all capped Kerr points in this model-centered experiment. The factor three defines the test. It has no assumed confidence coverage. If circularity is exact as well, the minimum reduces to the polar discrepancy divided by three. Interchanging which model is true changes the denominator.
+
+At fixed $D$ the top radius and $z$ are fixed. Increasing $p$ increases $\asym$ by \seq{derivp} and decreases the top exponent because $H$ decreases at that radius. For RN, Bardeen and the slice the static exponent exceeds the polar comparator, so both choices of discrepancy increase and the closest Kerr point is polar. For the chosen Hayward case the signed discrepancy initially decreases. The first intersection with the increasing asymmetry minimizes the maximum. In detail the functions to intersect with $\asym$ are $\gamma_{\rm top}/\gamma_m-1$ and $1-\exp(\gamma_m-\gamma_{\rm top})$. Both are still positive at their respective intersections, at
+\begin{equation}
+ p_\gamma=0.2985682071\ldots,\qquad
+ p_w=0.3358093056\ldots .
+\end{equation}
+The interval tests bracket these roots in $[0.1,0.55]$ and check the spin cap. After the first crossing the asymmetry alone is at least the attained maximum. This gives a global minimizer even if the absolute discrepancy later reverses direction.
+
+\begin{table}[tb]
+\caption{\label{tab:decision}Model-centered tolerances $100\sigma_*$ in percent. Each pair uses the top exponent and the limiting contraction, respectively. The two right columns fix the Kerr inclination in addition to the size. The twin has exact overlap when the pole is allowed.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Free $i$ & $17\degr$ & $30\degr$\\
+\midrule
+RN & 2.630 / 9.095 & 2.966 / 10.424 & 3.806 / 13.932\\
+Hayward & 0.298 / 0.385 & 0.525 / 1.410 & 0.727 / 1.148\\
+Bardeen & 1.329 / 4.137 & 1.680 / 5.311 & 2.556 / 8.409\\
+Constrained slice & 1.706 / 5.469 & 2.052 / 6.685 & 2.918 / 9.892\\
+Static twin & 0 / 0 & 0.365 / 1.044 & 1.277 / 3.799\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an imposed Kerr inclination $i<\pi/2$ take $p=\sqrt z\tan i$ if $z+p^2\le\capspin^2$. At the common size the spins for $17\degr$ and $30\degr$ are $0.80394662$ and $0.88775453$, with asymmetries $0.005400025$ and $0.021814443$. The spherical metric has no preferred axis. Thus the nonzero twin entries in Table~\ref{tab:decision} depend on an additional Kerr prior. They do not contradict the polar coincidence. At $i=\pi/2$ the vertical diameter stays at its Schwarzschild value and cannot match a smaller target.
+
+If exact circle and diameter select the polar comparator, \seq{gapangle} gives a tolerance of about $0.35231$ rad using the shortest angular distance, or $11.2145\%$ relative to $\pi$ on the chosen lift. Equation~\eqref{gaptime} gives $|\tau_K/\tau_{\rm s}-1|/3\simeq0.19764\%$ in calibrated mass units. In contrast, the tolerances of Table~\ref{tab:finite} require the same known annulus. Allowing its two edges to vary leads to Theorem~\ref{both}. Uncertainty on $D$, correlated errors and a different norm would each change \seq{minimax}.
+
+\subsection{Implications for space VLBI}
+
+The Black Hole Explorer (BHEX) science and mission studies of Lupsasca et al., Galison et al.\ and Johnson et al.\ \cite{BHEX,Galison,Vision} motivate the distinction between the first lensed ring and the critical curve. Instrument noise and source fluctuations affect that first ring \cite{Noise}. Keeble, C\'ardenas-Avenda\~no and Palumbo \cite{Keeble} test inference from two first-ring diameters. Farah et al.\ \cite{Bright} use size and the width of the \emph{azimuthal brightness profile}. Neither observable is the radial support ratio of \seq{defwidth}. The multi-ring interferometric phase studied in Ref.~\cite{Phase} also differs from the geodesic azimuthal advance.
+
+The $17\degr$ and $30\degr$ examples follow the fiducial M87* and Sgr A* angles in the dual-cone Fisher forecast of Farah et al.\ \cite{Fisher}. These are illustrative priors. Target resolution \cite{Resolve} and Kerr--Hayward discrimination using GRMHD and polarized transfer \cite{Buko} address additional pieces of the inference problem. A forecast for a particular array would require baseline sampling, thermal noise, scattering, calibration, source variability and a visibility likelihood. No universal covariance for two isolated radial widths and two increments follows from the geometric equations. The counterexample therefore limits a specified summary of the data. It leaves the discriminating power of the full experiment open.
+
+
+For a local comparison that keeps the coupling normalization explicit, Appendix~\ref{eft} applies the same size constraint to three effective metric perturbations. Even there the leading change in the finite ratio depends on the chosen edges. Appendix~\ref{cert} separates the analytic, formal and numerical parts of the evidence.
+
+\section{Conclusion}
+
+The minimum of the Kerr exponent belongs to an interior orbit, and its location is determined by a cubic for every finite cap. The sharp upper endpoint survives at either equatorial end of the shell. These conclusions concern a return in polar motion. The clock needed to convert that return to a time rate is itself an observable that can distinguish geometries.
+
+At known scale the two projected extrema invert the Kerr map after removing orientation symmetries. On its circular part the map obeys a rational inequality strong enough to rule out several static branches. A particular regular static family crosses that restriction once its second horizon radius is allowed to vary independently. The interval calculation identifies a member matching the whole circle and the exponent. The finite-ray argument then shows precisely how much more can agree when the observer does not know the edges of the source.
+
+For the matched pair, the two signed differences in Eqs.~\eqref{gapangle} and \eqref{gaptime} give complementary tests. An experiment using them must identify corresponding orders and either a direction or a time reference. If instead it fits a single bright ring, the mapping from that fit to the geometric observables becomes part of the inference. The relevant question for such an experiment is which of these data survive radiative transfer and sampling.
+
+\subsection*{Data availability}
+The accompanying code and certificate archive includes the interval endpoints, display tables, seeds, proof source, numerical and formal transcripts, independent checks and vector figure sources. The table keys and reproduction commands are documented in its guide.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{A uniform width fit at two inclinations}\label{fit}
+
+The circlipse construction of Ref.~\cite{Shape}, Eq.~(40), motivates the full width
+\begin{equation}
+ C(\xi)=c_0+\sqrt{X_0^2\xi^2+Y_0^2(1-\xi^2)},\qquad
+ \epsilon=\max_{0\le\xi\le1}\frac{|d(\xi)-C(\xi)|}{d_V}.
+\end{equation}
+Choose $m_d=d(1/\sqrt2)$ at a spin knot. The values at the two axes and the diagonal suggest
+\begin{equation}
+ c_0=\frac{d_V^2+d_H^2-2m_d^2}{2(d_V+d_H-2m_d)},\qquad
+ X_0=d_H-c_0,\qquad Y_0=d_V-c_0 .
+\end{equation}
+If $c_0\ge d_H$, use $c_0=d_H-(d_V-d_H)/1000$ before setting the axes, relinquishing the diagonal condition. Circles are represented exactly. For noncircular knots the computation checks positive offset, positive horizontal axis and $Y_0>X_0$. Table~\ref{tab:resid} encloses the error of this particular construction. Its upper bounds also bound the optimal supremum error from above. Its lower bounds apply only to the constructed fits.
+
+\begin{table}[tb]
+\caption{\label{tab:resid}Selected fixed-spin fits to geometric full widths. The intervals enclose the supremum over continuous normal angle. The asymmetry and the fit residual measure different properties of a curve.}
+\centering
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$a$ & $i$ & $d_H$ & $d_V$ & $\asym$ (\%) & $\epsilon$\\
+\midrule
+0.99 & $17\degr$ & 9.62052 & 9.75584 & 1.3871 & $[1.398,1.434]\times10^{-6}$\\
+0.9999 & $17\degr$ & 9.59498 & 9.73927 & 1.4815 & $[1.250,1.296]\times10^{-6}$\\
+0.9999 & $30\degr$ & 9.46460 & 9.88256 & 4.2293 & $[5.296,5.443]\times10^{-5}$\\
+0.9999 & $50\degr$ & 9.15069 & 10.13376 & 9.7009 & $[1.841,1.858]\times10^{-3}$\\
+0.9999 & $90\degr$ & 9.02440 & 10.39230 & 13.1627 & $[5.588,5.718]\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Between normal angles}
+
+By Lemma~\ref{visible},
+\begin{equation}\label{curv}
+ h''(\xi)=\frac{-2p^2}{x^2 f'(r)},\qquad
+ f'(r)=\frac{x(3r^4-6zr^2-z^2)}{4J^{3/2}} .
+\end{equation}
+On a cell in $\xi$, the two radii are enclosed by the hulls of their respective endpoint brackets. For $A_0=Y_0^2$ and $B_0=Y_0^2-X_0^2$, $C''=-A_0B_0/(A_0-B_0\xi^2)^{3/2}$. The error of linear interpolation of a twice differentiable function on a cell of length $l$ is bounded by $l^2\sup|f''|/8$, by the two-node remainder. Apply this bound to $(d-C)/d_V$, using \seq{curv} for both supports. The larger endpoint magnitude plus the remainder bounds the whole cell. Adaptive subdivision reduces this upper bound toward the lower estimate from sampled values. Any nonfinite interval forces further subdivision. The output separates the two estimates and rounds their endpoints outwards.
+
+\subsection{Between spin knots}
+
+Divide $[0,\capspin]$ into $n$ equal steps in $a$. Interpolate $c_0,X_0,Y_0$ linearly in spin. At zero spin use the horizontal axis of the first positive knot for both axes and choose the offset to give $6\sqrt3$. This avoids a singular coefficient choice at the circle. An angular error bound at each knot still leaves two interpolation errors, one from the true width and one from the interpolated norm.
+
+For $i=17\degr$ take $(l_0,n)=(1.89,1024)$, and for $i=30\degr$ take $(1.49,512)$. The code verifies $N+2p\sqrt J<0$ at $r=l_0$ at the cap, and $l_0^2>2\capspin^2\cos^2 i$. At that radius $N$ increases with spin, as does $p\sqrt J$ by the second inequality. Hence all visible radii exceed $l_0$, including when $l_0$ lies below the horizon. Put
+\begin{equation}
+ s=\sin i,\quad c_i=\cos^2 i,\quad
+ w_0=\capspin^2 c_i/l_0^2,\quad J_l=l_0^3(1-w_0),\quad X_l=l_0-1 .
+\end{equation}
+At fixed $\xi$ let $H_0(r,a)=2\sqrt J/x+p\xi(r+1)/x$. On the stationary solution $H_{0,rr}=2f'/x^2$ and
+\begin{equation}
+ h_{aa}=H_{0,aa}-H_{0,ar}^2/H_{0,rr}.
+\end{equation}
+This second term accounts for the motion of the orbit with spin. Differentiating $J=r(r^2-a^2c_i)$ and using $J\ge r^3(1-w_0)$ and increasing $x/\sqrt r$ gives
+\begin{align}
+ f'&\ge S_0=\frac{X_l(3-6w_0-w_0^2)}{4\sqrt{l_0}}>0,\qquad
+ |H_{0,aa}|\le T_0=\frac{2l_0 c_i}{X_l\sqrt{J_l}(1-w_0)},\nonumber\\
+ |xH_{0,ar}|&\le U_0=\frac{2s}{X_l}+
+ \frac{2\capspin c_i}{X_l\sqrt{J_l}}+
+ \frac{3\capspin c_i}{l_0^{3/2}(1-w_0)^{3/2}} .
+\end{align}
+Consequently $|d_{aa}|\le2H_*$ with $H_*=T_0+U_0^2/(2S_0)$. For the interpolated vector $(X_0\xi,Y_0\sqrt{1-\xi^2})$ the second derivative of its norm in the unit interpolation variable is bounded by the squared speed divided by the minimum length. Bound the latter from below by the smaller neighboring horizontal axis $m_0$. With $E_j$ the \emph{absolute} knot error bound, the full normalized bound on a spin cell is
+\begin{equation}
+ \frac1{9}\left[
+ \max(E_j,E_{j+1})+\frac{2H_*}8\left(\frac{\capspin}{n}\right)^2+
+ \frac{\max\{(\Delta X_0)^2,(\Delta Y_0)^2\}}{8m_0}\right].
+\end{equation}
+Using $9$ is conservative by \seq{globald}. The peak upper estimates across cells were approximately $2.3809\times10^{-6}$ and $9.40786\times10^{-5}$. Strict interval comparisons prove, uniformly over spin and normal angle,
+\begin{equation}
+ \epsilon<2.4\times10^{-6}\quad(i=17\degr),\qquad
+ \epsilon<10^{-4}\quad(i=30\degr).
+\end{equation}
+The interpolated coefficients need not reproduce separately constructed fits between knots. The argument gives no corresponding uniform ceiling at other inclinations.
+
+\section{Polynomial sign certificates}\label{coeffs}
+
+For a polynomial $P(r)$ of degree $n$ on $[a,b]$ form
+\begin{equation}
+ (1+z)^n P\left(\frac{a+bz}{1+z}\right),\qquad z\ge0 .
+\end{equation}
+Nonnegative coefficients and positive endpoint values suffice for strict positivity. For a box, apply the substitution separately in each coordinate. Each face selects leading or constant coefficients of the transformed polynomial in the coordinates fixed at endpoints. The positive corner checks ensure that each such restriction retains a positive term. For rational functions the implementation tests numerator and denominator with the same overall sign, fixed at the lower corner. Common vanishing factors must be canceled first.
+
+For \seq{stripcert}, in order, the numerators after cancellation, up to positive factors, are
+\begin{align}
+ &-616r^4+1401r^3+1683r^2-225r-675,\nonumber\\
+ &20r^6-57r^5+141r^4-162r^3-306r^2+27r+81 .
+\end{align}
+The remaining denominator factors are positive constants, $r^2-1$ and either $11r^2+45$ or $(r^2+15)(5r^2+3)$. The same substitution on Table~\ref{tab:models} tests $(1-D)/s$, $-D'$, the derivative of the squared coupling, and the difference from the separating line divided by $s$ for RN and Bardeen or $s^2$ for Hayward. The script \texttt{src/algebra.py} constructs the rational functions directly from the metric expressions.
+
+For \seq{metric}, expand $\mathcal P$ from \seq{poly} as $\sum_{j=0}^6 c_j(r-h)^{6-j}$. With $d=h-u$ the coefficients are
+\begin{align}
+ c_0&=1,\quad c_1=4d+1,\quad c_2=6d^2+3h-4u,\nonumber\\
+ 2c_3&=8d^3+4h^2-21hu+3u^2,\nonumber\\
+ 2c_4&=2d^4-4h^3-15h^2u+5hu^2,\nonumber\\
+ 2c_5&=-h^2(2h-u)(3h+u),\qquad
+ 2c_6=-h^3d(2h-u).
+\end{align}
+For the constrained slice the positive quantities tested on $[0,1/10]$ are $c_0,\ldots,c_3,-c_4/u,-c_5,-c_6$, together with $\mathcal P(3-33u/10)/u$ and $-\mathcal P(3-7u/2)/u$. The bivariate tests of Proposition~\ref{slice} then use the closed rectangle in $(u,k)$ after substitution and cancellation. For the free twin the sign checks use the entire interval box of Theorem~\ref{match}. The last two coefficients have negative sign just from $h>u>0$.
+
+
+\section{Local response to metric perturbations}\label{eft}
+
+\subsection{Equal-size derivatives}
+
+A restricted way of varying the metric is to specify its leading effective-field-theory correction. Work in areal radius at fixed asymptotic mass, with minimally coupled photons and a differentiable exterior branch. Write
+\begin{equation}
+ A=F+\varepsilon f+o(\varepsilon),\quad B=F+\varepsilon g+o(\varepsilon),
+ \qquad F=1-2/r .
+\end{equation}
+Assume the expansion holds through the required radial derivatives near the orbit. At Schwarzschild $\partial_r D=0$ at the photon radius and $F-r^2F''/2=1$ identically. Thus neither first variation requires the displaced radius. Dots denote coupling derivatives at zero,
+\begin{equation}\label{dot}
+ \dot D=-3f(3),\qquad \dot U=[3(g-f)+f-r^2 f''/2]_{r=3}.
+\end{equation}
+Polar Kerr has $D=1-b/9+O(b^2)$ and $U=1-5b/18+O(b^2)$. These follow by expanding \seq{vertical} and differentiating the kernel in \seq{Gamma} at $q=1$. At equal size $b=-9\dot D\varepsilon+o(\varepsilon)$ on the side $\dot D\varepsilon<0$. Subtracting the Kerr tangent gives
+\begin{align}
+ C&=\tfrac12(\dot U-5\dot D/2),\nonumber\\
+ \gamma_m/\gamma_K-1&=C\varepsilon+o(\varepsilon),\qquad
+ w_m/w_K-1=-\pi C\varepsilon+o(\varepsilon).
+\end{align}
+The algebra transcript labels the unhalved difference $2C$. The factor of two comes from taking the square root of $U$.
+
+For clarity the conventions used to evaluate \seq{dot} are given explicitly. Put $v=1/r$.
+\begin{enumerate}
+\item For the cubic curvature contraction of Calmet and Kuipers \cite{Cubic}, Eqs.~(11)--(15), take $\varepsilon=\alpha_3/(G_N M)^4$, $\alpha_3=16\pi G_N^2 c_6$ in natural units. The functions are $f=40v^7$ and $g=8v^6(27-49v)$.
+\item For the quartic contraction of Cardoso et al.\ \cite{Quartic}, Eqs.~(1), (5) and (6), the Lagrangian contains $R-(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})^2/\Lambda^6$ with $\varepsilon=(M\Lambda)^{-6}$ in geometric mass units. Here $f=-1024v^9+1408v^{10}$ and $g=-4608v^9+8576v^{10}$. A signed coefficient $+c_4$ of $(R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma})^2$ instead gives $\varepsilon=-c_4/M^6$. Positive $\varepsilon$ in the quoted convention exceeds the Kerr size ceiling near zero.
+\item For the leading nonspinning Einstein--dilaton--Gauss--Bonnet (EdGB) response use the quadratic-gravity solution of Yunes and Stein \cite{EdGB}, Eqs.~(10)--(11), on the Ricci-flat background. Their $\varepsilon=\zeta=\alpha_3^2/(\beta\kappa M^4)$ uses a scalar coupling $\alpha_3$ unrelated to the cubic one above. Expanding the inverse radial metric consistently gives
+\begin{align}
+ f&=\tfrac13 v^3(1+26v+66v^2/5+96v^3/5-80v^4),\nonumber\\
+ g&=v^2(1+v+52v^2/3+2v^3+16v^4/5-368v^5/3).
+\end{align}
+\item In standard dynamical Chern--Simons (dCS) gravity with vanishing potential the Pontryagin source vanishes for spherical Schwarzschild and a constant scalar gives zero derivative correction. This static branch overlaps general relativity exactly. Generic rotating solutions require a separate calculation.
+\end{enumerate}
+
+\begin{table}[tb]
+\caption{\label{tab:eft}Signed derivatives at Schwarzschild. The last two columns enclose the coefficient of $\varepsilon$ in $R_{21,m}/R_{21,K}-1$ at matched size with fixed source edges. They are fractions per signed coupling.}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Response & $\dot D$ & $\dot U$ & $C$ & A & B\\
+\midrule
+Cubic & $-40/729$ & $-16/81$ & $-22/729$ & $[0.06194,0.06206]$ & $[0.08064,0.08076]$\\
+Quartic & $1664/19683$ & $1792/2187$ & $5984/19683$ & $[-0.9569,-0.9567]$ & $[-0.9523,-0.9521]$\\
+EdGB & $-4397/10935$ & $-416/729$ & $1901/8748$ & $[-0.7255,-0.7253]$ & $[-0.6779,-0.6777]$\\
+Static dCS & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nonzero $C$ implies a punctured neighborhood of separation for the specified differentiable family on the size-matching side. The opposite sign with $\dot D\varepsilon>0$ fails the size test alone. There is no certified finite-coupling remainder here. Multiple coefficients may cancel in $C$, and other curvature contractions or nonminimal photon operators require their own calculation.
+
+\subsection{Differentiating a finite ray}
+
+For the finite problem assume the metric expansion along the full integration path with differentiation under the integral permitted. At a Schwarzschild solution let $Z=1-Fv^2\beta^2$. The derivative of either travel residual in $\beta$ is $I_\beta=\int Z^{-3/2}\dd v$. With limits $0$ to $1/r_s$ throughout, the coupling derivative of \seq{statictravel} and the $b$ derivative of \seq{kerrtravel}, each for left minus right, are
+\begin{align}
+ I_m&=\int\frac{\beta}{2\sqrt Z}
+ \left(\frac{f-g}{F}+\frac{fv^2\beta^2}{Z}\right)\dd v,\\
+ I_K&=\int\frac{\beta v^2(v^2\beta^2-2)}{2Z^{3/2}}\dd v
+       -\frac{(2n+1)\pi}{8\beta^2}.
+\end{align}
+The last term comes from $K'(0)=\pi/8$. The model-minus-Kerr impact derivative at the same size is $-(I_m+9\dot D I_K)/I_\beta$. Difference the two edges, divide by the Schwarzschild width at that order, then subtract the result for order one from that for order two. This yields the last columns of Table~\ref{tab:eft}. Their source dependence is already present at linear order.
+
+\subsection{Inclination as a nuisance parameter}
+
+Put $c=C\,\operatorname{sgn}\varepsilon$ and $\nu=p^2/(18|\varepsilon|)$ for this calculation. Expansion of \seq{support} gives $\asym=p^2/18+o(|\varepsilon|)$ and \seq{Gamma} gives $\gamma_{\rm top}/\gamma_{\rm pole}=1-5p^2/36+o(|\varepsilon|)$ for $p^2=O(|\varepsilon|)$. Larger projected spins cannot improve the leading optimum since the polar discrepancy is already of order $|\varepsilon|$ and the asymmetry increases. The coefficient of $|\varepsilon|$ in \seq{minimax} is therefore
+\begin{equation}
+ \frac13\min_{\nu\ge0}\max\{\nu,k|c+5\nu/2|\}
+ =\begin{cases}
+ k|c|/3,&c\ge0,\\
+ k|c|/[3(1+5k/2)],&c<0 ,
+ \end{cases}
+\end{equation}
+where $k=1$ for the exponent or $\pi$ for the contraction. For $c<0$ the two terms meet before the discrepancy changes sign. At fixed $i<\pi/2$ substitute $\nu=|\dot D|\tan^2 i/2$ into the maximum. These formulas are conditional leading responses, with no supplied Wilson coefficients or assumed experimental errors.
+
+\section{Computational evidence and its scope}\label{cert}
+
+\subsection{Interval arithmetic}
+
+The accompanying archive contains the full intersection table \texttt{data/bounds.tsv}, a rounded sky table, the source files and six captured arithmetic tables. For a quantity printed as a midpoint plus or minus a radius, the verifier forms decimal endpoints and intersects all runs key by key. A second parser uses exact rational numbers. The six runs consist of 256 and 512 bits on each of three systems, one Darwin arm64 with FLINT 3.6.0 and two Linux x86-64 with FLINT 3.0.1. All $61{,}206$ entries match the reference tables by digest. Their intersections reproduce all $10{,}201$ rows. Counts, prescribed tolerances and subdivision diagnostics occur among the keys. These are repeated computations of one implementation.
+
+For a sky radius, a floating seed and midpoint Newton steps only propose a bracket. At precision $P$ the trial radius plus and minus $2^{32-P}$ must give opposite strict signs of $N-2p\xi\sqrt J$ above the horizon. The driver compares the exponent from \seq{Gamma} with the direct radial and angular product. Elliptic calculations retain the real part of a finite complex ball whose imaginary part contains zero on the stated real domain. Static matching uses analytic monotonicity and sign brackets. On the constrained slice one brackets the photon radius at both trial couplings and again over their hull.
+
+The finite integrals use complex ball quadrature with an analytic square-root test on trial domains. For each of 56 ordinary impacts and four additional witnesses, the two trials at the seed plus and minus $5\times10^{-13}$ must lie below criticality and give opposite strict residual signs. The integration goals are 69 bits for root signs and 27 bits for derivative quadrature. Derivatives use the entire impact brackets and the final finite response intervals are widened outwards. The independent real-coordinate integration splits at the photon orbit and extends to infinity. It confirms all 60 brackets.
+
+\subsection{Independent checks and deliberate changes}
+
+The independent solver starts with the screen functions $X$ and $Y^2$. It solves $N_X=\cos\ph\sqrt{N_X^2+Y^2}$ with $N_X=-Y\,\dif Y/\dif X$, using analytic limits where needed. A complementary angular substitution gives a positive Legendre parameter. Before consulting the enclosure table, this solver constructs the samples at 165 decimal digits. All $9{,}798$ targeted values fall inside their intervals. The remaining 90 of the $9{,}888$ sky keys concern adaptive residual endpoints and cell counts, verified by the interval procedure. There are $1{,}369$ directions including Schwarzschild, with seven display quantities per direction. A separate Carlson-form check covers all $1{,}332$ rotating samples. These floating-point comparisons check implementation choices. The rigorous numerical claims rely on enclosures and the analytic reductions.
+
+The independent polar calculation also evaluates a binomial series for the elliptic integrals through order 215. For $|m|<1/8$ the normalized coefficients for both $K$ and $E$ are bounded in magnitude by one, so the normalized tail is at most $(1/8)^{216}(8/7)$. Direct polar quadratures check both increments in \seq{poleclock}. This detail matters because a change halving the angular excess and scaling the Kerr delay by $0.995$ can preserve the signs in the arithmetic driver. Exact table comparison detects it. The public verifier additionally requires both signed interval differences to round to Eqs.~\eqref{gapangle} and \eqref{gaptime}. It rejects each alteration separately.
+
+\subsection{Formal coverage}
+
+The supplied Lean 4.37.1 file checks 20 theorem declarations with no admissions. The printed dependencies of each are propositional extensionality, classical choice and quotient soundness. Five results concern positivity, continuity, strict order of the kernel and integral, and the Schwarzschild value. Two check polynomial identities, four the optimizer and envelope, and one polar order. Five address separation implications, the rational comparisons and transversality. Two cover injectivity of the contraction observable and a finite-prefactor obstruction. The final contraction theorem establishes existence under explicit bounds and an injective preconditioner. The physical derivation, individual interval inclusions, and interpretation of EHT or BHEX data remain outside the formal proof.
+
+The tests reject four changes on each arithmetic system, perturbing the slice seed, first impact, twin radius and exponent prefactor. Nine further changes to Lean hypotheses or conclusions fail with the original proofs. All 21 prescribed changes were rejected. A failed modified proof establishes sensitivity of that proof. It need not establish falsity of the modified proposition. Likewise, a failed interpolation tolerance would concern that particular certificate. The archive documents the separate tests for corrupted rows and transfer magnitudes.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

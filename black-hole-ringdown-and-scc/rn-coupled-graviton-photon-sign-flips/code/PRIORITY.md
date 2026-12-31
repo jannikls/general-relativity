@@ -1,0 +1,11 @@
+# Provenance and priority
+
+Earlier working calculations supplied the candidate positions, the phase convention, finite sums and a formal coefficient. The estimates here address the continuum and the limiting exchanges.
+
+[Zilberman, Levi and Ori, PRL 124, 171302 (2020)](https://doi.org/10.1103/PhysRevLett.124.171302) reported the asymptotically flat massless scalar Unruh ingoing sign flip near 0.9650. The Unruh outgoing and Hartle–Hawking values were about 0.9671 and 0.9675. The scalar contribution here is a narrower bracket with continuum error bounds. [Zilberman and Ori (2021)](https://doi.org/10.1103/PhysRevD.104.024066) treat the near-extremal scalar. [Casals, Pisani and Taylor, Fig. 7](https://arxiv.org/pdf/2609.10755) report two changes for a massive scalar.
+
+[Hollands, Wald and Zahn](https://arxiv.org/abs/1912.06047) and [Hollands, Klein and Zahn](https://arxiv.org/abs/2006.10991) concern scalar stress in RN–de Sitter. [Klein, Zahn and Hollands](https://arxiv.org/abs/2103.03714) address a charged scalar current there. [Arrechea, Neri and Liberati, §4.4.3](https://arxiv.org/pdf/2411.14964) include vector fields in a trace-anomaly approximation. These comparisons do not give the flat RN coupled Unruh brackets.
+
+The modes build on [Moncrief](https://doi.org/10.1103/PhysRevD.12.1526) and [Chandrasekhar](https://academic.oup.com/book/52805/chapter-abstract/421883814). The leading exterior greybody factors and power are already in [Brown, Iliesiu, Penington and Usatyuk, Eqs. 3.6–3.9](https://arxiv.org/pdf/2411.03447#page=30). Their two quadrupole probabilities add to the surviving eigenchannel probability. The exterior power already fixes the order-ten gap and the magnitude \(59/(5544\pi^2)\) in our units after division by the limiting area. The new comparison is \(T_{uu}=o(d^{10})\), proved using the continued current and a uniform integrable bound, so that the absolute canonical inner influx has the negative coefficient.
+
+The proposed advances relative to the local baselines are the continuation identity, trace bounds, validated panels, bracket enclosures and justification of the limiting exchanges. No publication priority, independent peer review or journal acceptance is asserted.

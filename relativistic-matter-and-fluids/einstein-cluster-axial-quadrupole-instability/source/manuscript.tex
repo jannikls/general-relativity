@@ -1,0 +1,1185 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Axial Quadrupole Instability of Einstein 1939 Relativistic Star Clusters: Cold Continuum, Complex Zero, and Five-Mode Warm Ladder}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{cert}{Certified computation}
+\newtheorem{propA}{Analytical proposal}
+\newtheorem{experiment}{Numerical experiment}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Lc}{\Lambda_c}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fl}{\mathfrak f}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\col}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\begin{document}
+\title{Axial Quadrupole Instability of Einstein 1939 Relativistic Star Clusters:\texorpdfstring{\\}{ }Cold Continuum, Complex Zero, and Five-Mode Warm Ladder}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+A circular orbit can be radially stable while a current carried by many such orbits grows.
+For an Einstein cluster with compactness $u=m/r$, mass derivative $d=m_r$ and
+$w=u/(1-2u)$, the local odd quadrupole has a growing branch when
+$-2d<d/u-6u<dw/2$. The two endpoints come from different angular moments of the relativistic gravitational force. For a finite shell with an empty core we certify a unique maximum $\Lc\simeq0.00358049$ of the local rate in time at infinity. A separate 640-bit calculation encloses a simple zero of the cold matching determinant near $9.94425\,10^{-6}+0.00341396\,\ii$. We propose a constrained evolution in which the interval up to the maximum is essential spectrum and the zero gives an oscillating growing mode. For a smooth numerical Jeans band of log-energy width $\sigma^2$ at $\sigma=0.01$, a frequency calculation resolves five real growing modes with leading rate $0.0028922$. A localized initial disturbance amplifies the metric curl by $18.434$ e-folds in a separate finite-time computation. Suppressing feedback reverses the gain on matched grids. The operator identification remains analytical. Neither the finite-width equilibrium nor its continuum spectrum has a validated enclosure.
+\end{abstract}
+\maketitle
+
+\section{A current instability near orbital resonance}\label{intro}
+
+Consider an ensemble of circular orbits with random orbital planes, both senses of rotation equally populated. A radial epicycle probes the restoring force of the unperturbed star. Now displace particles at the same radius in opposite directions according to the direction of their tangential velocity. The scalar mass perturbation can vanish while a radial derivative of the angular current survives. The resulting metric perturbation exerts a force on the particles. In the odd quadrupole this feedback can move the two effective restoring frequencies to opposite sides of the orbital frequency.
+
+The useful local diagnostic involves the logarithmic mass slope $\eta$,
+\begin{equation}
+ u=\frac{m(r)}r,\qquad d=\frac{dm}{dr},\qquad \eta=\frac{d}{u},
+ \qquad w=\frac{u}{1-2u},\qquad \delta=\eta-6u .
+ \label{def}
+\end{equation}
+Here $r$ is areal radius, $G=c=1$, and the time coordinate agrees with proper time at infinity. With perturbations proportional to $\exp(\lambda t)$, write $s=\lambda/\Omega$ in units of the local coordinate orbital frequency. The matrix that remains after extracting the local part of the feedback is
+\begin{equation}
+ \mathcal L(s)=\mat{s^2+\delta+2d}{-2s}{2s}{s^2+\delta-dw/2}.
+ \label{principal}
+\end{equation}
+The rotation terms mix the two components even if the free frequencies coincide. The opposite signs of the shifts follow from the first and second Fourier coefficients of a single angular kernel, derived in Sec.~\ref{local}.
+
+\begin{theorem}[Local criterion]\label{crit}
+At an occupied point with $0<u<1/6$ and $d>0$, the matrix \eqref{principal} has a positive real characteristic exponent precisely when
+\begin{equation}
+                  -2d<\eta-6u<dw/2 .                         \label{window}
+\end{equation}
+There is then one positive root in $s$, and no nonreal root with positive real part. In particular a continuous crossing of $\eta=6u$ in the interior at positive density gives an open unstable band.
+\end{theorem}
+\begin{proof}
+Put $a=\delta+2d$, $b=\delta-dw/2$. The determinant in $z=s^2$ is
+\begin{equation}
+ P(z)=(z+a)(z+b)+4z .                                         \label{poly}
+\end{equation}
+We have $a>b$ and $1+b=1-6u+\eta(1-uw/2)>0$. The linear coefficient $4+a+b$ and the discriminant $(a-b)^2+8(2+a+b)$ are strictly positive. Both roots are real, and the larger is positive exactly when $ab<0$. Equality at either boundary gives a zero root. At the crossing $ab=-d^2w<0$, a strict condition stable under local continuous changes of the coefficients.
+\end{proof}
+
+This criterion concerns a local matrix. Its relation to admissible global perturbations is a separate question, particularly for a cold cluster whose distribution is supported on a submanifold of phase space. A pole in a local response may persist over an entire interval of growth rates. A zero of a global matching determinant, in contrast, must satisfy boundary conditions at both the center and infinity. A finite list of growing exponents in a warm computation has yet another interpretation because a quadrature replaces the continuum of orbits.
+
+\subsection{Results and status of the arguments}
+
+We use the circular ensemble of Einstein~\cite{ein} with a particular distributed mass and regular vacuum core. The short form of the results is as follows.
+
+\begin{enumerate}
+\item \emph{Certified computation.} A polynomial isolation and lapse quadrature give a nondegenerate maximum at $r_c\simeq3.95223$. The positive local rates cover $(0,\Lc]$. The digits in Sec.~\ref{maximum} specify the calculation for the exact mass law.
+\item \emph{Certified computation.} Two interval transfers give a common simple scalar matching zero, together with its conjugate by reality. The real part is about $360$ times smaller than $\Lc$. This pair is invisible to a search restricted to $\Re\lambda\ge0.0003$.
+\item \emph{Analytical proposal.} In the energy space of Sec.~\ref{op}, the positive interval obstructs Fredholm inversion. Off the interval the regular and outgoing columns determine the point spectrum. A flux argument with interval inequalities places all growing nonreal matches to the left of the edge and inside $|\lambda|<0.011$. The proposed spectral bound relies on this chain. No sharp uniform evolution bound is inferred.
+\item \emph{Numerical experiment.} For the specified family the largest detected real exponent increases from about $0.001948$ to $0.003281$ as $\sigma$ decreases from $0.03$ to $0.003$. At $0.01$ the frequency calculation gives a ladder of five in the tested rectangle. An initial-value calculation measures the growth of two invariants without prescribing any frequency.
+\end{enumerate}
+
+Throughout, theorems refer to the local criterion and the single-radius bound with their stated hypotheses. A certified computation uses exact or enclosing arithmetic for a specified mathematical input. The weak evolution, the interpretation of the matching function and the analytic exclusions are proposals pending independent human specialist review. All finite-width spectra and evolutions are numerical experiments. In particular the narrow physical claim is an odd-parity $\ell=2$ kinetic instability of the cold cluster specified here, with a numerically computed discrete growing mode on a warm Jeans band.
+
+\section{Relation to earlier stability tests}\label{prior}
+
+\subsection{Isotropy and the purely growing alternative}
+
+The natural comparison is with the kinetic perturbation theory of relativistic star clusters. Ipser and Thorne~\cite{it} developed a radial stability theory, and Fackerell~\cite{fac} obtained a sufficient radial instability condition for isotropic clusters. Ipser~\cite{ip} examined the inference from outgoing normal modes to nonradial stability. The variational treatments by Ipser and Semenzato~\cite{is} and by Semenzato and Ipser~\cite{si} distinguish the two parities. The latter is especially close to the present problem. It concerns a self-gravitating collisionless spherical background and precisely the odd angular sector with $\ell\ge2$.
+
+For isotropic distributions the variational principle of Semenzato and Ipser implies that any unstable normal mode is purely growing. Along a smooth sequence a continuous onset must then occur through zero frequency. Their additional exclusion of such onset for decreasing energy populations has a smooth-appearance qualification. It would be inappropriate to apply either conclusion here on the strength of spatial spherical symmetry. At fixed energy the cold distribution singles out the circular angular momentum, and removing the radial delta function by a narrow energy band still leaves strong angular-momentum dependence.
+
+This distinction has an algebraic signature. Write a smooth stationary distribution as $f(H,L)$, where $H$ is energy and $L$ is the magnitude of angular momentum. A canonical perturbation contains the two derivatives $f_H$ and $f_L|_H$. An isotropic population $f(H)$ has only the first. In the orbit representation of Sec.~\ref{response}, the forcing of harmonic $j$ contains $\nu_j f_H+f_L$. In the slow harmonic, $\nu_j$ can pass through zero, yet the angular derivative survives. The cold oscillating match thus lies outside the hypotheses of the purely growing result. A control that deletes the angular derivative in the warm calculation removes the growing roots found by the real scan. Such a deletion holds the background fixed and does not produce a new isotropic equilibrium.
+
+\subsection{What the Newtonian and fluid calculations test}
+
+B\"ohmer and Harko~\cite{bh} conclude that Einstein clusters are dynamically stable in their tests. Their radial pulsation analysis and the nonradial analysis in their Sec.~3.2 have different domains. The latter specializes to Newtonian gravity, uses an anisotropic Euler system closed by scalar constitutive laws, and takes the azimuthal displacement to vanish in the axisymmetric calculation. Their Eqs.~(45)--(50) lead to a positive squared quadrupole frequency at the boundary. An axisymmetric \emph{axial} harmonic has an azimuthal component. Moreover the present density variation vanishes and the stress contains a radial-velocity correlation with the orbital direction. Neither that correlation nor its relativistic metric force is determined by their scalar boundary calculation. The results are compatible in the Newtonian limit derived below. Their stability conclusion cannot be extended to this relativistic kinetic channel by that argument.
+
+Collective response in nearly circular systems has a longer history. Polyachenko~\cite{pol} treated short waves and a spread in radial velocities. Palmer, Papaloizou and Allen~\cite{pal} studied local and global instabilities of nearly circular Newtonian systems, including growing shell disturbances and oscillatory quadrupolar response. Tremaine~\cite{tre} analyzed slow dynamics around a dominant mass. The loss-cone calculations of Polyachenko, Polyachenko and Shukhman~\cite{loss} involve retrograde precession and eccentric populations. Here the gravitating mass is distributed throughout the shell and the near degeneracy arises through $6u$ in \eqref{def}. An orbital frequency ratio alone does not determine the gravitational source or its parity.
+
+Sobouti and Rezania~\cite{sob} associated collisionless toroidal oscillations with a time-space metric perturbation at post-Newtonian order. Ag\'on, Pedraza and Ramos-Caro~\cite{ago} questioned a related kinetic expansion. The observable has historical precedent, and the force used here is derived directly from the relativistic mass shell. No post-Newtonian coefficients enter the calculation.
+
+\subsection{Radiation, environments and spherical dynamics}
+
+The vacuum reduction below is the Regge--Wheeler equation~\cite{rw}. Karlovini~\cite{kar} treats sourced axial waves on general spherical backgrounds. Khamesra and Suneeta~\cite{kha} illustrate the importance of specifying what happens to the anisotropy direction when the stress is perturbed. Freezing that direction can remove dynamical matter forcing. In the kinetic system a background with zero radial pressure can support nonzero linear shear.
+
+Black-hole environments provide further comparisons. Cardoso \emph{et al.}~\cite{car} study axial radiation in a halo, Zhao and Pani~\cite{zha} allow more general anisotropic matter with radial pressure, and Lui and Chung~\cite{lui} perturb the fluid as well as the metric of a rotating black-hole environment. Their inner conditions and stress prescriptions differ from the regular core and orbit response used here. Stationary rotating solutions of Einstein--Vlasov~\cite{akr} also address a different symmetry question from perturbing a spherical nonrotator.
+
+The simulations of Shapiro and Teukolsky~\cite{st,sttwo}, the stability theory of Had\v zi\'c, Lin and Rein~\cite{hlr}, the numerical studies of G\"unther and collaborators~\cite{gu,gsr}, Rein's review~\cite{rein} and the radial analysis of Lin and Wang~\cite{lin} give context for the roles of compactness, binding energy and dynamical accessibility. Spherical tests eliminate the angular columns used here by construction. We use no criterion based on a turning point of the total mass or binding energy. No general priority for collective instability, for kinetic axial motion, or for matter-sourced axial waves is claimed.
+
+\section{Circular graph and odd angular variables}\label{geometry}
+
+\subsection{Equilibrium and scale}
+
+Use the inner areal radius as the unit of length and the associated light travel time as the unit of time. A rate quoted below scales as inverse length when the entire solution is rescaled. The static line element in proper distance $x$ and the mass law are
+\begin{align}
+ ds^2&=-\alpha^2dt^2+dx^2+r^2d\omega^2,\qquad
+ r'=k=\sqrt{1-2u},\qquad \frac{\alpha'}{\alpha}=\frac{kw}{r},\label{background}\\
+ m(r)&=K
+ \begin{cases}
+ 0,&0\le r\le1,\\
+ (1-1/r)^2,&1<r<5,\\
+ 16/25,&5\le r,
+ \end{cases}
+ \qquad K=\frac{1331}{1536},\qquad M=\frac{16K}{25}.             \label{mass}
+\end{align}
+Until the warm calculation a prime denotes $\partial_x$, an areal derivative carries a subscript $r$, and a dot means $r\partial_r$. The exterior is Schwarzschild with $\alpha=k$. The value of the lapse in the empty core is the constant $\alpha(1)$ determined by integration from the exterior,
+\begin{equation}
+ \alpha(r)=\sqrt{1-32K/125}\,
+ \exp\left(-\int_r^5\frac{w(t)}{t}\dd t\right),\qquad 1\le r\le5 .
+ \label{lapse}
+\end{equation}
+Normalizing the lapse separately in the core would change all displayed frequencies.
+
+Let $n$ denote the radial unit vector and $l$ a unit tangent to the sphere. The occupied covectors have $p_x=0$, $p_A=L l_A$. For unit rest mass, circularity of $\HH_0=\alpha\sqrt{1+p_x^2+L^2/r^2}$ gives
+\begin{equation}
+ v=\sqrt w,\quad e=(1-w)^{-1/2},\quad L=rev,\quad
+ \Omega=\frac{\alpha v}{r},\quad A=\frac{\alpha}{e}.
+ \label{circular}
+\end{equation}
+In particular the physical orbital speed satisfies $v^2=M/(r-2M)$ on the surface, and timelikeness requires the surface radius to exceed $3M$. That inequality places a restriction on equilibria. The condition for the current instability depends also on the local mass derivative.
+
+The uniform direction measure on each circle and the radial weight are
+\begin{equation}
+ \dd N_0=N\,dx\,d\omega\,\frac{d\theta}{2\pi},\quad
+ N=\frac{r^2\rho}{e},\qquad \rho=\frac{d}{4\pi r^2}.
+ \label{number}
+\end{equation}
+The stress has vanishing radial pressure and tangential pressure $p_T=\rho w/2$. Conservation reduces to $\rho\alpha'/\alpha=2p_T k/r$. Even at $r=5$ there is no derivative of a nonzero radial stress in this identity. The density jumps there, while $r,\alpha$ and their first proper derivatives are continuous. A surface term will enter when the number measure is displaced.
+
+The profile obeys $u\le4K/27<0.13$, $d\le8K/27<0.26$ and $w<0.18$. The ambient Hessian at fixed angular momentum gives the coordinate radial frequency
+\begin{equation}
+ \kappa^2=A\HH_{xx}=\frac{\alpha^2}{r^2}
+ [d(1+2w)+w(1-6u)],\qquad
+ \frac{\kappa^2}{\Omega^2}=1+\eta-6u .
+ \label{epicycle}
+\end{equation}
+For example, differentiate
+$\HH_{0,x}=\HH_0(k/r)[w-L^2/(r^2+L^2)]$ at $p_x=0$ before imposing circularity. Use $\dot w=(d-u)/k^4$ and $1/w+2=1/u$. Every occupied circular orbit has $\kappa^2>0$. This is a one-particle statement and supplies no assumption about collective radial stability.
+
+\subsection{Two components for each angular column}
+
+Fix a symmetric trace-free Euclidean tensor $\mathsf T$ of rank two and put $b_0=n\times l$. The generator $J$ of free angular translation satisfies $Jn=l$, $Jl=-n$, $Jb_0=0$. Define
+\begin{equation}
+ D=\mathsf T(n,b_0),\qquad E=\mathsf T(l,b_0),\qquad
+ JD=E,\qquad JE=-D,\qquad Z=(\mathsf T n)\times n .
+ \label{basis}
+\end{equation}
+The scalar functions of a frame of degree two are generated by the entries of $\mathsf T$ in the rotated frame. Under simultaneous inversion of $n,l$, only those with one $b_0$ index are odd. Thus the scalar generator has two components per fixed tensor. As functions of the direction angle at fixed $n$, $D=Z\cdot l$ has frequency one, and $E$ has frequency two. In particular
+\begin{equation}
+ \avg{lD}=Z/2,\qquad \avg{lE}=0,\qquad \avg D=\avg E=0 ,
+\end{equation}
+where brackets denote the uniform circle mean. Integration in momentum commutes with rotation and parity. A scalar degree-two harmonic on the sphere is even, so the odd perturbation has zero scalar density moment. The vector current can remain nonzero.
+
+The five independent choices of $\mathsf T$ are equivalent by rotational symmetry in the sense that the radial equations act identically on the representation. All scalar zero counts are given per angular column. The five warm rates found below are distinct radial solutions within one column. They are unrelated to the dimension of this representation.
+
+\section{Kinetic feedback and the cold continuum}\label{local}
+
+\subsection{Local term of the differentiated stress}
+
+Here we calculate the local matrix used in Theorem~\ref{crit}. The extraction of that matrix from the full constrained resolvent will be discussed in Sec.~\ref{op}. Write $X=X_DD+X_EE$ for a radial displacement. Differentiating a shifted source against a test function produces minus the radial derivative of its displacement moment. The principal wave inversion then returns this moment in the radial metric derivative. To calculate the force, use $K^\mu=p^\mu/e$ in a local orthonormal frame. The differentiated part of the trace-reversed metric is $16\pi$ times $\rho\avg{\widetilde K_\mu\widetilde K_\nu\widetilde X}$, where a tilde denotes the source direction.
+
+The test particle samples the metric through the perturbation
+$\delta\HH=-b_{\mu\nu}p^\mu p^\nu/(2p^t)$ at fixed spatial covector. Here $b_{\mu\nu}$ is the metric perturbation. Undoing trace reversal gives the contraction
+$(K\cdot\widetilde K)^2-K^2\widetilde K^2/2$. Since $K\cdot\widetilde K=-1+w\cos\theta$ and $K^2=-(1-w)$, the additional acceleration in $(\lambda+\Omega J)^2X$ is
+\begin{equation}
+ 8\pi\alpha^2\rho\,
+ \avg{\left[(-1+w\cos\theta)^2-\tfrac12(1-w)^2\right]\widetilde X}.
+ \label{kernel}
+\end{equation}
+The constant angular part drops out. Twice the bracket has cosine coefficients $-4w$ and $w^2$. The circle mean supplies a further factor $1/2$ in each nonzero harmonic. Substitution of $4\pi r^2\rho=d$ gives
+\begin{equation}
+              \Omega^2\left(-2d X_DD+\frac{dw}{2}X_EE\right).
+ \label{force}
+\end{equation}
+Moving the force to the left and expanding $(s+J)^2$ gives \eqref{principal}. One can recover both signs again by eliminating the invariant mixed field equations, as in Sec.~\ref{matching}. The different signs matter more than the absolute size of either shift. With the force omitted one obtains the two free frequency combinations $\kappa\pm\Omega$.
+
+\subsection{An exact resonance and a displaced maximum}
+
+For the shell, $\eta=2/(r-1)$. At $r=11/3$ the values are
+\begin{equation}
+ (u,d,w)=\left(\frac18,\frac3{32},\frac16\right),\qquad
+ \delta=0,\qquad P(z)=\left(z+\frac3{16}\right)
+                    \left(z-\frac1{128}\right)+4z .               \label{ring}
+\end{equation}
+The positive root gives $s\simeq0.0187200$. A corresponding polarization is
+$(2s,s^2+a)^{\mathsf T}$. In general, the stable evaluation of the small positive root and the physical rate is
+\begin{equation}
+ z_+=\frac{-2ab}{4+a+b+\sqrt{(4+a+b)^2-4ab}},\qquad
+ \Lambda_+(r)=\frac{\alpha\sqrt{wz_+}}r .                         \label{rate}
+\end{equation}
+Outside the window set $\Lambda_+=0$. At exact resonance the smaller offset has magnitude only $dw/2$. Moving slightly outwards makes it more negative while leaving the other offset positive. The product $-ab$ initially increases enough to compensate for the decrease in orbital frequency. This explains the separation in Fig.~\ref{branch}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/branch.pdf}
+\caption{Cold shell calculation. (a) The shifted detunings have opposite signs between the dotted lines. (b) The growing branch starts and ends at zero. The marked resonance at $11/3$ is inside the window. The maximum uses the lapse normalized by the exterior. Curves are drawn by ordinary quadrature. The extremum is enclosed separately.}
+\label{branch}
+\end{figure}
+
+\subsection{Two weak-field limits}
+
+For fixed shape let $m_\epsilon=\epsilon m$ at fixed $r$. Then $u,d,w=O(\epsilon)$, $\alpha=1+O(\epsilon)$, while $\eta$ stays fixed. The limiting determinant is
+\begin{equation}
+ (z+\eta)^2+4z=
+ [z+(\sqrt{1+\eta}-1)^2][z+(\sqrt{1+\eta}+1)^2].
+ \label{newton}
+\end{equation}
+Both limiting roots are negative throughout the occupied shell. Restoring the speed of light, $m=GM(r)/c^2$ gives $c\Omega\to\sqrt{GM(r)/r^3}$. Thus the limiting physical frequencies are just the Newtonian epicyclic combinations. The regular, decaying scalar Poisson perturbation has zero source in this parity sector. For the present shape the loss of local growth is uniform already for $0<\epsilon\le1/2$. Then $u<1/15$, $w<1/13$, $d<2/15$, so $\delta>1/10$ whereas $dw/2<1/195$. This argument does not count global matching zeros.
+
+There is a different limit if the shape changes. Take $\eta=6u-\theta u^2+o(u^2)$ with $0<\theta<12$. Then $d=6u^2+o(u^2)$, $a=(12-\theta)u^2+o(u^2)$ and $b=-\theta u^2+o(u^2)$. The other root in $z$ tends to $-4$. Taking the product gives
+\begin{equation}
+ \frac{\Lambda_+}{\Omega}
+ =\tfrac12\sqrt{\theta(12-\theta)}\,u^2+o(u^2).
+\end{equation}
+The largest leading coefficient in this scaling is $3$, at $\theta=6$. Reaching this regime requires a logarithmic slope that tends to zero with compactness. It is not the fixed-shape Newtonian limit.
+
+\section{Enclosing the cold edge}\label{maximum}
+
+\begin{cert}[Unique maximum]\label{ccold}
+For \eqref{mass} the positive branch is defined on a single interval $(r_C,r_B)$ with endpoints $3.63273208842443078\ldots$ and $4.53878548888247978\ldots$. Its only stationary point is a nondegenerate maximum. With absolute errors below $10^{-40}$ in each line,
+\begin{align}
+ r_c&=3.9522299456691015589056572896907027379599 ,
+ \nonumber\\
+ \Lc&=0.0035804901391090749943785272535059957583 .
+ \label{digits}
+\end{align}
+The displayed decimals identify the exact-input arithmetic calculation. They have no interpretation as accuracy of a measured physical parameter.
+\end{cert}
+
+\subsection{Elimination at fixed frequency}
+
+Set $p=(r\lambda/\alpha)^2$, a squared frequency variable used only in the cold spectral calculation, and define
+\begin{align}
+ B&=wa=d(1+4w)-6wu,& C_0&=wb=d(1+2w-w^2/2)-6wu, \nonumber\\
+ L_0&=B+C_0+4w,& P_0&=BC_0, \nonumber\\
+ \Delta&=p^2+L_0p+P_0=w^2P(s^2). &&                         \label{Delta}
+\end{align}
+Here $B-C_0=dw(2+w/2)>0$. For $1<r\le3$ we have $\eta\ge1$ and $C_0/w=\eta(1-uw/2)-6u>0$. On $[3,5]$ all denominators stay nonzero. Exact Sturm counts for the numerators isolate one simple root each for $C_0$ and $B$, in this order. The signs at $3$ are both positive. Hence \eqref{rate} is smooth in the intervening interval and tends to zero at both endpoints.
+
+At fixed $\lambda$, $\dot p=2(1-w)p$. Introduce
+\begin{equation}
+ R_0=\dot L_0-2(1-w)L_0,\qquad S_0=\dot P_0-4(1-w)P_0 .
+\end{equation}
+The differentiated polynomial obeys $\dot\Delta=4(1-w)\Delta+R_0p+S_0$. Along the positive branch $\Delta_\lambda>0$, so a stationary radius must annul
+\begin{equation}
+                      S_0^2-L_0R_0S_0+P_0R_0^2 .               \label{res}
+\end{equation}
+This necessity includes a simultaneous zero of $R_0,S_0$. After clearing denominators and removing factors supported at the inner edge the degree-$30$ polynomial has just one real root in $[3,5]$. An interior maximum exists by continuity. There is therefore no need to promote a spurious resultant root to a critical point by assuming a converse.
+
+At the isolated root the enclosure of $\dot R_0p+\dot S_0+2(1-w)R_0p$ lies above $0.0353$. This is the second logarithmic radial derivative of $\Delta$ at fixed frequency. The sign of $\Delta_\lambda$ gives strictly negative curvature of the rate. Both sides of the peak are strictly monotone. In particular every intermediate positive rate occurs at two radii and the top rate at one.
+
+\subsection{Lapse and an independent extremization}
+
+The first computation encloses the root with rational endpoints at separation at most $10^{-70}$ and integrates the rational function $w/r$ in \eqref{lapse} with ball endpoints. The enclosing arithmetic uses Arb and Acb~\cite{arb} at $640$ bits. Typical intermediate values are $\alpha_c\simeq0.8510259110$ and $p_c\simeq0.0002764927873$. A purely local extremization of the dimensionless exponent $s$ would omit both the radial dependence of the orbital speed and the redshift.
+
+A second calculation uses $z$ directly. Let $P_1=4+a+b$, $P_2=ab$ and
+$D_\Omega=(2w-2)/r+w_r/w$. At a critical point of $\Omega^2z$ one has $z_r=-D_\Omega z$. Define $U_0=P_{1,r}+D_\Omega P_1$ and $V_0=P_{2,r}+2D_\Omega P_2$. Differentiation gives $U_0z+V_0=0$. The resultant $V_0^2-P_1U_0V_0+P_2U_0^2$ over the whole occupied shell gives three candidate radii. Ball evaluation excludes $U_0=0$ at the candidates and gives negative $z$ at two. At the positive one,
+\begin{equation}
+ \partial_r^2\log\Lambda_+^2=
+ -\frac{(U_{0,r}-U_0D_\Omega)z+V_{0,r}}{z(2z+P_1)}
+ \simeq -12.47858844 .
+\end{equation}
+This route integrates to the midpoint of the isolated radial ball and encloses the remaining tiny segment by a range bound. It agrees with \eqref{digits}. The common physical inputs to both calculations are \eqref{mass}, \eqref{lapse} and the local matrix.
+
+\section{From the perturbed distribution to a matching determinant}\label{matching}
+
+\subsection{Mixed field equations}
+
+Use $\mathring D$ for the unit-sphere connection and indices $a=t,x$. For one harmonic write the odd metric variation as
+\begin{equation}
+ b_{aA}=r^2 k_a Z_A,\qquad
+ b_{AB}=2r^2 H_o\mathring D_{(A}Z_{B)},\qquad
+ q_a=k_a-\partial_a H_o,\qquad C=\frac{r^4}{\alpha}(q_t'-\lambda q_x).
+ \label{qinvariant}
+\end{equation}
+The angular pullback by $\xi Z$ adds $\partial_a\xi$ to $k_a$ and $\xi$ to $H_o$. Its cotangent lift changes the phase tangent by the Hamiltonian field of $-\xi LD$. The mixed matter quantity invariant under the same change is $\delta T_{aA}-p_T b_{aA}$. Denote its coefficients along $Z_A$ by $-\alpha\delta j$ and $\Q$. At degree two the representative $H_o=0$ fixes this angular gauge completely.
+
+The two mixed equations in that representative are
+\begin{equation}
+ C'=\frac{4r^2}{\alpha}q_t+16\pi r^2\delta j,\qquad
+ 4\alpha r^2 q_x=\lambda C+16\pi\alpha r^2\Q .                \label{mixed}
+\end{equation}
+For a direct component check take $y_0=\cos\vartheta$ on the sphere and $Z_\phi=y_0(1-y_0^2)$. In the variation of the Einstein tensor subtract $8\pi p_T b_{aA}$. The background angular equation cancels the Ricci scalar term, leaving $\delta R_{aA}-R_\phi{}^\phi b_{aA}$. Multiplication by $2r^2$ gives the respective coefficients $-\alpha C'+4r^2 q_t$ and $-\lambda C/\alpha+4r^2q_x$. In particular the curl term in the second row has a minus sign from raising the time index. Equating the two rows to their matter sources gives \eqref{mixed}. The angular tensor equation follows from current conservation. The symbolic checks retain arbitrary lapse and areal radius functions, so the mixed rows apply also to a background with radial pressure.
+
+\subsection{First derivatives of the Hamiltonian generator}
+
+For a canonical generator $g_{\rm amb}$ introduce its value $g$ on the circular graph and its ambient first derivatives there,
+\begin{equation}
+ X=\partial_{p_x}g_{\rm amb},\qquad P_x=-\partial_xg_{\rm amb},
+ \qquad \zeta=\partial_Lg_{\rm amb}.
+\end{equation}
+The derivative in $x$ is at fixed phase covectors. For example $g'=-P_x+L'\zeta$ is the total derivative along the graph. The angular momentum change is $-Jg$. On phase space the Hamiltonian variation is $-LD(q_t+\HH_{0,p_x}q_x)$. The transport equation for the scalar generator is
+\begin{equation}
+ (\lambda+\HH_{0,p_x}\partial_x-\HH_{0,x}\partial_{p_x}
+                 +\HH_{0,L}J)g_{\rm amb}=\delta\HH .
+\end{equation}
+Differentiate first and then set $p_x=0$ and $L=L(x)$. The term containing $q_x$ vanishes in the value equation, but its momentum derivative is essential. With $\D=\lambda+\Omega J$ the resulting system is
+\begin{align}
+ \D g&=-Lq_t D,&
+ \D\zeta&=-q_tD-\HH_{LL}Jg+\HH_{xL}X,\nonumber\\
+ \D X&=A(P_x-Lq_xD),&
+ \D P_x&=-\HH_{xx}X+\HH_{xL}Jg+Lq_t'D .                      \label{jet}
+\end{align}
+The Hessian entries are evaluated on the graph. In addition to \eqref{epicycle} they satisfy
+$\HH_{xL}=-2k(1-w)\Omega/r$ and $L\HH_{LL}=(1-w)\Omega$. The apparent radial derivative of $q_x$ has coefficient $\HH_{0,p_x}=0$ there. This is important for an energy solution at the jump.
+
+\subsection{The current and a moving outer edge}
+
+To perturb the measure, attach the same number of particles to each label, push the labels along the displacement and differentiate after testing. In a spatial coordinate chart write $W_{\mu\nu}^{p}=p_\mu p_\nu/(\sqrt{-g_{\rm met}}\,p^t)$, with $g_{\rm met}$ the metric determinant. The rule for a test tensor $\phi$ and phase tangent $Y_{\rm ph}$ is
+\begin{equation}
+ \int \phi^{\mu\nu}\delta T_{\mu\nu}\dd^3q
+ =\int \left[d_z(\phi^{\mu\nu}W_{\mu\nu}^{p})Y_{\rm ph}
+       +\phi^{\mu\nu}\delta_g W_{\mu\nu}^{p}\right]\dd N_0 .
+ \label{push}
+\end{equation}
+Here $d_z$ acts on phase variables and $\delta_g$ holds the spatial covectors fixed. Its energy variation includes $\delta p_t=-\delta\HH$.
+
+The angular momentum test is $LD$. To see the coefficient of the undifferentiated current, use a smooth test $\chi_0(L)$ with compact interior support and integrate the canonical angular bracket by parts. With the angular variables understood on both sides,
+\begin{equation}
+ \int\chi_0\{LD,g_{\rm amb}\}L\dd L\,d\omega\,d\theta
+ =\int\chi_0' L^2D\,Jg_{\rm amb}\dd L\,d\omega\,d\theta .
+\end{equation}
+The angular Liouville volume contributes one of the powers of $L$, and the momentum test the other. Differentiate both powers, divide by the radial momentum weight $L$ and use $\avg{lD}=Z/2$. For the spatial shear the canonical term is $\rho L(P_x)_D/(2e^2)$. Subtracting $p_Tr^2q_x$ converts to mechanical momentum. Together these steps give
+\begin{align}
+ 16\pi r^2\delta j&=-(8\pi NL X_D)'-8\pi N(2Jg+LJ\zeta)_D,\nonumber\\
+ \Q&=\frac{\rho L}{2e^2 A}(\lambda X_D-\Omega X_E).             \label{current}
+\end{align}
+The moment inside the derivative in \eqref{current} is extended by zero to the entire slice. In particular differentiation of the right cutoff at $5$ creates a surface current for a nonzero limiting displacement. The scalar invariant that transmits through the interface is
+\begin{equation}
+ W=C+8\pi NL X_D=C+2drvX_D .                                   \label{trans}
+\end{equation}
+After substitution the equations without a differentiated particle variable are
+\begin{align}
+ W'&=4r^2q_t/\alpha-8\pi N(2Jg+LJ\zeta)_D,\nonumber\\
+ q_x&=\frac{\lambda W-8\pi NL\Omega X_E}{4\alpha r^2}.           \label{clean}
+\end{align}
+The first equation and the definition of $C$ give continuity of $W$ and $q_t$ for locally square-integrable right sides. A condition $[C]=0$ would generally remove the displacement term. This is a distinction between the regularity of an equilibrium and that of its variation.
+
+\subsection{Schur elimination}
+
+Put $h=rq_t/\alpha$, $j=W/r^2$, $\tau=\lambda r/\alpha$, $p=\tau^2$ and
+\begin{equation}
+ g_* =p+w,\qquad t_*=\frac{2k(1-w)w}{g_*},\qquad
+ R=2dw\left[\frac3{g_*}+\frac{(1-w)(p-w)}{g_*^2}\right] .
+\end{equation}
+In the matter write $X/r=vY D+\tau Z_1 E$. Eliminating $P_x$ from \eqref{jet} first gives
+\begin{equation}
+ (\D^2+A\HH_{xx})X=
+ AL\left(\frac{\alpha C}{r^4}D-\Omega q_x E\right)+A\HH_{xL}Jg .
+\end{equation}
+Use $\D^{-1}=(r/\alpha)(\tau-vJ)/g_*$, \eqref{trans} and \eqref{clean}. Dividing the component equations by $\alpha^2v/r$ and $\alpha^2\tau/r$, respectively, gives
+\begin{equation}
+ \mat{p+B}{-2p}{2w}{p+C_0}\col{Y}{Z_1}
+       =\col{j+t_*h}{-wj/4+t_*h}.                              \label{five}
+\end{equation}
+The determinant here is exactly \eqref{Delta}. In particular the two local feedback factors found by the direction average also follow from the invariant field calculation. The differential equations before division by $\Delta$ read
+\begin{align}
+ k\dot h &= k(1-w)h+(1+p/4)j-2dw(Y+pZ_1/4),\nonumber\\
+ k\dot j &=-2kj+(4+R)h+2dt_*(wY-pZ_1).                         \label{six}
+\end{align}
+In the second row $\zeta$ has been solved using the second equation of \eqref{jet}. Omitting the derivative of the angular volume in \eqref{current} changes this row.
+
+For $\Re\lambda>0$ the angular denominator $g_*$ is nonzero. On the connected set
+$\mathcal O=\{\Re\lambda>0\}\setminus(0,\Lc]$, \eqref{Delta} stays nonzero as well. At the inner endpoint the latter tends to $p^2$. Multiplying \eqref{five} by its adjugate and substituting in \eqref{six} gives
+\begin{align}
+ k\col{\dot h}{\dot j}
+   &=\mat{k(1-w)+U}{T}{V}{-2k-U}\col h j,                        \label{seven}\\
+ T&=1+p/4-\frac{2dw}{\Delta}
+              [C_0+p(1-w)-pw(p+B)/16],\nonumber\\
+ U&=-\frac{2dw t_*}{\Delta}[3p+C_0+p(p+B-2w)/4],\nonumber\\
+ V&=4+R+\frac{2dt_*^2}{\Delta}[w C_0+5pw-p(p+B)].\nonumber
+\end{align}
+One useful check is the cancellation of $U$ in the trace. In vacuum $T=1+p/4$, $U=0$, $V=4$. The vacuum values follow directly from the mixed equations and require no continuation of the circular-orbit labels into the core.
+
+\subsection{The regular and decaying columns}\label{columns}
+
+The flat core has indicial powers $2$ and $-3$ for the two-component system. The energy condition selects the first. With $j_c/r^2\to1$ the solution is
+\begin{equation}
+ j_c=r^2\sum_{n\ge0}a_n,\quad
+ h_c=r^2\sum_{n\ge0}\frac{n+2}{2}a_n,\qquad
+ a_0=1,\quad a_n=\frac{(\lambda r/\alpha(1))^2a_{n-1}}{2n(2n+5)}.
+ \label{core}
+\end{equation}
+In the exterior set $f_e=1-2M/r$, $dz_e/dr=1/f_e$, $z_e(5)=0$ and $\Psi=rj$. The second vacuum row gives $h=(k\Psi+r\Psi_{z_e}/k)/(4r)$ for this choice of $\Psi$. Elimination yields
+\begin{equation}
+ \Psi_{z_e z_e}=(\lambda^2+V_{\rm ext})\Psi,\qquad
+ V_{\rm ext}=6f_e(r-M)/r^3,\qquad \Psi\sim e^{-\lambda z_e}.
+ \label{rw}
+\end{equation}
+For computation multiply the exterior column by the fixed factor $5$, so that its values at $5$ are
+\begin{equation}
+ (h_e,j_e)=\bigl((k_5\Psi+5\Psi_{z_e}/k_5)/4,\ \Psi\bigr).
+ \label{outer}
+\end{equation}
+The exterior Volterra series for $e^{\lambda z_e}\Psi$ is locally uniformly convergent for $\Re\lambda>0$ by integrability of the potential. The shell transfer is analytic on $\mathcal O$ by iterated integration of \eqref{seven} with locally bounded denominators. Transport \eqref{outer} to the inner interface with continuous $h,j$. The scalar determinant used below is
+\begin{equation}
+             F(\lambda)=\lambda^2(h_c j_e-j_c h_e)(1).           \label{det}
+\end{equation}
+The prefactor is nonvanishing on $\mathcal O$. Analytic normalization matters in a complex count. Dividing a column by its norm at each frequency would invalidate a holomorphic comparison.
+
+\section{Proposed energy realization of the cold problem}\label{op}
+
+\begin{propA}[Constrained spectrum]\label{operator}
+Keep displacements of the number labels, including relabellings in the Hamiltonian closure described below. For the proposed constrained generator $\mathcal A$, the Fredholm essential spectrum in the open right half-plane is $(0,\Lc]$. Away from this slit, growing eigenvalues are the zeros of \eqref{det}.
+\end{propA}
+
+We give the reasoning and the points on which the interpretation depends. The analytical proposal includes the assertions on weak solutions, constraint propagation, domain and reconstruction in this section. None is needed for evaluating the scalar determinant as a function. The distinction is important at the upper end of the slit, where the proposed spectral point need not have an energy eigenfunction.
+
+\subsection{Energy variables across the jump}
+
+Take the Cartesian chart $\bm y=xn$ on the spatial slice $\Sigma=\RR\times\RR\times\RR$, spatial metric $\gamma$ and trace reversal $H$ of $b$. In odd parity the trace vanishes. Use the degree-two odd projection on all tensor and phase indices in
+\begin{equation}
+ \mathcal X=H^1(\Sigma)\oplus L^2(\Sigma)\oplus\mathcal P,\qquad
+ \mathcal P=L^2(dN_0;\text{phase tangents}).
+\end{equation}
+The first two entries store Cartesian components of $H$ and $V^0=H_t/\alpha$. Measure the radial position and momentum variations and the angular position and covariant momentum variations using the unit-sphere metric for the latter. This avoids division by vanishing particle angular momentum. Impose on the particle entry the closed subspace $\mathcal K$ generated by restrictions of smooth compactly supported Hamiltonian vector fields. Also impose vanishing harmonic divergence $c_\nu=\nabla^\mu H_{\mu\nu}$ and the normal Einstein constraints at the initial time.
+
+For the reduced problem the linearized Einstein defect is
+$\nabla_{(\mu}c_{\nu)}-g_{\mu\nu}\nabla^\sigma c_\sigma/2$. In \eqref{push} separate the term involving the radial derivative of the test as
+$\delta T=-\partial_i(n_i\mathcal F)+T_0$, with $\mathcal F$ the normal displacement moment. In this expression the stress density and the divergence use Cartesian coordinate volume. All the other terms are bounded in $L^2$ by the energy. Indeed, the angular expansion has fixed finite degree, the shell is away from the origin, and the directional integrals are bounded by Cauchy--Schwarz at each radius. The static coefficients have bounded one-sided second derivatives. Only one derivative of the extended moment need be taken.
+
+Introduce $W_i^0=\partial_i H-16\pi n_i\mathcal F$. The differentiated particle source is now inside the divergence of a combined flux. In the enlarged first-order equations the unbounded wave blocks are
+\begin{equation}
+ D_\alpha V^0=\nabla(\alpha V^0),\qquad
+ -D_\alpha^* W^0=\alpha\partial_i(\gamma^{ij}W_j^0) ,
+\end{equation}
+using the inverse metric in the covector norm. The cold transport has no unperturbed radial motion. Thus $\partial_t\mathcal F$ is controlled by the phase equation and the metric first derivatives, with angular differentiation bounded at fixed degree. The other couplings are bounded on the enlarged space. The skew-adjoint pair followed by bounded perturbation gives a two-sided exponential energy estimate. The compatibility distribution $\nabla H-W^0-16\pi n\mathcal F$ has zero time derivative. Restricting to its closed kernel gives the proposed reduced domain with $V^0\in H^1$ and $\partial_i(\gamma^{ij}W_j^0)\in L^2$. A separate $L^2$ condition on each of the second metric derivative and the differentiated source would be too strong.
+
+\subsection{Constraints and Hamiltonian closure}
+
+The weak Bianchi step uses the integrated identity for the variation of the Einstein tensor, including the variation of the connection against the background tensor. The background is locally $C^{1,1}$ in the proper-distance chart. Smooth local approximations with second derivatives converging in $L^2_{\rm loc}$ allow the varied identity to pair the $H^{-1}$ Einstein variation against an $H^1$ test. On the matter side, differentiating the geodesic pairing under the transported measure gives the same connection term. The background Einstein equation cancels these terms. The use of the full measure in \eqref{push}, including its endpoints, is needed here.
+
+By parity only $c_A$ can occur. The reduced normal defect equals $\partial_t c_A/2$. The divergence equation for $c$ is the homogeneous gauge wave with Ricci coupling. In the measure $\alpha^{-1}d\mathrm{vol}_\gamma$ its spatial operator $\mathcal L_{g}$ has form
+\begin{equation}
+ \int\alpha\left(|D^\gamma z|^2-\frac{d}{r^2}|z|^2\right)
+           \dd\mathrm{vol}_\gamma .
+\end{equation}
+The angular rough eigenvalue $5$ in this multiplet dominates $d$. For zero gauge data in $L^2\oplus H^{-1}$ one needs uniqueness at that regularity. The proposed argument uses the adjoint wave with the elliptic $H^2$ estimate for Lipschitz principal coefficients and a bounded potential. Duality then propagates both zero constraints. This low-regularity step and the weak conservation identity are two of the issues for specialist review.
+
+Free propagation of a Hamiltonian tangent is the tangent of the cotangent flow, generated by the transported scalar. Cut off away from the two material ends first. The excluded label sets have vanishing measure and the free finite-time tangent matrices are bounded in ambient components. For the forced problem approximate the metric in its energy norm, use Hamiltonian forcing for the approximants and take the Duhamel limit in $\mathcal P$. This is the closure argument for $\mathcal K$. It does not require extending a normalized angular phase through $L=0$.
+
+\subsection{Why only a difference of derivatives is compact}
+
+In the open right half-plane set
+\begin{equation}
+ P_\lambda=\lambda^2\alpha^{-2}-\partial_i(\gamma^{ij}\partial_j),
+ \qquad D_\lambda Y_{\rm ph}
+   =-16\pi P_\lambda^{-1}\partial_i(n_i\mathcal F).
+\end{equation}
+Rotating the weak form by $\bar\lambda$ gives a real part equal to $\Re\lambda$ times the sum of the gradient energy and $|\lambda|^2$ times the weighted field norm squared. This yields a locally analytic inverse from $H^{-1}$ to $H^1$. If $U_c$ is a Cartesian component of $D_\lambda Y_{\rm ph}$, then on a shell collar
+\begin{equation}
+ \partial_x\!\left[x^2(\partial_xU_c-16\pi\mathcal F_c)\right]
+  =x^2(\lambda^2\alpha^{-2}U_c-r^{-2}\Delta_{\mathbb S^2}U_c).
+ \label{compact}
+\end{equation}
+Finite angular degree bounds the right side in $L^2$. The bracket is bounded in radial $H^1$ across both interfaces. Rellich compactness applies to this bracket and to the undifferentiated and angularly differentiated field restricted to the shell. The entire normal derivative retains the multiplication term \eqref{kernel}.
+
+Make the triangular change of field $H\maps H-D_\lambda Y_{\rm ph}$. With the time velocity eliminated, the weak pencil from $H^1\oplus\mathcal P$ to $H^{-1}\oplus\mathcal P$ takes the form
+\begin{equation}
+ \mat{P_\lambda}{0}{-\mathcal G_{\rm field}}{\lambda-M_{\rm loc}}
+     +K_\lambda .                                               \label{fred}
+\end{equation}
+Here $\mathcal G_{\rm field}$ is the tangent forcing by the remaining field, $M_{\rm loc}$ the free tangent plus the retained force, and $K_\lambda$ an analytic compact remainder. In the wave row compactness follows on bounded sets by the dual Sobolev embedding for supported $L^2$ terms and outside large balls by decay of the lower-order coefficients. In the particle row it is \eqref{compact} that removes the obstruction.
+
+For a growing eigenvector of the local matrix, the three angular momentum variations must vanish. They are conserved along the circular flow, and $\lambda+\Omega J$ is invertible on finite angular coefficients in this half-plane. The remaining phase variation is determined by $X$. This leaves precisely \eqref{principal}. With the force removed \eqref{epicycle} gives imaginary free frequencies. At the inner limit the ambient tangent reduces to a velocity shear with zero eigenvalues. Hence the triangular part in \eqref{fred} has locally bounded analytic inverse on $\mathcal O$. A large positive real point is invertible by the reduced energy estimate and the compact alternative.
+
+Analytic Fredholm continuation now gives finite-rank principal parts. Projecting the inverse on physical inputs to the quotient by the constrained subspace gives zero initially by invariance and hence zero throughout the continuation. At a removable point the two inverse relations pass to the limit by closedness. At a pole the constant Laurent coefficient inverts $\lambda-\mathcal A$ modulo the finite-rank residue on both sides, giving closed range of finite codimension and finite kernel. The index is zero by nearby invertibility.
+
+\subsection{Reconstruction and the contact with essential spectrum}
+
+The growing free particle resolvent uniquely fixes the response to a metric. The core energy condition excludes the exponent $-3$, while reduction of order in the exterior excludes the exponentially increasing spatial solution. A matched pair of columns can have a jump in $q_x$. Near each edge take a continuous angular gauge primitive with $\xi'=-q_x$ and cut it off in a collar. The resulting mixed metric components are continuous piecewise $H^1$. Add the corresponding cotangent lift to the particles. Conservation supplies the remaining tensor equation since $\mathring D^B\mathring D_{(B}Z_{A)}=-2Z_A$. Solving $(\lambda^2+\mathcal L_{g})\xi=\alpha^2 c$ then imposes harmonic gauge. Positivity of the gauge form excludes a growing pure gauge. The flux divergence belongs to $L^2$ by the wave equation. These are the reconstruction steps used to pass from a scalar zero to a proposed energy eigenvalue. No equality of orders of scalar zeros and algebraic multiplicities of the full generator is assumed.
+
+For the converse obstruction on the slit fix an interior radius giving $\lambda\in(0,\Lc]$, including $r_c$ for the top value. Use a unit $L^2$ bump $\varphi_\epsilon$ of proper half-width $\epsilon$. Freeze coefficients at that point and set
+\begin{equation}
+ X=\varphi_\epsilon[2sD+(s^2+a)E],\quad
+ P_* = A_*^{-1}\D_* X,\quad
+ \zeta_*=\D_*^{-1}\HH_{xL,*}X .
+\end{equation}
+A local Hamiltonian realizing these leading components is
+\begin{equation}
+ G=\beta_0(x)\int_{x_{\rm left}}^x(L'\zeta_*-P_*)\dd y+
+               p_x X+(L_{\rm amb}-L(x))\zeta_* ,
+\end{equation}
+with $\beta_0=1$ over the bump and smooth compact phase cutoffs equal to one nearby. Differentiation cancels the $L'\zeta_*$ term. The primitive and the angular errors are $O(\sqrt\epsilon)$ by the $L^1$ norm of the bump. A metric primitive with derivative $16\pi\mathcal F$ and a second primitive canceling the undifferentiated particle and first metric terms give a wave residual of the same order.
+
+The initial normal constraint is a divergence equation for the varied extrinsic curvature,
+$(r^2K^s_{xA})'+\mathring D^B K^s_{BA}=8\pi r^2\delta j_A$.
+The differentiated displacement is already matched by the leading part of $K^s_{xA}$. A compact unit-integral radial bump times the angular divergence inverse corrects the integral of the remaining source. A radial primitive of the resulting zero-integral function corrects $K^s_{xA}$. The time-angular velocity fixes $c_A=0$ at the same energy cost since $\mathcal F_{xA}=0$. The constrained data $U_\epsilon$ are weakly null with norms bounded above and separated from zero. The energy comparison on $0\le t\le1$ gives $S(t)U_\epsilon=e^{\lambda t}U_\epsilon+O(\sqrt\epsilon)$.
+
+One must still obtain a sequence in the generator domain. Take
+\begin{equation}
+ V_\epsilon=\int_0^1 e^{-\lambda t}S(t)U_\epsilon\dd t,\qquad
+ (\mathcal A-\lambda)V_\epsilon=e^{-\lambda}S(1)U_\epsilon-U_\epsilon .
+\end{equation}
+The right side tends to zero, and $V_\epsilon-U_\epsilon$ tends strongly to zero. Closed range and finite kernel would bound the distance to the kernel by the residual, contradicting the norms and weak limit. Time averaging is what avoids differentiating the small initial correction. The construction uses localization, without division by the derivative of the rate, and therefore includes the nondegenerate tip.
+
+\section{A certified nonreal zero}\label{root}
+
+\begin{cert}[Scalar matching count]\label{zero}
+Use the following exact decimal center, with real and imaginary parts on separate lines,
+\begin{align}
+ \Re z_0&=0.000009944254122562306340324993580753879658,\nonumber\\
+ \Im z_0&=0.003413962220508347532341074243111876279444 .       \label{center}
+\end{align}
+The square $|\Re(\lambda-z_0)|,|\Im(\lambda-z_0)|\le10^{-42}$ contains one simple zero of \eqref{det}. All larger centered squares tested below contain this same zero. The complex conjugate square contains its reflected partner.
+\end{cert}
+
+This statement counts zeros with multiplicity of a scalar analytic function for one angular column. Inferring an oscillatory instability of the physical generator uses Proposal~\ref{operator}. Even at the scalar level a local winding gives no count of more slowly growing zeros elsewhere.
+
+\subsection{Infinite tail and analytic transfer}
+
+Set $v_e=e^{\lambda z_e}\Psi$. Conjugation of \eqref{rw} gives the areal equation
+\begin{equation}
+ r^2(r-2M)v_{e,rr}+2r(M-\lambda r^2)v_{e,r}-6(r-M)v_e=0 .     \label{conjugated}
+\end{equation}
+The cubic term multiplying the first derivative must be retained. Starting with $a_{-1}=0$, $a_0=1$, the inverse powers satisfy
+\begin{equation}
+ 2\lambda(n+1)a_{n+1}=[6-n(n+1)]a_n+2M(n^2-4)a_{n-1}.
+\end{equation}
+No convergence at fixed radius of an infinite inverse-power series is assumed. Substitute the polynomial through degree $n$ and integrate the remaining absolute defect. With $b_j=a_j/r_0^j$, a bound is
+\begin{equation}
+ D_{\rm tail}=
+ \frac{|[n(n+1)-6]b_n-2M(n^2-4)b_{n-1}/r_0|}{(n+1)r_0}
+ +\frac{|2M[n(n+2)-3]b_n|}{(n+2)r_0^2}.
+\end{equation}
+For $L_{\min}=0.0034$ below $|\lambda|$, the Volterra kernel has modulus at most $1/L_{\min}$ and the differentiated kernel at most one. Ordered integration gives errors in $(v_e,v_{e,r})$ bounded componentwise by
+\begin{equation}
+ D_{\rm tail}\exp[6/(L_{\min}r_0)]\,(1/L_{\min},1/f_e(r_0)).
+\end{equation}
+
+Table~\ref{transfers} compares two implementations. The first uses a high-order vacuum transfer and the second advances the conjugated variable through the entire exterior. They share the equations and exterior normalization. In the second implementation the start at $30000$ has integrated defect including the exponential below $10^{-76}$. At real radius $r$ the inward step length is $s_r=\min(r/20,300,r-5)$. For the analytic radius $6s_r$, write $a_r=r-6s_r$, $f_*=1-2M/a_r$ and $\mu_*=0.007+3/r$. In the coordinates $(v_e,v_{e,r}/\mu_*)$ a matrix bound is
+\begin{equation}
+ Q_e=\mu_*+\frac{2|\lambda|}{f_*}+\frac{2M}{a_r^2 f_*}
+                       +\frac{6(1+M/a_r)}{a_r^2 f_*\mu_*}.
+\end{equation}
+Cauchy estimates bound the discarded terms by the entering norm times $\exp(6s_rQ_e)/(5\cdot6^{116})$. The derivative uses one extra coefficient. This gives an explicit majorant even when propagation from a large starting radius causes loss of relative precision.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\caption{Two $640$-bit computations of the analytic determinant. Step counts are per shot. Both enclose two shots. The final row gives the real secant displacement in frequency.}
+\label{transfers}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Quantity & First transfer & Second transfer\\
+\midrule
+Starting radius & $32768$ & $30000$\\
+Inverse-power order & $215$ & $175$\\
+Exterior steps, order & $163,\ 144$ & $219,\ 116$\\
+Shell steps, order & $2498,\ 65$ & $5285,\ 85$\\
+Shell analytic radius in steps & $8$ & $6$\\
+Secant displacement & $10^{-28}$ & $10^{-26}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the shell, take simultaneous enclosures in radius and in a complex frequency square about $z_0$ of half-side $R=10^{-6}$. In the second method let $t$ range over the radial square of half-side $6s_r$ about zero. Bound $\log\alpha(r+t)$ by the initial ball plus $t$ times the range of $w/r$ on the connecting segment. Require $\Re(1-2u)>0$ and exclude zero from $p+w$ and $\Delta$. In the maximum norm with the second coordinate halved, bound the matrix in \eqref{seven} divided by $rk$ by $Q_m$. Require $6s_r Q_m<7$ on the square and $s_r Q_{\rm real}<0.1$ along the step. The column Taylor recurrence integrates the convolution of the matrix and column series. The local error in this norm is bounded by
+\begin{equation}
+ (|h|+|j|/2)\frac{\exp(6s_r Q_m)}{5\cdot 6^{85}} .
+\end{equation}
+The corresponding log-lapse numerator is $6s_r\sup|w/r|$. The first transfer uses $8s_r$ and denominator $7\cdot8^{65}$ for the shell tail. Both computations bound integrated real-step amplification in logarithmic units by $11$ uniformly over the frequency disk. For the core, $|p(1)|<10^{-4}$ in \eqref{core}, and order $22$ gives both tails below $10^{-87}$ in the second calculation.
+
+\subsection{Controlling the family between two shots}
+
+A small residual alone does not count roots. We need a bound over the entire frequency disk. For $r\ge b_e=1000$, ordered integration gives $|v_e|<6$ and $|v_{e,z_e}|\le36/b_e$. On $[5,b_e]$ the backward potential kernel is majorized by the zero-frequency kernel since $\Re\lambda>0$. Use the static solution with endpoint values $6,-36/b_e$ in the tortoise coordinate,
+\begin{equation}
+ W_e(r)=r^3\left[\frac6{b_e^3}+D_b\int_r^{b_e}\frac{ds}{s^6f_e(s)}\right],
+ \qquad D_b=6b_e^2[3f_e(b_e)+6].
+\end{equation}
+It follows by reduction of order from the static solution $r^3$. Ordered comparison also gives $|v_{e,z_e}|\le-W_{e,z_e}$. At $5$ use $D_b\le54b_e^2$ and the monotone lower bound $f_e(5)$ in the integral. The resulting bounds on both entries in \eqref{outer} are below $10^6$. The core entries are below two. Combining these estimates with the shell bound gives
+\begin{equation}
+        |F|\le (0.0035)^2\,6\cdot10^6 e^{11}<5\cdot10^6=:M_F .
+ \label{family}
+\end{equation}
+
+Let $a_*=F(z_0)$ and $S_*=[F(z_0+h_s)-a_*]/h_s$ for one of the secant displacements in Table~\ref{transfers}. The computed balls imply $|a_*|<10^{-38}$ and $\Im S_*<-46000$. For orientation the residual is about $(7.03324-1.43172\,\ii)10^{-39}$ and the secant about $8297.82414-47475.53981\,\ii$. Cauchy's coefficient bound gives, for $|\zeta|\le t<R$,
+\begin{align}
+ |F(z_0+\zeta)-S_*\zeta|
+ &\le |a_*|+E(t)+tE(h_s)/h_s,\nonumber\\
+ E(t)&=M_F(t/R)^2/(1-t/R).                                    \label{rouche}
+\end{align}
+On a square of half-side $s_b$ centered at $z_0+m_bs_b$, take $t=(2+|m_b|)s_b$. The comparison function has boundary modulus at least $|S_*|s_b\max(1,|m_b|-1)$ for the shifts in Table~\ref{squares}. The strict inequality in Rouch\'e's theorem holds over the whole perimeter, including between all vertices.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\caption{Counterclockwise winding on each square of half-side $10^{-n}$. A dash indicates an untested shift. The maximum ratio in the second transfer using \eqref{family} is below $0.149$.}
+\label{squares}
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Transfer & Values of $n$ & $m_b=0$ & $m_b=3$ & $m_b=-4$\\
+\midrule
+First & $16,20,25,32,38,42$ & $1$ & $0$ & ---\\
+Second & $16,20,22,25,32,38,42$ & $1$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first program also subdivides each oriented edge into three pieces and counts signed ray crossings after the fixed rescaling by $s_b S_*$. The smallest centered square lies inside every larger one. Since multiplicity is counted, these tests certify a single simple zero there, common to all precisions. Truncating \eqref{center} for input would invalidate this comparison.
+
+\begin{experiment}[Unreduced shooting]
+A numerical Taylor solver that retains the particle equations at each radius converges from $9.9442541\,10^{-6}+0.00341396222\,\ii$ to within $1.5\,10^{-43}$ of \eqref{center}. Two deformed radial paths give the same displayed correction. Deleting the angular current gives a local Newton correction of magnitude $3.28\,10^{-5}$ and reversing the first feedback sign gives $1.70\,10^{-3}$. These are one-step sensitivities, with no enclosure of roots of the modified equations.
+\end{experiment}
+
+\section{Flux tests and what remains uncounted}\label{flux}
+
+\begin{propA}[Location of faster matches]\label{bound}
+The comparison and continuation arguments below, with the indicated interval tests, exclude real matches above $\Lc$ and confine all nonreal growing matches to
+\begin{equation}
+                0<\Re\lambda<\Lc,\qquad |\lambda|<0.011 .
+\end{equation}
+Together with Proposal~\ref{operator} they give the proposed spectral bound $\Lc$.
+\end{propA}
+
+\subsection{Pole ordering and real comparison}
+
+Write
+\begin{equation}
+ Q=\tfrac12(L_0+\sqrt{L_0^2-4BC_0}),\qquad q=BC_0/Q,\qquad
+ \Delta=(p+Q)(p+q).
+\end{equation}
+The pole parameter $q$ is distinct from the mass slope $\eta$ and from the invariant one-form $q_a$. The shell bounds give $B>C_0>-6wu>-w$, $Q>B+2w>w$ and $Q<2$. The full sign rule is
+\begin{equation}
+ q-C_0=C_0(B-Q)/Q,\quad
+ \begin{cases}
+ q<C_0& (C_0>0),\\
+ q=C_0& (C_0=0),\\
+ q>C_0& (C_0<0).
+ \end{cases}                                                     \label{signrule}
+\end{equation}
+At $11/3$ one obtains $B=1/32$, $C_0=-1/768$ and $C_0<q<0$. Near the outer edge even $q>0$ is possible with $C_0<0$. Only the positive-$C_0$ region permits the use of $0<q<C_0$.
+
+For a radial shear $l_s=j+fh$ define $U_f=U-fT$ and
+\begin{equation}
+ V_f=V+2Uf-T f^2+k[(3-w)f+\dot f] .
+\end{equation}
+For real $\lambda>\Lc$ use $f=0$ in the core and
+\begin{equation}
+ f=\frac{k(1-w)(2w-p-B)_+}{(p+w)[1+(p+B)/8]}                    \label{clip}
+\end{equation}
+in the shell. Wherever $\Delta>0$ and $p>0$, $T>0$. To see this if $C_0\ge0$, bound the bracket in $T$ by $p+C_0$ and use $B>2dw$. If $C_0<0$ and $p+C_0\le0$, the bracket is negative since $B>-w$. Otherwise bound it by $p$ and use $\Delta\ge4wp$ in this last case, where $p+B>p+C_0>0$.
+
+On the active part of \eqref{clip}, let $\delta_f=t_*+wf/4$. The relation $2w(t_*-f)=(p+B)\delta_f$ solves \eqref{five} at $(h,j)=(1,-f)$ with $(Y,Z_1)=(\delta_f/(2w),0)$. Thus
+\begin{align}
+ U_f&=-(1+p/4)f-d\delta_f,\nonumber\\
+ V_f&=4+R+d(t_*-f)\delta_f-(1+p/4)f^2+k[(3-w)f+\dot f].         \label{polefree}
+\end{align}
+There is no $\Delta$ in either expression. On the inactive part $p+B\ge2w$ implies $p+C_0\ge w$. Using $(p+B+w)C_0+9pw\ge0$ there gives $V\ge4-8d>0$. On the active part the real interval test below gives $V_f>1/2$. Consequently the regular column stays in $h,l_s>0$. In the exterior take $f=2/(1+p)$. The lower-left entry is again positive, and $j/h\sim-4/\tau$ at large radius places the decaying column in $h>0,l_s<0$ under backward propagation, after a choice of sign. The strict comparison of the two shears at $5$ separates the columns.
+
+\subsection{Complex comparison}
+
+For a radial scalar $c_s$ put $F_s=\Re(c_s h\bar l_s)$. Direct differentiation gives
+\begin{align}
+ k\dot F_s+k(1+w)F_s={}&\Re(c_sT)|l_s|^2+\Re(\bar c_s V_f)|h|^2\nonumber\\
+ &+\Re\{[k\dot c_s+c_s(U_f-\overline{U_f})]h\bar l_s\}.
+ \label{fluxlaw}
+\end{align}
+The integrating factor is $r\alpha$. A jump in $f$ contributes $|h|^2\Re(c_s\overline{[f]})$. A positive quadratic form and nonnegative jumps preclude a match since the integrated flux vanishes at both ends.
+
+First take $c_s=1/\lambda$ and in matter choose
+\begin{equation}
+ f=\frac{k}{p+w}\,
+ \frac{4dw^2(w-1)(1+2w)}{d(1+2w)^2+w(1-4w)} .                  \label{angularshear}
+\end{equation}
+Testing \eqref{fluxlaw} amounts to testing the Hermitian part of
+$\left(\begin{smallmatrix}\tau V_f&-U_f\\U_f&T/\tau\end{smallmatrix}\right)$.
+The double angular pole cancels, leaving a positive simple coefficient in $V_f$ at $p=-w$. The symbolic check divides the numerator by the angular factor and tests positivity after expansion in $r-1$. At a simple pole $p=-s_p$, $s_p=Q$ or $q$, the residues satisfy
+\begin{equation}
+ R_TR_V+R_U^2=0,\qquad
+ R_T=\frac{-2dw}{L_0-2s_p}
+ \left[C_0-s_p(1-w)+s_pw(B-s_p)/16\right].
+\end{equation}
+The bracket is negative at $Q$. At $q$ it is positive when $C_0>0$, by \eqref{signrule}. In that region both residues $R_T$ are negative. The Hermitian residue matrices on the imaginary $\tau$ axis are positive semidefinite by the rank-one identity. The residue at zero uses $T(0)=1-2dw/B>0$. The polynomial part is $\tau\,\mathrm{diag}(4,1/4)$ plus a real skew matrix. This proves positivity for $C_0>0$, with coincidences handled by continuity at fixed interior frequency.
+
+On $29/8\le r\le5$ the low pole is instead bounded directly. Write $X=(\Re\tau)^2$, $Y=(\Im\tau)^2$ and use real pairs $v_0+\ii(\Re\tau)(\Im\tau)v_1$ for $V_f$, and similarly $t,u$ for $T,U_f$. The tests on the semicircle and vertical segment reduce to
+\begin{equation}
+ D_1=v_0-Yv_1>0,\quad D_2=t_0+Yt_1>0,\quad
+ D_1D_2>(X+Y)Y u_1^2 .
+\end{equation}
+This removes the vanishing real-part factor before bounding the matrix. The scalar minimum principle applied to each fixed-vector quadratic form extends the comparison to $|\lambda|\ge0.011$ or $\Re\lambda\ge0.0054$. On regular imaginary boundary points the real part vanishes, and at the remaining poles the singular contribution has nonnegative real part. At infinity the real part of the linear term is positive in the interior and the remainder after the skew term vanishes. The jump to zero shear at $5$ is favorable because the coefficient multiplying $k/(p+w)$ in \eqref{angularshear} is negative.
+
+To cover the remaining strip $\Lc\le\Re\lambda\le0.0054$ inside the disk, take $c_s=1$, $f=0$ through radius $2$, then use \eqref{clip} without the positive part up to $5$. After \eqref{polefree} only the unchanged coefficient $T$ retains a low pole on the transformed part. Define $X_0=(0.00358r/\alpha)^2$. Since $X+q\ge0$ by the definition of the edge,
+\begin{equation}
+ \Re\frac1{p+q}=\frac{X+q-Y}{(X+q-Y)^2+4XY}\ge-\frac1{4X_0}.
+\end{equation}
+For a negative residue a separate positive bound $A_0=X_0+q>0$ is required on the cell. Maximizing over $Y\ge0$ gives the upper bounds $1/A_0$ for $A_0\le4X_0$ and $1/[4\sqrt{X_0}(\sqrt{A_0}-\sqrt{X_0})]$ otherwise. Both losses are charged when the residue sign is unresolved. This avoids direct ball division through a contact.
+
+\begin{cert}[Interval comparisons]
+The active real comparison on $[3/2,5]\times[0,1]$ in $(r,p)$ accepts $46895$ leaves, bounding $V_f>1/2$ and $(1+p)f<2$ wherever active. The angular shear uses $2311$ radial cells for the pole separation, $47405$ tests on the arc and $87243$ on the line. The strip calculation accepts $5396$ inner tests and $12288$ outer radial cells. It bounds $\Re T,\Re V_f>0$ and $\Re T\Re V_f>(\Im U_f)^2$, and checks $\Re f>0$ at $2$, $\Re f<2$ at $5$.
+\end{cert}
+
+Complete the exterior comparison by taking $f=2[1-\log(r/5)/\log3]$ from $5$ to $15$, then zero. Here $\Re V_f\ge2$, $\Re T>0.99$ and $|\Im U_f|<0.019$ on the interpolation interval. From $15$ to $60$ rotate $c_s=e^{-\ii\varphi}$ with $\varphi=(\arg\lambda)\log(r/15)/\log4$, then hold the phase fixed. For the upper quadrant $\cos\varphi>0.32$ and $|\dot\varphi|<1$. The diagonal bounds $0.85\cos\varphi$ and $4\cos\varphi$ dominate the cross term since $4(0.85)(4)(0.32)^2>1$. Reflection covers the other quadrant.
+
+\subsection{Remaining boundary questions}
+
+The proposed boundary arguments give qualitative neighborhoods only. At a positive slit value normalize the matched columns on a compact subinterval containing the contacts with $D_*(r)=-q(\alpha/r)^2$ by including $\norm{l_s/(\lambda^2-D_*)}_2^2$ in the normalization. Equation \eqref{polefree} then gives local $H^1$ bounds, and the limiting $l_s$ vanishes at each contact. The real cones exclude nonzero incoming limits. Between two simple contacts the regular second row first bounds $l_s$ linearly in distance from the contact, which offsets the simple pole in the first row. At a double contact there is no intervening interval. The imaginary current equation divided by $\Im\lambda$ rules out concentration of the singular term because its residue is positive. This supplies no effective thickness for contour integration.
+
+At zero the exterior with the factor $\lambda^2$ tends to the static column built from $15r^3\int_r^\infty ds/[s^6f_e(s)]$. For approach from the upper quadrant the radial continuation passes below $r_C$ and above $r_B$. The former singularity cancels in the limit. The nilpotent residue at the latter gives a current jump $-\pi\nu|l_s(r_B)|^2$ with $\nu=-2dw/(rkB_r)>0$. The exterior cone makes this incompatible with matching real limiting columns. At imaginary heights from $0.0033$ to $0.011$ the outer shell has no intervening pole. The outgoing current at $5$ has opposite sign to the regular flux propagated to $29/8$.
+
+These arguments leave the slower interior uncounted and do not rule out accumulation at $0<|\Im\lambda|<0.0033$ on the imaginary axis away from zero. Section~\ref{root} establishes at least one pair. Other pairs may remain. Even a complete spectral count would leave a uniform resolvent estimate to be proved before identifying an optimal growth exponent for the evolution group.
+
+\section{A warm Jeans band at specified width}\label{warm}
+
+\subsection{Choice of population}
+
+The cold calculation permits arbitrarily fine radial localization. At finite width a particle samples a range of radii on each radial period. We therefore specify the distribution, solve for its gravitational field, and compute the response along the resulting orbits. All claims about the following finite-width stars are numerical. There is no use of a persistence or packet estimate to infer a rate at any of the simulated widths.
+
+In this section $p$ denotes proper radial momentum, $a_L=L^2$, $e=\sqrt{1+p^2+a_L/r^2}$ and $H=\alpha e$ denotes particle energy. Let $\mu=\log\alpha$, $w=r\mu_r$ and let $R$ be the radius of the circular minimum for a given $a_L$. Set
+\begin{align}
+ \ell_c(R)&=\frac{R^2 w(R)}{1-w(R)}=a_L,\qquad
+ V_c(R)=\mu(R)+\tfrac12\log(1+a_L/R^2),\nonumber\\
+ s_E&=\frac{\log H-V_c(R)}{\sigma^2},\qquad
+ f(H,L)=\frac{\mathcal B(R)\chi(s_E)}
+                 {4\pi^2\sigma^2 R\,\partial_R\ell_c(R)}.          \label{band}
+\end{align}
+Here $\chi(s)=\exp[-1/(1-s)]$ for $s<1$ and zero otherwise. Extend $f$ by zero outside the center band. Write $u_0,d_0$ for the cold quantities at $R$ and $I_\chi=2\pi\int_0^1\chi(s)\dd s$. The prescribed amplitude is
+\begin{equation}
+ \mathcal B(R)=
+ \frac{d_0(1-3u_0)\sqrt{d_0+u_0(1-6u_0)}}{I_\chi(1-2u_0)^2}
+ B_s\left(\frac{R-1.03}{0.06}\right)
+ B_s\left(\frac{5-R}{0.08}\right),                               \label{taper}
+\end{equation}
+where $B_s(t)=[1+\exp(1/t-1/(1-t))]^{-1}$ on $(0,1)$, extended by zero to the left and one to the right. The tapers act on orbit centers. There is no additional central population. In particular a warm particle can travel beyond the cold surface. The finite-width ADM mass changes with the distribution.
+
+The parameter $\sigma$ is the square root of the log-energy cutoff above the circular minimum. At the center the momentum half-support is
+\begin{equation}
+ p_{\max}=\sqrt{(1+\ell_c(R)/R^2)(e^{2\sigma^2}-1)} .
+\end{equation}
+Near $r_c$ it is approximately $1.544\sigma$ for small widths. Interpreting $\sigma$ as an rms speed or an areal-coordinate momentum would specify a different population.
+
+\subsection{Stationary field calculation}
+
+The field of the chosen population must include its radial pressure. With $\Pi=4\pi r^2p_{\rm rad}$ the static equations become
+\begin{align}
+ m_r=d&=4\pi^2\int ef\dd p\,da_L,\qquad
+ \Pi=4\pi^2\int\frac{p^2}{e}f\dd p\,da_L,\nonumber\\
+ w&=\frac{m+r\Pi}{r-2m},\qquad \mu_r=w/r .                     \label{static}
+\end{align}
+Use $m(0)=0$ and match the lapse to Schwarzschild in the outer vacuum. Inverting the circular label cancels $\partial_R\ell_c$ against the measure $da_L$. For fixed $r,R$ define
+\begin{equation}
+ D_E=\frac{\mu(r)-\mu(R)+\tfrac12\log[(1+a_L/r^2)/(1+a_L/R^2)]}
+          {\sigma^2},\quad
+ x_p=\frac{p}{\sqrt{1+a_L/r^2}},\quad g_p=\sqrt{1+x_p^2}.
+\end{equation}
+The two kernels integrate $(g_p,x_p^2/g_p)\chi(D_E+\log g_p/\sigma^2)/\sigma^2$ in $x_p$ up to the symmetric endpoints $\pm\sqrt{\exp[2\sigma^2(1-D_E)]-1}$ for $D_E<1$. Multiply by $(1+a_L/r^2)\mathcal B(R)/R$ and integrate in $R$. In the iteration only the target amplitude uses the cold mass. The center map, minimum energies, turning points and frequencies are updated with the warm solution.
+
+\begin{experiment}[Static consistency]\label{staticexp}
+The Legendre solver at $\sigma=0.01$ and radial spacing $0.00125$ gives $M=0.551071485733$, a maximum sampled $2m/r$ of about $0.25546$, and a final update residual below $5\,10^{-14}$. A staggered implementation at $800$ cells per unit radius gives $M=0.551071484945$. The latter uses cubic primitives and retains $53\%$ of the preceding iterate. Table~\ref{staticdata} compares this implementation to direct momentum integration.
+\end{experiment}
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\centering
+\caption{Numerical static checks at $\sigma=0.01$. The density-row error compares the mass spline derivative to the independently integrated $d$. The annulus is $3\le r\le4.8$. Error entries are rounded upwards.}
+\label{staticdata}
+\begin{tabular}{rrrrr}
+\toprule
+Cells per unit & ADM mass & Global $d$ error & Annular $d$ error & $w$ error\\
+\midrule
+$400$ & $0.551071632255$ & $2.03\,10^{-6}$ & $3.00\,10^{-9}$ & $3.27\,10^{-9}$\\
+$600$ & $0.551071481785$ & $1.56\,10^{-7}$ & $3.60\,10^{-10}$ & $1.02\,10^{-9}$\\
+$800$ & $0.551071484945$ & $6.62\,10^{-8}$ & $5.31\,10^{-10}$ & $5.37\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The staggered calculation tabulates a $40$-point momentum rule. A separate direct evaluation uses $9131$ center samples, $28$ momentum nodes and $207$ off-grid radii. It bypasses the kernel table and the support search. A check in the other time solver differentiates the pressure integral at fixed momentum and tests
+\begin{equation}
+ r\Pi_r+w(d+\Pi)-4\pi^2\int\frac{a_L}{r^2e}f\dd p\,da_L=0 .
+\end{equation}
+The latter solver uses $64$ momentum nodes in the equilibrium table. Its primary density error at $\sigma=0.001$ reaches $0.00194$ away from the measurement annulus, despite a small iteration residual. This is a reason for additional background refinement on the narrow bands.
+
+For an exact stationary solution of this type, conservation of $H,L$ makes the distribution stationary, and symmetry in $p$ gives zero radial current. The numerical tests of angular monotonicity, vacuum collars and energies below escape support this interpretation of the fixed point. They are sampled conditions. An existence or uniqueness certificate would require control of the nonlinear static equation between grid points.
+
+\section{Frequency response of the warm distribution}\label{response}
+
+\subsection{Mechanical and canonical variables}
+
+Let $dy=dx/\alpha$ be optical distance, $q_y=\alpha q_x$, $\beta=p/e$ and $\Omega=\alpha L/(er^2)$ along an orbit. Define
+\begin{equation}
+ A_g=4r^2,\quad b_g=\alpha^2/r^4,\quad T_g=A_g q_t,\quad S_g=A_g q_y,
+ \qquad C=b_g^{-1}(\partial_y q_t-\partial_t q_y).
+\end{equation}
+Represent the $D,E$ coefficients by the real and imaginary parts of a single scalar so that $J=\ii$ for angular rotation. The mechanical perturbation is
+$\fl=\delta f_{\rm can}+Lq_xD\,\partial_p f$. The orthogonal radial covector differs from the canonical one by $-Lq_xD$. Changing variables in the stress integral thus implements the tangential-pressure subtraction. At nonzero radial pressure the variation of the stress weight also samples a fourth momentum moment. The term obtained by integrating the added momentum derivative by parts cancels that contribution. Keeping only the cold shear formula at finite width would miss this change.
+
+Write $X_{H,\rm rad}$ for the radial Hamiltonian flow. The mechanical equation and moments are
+\begin{align}
+ (\partial_t+X_{H,\rm rad}+\ii\Omega)\fl
+ &=-L f_H\beta b_g C
+    -\ii L[(f_H\Omega+f_L)q_t+f_L\beta q_y],                    \label{mechanical}\\
+ (G,H_s,O)&=8\pi^2\alpha\int L(\Re\fl,\beta\Re\fl,\Omega\Im\fl)\dd p\,da_L .
+ \label{moments}
+\end{align}
+Indeed the canonical forcing is $(f_H X_H+f_L J)\delta H$ with $\delta H=-LD(q_t+\beta q_y)$. Applying transport to the added mechanical shift cancels the convective derivative of $\beta q_y$ and its $f_H\Omega$ term. The remaining real force contains precisely $\partial_t q_y-\partial_y q_t$. The coefficient in \eqref{moments} uses $\pi\,dp\,da_L/r^2$ for the momentum volume after the direction average.
+
+Liouville invariance in $dx\,dp=\alpha\,dy\,dp$ and radial parity give $G_t+\partial_yH_s=O$. Consequently the radiative system is
+\begin{align}
+ \partial_y C&=T_g+G,&\partial_t C&=S_g-H_s,\nonumber\\
+ \partial_t S_g&=A_g[\partial_y(T_g/A_g)-b_gC],&
+ \partial_t T_g&=\partial_y S_g-O .                             \label{radiative}
+\end{align}
+The final equation propagates the first constraint. A time solver may evolve the final row and monitor the constraint, or solve the first equation at every stage. Both procedures are used below.
+
+\subsection{Orbit coordinates and weights}
+
+For each $(R,s_E)$ bracket the turning radii $r_p,r_a$ where $p=0$. On the inward leg write $r=r_m+\Delta r\cos\xi$, with midpoint $r_m$, half-excursion $\Delta r$ and
+\begin{equation}
+ \frac{dt}{d\xi}=\frac{-\Delta r\sin\xi}{k\alpha\beta},\qquad
+ \omega_r=\frac{2\pi}{\mathcal T},\qquad
+ \nu_j=\bar\Omega+j\omega_r,\qquad
+ \phi_j=\nu_jt-\int_0^t\Omega\dd t' .
+\end{equation}
+The period is $\mathcal T$, and $\bar\Omega$ is the time mean. At a turning point the apparent quotient in the first equation has a finite limit. Before division by $k\alpha$ it is $\sqrt{\Delta r/|\mu_r-a_L/[r(r^2+a_L)]|}$. Reflection supplies the returning leg. Retain both signs of $j$, including $j=-1$, which carries the small difference frequency.
+
+For real fields let $G_j(q)=\avg{\cos\phi_j\,q}$ and $H_j(q)=-\avg{\beta\sin\phi_j\,q}$, where brackets now denote time average over a period. Expand the canonical perturbation in $e^{\ii\phi_j}$ with coefficients $u_j+\ii v_j$. For a complex spectral parameter analytically complexify the two real coefficient equations. Taking real parts of an amplitude after this continuation would destroy analyticity.
+
+The Jacobian $dx\,dp=dH\,dt$ gives the weight $8\pi^2L\mathcal T\,dH\,da_L$ in the weak moments. For energy weights $w_s$ integrating $-\chi'(s_E)ds_E$ and center spacing $\Delta R$, define
+\begin{align}
+ B_0&=2L\mathcal T\,\Delta R\,w_s\mathcal B(R)/R,\qquad
+ f_H^{\rm wt}=-B_0/\sigma^2,\nonumber\\
+ f_L^{\rm wt}
+ &=B_0 H\left[
+  \frac{2L(1-s_E)^2}{\partial_R\ell_c}
+   \partial_R\log\frac{\mathcal B}{R\partial_R\ell_c}
+      +\frac{L}{\sigma^2(R^2+a_L)}\right].                       \label{weights}
+\end{align}
+The derivative of the minimum energy uses $dV_c/dL=L/(R^2+a_L)$ because the radial derivative at fixed $L$ vanishes there. Also $\chi/(-\chi')=(1-s_E)^2$. These are the two ingredients in the fixed-energy angular derivative. The phase-volume factor in $B_0$ is separate from the factor of $L$ in the perturbed Hamiltonian.
+
+\subsection{Symmetric Galerkin pencil}
+
+After absorbing the quadrature measure let $D_j=L f_H^{\rm wt}$, $F_j=L(\nu_j f_H^{\rm wt}+f_L^{\rm wt})$. The canonical equations and their particular solution at a growing frequency are
+\begin{align}
+ \partial_t u_j&=\nu_j v_j+F_j H_j(q_y),&
+ \partial_t v_j&=-\nu_j u_j-F_j G_j(q_t),                       \label{canonical}\\
+ \col{u_j}{v_j}
+ &=\frac{F_j}{\lambda^2+\nu_j^2}
+ \mat{-\nu_j}{\lambda}{-\lambda}{-\nu_j}
+ \col{G_j(q_t)}{H_j(q_y)} .                                    \label{suscept}
+\end{align}
+Here and below sums include the center and energy labels. The source $G$ deposits $u_j$ by the transpose of $G_j$. The physical $H_s$ deposits $v_j+D_jH_j(q_y)$ by the transpose of $H_j$. These transposes include the optical volume convention of \eqref{moments}. The additional shear term survives in a formulation that advances only canonical coefficients.
+
+For clarity, let $U,V$ now denote radial trial functions for $q_t,q_y$ and $\widetilde U,\widetilde V$ corresponding tests. These symbols are local to the weak form. The derivative in the following formula is optical. Integrate the first row of \eqref{radiative} by parts and use $\lambda C=A_g V-H_s$. With impedance $\rho_b=C/q_t$ at each endpoint, the field part of the symmetric pencil, up to an overall sign, is
+\begin{align}
+ \mathcal K_0={}&\int\left[b_g^{-1}
+    (\partial_y\widetilde U-\lambda\widetilde V)
+    (\partial_y U-\lambda V)
+   +A_g(\widetilde U U+\widetilde V V)\right]\dd y
+     -[\rho_b\widetilde U U]_{\rm in}^{\rm out}.
+ \label{weakpencil}
+\end{align}
+There is no conjugation of $\lambda$. Write $g_j=G_j(U)$, $h_j=H_j(V)$ and use tildes for their test values. Substitution of \eqref{suscept} adds
+\begin{equation}
+ \mathcal K_m=\sum_j\left\{
+ \frac{F_j[-\nu_j\tilde g_j g_j+
+       \lambda(\tilde g_j h_j+\tilde h_j g_j)+\nu_j\tilde h_j h_j]}
+      {\lambda^2+\nu_j^2}
+       -D_j\tilde h_j h_j\right\}.                              \label{matterpencil}
+\end{equation}
+The opposite diagonal signs in the resonant numerator come from depositing the spatial current with a minus sign. The calculation uses $\mathcal K_0+g_{\rm fb}\mathcal K_m$ with $g_{\rm fb}=1$ for the physical response. Varying this coefficient is a diagnostic at fixed equilibrium.
+
+\subsection{Vacuum boundary data and a normalization check}
+
+The first implementation represents $q_t,q_x$ in Legendre polynomials of degree less than $n_b$ on an interval extending slightly beyond the matter, so $V=\alpha q_x$ in \eqref{weakpencil}. The exterior ratio follows by integrating \eqref{conjugated} inwards with the warm mass. This is a numerical impedance evaluation, using midpoint values of high-precision Taylor propagation. The core ratio can be checked without any integration. From \eqref{core}, at $r=r_1$ in the flat vacuum,
+\begin{equation}
+ C=r_1^4\sum_n a_n,\qquad q_t=\frac{\alpha r_1}{4}
+        \sum_n(2n+4)a_n,\qquad
+ \rho_{\rm in}=\frac{4r_1^3\sum_n a_n}
+                    {\alpha\sum_n(2n+4)a_n}.                     \label{robin}
+\end{equation}
+In particular the static limit is $r_1^3/\alpha$. A preliminary implementation used $r_1/\alpha$ in this limit by missing the division by $r_1^2$ in the expression for $q_t$. The corrected formula is used in all main frequency results. At the finest resolution this correction changes the leading root from $0.00289215898$ to $0.00289216731$. Retaining the incorrect power as a control measures a small but resolvable sensitivity.
+
+A second implementation uses quartic splines for $q_t$ and cubic splines for $q_y$. It integrates the field form over the core, matter and a geometrically enlarged exterior, setting $q_t$ to zero at the two truncation radii. The inner radius is $0.1$, the outer radius $6.1(1.1)^{84}$. This calculation avoids the impedance quotient. It shares orbit routines with the canonical evolution, and its static solver with the mechanical evolution. Its determinant is evaluated by sparse factorization with permutation signs. Agreement between these discretizations is a test of the boundary and projection choices, subject to their shared physical assumptions.
+
+
+\section{Five growing modes at fixed width}\label{ladder}
+
+\begin{experiment}[Frequency search]
+For $\sigma=0.01$ the two discretizations give five positive real exponents in the range from $0.0004$ to $0.006$. The largest is approximately $0.0028922$. A sampled complex contour yields the same net count on one grid.
+\end{experiment}
+
+\subsection{Locating the real crossings}
+
+The field matrix at real positive frequency is symmetric. We reverse its overall sign and follow its seven largest ordered eigenvalues on 44 equally spaced frequencies from $0.0002$ to $0.0045$. The seventh remains negative at the samples. We bracket each change of sign and refine by Brent interpolation and bisection. The sign of a determinant alone would miss two crossings in a cell with equal endpoint signs. Even the ordered test can miss a touching zero or two zeros of one branch. We therefore also test the phase of a determinant off the real axis.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\centering
+\caption{Numerical experiment at $\sigma=0.01$. The static step is $h$, $n_b$ is the basis size per field, $n_o$ counts orbits, $n_E$ is the energy order, $J$ the largest $|j|$, and $n_\xi$ the angular resolution parameter. The lower panel gives rates in units of $10^{-3}$. Digits beyond the mesh agreement allow comparisons of the numerical procedures.}\label{tab:ladder}
+\begin{tabular}{crrrrrrr}
+\toprule
+Grid & $h$ & $n_b$ & $\Delta R$ & $n_o$ & $n_E$ & $J$ & $n_\xi$\\
+\midrule
+A & 0.00250 & 70 & 0.020 & 1188 & 6 & 5 & 64\\
+B & 0.00250 & 140 & 0.010 & 2382 & 6 & 5 & 64\\
+C & 0.00250 & 140 & 0.010 & 2382 & 6 & 8 & 96\\
+D & 0.00125 & 140 & 0.010 & 2382 & 6 & 5 & 64\\
+E & 0.00125 & 200 & 0.005 & 6352 & 8 & 7 & 96\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{crrrrr}
+\toprule
+Grid & $10^3\lambda_1$ & $10^3\lambda_2$ & $10^3\lambda_3$ & $10^3\lambda_4$ & $10^3\lambda_5$\\
+\midrule
+A & 2.89202095 & 2.61473959 & 1.90196428 & 1.40690931 & 0.48838009\\
+B & 2.89215417 & 2.61485166 & 1.90287307 & 1.41318157 & 0.59057904\\
+C & 2.89215416 & 2.61485165 & 1.90287297 & 1.41318110 & 0.59057526\\
+D & 2.89215906 & 2.61485631 & 1.90287696 & 1.41318505 & 0.59058125\\
+E & 2.89216731 & 2.61486220 & 1.90289215 & 1.41319973 & 0.59067031\\
+Splines & 2.89216736 & 2.61486223 & 1.90289224 & 1.41319982 & 0.59067066\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ladder} illustrates two different resolution requirements. At fixed static step, simultaneous spatial and center refinement from A to B moves the first root by about $1.3\,10^{-7}$ and the fifth by about $10^{-4}$. Increasing the harmonic and angular orders at B has much less effect. On the two finest Legendre grids the fifth still moves by roughly ten times the absolute shift of the first. The spline calculation at 48 cells per unit radius with 6096 orbits, eight energies, $J=9$ and 160 angular panels agrees with E to within $4\,10^{-10}$ in all five roots. Its leading rates at 16 and 32 cells are $0.0028921820$ and $0.0028921663$. These comparisons constrain sensitivity to several choices. They give no bound on a shared error in the orbit response.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/modes.pdf}
+\caption{Numerical eigenfunctions on grid D of Table~\ref{tab:ladder}. Each row shows the signed curl $\Z=\alpha C/r^4$ divided by its value at the largest sampled absolute excursion, with a separate zero line. The modes develop radial structure on the scale of the orbit excursions. The signs of different eigenvectors have no invariant relation.}\label{fig:modes}
+\end{figure}
+
+For a null vector of the pencil the observable can be recovered directly as
+$\Z=k\,\partial_r q_t-\lambda q_x$. On grid D the ratio of the residual norm to the Frobenius norm of the matrix for a unit vector was below $10^{-10}$ at each refined root. Figure~\ref{fig:modes} shows how the profiles differ. The peak of the leading mode lies near the cold maximum. The peaks of the slower solutions move outwards, with appreciable cancellations in a smooth spatial average. The initial-value experiment uses a prescribed packet independent of these eigenvectors.
+
+\subsection{A complex contour and its limitations}
+
+On the grid with $n_b=90$ and the remaining parameters of D, take the boundary of
+\begin{equation}
+ 0.0004\le\Re\lambda\le0.006,\qquad |\Im\lambda|\le0.012 .
+\end{equation}
+Traverse the upper half from the positive real endpoint on the right, using 48, 140 and 800 subintervals on successive sides. Multiply the phases of the triangular pivots, including the permutation sign. The 989 samples give a largest principal phase increment of about $0.149$ radians and a cumulative change of $5\pi$ to the reported precision. Reflection gives index five. This is consistent with the five real crossings exhausting the observed count.
+
+Unlike the cold enclosures, this test has no control between samples. A meromorphic determinant counts zeros less poles, and the impedance quotients require their own pole check for a rigorous count. The orbital denominators have poles on the imaginary axis. The left edge of the rectangle deliberately stays away from them. It also excludes real parts as small as that of the cold oscillating zero. The calculation cannot decide whether a slower nonreal warm branch exists.
+
+\subsection{Varying the feedback and the width}
+
+On grid D, reducing $g_{\rm fb}$ to $0.5$ leaves three detected roots, $0.00149087$, $0.00101654$ and $0.00017455$. At $0.2$ only $0.00045864$ is detected. At zero there is no crossing in the scan of 60 points from $0.00005$ to $0.006$. With the angular derivative $f_L$ suppressed, the reversed pencil has no positive eigenvalue at ten test frequencies between $0.0003$ and $0.02$. This intervention changes the perturbation law while retaining the background. It does not construct an isotropic equilibrium. Removing the spatial orbit coupling gives a leading root of $0.00272153$. Keeping just $j=-1$ gives $0.00300466$. Thus the difference frequency captures much of the response, but the spatial coupling and other harmonics both matter at the precision of the table.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\centering
+\caption{Numerical width dependence. The count refers to the real scan in the displayed interval. The spline check at the outer two widths brackets the first mode only. Each width uses a new static solution.}\label{tab:width}
+\begin{tabular}{crcrrr}
+\toprule
+$\sigma$ & $n_b$ & Scan & Count & Leading Legendre & Leading spline\\
+\midrule
+0.030 & 140 & $[0.0002,0.0034]$ & 1 & 0.0019478064 & 0.0019478408\\
+0.010 & 200 & $[0.0002,0.0045]$ & 5 & 0.0028921673 & 0.0028921674\\
+0.003 & 360 & $[0.0028,0.0037]$ & 4 & 0.0032812049 & 0.0032812046\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\sigma=0.003$ the other three rates in the narrower scan are $0.00323928$, $0.00299463$ and $0.00292442$. The static interval here extends from $0.75$ to $5.3$ to retain the low-density inner tail. The first two roots are already close together. A decrease in orbital averaging as the band narrows offers a physical explanation for the increasing leading rate and for the appearance of closely spaced modes. Table~\ref{tab:width} does not establish a limiting law. In particular, the center taper remains fixed, and the search intervals and harmonic truncations differ.
+
+
+\section{Evolution of a compact disturbance}\label{time}
+
+\begin{experiment}[Finite-time amplification]
+For the band at $\sigma=0.01$ the canonical evolution at 64 cells per unit radius gives $18.4340$ curl and $18.4659$ shear e-folds on $1600\le t\le8000$. On a matched 48-cell mesh, removing the force of the perturbed field on the particles changes the curl gain from $18.3885$ to $-2.6267$. Both evolutions retain the background gravity and the particle source of the metric.
+\end{experiment}
+
+\subsection{Data and observables}
+
+Choose an infinitesimal canonical generator $pP(r)E$, where $E$ is the second angular column and
+\begin{equation}
+ z_p=\frac{r-3.95}{0.53},\qquad
+ P(r)=\begin{cases}
+ \exp[1-1/(1-z_p^2)]\cos[\kappa_p(r-3.95)]& |z_p|<1,\\
+ 0& |z_p|\ge1 .
+ \end{cases}
+\end{equation}
+A momentum cutoff can equal one on the occupied packet. For the long runs $\kappa_p=5$. The cold initial condition is $X_E=P$ with other components zero. In \eqref{canonical} the initial data are $u_j=0$ and
+\begin{equation}
+  v_j=(F_j/L)\avg{\sin\phi_j\,pP},\qquad C=S_g=T_g=0 .
+\end{equation}
+In particular the density of current $G$ initially vanishes. The factor $1/L$ removes the angular momentum in the forcing Hamiltonian from the initial generator. An earlier launch without this division is retained as a test with generator $LpP E$. It changes the weighting of conserved orbit labels. Only the launch is changed. The feedback-off runs instead keep the initial data and set the dynamic $F_j,D_j$ to zero.
+
+With the common angular factors suppressed, measure
+\begin{equation}
+ \Z=\frac{\alpha C}{r^4},\qquad \Q=\frac{H_s}{16\pi\alpha r^2},\qquad
+ I(t)=\int_3^{4.8}P(r)\Z(t,r)\dd x .
+\end{equation}
+The two amplitudes are the $L^2(dx)$ norms of $\Z,\Q$ on the same annulus, with $dx=dr/k$. Record also $I$ and the signed curl at the node nearest $r_c$. Starting from zero curl precludes a logarithmic gain relative to launch. For each positive amplitude $a$ we use the slope and gain
+\begin{equation}
+ b_a=\frac{\sum_i(t_i-\bar t)\log a(t_i)}{\sum_i(t_i-\bar t)^2},
+ \qquad G_a=\log\frac{a(t_{\rm last})}{a(t_{\rm first})}.
+ \label{fit}
+\end{equation}
+The long records have 1001 samples. The fits and gains use exactly 801 of them, spaced by eight from 1600 through 8000 inclusive. The gain is measured directly, so curvature can make it differ from $6400 b_a$.
+
+\subsection{Canonical integration}
+
+Eliminate $q_t$ from the constraint at each stage. The reverse optical difference is the negative volume adjoint of the forward difference. Use quartic deposition on faces and cubic deposition on nodes, with the transpose for testing. The implicit field step retains wave inertia. To see the time discretization explicitly, set $h_t=\Delta t/2$, $c_j=\cos(\nu_j h_t)$ and $s_j=\sin(\nu_j h_t)$. Hold the stage field at the endpoint mean. Exact rotation of the forced particle pair gives the endpoint means
+\begin{align}
+ u_m&=c_j^2 u_j+c_js_j v_j+
+   \frac{F_j}{\nu_j}[c_js_j H_j(q_y)-s_j^2 G_j(q_t)], \nonumber\\
+ v_m&=c_j^2 v_j-c_js_j u_j-
+   \frac{F_j}{\nu_j}[c_js_j G_j(q_t)+s_j^2 H_j(q_y)] .
+\end{align}
+Use the continuous limits at $\nu_j=0$. Insert these means in the metric rows, factor the resulting sparse system once, then reflect each old state about the mean. This gives second order at fixed resolution. Eliminating the constraint removes its value as a separate error diagnostic. The second evolution below propagates it.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\centering
+\caption{Canonical experiment with carrier 5. The off rows use the same initial populations as the corresponding coupled rows at $\sigma=0.01$. The number $N$ refers to cells per unit areal radius in the inner mesh. The cold rows instead evolve the graph. The columns use \eqref{fit} for curl and shear.}\label{tab:time}
+\begin{tabular}{lrrrrr}
+\toprule
+Response & $N$ & $b_{\Z}$ & $b_{\Q}$ & $G_{\Z}$ & $G_{\Q}$\\
+\midrule
+Cold & 20 & 0.003434225 & 0.003435141 & 21.9443 & 21.9488\\
+Cold & 32 & 0.003434536 & 0.003435464 & 21.9467 & 21.9510\\
+Cold & 48 & 0.003434675 & 0.003435578 & 21.9475 & 21.9517\\
+\midrule
+Warm & 20 & 0.002802413 & 0.002808473 & 17.9337 & 17.9727\\
+Warm & 32 & 0.002853723 & 0.002859353 & 18.2620 & 18.2969\\
+Warm & 48 & 0.002873441 & 0.002878836 & 18.3885 & 18.4211\\
+Warm & 64 & 0.002880541 & 0.002885852 & 18.4340 & 18.4659\\
+\midrule
+Off & 20 & $-0.000088456$ & $-0.000079682$ & $-1.0373$ & $-1.2351$\\
+Off & 32 & $-0.000438128$ & $-0.000352693$ & $-2.1412$ & $-1.9755$\\
+Off & 48 & $-0.000474282$ & $-0.000470139$ & $-2.6267$ & $-2.5945$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.96\linewidth]{figures/signals.pdf}
+\caption{Numerical time evolution at $\sigma=0.01$. Left, log curl amplitude relative to its value at 1600 on matched 48-cell grids. Right, the full-window canonical curl fit versus inverse squared resolution, with the leading frequency root for comparison. The intercept of the time fits can depend on the observation window even at infinite resolution.}\label{fig:signals}
+\end{figure}
+
+The first three warm grids in Table~\ref{tab:time} use three centers per cell, six energy nodes, $|j|\le7$, 96 angular panels and a static density of 600 cells per unit radius. The finest uses seven energies, $|j|\le9$, 128 panels and static density 800. The step is one. Both signed signals grow strictly in absolute value over all 800 sampled increments at all four coupled warm resolutions. At $N=48$ without feedback, $I$ changes sign 173 times and the point value 33 times. These counts leave open crossings between samples. A decay constant cannot be assigned from the oscillating control. The coarsest coupled curl gain falls short of 18.
+
+At $N=32$ the curl slopes for steps $0.5$ and $2$ are $0.002853721$ and $0.002853730$. Moving the exterior endpoint from about 5100 to 7300 leaves $0.002853723$ unchanged at this precision. Although the exterior round trip exceeds the observation time, implicit stepping makes the endpoint test useful. Refining to five centers, nine energies, $J=10$ and 160 angular panels gives $0.002853727$. Lowering the spatial basis degree by one gives $0.002862464$. Spatial interpolation has the largest effect among these changes.
+
+\subsection{What the slope measures}
+
+At $N=64$ the four successive 1600-unit curl slopes are $0.002877683$, $0.002880167$, $0.002881348$ and $0.002882003$. The largest absolute log residuals from the full-window lines are below $0.00418$ for curl and $0.00273$ for shear. A small residual can coexist with a systematic drift. For example, in a linear combination of the first two modes, the relative coefficient of the second changes across the window by a factor
+\begin{equation}
+  \exp[-6400(\lambda_1-\lambda_2)]\simeq0.17 .
+\end{equation}
+Even the norm of such a combination has a time-dependent logarithmic derivative, sensitive to the overlap and signs of the spatial profiles. This gives a possible source of drift without determining the actual mode content. It also explains why two observables may yield different fitted rates.
+
+For the last three meshes solve $b_N=b_\infty-cN^{-p_*}$ using the ratio of successive differences. The observed $p_*$ is about $1.92$ and the extrapolated curl slope is $0.0028902$. Repeating on the last block gives $1.92$ and $0.0028916$, within about $0.02\%$ of the frequency result (Fig.~\ref{fig:signals}). The final curl amplitude still changes by about $5.7\%$ from 48 to 64 cells relative to the former. The extrapolation mixes several refinement parameters and assumes a single error power. It is a consistency check on a finite-time measurement.
+
+\subsection{A separate evolution and a failed resolution test}
+
+The mechanical scheme advances all rows of \eqref{radiative}. It deposits the orbit moments with cubic and quadratic splines and uses the integration-by-parts identity $O_j=\nu_j G_j+\partial_y H_j$ in distribution notation for the moment kernels. In the cold case it advances $W$ and differentiates the transmitted velocity. The implicit midpoint solve eliminates each harmonic by division by $1+h_t^2\nu_j^2$ before the sparse field solve. No rate enters either algorithm. The implementations share the physical reduction and the orbit expansion. Their different treatments of the field constraint, momentum shift and free rotation test different errors within that model.
+
+For carrier 5, five centers per cell and step one the mechanical curl slopes at $N=32,48,64$ are $0.00286246$, $0.00287747$, $0.00288284$. Both signed signals grow in magnitude at all 801 samples of the fit window on each mesh. Matching the lower degree, five centers, six energies and $J=5$ at $N=32$ gives a canonical gain of $18.318032$ versus $18.318100$ mechanically. Switching off feedback in the latter gives gains $-2.880$ and $-2.794$ with 127 projection and 13 point sign changes. The coupled width $0.03$ at $N=32$ gives $12.399$ curl e-folds.
+
+\begin{table}[tb]
+\setlength{\tabcolsep}{5pt}
+\centering
+\caption{Shorter mechanical experiment. Carrier 14, $N=32$, step $0.5$, 201 samples from 1600 to 3200. These window-dependent slopes should be compared only with the corresponding gains.}\label{tab:short}
+\begin{tabular}{lrrrr}
+\toprule
+$\sigma$ & $b_{\Z}$ & $b_{\Q}$ & $G_{\Z}$ & $G_{\Q}$\\
+\midrule
+Cold & 0.00346325 & 0.00346946 & 5.540 & 5.550\\
+0.001 & 0.00323435 & 0.00325138 & 5.174 & 5.200\\
+0.003 & 0.00315678 & 0.00318265 & 5.049 & 5.090\\
+0.010 & 0.00280050 & 0.00287590 & 4.472 & 4.597\\
+0.030 & 0.00197492 & 0.00189789 & 3.171 & 3.023\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:short} tests a more oscillatory packet. The final optical constraint residual relative to the source norm stays below $5\,10^{-7}$ on these runs. At $\sigma=0.001$ the curl slope at step one rises to $0.00335416$ at $N=128$, with the endpoint norm still changing by $2.4\%$ from 96 cells. The broadest band illustrates a different limitation. At $0.03$ and $N=16$ the shear slopes span $0.00183130$ to $0.00186106$, failing the original $10^{-5}$ absolute spread test. The projection changes sign 10, 28 and 45 times for steps $2,1,0.5$. At $N=32$ the relative late shear trace differences increase from about 118 to 150 parts per million on those halvings. Further step refinement also gives nonmonotone differences. In contrast, over the first eight units, halving from $1/256$ through $1/1024$ yields successive difference ratios between $3.98$ and $4.02$ for both observables on all five backgrounds. Short-time accuracy leaves the late oscillatory remainder unresolved.
+
+Finally, increase the cold carrier to 90 and measure at the node nearest $r_c$. At step $0.5$ over the short window the point slopes at $N=64,128,256$ are $0.0035797769$, $0.0035802242$ and $0.0035803043$. The last node is at $3.951171875$, and its slope lies about $0.0052\%$ below \eqref{digits}. The relative jet error there, measured on the annulus, has fallen from $0.002235$ to $0.000165$. The finest annular slope is only $0.0034864215$. A spatial norm of a finite packet averages over a range of local rates. The point comparison supplies no global eigenfunction at the edge.
+
+
+\section{Verification and scope}\label{verify}
+
+\subsection{Which implications are formal}
+
+The formal results are finite identities, inequalities and conditional implications. In the four principal Lean modules the starting point is the dimensional field, current and transport system. Its reduction proves cancellation of the differentiated displacement current, the inverse scaling, the radial derivative identities, the two force rows and the Schur system with its nonvanishing denominators. A polynomial Cramer identity still makes sense at $\Delta=0$. The link to the local problem proves $\Delta=w^2\det\mathcal L(s)$ under the scaling hypotheses. Exact endpoint signs, continuity and monotonicity enclose the nonnegative root at $11/3$ and at a second rational radius.
+
+\begin{theorem}[Sample rate]
+At $r_q=3.95222994566910155890565728969070273795993$ the positive local rate satisfies
+\begin{equation}
+ 0.0035804901391090749943785<\Lambda(r_q)<
+ 0.0035804901391090749943786 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Here is the bound used in the formal proof. With the temporary coordinate $y=30/r-7$, let
+\begin{equation}
+ N=1331(23-y)^2,\quad D=1536\cdot30^3-2N(7+y),\quad
+ \frac{d\alpha}{dy}=-\frac ND\alpha .
+\end{equation}
+The value at $-1$ is fixed by the exterior. For the explicit degree-22 polynomial $P$ in the accompanying proof, coefficient arithmetic gives $D>10^7$ and $|DP'+NP|\le10^{13}$ on $[-1,1]$. Thus $(\pm P+10^7(2+y))/\alpha$ is increasing for both signs. The rational endpoint comparisons bound these ratios below by $\pm10^{32}$ respectively. This encloses the lapse at the sample. Multiplication by the separately bounded $\sqrt w\,s/r_q$ gives the stated interval. The formal file supplies the coefficients and exact comparisons.
+\end{proof}
+The sample theorem neither isolates a stationary point nor fixes the last digits in \eqref{digits}. Those tasks use the global certificate of Sec.~\ref{maximum}.
+
+\subsection{Replay and limits of inference}
+
+The accompanying archive contains the 41 principal and 45 auxiliary Lean theorem checks. The latter include conditional disk and flux inequalities and separate finite auxiliary results. Lean 4.37.1 compiled all eleven modules. The axiom lists of all 86 theorems use only propositional extensionality, classical choice and quotient soundness. All 78 deliberately altered trials, including 17 on the principal files, were rejected at the expected proof locations. Some trials test related changes. Rejection tests sensitivity to the selected errors. It cannot detect a common error in the starting equations. No proof assistant verification of the full Einstein--Vlasov evolution is claimed.
+
+The computational checks include symbolic current and curvature identities, separate 640-bit matching calculations and a direct complex root search, four pairs of ball calculation records and 57 pairs of mechanical trajectories with identical release and sanitizer outputs within each pair. The canonical comparisons reintegrate 31 cases, including the alternate packet and cold graph. Agreement between builds tests reproducibility. The largest remaining uncertainties concern the mathematical identification of the cold operator and control of the warm continuum.
+
+\section{Conclusion}
+
+The local criterion \eqref{window} isolates the gravitational current that destabilizes a radially stable cluster. It also distinguishes a crossing of orbital frequencies from the maximum growth itself. For the chosen shell the cold branch has a certified edge, and the global matching problem has a much slower oscillating zero. The proposed operator realization explains how these two kinds of growth can coexist. Its domain, traces, reconstruction and flux arguments warrant specialist scrutiny.
+
+At finite width, five distinct radial profiles, a stable leading frequency under changes of basis and a growing packet with a matched feedback control give complementary evidence for collective amplification. A continuum result would require enclosure of the static solution and of the orbit response on a contour, with bounds on omitted harmonics, endpoint errors and the complementary field space. The slow region near the imaginary axis would need a separate analysis. Neither a global mode count nor a threshold in width follows from the present data.
+
+\subsection*{Data availability}
+The accompanying code and certificate archive includes the equilibrium and response solvers, time series, interval records, formal sources and figure programs. Its guide distinguishes checks of saved results from fresh integrations and kernel runs. The extended notes give the operator argument and the boundary estimates used in the proposed exclusions.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

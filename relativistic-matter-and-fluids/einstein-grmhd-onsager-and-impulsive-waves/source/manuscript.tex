@@ -1,0 +1,1357 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\setlength{\columnsep}{18pt}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Physical entropy in four-dimensional Einstein-GRMHD: causal waves, shocks and the Onsager threshold at a gravitational impulse}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integralbig}{222B}
+\pdfglyphtounicode{integralBig}{222B}
+\pdfglyphtounicode{integralbigg}{222B}
+\pdfglyphtounicode{integralBigg}{222B}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationbig}{2211}
+\pdfglyphtounicode{summationBig}{2211}
+\pdfglyphtounicode{summationbigg}{2211}
+\pdfglyphtounicode{summationBigg}{2211}
+\pdfglyphtounicode{radicaldisplay}{221A}
+\pdfglyphtounicode{radicaltext}{221A}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\SC}{\mathcal S}
+\newcommand{\C}{\mathcal C}
+\newcommand{\AL}{\mathcal A}
+\newcommand{\MS}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bvec}{\mathbf b}
+\newcommand{\mvec}{\mathbf m}
+\newcommand{\zvec}{\mathbf z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\jet}{\mathsf J}
+\newcommand{\T}{\mathsf T}
+\newcommand{\ten}{\mathsf H}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\begin{document}
+\title{Physical entropy in four-dimensional Einstein--GRMHD\texorpdfstring{\\}{ }
+Causal waves, certified shocks and the Onsager threshold\texorpdfstring{\\}{ }
+at an impulsive gravitational wave}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+A gravitational impulse carries a curvature measure. Can it supply a second source of entropy where it crosses a fluid shock? We prove that the geometric part of the local entropy commutator converges strongly to zero for bounded nonvacuum ideal matter in a uniformly nondegenerate metric with locally integrable weak first derivatives, subject to explicit state bounds. Spacetime $L^3$ increments of order $o(\ell^{1/3})$ then imply conservation. The full Besov endpoint admits shocks even in coupled solutions. We construct a local plane-symmetric Einstein--Euler and longitudinally magnetized family in which a timelike shock crosses a null Weyl impulse. For unit particle flux and velocities $3/4$ and $4/9$, the entropy weight is $0.0833685446431$ to the digits shown. The transverse tidal coefficients at the crossing are $-5/16$ and $+5/16$ in the specified null coordinate. The entire production measure is carried by the shock. We also derive causal interlacing, analyze multiple roots with and without the induction constraint, give the thermal condition for entropy convexity and prove a compression criterion using a magnetic Taub relation. Six shock pairs and sixteen crossing data sets have independent 400-bit ball enclosures. The geometric cancellation is exact. The unrestricted joint regularity problem for Einstein and matter fields remains open.
+\end{abstract}
+\maketitle
+\rightskip=0pt plus .68em
+
+\section{Two singularities and one current}\label{intro}
+
+A detector following a timelike curve through an impulsive gravitational wave can encounter a singular tidal field even though the metric is Lipschitz. A fluid crossing a timelike discontinuity can acquire a finite amount of entropy per particle even though its conserved normal fluxes are continuous. If these two fronts meet, the location and weight of the entropy measure give a way to distinguish their effects. We calculate that measure for a local solution of the coupled equations and prove an estimate that explains why the answer persists far beyond piecewise smooth geometry.
+
+The current is $nsu$, where $n$ counts particles per unit proper volume, $s$ is entropy per particle and $u$ is four-velocity. With $\jet=\sqrt{-\det g}$ its production acts on a scalar test by
+\begin{equation}\label{obs}
+ \langle\D,\phi\rangle
+ =-\int \jet nsu^\mu\partial_\mu\phi\dd^4x .
+\end{equation}
+This convention retains the volume density in the distribution. It fixes both the sign and the surface normalization. It also avoids multiplication of an arbitrary distribution by a rough inverse volume. The ideal equations imply $\D=0$ on smooth flow regions. A positive distribution in \eqref{obs} is a locally finite measure. We do not assume positivity in the conservation proof.
+
+\subsection{Results and their logical order}
+
+One identity connects the characteristic and weak theories. On the constrained state manifold the negative entropy current has a differential obtained by pairing nine multipliers with the differentials of the normal fluxes. The differential gives a symmetric principal form. For a finite jump it gives a line integral along a path between the two states. On a rough spacetime, applied after averaging, it gives a commutator with one derivative and two increments.
+
+The first part treats the symbol and the jump equations. Sections~\ref{state}--\ref{extensions} separate the seven physical modes from a formulation-dependent longitudinal mode. At a parallel triple collision the physical eigenvalue is semisimple. Dropping the induction constraint can make the same wave defective in a frame where it stands still. Strict thermal stability is necessary for the particular entropy Hessian. The ordering of wave speeds uses weaker assumptions.
+
+Sections~\ref{jump}--\ref{germs} give an invariant partition of jumps, a sign theorem, and six examples. The sign of the entropy change follows from a trapezoid inequality once a magnetic correction has been factored without dividing out possible switch states. Each example has an analytic realization on the two sides of a timelike surface. This addresses a specific issue with endpoint examples in gravity. Placing a material step with nonzero stress in exactly flat spacetime would violate Einstein's equations.
+
+The second part starts in Sec.~\ref{weak}. In bounded local state coordinates $U$ set
+\begin{equation}\label{modulus}
+ \omega(\ell)=\sup_{|y|\le\ell}\norm{U(\cdot-y)-U}_{L^3(K)} .
+\end{equation}
+The compact set $K$ has a slightly larger chart interior. All four coordinates participate in the translation. For the split defined in Sec.~\ref{split} we obtain
+\begin{align}
+ \D_{g,\ell}&\longrightarrow0\quad\text{in }L^1_{\loc},\label{introgeom}\\
+ \norm{\D_{m,\ell}}_1&\le C_K\,\ell^{-1}\omega(2\ell)^3 .\label{introcube}
+\end{align}
+The first conclusion holds for $g\in W^{1,1}_{\loc}$ under the local bounds below, with no decay assumption on $\omega$ beyond translation continuity. In particular it holds at a bounded shock. Only the second bound requires a matter regularity test for conservation. Section~\ref{products} explains what changes if only fractional regularity is prescribed for the metric.
+
+Sections~\ref{cross}--\ref{profile} give the characteristic construction and compute its curvature and entropy. One can change the impulse amplitude at fixed incoming speed. The tidal measure changes and the entropy weight stays fixed. The same separation holds when one switches on a constant longitudinal magnetic flux and adjusts the timelike constraint data. These are comparisons between solutions with prescribed traces. They say nothing about how a remote incident wave might change those traces in a Cauchy evolution.
+
+\subsection{Relation to previous work}
+
+Onsager's observation concerned kinetic energy of incompressible flow \cite{ons}. Fourier transfer estimates of Eyink \cite{ey}, the commutator argument of Constantin, E and Titi \cite{cet} and the local distribution of Duchon and Robert \cite{dr} supply distinct parts of the modern picture. Mixed regularity criteria already occur in ideal magnetohydrodynamics \cite{cks}. The compressible analysis of Drivas and Eyink \cite{de} treats thermodynamic entropy and shock sharpness. Eyink and Drivas \cite{ed} develop the relativistic entropy cascade and shock anomaly, including the distinction between filtering and covariance of limits. General companion laws explain the cubic estimate and its refined endpoint \cite{gm,bg,bg2}. The one-third mechanism and the use of shocks to exhibit its limit have these antecedents.
+
+Here a variable metric enters the flux, the multiplier, the reconstruction of the constrained fields and the weak source. We keep all four dependences. The required geometry estimate uses absolute continuity of the integral at the lower Sobolev endpoint. This allows matter jumps in the proof of \eqref{introgeom}. A covariant filtering prescription at finite resolution \cite{cel} poses a different problem. Likewise, kinetic dissipation in compressible flow \cite{zs} need not agree with the divergence of $nsu$.
+
+For relativistic magnetohydrodynamics the starting points are Lichnerowicz and Anile \cite{lich,anile} and the covariant entropy variables of Ruggeri and Strumia \cite{rs}. Complete eigenbases through degeneracy \cite{anton}, convexity of characteristic fields \cite{iba}, symmetric formulations \cite{ft,ws} and the sensitivity of hyperbolicity to the constraint equations \cite{shb,hs} are established subjects. Teukolsky \cite{teuk} treats coordinate-frame decomposition for simulations. We use a polynomial sign test and a left-kernel criterion to isolate the role of stationary modes. An entropy flux limiter \cite{tariq} concerns discretization. A causal dissipative two-fluid model \cite{most} has additional variables and constitutive equations. Neither is assumed in the weak ideal system.
+
+Taub's jump equations \cite{taub} and Lichnerowicz's analysis of relativistic magnetic shocks under general assumptions \cite{lich76} precede the thermodynamic argument here. In particular the causal character of fronts, entropy inequalities and comparisons with wave speeds have a substantial history. Limit shocks \cite{kom} and the full Riemann problem \cite{gr} also require distinctions between algebraic matching and evolution. Christodoulou's shock formation problem \cite{christ} starts with regular data. We prescribe the two traces and solve locally away from them.
+
+The geometry of impulses goes back to Penrose \cite{pen}. Khan and Penrose \cite{kp} and Szekeres \cite{sz} studied colliding gravitational plane waves. Luk and Rodnianski proved propagation and nonlinear interaction results for vacuum impulses \cite{luk,luk2}. For distributional curvature we use the perspective of LeFloch and Mardare \cite{lm}. Global weak Gowdy developments already accommodate fluid shocks and gravitational impulses \cite{gow,gru}, and nonlinear interaction estimates are known in that setting \cite{ll}.
+
+The closest comparison is with the theory of square-integrable connections and the finite-energy stability results of Bruno Le Floch and Philippe G. LeFloch \cite{ll1,ll2}. Their torus-symmetric evolution theory uses balance laws with constraints and entropy structure. Finite energy alone need not put all matter variables in our compact nonvacuum boxes. Conversely, an integrable connection in our entropy estimate does not by itself define a weak Einstein tensor. Our conservation statement assumes the matter equations and applies locally without symmetry. Our existence statement has two translational symmetries and prescribed timelike data. It identifies the singular curvature polarization and the thermodynamic production in the same crossing, including a magnetic stress. We claim no priority for coexistence of the two kinds of front.
+
+Finally, high-frequency gravitational backreaction, as in the wave-coordinate result of Huneau and Luk \cite{burn}, concerns a sequence of metrics. Energy absorption by matter in an impulsive field \cite{absorb} concerns energy exchange. Equation~\eqref{obs} tests a single weak solution. Vanishing of a geometric entropy commutator cannot rule out either effect.
+
+\section{Constrained fluxes and the physical symbol}\label{state}
+
+\subsection{Thermodynamic chart}
+
+Use signature $(-+++)$ and units with light speed one. Absorb the magnetic factor $4\pi$ into the field. For a smooth equation of state $e=e(n,s)$ write
+\begin{align}
+ h&=e_n,\quad \Theta=e_s/n,\quad p=nh-e,\nonumber\\
+ w&=nh,\qquad c=p_n/h,\qquad k=p_s .\label{thermo}
+\end{align}
+Here $c$ is the \emph{square} of the sound speed. The basic state domain has $n,h,\Theta>0$ and $0<c<1$. Subscripts hold the other natural coordinate fixed unless a vertical bar specifies otherwise. The first law gives
+\begin{align}
+ \diff e&=h\dd n+n\Theta\dd s,\qquad
+ \diff h=\diff p/n+\Theta\dd s,\nonumber\\
+ k&=n^2\Theta_n .\label{first}
+\end{align}
+The timelike unit vector $u$ is future directed. The magnetic four-vector $b$ obeys $u\cdot b=0$. Define
+\begin{equation}
+ B=b^2,\quad W=w+B,\quad P=p+B/2 .
+\end{equation}
+In particular $B$ denotes a squared magnitude. Use the array $F^\mu=(N^\mu,T^{\mu\nu},H^{\mu\nu})$ with
+\begin{align}
+ N^\mu&=nu^\mu,\nonumber\\
+ T^{\mu\nu}&=Wu^\mu u^\nu+Pg^{\mu\nu}-b^\mu b^\nu,\label{stress}\\
+ H^{\mu\nu}&=u^\mu b^\nu-b^\mu u^\nu .\nonumber
+\end{align}
+The induction tensor $H$ is the dual field tensor in the ideal limit. All three covariant divergences vanish. Einstein's equation is $G_{\mu\nu}=\kappa T_{\mu\nu}$, where $\kappa=8\pi G_{\rm Newton}$. Euler is obtained by setting $b=0$ and dropping induction. Keeping its linearization at zero field would retain passive magnetic variations.
+
+At fixed $g$ there are eight state coordinates and nine flux slots. The principal symbol at a covector $\xi$ sends a variation to $\xi_\mu\delta F^\mu$. Its induction component lies in $\ker\xi$ by antisymmetry. On a time slice the normal induction equation is a spatial constraint. Its symbol removes one initial magnetic component for each nonzero spatial frequency.
+
+For a first-order harmonic wave reduction of gravity, the first metric derivatives are independent variables. Christoffel symbols enter the fluid equations algebraically in this reduction, and the stress on the right of Einstein's equation has no derivatives of matter. One may therefore freeze the metric for the matter block. The modes below exclude gauge and gravity degrees of freedom.
+
+\subsection{Seven rows at rest}
+
+Choose a comoving orthonormal frame. Normalize the nonzero spatial part of $\xi$ and rotate around it so that
+\begin{equation}
+ \xi=(-v,1,0,0),\qquad \bvec=(X,Y,0).
+\end{equation}
+The tangent conditions give $\delta u=(0,\zvec)$ and $\delta b=(\bvec\cdot\zvec,\mvec)$. In the order mass, energy, three momenta and spatial induction, set $M=W I-\bvec\bvec^t$. The time flux variation is
+\begin{equation}
+ (\delta n,\ \delta e+\bvec\cdot\mvec,\ M\zvec,\ \mvec).
+\end{equation}
+The corresponding spatial rows are
+\begin{align}
+ &nz_1,\qquad (M\zvec)_1,\nonumber\\
+ &(\delta p+\bvec\cdot\mvec)e_1-X\mvec-m_1\bvec,\label{spacejet}\\
+ &z_1\bvec-X\zvec .\nonumber
+\end{align}
+The time-index induction equation sets $m_1=0$. The longitudinal spatial induction row then vanishes. The physical determinant in the remaining variables $(\delta n,\delta s,m_2,m_3,\zvec)$ is
+\begin{align}
+ \det\mathcal P_7&=-hn^2\Theta\,v(Wv^2-X^2)Q(v),\label{det}\\
+ Q(v)&=Wv^4-[B+c(w+X^2)]v^2+cX^2 .\nonumber
+\end{align}
+To see the factorization, use the mass and induction rows to eliminate their time derivatives from energy. The remaining entropy time coefficient is $n\Theta$. The $z_3,m_3$ rows give the transverse quadratic. With the entropy variation set to zero, elimination of $\delta n,m_2$ in the plane gives a velocity matrix
+\begin{equation}
+ \begin{pmatrix}
+ wc+Y^2-v^2(w+Y^2)&-XY(1-v^2)\\
+ -XY(1-v^2)&X^2-v^2(w+X^2)
+ \end{pmatrix}.
+\end{equation}
+Its determinant is $wQ(v)$. The eliminations at $v\ne0$ give a polynomial identity extending to zero. Retaining only coplanar degrees of freedom removes precisely the transverse quadratic from \eqref{det}.
+
+Write $a=u\cdot\xi$, $D=b\cdot\xi$ and $k_\perp^2=\xi^2+a^2$. Restoring scale gives the homogeneous factors $a\AL\MS$ with
+\begin{align}
+ \AL&=Wa^2-D^2,\nonumber\\
+ \MS&=w(1-c)a^4-(B+wc)a^2\xi^2
+       +cD^2\xi^2 .\label{covquartic}
+\end{align}
+Indeed $v^2=a^2/k_\perp^2$ and $X^2=D^2/k_\perp^2$. Pure temporal covectors in the rest frame have no kernel since $M$ has eigenvalues $w,W,W$ and $n\Theta>0$. The degree is seven, counting both signs of the Alfv\'en factor once.
+
+\section{Causal ordering and collisions}\label{order}
+
+\begin{theorem}[Physical interlacing]\label{orderthm}
+In the open state domain of Sec.~\ref{state}, the seven ordered physical speeds in any orthonormal laboratory obey
+\begin{equation}\label{orderineq}
+ \medmuskip=2mu \thickmuskip=3mu
+ \textstyle -1<v_f^-\le v_A^-\le v_s^-\le v_0
+ \le v_s^+\le v_A^+\le v_f^+<1 .
+\end{equation}
+Here $0$ labels advection and the superscripts order the two branches relative to advection. For $B>0$, collisions occur only at perpendicular or parallel incidence in the rest frame of the wave test. The physical restriction is semisimple throughout the domain.
+\end{theorem}
+
+We first prove the ordering and classify the roots. The proof of semisimplicity is completed in Sec.~\ref{extensions}.
+
+\subsection{Sign certificates}
+
+For $B>0$ put $A=B/W$ and $\mu=X^2/B$. The squared speeds $x_s,x_f$ are the roots in increasing order of
+\begin{align}
+ f(x)&=x^2-Lx+cA\mu,\nonumber\\
+ L&=c+A-cA(1-\mu).
+\end{align}
+The Alfv\'en square is $A\mu$. The values
+\begin{align}
+ f(0)&=cA\mu,\qquad f(1)=(1-c)(1-A),\nonumber\\
+ f(A\mu)&=-A^2\mu(1-\mu)(1-c)\label{signs}
+\end{align}
+give strict separation for $0<\mu<1$. At $\mu=0$ the two roots are $0,c+A-cA$. At $\mu=1$ the polynomial is $(x-A)(x-c)$. Consequently
+\begin{equation}
+ 0\le x_s\le A\mu\le x_f<1 .
+\end{equation}
+At $B=0$ the continuous interpretation is $x_s=A\mu=0$, $x_f=c$. There are five zero speeds when the zero-field magnetic variations are retained. The Euler restriction has the two acoustic speeds and a triple advective root.
+
+\begin{table}[t]
+\caption{Multiple signed speeds in the comoving test for $B>0$. The entries for parallel incidence apply separately to each sign.}\label{collisiontable}
+\centering
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}
+\toprule
+Incidence & Modes meeting & Multiplicity\\
+\midrule
+$\mu=0$ & entropy, slow, Alfv\'en & five\\
+$\mu=1,\ c<A$ & fast, Alfv\'en & two\\
+$\mu=1,\ c>A$ & slow, Alfv\'en & two\\
+$\mu=1,\ c=A$ & slow, Alfv\'en, fast & three\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A moving observer}
+
+A single angle in the laboratory cannot be substituted into all the comoving factors. To order the signed roots, test \eqref{covquartic} directly on $(-v,\hat n)$ with $|\hat n|=1$. The two vectors $\sqrt W u\pm b$ are future timelike, of squared norm $-w$. Their projected velocities along $\hat n$ are the two Alfv\'en roots. The weighted average with weights their positive time components is the projected velocity of $u$. This places $v_0$ between them.
+
+At either light speed the quartic is $w(1-c)a^4>0$. At an Alfv\'en root its value is $Wk_\perp^4 f(A\mu)\le0$, now with $\mu=D^2/(Bk_\perp^2)$ evaluated at that root. At advection its value is $cD^2\xi^2\ge0$. With strict signs the four intervening intervals each contain a root. The leading coefficient is nonzero by the absence of timelike characteristics in the rest frame.
+
+For fixed state, perpendicular advection requires $\hat n$ orthogonal to the spatial part of $b-b^0u/u^0$. The parallel directions arise by transforming the poles of the comoving sheets and normalizing the resulting spatial covectors. These exceptional sets have empty interior. Approximation by generic directions and continuity of the sorted roots prove \eqref{orderineq}. A common root is the same covector in either frame, so the comoving tests still classify collisions. In particular a signed branch can cross laboratory speed zero without meeting its opposite branch.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/speeds.pdf}
+\caption{Rest-frame characteristic geometry. Navy, dashed red and slate denote fast, Alfv\'en and slow branches. The dotted axis in (a) is advection. At perpendicular incidence five speeds meet. In (b) the angular coordinate crosses a pole at fixed equal sound and magnetic squares. The two outer sheets split linearly in the absolute offset while the middle sheet has a quadratic maximum.}\label{wavesfig}
+\end{figure*}
+
+\subsection{Order of contact}
+
+Set $q=1-\mu$. The exact discriminant is
+\begin{align}
+ \Delta={}&(A-c)^2+cAq[4-2(c+A)]\nonumber\\
+           &+c^2A^2q^2 .
+\end{align}
+Near a pole let $\bm \nu$ be the two transverse direction cosines, so $q=|\bm\nu|^2$. At fixed $A$ put $c=A+\delta$. Then
+\begin{equation}
+ \Delta=\delta^2+4A^2(1-A)|\bm\nu|^2
+ +O((|\delta|+|\bm\nu|)^3).
+\end{equation}
+This is the conical splitting of the two magnetosonic squares in Fig.~\ref{wavesfig}. The Alfv\'en square stays smooth. When $c\ne A$ the derivative of $f$ at the parallel root $A$ is nonzero. Equation~\eqref{signs} gives quadratic contact in the angle. At the equator
+\begin{equation}
+ x_s=\frac{cA}{c+A-cA}\mu+O(\mu^2).
+\end{equation}
+The slope is strictly smaller than $A$ for $0<A,c<1$. These expansions concern root separation. The number of independent polarizations requires a separate argument.
+
+\section{Entropy variables and positive time forms}\label{entropy}
+
+\subsection{The constrained potential}
+
+Use the convex sign for this section, $\eta^\mu=-nsu^\mu$. Define a row of multipliers by
+\begin{equation}\label{mult}
+ V=(h/\Theta-s,\ u_\nu/\Theta,\ b_\nu/\Theta).
+\end{equation}
+All state differentials here keep $g$ fixed. The following pair of identities includes the temporal induction component even though it has no independent time derivative,
+\begin{align}
+ V\cdot\diff F^\mu&=\diff\eta^\mu,\label{pair}\\
+ V\cdot F^\mu-\eta^\mu&=Pu^\mu/\Theta .\label{leg}
+\end{align}
+For the second identity use $u_\nu T^{\mu\nu}=-(e+B/2)u^\mu$ and $b_\nu H^{\mu\nu}=Bu^\mu$. For the first, the contractions of the stress and induction variations sum to
+\begin{equation}
+ u_\nu\dd T^{\mu\nu}+b_\nu\dd H^{\mu\nu}
+ =-u^\mu\dd e-w\dd u^\mu .
+\end{equation}
+In fact the stress differential contributes $-u^\mu\dd B/2$ in addition to the energy variation, and the induction differential cancels it. Terms along $b^\mu$ cancel by $u\cdot\diff b=-b\cdot\diff u$. Adding the particle contribution and using \eqref{first} proves \eqref{pair}.
+
+Differentiation of \eqref{leg} gives $F^\mu\cdot\diff V$ as the differential of the potential on the state manifold. The exterior derivative of \eqref{pair} gives the symmetry of $(\diff V)^t\diff F^\mu$. For a time covector $\tau$ positive on future timelike vectors, the magnetic time flux belongs to $\ker\tau$. Only the restriction of the magnetic multiplier to this subspace pairs with time flux variations. Thus one has eight independent time fluxes. If the time form is positive, their differential is injective and hence locally invertible. In these coordinates the restricted $V$ is the gradient of $\eta^\tau$, and the symmetric form just obtained is the pullback of its Hessian. This argument supplies the coordinates needed to call the form an entropy Hessian.
+
+\subsection{Sylvester test through the light cone}
+
+Set
+\begin{equation}\label{thermal}
+ d_T=n\Theta_s-\frac{k^2}{nhc}
+     =n\left.\frac{\partial\Theta}{\partial s}\right|_p .
+\end{equation}
+The equality follows from $\diff n/\diff s|_p=-k/(hc)$ and \eqref{first}. We use $\delta s,\delta p,\mvec,\zvec$ in this order.
+
+\begin{proposition}[Thermal condition]\label{pos}
+For the physical entropy with the convex sign, strict positivity of the time form on every future-testing causal covector is equivalent to $d_T>0$ on the state domain of Sec.~\ref{state}.
+\end{proposition}
+
+\begin{proof}
+Multiply the symmetric form by $\Theta$. At rest the time matrix and the sole nonzero off-diagonal block of the first spatial matrix are
+\begin{align}
+ A_0&=\diag(d_T,1/(wc),I_3,M),\label{timeform}\\
+ (A_1)_{(p,\mvec),\zvec}
+ &=\begin{pmatrix}1&0&0\\0&0&0\\Y&-X&0\\0&0&-X\end{pmatrix}.\nonumber
+\end{align}
+The transpose completes $A_1$. For example, the scalar part before replacing $\delta n$ is $\delta p\,\delta n/n+n\delta\Theta\,\delta s$. Substituting $\delta n=(\delta p-k\delta s)/(hc)$ cancels the mixed term. The spatial block follows from \eqref{spacejet} after retaining the time-index induction multiplier.
+
+Normalize the time test to $(1,t,0,0)$ by rotation and positive scaling. For $|t|\le1$ define
+\begin{align}
+ q&=1-t^2,\; f_0=w(1-ct^2),\; C=d_T/(wc),\nonumber\\
+ H_0&=f_0 w+q(f_0X^2+wY^2).
+\end{align}
+The first five leading minors of $A_0+tA_1$ are $d_T,C,C,C,C$. Eliminating the pressure and magnetic rows leaves a velocity block with first diagonal entry $f_0+qY^2$, second $w+qX^2$ and mutual entry $-qXY$. The third direction is decoupled. Hence the final three minors are
+\begin{align}
+ C(f_0+qY^2),\; C H_0,\;
+ C H_0(w+Y^2+qX^2).
+\end{align}
+They are strictly positive if $d_T>0$, including at $q=0$. Necessity follows from the first minor.
+\end{proof}
+
+There is no implication from subluminal sound alone. Near $s=0$ take $e=n+K n^{4/3}+ns$ with $K>0$. Then $\Theta=1$, $p=K n^{4/3}/3$, $0<c<1$ and $d_T=0$. This example separates a degeneracy of the entropy variables from a degeneracy of the physical speeds.
+
+\subsection{Projection along the constraint}
+
+Suppose first $d_T>0$. The transpose multiplier differential has a one-dimensional null space in the residual array. By $\diff(u\cdot b)=0$ it contains the column
+\begin{equation}
+ \mathcal B=(0,b^\nu,u^\nu)^t .
+\end{equation}
+Positivity of the time form gives rank eight, so this column spans the null space. Let $\mathcal R$ denote the full covariant divergence array and $R_H$ its induction block. The symmetric equations are equivalent, for smooth states, to
+\begin{equation}\label{proj}
+ \mathcal R-\mathcal B\,\frac{\tau_\nu R_H^\nu}{\tau\cdot u}=0 .
+\end{equation}
+In particular $R_H=\chi u$. The identity $\partial_\nu\partial_\mu(\jet H^{\mu\nu})=0$ gives $\partial_\nu(\jet\chi u^\nu)=0$. Initial vanishing of the slice constraint propagates. This also proves invariance of the frozen constraint space for each spatial frequency.
+
+For arbitrary $d_T$ one can obtain the symmetric principal system directly. At rest subtract $h$ times mass and the spatial induction rows paired with $\bvec$ from energy. The result is $n\Theta\partial_t\delta s=0$. Combining mass with this entropy equation gives the pressure evolution. The momentum rows in \eqref{proj} lose the term $-m_1\bvec$ in \eqref{spacejet}. In the resulting symmetric matrices only the coefficient of $\partial_t\delta s$ needs a choice of positive weight. Assigning any positive scalar there gives \eqref{timeform} with $d_T$ replaced by that scalar, and the same spatial block. Equivalently, use the advective equation $u^\mu\partial_\mu\delta s=0$ with this weight in the comoving basis and transform the entire pencil. The preceding minors still apply. In this argument \eqref{proj} defines an extension by residual subtraction independently of the rank of $\diff V$.
+
+The full covariant laws remain essential for jumps. Applying a state-dependent row operation to a distribution containing discontinuous factors would require a product rule unavailable at a shock.
+
+\section{Polarizations and the free evolution}\label{extensions}
+
+\subsection{Physical semisimplicity}
+
+Given a positive time matrix $A_\tau$ and spatial matrix $A_\nu$, the normalized evolution is similar to $A_\tau^{-1/2}A_\nu A_\tau^{-1/2}$. The latter is symmetric. The restriction to the invariant constraint subspace is self-adjoint in the time inner product. Thus every physical root is semisimple. Causal time tests are positive by the preceding calculation, so the associated dependence cone is contained in the light cone. This completes the proof of \thmref{orderthm}. The statement is pointwise in the open state domain. It gives no uniform separation as one approaches the boundary.
+
+There are useful explicit checks. At the parallel triple $v^2=c=A$, $Y=0$, all three components of $\zvec$ are free, and
+\begin{align}
+ \delta s&=0,\quad\delta n=nz_1/v,\quad m_1=0,\nonumber\\
+ (m_2,m_3)&=-(X/v)(z_2,z_3).
+\end{align}
+At perpendicular incidence with $v=0$ the equations are $z_1=m_1=0$ and $\delta p+Y m_2=0$. This leaves five degrees of freedom. An eigenvector formula involving division by a vanishing speed or by the transverse field could lose some of these vectors.
+
+\subsection{A stationary obstruction}
+
+In an orthonormal laboratory, drop the time-index induction equation and keep the three spatial ones. The quotient by the constraint space is now one-dimensional, with speed zero. Indeed contraction of the spatial induction evolution with the spatial frequency leaves just the time derivative of the longitudinal field. The system is triangular over the physical restriction. Its time map is invertible by the preceding primitive principal reduction, since the discarded constraint has no time derivative. At rest the determinant with the full spatial magnetic variables is $v\det\mathcal P_7$ in the row convention of \eqref{det}.
+
+At perpendicular rest incidence the free steady symbol has rank three. The mass and energy rows together with spatial induction constrain $z_1$. The first two momentum components impose $\delta p+Y m_2=0$ and $Y m_1=0$. For $Y\ne0$ these are independent, with a squared minor $(nhcY)^2$. Thus the algebraic multiplicity of zero is six and its geometric multiplicity is five. There is one block of size two.
+
+\begin{proposition}[Laboratory test]\label{station}
+Let $d_T>0$, let $l$ be the laboratory unit time vector and take $\xi(l)=0$ with $\xi\ne0$. At a stationary physical root the free system acquires the extra eigenvector exactly when
+\begin{equation}\label{ann}
+ l^\nu\delta(b_\nu/\Theta)=0
+\end{equation}
+for every vector of the physical kernel. If this condition fails there is exactly one Jordan block of length two.
+\end{proposition}
+
+\begin{proof}
+The target of the full symbol has dimension eight after restricting the induction residual to $\ker\xi$. A free eigenvector outside the physical kernel must map to a nonzero multiple of $(0,0,l)$. Every multiplier differential of a physical null vector annihilates the image by symmetry. These annihilators stay independent when restricted to the target.
+
+For the last assertion suppose the differential is $(0,0,\lambda\xi)$. Vanishing of $\delta(u_\nu/\Theta)$ first forces $\delta\Theta=\delta u=0$ by normalization. The particle multiplier variation then gives $\delta p=0$ by \eqref{first}. Equation~\eqref{thermal} forces $\delta s=0$, hence $\delta n=0$. The remaining $\delta b$ is proportional to $\xi^\sharp$. The induction symbol reduces to
+\begin{equation}
+ (u\cdot\xi)\delta b-u(\xi\cdot\delta b)=0 .
+\end{equation}
+Contracting with $u$ gives $\xi\cdot\delta b=0$. Since $\xi$ is spacelike, $\delta b=0$. The annihilators therefore have dimension equal to the kernel dimension and exhaust the left null space. Testing the missing residual against them proves \eqref{ann}. The quotient adds one algebraic dimension to a semisimple zero eigenspace, proving the block count.
+\end{proof}
+
+At a triple root take $X=v\sqrt W$ and $l$ proportional to $(1,v,0,0)$ in the comoving calculation. This is a physical observer since $|v|<1$. On the unit longitudinal polarization, pairing with this unnormalized $l$ gives
+\begin{equation}
+ -\frac{X}{\Theta}\left(1+\frac{k}{n\Theta}\right).
+\end{equation}
+The second contribution comes from the temperature variation. It would be lost by varying $b_\nu$ alone. The expression is nonzero for the gas used below. A stationary triple can therefore be defective in the free formulation even though all three physical polarizations exist.
+
+\subsection{Cleaning at light speed}
+
+For comparison add a scalar $\psi$ by replacing $H^{\mu\nu}$ in the divergence with $H^{\mu\nu}+g^{\mu\nu}\psi$. Contraction with $\xi_\nu$ forces $\delta\psi=0$ away from the light cone. In a laboratory the longitudinal induction variable and scalar form a wave system on the quotient by the physical subspace. Its two speeds are $-1,1$. At rest the determinant is $(1-v^2)\det\mathcal P_7$ with the corresponding ordering. Since the spectra are disjoint, a quotient eigenvector lifts by solving an invertible shifted physical equation. The full pencil is diagonalizable through every physical collision. This proof relies on the selected speed and principal coupling. A cleaning speed coinciding with a material speed would require a separate calculation.
+
+\section{Invariant jump equations}\label{jump}
+
+Let the metric be continuous at a smooth interface, with locally bounded connection and regular one-sided matter traces. Assume there is no material surface layer. Denote the normal covector by $\nu$, identify vectors and covectors by $g$ where a contraction requires it and use $[f]=f_2-f_1$. A pillbox integral in the densities gives
+\begin{equation}\label{rh}
+ [N^\nu]=0,\qquad [T^\nu]=0,\qquad [H^\nu]=0 .
+\end{equation}
+Here a superscript $\nu$ denotes contraction of the first index with the normal, leaving a vector for the last two blocks. The connection source integrates to zero in the shrinking pillbox. The induction vector has one identically dependent component.
+
+\subsection{Excluding causal normals}
+
+A local positive time form proves local injectivity. To exclude distinct far-apart states with the same flux, assume in addition $d_T>0$ and a convex image with single-valued inverse for the gas multipliers $(h/\Theta-s,u_\alpha/\Theta)$. Require admissibility on the reconstructed magnetic segment below. Choose a causal normal with $\nu\cdot u>0$. Hold $H_*=H^\nu$ fixed along the straight segment of gas multipliers and put
+\begin{equation}\label{fiber}
+ b=\frac{H_*+(H_*\cdot u)u}{\nu\cdot u}.
+\end{equation}
+This recovers the prescribed induction flux because $\nu\cdot H_*=0$. Pair the constant gas multiplier increment with the derivative of the gas flux blocks. The magnetic term in the full quadratic form is zero along the segment. By Proposition~\ref{pos} the pairing is strictly positive for distinct gas multipliers. Its integral contradicts equal endpoint gas fluxes. Equal multipliers give equal states by \eqref{fiber}. This excludes spacelike and null fronts under the global state assumption. The remainder concerns a unit spacelike normal, hence a timelike front.
+
+\subsection{Zero particle flux}
+
+Put $a=\nu\cdot u$, $b_n=\nu\cdot b$ and $j=na$. If $j=0$ then $H_*=-b_nu$. A nonzero $H_*$ fixes $u$ and the signed $b_n$ by future orientation. Normal stress fixes $P$ and tangential stress then fixes $b$, leaving a material contact at fixed $p$. If $H_*=0$, both normal magnetic components vanish and only $P$ must agree. Tangential current and vortex sheets belong to this second case. Both branches have zero entropy flux jump, regardless of a possible jump of specific entropy.
+
+\subsection{Positive flux and the Gram identity}
+
+Choose labels and normal so that $j>0$. From here through Sec.~\ref{examples} use $X=h/n$ for dynamic volume, in place of the previous field component. Define $J=j^2$ and
+\begin{align}
+ H_*&=ab-b_nu,\qquad d=H_*^2=a^2B-b_n^2,\nonumber\\
+ L&=JX+d,\qquad R=B+d,\label{invs}\\
+ K&=T^\nu-(P+L)\nu .\nonumber
+\end{align}
+Both $H_*$ and $K$ are tangent to the interface. In the rest frame the normal has spatial length $\sqrt{1+a^2}$, so $R\ge0$. The quantity $L$ equals $\AL(\nu)$. The complete vector test is equality of $j,H_*,P+L,K$. On each side
+\begin{align}
+ aK&=L(u-a\nu)-b_nH_*,\label{rec}\\
+ K\cdot H_*&=jh b_n,\nonumber\\
+ K^2&=-Jh^2-J^2X^2-(2JX+d)R .\label{kk}
+\end{align}
+To derive \eqref{rec}, write $K=aWu-b_nb-L\nu$ and substitute $ab=H_*+b_nu$. Taking the scalar product with $H_*$ uses $H_*\cdot u=b_n$. Squaring then gives \eqref{kk}, or one can use the Gram matrix of $(u,b,\nu)$,
+\begin{equation}
+ \begin{pmatrix}
+ -1&0&a\\0&B&b_n\\a&b_n&1
+ \end{pmatrix}.
+\end{equation}
+In particular
+\begin{equation}\label{gram}
+ (K\cdot H_*)^2-dK^2=L^2R .
+\end{equation}
+This derivation works for dependent vectors and for a null induction flux. It does not require the existence of a tangential boost to a magnetic rest frame.
+
+If $L\ne0$, given the flux invariants and a candidate thermodynamic state, recover $b_n$ by the scalar product, then $u$ by \eqref{rec} and $b$ by \eqref{fiber}. The unit, orthogonality and future conditions and all vector equalities are final membership tests. The scalar identities alone would discard orientation information.
+
+\section{Compression and the magnetic Taub term}\label{sign}
+
+Write $x=X_1$, $y=X_2$, $\delta=x-y$ and $l_i=L_i/J$. Normal stress and \eqref{kk} give
+\begin{align}
+ [p]&=J\delta+(R_1-R_2)/2,\label{pressurejump}\\
+ [h^2]&=(x+y)[p]+C_B,\label{taub}\\
+ C_B&=(\delta/2+l_1)R_1+(\delta/2-l_2)R_2 .\nonumber
+\end{align}
+For example, before using normal stress, the enthalpy difference is $J(x^2-y^2)+(2x+d/J)R_1-(2y+d/J)R_2$. Subtracting $(x+y)[p]$ leaves the last line. The issue is the sign of a difference of two magnetic contributions.
+
+\begin{lemma}[Sign through switches]\label{maglemma}
+For every jump with $j>0$, $\delta C_B\ge0$. If $\delta=0$, $C_B=0$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{gram} implies $l_1^2R_1=l_2^2R_2$. For $l_1\ne0$, inserting this into \eqref{taub} and using $l_1-l_2=\delta$ gives
+\begin{equation}
+ C_B=\frac{\delta^3}{2l_1^2}R_2 .
+\end{equation}
+For $l_1=0\ne l_2$ one has $R_2=0$ and $C_B=\delta R_1/2$. When both vanish, $\delta=C_B=0$. Each expression has the required sign.
+\end{proof}
+
+\begin{theorem}[Compression and entropy]\label{compress}
+Suppose the two states admit a common thermodynamic chart $(X,s)$ containing the comparison paths of the proof. In addition to the basic state assumptions impose
+\begin{equation}\label{convex}
+ p_{XX}|_s>0,\quad p_s|_X\ge0,\quad X_s|_n\ge0 .
+\end{equation}
+Then for $j>0$
+\begin{align}
+ \sgn[s]&=\sgn(X_1-X_2)\nonumber\\
+ &=\sgn[n]=\sgn[p] .\label{allsgn}
+\end{align}
+The conclusion includes finite-strength compressions and the switch limits.
+\end{theorem}
+
+\begin{proof}
+The change of coordinates is regular since $X_n|_s=-h(1-c)/n^2<0$. Put $\mathcal G=h^2-2Xp$. The first law and \eqref{taub} imply
+\begin{align}
+ \diff\mathcal G&=2h\Theta\dd s-2p\dd X,\nonumber\\
+ [\mathcal G]&=(p_1+p_2)\delta+C_B .\label{trapezoid}
+\end{align}
+Suppose $\delta>0$ but $s_2\le s_1$. First change $s$ at $x$ and then follow the isentrope $s_2$ from $x$ to $y$. The first contribution is nonpositive. Strict convexity places the isentrope strictly below its chord in the interior, whence
+\begin{align}
+ [\mathcal G]&\le2\int_y^x p(X,s_2)\dd X\nonumber\\
+ &<\delta\{p(x,s_2)+p_2\}\nonumber\\
+ &\le\delta(p_1+p_2).
+\end{align}
+This contradicts Lemma~\ref{maglemma} and \eqref{trapezoid}. Exchange the endpoints for $\delta<0$. At equality \eqref{trapezoid} gives $[\mathcal G]=0$ and strict increase in $s$ gives $[s]=0$.
+
+For $\delta>0$ the now established entropy increase at $x$ cannot lower $p$ or $n$, since $n_s|_X=-X_s|_n/X_n|_s\ge0$. Decreasing $X$ on the second isentrope strictly increases both, by $p_n|_s=hc>0$. Reversing the path comparison for $\delta<0$ and using identical thermodynamic coordinates at equality finishes the proof. A rectangle with opposite corners $(x,s_1)$ and $(y,s_2)$ in the chart suffices for all comparisons.
+\end{proof}
+
+This theorem concerns compressibility and admissibility by the physical entropy inequality. In particular its hypotheses differ from the thermal condition selecting a strictly convex entropy Hessian. It does not furnish a viscous profile or a stability criterion.
+
+\subsection{Rotations and switches}
+
+If $\delta=0$, all gas variables coincide by \thmref{compress}. Normal stress fixes $B$ and $L$ agrees. For $L\ne0$ reconstruction forces identical states. For $L=0$, $d=-JX<0$. A tangential Lorentz transformation puts $H_*=(-N,0,0,0)$ and $\nu=e_1$ with $N$ signed. In this frame, for a transverse two-vector $\mathbf Y$, write
+\begin{align}
+ u&=(U,a,a\mathbf Y/N),\nonumber\\
+ b&=(a(N^2+|\mathbf Y|^2)/N,UN,U\mathbf Y),\label{ht}\\
+ U^2&=1+a^2(1+|\mathbf Y|^2/N^2),\qquad U>0.\nonumber
+\end{align}
+Indeed $b_n=NU$ follows from $H_*\cdot u$, and solving for $b$ gives \eqref{ht}. Thus $B=N^2+|\mathbf Y|^2$ and $R=|\mathbf Y|^2$. The tangential momentum is $L\mathbf Y/N$. At $L=0$ all rotations of $\mathbf Y$ at fixed length preserve every flux. The velocity rotates with the field. The orbit collapses when the length is zero.
+
+For unequal $X$, if one $L_i$ vanishes then \eqref{gram} forces $R=0$ on the other side. The same frame exists. A transverse field confined to the downstream zero-$L$ state gives switch-on, and one confined to the upstream zero-$L$ state gives switch-off. Zero transverse fields on both sides give a parallel limit. With both $L_i$ nonzero, compression implies $L_1>L_2$. A sign change gives an intermediate branch. In the timelike-$H_*$ frame, $[L\mathbf Y]=0$ forces a reversal for nonzero transverse field in this case. For spacelike or null $H_*$ use \eqref{rec} directly. If $H_*=0$ and $a>0$, \eqref{fiber} forces $b=0$.
+
+\subsection{Counting opposing waves}
+
+In each fluid frame define
+\begin{equation}\label{speeds}
+ z=\frac{a^2}{1+a^2},\qquad
+ A\mu=\frac{b_n^2}{(1+a^2)W}.
+\end{equation}
+The front speed relative to that frame has square $z$, and $z-A\mu=L/((1+a^2)W)$. The successive open regions in decreasing speed are
+\begin{align}
+ F &: z>x_f,\quad M : x_f>z>A\mu,\nonumber\\
+ N &: A\mu>z>x_s,\quad S : x_s>z .
+\end{align}
+Here the letters label regions only. Advection and the three forward modes have fixed normal sign when $j>0$. Each opposing mode changes sign upon crossing its speed. The inertia count is unchanged by a change of future time test in the symmetric system. Strict fast and slow Lax counts thus correspond to $F\to M$ and $N\to S$. Equality $z=A\mu$ is labeled $A$ in the examples. For Euler the two labels $F,S$ denote $z>c,z<c$. Using $z<x_s$ there would be incorrect because $x_s=0$.
+
+The vector conditions cover reversed expansive pairs as well as entropy-producing pairs. A compound pattern would require additional matching of traces and speeds. The sign of the entropy jump alone cannot perform that selection.
+
+\section{Six shocks with algebraic data}\label{examples}
+
+\subsection{Gas and comparison domain}
+
+Fix reference units for logarithms. For the six pairs take
+\begin{align}
+ p&=e^{s/3}n^{4/3},\quad e=n+3p,\quad h=1+4p/n,\nonumber\\
+ s&=3\log p-4\log n,\quad \Theta=p/n,\label{gas}\\
+ c&=(h-1)/(3h),\qquad d_T=p/4 .\nonumber
+\end{align}
+Here the energy contains rest mass. The radiation equation of state used at the crossing later omits it.
+
+For this gas, $X=n^{-1}+4e^{s/3}n^{-2/3}$ decreases from infinity to zero on every isentrope. Both second derivatives $p_{nn}$ and $X_{nn}$ are positive, so
+\begin{equation}
+ p_{XX}|_s=\frac{p_{nn}X_n-p_nX_{nn}}{X_n^3}>0 .
+\end{equation}
+Also $X_s|_n=4p/(3n^2)>0$ and $p_s|_X>0$. Thus the full comparison rectangle is available. The gas multiplier $h/\Theta-s$ equals
+\begin{equation}
+ 1/\Theta+4-3\log\Theta+\log n .
+\end{equation}
+For a fixed timelike inverse-temperature covector the last expression covers $\RR$ bijectively as $n$ varies. The timelike cone with the chosen orientation is convex. This verifies the global flux argument of Sec.~\ref{jump} for this equation of state.
+
+\subsection{Quadratic factors}
+
+Take one tangential component $Y$ in \eqref{ht}. The normal stress and induction fluxes, with the particle slot first, reduce to
+\begin{align}
+ &\big(j,\ jhU,\ JX+p+(Y^2-N^2)/2,\nonumber\\
+ &\hspace{12mm}(JX-N^2)Y/N,\ 0,\ -N,0,0,0\big).\label{row}
+\end{align}
+The reduction uses $U^2=1+a^2(1+Y^2/N^2)$ and fixes the positive time root. Choose $n_1=1$, $h_1=g_*=6/5$, $n_2=m$, $h_2=H$. Parameterize the tangential fields by $Y_1=a_0\sqrt Z$, $Y_2=b_0\sqrt Z$. With $\Delta p=(m(H-1)-g_*+1)/4$, the two momenta yield
+\begin{align}
+ N^2&=J\,\frac{b_0H/m-a_0g_*}{b_0-a_0},\label{nsolve}\\
+ Z&=2\,\frac{J(g_*-H/m)-\Delta p}{b_0^2-a_0^2} .
+\end{align}
+Neither denominator vanishes for the five magnetic examples. Squaring the remaining energy equality gives
+\begin{align}
+ 0={}&\{g_*^2(1+J)-H^2(1+J/m^2)\}N^2\nonumber\\
+ &+J(g_*^2a_0^2-H^2b_0^2/m^2)Z .\label{energyfactor}
+\end{align}
+Both sides of the original equality are positive. Exact rational polynomial division extracts the factors in Table~\ref{shocktable}. For instance, for the fast pair the right side is
+\begin{equation}
+ -\frac{5H-18}{675}(275H^2+16450H-129564).
+\end{equation}
+A root of the displayed quadratic with $H>1$, $N^2>0$ and $Z>0$ gives actual flux equality. A small residual interval containing zero, taken alone, could not prove existence of a root.
+
+\begin{table*}[t]
+\caption{Exact input and entropy weights for the gas with rest mass. The sign selects the square root in the quadratic formula with positive leading coefficient. Use $N>0$ for magnetic pairs. The last column gives the entropy flux jump rounded to six decimal places. The star indicates the mass flux from \eqref{eulerroot}.}\label{shocktable}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrlccr@{}}
+\toprule
+Pair &$j$&$m$&$a_0$&$b_0$&Factor in $H$&Sign&Regions&$j[s]$\\
+\midrule
+Fast&10&12&1&4&$275H^2+16450H-129564$&$+$&$FM$&77.417105\\
+Slow&1&18&2&1&$20275H^2-171945H+153576$&$+$&$NS$&7.537663\\
+Switch-on&3&4&0&1&$5H^2-474H+1152$&$-$&$FA$&13.951829\\
+Switch-off&1&19&1&0&$9050H^2-104025H+103968$&$+$&$AS$&8.602374\\
+Intermediate&1&6&2&$-1$&$475H^2-2675H+3096$&$+$&$MS$&6.335939\\
+Euler&$\ast$&4&0&0&$100H^2-125H-24$&$+$&$FS$&0.550626\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+For the Euler row set the entire magnetic field to zero before reducing the fluxes. The two equations are
+\begin{align}
+ J&=\frac{\Delta p}{g_*-H/m},\qquad j=\sqrt J,\label{eulerroot}\\
+ H^2-g_*^2&=(g_*+H/m)\Delta p .\nonumber
+\end{align}
+The selected root again has $H>1$ and the density and pressure increase. The vanishing-field reduction makes no use of $Y/N$.
+
+\subsection{Speed separation and frame checks}
+
+For each trace the calculation evaluates $z$ and $A\mu$ by \eqref{speeds}, the larger magnetosonic square by the positive radical, and the smaller by $cA\mu/x_f$. The last form avoids loss of relative accuracy near a small slow speed. For switch-on, $a_0=0$ forces $N^2=JH/m$ exactly. For switch-off, $b_0=0$ forces $N^2=Jg_*$. These identities give the Alfv\'en equality before any interval comparison. On the side marked $A$, $x_s<z<x_f$ holds strictly. All twelve traces have
+\begin{equation}\label{planar}
+ z>0,\qquad (z-x_s)(z-x_f)\ne0 .
+\end{equation}
+This is the condition used in the coplanar normal problem below.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/jumps.pdf}
+\caption{Two tests of the same jump pairs. The change from an open to a filled point in (a) records the signed gap on the incident and transmitted sides. The intermediate pair crosses zero. A switch has one endpoint exactly at zero. Panel (b) shows positive production for all six pairs in the reference units of \eqref{gas}. It does not distinguish the Lax counts.}\label{jumpfig}
+\end{figure*}
+
+Figure~\ref{jumpfig} illustrates why a single sign test cannot select a shock family. In the intermediate pair the tangential component changes sign, the Alfv\'en gap changes sign, and the entropy increases. The fast and slow examples are also useful relativistic tests. Their incoming Lorentz factors exceed $10$ and $6$, respectively.
+
+A second contraction uses the ingoing Schwarzschild Kerr--Schild metric at unit mass, areal radius $3$ and polar angle $\pi/2$. In coordinates $(t,r,\theta,\varphi)$ the base block and angular block there are
+\begin{equation}
+ \frac13\begin{pmatrix}-1&2\\2&5\end{pmatrix},
+ \qquad 9I_2 .
+\end{equation}
+Transform the two four-vectors by the tetrad
+\begin{align}
+ e_0&=\sqrt3\,\partial_t,\quad
+ e_1=(2\partial_t+\partial_r)/\sqrt3,\nonumber\\
+ e_2&=\partial_\theta/3,\quad e_3=\partial_\varphi/3 .
+\end{align}
+Its normal covector is $\sqrt3\dd r$. Recomputing $b^2$, orthogonality and the coordinate flux with the inverse metric checks the density-free surface calculation in another frame. Only pointwise data enter this test. The next construction supplies its own gravitational field.
+
+\section{Local Einstein realizations}\label{germs}
+
+\begin{theorem}[Analytic germs]\label{analytic}
+Every pair in Table~\ref{shocktable} is realized at a timelike surface of a local weak Einstein--matter solution. The metric is locally $C^{1,1}$ and both sides are analytic up to the surface. The entropy production is $j[s]$ times induced volume on the surface.
+\end{theorem}
+
+\begin{proof}
+Use Gaussian distance $x$ and tangential coordinates $(t,y^1,y^2)$ with
+\begin{equation}
+ g=\diff x^2+\gamma_{ab}\dd y^a\dd y^b,\qquad
+ K_{ab}=\partial_x\gamma_{ab}/2 .
+\end{equation}
+Here $y^0=t$. We take the normal to point from side one to side two. The symbol $K$ now denotes second fundamental form. Prescribe $\gamma=\diag(-1,1,1)$ along $x=0$ and the two constant states with transverse components in direction $y^1$. Set
+\begin{equation}
+ D=\kappa T_{xx},\quad A_a=\kappa T_{xa},\quad A_2=0 .
+\end{equation}
+These data agree by \eqref{rh}. With the flat induced metric, the normal constraints are
+\begin{align}
+ ((\tr K)^2-\tr(K^2))/2&=D,\label{normalc}\\
+ \partial_b(K^b{}_a-\delta^b_a\tr K)&=A_a .\nonumber
+\end{align}
+The signs follow from $\Gamma^x_{ab}=-K_{ab}$ and $\Gamma^a_{xb}=K^a{}_b$ for a spacelike normal. Put $R=1-A_0 t$, $L=-A_1t$ and
+\begin{align}
+ K_{ab}&=\begin{pmatrix}
+ H&L&0\\L&R/2&0\\0&0&R/2
+ \end{pmatrix},\nonumber\\
+ H&=(R^2/4+L^2-D)/R .
+\end{align}
+Near zero $R\ne0$. Raising the first index produces the scalar expression $-HR+R^2/4+L^2$. The differentiated time row in the second constraint is $(-R',-L',0)$. Both equations follow. The tangential induction constraint $\partial_a(\jet H^{ax})=0$ holds by constancy of the traces.
+
+Use $x$ as the analytic evolution coordinate on each side. In $G_{ab}$ the linear dependence on $D'=\partial_x K$ is
+\begin{equation}
+ \mathcal L(D')=-D'+\gamma\tr_\gamma D'.
+\end{equation}
+It acts by $-1$ on trace-free matrices and $2$ on the trace direction in three tangential dimensions. Introducing $\partial_a\gamma$ as auxiliary fields with normal derivatives $2\partial_aK$ reduces the geometric equations to analytic first-order normal form, with tangential derivatives on the right. The auxiliary fields agree with the corresponding derivatives by evolution and their initial values.
+
+Impose independence of $y^2$ and reflection in $y^2$ on the metric, velocity and induction tensor. The mixed metric components involving this direction vanish, as do the suppressed vector components. The odd equations are identically satisfied. The remaining matter variables consist of two gas coordinates and two spatial components each of velocity and magnetic field. Keep particle balance, the three in-plane stress divergences and induction with free indices $t,y^1$. The normal induction symbol takes values perpendicular to $\diff x$ within the three-dimensional spacetime plane. The two retained components are coordinates on that space.
+
+Boost within this plane to the comoving test and rotate its spatial part along the projected normal. Since $u\cdot\diff x\ne0$, one can eliminate the longitudinal induction row. The remaining determinant is the coplanar determinant of Sec.~\ref{state}, nonzero by \eqref{planar}. At a switch the Alfv\'en polarization removed by symmetry is precisely the obstruction in the full normal problem. For Euler the identically zero field solves induction. The matter normal block is invertible independently of the second geometric derivatives.
+
+Cauchy--Kowalevski now supplies an analytic germ on each side. To check the equations omitted in this reduction, first use antisymmetry to propagate $\partial_a(\jet H^{ax})=0$ in $x$. With $E=G-\kappa T$, the solved equations give $E_{ab}=0$. The contracted Bianchi identity and matter balance give a homogeneous normal system with principal equations
+\begin{align}
+ \partial_x E_{xa}&=0,\qquad
+ \partial_x E_{xx}=-\partial_a E^a{}_x ,
+\end{align}
+up to lower-order linear terms in the residual. Its data vanish by \eqref{normalc}. Analytic uniqueness gives $E_{x\mu}=0$.
+
+Join the negative half of the first germ to the positive half of the second. The matching of $\gamma,K$ gives continuous first derivatives with locally bounded piecewise second derivatives. There is no surface term in curvature. The conserved matter fluxes have zero jump. Integration of \eqref{obs} on the smooth halves leaves the normal current difference $j[s]$ against the induced measure.
+\end{proof}
+
+This is an analytic extension from prescribed data. A timelike normal problem for general spacetime fields is not a Sobolev Cauchy problem. Neither uniform stability of this extension nor a radius of existence follows from the trace enclosures.
+
+\section{Weak equations and regularization}\label{weak}
+
+\subsection{Bounds and admissible coordinates}
+
+Work in a smooth time-oriented atlas, locally on compact interiors. Require $g,g^{-1}$ essentially bounded and a uniformly nondegenerate Lorentzian range in an admissible coordinate neighborhood. Choose a smooth algebraic orthonormal tetrad on that range. Take as independent matter coordinates $U=(f,m)$ two thermodynamic variables and the spatial tetrad components $\mathbf v$ of four-velocity in $f$, and the three spatial magnetic components in $m$. Reconstruct
+\begin{equation}\label{reconstruct}
+ u^{\hat0}=\sqrt{1+|\mathbf v|^2},\qquad
+ b^{\hat0}=\mathbf v\cdot m/u^{\hat0}.
+\end{equation}
+Thus averaging the independent coordinates and reconstructing always respects the two algebraic constraints. Averaging the four-vectors independently would in general violate both.
+
+\begin{definition}[Admissible box]\label{box}
+The essential range of $Z=(g,U)$ and its local averages lie in a compact convex box of independent coordinates on which the frame, constitutive maps and reconstructed fluxes and multipliers are smooth with bounded derivatives through order two. Require positive lower bounds for $n,h,\Theta$, for the lapse when used, and for $|\det g|$. Use boxes localized to chart interiors. In Euler the magnetic coordinates are omitted.
+\end{definition}
+
+For \eqref{gas}, bounds $0<n_*\le n\le n^*$, $0<p_*\le p\le p^*$, $|\mathbf v|\le V_*$ and $|m|\le M_*$ suffice on a regular metric box. Then $B\le M_*^2$, $u^{\hat0}\le\sqrt{1+V_*^2}$, $h\le1+4p^*/n_*$ and $\Theta^{-1}\le n^*/p_*$. This specifies why the estimates need not pass uniformly to vacuum, metric degeneration or unbounded Lorentz factor. For a rough metric the existence of an admissible range for coordinate averages is an assumption. Convex interpolation of arbitrary Lorentzian matrices can leave the Lorentzian domain.
+
+\subsection{Matter balances as distributions}
+
+Use the densitized variables $\F^\mu=\jet F^\mu$ and $\SC^\mu=\jet nsu^\mu$. Impose
+\begin{align}
+ \partial_\mu\F^\mu&=\C=A^i(Z)\partial_i g,\label{weaklaw}\\
+ \C&=(0,-\jet\Gamma^\nu_{\alpha\beta}T^{\alpha\beta},0).\nonumber
+\end{align}
+Repeated $i$ here ranges over spacetime, with contraction against the metric components implicit. The coefficient is specified by
+\begin{align}
+ \Gamma^\nu_{\alpha\beta}T^{\alpha\beta}
+ &=g^{\nu k}T^{\alpha\beta}
+ \left(\partial_\alpha g_{k\beta}-\tfrac12\partial_k g_{\alpha\beta}\right).
+\end{align}
+The second index connection vanishes against the antisymmetric $H$. There is no such cancellation for magnetic stress. In harmonic coordinates $g^{\alpha\beta}\Gamma^\nu_{\alpha\beta}=0$ eliminates the pressure contribution for the actual metric. Keep the entire expression in the averaged equations since convolution need not preserve this gauge.
+
+For $g\in W^{1,1}_{\loc}$ the product in \eqref{weaklaw} is the ordinary integrable product. In a coupled solution we require separately that the Einstein equations hold in a specified weak formulation. For instance, in the bounded $H^1_{\loc}$ metric class one may use
+\begin{align}
+ R_{\mu\nu}&=\kappa(T_{\mu\nu}-g_{\mu\nu}T^\alpha{}_\alpha/2),\nonumber\\
+ R_{\mu\nu}&=\partial_\alpha\Gamma^\alpha_{\mu\nu}
+ -\partial_\nu\Gamma^\alpha_{\mu\alpha}\nonumber\\
+ &\quad+\Gamma^\alpha_{\alpha\lambda}\Gamma^\lambda_{\mu\nu}
+ -\Gamma^\alpha_{\nu\lambda}\Gamma^\lambda_{\mu\alpha} .\label{ricci}
+\end{align}
+Connection products are locally integrable here. A bounded $H^1$ coefficient times a differentiated $L^2$ connection may be interpreted by moving the derivative to the product and subtracting the integrable differentiated-coefficient term. We never infer \eqref{weaklaw} from a general distributional Bianchi identity at $W^{1,1}$ regularity.
+
+\subsection{Metric jets in the companion law}
+
+For any smooth state, including one off the equations, the exact identity is
+\begin{equation}\label{chain}
+ \partial_\mu\SC^\mu=-V\cdot(\partial_\mu\F^\mu-\C).
+\end{equation}
+To verify it split each derivative into the parallel transport of all fields at the point and the remaining fixed-metric variation. Write $(L_i)^a{}_b=\Gamma^a_{ib}$. Metric compatibility gives
+\begin{equation}
+ \partial_i g=L_i^t g+gL_i,\qquad
+ \partial_i\jet=\jet\tr L_i .
+\end{equation}
+In the parallel part a vector varies by $-L_i u$ and a contravariant two-tensor $T$ by $-L_iT-TL_i^t$. Summing the densitized derivatives cancels the trace against the first index connection by symmetry of the two lower connection indices. The other connection is exactly the stress source of \eqref{weaklaw}. The transported particle and entropy currents have zero density divergence. The remainder is a constrained state jet to which \eqref{pair} applies. This proves \eqref{chain} even if the tetrad used for independent coordinates is not parallel.
+
+\subsection{Projection to spacelike slices}
+
+Take lapse $N$, shift $w^i$ and spatial metric $\gamma$ with
+\begin{align}
+ g&=-N^2\dd t^2+
+ \gamma_{ij}(\diff x^i+w^i\dd t)(\diff x^j+w^j\dd t),\nonumber\\
+ l&=N^{-1}(\partial_t-w^i\partial_i),\quad
+ \jet=N\sqrt{\det\gamma}.
+\end{align}
+Use $K_{ij}=-(\mathcal L_l\gamma)_{ij}/2$ on these slices. This sign convention is independent of the spacelike Gaussian normal in Sec.~\ref{germs}. Project stress by the matrix with rows $-l_\nu,g_{i\nu}$ and extend it by the identity on the other blocks. Calling the resulting matrix $\mathcal M$, define
+\begin{align}
+ \F'^\mu&=\mathcal M\F^\mu,\qquad V'=V\mathcal M^{-1},\nonumber\\
+ \C'&=\mathcal M\C+(\partial_\mu\mathcal M)\F^\mu .\label{projected}
+\end{align}
+Bounded smooth approximants of $\mathcal M$ converging almost everywhere and in $W^{1,1}$ justify testing \eqref{weaklaw} with its rows times smooth tests. The derivative term converges against the bounded flux and the source term by dominated convergence. The same argument for the inverse gives equivalence.
+
+Write $T=Ell+lS+Sl+\mathsf W$, with $S$ and $\mathsf W$ spatial and juxtaposition denoting tensor products. The time densities are $\sqrt{\det\gamma}(E,S_j)$. The spatial fluxes after division by $\sqrt{\det\gamma}$ are
+\begin{equation}
+ NS^i-w^i E,\qquad N\mathsf W^i{}_j-w^iS_j .
+\end{equation}
+The sources divided by $\jet$ are
+\begin{align}
+ &K_{ij}\mathsf W^{ij}-S^i\partial_i\log N,\nonumber\\
+ &\tfrac12 T^{ab}\partial_j g_{ab}
+ =-E\partial_j\log N+\frac{S_i}{N}\partial_j w^i
+ +\tfrac12\mathsf W^{ik}\partial_j\gamma_{ik} .\label{admsource}
+\end{align}
+These follow by contracting $-\nabla_a l_b=K_{ab}+l_a D_b\log N$ and by differentiating the coordinate basis in the momentum rows. The induction constraint $\partial_i(\jet H^{i0})=0$ remains. In particular \eqref{projected} is again a balance with source linear in derivatives of the independent geometry $(N,w,\gamma)$. Applying the next construction to these coordinates includes derivatives of the projection itself.
+
+\section{The local entropy defect}\label{split}
+
+\subsection{An exact identity at finite scale}
+
+Suppress primes in either formulation. Let $\varphi$ be a nonnegative smooth kernel supported in the unit ball of $\RR^4$ with integral one. Write
+\begin{equation}
+ \varphi_\ell(y)=\ell^{-4}\varphi(y/\ell),\qquad
+ \bar Z=\varphi_\ell*Z .
+\end{equation}
+A bar on a nonlinear function means convolution of that function. A subscript $\ell$ on it denotes evaluation at $\bar Z$. In particular $\F_\ell^\mu=\F^\mu(\bar Z)$ and $\av{\F^\mu}$ generally differ. Set
+\begin{align}
+ R^\mu&=\av{\F^\mu}-\F_\ell^\mu,\nonumber\\
+ C&=\av{\C}-A^i_\ell\partial_i\bar g .\label{remainder}
+\end{align}
+In the integrable product regime the second difference has the exact expansion
+\begin{align}
+ C(x)={}&\av{(A^i-\av{A^i}(x))\partial_i g}(x)\nonumber\\
+ &+(\av{A^i}(x)-A^i_\ell(x))\partial_i\bar g(x) .
+\end{align}
+The inner value at $x$ is frozen. This separates failure of a product to commute with averaging from nonlinear reconstruction of its coefficient.
+
+Convolve \eqref{weaklaw} and apply \eqref{chain} to $\bar Z$. The divergence of the reconstructed flux minus its source equals $C-\partial_\mu R^\mu$. Moving the differentiated remainder into the current yields
+\begin{align}
+ &\partial_\mu(\SC_\ell^\mu-V_\ell\cdot R^\mu)\nonumber\\
+ &\hspace{9mm}=-\partial_\mu V_\ell\cdot R^\mu-V_\ell\cdot C .\label{exact}
+\end{align}
+Since $R\to0$ locally in $L^1$, $V_\ell$ stays bounded and $\SC_\ell\to\SC$ in the same topology, the right side converges in distributions to \eqref{obs}. The sign in \eqref{exact} uses the negative entropy in the multiplier and the positive entropy in the current.
+
+For $Z_y=Z(x-y)$ and $\delta=Z_y-\bar Z(x)$, Taylor's formula gives
+\begin{align}
+ R^\mu={}&\int\varphi_\ell(y)\int_0^1(1-t)\nonumber\\
+ &\quad\times D^2\F^\mu(\bar Z+t\delta)[\delta,\delta]\dd t\dd y,\label{taylor}\\
+ \partial_i\bar Z={}&\int(\partial_i\varphi_\ell)(y)(Z_y-Z(x))\dd y .
+\end{align}
+The linear Taylor term vanishes by centering. The last identity uses the integral of a kernel derivative. This gives a spacetime increment formula of Duchon--Robert type.
+
+\subsection{What counts as geometric}
+
+Freeze the geometry at $\bar g(x)$ throughout the matter remainder,
+\begin{align}
+ R_U^\mu={}&\int\varphi_\ell(y)\F^\mu(\bar g(x),U_y)\dd y
+             -\F^\mu_\ell,\nonumber\\
+ R_g^\mu={}&R^\mu-R_U^\mu .
+\end{align}
+After subtraction of a linear term with zero average, the integrand of $R_g$ is
+\begin{align}
+ &\F(g_y,U_y)-\F(\bar g,U_y)\nonumber\\
+ &\hspace{10mm}-D_g\F(\bar Z)(g_y-\bar g) .\label{rg}
+\end{align}
+Separate the two derivatives by writing $V_i^U=D_U V(\bar Z)\partial_i\bar U$ and $V_i^g=D_g V(\bar Z)\partial_i\bar g$. Define
+\begin{align}
+ \D_{m,\ell}&=-V_\mu^U\cdot R_U^\mu,\nonumber\\
+ \D_{g,\ell}&=-V_\mu^U\cdot R_g^\mu
+              -V_\mu^g\cdot R^\mu-V_\ell\cdot C .\label{splitformula}
+\end{align}
+Thus the geometric part includes the variation of the tetrad inside the flux and inside the multiplier. Dropping only the explicit Christoffel commutator would leave both kinds of terms untreated.
+
+\begin{proposition}[Covariance of the limit]
+With the products of \eqref{weaklaw} defined and compatible on overlapping charts,
+\begin{equation}\label{dr}
+ \D=\lim_{\ell\downarrow0}(\D_{m,\ell}+\D_{g,\ell})
+ \quad\text{in distributions}.
+\end{equation}
+The limit is independent of the kernel and of admissible choices of coordinates and projection.
+\end{proposition}
+\begin{proof}
+The left current of \eqref{exact} converges to $\SC^\mu$. Test against a smooth compactly supported scalar and integrate by parts. The resulting limit is \eqref{obs} in every chart. Apply a partition of unity to an arbitrary test. Terms with derivatives of the partition sum to zero. The same calculation with \eqref{projected} has identical limiting current.
+\end{proof}
+
+A finite-scale split is chart dependent. Also, a frame change depending on a rough $g$ can lower the regularity of primitive components. It suffices to verify the regularity hypotheses in one admissible choice near each point. The proof identifies the limiting density, without assigning tensorial meaning to the individual filtered terms.
+
+\section{Conservation at the Sobolev endpoint}\label{onsager}
+
+\begin{theorem}[Geometric cancellation]\label{main}
+Let a bounded weak solution of the full ideal balances \eqref{weaklaw} satisfy Definition~\ref{box} and $g\in W^{1,1}_{\loc}$. The result holds also for Euler. On every compact interior,
+\begin{align}
+ \lim_{\ell\downarrow0}\norm{\D_{g,\ell}}_1&=0,\label{strong}\\
+ \norm{\D_{m,\ell}}_1&\le C_K\frac{\omega(2\ell)^3}{\ell} .\label{cubic}
+\end{align}
+Use an enlarged compact set in \eqref{modulus} on the right. If in addition $g\in H^1_{\loc}$, then
+\begin{equation}\label{rate}
+ \norm{\D_{g,\ell}}_1\le C_K(\ell+\omega(2\ell)).
+\end{equation}
+Consequently $\omega(\ell)=o(\ell^{1/3})$ implies $\D=0$. These conclusions apply in particular to coupled weak Einstein--Euler and Einstein--GRMHD solutions with the specified balances.
+\end{theorem}
+
+\subsection{The frozen matter contribution}
+
+Against the probability measure $\varphi_\ell(y)\dd y$, the fluctuation $U_y-\bar U$ is an average of differences of translates separated by at most $2\ell$. Minkowski's inequality gives
+\begin{equation}
+ \sup_{|y|\le\ell}\norm{U_y-\bar U}_3\le\omega(2\ell).
+\end{equation}
+Taylor expansion in $U$ at fixed $\bar g$ then gives $\norm{R_U}_{3/2}\le C\omega(2\ell)^2$. The derivative representation gives $\norm{\partial\bar U}_3\le C\ell^{-1}\omega(\ell)$. Pairing proves \eqref{cubic}. The argument takes no derivative of the frozen metric in this term.
+
+\subsection{Uniform integrability at one derivative in \texorpdfstring{$L^1$}{L1}}
+
+We detail the limiting argument since a direct estimate by a norm of $\partial g$ in an exponent above one would lose the endpoint.
+
+\begin{lemma}\label{ui}
+On a compact interior the functions
+\begin{equation}
+ H_\ell(x)=\ell^{-1}\int\varphi_\ell(y)
+       |g(x-y)-g(x)|\dd y
+\end{equation}
+are uniformly integrable for all sufficiently small $\ell$. The same conclusion holds with $g(x)$ replaced by $\bar g(x)$ and for $|\partial\bar g|$.
+\end{lemma}
+\begin{proof}
+The Sobolev translation formula along segments, obtained also by smooth approximation in $W^{1,1}$, bounds $H_\ell$ by
+\begin{equation}
+ \int\varphi_\ell(y)\int_0^1|\partial g(x-ty)|\dd t\dd y .
+\end{equation}
+For a measurable subset $E$ the integral of this expression over $E$ is at most the supremum of integrals of $|\partial g|$ over translates of $E$ in the enlarged compact set. Absolute continuity of the integral gives a modulus tending to zero with $|E|$, independent of the translate. The $L^1$ norms are uniformly bounded as well. Replacing $g(x)$ by its average costs at most a factor two by the triangle inequality. Convolution of $|\partial g|$ gives the last assertion.
+\end{proof}
+
+For the source term in \eqref{splitformula}, $\av{A^i\partial_i g}$ converges to $A^i\partial_i g$ in $L^1$. The product $A^i_\ell\partial_i\bar g$ has the same limit. Indeed one can first replace $\partial_i\bar g$ by $\partial_i g$ at an $L^1$ cost tending to zero, then use bounded pointwise convergence of $A^i_\ell$ almost everywhere. Multiplication by $V_\ell$ preserves the conclusion.
+
+Next $R$ is bounded and tends to zero at Lebesgue points. Its product with $\partial\bar g$ converges strongly to zero in $L^1$ by Lemma~\ref{ui}. Explicitly, split the compact set where the bounded factor exceeds a fixed small number from its complement. On the first set the measure tends to zero, and on the second use the uniform $L^1$ bound. This reasoning will also apply to the last mixed term.
+
+By \eqref{rg} and the bounded first derivatives, $\ell^{-1}|R_g|\le C H_\ell$. On the other hand $\ell\partial\bar U$ is uniformly bounded and tends to zero at almost every point. Indeed the derivative formula bounds it by a constant times the mean absolute deviation of $U$ about $U(x)$ on the ball. Pair the two factors as above. This proves \eqref{strong} even at a shock, without an estimate of the size of its singular set.
+
+\subsection{Rate for square-integrable connection}
+
+Write $\omega=\omega(2\ell)$ temporarily. The Sobolev translation estimate gives
+\begin{equation}
+ \sup_{|y|\le\ell}\norm{g_y-\bar g}_2
+ \le C\ell\norm{\partial g}_2 .
+\end{equation}
+The mean value formula in \eqref{rg} bounds its integrand by $C|g_y-\bar g|(|g_y-\bar g|+|U_y-\bar U|)$. Cauchy--Schwarz and finite volume therefore yield
+\begin{align}
+ \norm{R_g}_1&\le C\ell(\ell+\omega),\nonumber\\
+ \norm{R}_2&\le C(\ell+\omega) .
+\end{align}
+The second estimate uses the first-order Lipschitz bound on $\F$. Multiply the first by $\norm{\partial\bar U}_\infty\le C/\ell$ and pair the second with $\partial\bar g$ in $L^2$. Finally write the source difference directly as the average of
+\begin{equation}
+ (A^i(Z_y)-A^i(\bar Z))\partial_i g_y .
+\end{equation}
+Its $L^1$ norm is bounded by the same $L^2$ pairing. This proves \eqref{rate}. Combining \eqref{strong} and \eqref{cubic} with \eqref{dr} proves \thmref{main}. The rate estimates the geometric commutator. It is not a rate for differentiation of the limiting rough current.
+
+\subsection{Separate magnetic regularity}
+
+The induction flux is linear in $m$ at fixed $g,f$ by \eqref{reconstruct}. Let $a,b$ now denote the respective $L^3$ moduli of $f,m$ at scale $2\ell$. In mass and stress the frozen remainders cost $C(a^2+ab+b^2)$ in $L^{3/2}$ and the corresponding multiplier derivatives cost $Ca/\ell$ in $L^3$. For induction the remainder costs $C(a^2+ab)$ because its second purely magnetic derivative vanishes. The magnetic multiplier derivative costs $C(a+b)/\ell$. Consequently
+\begin{equation}
+ \norm{\D_{m,\ell}}_1\le
+ C\ell^{-1}(a^3+a^2b+ab^2) .\label{mixed}
+\end{equation}
+The middle monomial is the geometric mean of the other two. Thus $a=O(\ell^\alpha)$ and $b=O(\ell^\lambda)$ suffice when
+\begin{equation}
+ 3\alpha>1,\qquad \alpha+2\lambda>1 .
+\end{equation}
+The cancellation of a purely magnetic cubic term reflects the pairing of the equations with their particular multipliers. We do not obtain necessity of these separate inequalities.
+
+\subsection{Endpoint and current comparison}
+
+For $0<\alpha<1$ we use $B^\alpha_{3,\infty}$ locally in the first-increment sense $\omega(\ell)=O(\ell^\alpha)$. At the common exponent $1/3$, little-oh in place of big-oh suffices by \eqref{cubic}. In the germs of \thmref{analytic} a translation across the interface sweeps a slab of volume $O(\ell)$ on a fixed compact set. The fields change by a bounded amount there and by $O(\ell)$ on the smooth pieces. For a normal translation the nonzero trace difference on a smaller patch gives the matching lower bound. Thus $\omega(\ell)$ is comparable to $\ell^{1/3}$ and the entropy production is positive. This proves sharpness of the common exponent as a universal guarantee in the full scale. It includes the Euler subcase.
+
+Adding a lower regularity requirement $\norm{\delta_y g}_3=O(|y|^\beta)$ for $0<\beta\le1$ within this Sobolev class does not exclude the examples. Their metric is Lipschitz. This does not realize every prescribed \emph{optimal} exponent of the metric. In fact a bounded $H^1$ metric already has $\norm{\delta_y g}_3=O(|y|^{2/3})$ by interpolation of $L^2$ with $L^\infty$.
+
+For a smooth vector field $X$ the same weak stress equation permits a different comparison. Approximate $g_{\nu\rho}X^\rho$ by bounded smooth covectors converging locally in $W^{1,1}$ and almost everywhere. Passing to the limit as for \eqref{projected} gives
+\begin{equation}
+ \partial_\mu(\jet T^{\mu\nu}X_\nu)
+ =\tfrac12\jet T^{\mu\nu}(\mathcal L_Xg)_{\mu\nu}.
+\end{equation}
+A Killing current is therefore conserved even when the physical entropy measure is positive. A generic time-dependent geometry need not supply a preferred timelike Killing field.
+
+\section{Fractional products and the coupled boundary}\label{products}
+
+\subsection{A sufficient product prescription}
+
+To isolate the role of weak differentiability, consider instead bounded state boxes with spacetime $L^3$ increment orders $\alpha$ for $U$ and $\beta$ for $g$, both strictly between zero and one. Put $\theta=\min(\alpha,\beta)$. The flux part alone allows the powers
+\begin{align}
+ 3\alpha-1,\quad 2\alpha+\beta-1,\quad
+ \alpha+2\beta-1,\quad 3\beta-1 .
+\end{align}
+They come from splitting all three factors in \eqref{taylor} and the multiplier derivative. They do not address whether a source $A\partial g$ is defined.
+
+\begin{proposition}\label{young}
+Assume $\theta+\beta>1$. The simultaneous smoothing product of each bounded coefficient $A=A^i(Z)$ with $\partial g$ exists in distributions and is independent of the smoothing kernel. For that prescription
+\begin{equation}
+ \norm{C}_{3/2}\le C_K\ell^{\theta+\beta-1}.
+\end{equation}
+If \eqref{weaklaw} holds with these products and $3\alpha>1$, entropy is conserved.
+\end{proposition}
+
+\begin{proof}
+In this proof write $A_t,g_t$ for separate convolutions of the actual fields. The difference between products at scales $t/2$ and $t$ equals
+\begin{align}
+ &(A_{t/2}-A_t)\partial g_{t/2}
+ -(\partial A_t)(g_{t/2}-g_t)\nonumber\\
+ &\hspace{15mm}+\partial\{A_t(g_{t/2}-g_t)\}.\label{tel}
+\end{align}
+The first line has $L^{3/2}$ norm at most $Ct^{\theta+\beta-1}$ by the increment estimates. The last term is a derivative of a summable $O(t^\beta)$ sequence. Dyadic summation gives a distribution. The same comparison at any two comparable scales with different kernels gives a unique limit.
+
+For the commutator fix $x$, subtract $A(\bar Z(x))$ before applying \eqref{tel} from scale $\ell$, and convolve the resulting distribution at scale $\ell$. For $t,|y|\le\ell$ one has
+\begin{equation}
+ \norm{A_t(\cdot-y)-A(\bar Z(\cdot))}_3
+ \le C\ell^\theta .
+\end{equation}
+This follows by comparing both terms to the unsmoothed coefficient. The starting product costs $C\ell^{\theta+\beta-1}$. In the derivative term move the derivative onto the outer kernel with the subtracted value still frozen. Its cost per scale is $C\ell^{\theta-1}t^\beta$. Summation proves the bound. The four flux powers are positive under the stated assumptions, so \eqref{exact} proves conservation.
+\end{proof}
+
+The product is a prescription for the matter balance. Coordinate covariance of that balance follows on compatible charts by smooth approximation, allowing slightly smaller exponents in the strict inequalities. Neither the construction nor the estimate defines the quadratic connection terms of Einstein's equation at arbitrary fractional regularity.
+
+\subsection{Obstruction on smooth input sequences}
+
+One can test continuity of the product map without solving a field equation. For a comoving gas in
+\begin{equation}
+ g=\diag(-a^{-2},b^2,1,1)
+\end{equation}
+with time-dependent $a,b$, the temporal stress source is $e b a'-p a b'$. At constant $e,p$ put $a=1+u$, $b=1+v$. Up to derivatives of terms tending uniformly to zero the nonlinear part is $(e+p)vu'$. Alternatively fix $b=1$ and vary $e=e_0+v$ at fixed pressure in \eqref{gas}. The nonlinear part is $vu'$. These tests probe respectively $2\beta$ and $\beta+\alpha$.
+
+Take $\beta+\gamma=1$, $0<\beta,\gamma<1$, and set
+\begin{align}
+ u_N&=N^{-1/2}\sum_{k=1}^N2^{-k\beta}\sin(2^kt),\nonumber\\
+ v_N&=N^{-1/2}\sum_{k=1}^N2^{-k\gamma}\cos(2^kt).
+\end{align}
+Their respective H\"older norms tend to zero. Split the increment sum at frequency $1/|h|$ and bound each difference by $\min(2,2^k|h|)$ to obtain the factor $N^{-1/2}$. But $v_Nu_N'\to1/2$ distributionally. The constant diagonal terms sum to $1/2$. Every remaining frequency is at least half the larger input frequency, and rapid Fourier decay of a compact smooth test bounds the remaining pairing by $O(N^{-1})$. For smaller exponents take a dominating pair summing to one. The example obstructs continuity on arbitrary inputs even for this single component of the smooth source. It supplies no pair of weak Einstein solutions.
+
+\subsection{Constraints, resonance and curvature}
+
+In harmonic coordinates the smooth Ricci equation has principal part $-g^{ab}\partial_a\partial_b g_{\mu\nu}/2$. At the linear level, for covector $\xi$ and amplitude $h_{\mu\nu}$, the remaining second-order terms are the symmetrized product of $\xi$ with
+\begin{equation}
+ h_{\mu\nu}\xi^\nu-\xi_\mu\tr_g h/2 .
+\end{equation}
+The harmonic condition removes this combination. The other nonlinear Ricci terms are quadratic in the connection. In a spatial split the constraints instead read
+\begin{align}
+ {}^{(3)}R+K^2-K_{ij}K^{ij}&=2\kappa E,\nonumber\\
+ D_j(K^{ij}-\gamma^{ij}K)&=\kappa S^i ,
+\end{align}
+where $K$ in scalar terms denotes the spatial trace. At a flat time-symmetric background, a spatial perturbation $4\psi\delta_{ij}+h^{\rm TT}_{ij}$ with transverse traceless second term gives $-8\Delta\psi=2\kappa\delta E$. A longitudinal trace-free curvature
+\begin{equation}
+ (LW)_{ij}=\partial_i W_j+\partial_j W_i
+              -\tfrac23\delta_{ij}\operatorname{div}W
+\end{equation}
+contributes $\Delta W+\nabla\operatorname{div}W/3$ to momentum. Inversion away from spatial frequency zero gains derivatives on these potentials. The transverse traceless part is free at this order.
+
+The distinction from spacetime inversion is visible already for a scalar wave. With source $\cos k(t-x)$ for $\partial_t^2-\partial_x^2$ and zero initial data, the response is
+\begin{equation}
+ y=\frac{t}{2k}\sin k(t-x)+\frac{\sin kt\sin kx}{2k^2}.
+\end{equation}
+The second term cancels the initial velocity of the first. Resonance leaves only one inverse power in the leading term. A blanket two-derivative gain in spacetime would require additional information on the forcing.
+
+There is also a separate curvature obstruction. For a null coordinate $r$ consider
+\begin{equation}
+ g=-\diff r\dd v+e^{2f(r)}\dd y^2+e^{-2f(r)}\dd z^2 .
+\end{equation}
+The transverse logarithmic derivatives are $f'$ and $-f'$. Their derivatives cancel in $R_{rr}$ while their squares add, giving $R_{rr}=-2(f')^2$. With $f=k^{-1}\sin kr$ the metrics approach flat space in every local $C^\beta$ with $\beta<1$, yet $R_{rr}$ tends weakly to $-1$. The constant flat sequence gives zero. This test concerns continuity under limits of metrics. It explains why one cannot read an unrestricted two-exponent Einstein--matter theorem off the four cubic powers.
+
+\section{A timelike shock crossed by a null impulse}\label{cross}
+
+For the local solution use $(t,x,y,z)$ for coordinates and $r=t-x$, $v_+=t+x$ for null coordinates. The letters $a,b,c$ now denote metric potentials. The magnetic four-vector always carries an index in this construction. Set $\kappa=1$ by choice of units.
+
+\begin{theorem}[Local crossing in plane symmetry]\label{crossing}
+Fix $1/\sqrt3<w<1$, $L\in\RR$ and $\lambda>0$. There is a local four-dimensional weak solution with two commuting translational Killing fields $\partial_y,\partial_z$, radiation equation of state $e=3p$, and zero or longitudinal magnetic field. Its locally Lipschitz metric has a null Weyl impulse on $r=0$ crossing a timelike shock on $x=0$. The incident and transmitted velocities at the shock are $w$ and $d=1/(3w)$. The particle flux is one. In the normalization below,
+\begin{align}
+ \D&=\D_m=\log\frac{d(1-d^2)}{w(1-w^2)}\,\delta(x),\label{crossD}\\
+ \D_g&=0 .
+\end{align}
+The measure $\delta(x)$ pairs with $\diff t\dd y\dd z$ on the surface. The coefficients of $\delta(r)$ in $R^y{}_{ryr}$ and $R^z{}_{rzr}$ at the crossing are $-2\lambda$ and $2\lambda$. No entropy measure is supported separately on the null front or on its intersection with the shock. The construction also works for $\lambda=0$ with no impulse.
+\end{theorem}
+
+Translation symmetry here means all fields depend on $t,x$ alone. The transverse metric factors can differ. This polarized ansatz has no assumed rotational symmetry in the transverse plane. We prove the theorem by reducing the full equations, solving transport equations in a shrinking strip and recovering the constraints by a weak divergence argument.
+
+\subsection{Longitudinal magnetic stress}
+
+Take the line element
+\begin{align}
+ g={}&e^{2a}(-\diff t^2+\diff x^2)\nonumber\\
+     &+e^{2b+2c}\dd y^2+e^{2b-2c}\dd z^2 .\label{metric}
+\end{align}
+The transverse area density is $e^{2b}$ and $\jet=e^{2a+2b}$. For rapidity $Y$ define the base frame
+\begin{align}
+ D_0&=\cosh Y\,\partial_t+\sinh Y\,\partial_x,\nonumber\\
+ N_0&=\sinh Y\,\partial_t+\cosh Y\,\partial_x .
+\end{align}
+Set $u=e^{-a}D_0$ and $b^\mu\partial_\mu=L e^{-2b-a}N_0$. With $M=L^2 e^{-4b}/2$, the induction tensor has $\jet H^{tx}=L$ as its only independent nonzero entry for $L\ne0$. All induction equations and the slice constraint follow, even for jumps of $Y$.
+
+In the base the magnetic stress equals $-M g_{AB}$, while transversely it equals $M g_{ij}$. This follows from the difference of the two orthonormal dyads on the base in \eqref{stress}. Its mixed-index divergence along the base is $-\partial_A M-4M\partial_A b=0$ and the transverse divergences vanish by symmetry. Thus the magnetic contribution gravitates but exerts no net force in the reduced fluid equations. There is no extension here to an oblique magnetic interaction with the impulse.
+
+Use $p=n^{4/3}e^{s/3}$ and $e=3p$. Then $h=4p/n$, $\Theta=p/n$ and sound speed is $1/\sqrt3$. The symbol $w$ in this section denotes incoming velocity. Projecting the fluid divergence along $D_0,N_0$ gives, on each side,
+\begin{align}
+ 3D_0\log p+4\{N_0Y+D_0(a+2b)\}&=0,\nonumber\\
+ 4(D_0Y+N_0a)+N_0\log p&=0,\label{reducedfluid}\\
+ D_0s&=0 .\nonumber
+\end{align}
+Indeed $e^a\nabla_\mu u^\mu=N_0Y+D_0(a+2b)$, while the normal acceleration has factor $D_0Y+N_0a$. The first and last equations imply particle conservation using $n=p^{3/4}e^{-s/4}$. At a shock the last equation is replaced by particle flux matching. Extending an isentropic transport equality through that jump would remove the quantity being computed.
+
+\subsection{Curvature reduction}
+
+Define $\langle f,h\rangle_0=f_xh_x-f_th_t$ and $\Box_0 f=f_{xx}-f_{tt}$. With the curvature sign of \eqref{ricci}, the base equations of \eqref{metric} give
+\begin{align}
+ G_{xx}={}&-2b_{tt}+2(a_tb_t+a_xb_x)\nonumber\\
+           &+b_x^2-3b_t^2-c_t^2-c_x^2,\label{gxx}\\
+ G_{tx}={}&-2b_{tx}+2(a_xb_t+a_tb_x)\nonumber\\
+           &-2(b_tb_x+c_tc_x),\label{gtx}\\
+ G_{tt}-G_{xx}={}&-2\Box_0 b-4\langle b,b\rangle_0 .
+\end{align}
+The transverse components, with upper sign for $y$, are
+\begin{align}
+ e^{2a}G_{ii}/g_{ii}={}&\Box_0(a+b\mp c)\nonumber\\
+ &+\langle b\mp c,b\mp c\rangle_0 .\label{transverse}
+\end{align}
+To derive these formulas let $f_y=b+c$, $f_z=b-c$ and denote the base metric by $q$. Besides the base symbols the only Christoffel entries up to lower index symmetry are
+\begin{equation}
+ \Gamma^i_{Ai}=\partial_A f_i,\qquad
+ \Gamma^A_{ii}=-g_{ii}q^{AB}\partial_B f_i
+\end{equation}
+with no sum on $i$. Thus the base Ricci tensor is the base curvature minus the sum of $\nabla^q_A\nabla^q_B f_i+\partial_A f_i\partial_B f_i$. In the transverse rows division by $g_{ii}$ gives $-e^{-2a}(\Box_0 f_i+2\langle b,f_i\rangle_0)$. Trace reversal gives \eqref{gxx}--\eqref{transverse}. In particular the pure second derivatives of $c$ enter Einstein's tensor only in the wave combination.
+
+Since $T_{tt}-T_{xx}=2e^{2a}(p+M)$ and $T_{ii}/g_{ii}=p+M$, solve the difference of the base equations and the sum and difference of the transverse equations. Put $P_g=e^{2a}(p+M)$. The result is
+\begin{align}
+ \Box_0 b&=-2\langle b,b\rangle_0-P_g,\label{beq}\\
+ \Box_0 c&=-2\langle b,c\rangle_0,\label{ceq}\\
+ \Box_0 a&=2P_g+\langle b,b\rangle_0-\langle c,c\rangle_0 .\label{aeq}
+\end{align}
+The last equation uses \eqref{beq} to eliminate $\Box_0b$. The remaining $tx,xx$ equations constrain the timelike data.
+
+\subsection{Common traces}
+
+At $x=0$ set $v=\tanh Y=w$ on the left and $v=d$ on the right, with
+\begin{align}
+ n(v)&=\sqrt{1-v^2}/v,\qquad p(v)=(1-v^2)/(4v),\nonumber\\
+ P(v)&=(1+3v^2)/(4v) .\label{shockdata}
+\end{align}
+Here $P$ denotes the fluid normal momentum flux. For Lorentz factor $\Gamma=(1-v^2)^{-1/2}$ one has $n\Gamma v=4p\Gamma^2v=1$. Equality of $P$ for two distinct velocities reduces to $wd=1/3$. Hence $w>1/\sqrt3>d>0$. Both $n$ and $p$ increase across the shock. Denote the common $P$ by $P_*$. Take
+\begin{align}
+ a=b&=0,\quad c=\lambda|t|,\quad c_x=-\lambda\sgn t,\nonumber\\
+ b_x&=h_0(t)=1+(\lambda^2+1/2)t,\label{timedata}\\
+ a_x&=\frac{P_*-L^2/2+2\lambda^2-h_0^2}{2h_0} .\nonumber
+\end{align}
+Use a sufficiently small interval on which $h_0>0$. All nine normal flux entries now agree and equal
+\begin{equation}
+ (1,1,P_*-L^2/2,0,0,-L,0,0,0).
+\end{equation}
+In particular the density $\jet=1$ at the shock for both signs of $t$. The factors $e^{2c}$ and $e^{-2c}$ cancel there.
+
+Substitution into \eqref{gtx} gives $-2h_0'+2\lambda^2=-1=T_{tx}$. Equation~\eqref{gxx} becomes $2a_xh_0+h_0^2-2\lambda^2=P_*-L^2/2$. These are trace identities almost everywhere in $t$. The two one-sided values of $c_t$ enter quadratically. The choice $c_x=-c_t$ sets the transverse null derivative $c_{v_+}$ to zero on the initial surface and launches only a discontinuity in $c_r$.
+
+\section{Characteristic construction}\label{transport}
+
+\subsection{Straight and acoustic characteristics}
+
+Use $x$ for evolution, separately on $x>0$ and $x<0$. Fix a strip
+\begin{equation}
+ |t|+A|x|<T_0,\qquad |x|<X_0 .
+\end{equation}
+For $f=a,b,c$ let $B_f$ be the right hand side of \eqref{beq}--\eqref{aeq}. With $r=t-x$, $v_+=t+x$ we have $\Box_0=-4\partial_r\partial_{v_+}$. Solve for $p_f=f_r$, $q_f=f_{v_+}$ by
+\begin{align}
+ (\partial_x+\partial_t)p_f&=-B_f/2,\nonumber\\
+ (\partial_x-\partial_t)q_f&=B_f/2 .\label{straight}
+\end{align}
+The data are $(f_t-f_x)/2$ and $(f_t+f_x)/2$. For example
+\begin{align}
+ p_f(t,x)={}&p_f(t-x,0)\nonumber\\
+ &-\tfrac12\int_0^x B_f(t-x+\xi,\xi)\dd\xi .
+\end{align}
+For $q_f$ start at $t+x$ and integrate with the opposite sign on the other straight characteristic. Recover $f$ from
+\begin{equation}
+ f(t,x)=f(t,0)+\int_0^x(q_f-p_f)(t,\xi)\dd\xi .
+\end{equation}
+Subtracting the appropriate derivatives in \eqref{straight} gives $\partial_x(p_f+q_f)=\partial_t(q_f-p_f)$ in distributions. The initial tangential derivative then gives $f_t=p_f+q_f$. This verifies compatibility even for the jump of $p_c$ along $r=0$.
+
+For $\sigma=\pm1/\sqrt3$ set $R_\sigma=Y+3\sigma\log p/4$. The acoustic equations are
+\begin{align}
+ (D_0+\sigma N_0)R_\sigma
+ &=-N_0a-\sigma D_0(a+2b).\label{acoustic}
+\end{align}
+To check the diagonalization, add $\sigma$ times the first equation of \eqref{reducedfluid} to the second and divide by four, using $3\sigma^2=1$. The inverse is regular since the two values of $\sigma$ differ. After division by the $x$ coefficient the slopes are
+\begin{equation}
+ \frac{\diff t}{\diff x}=\frac{1+\sigma v}{v+\sigma}.
+\end{equation}
+On compact neighborhoods of the respective incident and transmitted traces these slopes are bounded and separated from both null slopes. In fact their squared magnitude minus one is $(1-v^2)(1-\sigma^2)/(v+\sigma)^2>0$. Fix $A$ larger than one and all absolute slopes in these neighborhoods. Every characteristic back to $x=0$ stays in the strip. Take $s$ constant on each side with its own boundary value, recovering $n$ by the equation of state.
+
+\subsection{A contraction across the cut}
+
+For clarity we give details of the iteration. Treat the six null derivatives, the three potentials and the two acoustic variables as a tuple. Use continuous Lipschitz fields for all except $p_a,p_c$, which are Lipschitz on each closed piece $r\gtreqless0$ with separate traces. Distances are suprema including both traces. The $b$ source depends only on continuous fields. In the $a,c$ sources the possible jumps are bounded and confined to the fixed null cut. The only discontinuous initial derivative is $p_c(t,0)=\lambda\sgn t$.
+
+Freeze the sources and acoustic slopes at the input tuple. Integrate \eqref{straight}, reconstruct the output potentials from the new derivatives and integrate \eqref{acoustic} along the frozen acoustic characteristics. The data for acoustic variables on a given side are constant. All coefficients are smooth on the compact state neighborhoods away from the sonic denominators. A uniform bound $B$ for the piecewise Lipschitz constants gives source bounds $C$ and piecewise Lipschitz bounds $C(1+B)$. Constants in this argument may depend on the trace parameters.
+
+There are two types of transport. The straight paths for $p_f$ run parallel to the cut, so one-sided Lipschitz estimates suffice. Those for $q_f$, the fixed-$t$ paths used in reconstruction and both acoustic paths meet the cut transversely. Along a transverse path $t(\xi)$, the function $t(\xi)-\xi$ is strictly monotone and
+\begin{equation}
+ |t'(\xi)-1|\ge\delta_*>0 .
+\end{equation}
+Two paths at supremum distance $\eta$ can sample opposite pieces only where the first is within $\eta$ of the cut. This set of parameters has length at most $2\eta/\delta_*$. The contribution of a bounded jump to the difference of the integrals is therefore at most $4C\eta/\delta_*$. A transverse integral has a continuous output even when its integrand jumps.
+
+For the same input, moving the terminal time by $\Delta t$ moves an acoustic path by at most $e^{CBX_0}|\Delta t|$ by the integral inequality for ordinary differential equations. On portions in the same piece, the change in the source integral is at most $C X_0(1+B)$ times this displacement. On the remaining portions use the preceding length bound. The straight paths have displacement $|\Delta t|$. Taking $CBX_0$ small, the resulting tangential Lipschitz bound is at most
+\begin{equation}
+ C_0+C_1 X_0(1+B)
+\end{equation}
+with constants independent of $B$ after bounding the exponential by a fixed constant. The equations give bounds of the same form in $x$, since the slopes and the sources are bounded. For the reconstructed potentials one can use the derivative compatibility directly. For $p_b$ the continuous source and continuous initial value give a single Lipschitz bound across the cut.
+
+Choose $B$ larger than twice the enlarged constant term, and then shrink $X_0$. The range restrictions are preserved since the output differs by $O(X_0)$ from transported data on the appropriate piece. This defines a map on a closed set of bounded Lipschitz tuples with fixed traces, nonempty by transporting just the initial data. Uniform limits with these same bounds and separate one-sided traces stay in the set.
+
+For two inputs at sup distance $\varepsilon$, the difference in acoustic slopes is at most $C\varepsilon$ at the same point. With a fixed terminal point the path displacement is at most
+\begin{equation}
+ C X_0 e^{CBX_0}\varepsilon .
+\end{equation}
+On a common piece the source difference costs $C\varepsilon$ at a fixed point plus the piecewise Lipschitz bound times the path displacement. On opposite pieces the crossing length estimate supplies the factor $X_0$ through the displacement. Straight paths have no input-dependent displacement. Altogether the output distance is at most $C_B X_0\varepsilon$. Shrinking once more gives a contraction in a complete metric space. Restriction to a smaller strip removes any issue with its outer edges.
+
+The resulting solution has Lipschitz potentials and Lipschitz acoustic variables on each side of the shock, with $b\in C^{1,1}$ there. The first derivatives of $a,c$ may jump in the $r$ component only. Equations~\eqref{beq}--\eqref{aeq} hold distributionally, and the smooth-side fluid equations hold almost everywhere and hence in the Lipschitz weak sense away from the shock.
+
+\section{Constraints and singular curvature}\label{constraints}
+
+\subsection{A distributional divergence argument}
+
+On either side of $x=0$ the residual $E=G-T$ can only have $E_{tt}=E_{xx}$ and $E_{tx}=E_{xt}$ nonzero. We justify its divergence before using a transport equation for it. In particular we need to avoid multiplying a general curvature measure by a discontinuous connection.
+
+Smooth the three potentials by convolution on compact subdomains interior to the side. All second derivatives entering the Einstein components \eqref{gxx}--\eqref{transverse} are Hessian entries of $b$ or mixed null derivatives of $a,c$. The first are bounded by the Lipschitz control of both $b$ derivatives and the others by \eqref{straight}. These derivatives commute with smoothing. The smoothed connections and Einstein tensors are uniformly bounded on smaller interiors and converge strongly in every finite local $L^p$. Indeed the remaining terms contain only continuous functions of the potentials and products of bounded first derivatives. This statement concerns the contracted Einstein tensor. The full Riemann tensor will have a singular part.
+
+For each smooth metric the contracted Bianchi identity holds in mixed density form. Pass to the limit using the preceding bounds both in the differentiated density and in the product of connection and Einstein tensor. Subtract matter conservation. We obtain
+\begin{equation}
+ \partial_\mu(\jet E^\mu{}_\nu)
+ =\jet\Gamma^\lambda_{\mu\nu}E^\mu{}_\lambda .
+\end{equation}
+The right side equals $\jet E^{\alpha\beta}\partial_\nu g_{\alpha\beta}/2$. It vanishes because the residual is supported in the base components, is trace-free there and the base metric is conformal to a constant matrix. In null coordinates the remaining equations reduce to
+\begin{align}
+ \partial_{v_+}(e^{2b}E_{rr})&=0,\nonumber\\
+ \partial_r(e^{2b}E_{v_+v_+})&=0 .\label{constraintflow}
+\end{align}
+For example, writing $E_{tt}=E_{xx}=D$ and $E_{tx}=F$, one has $E_{rr}=(D-F)/2$ and $E_{v_+v_+}=(D+F)/2$. The conformal factor $e^{2a}$ cancels between inverse metric and density.
+
+The timelike constraints must be read as traces in distributions in $t$. In \eqref{gxx} and \eqref{gtx}, $b_{tt}$ and $b_{tx}$ trace by tangential differentiation of the continuous first jets $b_t,b_x$. The remaining products have bounded one-sided limits for almost every $t$. The traces are therefore exactly those evaluated from \eqref{timedata}. Both residuals vanish there. A bounded solution of each straight transport in \eqref{constraintflow} is a function of its complementary null variable alone. Translation continuity in local $L^1$ identifies its trace on $x=0$ uniquely. Both residuals vanish throughout the smaller strip.
+
+The first jets from the two sides agree almost everywhere along the shock. Thus no surface curvature there is introduced by gluing. The equality of the normal fluxes removes all matter surface sources in the balances. For a piecewise Lipschitz first derivative, integration by parts on the four open regions gives only jumps against hypersurface measure. Their common edge has zero hypersurface measure, so there is no derivative term there. This argument uses a single differentiation of bounded first jets and never takes a product of delta measures.
+
+\subsection{The surviving Weyl measure}
+
+Write $[\,\cdot\,]_r$ for the later minus earlier trace across $r=0$ at fixed $v_+$. Expressing the polarization equation \eqref{ceq} in these variables gives
+\begin{equation}
+ \partial_{v_+}c_r=-b_r c_{v_+}-b_{v_+}c_r .
+\end{equation}
+The continuous factors $b_r,b_{v_+},c_{v_+}$ have single traces on the cut. Subtract the integral transport relations on its two sides to get
+\begin{equation}
+ \partial_{v_+}[c_r]_r=-b_{v_+}[c_r]_r,\qquad
+ [c_r]_r=2\lambda e^{-b} .
+\end{equation}
+The integration constant is fixed at $t=x=0$ by \eqref{timedata} and $b=0$ there. The same constant applies on both parts of the null front.
+
+With $R^\alpha{}_{\beta\mu\nu}$ defined using $+\partial_\mu\Gamma^\alpha_{\nu\beta}$, the only singular term in $R^i{}_{rir}$ is $-\partial_r^2 f_i$ for $f_y=b+c$ or $f_z=b-c$. Base conformal curvature involves $a_{rv_+}$ only. Hence
+\begin{align}
+ (R^y{}_{ryr})_{\rm sing}&=-2\lambda e^{-b}\delta(r),\nonumber\\
+ (R^z{}_{rzr})_{\rm sing}&=+2\lambda e^{-b}\delta(r) .\label{tidal}
+\end{align}
+These trace-free coefficients give a genuine Weyl impulse. They depend on the normalization of $r$ and the coordinate components indicated. The Ricci tensor has no such term. The connection is bounded and may have a step. This distinction between derivative orders lets a nonzero curvature impulse coexist with \eqref{strong}.
+
+\section{Entropy on the shock layer}\label{profile}
+
+\subsection{Evaluation by traces}
+
+The entropy is constant along each side's flow. By \eqref{shockdata}
+\begin{equation}
+ \frac{p(v)^3}{n(v)^4}=\frac{v(1-v^2)}{64}.
+\end{equation}
+Thus $[s]=\log(d(1-d^2)/(w(1-w^2)))$. The sign follows from the exact identity
+\begin{equation}
+ d(1-d^2)-w(1-w^2)=\frac{(3w^2-1)^3}{27w^3}>0 .
+\end{equation}
+In \eqref{obs} the normal density on the interface is $s$ because $\jet=1$ and $nu^x=1$. Integrating by parts on the two halves gives \eqref{crossD}. The acoustic variables are continuous across the impulse on each half. There is no additional entropy jump there. By \thmref{main} every geometric term in \eqref{splitformula} tends to zero in $L^1$. This completes the proof of \thmref{crossing}, including its assertion about the decomposition of the defect.
+
+For $w=3/4$ take $\lambda=5/32$ and either $L=0$ or $L=1/4$. Then $d=4/9$ and
+\begin{align}
+ [s]&=\log(16640/15309)\nonumber\\
+    &\simeq 0.0833685446431 .\label{weight}
+\end{align}
+At $b=0$ the coefficients in \eqref{tidal} are exactly $-5/16$ and $+5/16$. Their opposite signs explain the absence of an impulsive Ricci term. The geometric entropy cancellation has a separate proof in \thmref{main}. It needs no trace cancellation in Riemann components.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/crossing.pdf}
+\caption{The local crossing and its entropy calculation. In (a) the red time axis carries the entire entropy measure and the navy diagonal carries a trace-free curvature impulse. Arrows mark flow across the interface. In (b) the curve is the rational integrand \eqref{iq} at $w=3/4$. Points show the $33$ sampled fractions, with ball radii below plotting resolution. The shaded area is the entropy jump. The horizontal coordinate describes averaging of traces, independently of any choice of viscous thickness.}\label{crossfig}
+\end{figure*}
+
+\subsection{A path formula for arbitrary pairs}
+
+Freeze the geometry at a common trace and use Gaussian distance in the normal direction. For a planar step put $U(q)=U_1+q[U]$ in independent state coordinates, where $q$ is the fraction of the downstream trace inside the convolution. The normal flux has common endpoint value $F_*$. The normal part of $-\partial V_\ell\cdot R$ integrated through the layer per unit induced volume becomes
+\begin{align}
+ &\int_0^1 V'(q)\cdot\{F^\nu(U(q))-F_*\}\dd q\nonumber\\
+ &\quad=-\int_0^1 V(q)\cdot(F^\nu)'(q)\dd q
+       =j[s] .\label{path}
+\end{align}
+The boundary term vanishes by the jump equations. The last equality is \eqref{pair}. Positivity of the kernel makes the downstream fraction nondecreasing from zero to one. The change of variable also follows by the chain rule for a primitive if the fraction has flat pieces. Formula~\eqref{path} explains why admissible paths can have different pointwise profiles but give equal total production.
+
+For the analytic germs, freezing the two traces in an $O(\ell)$ layer makes an $O(\ell)$ error in the primitive variables and an $O(1)$ error in their convolved derivatives. Only the leading normal derivative has size $O(\ell^{-1})$. The resulting $O(1)$ error in the integrand gives a vanishing test pairing. The same estimates hold uniformly at the crossing because the metric is Lipschitz and the matter fields are Lipschitz up to the shock on their respective sides.
+
+\subsection{A positive rational profile}
+
+For the longitudinal radiation states use coordinates $v$, $j=n\Gamma v$, $Q=4p\Gamma^2v$ in a local orthonormal frame, with the longitudinal rest field and transverse coordinates. On the positive subluminal velocity interval these can be inverted for the density and pressure. In these coordinates the straight path on the frozen step has $j=Q=1$, constant longitudinal field and $v=w+(d-w)q$. Only normal momentum has a nonzero flux remainder. Its multiplier is $u_x/\Theta=1/p$ at the trace. The magnetic part of the momentum is constant. Therefore the profile in \eqref{path} is
+\begin{align}
+ I(q)&=(d-w)\frac{4(1+v^2)}{(1-v^2)^2}
+             (P(v)-P_*),\label{iq}\\
+ P(v)-P_*&=\frac{3(v-w)(v-d)}{4v} .
+\end{align}
+It is positive in the interior and zero at either end. Its primitive in $v$, after removing $\diff v/\diff q$, is
+\begin{equation}
+ s(v)+(P(v)-P_*)/p(v).
+\end{equation}
+Differentiation uses $s'(v)=-P'(v)/p(v)$. The endpoint evaluation agrees with \eqref{weight}. Figure~\ref{crossfig} illustrates the calculation.
+
+For a unit Lipschitz test in the normal coordinate the frozen measure differs in pairing from the limiting shock by at most $\ell[s]$ per unit transverse volume. This follows from positivity and support in $|x|\le\ell$. In the actual solution the layer replacement just described has $O(\ell)$ pairing error. Outside that layer the frozen matter remainder is $O(\ell^2)$ and the geometric contribution is $O(\ell)$ by coefficient differences against bounded derivatives. The total error on a fixed interior is at most $C_K\ell\norm{\phi}_{C^1}$. These bounds include the intersection region. Normal translations still sweep a slab with a nonzero trace contrast. The example attains the full one-third endpoint in the presence of a nonzero Weyl measure.
+
+\section{Consequences and open questions}
+
+The examples separate three roles of regularity. At a characteristic collision the relevant object is the constrained time form. At a shock it is the continuity of the normal conserved fluxes. At a null impulse it is the integrability of the connection in the matter balance. A repeated characteristic can have a complete set of polarizations, a flux-matched shock can produce entropy, and a curvature measure can leave the geometric part of the production identically zero.
+
+In the crossing family one can take $\lambda$ to zero while holding $w$ fixed. The surface weight in \eqref{crossD} is unchanged. Alternatively, as $w$ decreases to the sound speed, the entropy weight tends to zero by the cubic numerator in the jump identity. The tidal coefficient for fixed $\lambda$ persists. This second comparison is between trace formulas. The acoustic slope bound used in the existence argument deteriorates at the sonic limit. It would be unjustified to infer a common spacetime neighborhood from that comparison.
+
+What remains open is the unrestricted two-exponent problem for coupled Einstein and matter fields. A formulation below the integrable-connection regime must specify curvature, the stress source product and how the equations constrain their possible singular parts. Even within the present regime, sharpness for discontinuous solutions leaves the question of entropy production by continuous turbulent fields open. A dynamical construction from regular Cauchy data, stability under loss of translation symmetry and interactions with oblique magnetic characteristics would require additional arguments.
+
+\appendix
+\section{Exact identities and interval enclosures}\label{cert}
+
+\subsection{Separation of algebra from analysis}
+\begin{table}[!htbp]
+\centering
+\caption{Radiation data. Each row represents both $L=0$ and $L=1/4$. The $z$ tidal coefficient is $+2\lambda$ and the $y$ coefficient its negative. Weights are rounded to thirteen decimal places.}\label{raddata}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$112w$&$32\lambda$&$[s]$\\
+\midrule
+80&1&0.0424822451707\\
+81&2&0.0509997197728\\
+82&3&0.0605988757452\\
+83&4&0.0713596836004\\
+84&5&0.0833685446431\\
+85&6&0.0967194767869\\
+86&7&0.1115154927926\\
+87&8&0.1278702205543\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The accompanying calculation uses exact symbolic arithmetic and FLINT/Arb real and complex balls \cite{arb,quad}. The first symbolic suite makes $691$ scalar comparisons, including zero components of matrix identities. It differentiates the four-flux array before reduction, checks the principal determinants and all eight leading minors, and tests the invariant jump identities, connection cancellations and Gaussian constraint calculation. The second suite checks $221$ scalar identities. Its cumulative counts are $88$ after the balance and projection identities, $112$ after the gauge and symbol tests, $199$ after the spacetime calculation and $221$ after the radiation jump calculation. It constructs the connection and curvature of \eqref{metric} from the coordinate metric.
+
+These counts describe algebraic comparisons, including related entries. The sign of a symbolic factor on a domain, the compactness bounds, the uniform integrability argument and the local existence and constraint propagation proofs are analytic steps in the text.
+
+\subsection{Two independent evaluations for each shock}
+
+At $400$ bits, the first computation isolates the quadratic roots with the selected signs, checks positive field squares when present, reconstructs all vector components and tests the speed inequalities and \eqref{planar}. Across six pairs, nine slots and two frames, all $108$ residual balls contain zero with absolute upper bounds below $10^{-100}$. Stored state enclosures are parsed again and checked for containment. The entropy quadrature uses the straight path in $(n,p,\mathbf u,\mathbf b)$ in a fixed orthonormal frame. It reconstructs the time components, differentiates \eqref{mult} and contracts with the full flux difference at the quadrature nodes. The complex square root must be analytic on each integration box requiring analyticity. For all six pairs the real integral minus the independently evaluated $j[s]$ contains zero with absolute bound below $10^{-88}$. The imaginary enclosures contain zero as well.
+
+
+\subsection{Crossing data and integration}
+
+Table~\ref{raddata} lists the $16$ cases. The native calculation constructs the nine flux slots independently from \eqref{stress} and evaluates the two timelike constraints at $t=k/16$, $-4\le k\le4$. On the whole segment $[-1/4,1/4]$ positivity of the linear $h_0$ is checked in the Bernstein basis. With $a_*=32\lambda$, its smaller endpoint coefficient is $1-(512+a_*^2)/4096$. A validated Taylor integration in both directions checks the system
+\begin{equation}
+ h_0'=\lambda^2+1/2,\qquad
+ (h_0a_x)'=-h_0h_0' .
+\end{equation}
+This integrates prescribed data along the shock. The interval certificates give no spacetime existence radius.
+
+The complex ball integration of \eqref{iq} rejects boxes where the rational denominators cannot be separated from zero. The resulting differences from the logarithmic formula and the tested flux and constraint residuals enclose zero with absolute bounds below $10^{-96}$ at working precision. The trace-free sum is tested separately. The printed weight intervals have outward integer endpoints in units of $10^{-88}$. Their coarser printing grid is distinct from the internal residual bound. The entry for $\D_g=0$ records the analytic conclusion. No finite precision test of a small number is used to establish this zero.
+
+\subsection{Independent checks on the scale factors}
+
+A scalar test of the mixed power uses two periodic inputs $U_k=k^{-\alpha}\sin kx$ and $g_k=k^{-\beta}\sin 2kx$. Smooth by the periodized Gaussian of standard deviation $\ell=1/k$. Its multipliers at the first two frequencies are $H_1=e^{-1/2}$ and $H_2=e^{-2}$. The first cosine coefficient of $\av{U_kg_k}-\bar U_k\bar g_k$ is $k^{-\alpha-\beta}H_1(1-H_2)/2$. Pairing with $\partial_x\bar U_k$ and taking the circle mean gives
+\begin{equation}
+ \frac{e^{-1}(1-e^{-2})}{4}\ell^{2\alpha+\beta-1}.
+\end{equation}
+This realizes a mixed flux power for scalar inputs, independently of any gravitational field equation. For $\alpha=3/8$, $\beta=b/8$ with $b=1,2,3$, choose $\ell=2^{-8m}$ with $m=1,4,16,64$. The mixed power is $2^{(2-b)m}$ and the matter power is $2^{-m}$. The replay checks $192$ power and $192$ Gaussian enclosures over the data sets, along with $64$ frozen layer bounds and $528$ profile samples at $q=k/32$. Rational evaluation checks the profile samples. High precision decimal logarithms and exponentials cross-check the rounded enclosures independently of the ball quadratures.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

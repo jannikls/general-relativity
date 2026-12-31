@@ -1,0 +1,143 @@
+{
+  "sha256": "497f6b21ed36ec5be6a139c0f7669915c3d5af4b2d83f0de73e05edd7ef8509e",
+  "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "olean": 921280,
+  "axioms": [
+    "'Bridge.positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.partitionDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.momentContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.signedPath' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.fluxBudget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.planar' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.torus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.rowMove' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.parallelMove' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.faceChange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.slideFour' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.connectedFour' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.homogeneousFour' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.stapleMin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.areaReduction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.relativeFour' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Bridge.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "mutations": [
+    [
+      "positive",
+      "60d5c1d96663d93bee04dd6e3f889f6ef085566c9051eb1a80b14ef3c4596846",
+      1,
+      "<stdin>:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  0 < ∫ (x : Ω), Real.exp (a x + t * b x) ∂?m.106\nin the target expression\n  1 < ∫ (x : Ω), Real.exp (a x + t * b x) ∂μ\n\nΩ : Type u_1\ninst✝⁴ : TopologicalSpace Ω\ninst✝³ : CompactSpace Ω\ninst✝² : MeasurableSpace Ω\ninst✝¹ : OpensMeasurableSpace Ω\nμ : Measure Ω\ninst✝ : IsProbabilityMeasure μ\na b : Ω → ℝ\nha : Continuous[inst✝⁴, _] a\nhb : Continuous[inst✝⁴, _] b\nt : ℝ\nhc : Continuous[inst✝⁴, _] fun x => Real.exp (a x + t * b x)\n⊢ 1 < ∫ (x : Ω), Real.exp (a x + t * b x) ∂μ\n"
+    ],
+    [
+      "partitionDeriv",
+      "a8097634ea07ac871d2731a3d11d7c3743bea294361f915ccb9c1eb61702551a",
+      1,
+      "<stdin>:42:2: error: Type mismatch\n  h.right\nhas type\n  HasDerivAt (fun n => ∫ (a : Ω), f n a ∂μ) (∫ (a : Ω), g t a ∂μ) t\nbut is expected to have type\n  HasDerivAt (Z μ a b) (-M μ a b t) t\n"
+    ],
+    [
+      "momentContinuous",
+      "18f59c2b93ddebceaa54ca7adc95980535fbaae56e67b8cf1991068a8a9a4278",
+      1,
+      "<stdin>:48:12: error: Type mismatch: After simplification, term\n  continuous_parametric_integral_of_continuous h isCompact_univ\n has type\n  Continuous fun x => ∫ (y : Ω), Real.exp (a y + x * b y) * b y ∂μ\nbut is expected to have type\n  ¬Continuous fun t => ∫ (x : Ω), Real.exp (a x + t * b x) * b x ∂μ\n"
+    ],
+    [
+      "signedPath",
+      "7a1b9b7a6987c36220e67ebab66aeb31394d79de202a9743e84c99b41e6c1b0b",
+      1,
+      "<stdin>:71:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  -(?a - ?b)\nin the target expression\n  H 0 - H 1 = ∫ (t : ℝ) in 0..1, w t / (z t + w t) * (M μ c d t / w t - M μ a b t / z t)\n\nΩ : Type u_1\ninst✝⁴ : TopologicalSpace Ω\ninst✝³ : CompactSpace Ω\ninst✝² : MeasurableSpace Ω\ninst✝¹ : OpensMeasurableSpace Ω\nμ : Measure Ω\ninst✝ : IsProbabilityMeasure μ\na b c d : Ω → ℝ\nha : Continuous[inst✝⁴, _] a\nhb : Continuous[inst✝⁴, _] b\nhc : Continuous[inst✝⁴, _] c\nhd : Continuous[inst✝⁴, _] d\nz : ℝ → ℝ := Z μ a b\nw : ℝ → ℝ := Z μ c d\nzpos : ∀ (t : ℝ), 0 < z t\nwpos : ∀ (t : ℝ), 0 < w t\ndz : ∀ (t : ℝ), HasDerivAt z (M μ a b t) t\ndw : ∀ (t : ℝ), HasDerivAt w (M μ c d t) t\ncz : Continuous z\ncw : Continuous w\nH : ℝ → ℝ := fun t => Real.log (z t + w t) - Real.log (z t) - Real.log 2\nhp : ∀ (t : ℝ), Real.log (P z w t) = H t\n⊢ H 0 - H 1 = ∫ (t : ℝ) in 0..1, w t / (z t + w t) * (M μ c d t / w t - M μ a b t / z t)\n"
+    ],
+    [
+      "fluxBudget",
+      "cab96d459e1a54bc3d9b59eb7ba7e8a49d4ad41dd50929b274dbb8abb8507d5b",
+      1,
+      "<stdin>:96:2: error: 'change' tactic failed, pattern\n  1 - f ≤ 1 - c + max (-d) 0\nis not definitionally equal to target\n  1 - f ≤ 1 - c - max (-(Real.log f - Real.log c)) 0\n"
+    ],
+    [
+      "planar",
+      "3a7d9c634b994dab0a70e180ab42023d034bae44974aa09ea10d7d75b8a7c2d3",
+      1,
+      "<stdin>:104:25: error: unsolved goals\nx : ℝ\nn : ℕ\n⊢ (x ^ 4) ^ n = (x ^ 3) ^ n\n"
+    ],
+    [
+      "torus",
+      "f011d395647e916aa531c68d206b631ab3f73edbf3bd2a3651081ce90fe3c94c",
+      1,
+      "<stdin>:107:59: error: unsolved goals\nc s : ℕ → ℝ\nn : ℕ\n⊢ ∑' (j : ℕ), s j * c j ^ (4 * n) = ∑' (j : ℕ), s j * c j ^ (5 * n)\n"
+    ],
+    [
+      "quadratic",
+      "876d7bd2c3acd2b9d50ed8ef5d8303024da9ca0d424dc67c21727118e5d53551",
+      1,
+      "<stdin>:114:16: error: Application type mismatch: The argument\n  mul_le_mul_of_nonneg_left hr hβ\nhas type\n  β * m ≤ β * r\nbut is expected to have type\n  2 * β * m ≤ β * r\nin the application\n  mul_le_mul (mul_le_mul_of_nonneg_left hr hβ)\n"
+    ],
+    [
+      "rowMove",
+      "c13f416cc42b5111aad2c375c6b6c26af161de555679fb06191138bb7e536ae0",
+      1,
+      "<stdin>:123:72: error: unsolved goals\ncase false.false.false\n⊢ False\n\ncase false.false.true\n⊢ False\n\ncase false.true.false\n⊢ False\n\ncase false.true.true\n⊢ False\n\ncase true.false.false\n⊢ False\n\ncase true.false.true\n⊢ False\n\ncase true.true.false\n⊢ False\n\ncase true.true.true\n⊢ False\n"
+    ],
+    [
+      "parallelMove",
+      "8296b39657c6f5587e36a13725a18ffc9d2195d5836a2a2a41177705ee707ba1",
+      1,
+      "<stdin>:127:44: error: unsolved goals\ncase false.false\n⊢ False\n\ncase false.true\n⊢ False\n\ncase true.false\n⊢ False\n\ncase true.true\n⊢ False\n"
+    ],
+    [
+      "faceChange",
+      "6d743ec6f697fbedfa4c15771c08aa1a69d560c81d41c0407c33e14dfceecd49",
+      1,
+      "<stdin>:140:52: error: unsolved goals\nG : Type u_1\nE : Type u_2\ninst✝ : Group G\ne : Fin 4 → E\nu z : E → G\ns : E → ℝ\nX : G → ℝ\ninv : ∀ (i : E), (z i)⁻¹ = z i\ncen : ∀ (i : E) (g : G), g * z i = z i * g\ntr : ∀ (i : E) (g : G), X (z i * g) = s i * X g\npull : ∀ (i : E) (x y : G), x * (z i * y) = z i * (x * y)\n⊢ s (e 0) * (s (e 1) * (s (e 2) * (s (e 3) * X (u (e 0) * (u (e 1) * ((u (e 2))⁻¹ * (u (e 3))⁻¹)))))) =\n    -(s (e 0) * (s (e 1) * (s (e 2) * s (e 3)))) * X (u (e 0) * (u (e 1) * ((u (e 2))⁻¹ * (u (e 3))⁻¹)))\n"
+    ],
+    [
+      "slideFour",
+      "42903c88ed5b46cff5c2bb4ba196faf10e5e9fb7eff92090488d160d1ffb6d40",
+      1,
+      "<stdin>:170:11: error: `simp` made no progress\n"
+    ],
+    [
+      "connectedFour",
+      "b423df35d62d9cdd8982f919e36b97dcdc16304ea069d1fc35227dc8f30ed7fd",
+      1,
+      "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n<stdin>:178:51: error: unsolved goals\na R : ℝ\nx y : Fin 4 → ℝ\nhr : R ≠ 0\n⊢ a * y 0 - a * R * x 0 - y 0 + R * x 0 + R * x 1 + R * x 2 + R * x 3 - y 1 - y 2 - y 3 =\n    a * y 0 - a * R * x 0 + R * x 1 + R * x 2 + R * x 3 - y 1 - y 2 - y 3\n"
+    ],
+    [
+      "homogeneousFour",
+      "75e4e0fa64d8ce284974b937b0e27a5db6b60dfe8e7b6e76bda45e6b735abf07",
+      1,
+      "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n<stdin>:184:37: error: unsolved goals\na r : ℝ\n⊢ a * r - r * 4 = a * r - r * 3\n"
+    ],
+    [
+      "stapleMin",
+      "45a4ac6bc2641b8f5c44bd91d6319897aa4683733b371e2bbd84967e966376f2",
+      1,
+      "<stdin>:187:20: error: linarith failed to find a contradiction\nr u v w : ℝ\nhr : 1 + u + v ≤ r\nhu : w ≤ u\nhv : w ≤ v\na✝ : r < 2 + 2 * w\n⊢ False\nfailed\n"
+    ],
+    [
+      "areaReduction",
+      "ee18254ff1c6335e3d93daaf8335975e55008d1843cf4fcb5822eaf1fe6881e7",
+      1,
+      "<stdin>:192:2: error: Tactic `apply` failed: could not unify the type of `max_le ?m.65 (div_nonneg hz (LT.lt.le hf))`\n  max ?m.62 0 ≤ p / f\nwith the goal\n  max (Real.log c - Real.log f) 0 ≤ p / (2 * f)\n\nf c p : ℝ\nhf : 0 < f\nh : f ≤ 1\nhc : 0 < c\nhu : c ≤ 1\nhp : 1 - f ≤ p\nhz : 0 ≤ p\n⊢ max (Real.log c - Real.log f) 0 ≤ p / (2 * f)\n"
+    ],
+    [
+      "geodesic",
+      "8eb95acc4fb37117f243cb5d7088f2730dcff1ffa9022eede3ce8b9d9f635935",
+      1,
+      "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n<stdin>:211:2: error: unsolved goals\ncase e'_9\nβ r c s v : ℝ\nhc : HasDerivAt (fun x => Real.cos (x * v)) (-Real.sin (0 * v) * (1 * v)) 0\nhs : HasDerivAt (fun x => Real.sin (x * v)) (Real.cos (0 * v) * (1 * v)) 0\n⊢ β * r * c * v ^ 3 = β * r * c * v ^ 2\n"
+    ],
+    [
+      "relativeFour",
+      "1f0c2602ec186a9278c9e29a4cd5d54c9d10b152bc0311bc719e5ca7c802b8f6",
+      1,
+      "<stdin>:223:2: error: linarith failed to find a contradiction\nβ δ w : ℝ\nr x v : Fin 4 → ℝ\nhβ : 0 ≤ β\nhm : 0 ≤ 1 + 2 * w\nhr : ∀ (i : Fin 4), 1 + 2 * w ≤ r i\nhd : δ ^ 2 ≤ 2\nhx : ∀ (i : Fin 4), x i ^ 2 ≤ δ ^ 2\nh : ∑ i, β * (1 + 2 * w) * (1 - δ ^ 2 / 2) * v i ^ 2 ≤ ∑ i, β * r i * (1 - x i ^ 2 / 2) * v i ^ 2\na✝ : ∑ i, β * r i * (1 - x i ^ 2 / 2) * v i ^ 2 < ∑ i, β * (1 + 3 * w) * (1 - δ ^ 2 / 2) * v i ^ 2\n⊢ False\nfailed\n"
+    ],
+    [
+      "dirichlet",
+      "fd7270cfabb75dc6acee8bfe4f9b81e662da7a08870f813fad067e43073fec6b",
+      1,
+      "<stdin>:228:49: error: linarith failed to find a contradiction\nlam a b X H : ℝ\nhX : 0 ≤ X\nh : (lam - a ^ 2 / 2) * X ≤ H\nha : 0 ≤ a\nhb : a ≤ b\na✝ : lam - a ^ 2 / 2 < lam - b ^ 2 / 3\n⊢ False\nfailed\n"
+    ]
+  ]
+}

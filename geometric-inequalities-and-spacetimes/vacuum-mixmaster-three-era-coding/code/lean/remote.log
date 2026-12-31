@@ -1,0 +1,1968 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+5f8715cc9e11447cb0128a4c4e014c4c1c9a72b47482793207fa2a7fed07f96d  Mixmaster.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+9c38e6a4b375aaae71aca399cc8eeca3e070c5e0e8e37696243268949a512ef0  check.py
+2dc8a5e69b787c8b548f7382ceb25df9c24999f17877ee9e5be8f5cf733ecd84  replay.sh
+244b9d44083eacb220e2a0312d9d2ceff7cb1c13f431a823b64d2adc3bcf155d  Audit.lean
+6b4a2878e98f6996d0a9282851ddd57bac5f8112ebd6d1acee138650b40881ee  Mutants.lean
+f2959f8572d1ba6c02348778db7569c8eed3ada4584e95f9b517c1ff975b94fb  Controls.lean
+COMPILED lean -j2 -DwarningAsError=true Mixmaster.lean
+TYPECHECKED 22 mutation controls
+'Mixmaster.ric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.ham' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.firstIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.noUpcross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.pairExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.openCoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.simpleNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.nonOT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.ixVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.wallLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.eightOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixmaster.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN MUTATION DIAGNOSTICS
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:13:73: error: unsolved goals
+case e'_9
+x y z a b c : ℝ → ℝ
+t : ℝ
+hx : HasDerivAt x (ric (a t) (b t) (c t)) t
+hy : HasDerivAt y (ric (b t) (c t) (a t)) t
+hz : HasDerivAt z (ric (c t) (a t) (b t)) t
+ha : HasDerivAt a (2 * x t * a t) t
+hb : HasDerivAt b (-2 * y t * b t) t
+hc : HasDerivAt c (-2 * z t * c t) t
+v :
+  HasDerivAt (fun y_1 => 2 * (x * y + y * z + z * x) y_1)
+    (2 *
+      (ric (a t) (b t) (c t) * y t + x t * ric (b t) (c t) (a t) +
+          (ric (b t) (c t) (a t) * z t + y t * ric (c t) (a t) (b t)) +
+        (ric (c t) (a t) (b t) * x t + z t * ric (a t) (b t) (c t))))
+    t
+w :
+  HasDerivAt (a * b + b * c + c * a)
+    (2 * x t * a t * b t + a t * (-2 * y t * b t) + (-2 * y t * b t * c t + b t * (-2 * z t * c t)) +
+      (-2 * z t * c t * a t + c t * (2 * x t * a t)))
+    t
+u :
+  HasDerivAt (fun x => (a * a + b * b + c * c) x / 2)
+    ((2 * x t * a t * a t + a t * (2 * x t * a t) + (-2 * y t * b t * b t + b t * (-2 * y t * b t)) +
+        (-2 * z t * c t * c t + c t * (-2 * z t * c t))) /
+      2)
+    t
+⊢ 0 = a t * b t * x t * 4 + a t * c t * x t * 4 - a t ^ 2 * x t * 4
+Mutants.lean:32:2: error: Type mismatch
+  rotation (B - K) c ?m.240 ?m.241 gap hc
+has type
+  ?m.240 + (B - K) * c * ?m.241 = 0 ↔ ?m.241 = -?m.240 / ((B - K) * c)
+but is expected to have type
+  (R - 1) * (l + 2 * A) + (B - K) * c * v = 0 ↔ v = -((R - 1) * (l + 2 * A)) / ((K - B) * c)
+Mutants.lean:39:65: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.85 = ?m.85
+but is expected to have type
+  (-s / (h * -c), -r / (g * c)).1 = -r / (g * c)
+in the application
+  (rotation g c r (-s / (h * -c), -r / (g * c)).1 hg hc).mpr rfl
+Mutants.lean:66:10: error: unsolved goals
+X : Type
+inst✝ : TopologicalSpace X
+f : Fin 3 → X → ℝ
+h : ∀ (i : Fin 3), Continuous (f i)
+centers : (Fin 3 → Bool) → X
+target : (Fin 3 → Bool) → Fin 3 → ℝ
+gap : ∀ (w : Fin 3 → Bool) (i : Fin 3), if w i = true then 237 / 100 < target w i else target w i < 174 / 100
+error : ∀ (w : Fin 3 → Bool) (i : Fin 3), |f i (centers w) - target w i| < 15 / 1000
+hc : ∀ (w : Fin 3 → Bool), centers w ∈ cylinder f w
+hcard : Fintype.card (Fin 3 → Bool) = 2 ^ 3
+hop : ∀ (w : Fin 3 → Bool), IsOpen (cylinder f w) ∧ (cylinder f w).Nonempty
+hd : Pairwise fun w v => Disjoint (cylinder f w) (cylinder f v)
+right✝ : Function.Injective (cylinder f)
+⊢ False
+Mutants.lean:90:2: error: Type mismatch
+  invariant ho hp (fun t => ham (x t) (y t) (z t) (a t) (b t) (c t)) ?m.104 hi hz
+has type
+  ∀ t ∈ U, ham (x t) (y t) (z t) (a t) (b t) (c t) = 0
+but is expected to have type
+  ∀ t ∈ U, ham (x t) (y t) (z t) (a t) (b t) (c t) = 1
+Mutants.lean:105:2: error: Type mismatch
+  rotation (B - K) c ?m.240 ?m.241 gap hc
+has type
+  ?m.240 + (B - K) * c * ?m.241 = 0 ↔ ?m.241 = -?m.240 / ((B - K) * c)
+but is expected to have type
+  (R - 1) * (l + 2 * A) + (B - K) * c * v = 0 ↔ v = -((R - 1) * (l - 2 * A)) / ((B - K) * c)
+Mutants.lean:135:4: error: Type mismatch
+  apart f hn hx hy
+has type
+  ∃ i, 55 / 100 < |f i x - f i y|
+but is expected to have type
+  ∃ i, 155 / 100 < |f i x - f i y|
+Mutants.lean:147:4: error: Type mismatch
+  h
+has type
+  C i * n i = 0
+but is expected to have type
+  C i * n i = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:162:73: error: unsolved goals
+case e'_9
+x y z a b c : ℝ → ℝ
+t : ℝ
+hx : HasDerivAt x (ric (a t) (b t) (c t)) t
+hy : HasDerivAt y (ric (b t) (c t) (a t)) t
+hz : HasDerivAt z (ric (c t) (a t) (b t)) t
+ha : HasDerivAt a (-2 * x t * a t) t
+hb : HasDerivAt b (-2 * y t * b t) t
+hc : HasDerivAt c (-2 * z t * c t) t
+v :
+  HasDerivAt (fun y_1 => 2 * (x * y + y * z + z * x) y_1)
+    (2 *
+      (ric (a t) (b t) (c t) * y t + x t * ric (b t) (c t) (a t) +
+          (ric (b t) (c t) (a t) * z t + y t * ric (c t) (a t) (b t)) +
+        (ric (c t) (a t) (b t) * x t + z t * ric (a t) (b t) (c t))))
+    t
+w :
+  HasDerivAt (a * b + b * c + c * a)
+    (-2 * x t * a t * b t + a t * (-2 * y t * b t) + (-2 * y t * b t * c t + b t * (-2 * z t * c t)) +
+      (-2 * z t * c t * a t + c t * (-2 * x t * a t)))
+    t
+u :
+  HasDerivAt (fun x => (a * a + b * b + c * c) x / 2)
+    ((-2 * x t * a t * a t + a t * (-2 * x t * a t) + (-2 * y t * b t * b t + b t * (-2 * y t * b t)) +
+        (-2 * z t * c t * c t + c t * (-2 * z t * c t))) /
+      2)
+    t
+⊢ 1 = 0
+Mutants.lean:180:86: error: Application type mismatch: The argument
+  hz
+has type
+  H t₀ = 0
+but is expected to have type
+  H t₀ = 1
+in the application
+  Eq.trans (IsOpen.is_const_of_deriv_eq_zero ho hp hd (fun s hs => HasDerivAt.deriv (h s hs)) ht hi) hz
+Mutants.lean:187:2: error: linarith failed to find a contradiction
+a b c : ℝ
+h : a = 0
+a✝ : 0 ≤ (0 ^ 2 - (b - c) ^ 2) / 2
+⊢ False
+failed
+Mutants.lean:195:2: error: Type mismatch
+  not_lt.mpr (deletion a b c ha)
+has type
+  ¬0 < ric a b c
+but is expected to have type
+  0 < ric a b c
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Mutants.lean:202:41: error: unsolved goals
+B I K A D f g c v : ℝ
+⊢ B * A + B * c * v + B * f - I * A - I * f - I * D - I * g - c * v * K + K * D + K * g =
+    B * A - B * c * v + B * f - I * A - I * f - I * D - I * g + c * v * K + K * D + K * g
+Mutants.lean:218:2: error: ring failed, ring expressions not equal
+b i k B I K R A D f g l : ℝ
+tr : B + I + K = 1
+sq : B ^ 2 + I ^ 2 + K ^ 2 = 1
+hr : 2 * B = R - 1
+hb : B - I = R * (b - i) + 2 * (R - 1)
+hk : K - I = R * (k - i)
+incoming : (b - i) * (A + f) + (k - i) * (D + g) = 0
+h : (B - I) * (B + 1) + (K - I) * (K - 1) = R - 1
+⊢ -A + A * R = 0
+Mutants.lean:226:30: error: linarith failed to find a contradiction
+case mp.h1
+g c r u : ℝ
+hg : g ≠ 0
+hc : c ≠ 0
+h : r + g * c * u = 0
+a✝ : u * (g * c) < r
+⊢ False
+failed
+Mutants.lean:226:30: error: linarith failed to find a contradiction
+case mpr.h1
+g c r u : ℝ
+hg : g ≠ 0
+hc : c ≠ 0
+h : u * (g * c) = r
+a✝ : r + g * c * u < 0
+⊢ False
+failed
+Mutants.lean:234:4: error: Application type mismatch: The argument
+  (rotation h (-c) ?m.88 (-?m.88 / (h * -c)) hh (neg_ne_zero.mpr hc)).mpr rfl
+has type
+  ?m.88 + h * -c * (-?m.88 / (h * -c)) = 0
+but is expected to have type
+  s + h * 0 * (-s / (h * -c), -r / (g * c)).1 = 0
+in the application
+  ⟨(rotation g c r (-s / (h * -c), -r / (g * c)).2 hg hc).mpr rfl,
+    (rotation h (-c) ?m.88 (-?m.88 / (h * -c)) hh (neg_ne_zero.mpr hc)).mpr rfl⟩
+Mutants.lean:244:2: error: Type mismatch: After simplification, term
+  rotation 1 c r w one_ne_zero hc
+ has type
+  r + c * w = 0 ↔ w = -r / c
+but is expected to have type
+  r + c * w = 0 ↔ w = r / c
+Mutants.lean:251:2: error: linarith failed to find a contradiction
+case h1
+a l m d b : ℝ
+hd : d = -a * l - m / 2
+hb : 2 * b = m
+a✝ : b + d - a * l < 0
+⊢ False
+failed
+Mutants.lean:265:25: error: Application type mismatch: The argument
+  lt_of_not_ge fun a =>
+    Mathlib.Tactic.Linarith.lt_irrefl
+      (Eq.mp
+        (congrArg (fun _a => _a < 0)
+          (Mathlib.Tactic.Ring.of_eq
+            (Mathlib.Tactic.Ring.Common.add_congr
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                    (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Eq.refl 100))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 100))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177) (Eq.refl 177)))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 177 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177))
+                          (Eq.refl (Int.negOfNat 177))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 177).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                (Mathlib.Tactic.Ring.Common.mul_congr
+                  (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 58)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 58 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 25))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 25))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 25 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 25 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25))
+                              (Eq.refl (Int.negOfNat 25)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 58)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_mul
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4)
+                          (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 232)))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 25)) (Eq.refl (Int.negOfNat 100)))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 4))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 232)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                    (Mathlib.Tactic.Ring.Common.zero_mul
+                      (Nat.rawCast 58 + (f i y ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                      (Nat.rawCast 232 + (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 177))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 232))
+                        (Eq.refl (Int.ofNat 55)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 100)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                      (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+              (Mathlib.Tactic.Ring.Common.mul_congr
+                (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.neg_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 20))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 20))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                                (Eq.refl (Int.negOfNat 20)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 20)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul (f i x) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                            (Eq.refl (Int.negOfNat 20)))))
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.ofNat 20))))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11) (Eq.refl 11)))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 11 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11))
+                          (Eq.refl (Int.negOfNat 11))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 11).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (f i x ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast +
+                          (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))))
+                (Mathlib.Tactic.Ring.Common.add_mul
+                  (Mathlib.Tactic.Ring.Common.mul_add
+                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 11)) (Eq.refl (Int.negOfNat 55))))
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.negOfNat 100)))))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Eq.refl 100))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 5))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Int.negOfNat 55).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                        (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast +
+                          (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                  (Mathlib.Tactic.Ring.Common.zero_mul
+                    ((Int.negOfNat 11).rawCast +
+                      (f i x ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast +
+                        (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                    ((Int.negOfNat 55).rawCast +
+                      (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast +
+                        (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))))
+              (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 55))
+                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 55)) (Eq.refl (Int.ofNat 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i x) (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100)) (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i y) (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                          (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+            (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+        (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+          (Mathlib.Tactic.Linarith.add_neg
+            (Eq.mp
+              (congrArg (fun _a => _a < 0)
+                (Mathlib.Tactic.CancelDenoms.derive_trans
+                  (Eq.trans
+                    (congrArg (HSub.hSub (f i x))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                        (Eq.refl 177) (Eq.refl 100)))
+                    (congrArg (HSub.hSub (f i x))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                        (Eq.refl 177) (Eq.refl 100))))
+                  (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                    (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                  (Eq.refl (Nat.mul 100 1)) (Eq.refl 100))))))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl 100))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))))))
+              (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt h)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl false))))
+            (Mathlib.Tactic.Linarith.mul_neg
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrFun'
+                        (congrArg HSub.hSub
+                          (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 232)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                (Eq.refl (Nat.mul 232 1)) (Eq.refl 100)))
+                            (Eq.refl 58) (Eq.refl 25)))
+                        (f i y))
+                      (congrFun'
+                        (congrArg HSub.hSub
+                          (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                (Eq.refl (Nat.mul 58 1)) (Eq.refl 25)))
+                            (Eq.refl 58) (Eq.refl 25)))
+                        (f i y)))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                    (Eq.refl (Nat.mul 25 1)) (Eq.refl 25))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl 25))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                      rfl)))
+                (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt k)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl false))))
+              (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl false))))
+          (Mathlib.Tactic.Linarith.mul_nonpos
+            (Eq.mp
+              (congrArg (fun _a => _a ≤ 0)
+                (Mathlib.Tactic.CancelDenoms.derive_trans
+                  (Eq.trans
+                    (congrArg (HSub.hSub (-(f i x - f i y)))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 55)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 55 1)) (Eq.refl 100)))
+                        (Eq.refl 11) (Eq.refl 20)))
+                    (congrArg (HSub.hSub (-(f i x - f i y)))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                            (Eq.refl (Nat.mul 11 1)) (Eq.refl 20)))
+                        (Eq.refl 11) (Eq.refl 20))))
+                  (Mathlib.Tactic.CancelDenoms.sub_subst
+                    (Mathlib.Tactic.CancelDenoms.neg_subst (Mathlib.Tactic.CancelDenoms.sub_subst rfl rfl))
+                    (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                                  (Eq.refl (Nat.mul 20 1)) (Eq.refl 20))))))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl 20))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))))))
+              (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl false))))
+            (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)) (Eq.refl false)))))
+has type
+  55 / 100 < -(f i x - f i y)
+but is expected to have type
+  155 / 100 < -(f i x - f i y)
+in the application
+  lt_of_lt_of_le
+    (lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 100))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 100))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177) (Eq.refl 177)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 177 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177))
+                            (Eq.refl (Int.negOfNat 177))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 177).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58)
+                                (Eq.refl 58)))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 58 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0))))
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 25))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 25))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 25 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 25 + 0))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25))
+                                (Eq.refl (Int.negOfNat 25)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 58)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 232)))
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 25)) (Eq.refl (Int.negOfNat 100)))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 4))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 232)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                      (Mathlib.Tactic.Ring.Common.zero_mul
+                        (Nat.rawCast 58 + (f i y ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (Nat.rawCast 232 + (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 177))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 232))
+                          (Eq.refl (Int.ofNat 55)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 100)
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                        (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                (Mathlib.Tactic.Ring.Common.mul_congr
+                  (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.neg_congr
+                      (Mathlib.Tactic.Ring.Common.sub_congr
+                        (Mathlib.Tactic.Ring.Common.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                          (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 20))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                        (Mathlib.Tactic.Ring.Common.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                          (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.Common.add_mul
+                            (Mathlib.Tactic.Ring.Common.mul_add
+                              (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                    (Eq.refl 20))))
+                              (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                              (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                            (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                        (Mathlib.Tactic.Ring.Common.sub_pf
+                          (Mathlib.Tactic.Ring.Common.neg_add
+                            (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                                  (Eq.refl (Int.negOfNat 20)))))
+                            Mathlib.Tactic.Ring.Common.neg_zero)
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 20)
+                            (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                              (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0)))))
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                              (Eq.refl (Int.negOfNat 20)))))
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.ofNat 20))))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11) (Eq.refl 11)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 11 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11))
+                            (Eq.refl (Int.negOfNat 11))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 11).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (f i x ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast +
+                            (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))))
+                  (Mathlib.Tactic.Ring.Common.add_mul
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 11)) (Eq.refl (Int.negOfNat 55))))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.negOfNat 100)))))
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20)
+                                (Eq.refl 100))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 5))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Int.negOfNat 55).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast +
+                            (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.zero_mul
+                      ((Int.negOfNat 11).rawCast +
+                        (f i x ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast +
+                          (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                      ((Int.negOfNat 55).rawCast +
+                        (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast +
+                          (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Meta.NormNum.IsInt.to_isNat
+                    (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 55))
+                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 55)) (Eq.refl (Int.ofNat 0))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i x) (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100)) (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i y) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100))
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                            (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+            (Mathlib.Tactic.Linarith.add_neg
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrArg (HSub.hSub (f i x))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                          (Eq.refl 177) (Eq.refl 100)))
+                      (congrArg (HSub.hSub (f i x))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                          (Eq.refl 177) (Eq.refl 100))))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                    (Eq.refl (Nat.mul 100 1)) (Eq.refl 100))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl 100))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))))))
+                (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt h)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl false))))
+              (Mathlib.Tactic.Linarith.mul_neg
+                (Eq.mp
+                  (congrArg (fun _a => _a < 0)
+                    (Mathlib.Tactic.CancelDenoms.derive_trans
+                      (Eq.trans
+                        (congrFun'
+                          (congrArg HSub.hSub
+                            (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 232)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                  (Eq.refl (Nat.mul 232 1)) (Eq.refl 100)))
+                              (Eq.refl 58) (Eq.refl 25)))
+                          (f i y))
+                        (congrFun'
+                          (congrArg HSub.hSub
+                            (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                  (Eq.refl (Nat.mul 58 1)) (Eq.refl 25)))
+                              (Eq.refl 58) (Eq.refl 25)))
+                          (f i y)))
+                      (Mathlib.Tactic.CancelDenoms.sub_subst
+                        (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                      (Eq.refl (Nat.mul 25 1)) (Eq.refl 25))))))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl 25))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                        rfl)))
+                  (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt k)
+                    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl false))))
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl false))))
+            (Mathlib.Tactic.Linarith.mul_nonpos
+              (Eq.mp
+                (congrArg (fun _a => _a ≤ 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrArg (HSub.hSub (-(f i x - f i y)))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 55)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 55 1)) (Eq.refl 100)))
+                          (Eq.refl 11) (Eq.refl 20)))
+                      (congrArg (HSub.hSub (-(f i x - f i y)))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                              (Eq.refl (Nat.mul 11 1)) (Eq.refl 20)))
+                          (Eq.refl 11) (Eq.refl 20))))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst
+                      (Mathlib.Tactic.CancelDenoms.neg_subst (Mathlib.Tactic.CancelDenoms.sub_subst rfl rfl))
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                                    (Eq.refl (Nat.mul 20 1)) (Eq.refl 20))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl 20))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))))))
+                (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl false))))
+              (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)) (Eq.refl false))))))
+Mutants.lean:266:25: error: Application type mismatch: The argument
+  lt_of_not_ge fun a =>
+    Mathlib.Tactic.Linarith.lt_irrefl
+      (Eq.mp
+        (congrArg (fun _a => _a < 0)
+          (Mathlib.Tactic.Ring.of_eq
+            (Mathlib.Tactic.Ring.Common.add_congr
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.mul_congr
+                  (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 58)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 58 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 25))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 25))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 25 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 25 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25))
+                              (Eq.refl (Int.negOfNat 25)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 58)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i x ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_mul
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4)
+                          (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 232)))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 25)) (Eq.refl (Int.negOfNat 100)))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 4))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 232)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                    (Mathlib.Tactic.Ring.Common.zero_mul
+                      (Nat.rawCast 58 + (f i x ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                      (Nat.rawCast 232 + (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                    (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Eq.refl 100))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 100))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177) (Eq.refl 177)))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 177 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177))
+                          (Eq.refl (Int.negOfNat 177))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 177).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 232))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 177)) (Eq.refl (Int.ofNat 55)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+              (Mathlib.Tactic.Ring.Common.mul_congr
+                (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 20))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 20))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                              (Eq.refl (Int.negOfNat 20)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 20)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11) (Eq.refl 11)))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 11 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11))
+                          (Eq.refl (Int.negOfNat 11))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 11).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 +
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0))))))
+                (Mathlib.Tactic.Ring.Common.add_mul
+                  (Mathlib.Tactic.Ring.Common.mul_add
+                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 11)) (Eq.refl (Int.negOfNat 55))))
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Eq.refl 100))))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.negOfNat 100)))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 5))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 100)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Int.negOfNat 55).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                        (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 +
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.zero_mul
+                    ((Int.negOfNat 11).rawCast +
+                      (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 +
+                        (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                    ((Int.negOfNat 55).rawCast +
+                      (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 +
+                        (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))))
+              (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 55))
+                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 55)) (Eq.refl (Int.ofNat 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i x) (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i y) (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100)) (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+            (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+        (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+          (Mathlib.Tactic.Linarith.add_neg
+            (Mathlib.Tactic.Linarith.mul_neg
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrFun'
+                        (congrArg HSub.hSub
+                          (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 232)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                (Eq.refl (Nat.mul 232 1)) (Eq.refl 100)))
+                            (Eq.refl 58) (Eq.refl 25)))
+                        (f i x))
+                      (congrFun'
+                        (congrArg HSub.hSub
+                          (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                (Eq.refl (Nat.mul 58 1)) (Eq.refl 25)))
+                            (Eq.refl 58) (Eq.refl 25)))
+                        (f i x)))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                    (Eq.refl (Nat.mul 25 1)) (Eq.refl 25))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl 25))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                      rfl)))
+                (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt h)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl false))))
+              (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl false)))
+            (Eq.mp
+              (congrArg (fun _a => _a < 0)
+                (Mathlib.Tactic.CancelDenoms.derive_trans
+                  (Eq.trans
+                    (congrArg (HSub.hSub (f i y))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                        (Eq.refl 177) (Eq.refl 100)))
+                    (congrArg (HSub.hSub (f i y))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                        (Eq.refl 177) (Eq.refl 100))))
+                  (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                    (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                  (Eq.refl (Nat.mul 100 1)) (Eq.refl 100))))))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl 100))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))))))
+              (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt k)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl false)))))
+          (Mathlib.Tactic.Linarith.mul_nonpos
+            (Eq.mp
+              (congrArg (fun _a => _a ≤ 0)
+                (Mathlib.Tactic.CancelDenoms.derive_trans
+                  (Eq.trans
+                    (congrArg (HSub.hSub (f i x - f i y))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 55)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                            (Eq.refl (Nat.mul 55 1)) (Eq.refl 100)))
+                        (Eq.refl 11) (Eq.refl 20)))
+                    (congrArg (HSub.hSub (f i x - f i y))
+                      (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                            (Eq.refl (Nat.mul 11 1)) (Eq.refl 20)))
+                        (Eq.refl 11) (Eq.refl 20))))
+                  (Mathlib.Tactic.CancelDenoms.sub_subst (Mathlib.Tactic.CancelDenoms.sub_subst rfl rfl)
+                    (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                                  (Eq.refl (Nat.mul 20 1)) (Eq.refl 20))))))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Meta.NormNum.isNat_eq_true
+                        (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl 20))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))))))
+              (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl false))))
+            (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)) (Eq.refl false)))))
+has type
+  55 / 100 < f i x - f i y
+but is expected to have type
+  155 / 100 < f i x - f i y
+in the application
+  lt_of_lt_of_le
+    (lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58)
+                                (Eq.refl 58)))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 58 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 58 + 0))))
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 25))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 25))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 25 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 25 + 0))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (f i x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 25))
+                                (Eq.refl (Int.negOfNat 25)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 58)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i x ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4)
+                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 58) (Eq.refl 232)))
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 25)) (Eq.refl (Int.negOfNat 100)))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 4))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                            (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 232)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                      (Mathlib.Tactic.Ring.Common.zero_mul
+                        (Nat.rawCast 58 + (f i x ^ Nat.rawCast 1 * (Int.negOfNat 25).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                        (Nat.rawCast 232 + (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                      (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                (Eq.refl 100))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 100))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177) (Eq.refl 177)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 177 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 177 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 177))
+                            (Eq.refl (Int.negOfNat 177))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 177).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 232))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 177)) (Eq.refl (Int.ofNat 55)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast)
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add (f i y ^ Nat.rawCast 1 * Nat.rawCast 100 + 0)))))
+                (Mathlib.Tactic.Ring.Common.mul_congr
+                  (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i x) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i x ^ Nat.rawCast 1 * Nat.rawCast 1 = f i x ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 20))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                      (Mathlib.Tactic.Ring.Common.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                        (Mathlib.Tactic.Ring.Common.atom_pf (f i y) rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => f i y ^ Nat.rawCast 1 * Nat.rawCast 1 = f i y ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (f i y ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.add_mul
+                          (Mathlib.Tactic.Ring.Common.mul_add
+                            (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                                  (Eq.refl 20))))
+                            (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 20))
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0)))
+                          (Mathlib.Tactic.Ring.Common.zero_mul (f i y ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (f i y ^ Nat.rawCast 1 * Nat.rawCast 20 + 0))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20))
+                                (Eq.refl (Int.negOfNat 20)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 20)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                      (Mathlib.Tactic.Ring.Common.add_mul
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11) (Eq.refl 11)))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0)))
+                        (Mathlib.Tactic.Ring.Common.zero_mul (Nat.rawCast 11 + 0))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Nat.rawCast 11 + 0))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 11))
+                            (Eq.refl (Int.negOfNat 11))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 11).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                          (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 +
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0))))))
+                  (Mathlib.Tactic.Ring.Common.add_mul
+                    (Mathlib.Tactic.Ring.Common.mul_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 11)) (Eq.refl (Int.negOfNat 55))))
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right (f i x) (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 20) (Eq.refl 100))))
+                        (Mathlib.Tactic.Ring.Common.mul_add
+                          (Mathlib.Tactic.Ring.Common.mul_pf_right (f i y) (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 5))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 20)) (Eq.refl (Int.negOfNat 100)))))
+                          (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 5))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (f i x ^ Nat.rawCast 1 * Nat.rawCast 100)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Int.negOfNat 55).rawCast
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 +
+                            (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.zero_mul
+                      ((Int.negOfNat 11).rawCast +
+                        (f i x ^ Nat.rawCast 1 * Nat.rawCast 20 +
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 20).rawCast + 0))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero
+                      ((Int.negOfNat 55).rawCast +
+                        (f i x ^ Nat.rawCast 1 * Nat.rawCast 100 +
+                          (f i y ^ Nat.rawCast 1 * (Int.negOfNat 100).rawCast + 0))))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Meta.NormNum.IsInt.to_isNat
+                    (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 55))
+                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 55)) (Eq.refl (Int.ofNat 0))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i x) (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                          (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero (f i y) (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 100))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 100)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+            (Mathlib.Tactic.Linarith.add_neg
+              (Mathlib.Tactic.Linarith.mul_neg
+                (Eq.mp
+                  (congrArg (fun _a => _a < 0)
+                    (Mathlib.Tactic.CancelDenoms.derive_trans
+                      (Eq.trans
+                        (congrFun'
+                          (congrArg HSub.hSub
+                            (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 232)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                  (Eq.refl (Nat.mul 232 1)) (Eq.refl 100)))
+                              (Eq.refl 58) (Eq.refl 25)))
+                          (f i x))
+                        (congrFun'
+                          (congrArg HSub.hSub
+                            (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58)))
+                                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                  (Eq.refl (Nat.mul 58 1)) (Eq.refl 25)))
+                              (Eq.refl 58) (Eq.refl 25)))
+                          (f i x)))
+                      (Mathlib.Tactic.CancelDenoms.sub_subst
+                        (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)))
+                                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                                      (Eq.refl (Nat.mul 25 1)) (Eq.refl 25))))))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl 25))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25))))
+                        rfl)))
+                  (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt h)
+                    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 25)) (Eq.refl false))))
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl false)))
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrArg (HSub.hSub (f i y))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                          (Eq.refl 177) (Eq.refl 100)))
+                      (congrArg (HSub.hSub (f i y))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 177)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 177 1)) (Eq.refl 100)))
+                          (Eq.refl 177) (Eq.refl 100))))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                                    (Eq.refl (Nat.mul 100 1)) (Eq.refl 100))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl 100))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)))))))
+                (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt k)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100)) (Eq.refl false)))))
+            (Mathlib.Tactic.Linarith.mul_nonpos
+              (Eq.mp
+                (congrArg (fun _a => _a ≤ 0)
+                  (Mathlib.Tactic.CancelDenoms.derive_trans
+                    (Eq.trans
+                      (congrArg (HSub.hSub (f i x - f i y))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 55)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 55 1)) (Eq.refl 100)))
+                          (Eq.refl 11) (Eq.refl 20)))
+                      (congrArg (HSub.hSub (f i x - f i y))
+                        (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                              (Eq.refl (Nat.mul 11 1)) (Eq.refl 20)))
+                          (Eq.refl 11) (Eq.refl 20))))
+                    (Mathlib.Tactic.CancelDenoms.sub_subst (Mathlib.Tactic.CancelDenoms.sub_subst rfl rfl)
+                      (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                            (Mathlib.Meta.NormNum.isNNRat_div
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))
+                                    (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+                                    (Eq.refl (Nat.mul 20 1)) (Eq.refl 20))))))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Meta.NormNum.isNat_eq_true
+                          (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl 20))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)))))))
+                (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                  (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20)) (Eq.refl false))))
+              (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)) (Eq.refl false))))))
+Mutants.lean:283:10: error: unsolved goals
+X : Type
+inst✝ : TopologicalSpace X
+m : ℕ
+f : Fin m → X → ℝ
+h : ∀ (i : Fin m), Continuous (f i)
+hw : ∀ (w : Fin m → Bool), (cylinder f w).Nonempty
+hd : Pairwise fun w v => Disjoint (cylinder f w) (cylinder f v)
+⊢ 2 ^ m = 3 ^ m
+Mutants.lean:301:12: error: Application type mismatch: The argument
+  hi
+has type
+  n i ≠ 0
+but is expected to have type
+  n i = 0
+in the application
+  And.intro hi
+Mutants.lean:314:21: error: Application type mismatch: The argument
+  walls i
+has type
+  C i = 0
+but is expected to have type
+  ?m.62 ≠ 0
+in the application
+  mul_ne_zero (walls i)
+END MUTATION DIAGNOSTICS
+REJECTED firstIntegral lines=13..20 | (-2*x t*a t) -> (2*x t*a t)
+REJECTED wallLaw lines=30..32 | (B-K)*c -> (K-B)*c
+REJECTED pairExit lines=38..43 | r+g*c*v.2 -> r+g*c*v.1
+REJECTED eightOpen lines=57..73 | = 8 ∧ -> = 7 ∧
+REJECTED ixVacuum lines=89..93 | (c t) = 0 -> (c t) = 1
+REJECTED wallLaw lines=103..105 | l+2*A -> l-2*A
+REJECTED eightOpen lines=119..135 | 55/100 -> 155/100
+REJECTED frobenius lines=143..150 | C i*n i = 0 -> C i*n i = 1
+REJECTED firstIntegral lines=162..169 |  0 t ->  1 t
+REJECTED invariant lines=176..180 | H t = 0 -> H t = 1
+REJECTED deletion lines=185..187 | c ≤ 0 -> c < 0
+REJECTED noUpcross lines=193..195 | ¬ 0 < -> 0 <
+REJECTED displacement lines=202..204 | + (B-K) -> - (B-K)
+REJECTED clock lines=214..218 | (l+2*A) -> (l+A)
+REJECTED rotation lines=224..226 | = -r/ -> = r/
+REJECTED pairExit lines=232..237 | h*(-c) -> h*0
+REJECTED tied lines=243..244 | = -r/ -> = r/
+REJECTED active lines=250..251 | b+d+a*l -> b+d-a*l
+REJECTED apart lines=259..266 | 55/100 -> 155/100
+REJECTED openCoding lines=276..292 | = 2^m -> = 3^m
+REJECTED simpleNormal lines=299..304 | ∃ i, n i ≠ 0 ∧ -> ∃ i, n i = 0 ∧
+REJECTED nonOT lines=312..314 | C i ≠ 0 -> C i = 0
+PASS Lean 4.37.1 theorems=18 declarations=22 mutations=22

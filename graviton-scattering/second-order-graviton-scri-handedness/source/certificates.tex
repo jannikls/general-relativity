@@ -1,0 +1,59 @@
+\section{Computational evidence and its scope}\label{cert}
+\subsection{Real-axis enclosures}
+We used complex balls in FLINT with Arb arithmetic \cite{Arb}. In the scattering calculation the uncertainty includes explicit truncation bounds. One solver propagates outward in $(\psi,\partial_r\psi)$ and a second propagates inward in $(\psi,D\psi)$. Both integrate the two gravitational parities separately. This permits testing the relative phase after solving the equations.
+
+For the outward solver put $D_0=(nr+3)^2$ for the polar wave and $D_0=1$ otherwise, and $U_0=r^3D_0 V/f$. With $g=\e^{\ii\omega s}\psi$ the horizon equation is
+\begin{equation}
+ A g''+B g'+E g=0,\qquad
+ (A,B,E)=\big(r^2(r-2)D_0,(2r-2\ii\omega r^3)D_0,-U_0\big).
+\end{equation}
+Primes here denote ordinary radial derivatives. Expand at $r=2$, with $g_0=1$. The modulus of the coefficient of $g_m$ at degree $m-1$ is at least $A_1m^2$, with $A_1=4D_0(2)$. At $\rho=1/4$ check the sufficient induction condition
+\begin{equation}
+ \sum_{j=1}^6 \rho^j\left(\abs{A_{j+1}}+\frac{\abs{B_j}}{N}
+                       +\frac{\abs{E_{j-1}}}{N^2}\right)<A_1 .
+\end{equation}
+For $m>N$ the scaled coefficients $\rho^m\abs{g_m}$ are then bounded by the sum $C$ of the last six retained scaled magnitudes. At $x=r-2=1/8$ with $q=x/\rho$, inflate value and derivative by
+\begin{equation}
+ \frac{Cq^{N+1}}{1-q},\qquad \frac{C(N+1)q^{N+1}}{x(1-q)^2}.
+\end{equation}
+The two precisions use $N=208,336$ respectively.
+
+For an ordinary step of size $h$ use both unit columns of the transfer matrix. The coefficients of the wave equation in $r$ before division by the leading coefficient are
+\begin{equation}
+ r^2(r-2)^2D_0,\qquad 2r(r-2)D_0,\qquad
+ \omega^2r^4D_0-(r-2)U_0 .
+\end{equation}
+On the complex disk of radius $\rho=5h/2$ require $r-\rho>2$. Bound the two coefficient ratios by $B_*,E_*$ from absolute numerator sums and lower bounds on the denominators. For $d=\omega+1/(r-2)$ the growth factor of $(\psi,\psi'/d)$ is bounded by $\exp[\rho(d+B_*+E_*/d)]$. Multiply by the initial norm and $(h/\rho)^N/(1-h/\rho)$ for a conservative Cauchy tail, restoring the derivative scale. The ordinary degrees are $176,304$. Propagate the inflated columns without resetting to midpoints.
+
+At the outer match $R=\lceil48/\omega\rceil$ or $\lceil86/\omega\rceil$ strip the asymptotic phase $\e^{\ii\epsilon\omega s}$. In $u=1/r$ the envelope satisfies
+\begin{equation}
+ D_\infty\big[u^2(1-2u)g_{uu}+(2u-6u^2-2\ii\epsilon\omega)g_u\big]
+ -U_\infty g=0,
+\end{equation}
+with $D_\infty=(n+3u)^2$ or $1$ and $U_\infty=D_\infty r^2 V/f$. Insert the polynomial through degree $N=90$ or $164$. Denote the residual coefficients by $c_j$. An integrated bound on the physical residual and a bound on the potential integral are
+\begin{equation}
+ F_*=\frac{1}{D_\infty(0)}\sum_{j=N}^{N+4}
+         \frac{\abs{c_j} R^{-j-1}}{j+1},\qquad
+ V_*=\frac{1}{R D_\infty(0)}\sum_j \abs{U_{\infty,j}}R^{-j}.
+\end{equation}
+The real-frequency free Green kernel and its derivative are bounded by $1/\omega$ and one. Iteration of the Volterra equation bounds the wave error by $\eta=F_*\exp(V_*/\omega)/\omega$. The radial derivative error of the envelope is bounded by $(F_*+V_*\eta+\omega\eta)/f(R)$. This residual argument needs no convergent asymptotic series at infinity.
+
+The inward solver uses $u=2/r$, $a=u^2(1-u)/2$ and an envelope variable $x=1-u$ at the horizon, $x=u$ at infinity. At both ends it solves $(a g')'-2\ii\omega g'-(V/a)g=0$ in $x$, clearing the polar denominator and bounding the residual at every degree. Its match is at $9/4$, with the outgoing solution continued inward from $\lceil67/\omega\rceil$ or $\lceil110/\omega\rceil$. For the unit horizon wave $y$ and unit outgoing wave $v$ one has
+\begin{equation}
+ T=2\ii\omega/[y,v],\qquad R=[\bar v,y]/[y,v].
+\end{equation}
+The 30 complex scattering pairs per run agree at the printed interval precision over all six machine and precision combinations. The outward solver requires unitarity defects containing zero with radii below $10^{-22}$. The applicable phase, transmission and horizon residuals must contain zero with radii below $10^{-20}$. The independent horizon projection uses a 12-point Gauss rule on polynomials of degree at most 12 in the tested channels. As a result the integration of those polynomials is exact apart from the enclosed arithmetic and node uncertainties.
+
+\subsection{Finite Green integrals}
+The direct solver starts at $r-2=t^6/2$ with $t$ a panel parameter. It resolves the horizon and ordinary expansions to degree $106$ or $144$ and the inverse-radius expansion to $56$ or $72$. The Gauss orders are $15,20$. The inner split is at $\lceil30/\omega\rceil$ or $\lceil38/\omega\rceil$. Rapid products use vertical rays through $64$ or $88$ phase units. Common products propagate to $32/W$ or $40/W$ before the final split. The oscillating tails continue through $65$ or $90$ phase units.
+
+The weak solver starts at $r-2=t^7/4$ with the subtraction of Sec.~\ref{weak}. It uses degrees $88,104$ for local series and $50,69$ at infinity, with Gauss orders $15,19$. Its split radii are $\lceil29/\omega\rceil,30/W$ or $\lceil36/\omega\rceil,37/W$. The decaying rays have directions $1/3\pm\ii$ and lengths corresponding to $72$ or $92$ imaginary phase units. These changes test sensitivity to the panels and contours as well as the source representation.
+
+In both finite solvers the balls measure arithmetic uncertainty for the chosen rule. The calculation does not enclose all local Taylor errors, asymptotic truncations, contour deformations and tails, quadrature errors, or the remainder of Eq.~\eqref{fit}. In particular the narrow arithmetic radii in the raw output do not certify the second-order continuum integral.
+
+\subsection{Symbolic checks, formal results and data}
+Symbolic calculations check the gauge map, the ten linear Ricci components for the input modes, the inverse-density variation, the null constraint and the arbitrary-degree reduction in Eq.~\eqref{double}. An independent calculation checks the leading endpoint terms and 175 angular projections through $i,j=6$. Separate numerical controls reverse phase and projection signs, change the reversal factor, remove the interference term, omit the horizon primitive and perturb the source. All ten changes in the independent numerical suite were distinguished from the controls.
+
+Lean 4.37.1 checked all 24 declarations in the two accompanying modules. The 19 in \texttt{Handedness} cover the phase and its trigonometric form, the helicity and flux algebra, the potential identities, angular normalization, the two versions of the shape statement and the extrapolation weights. The five in \texttt{Radial} cover the bracket derivative, finite integration, endpoint algebra, the limiting integral given the endpoint limits, and differential intertwining. The dependency reports list only propositional extensionality, classical choice and the quotient axiom. We changed one statement at a time and compiled each altered file. All 24 changes failed in the intended proof. The tests establish sensitivity to those changes. The formal work assumes the indicated differential and limiting hypotheses and leaves the geometric reduction and numerical enclosures outside Lean.
+
+The accompanying research archive includes the sources, raw numerical records, proof transcripts, signed complex results, polarization projections and generators for the tables and figures. The case tables use ZZ for the electric EE pair and distinguish unscaled amplitudes from the units of Eq.~\eqref{fit}. The archive also records how the printed numerical values are recovered from the calculation.

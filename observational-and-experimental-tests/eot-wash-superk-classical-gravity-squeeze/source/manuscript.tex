@@ -1,0 +1,937 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Squeezing Postquantum Classical Gravity with Direct Eot-Wash 2020 Torque Likelihoods and Super-Kamiokande I / LVK Constraints}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\mev}{\,\mathrm{MeV}}
+\newcommand{\kev}{\,\mathrm{keV}}
+\newcommand{\pw}{\,\mathrm{W\,kg^{-1}}}
+\newcommand{\ft}{\,\mathrm{fN\,m}}
+\newcommand{\R}{R_0}
+\newcommand{\CL}{\mathrm{CL}_s}
+\newcommand{\sk}{\mathrm{SK}}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\erf}{\operatorname{erf}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\tn}[1]{\times10^{#1}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Squeezing Postquantum Classical Gravity with Direct\texorpdfstring{\\}{ }Eot-Wash 2020 Torque Likelihoods and\texorpdfstring{\\}{ }Super-Kamiokande I / LVK Constraints}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 30, 2026}
+\begin{abstract}
+Increasing a common Gaussian smearing length weakens short-range attraction and suppresses stochastic heating. Fitting all 285 corrected E\"ot-Wash torques gives Newtonian $\chi^2=275.110151$ in an independent reconstruction and a $\Delta\chi^2=3.84$ upper scale of $37.063855\um$. A white spectrum through $80\mev$, a Super-Kamiokande I photon-response model and the rounded O1--O4a tensor ceiling give a lower scale of $4.927838\um$ under full positivity and a scale-independent scalar coupling. The ratio is $7.52132$. A Lorentzian cutoff at $c/\R$ changes the lower scale to $64.43219\nm$, set by a heat allowance. These digits specify calculations. The public torque table lacks run-wise alignment, and positron efficiencies only approximate photon acceptance. A fixed-width $\CL$ construction interpolates to $39.4\um$ in 12.416 million simulated dataset evaluations. An independent set of 5.12 million gives about $39.2\um$. The newer O1--O4c1 uniform-prior limit raises the white lower scale to $5.23\um$. The intersection tests necessary inequalities and has no joint 95\% coverage.
+\end{abstract}
+\maketitle
+
+\section{One length in two experiments}\label{sec:intro}
+
+A mass distribution can be smooth enough to reduce the noise of a classical gravitational channel and still too diffuse to produce the torque between two patterned foils. This tension is quantitative only if both calculations use the same length. Write $\R$ for the standard deviation of \emph{one} density along \emph{one} Cartesian axis. The relative displacement of two such independent Gaussian densities has variance $2\R^2$ along each axis. A factor of two in this variance would move the force constraint by much more than the numerical error of the fit.
+
+The upper constraint comes from the torsion balance of Lee and collaborators~\cite{lee,thesis,bessel}. For sufficiently close foils, smearing reduces the large angular harmonics of the attractive torque. The lower constraint draws on a different physical effect. A continuous classical channel that monitors mass incurs a trade-off between decoherence and diffusion~\cite{least,trade}. Imposing an upper budget on diffusion can impose a lower budget on direct decoherence. At small $\R$, even the smallest allowed direct term can produce too much radiation. The link to the gravitational-wave background uses the tensor and scalar coefficients of Oppenheim and Sajjad~\cite{os}. It requires a separate assumption about how the scalar coefficient enters a laboratory rate.
+
+The central calculation uses Super-Kamiokande I (SK-I)~\cite{sk,bays} and the LIGO--Virgo--KAGRA (LVK) O1--O4a release~\cite{lvk}. The later O1--O4c1 analysis~\cite{newlvk} changes one input. We keep the original benchmark explicit to separate that change from rounding and prior dependence. In the Gaussian calculation the two ends of the comparison have the schematic form
+\begin{equation}
+ \Delta Q(R_{\rm up})=3.84,\qquad
+ R_{\rm low}=\left(\frac{A x_{\min}}{P_{\sk}}\right)^{1/5}.
+ \label{eq:summary}
+\end{equation}
+Here $Q$ is a penalized torque score, $A$ is a Gaussian moment, $x_{\min}$ a coefficient floor and $P_{\sk}$ an equivalent specific power. The $1/5$ power reflects a gradient squared and a three-dimensional momentum integration. It makes the lower scale relatively insensitive to a single event and quite sensitive to the existence of a high-frequency signal at all.
+
+\begin{table}[htbp]
+\caption{\label{tab:lead}Gaussian comparison under full positivity. The torque column uses a fixed increment in $Q$ throughout. Each row makes its own spectral and data choices. The ratios use unrounded endpoints.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inputs for the lower scale & Lower scale & Torque scale & Ratio\\
+\midrule
+White, rounded O1--O4a & $4.927838\um$ & $37.063855\um$ & 7.52132\\
+White, O1--O4c1 uniform & $5.23373\um$ & $37.063855\um$ & 7.0817\\
+Tied cutoff, rounded O1--O4a & $64.43219\nm$ & $37.063855\um$ & 575.24\\
+Tied cutoff, O1--O4c1 uniform & $68.43094\nm$ & $37.063855\um$ & 541.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The white comparison in Table~\ref{tab:lead} uses 377 candidate counts and the specified efficiency model. The colored comparison uses a residual heating estimate. In particular, $64.43\nm$ cannot be attributed to SK-I alone. The table contains neither a joint likelihood nor a statement that a complete theory survives anywhere inside the displayed range. Even the upper end changes when one asks a different statistical question of the same torques.
+
+\subsection{Which part of the inference uses the measured torques?}
+
+The experimental gravitational-strength Yukawa range of $38.6\um$~\cite{lee} constrains a potential. A Gaussian density produces a different radial deficit. Braccini \textit{et al.}~\cite{brac} give the one-body convention, a Gaussian reference scale of about $1.05\mm$ for a 9\% deficit between spheres, and a special negative Yukawa comparison near $27\um$. They identify the role of geometry and microscopic emission. The length ratio $1050/37.063855\simeq28.3$ compares two tests with different observables and thresholds. It does not measure a gain in statistical sensitivity at fixed coverage.
+
+Informatico.ai at \href{https://informatico.ai/timegravity/t05/}{\texttt{informatico.ai/timegravity/t05/}}~\cite{web} gives the Gaussian planar kernel, the patterned torque and a projection onto Lee's 66 signed Yukawa templates. That calculation finds $33.1\um$ for several weightings and $33.6\um$ for a linear grid, superseding an estimate of $44\um$. The associated T.06 comparison~\cite{six} already places a force scale beside radiation and acceleration constraints. T.05 distinguishes its projection from a fit to individual torques. Projecting one shape onto another with selected weights cannot recover the correlations between the alignments, separation and force that enter a run-by-run fit.
+
+Here the fit starts from the corrected in-phase torques in Appendix A.1 of Lee's dissertation~\cite{thesis}. Each measurement contributes with its error. The signed limits enter a validation test after the fit. The accompanying calculations repeat the analysis with two other density shapes, change the nuisance model and generate samples under both hypotheses of a fixed-width test. They quantify what the additional data resolve and what remains sensitive to missing metrology.
+
+\subsection{Scope of the calculation}
+
+TianyuCodings~\cite{issue} has already used the SK-I plots for a radiation bound, and Sperzel~\cite{sperzel} has tested covariant dynamics with X-rays. Priority for the combination considered here remains open. The empirical contribution here is a reproducible inference from a specified table, with explicit alternatives for the tests and external budgets.
+
+The numerical checks also have distinct scopes. All 12 of 12 interval runs pass. Lean 4.37.1 checks 16 of 16 declarations in the core file. The compiler rejects 12 of 12 altered statements, and the sealed statistical check rejects 14 of 14 altered tables. Appendix~\ref{sec:checks} gives the hypotheses of those checks. Neither the agreement of two implementations nor a formal inequality can supply a missing photon efficiency.
+
+\section{From corrected measurements to a response model}\label{sec:data}
+
+\subsection{What the public record contains}
+
+The balance used a rotating attractor with two periodic patterns. A run gives the nominal separation $s_i$, its uncertainty $\delta s_i$, and three torques with their errors, in harmonic order $120\omega$, $18\omega$, $54\omega$. The third harmonic of the outer pattern supplies $54\omega$. Lee's printed pages 146--150 supply 95 distinct science records~\cite{thesis}. The input keeps the ten identifiers beginning with \texttt{kun}, for which the experiment interpolated missing records, and both suffixes of run 6787. There is no outlier removal. Two extraction orders in Poppler and a separate PDFKit read agree on all identifiers and all 760 numerical fields. The measurements have already undergone the experimental corrections. A new gain parameter can therefore represent only a residual uncertainty.
+
+For example, the first row has $s=164.7\pm0.7\um$ and gives
+\begin{equation}
+ (0.808\pm0.0107,\quad 0.9441\pm0.0079,\quad
+ 0.1072\pm0.0055)\ft .
+\end{equation}
+The three entries share the same position reading. Treating its propagated uncertainty as independent across the three harmonics is a choice that can be tested. The lateral scans in Appendix A.2 share some run numbers with A.1. They do not reconstruct the full series of lateral positions used in the original simplified five-parameter fit. A likelihood for the public table must specify how to handle that loss.
+
+\subsection{Where is the physical gap?}
+
+The signal depends on the distance between the relevant material surfaces. Section 5.7 of Ref.~\cite{thesis} discusses the screen and coatings. The screen thickness is $9.2\pm0.5\um$. The two films contribute $1.3+2.6=3.9\um$, and the combined entry is $13.1\pm1.4\um$. We assume the tabular gap already includes the screen and add the films. This convention can be checked against the combined figure, although the check does not uniquely determine the meaning of the column.
+
+In the vector rendering of Fig.~5(a) of Ref.~\cite{lee}, two axis ticks at $100$ and $1000\um$ determine a logarithmic coordinate map. For each of 41 blue bars we search for a table entry within $0.6\um$ of the displayed position after the nominal film correction. For the 27 unique matches the median displayed minus tabular shift is $4.06936\um$ with median absolute deviation $0.03073\um$. Two differences lie below $4\um$. The matching tolerance and the aggregation of runs condition this comparison. In particular, the scatter cannot replace the metrology uncertainty in a prior. We use $1.4\um$ for the common shift and keep the quoted run errors separately.
+
+\begin{table}[htbp]
+\caption{\label{tab:foil}Fixed annular geometry from Ref.~\cite{thesis}, Tables 4.1--4.8 and 11.3. Thickness $h$ and radii $u,v$ are in mm, removed mass $M$ in g, and nominal opening $\beta$ in degrees. P and A denote pendulum and attractor.}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pattern, foil & $h$ & $M$ & $u$ & $v$ & $\beta$\\
+\midrule
+120, P2 & 0.05433 & 0.65749 & 13.0032 & 22.9971 & 1.4915\\
+120, A4 & 0.09858 & 1.19856 & 13.0046 & 22.9980 & 1.4895\\
+18, P2 & 0.05413 & 0.22402 & 23.5052 & 25.9983 & 9.9809\\
+18, A4 & 0.09862 & 0.40955 & 23.5062 & 25.9997 & 9.9837\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Geometry and density contrast}
+
+Table~\ref{tab:foil} uses grams, consistent with the physical foil volumes and Table 4.2 of the dissertation despite a conflicting milligram label in Table 11.3. We read the $98.62\um$ thickness with subscript 19 as the outer 18-fold attractor thickness and use the fixed fit entries where the earlier scans differ. These interpretations matter because a change in thickness affects the spectral response as well as the inferred density.
+
+For a common overcut $\epsilon$, convert the opening to radians and define
+\begin{align}
+ u'&=u-\epsilon,\qquad v'=v+\epsilon,\qquad
+ \beta'=\beta+2\arctan\frac{2\epsilon}{u+v},\\
+ V&=\tfrac12 n h\beta'[(v')^2-(u')^2],\qquad
+ \Delta\rho=M/V-0.001162\,\mathrm{g\,mm^{-3}} .
+ \label{eq:contrast}
+\end{align}
+Here $n$ counts wedges. The last term subtracts the fill density. Increasing the cut at fixed removed mass changes both the support and the density contrast. Allowing only the opening to change would miss their partial cancellation. The four annuli share the same overcut coordinate in the fit.
+
+\section{Torque for a pair of extended densities}\label{sec:torque}
+
+\subsection{Fourier--Bessel reduction}
+
+For an annulus $j$ and a positive multiple $m$ of its pattern order, define the radial coefficient
+\begin{equation}
+ F_{jm}(k)=\Delta\rho_j\,
+ \frac{n\sin(m\beta'_j/2)}{\pi m}
+ \int_{u'_j}^{v'_j} r J_m(kr)\dd r .
+ \label{eq:radial}
+\end{equation}
+Integrating $\exp(-\mathrm{i}m\phi)$ over a single wedge yields the sine factor. Summing its rotated copies kills orders outside the multiples of $n$. In the planar Fourier transform the two angular phases leave only equal orders after integration over wave-vector direction. The positive and negative orders combine into a cosine of the relative phase. Differentiating that phase gives the factor $m$ in the torque~\cite{bessel}.
+
+Let $H(k,z)$ be the vertical response at fixed transverse wavenumber $k$, normalized to $\exp(-kz)$ for unsmeared masses at positive separation $z$. If $\partial_z^2 W=H$, integration over two slabs of thicknesses $h,t$ gives
+\begin{align}
+ {\cal W}(k,s)&=\int_0^h\!\dd z_1\int_0^t\!\dd z_2\, H(k,s+z_1+z_2)\nonumber\\
+ &= W(k,s)-W(k,s+h)-W(k,s+t)+W(k,s+h+t).
+ \label{eq:slab}
+\end{align}
+The difference cancels any linear ambiguity in $W$. With lengths in mm, masses in g and the numerical SI value of $G$, the centered amplitude in fN\,m is
+\begin{equation}
+ T_m(s)=8\pi^2m\,G\,10^{12}\int_0^\infty F_{1m}(k)F_{2m}(k){\cal W}(k,s)\dd k .
+ \label{eq:torque}
+\end{equation}
+Indeed, the product and integral carry units of $\mathrm{g^2/mm}$, contributing $10^{-3}$ in SI before the conversion to femtonewton meters. For Newton, $W=\exp(-kz)/k^2$ and the difference factors into two finite-thickness attenuations. The removable small-$k$ singularities are harmless in the integrated form.
+
+\subsection{Gaussian smearing and the width convention}
+
+The one-body Fourier factor is $\exp(-q^2\R^2/2)$ at three-dimensional wavenumber $q$. Multiplication by its conjugate gives the pair factor $\exp(-q^2\R^2)$ and the pair potential
+\begin{equation}
+ V_G(r)=-\frac{Gm_1m_2}{r}\erf\!\left(\frac{r}{2\R}\right).
+\end{equation}
+At fixed $k$, average $\exp(-k|z+\xi|)$ over $\xi\sim{\cal N}(0,2\R^2)$ and multiply by the transverse factor $\exp(-k^2\R^2)$. Splitting at $\xi=-z$ and completing the two squares gives the planar response also used in the Informatico.ai Gaussian recast~\cite{web}. For $a=k\R$ and $b=z/(2\R)$ it is
+\begin{align}
+ H_G&=\tfrac12\left[\ee^{-kz}\erfc(a-b)+\ee^{kz}\erfc(a+b)\right],\label{eq:hg}\\
+ W_G&=\frac{H_G}{k^2}+
+  \frac{\ee^{-a^2}}{k}\left[\frac{2\R}{\sqrt\pi}\ee^{-b^2}-z\erfc(b)\right].
+ \label{eq:wg}
+\end{align}
+Twice differentiating Eq.~\eqref{eq:wg} cancels the extra Gaussian derivative in $H_G''/k^2$. The positive-exponent product in Eq.~\eqref{eq:hg} is evaluated as $\exp(-a^2-b^2)\operatorname{erfcx}(a+b)$ to avoid overflow. For any fixed positive gap the correction tends rapidly to zero as $\R$ decreases. This flat approach to the Newtonian boundary is consequential for inference.
+
+\subsection{Exponential and Yukawa densities}
+
+For the other two densities the pair factor takes the form $(1+q^2/\mu^2)^{-p}$. The choices $(p,\mu^2)=(4,4/\R^2)$ and $(2,2/\R^2)$ correspond to an exponential and a Yukawa density, respectively. Their common small-$q$ expansion starts with $1-q^2\R^2$, fixing the same one-axis variance. At large $q$ their higher moments distinguish the profiles.
+
+To evaluate the vertical integral, write the difference of the Newtonian and smeared propagators as
+\begin{equation}
+ \frac{1-(1+q^2/\mu^2)^{-p}}{q^2}
+ =\sum_{j=1}^{p}\frac{\mu^{2j-2}}{(q^2+\mu^2)^j}.
+ \label{eq:poles}
+\end{equation}
+The higher poles are derivatives with respect to $\mu^2$ of the simple pole. For $d^2=k^2+\mu^2$, $w=dz$ and $x=\mu^2/(2d^2)$, subtract from Newton's $W$ the first $p$ terms of
+\begin{equation}
+ \frac{k\ee^{-w}}{d^3}\left[1+x(w+3)+
+ \frac{x^2}{2}(w^2+7w+15)+
+ \frac{x^3}{6}(w^3+12w^2+57w+105)\right].
+ \label{eq:poly}
+\end{equation}
+As a check, $p=1$ with $\mu=1/\lambda$ produces the potential $-Gm_1m_2(1-\ee^{-r/\lambda})/r$. Its Yukawa amplitude is $\alpha_Y=-1$ and the length is a potential range $\lambda$. Confusing that row with the $p=2$ density would change the comparison even if the numerical integrals were exact.
+
+\section{Reconstructing the torque likelihoods}\label{sec:fit}
+
+\subsection{Seven nuisance coordinates}
+
+Let $p=(z,e,g,r_1,r_2,r_3,r_4)$ denote standardized nuisances. For tabular positions in $\mu$m the physical separation, overcut and residual gain are
+\begin{equation}
+ s_i^{\rm phys}=s_i+(3.9+1.4z)\um,\qquad
+ \epsilon=(0.2+0.4e)\um,\qquad
+ b_g=1+0.005g .
+ \label{eq:nuis}
+\end{equation}
+The four radial offsets are $0.035r_j\mm$. Boundaries in run number at 6400, 6800 and 6900 divide the records into groups of 14, 49, 13 and 19. These epochs and the $35\um$ scale are reconstruction assumptions independent of the numbering of the centering scans. The response is even in each offset, so a signed representation introduces equivalent branches.
+
+For $s,r$ in mm, Lee's Table 2.1 gives a Newtonian correction of the form
+\begin{equation}
+ C_m(s,r)=a_m+(1-a_m)\cos\!\left[(b_m+d_m\ee^{l_ms})r\right].
+\end{equation}
+The numerical tuples $(a_m,b_m,d_m,l_m)$ for $120,18,54$ are respectively
+\begin{align*}
+ &(0.376,5.046,0.824,-1.216),\\
+ &(0.961,3.579,0.979,-4.715),\\
+ &(0.722,2.717,0.324,-2.862).
+\end{align*}
+We apply this correction to the entire amplitude. Write $a=(i,m)$ for a measurement index, $y_a$ for its value, $\sigma_a$ for its quoted error and $j(i)$ for the epoch. With the position and offset converted to mm in $C_m$, define
+\begin{align}
+ \mu_a&=b_g C_m(s_i^{\rm phys},0.035r_{j(i)})T_m(s_i^{\rm phys}),\\
+ v_a&=\delta s_i\,b_g C_m(s_i^{\rm phys},0.035r_{j(i)})\,
+                 \partial_s T_m(s_i^{\rm phys}) .
+ \label{eq:var}
+\end{align}
+The gap uncertainty and derivative use matching units. Equation~\eqref{eq:var} drops the derivative of the centering factor in the propagated error. The mean itself retains its position dependence during optimization. The off-axis response for a modified interaction, independent tilt and runout fits, and the full covariance of calibration errors remain unavailable.
+
+\subsection{A score and two normalized models}
+
+For auxiliary observations $p_{\rm aux}$ the score modeled on Lee's Eq.~11.1 is
+\begin{equation}
+ Q(\R,p)=\sum_a\frac{(y_a-\mu_a)^2}{\sigma_a^2+v_a^2}
+                   +\|p-p_{\rm aux}\|^2,\qquad p_{\rm aux}^{\rm obs}=0 .
+ \label{eq:score}
+\end{equation}
+We use the shorthand $\chi^2$ for this quantity. Both the residual and its denominator depend on the fit. A parameter that inflates the variance can reduce the score even at unchanged residual. The normalized diagonal Gaussian deviance, relative to constants fixed by the quoted errors, is
+\begin{equation}
+ L_d=Q+\sum_a\log(1+v_a^2/\sigma_a^2).
+ \label{eq:normalized}
+\end{equation}
+This distinction matters to the interpretation of a profile increment even where its numerical effect is small.
+
+A second normalized likelihood treats the position error as a single fluctuation shared by the three readings of a run. With $D_i=\diag(\sigma_{im}^2)$, its covariance is $D_i+v_i v_i\tr$. Define $u_i=D_i^{-1/2}v_i$ and $t_i=D_i^{-1/2}(y_i-\mu_i)$. A rank-one inversion and determinant give
+\begin{equation}
+ L_c=\sum_i\left[\|t_i\|^2-\frac{(t_i\tr u_i)^2}{1+\|u_i\|^2}
+                 +\log(1+\|u_i\|^2)\right]+\|p-p_{\rm aux}\|^2.
+ \label{eq:shared}
+\end{equation}
+Only the residual component along the common slope can be absorbed by a position change. Replacing the signed slopes by their absolute values would change this component whenever slopes have opposite signs. Both likelihoods linearize the response to the run error while fitting the common shift nonlinearly.
+
+For each objective $F$, let $F_*(R)$ denote the lowest value found at fixed $R$. We report $\Delta F(R)=F_*(R)-F_*(0)$. A scan to $70\um$ for $Q$ and to $42\um$ for the normalized checks places the minimum at the physical boundary to numerical tolerance. A scalar root finder refits all seven parameters at every trial. This procedure gives evidence for the relevant branch, without establishing global uniqueness. For instance, the two smallest Gaussian score values differ by about $10^{-12}$, well below the precision with which the table models the device.
+
+\subsection{The Newtonian reference}\label{sec:newton}
+
+The independently integrated response gives $Q_*(0)=275.110150713$ and the tabulated polynomial response gives $275.110153540$. The latter splits into $268.155535$ from the torques and $6.954618$ from the auxiliaries. The largest change in the fitted Newtonian means between implementations is below $4.53\tn{-9}\ft$. This comparison keeps the physical assumptions fixed and tests integration and fitting. The $275.110151$ in the abstract quotes the independent result. The interval calculation in Appendix~\ref{sec:checks} applies to the polynomial value.
+
+At Newton the fitted common shift is $5.515\um$, the overcut $0.422\um$ and the scale $0.99885$. Absolute radial offsets are approximately $32.5$, $30.1$, $55.6$ and $37.3\um$. Residual contributions in harmonic order are $49.89$, $123.76$ and $94.50$. The small contribution from the high harmonic makes it important to distinguish a good total fit from uniform agreement across channels. The normalized minima are $279.19520$ for $L_d$ and $278.88303$ for $L_c$. Their different normalizations preclude reading these values as increments over $Q$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/torques.pdf}
+\caption{\label{fig:torque}Measured torque residuals and width profiles. (a) Each strip contains 95 model-minus-data pulls at Newton, divided by the effective diagonal error. The central line is zero and the lighter lines are at $\pm2$. The horizontal axis uses the tabular position before the film correction. (b) Each line joins separately optimized scores. The symbols mark continuous refits at the specified increment. The Yukawa curve is for a density.}
+\end{figure}
+
+Lee reports $274.99$ in the dissertation and $275.0$ for 285 degrees of freedom in the collaboration paper~\cite{thesis,lee}. The closeness of our total in Fig.~\ref{fig:torque} to those values provides a scale check. It cannot transfer the collaboration's reference distribution to our surrogate alignment model. The uncertainty of a fitted Yukawa amplitude gives a more restrictive comparison.
+
+\section{Upper scales and their stability}\label{sec:upper}
+
+\subsection{Choice of increment}
+
+Table~\ref{tab:profiles} uses $2.705543454$ for the usual asymptotic one-sided 95\% convention and exactly $3.84$ for the approximate upper edge of a one-parameter two-sided 95\% construction. The latter gives $37.063855\um$, or $37.06\um$ at two decimal places. Changing the increment to $3.841459$ yields $37.06593\um$, which rounds to $37.07\um$. The distinction is a useful diagnostic when repeating the calculation. Experimental uncertainty is much larger. Lee's signed Yukawa limits use a $6.17$ surface and the absolute limit uses a separate Gaussian integral~\cite{thesis}. We include $6.17$ to expose threshold dependence.
+
+\begin{table}[htbp]
+\caption{\label{tab:profiles}Positive crossings in $\mu$m. Column headings give the objective increment. Subscripts $d$ and $c$ denote the diagonal and common-position Gaussian models. Only the last row uses a potential range.}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$\Delta Q$} & \multicolumn{2}{c}{$\Delta L_d$} & $\Delta L_c$\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+Kernel & 2.70554 & 3.84 & 6.17 & 2.70554 & 3.84 & 3.84\\
+\midrule
+Gaussian & 35.193 & 37.064 & 39.729 & 35.446 & 37.303 & 37.437\\
+Exponential & 32.945 & 34.899 & 37.699 & 33.197 & 35.138 & 35.294\\
+Yukawa density & 31.397 & 33.393 & 36.271 & 31.647 & 33.631 & 33.799\\
+$\alpha_Y=-1$ & 29.334 & 31.384 & 34.372 & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fits separate two kinds of dependence. Normalizing the variance moves the Gaussian crossing up by $0.24\um$, and sharing the gap error adds another $0.13\um$. Replacing the Gaussian by the Yukawa density at fixed variance moves the score crossing down by $3.67\um$. Variance matching alone therefore does not determine the short-range force. The radiation intersection below uses only the Gaussian profile.
+
+The fitted Newtonian mean offers a second reference. Replace each torque by its predicted value and each auxiliary by its fitted Newtonian value. The resulting Gaussian score crosses $3.84$ at $41.3152\um$. This deterministic check shows that the observed sample is more restrictive than the fitted mean sample. It has no sampling interpretation as a median limit without an additional distributional argument.
+
+\subsection{Which records control the limit?}
+
+\begin{table}[htbp]
+\caption{\label{tab:break}Gaussian profile with one change at a time. Subset scores have different numbers of residuals. The separation cut uses the nominal film shift. The last column is in $\mu$m.}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reconstruction & $Q_*(0)$ & $\Delta Q=3.84$\\
+\midrule
+Four offsets with $35\um$ width & 275.11 & 37.06\\
+One common offset & 282.75 & 35.21\\
+Zero offsets & 290.31 & 38.37\\
+Four offsets with $70\um$ width & 270.11 & 35.64\\
+Gap center shifted by $-1.4\um$ & 277.47 & 36.64\\
+Gap center shifted by $+1.4\um$ & 272.86 & 37.45\\
+Only $120\omega$ & 56.40 & 37.81\\
+Only $18\omega$ and $54\omega$ & 218.92 & 52.77\\
+Nominal separation at least $60\um$ & 223.16 & 42.61\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inner pattern carries most of the information on a Gaussian cutoff. Keeping it alone changes the threshold crossing by less than a micrometer. Removing it raises the crossing above $52\um$. Equation~\eqref{eq:radial} explains the difference. A large azimuthal order at fixed radius favors larger transverse wavenumber. Those modes depend most strongly on a short gap and on the suppression of large momenta. Removing the closest positions has a correspondingly large effect even when all harmonics remain.
+
+The centering tests in Table~\ref{tab:break} also show why one should refit rather than apply a multiplicative systematic error to the limit. Weakening the offset penalty reduces the Newtonian score and can make the increment rise faster. Constraining all offsets to one common value changes which residuals the model can absorb. These changes do not define an uncertainty distribution over nuisance models.
+
+\subsection{A validation discrepancy}
+
+A free Yukawa amplitude at fixed range tests the response close to a published analysis. With $T_K$ the $\alpha_Y=-1$ prediction, fit $T_N+\alpha_Y(T_N-T_K)$ and use the inverse residual information matrix to estimate the local error. The same Newtonian centering factor multiplies both terms. Table~\ref{tab:validation} compares this construction with Lee's Table 11.4.
+
+\begin{table}[htbp]
+\caption{\label{tab:validation}Dimensionless Yukawa amplitude and standard error. The second column uses the public-data likelihood reconstruction. The third uses the experimental tabulation~\cite{thesis}.}
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\lambda$ in $\mu$m & Reconstruction & Lee\\
+\midrule
+20 & $10.24\pm7.67$ & $10.1\pm6.47$\\
+28 & $1.586\pm1.381$ & $1.75\pm1.17$\\
+40 & $0.315\pm0.339$ & $0.394\pm0.286$\\
+100 & $-0.00675\pm0.04242$ & $0.021\pm0.0326$\\
+2000 & $-0.00211\pm0.00636$ & $-0.00375\pm0.00599$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $20$--$40\um$ the reconstructed amplitude errors exceed the published ones by about 18\%. A quadratic profile centered at $a$ with error $\sigma$ gives a contrast between $-1$ and zero of $(1+2a)/\sigma^2$. Logarithmic interpolation in Lee's table places its $3.84$ crossing near $28.87\um$, compared with $31.38\um$ here. Interpolating the published negative signed limit itself gives $26.99\um$. The three procedures answer different questions. Their spread cautions against interpreting the agreement at Newton as validation of the full likelihood, or rescaling the Gaussian constraint by a single Yukawa error ratio.
+
+\section{Fixed-width simulation and test inversion}\label{sec:sim}
+
+\subsection{A test with Newton in the denominator}
+
+For each density and a specified width $R$, generate synthetic torque measurements under that width and separately under Newton. For $F=Q$ or $L_d$, the contrast, two tail probabilities and modified frequentist ratio~\cite{read} are
+\begin{align}
+ T_R&=F_*(R)-F_*(0),\\
+ p_R&=\Pr_R(T_R\ge T_R^{\rm obs}),\qquad
+ p_0=\Pr_0(T_R\ge T_R^{\rm obs}),\qquad
+ \CL=p_R/p_0 .
+ \label{eq:cls}
+\end{align}
+Large positive values disfavor the specified width. Both probabilities use that same upper tail. In every refit the second model is Newtonian, even for a sample that would prefer a nonzero width in a free search. A complement in the denominator or a freely optimized width in the reference fit would define a different statistic.
+
+Each ensemble uses the nuisance optimum from its own generating hypothesis. Conditional on it, the torque errors are independent Gaussian draws with the fitted effective variances. The default repeats all seven auxiliary observations with unit standard deviations in standardized coordinates. Because the torque is even in each offset, minimizing the penalty over its sign is equivalent to taking the absolute auxiliary and a nonnegative offset. A sensitivity case at $37\um$ fluctuates only the gap auxiliary and uses squared offsets, retaining zero penalty centers for the others. It tests a different repeatability assumption.
+
+The two score definitions share random innovations. There are 18 Gaussian, 16 exponential and 14 Yukawa widths per score, plus the single gap case. With $64\,000$ trials per hypothesis in each of 97 rows, the calculation evaluates $12\,416\,000$ datasets and fits $24\,832\,000$ nuisance vectors. The 48 kernel-width blocks use $6\,144\,000$ distinct seeds across both hypotheses. The gap check reuses the $37\um$ block. Counting all evaluations as independent draws for a single endpoint would underestimate its uncertainty.
+
+\subsection{Counting tails and guarding the fits}
+
+Let $j$ and $h$ count threshold exceedances under $R$ and zero, respectively, in $n$ draws each. The estimated ratio is $j/h$. Compute two-sided 97.5\% Clopper--Pearson intervals~\cite{cp} $[a,b]$ and $[c,d]$ for $j/n$ and $h/n$. The union bound then gives at least 95\% pointwise Monte Carlo coverage for $[a/d,b/c]$ when $c>0$. This describes simulation uncertainty conditional on the fitted model. It does not cover the detector assumptions or provide a simultaneous band over widths.
+
+\begin{table}[htbp]
+\caption{\label{tab:hits}Gaussian tail counts. Each count has denominator $64\,000$. The last column gives pointwise simulation intervals for the ratio. Widths are in $\mu$m.}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & $R$ & $j$ & $h$ & $\CL$ & Interval\\
+\midrule
+$Q$, all auxiliaries & 37 & 1160 & 9334 & 0.12428 & 0.11385--0.13552\\
+$Q$, gap only & 37 & 365 & 3734 & 0.09775 & 0.08365--0.11384\\
+$L_d$, all & 37 & 1154 & 9298 & 0.12411 & 0.11367--0.13537\\
+$L_d$, all & 39 & 638 & 10669 & 0.05980 & 0.05357--0.06661\\
+$L_d$, all & 40 & 398 & 11014 & 0.03614 & 0.03159--0.04120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The normalized Gaussian signal tail at $37\um$ is $1154/64000=0.01803125$. An ordinary $p_R<0.05$ rule rejects. Only $9298$ Newtonian samples reach the same observed contrast, so division by $p_0$ raises the ratio to $0.12411$. The $\CL$ rule retains the point. The gap-only variation in Table~\ref{tab:hits} changes both counts substantially without reversing that decision.
+
+The damped solver retains its last accepted score after an iteration or damping guard. There are 1741 such exits, at most 106 in a row. If $t$ refits were flagged in a row, moving every possible affected hit adversely in both samples gives the stress range
+\begin{equation}
+ \frac{\max(0,j-t)}{h+t}\ \leq\ \widehat{\CL}_{\rm stress}\
+ \leq\ \frac{j+t}{h-t},\qquad h>t .
+\end{equation}
+At $37\um$ this gives $0.12259$--$0.12597$ for $Q$ with all auxiliaries and $0.06745$--$0.12982$ for the gap variant. The exercise only addresses flagged refits. It cannot detect an unflagged local minimum shared by many fits.
+
+\subsection{Interpolation versus direct evaluation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/calibration.pdf}
+\caption{\label{fig:sim}Normalized diagonal Gaussian test. (a) The ordinary signal tail and the modified ratio cross the dotted threshold at different widths. (b) Pointwise Monte Carlo intervals and the straight line between the two original grid values. Symbols distinguish trials per hypothesis. Coincident abscissae are intentional. The independent points near $39.4\um$ test the interpolation directly.}
+\end{figure}
+
+On the original grid a straight line between the ratios at 39 and $40\um$ reaches 0.05 at $39.41345\um$ for $Q$ and $39.41411\um$ for $L_d$. Linear interpolation of the logarithm gives $39.35458$ and $39.35531\um$. No original grid point samples $39.4\um$. For comparison, the normalized exponential and Yukawa interpolations give $37.38412$ and $35.72486\um$. The corresponding ordinary normalized signal-tail crossings for Gaussian, exponential and Yukawa densities are $32.11$, $30.91$ and $30.17\um$.
+
+An independent implementation uses a different response construction, random streams and Fisher scoring with Cholesky solves and backtracking. The degree-six by degree-two approximation for these simulations changes the observed normalized costs by less than $2.8\tn{-7}$ relative to the higher-order reconstruction. We discarded an initial solver that allowed negative additional offset curvature. Reintroducing that choice in a small control triggers 2376 flags in $16\,000$ fits. The retained solver requires finite steps and nonnegative added curvature. It flags 43 of $10\,240\,000$ refits in $5\,120\,000$ simulated datasets.
+
+\begin{table}[htbp]
+\caption{\label{tab:fine}Independent normalized Gaussian tests. Each row generates the indicated number $n$ under each hypothesis. The repeated $39.4\um$ tests have different streams.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$ in $\mu$m & $n$ & $j$ & $h$ & $\CL$\\
+\midrule
+37 & 256000 & 4650 & 37851 & 0.12285\\
+39 & 256000 & 2371 & 41847 & 0.05666\\
+39.4 & 256000 & 1938 & 43122 & 0.04494\\
+40 & 256000 & 1526 & 44495 & 0.03430\\
+\midrule
+39.15 & 384000 & 3269 & 64057 & 0.05103\\
+39.25 & 384000 & 3172 & 64037 & 0.04953\\
+39.35 & 384000 & 3095 & 64432 & 0.04804\\
+39.4 & 384000 & 3034 & 64899 & 0.04675\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two independent interpolations in Table~\ref{tab:fine} give $39.227$ and $39.219\um$. At $37$, $39$ and $40\um$ the differences of log ratios from the original grid are within 1.2 estimated simulation standard errors. At $39.4\um$ itself the pooled direct ratio is $4972/108021=0.04603$ with pointwise interval $0.04431$--$0.04780$. Thus the direct test puts that point on the excluded side. The fine grid still leaves substantial uncertainty in the population crossing. Figure~\ref{fig:sim} supports a $39$--$40\um$ comparison, with the original interpolation near $39.4\um$ and the independent one near $39.2\um$.
+
+A prespecified family of pointwise tests can be inverted without a discovery trials factor. Selecting the kernel, score, threshold, energy band, spectrum or data subset after examining the results has no global calibration here. The physical boundary, the weak dependence on small widths and the use of plug-in nuisances further limit coverage statements. In particular, the ratio intervals do not establish an interval on the interpolated crossing or uniform coverage over unknown alignments.
+
+\section{What can be inferred from the SK-I plots?}\label{sec:sk}
+
+\subsection{Candidates before the angle cut}
+
+Bays \textit{et al.}~\cite{sk} present a relic-neutrino search. Figure 12 displays the distribution before the Cherenkov-angle cut. Figure 10 supplies a simulated positron efficiency. The gamma-ray reinterpretation by TianyuCodings~\cite{issue}, posted on 28 December 2026, already uses both figures, 377 events, pair production and zero subtracted background. It reports a $7.31\nm$ lower estimate at 95\% over $16$--$88\mev$. Here we restrict the predicted signal to $20$--$80\mev$, modify the response and increase the allowed yield by 5\%. We use no background-modeled result from that public discussion.
+
+The original PostScript gives vector positions for the markers and their whiskers. In Fig.~12 the vertical interval from 683 to 2393 corresponds to 250 events. For ordinate $y$ the reconstructed bin content is the nearest integer to $(y-683)/6.84$. Seventeen complete markers sum to 376. At the left frame, $x=333$, a horizontal segment at $y=690$ and the adjoining vertical whiskers indicate one clipped event. Reconstructing the whiskers independently reproduces this interpretation. We use 377 for the reference comparison and carry 376 through the calculation.
+
+\begin{table}[htbp]
+\caption{\label{tab:angle}Angular selections in SK-I. The plot counts use nominal marker centers, including the clipped point. The dissertation columns refer to the three fitted regions in Ref.~\cite{bays}, Table D.2.}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Angle & Preselection plot & Dissertation fit\\
+\midrule
+$20^\circ$--$38^\circ$ & 47 & 47\\
+$38^\circ$--$50^\circ$ & 245 & 245\\
+$50^\circ$--$78^\circ$ & 35 & ---\\
+$78^\circ$--$90^\circ$ & 50 & 51\\
+\midrule
+Total in listed sample & 377 & 343\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference between the columns of Table~\ref{tab:angle} includes 35 events outside the fit regions and a remaining one-event discrepancy at high angle. The public record does not resolve that last event. A stress calculation with 378 counts gives a white scalar scale of $4.92534\um$. Substitution of 343 would require an efficiency matched to that different selection. We charge every event in the plotted distribution to the putative signal, including the sidebands. Only the predicted yield is restricted to the narrower energy interval.
+
+\subsection{Count inversion and the direction of conservatism}
+
+For an independent Poisson count with fixed selection, set the assumed background to zero and solve for the upper mean
+\begin{equation}
+ \ee^{-U_N}\sum_{j=0}^N\frac{U_N^j}{j!}=0.05 .
+ \label{eq:poisson}
+\end{equation}
+The derivative with respect to $U_N$ is $-\ee^{-U_N}U_N^N/N!$. This strict decrease supplies a unique positive root. The upper endpoint increases with $N$. A nonnegative independent Poisson background can only increase the count in a coupling with the same signal realization. Thus charging all events to the signal is conservative for its mean in this model. That argument provides no lower bound on the efficiency. The further allowance $U_N^{\rm pad}=1.05U_N$ is an explicit modeling choice with no detector-specific coverage guarantee.
+
+\subsection{From oxygen emission to a detected pair}
+
+Use the Di\'osi normalization of the Di\'osi--Penrose (DP) radiation rate. In the coherent point-nucleus approximation with charge $Z$, the white differential rate per logarithmic energy interval is
+\begin{equation}
+ \frac{\dd\Gamma}{\dd\ln E}=\frac{K Z^2}{\R^3},\qquad
+ K=\frac{G e_{\rm el}^2}{12\pi^{5/2}\epsilon_0 c^3}
+   =3.42105254\tn{-65}\,\mathrm{m^3\,s^{-1}} .
+ \label{eq:k}
+\end{equation}
+Here $e_{\rm el}$ is the elementary charge. The Gran Sasso analysis of Donadi \textit{et al.}~\cite{don} uses a Penrose rate larger by $8\pi$, as discussed in the XENONnT supplement~\cite{xenon}. At fixed expected yield a $0.54$~\AA{} scale in the larger-rate convention becomes $0.54/(8\pi)^{1/3}\simeq0.18435$~\AA{} here. The convention matters when reading comparisons such as Ref.~\cite{rev}.
+
+For $22.5$ kt of water and 1497 days, the oxygen exposure is
+\begin{equation}
+ {\cal E}_{\rm O}=\frac{22.5\tn{9}}{18.01528}
+ (6.02214\tn{23})(1497)(86400)
+ \simeq9.728097\tn{40}\ \text{nucleus seconds}.
+\end{equation}
+The calculation counts oxygen emission only, with $Z=8$. We supplement the coherent approximation by a squared form factor
+\begin{equation}
+ u=(1.80 E/197.327)^2,\qquad
+ F_{\rm O}^2(E)=(1-u/8)^2\ee^{-u/2},
+ \label{eq:form}
+\end{equation}
+using numerical energies in MeV. The elastic extension to these energies and the form factor are hypotheses about the emitting nucleus. Conversion of a photon in water is a separate process.
+
+We retain only pair conversion, using the proxy
+\begin{equation}
+ f(E)=1-\frac{3.343\tn{23}}{0.0160}\,\sigma_{\rm KN}(E).
+ \label{eq:pair}
+\end{equation}
+The ratio uses electrons per gram and a reference mass attenuation in $\mathrm{cm^2/g}$. The Klein--Nishina cross section is per electron in $\mathrm{cm^2}$. For $\eta=E/0.51099895$, $w=1+2\eta$ and $r_e=2.8179403\tn{-13}\,\mathrm{cm}$ we use
+\begin{equation}
+ \sigma_{\rm KN}=2\pi r_e^2\left[
+ \frac{1+\eta}{\eta^2}\left(\frac{2(1+\eta)}w-\frac{\log w}{\eta}\right)
+ +\frac{\log w}{2\eta}-\frac{1+3\eta}{w^2}\right].
+ \label{eq:kn}
+\end{equation}
+At $20$, $40$ and $80\mev$, Eq.~\eqref{eq:pair} gives $0.368$, $0.635$ and $0.794$. The corresponding water values from NIST XCOM~\cite{xcom} are $0.440$, $0.650$ and $0.804$ including pair production in both nuclear and electron fields. Our approximation lies below XCOM at all eight sampled energies. A comparison of interaction fractions cannot determine the probability of a contained and selected pair.
+
+\subsection{Response functional}
+
+Let $\varepsilon(E)$ be the step function reconstructed from the 11 black markers of Fig.~10 of Ref.~\cite{sk}. Its ordinate is $(y-227)/1814$ and the edges are nominal integer energies. The part used here appears in Table~\ref{tab:eff}. We evaluate it at incident photon energy and multiply by a further factor 0.8. For a temporal spectrum $S$ normalized at zero frequency define
+\begin{equation}
+ J[S]=64\int_{20}^{80}
+ 0.8\,\varepsilon(E) f(E) F_{\rm O}^2(E)
+ S(E/\hbar)\frac{\dd E}{E}.
+ \label{eq:response}
+\end{equation}
+Energy and $\hbar$ must use the same units in the spectral argument. For $S=1$, the numerical response and yield coefficient are
+\begin{equation}
+ J[1]=33.6332632710124,\qquad
+ Y=K{\cal E}_{\rm O}J[1]=1.11932613339\tn{-22}\,\mathrm{m^3}.
+ \label{eq:yield}
+\end{equation}
+Direct angular integration of the differential Klein--Nishina cross section followed by quadrature in $\log E$ agrees with the total-cross-section calculation. Appendix~\ref{sec:checks} describes the separate interval evaluation.
+
+\begin{table}[htbp]
+\caption{\label{tab:eff}SK-I positron-efficiency input above the signal threshold. The last bin extends to $90\mev$ in the original plot. The integral stops at $80\mev$. The separate photon factor is applied after digitization.}
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Energy in MeV & 20--22 & 22--24 & 24--28 & 28--34 & 34--40 & 40--60 & 60--90\\
+\midrule
+$y$ & 1713 & 1694 & 1868 & 1904 & 1887 & 1863 & 1803\\
+$\varepsilon$ & 0.819 & 0.809 & 0.905 & 0.924 & 0.915 & 0.902 & 0.869\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The white DP prediction is $Y/\R^3$. Its lower scale is $(Y/U_N^{\rm pad})^{1/3}$, giving the values in Table~\ref{tab:counts}. Omitting the factor 0.8 raises the 377-count scale to $6.87\nm$. Halving the assumed efficiency lowers it to $5.06\nm$. Neither hydrogen radiation nor Compton candidates are included.
+
+\begin{table}[htbp]
+\caption{\label{tab:counts}Poisson upper means, chosen allowances and equivalent white budgets. The final column is in $10^{-21}\,\mathrm{W\,kg^{-1}}$ and uses Eq.~\eqref{eq:powercap}.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $U_N$ & $1.05U_N$ & $R_{\DP,\sk}$ in nm & $P_{\sk}$\\
+\midrule
+376 & 409.49561 & 429.97039 & 6.38517 & 3.813545\\
+377 & 410.53795 & 431.06485 & 6.37976 & 3.823252\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two selection issues dominate the interpretation. First, the simulated positron cut and the pre-angle-cut candidate distribution do not describe identical selections. Second, photons can convert outside the fiducial volume, share energy between two tracks, or migrate across reconstructed-energy or angle cuts. The analysis lacks a migration matrix and a photon study of containment, conversion position, ring topology, solar cuts and spallation rejection. The factor 0.8 is unverified. A photon-injection study could estimate the response in Eq.~\eqref{eq:response} directly. In its absence the count calculation is conditional even with zero background subtraction.
+
+\section{Noise moments and independent coefficient floors}\label{sec:floors}
+
+\subsection{The common-moment hypothesis}
+
+Consider the Gaussian-regulated, continuous Newtonian reduction of the decoherence--diffusion trade-off~\cite{trade}. For a constant direct coefficient $x$ and diffusion coefficient $y$, in the adopted normalization,
+\begin{equation}
+ D(k)=x+\left(\frac{4\pi G}{\hbar}\right)^2\frac{y}{k^4},
+ \qquad x,y\ge0,\qquad xy\ge\tfrac14 .
+ \label{eq:trade}
+\end{equation}
+The arithmetic--geometric mean inequality yields $D(k)\ge4\pi G/(\hbar k^2)$. The right side defines the modewise DP floor~\cite{least}. A single constant pair cannot attain equality for every wavenumber because equality requires its two terms to match at each $k$.
+
+For point constituents the specific heating moment with two Gaussian insertions is
+\begin{equation}
+ {\cal P}[D]=\frac{\hbar^2}{2}\int\frac{\dd^3 k}{(2\pi)^3}
+                  k^2D(k)\ee^{-k^2\R^2}.
+ \label{eq:moment}
+\end{equation}
+The Gaussian integral of unity is $(4\pi)^{-3/2}\R^{-3}$, and differentiation with respect to $\R^2$ supplies the extra $k^2$. The remaining $1/k^2$ integral reduces to a one-dimensional Gaussian. Thus
+\begin{align}
+ P_{\DP}&=\frac{D_*}{\R^3},\qquad D_*=\frac{G\hbar}{4\sqrt\pi},\\
+ P_{\rm loc}&=\frac{Ax}{\R^5}+\frac{2\sqrt\pi G^2 y}{\R},
+ \qquad A=\frac{3\hbar^2}{4(4\pi)^{3/2}} .
+ \label{eq:local}
+\end{align}
+Numerically $D_*=9.92766141\tn{-46}$ and $A=1.87240067\tn{-70}$ in SI. To use the radiation count for the local term we assume that the \emph{same} momentum moment controls the yield in each class. In particular we set
+\begin{equation}
+ P_{\sk}=\frac{D_*}{R_{\DP,\sk}^3}=\frac{D_*U_N^{\rm pad}}{Y},
+ \qquad \R\ge\left(\frac{A x_{\min}}{P_{\sk}}\right)^{1/5}.
+ \label{eq:powercap}
+\end{equation}
+The inequality follows by dropping nonnegative contributions. Its use for radiation requires the constituent coupling, spectral extension and correspondence between emission and heating. Equation~\eqref{eq:trade} alone does not establish that correspondence. Even when it holds, the dropped terms can impose additional constraints.
+
+\subsection{Differential acceleration of two finite cubes}
+
+LISA Pathfinder (LPF) measured a one-sided differential acceleration amplitude of $1.74\pm0.05\,\mathrm{fm\,s^{-2}\,Hz^{-1/2}}$ above $2\,\mathrm{mHz}$~\cite{lpf}. We use the corrected central amplitude as an additive budget. Let $a=0.046\,\mathrm{m}$ be the cube side, $L=0.376\,\mathrm{m}$ the separation and $\widehat{\mathbf{1}}_a$ the unnormalized Fourier transform of one cube's indicator. For the sensitive direction $x$ define
+\begin{equation}
+ I_2(R)=\int\frac{\dd^3k}{(2\pi)^3}\frac{k_x^2}{k^4}
+   |\widehat{\mathbf{1}}_a(\bm k)|^2(1-\cos k_xL)\ee^{-R^2 k^2}.
+ \label{eq:cube}
+\end{equation}
+The difference of two translated amplitudes gives $2(1-\cos k_xL)$ and conversion to a one-sided spectrum supplies another factor of two. Normalizing the cube by its volume, the diffusion contribution is $4(4\pi G)^2yI_2/a^6$. Nonnegative additive spectra permit charging the entire observed noise to that term. Correlated cancellations would require a separate analysis.
+
+The inverse transform of $k_x^2/k^4$ is $\partial_{xx}|\bm r|/(8\pi)$. Each coordinate of the cube autocorrelation contributes a triangular weight. Integrating twice along $x$ reduces the calculation to
+\begin{align}
+ F(z)&=\int_0^a\!\!\int_0^a (a-u)(a-v)\sqrt{z^2+u^2+v^2}\dd u\dd v,\\
+ I_2(0)&=\frac{2F(a)-2F(0)-F(L+a)-F(L-a)+2F(L)}{2\pi}.
+ \label{eq:realcube}
+\end{align}
+A closed evaluation of these moments, independent polar quadrature and adaptive rectangular integration agree at $1.02786967119\tn{-8}\,\mathrm{m^5}$. Parseval and $1-\ee^{-s}\le s$ bound the loss by $2R^2a^3$. Subtracting the maximum loss up to $100\nm$ gives
+\begin{equation}
+ y\le 9.917822\tn{-13},\qquad x\ge 2.52071\tn{11}
+ \label{eq:lpf}
+\end{equation}
+in the SI normalization of Eq.~\eqref{eq:trade}. Larger radii already exceed both lower cuts inferred in this class. This argument uses a finite, regulated differential observable. The continuous local noise argument of Ref.~\cite{trade}, preprint Eqs.~44--45 and Appendix F, also addresses noise throughout space. Passing the finite-body inequality cannot settle that broader issue. The LPF central value carries no 95\% interpretation here.
+
+\subsection{Tensor power translated to a scalar coefficient}\label{sec:lvk}
+
+The separate scalar calculation starts from the stochastic modes of Ref.~\cite{os}, version 2, Eqs.~83, 90--91 and 100--102. It assumes their cosmological damping prescription, a cubic spectrum and a common coupling across the scales of interest. For $f=25\,\mathrm{Hz}$ and $H_0=67.9\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, the effective tensor ceiling is
+\begin{equation}
+ D_t=\alpha^{-1}\ \lesssim\
+ 12\pi^2\Omega(f)\left(\frac{H_0}{2\pi f}\right)^3 .
+ \label{eq:lvk}
+\end{equation}
+The August 2025 O1--O4a uniform-amplitude 95\% posterior upper value $\Omega=10^{-9}$~\cite{lvk} gives $3.2559599\tn{-67}$. We reproduce the rounded $D_t^{\max}=3.3\tn{-67}$ of the benchmark. Here $\alpha$ is a coupling and differs from the Yukawa amplitude $\alpha_Y$.
+
+The two-coupling expression in Eq.~101 of Ref.~\cite{os} gives $C_s=(\alpha-\beta)/2$. Full positivity implies $\beta\le\alpha/4$, so $C_s\ge3\alpha/8$. The Newtonian SI conversion adopted here then yields
+\begin{equation}
+ x=\frac{2C_s(4\pi G)^2}{c^3},\qquad
+ x_{\min}=\frac{3(4\pi G)^2}{4D_t^{\max}c^3}
+           =5.93357437\tn{22}.
+ \label{eq:scalar}
+\end{equation}
+This uses the direct coefficient. The summary table in Ref.~\cite{os} combines a scalar diffusion ceiling with the minimum in its Eq.~102. The distinction matters when changing positivity assumptions. Neither the laboratory map in Eq.~\eqref{eq:scalar} nor the high-frequency interpretation of Eq.~\eqref{eq:powercap} follows from the gravitational-wave measurement.
+
+\begin{proposition}[Transverse positivity with the same map]\label{prop:trans}
+Let $\alpha>0$, $3\beta<\alpha$ and $C_s=(\alpha-\beta)/2$. Then $C_s>\alpha/3$. With the same tensor ceiling and SI conversion, the coefficient floor retains a fraction $8/9$ of the full-positivity value.
+\end{proposition}
+\begin{proof}
+Subtract $\alpha/3$ from $C_s$. The remainder is $(\alpha-3\beta)/6>0$. The ratio of $\alpha/3$ to $3\alpha/8$ equals $8/9$, and the conversion is positive and linear.
+\end{proof}
+
+Transverse positivity can allow an unbounded scalar-to-tensor diffusion ratio while preserving this direct inequality. The white scale becomes $4.81311\um$ and the tied scale $62.9324\nm$ for 377 counts. If the coefficient formula or the extrapolation fails, the proposition supplies no laboratory floor. In particular, running couplings~\cite{run} could separate gravitational-wave and laboratory scales.
+
+\subsection{Which gravitational-wave release?}
+
+The original Table III~\cite{lvk} and the August 2026 update, arXiv:2608.23477, Table IV~\cite{newlvk}, report posterior limits with different frequency selections and overlapping runs. For fixed spectral index 3, the update gives $7.5\tn{-10}$ under a uniform amplitude prior and $2.6\tn{-10}$ under a log-uniform prior. Its reanalysis of O1--O4a changes the log-uniform result from $3.2\tn{-10}$ to $3.6\tn{-10}$ after revised frequency cuts. Table~\ref{tab:vintage} replaces the amplitude cap alone while retaining the same Hubble constant. Multiplication of the two posteriors would count shared data twice.
+
+\begin{table}[htbp]
+\caption{\label{tab:vintage}Sensitivity to LVK release and amplitude prior at $N=377$. The first row rounds the tensor ceiling. The others propagate $\Omega$ directly. The last column divides the Gaussian $3.84$ upper scale by the white lower scale.}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Data and prior & $\Omega/10^{-10}$ & White ($\mu$m) & Heat (nm) & Ratio\\
+\midrule
+O1--O4a, rounded benchmark & 10 & 4.92784 & 64.4322 & 7.5213\\
+O1--O4a, uniform & 10 & 4.94110 & 64.6055 & 7.5011\\
+O1--O4a, log-uniform & 3.2 & 6.20574 & 81.1365 & 5.9725\\
+O1--O4c1, uniform & 7.5 & 5.23373 & 68.4309 & 7.0817\\
+O1--O4c1, log-uniform & 2.6 & 6.46888 & 84.5758 & 5.7296\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prior changes the lower endpoint more than rounding does. The white result scales as $\Omega^{-1/5}$ under the stated map. The heat result has nearly the same scaling here because the effective heat frequency is below the turnover at the selected radius. These are transformations of published bounds. No strain data or LPF time series have been refitted, and LPF does not enter the scalar row.
+
+\section{Changing the temporal spectrum}\label{sec:cut}
+
+\subsection{The bandwidth implicit in a white bound}
+
+At the reference white lower scale, $c/\R=6.08\tn{13}\,\mathrm{rad\,s^{-1}}$. The angular frequency corresponding to $80\mev$ is $1.22\tn{23}\,\mathrm{rad\,s^{-1}}$. The ratio is about $2\tn{9}$. Thus the narrow intersection requires unsuppressed power out to frequencies about nine orders of magnitude above a turnover tied to the spatial length. A force measurement by itself cannot justify this bandwidth.
+
+To isolate the role of the extrapolation, retain the low-frequency coefficients and impose
+\begin{equation}
+ S_R(\omega)=\frac{1}{1+(\omega R/c)^2}.
+ \label{eq:lorentz}
+\end{equation}
+This is a preferred-time Lorentzian and the cutoff is tied to the same radius as the force. It supplies no Lorentz-invariant ultraviolet completion. A non-Markovian channel could also change the trade-off between the coefficients, which this sensitivity calculation holds fixed.
+
+Let $K_n=D_*$ for $n=3$ in the DP case, and $K_n=Ax_{\min}$ for $n=5$ in either direct-coefficient case. A cap $P$ probing one angular frequency $\omega$ leads to the necessary inequality
+\begin{equation}
+ K_n\le B_n(P,t,R),\qquad
+ B_n(P,t,R)=P R^n[1+(tR)^2],\qquad t=\omega/c .
+ \label{eq:budget}
+\end{equation}
+For a positive cap the right side is strictly increasing at $R>0$. Its unique positive root for $K_n>0$ separates failing and passing radii. For a broad response we instead solve
+\begin{equation}
+ \frac{K_n}{R^n}\frac{J[S_R]}{J[1]}=P_{\sk}.
+ \label{eq:integrated}
+\end{equation}
+The integrand is positive and the retention factor decreases with $R$, so the left side decreases strictly. For the SK-I band, evaluating $S_R$ at $20\mev$ gives an upper envelope on retention. It therefore gives an \emph{upper} bound on the lower endpoint. This direction permits a rigorous comparison of which channel dominates without certifying the entire colored integral.
+
+\subsection{Two external low-energy budgets}
+
+XENONnT~\cite{xenon} uses an SR0 exposure of $1.16$ tonne years in the $1$--$140\kev$ range. Its white-spectrum 95\% limit $\lambda/r_C^2<3.7\tn{-3}\,\mathrm{s^{-1}m^{-2}}$ defines a comparison power
+\begin{equation}
+ P_X=\frac{3\hbar^2}{4m_0^2}(3.7\tn{-3}\,\mathrm{s^{-1}m^{-2}})
+     =1.11922\tn{-17}\pw ,
+ \qquad m_0=1.66053906660\tn{-27}\,\mathrm{kg}.
+ \label{eq:xenon}
+\end{equation}
+For white noise this gives $0.446\nm$, $5.309\nm$ and $0.999\um$ for DP, local with LPF, and scalar with LVK, respectively. The collaboration separately quotes a white DP limit of $0.45\nm$.
+
+For the tied spectrum use $140\kev$ to minimize the retained power in the nominal X-ray band. If the bound were a monotone constraint on integrated yield, this choice would weaken the inferred endpoint. A white-spectrum shape fit need not behave that way under a change in spectrum. We label this use of Eq.~\eqref{eq:xenon} a proxy. A new likelihood with atomic correlations~\cite{manti}, spectral weighting and the detector response would be needed to calibrate it.
+
+The heat estimate uses $P_H=10^{-11}\pw$ and a single effective frequency $\omega_H=10^{14}\,\mathrm{rad\,s^{-1}}$. The order of magnitude of residual heat is motivated by Refs.~\cite{adler,heat}. The frequency is assumed. A material-resolved calculation would integrate phonon excitation over the dispersion and coupling~\cite{phonon}. This difference becomes particularly important when a cutoff lies near the relevant modes.
+
+\begin{table}[htbp]
+\caption{\label{tab:lower}Lower scales in nm with the rounded tensor ceiling. The two white columns use the indicated SK-I conventions. The remaining columns use the tied cutoff at 377 counts. The envelope bounds the integrated SK-I scale from above. The larger of the last two entries selects the tied endpoint in each row.}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{White} & \multicolumn{4}{c}{Tied cutoff}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Class & 376 & 377 & SK-I & Envelope & X-ray & Heat\\
+\midrule
+DP & 6.38517 & 6.37976 & 0.02385 & 0.03024 & 0.04458 & 0.00463\\
+Local with LPF & 26.2131 & 26.1998 & 0.32298 & 0.38267 & 0.50501 & 0.34260\\
+Scalar with LVK & 4930.3445 & 4927.8383 & 13.60574 & 16.12021 & 21.27380 & 64.43219\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/scales.pdf}
+\caption{\label{fig:scales}Each line starts at a necessary lower scale and ends at the same Gaussian torque crossing. Numerical labels use nm on a logarithmic axis. Solid lines assume the white SK-I response with 377 candidates. Dashed lines use the X-ray proxy in the first two rows and the heat allowance in the last. The lines show comparisons of separate tests and carry no joint probability.}
+\end{figure}
+
+Table~\ref{tab:lower} gives the individual constraints behind Fig.~\ref{fig:scales}. For the scalar case the integrated SK-I cutoff result is $13.61\nm$, below the $16.12\nm$ envelope. Removing the heat allowance leaves the X-ray proxy at $21.27\nm$. Changing the heat allowance from $10^{-12}$ to $10^{-10}\pw$ moves the heat-driven result from $102.10$ to $40.66\nm$. The identity of the limiting observation is as important here as the numerical value.
+
+\subsection{What would close the reduced interval?}
+
+\begin{proposition}[Feasibility of the retained budgets]\label{prop:window}
+Take a finite collection of inequalities of the form~\eqref{eq:budget} with $n>0$, $P,t\ge0$, and one imposed upper cutoff $b\ge0$. There is an $R\in[0,b]$ satisfying all the retained inequalities if and only if $K_n\le B_n(P,t,b)$ for every member of the collection.
+\end{proposition}
+\begin{proof}
+Every factor depending on $R$ in $B_n$ is nonnegative and nondecreasing. Thus any witness below $b$ implies all the inequalities at $b$. Conversely, if they hold there, $b$ itself is a witness.
+\end{proof}
+
+Application to a force profile assumes the upper test has been represented by an interval on the branch under consideration. The statement says nothing about other, possibly nonmonotone constraints. For the white scalar model the ratio $W=R_{\rm up}/R_{\rm low}$ obeys
+\begin{equation}
+ W^5=\frac{R_{\rm up}^5 P_{\sk}}{A x_{\min}}
+ \ \propto\ R_{\rm up}^5 P_{\sk} D_t^{\max} .
+ \label{eq:closing}
+\end{equation}
+At fixed upper threshold, shrinking the product of the two caps by a factor of about $24\,070$ would bring the two reduced endpoints together. The same calculation illustrates why the efficiency matters differently from the centering. Multiplying the assumed photon response by $f_\gamma$ changes the scalar lower scale by $f_\gamma^{1/5}$. Factors $0.5$ and $0.1$ give $4.290$ and $3.109\um$. Without a positive lower bound on $f_\gamma$, the SK-I contribution can vanish.
+
+For a single tied channel implicit differentiation at the root gives
+\begin{equation}
+ \frac{\partial\log R}{\partial\log P}
+ =-\left(n+\frac{2(tR)^2}{1+(tR)^2}\right)^{-1}.
+\end{equation}
+The extra spectral factor changes the magnitude of the exponent from $1/n$ toward $1/(n+2)$ at large $tR$. These derivatives describe a local response to a budget while the same channel controls the answer. Switching the dominant channel changes the derivative. Using the coarse normalized $\CL$ interpolation as the force end instead gives ratios of about 8.0 and 612 for white and tied spectra. This last change alters the upper test alone.
+
+\section{Interpretation and related constraints}\label{sec:scope}
+
+\subsection{What the comparison can decide}
+
+The Gaussian force calculation restricts a one-body density. The stochastic calculation assumes the same spatial regulator and the same coupling of constituents to the noise. A theory with different force and noise lengths can place the two constraints on different axes. Even a single length with a different spatial shape requires new momentum moments. The exponential and Yukawa torque fits therefore carry no Gaussian radiation bound in this analysis.
+
+The least-decoherence construction~\cite{least}, the experimental strategy of Ref.~\cite{trade}, the experimental diffusion comparisons of Janse \textit{et al.}~\cite{jan} and the geodesic-deviation analysis of Hirotani and Matsumura~\cite{hiro} precede the present selection of inequalities. Piccione~\cite{pic,gpsl} studies optimal smearing and heating in a Poissonian model, including a short-range benchmark of $10^{-4}\,\mathrm{m}$. Minimum-noise arguments and broader monitoring and feedback prescriptions~\cite{fab,miki} show why a single continuous, constant-coefficient model cannot represent all such theories. Retardation, jumps, dissipation and correlated baths may require different inequalities.
+
+For torsion experiments, Mohanta and Shikano~\cite{moh} discuss torque and spectral benchmarks and leave the E\"ot-Wash extraction open. Matsui~\cite{mat} uses the $38.6\um$ potential benchmark in Appendix F. Matsumoto~\cite{pend} tests frequency dependence with a milligram pendulum. Related colored-noise discussions include Refs.~\cite{notea,noteb}. These comparisons distinguish the corrected-torque calculation from tests using acceleration spectra or previously reported limits.
+
+The T.05 page~\cite{web} carries November 2026 metadata and mentions December material. That record establishes visible overlap at inspection, without dating the addition of the particular recast. The public literature record includes 11 paired metadata queries, four citation searches and three issue searches through the inspection time on 30 December 2026. A search can miss alternate terminology, later indexing and mutable web publications. We make no claim of first discovery for a kernel, a radiation test, the force--noise strategy or this combination of data.
+
+\subsection{Independent objections to viability}
+
+Oppenheim and Sajjad~\cite{os} also discuss the integrated energy of the stochastic modes. Extrapolating the fixed couplings in their estimate can require an ultraviolet length of order $100\,\mathrm{m}$ or larger. Identifying that length literally with the laboratory Gaussian width could already be incompatible with the short-range test. Conversely, imposing a sufficiently low common frequency cutoff could suppress even the assumed heating signal. The reduced comparisons here leave that tension unresolved.
+
+Sperzel~\cite{sperzel} confronts Gaussian covariant classical--quantum dynamics with XENONnT near the light cone. The scalar argument invokes Lorentz-invariant weights under large boosts. The tensor estimate also makes assumptions about the keV propagator and matter stress. Gaussian dynamics there does not specify the same Gaussian one-body density used here. We have not independently verified those proposed exclusions. They provide distinct tests of physical consistency which cannot be answered by exhibiting a radius satisfying Eq.~\eqref{eq:budget}.
+
+\subsection{Statistical meaning}
+
+A torque threshold in a reconstructed objective, an upper mean for a counted sample, a Bayesian tensor-amplitude limit, a measured central acceleration spectrum and a residual heat estimate have different statistical meanings. The last two enter different rows. The intersection has no joint 95\% confidence interpretation. Its complement gives no unconditional 95\% exclusion. Nor does an intersection of necessary conditions prove that the full stochastic dynamics exists, respects positivity at all frequencies or produces a viable cosmology.
+
+The most informative additional measurements would discriminate between the modeling choices. Run-by-run lateral positions and the covariance of metrology corrections would test the torque reconstruction against the measured alignment. An injected photon sample in SK-I would measure the missing pair and threshold response. A colored XENONnT likelihood and a material-specific phonon spectrum would test the two proxies. A derivation of the running scalar-to-tensor relation would decide which of these laboratory tests can be tied to the gravitational-wave bound.
+
+\section{Conclusion}
+
+The measured torque table supports a direct comparison of three smearing laws. For the common Gaussian width, the $3.84$ score convention gives $37.06\um$. Repeating the test with a normalized likelihood and a fixed-width modified frequentist ratio gives a scale near $39$--$40\um$. The difference persists after numerical refinement and is physically more important than the last digits of the torque integrals.
+
+The narrowest feature of the benchmark is the demand for noise extending to MeV frequencies. With that assumption, the adopted detector response and the rounded O1--O4a ceiling, the scalar lower scale is $4.93\um$. With the tied cutoff the strongest retained scalar constraint comes from heating at $64.43\nm$. The resulting change from a factor of $7.52$ to about $575$ identifies which measurements and extrapolations sustain the proposed squeeze. The conclusion concerns these particular reduced models. It does not decide the quantum nature of gravity.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Two constructions of the response table}\label{sec:two}
+
+\subsection{Integrated Chebyshev expansions}
+
+For each harmonic form the primitive $P_m(x)=\int_0^x tJ_m(t)\dd t$. Then
+\begin{equation}
+ \int_{u'}^{v'}rJ_m(kr)\dd r=\frac{P_m(kv')-P_m(ku')}{k^2}.
+ \label{eq:primitive}
+\end{equation}
+The main implementation integrates Chebyshev expansions on blocks of length 2 with 15 samples per block. The planar wavenumber spacing is $0.08\,\mathrm{mm^{-1}}$ through $600\,\mathrm{mm^{-1}}$. After integrating the four-term thickness difference we interpolate on 99 logarithmically spaced gaps using a quintic spline. A local polynomial at each run then uses six gap nodes and three overcut values. In standardized coordinates the centered response is
+\begin{equation}
+ T_a(z,e)=\sum_{j=0}^{5}\sum_{l=0}^{2}c_{ajl}z^j e^l.
+ \label{eq:coefficients}
+\end{equation}
+The overcut samples correspond to $e=-2,0,2$. The gap nodes are $5\cos[(i+1/2)\pi/6]$ for $i=0,\ldots,5$. The coefficients in Eq.~\eqref{eq:coefficients} reduce each new nuisance fit to short polynomial evaluations plus the centering and gain corrections. They are also the numerical inputs to the interval station tests.
+
+A refined variant uses 19 radial samples per block, eight Gauss nodes per $0.2\,\mathrm{mm^{-1}}$ panel through $720\,\mathrm{mm^{-1}}$, and 172 gaps. At Newton and the three reference crossings the largest fitted torque change is less than $2.2\tn{-10}\ft$ at fixed nuisances. The absolute score shifts are about $2\tn{-8}$. This refinement retains the same overcut parametrization.
+
+\subsection{Even-order Bessel sums and heat integration}
+
+All three physical harmonics are even. For such $m$ one can alternatively use
+\begin{equation}
+ P_m(x)=xJ_{m+1}(x)+m\left[1-J_0(x)-2\sum_{j=1}^{m/2}J_{2j}(x)\right].
+ \label{eq:even}
+\end{equation}
+Differentiating $xJ_{m+1}$ gives $xJ_m-mJ_{m+1}$. In the bracket, the identity $2J'_n=J_{n-1}-J_{n+1}$ telescopes to $J_{m+1}$. The right side vanishes at zero, proving the formula. The independent computation uses recurrence in the oscillatory region and library values below it. Where $x<m/3$ it sets the negligible primitive to zero to avoid cancellation.
+
+For the Gaussian, the deficit propagator admits the integral
+\begin{equation}
+ \frac{1-\ee^{-q^2R^2}}{q^2}=\int_0^{R^2}\ee^{-u q^2}\dd u .
+\end{equation}
+For a pole family let $U$ be gamma distributed with shape $p$ and rate $\mu^2$. Its Laplace transform is the pair factor in Eq.~\eqref{eq:poles}. Averaging the same integral to the random upper endpoint $U$ gives
+\begin{equation}
+ \frac{1-(1+q^2/\mu^2)^{-p}}{q^2}
+ =\int_0^\infty \Pr(U>u)\,\ee^{-u q^2}\dd u .
+ \label{eq:heat}
+\end{equation}
+This changes both the representation of the vertical kernel and the method of integration. The independent calculation uses a midpoint mesh with spacing $0.055\,\mathrm{mm^{-1}}$ to approximately $700\,\mathrm{mm^{-1}}$, five overcut samples and ten gap nodes per actual run. A separate quasi-Newton minimization with complex-step gradients gives the Newtonian value in Sec.~\ref{sec:newton}. The three $3.84$ crossings agree with the first construction within $10^{-6}\um$. Three starts agree at 12 Gaussian widths including $37.06$ and $37.07\um$. Common assumptions about geometry and metrology remain in both implementations.
+
+\section{Numerical certificates and their limits}\label{sec:checks}
+
+\subsection{Local station enclosures}
+
+The FLINT/Arb checker reads the decimal coefficients in Eq.~\eqref{eq:coefficients} as intervals. At each of 14 fixed-width stations, four coordinates enter each individual measurement, and the checker accumulates the Hessian in all seven coordinates by second-order interval differentiation. It evaluates $g=\nabla Q(p)$ at the supplied center and checks positive pivots for $H-0.1I$ on $|u_i-p_i|\le10^{-5}$.
+
+\begin{lemma}[Local cost enclosure]
+Suppose $H\succeq\lambda I$ on that box with $\lambda>0$, and $4\|g\|^2<\lambda^2\delta^2$ for $\delta=10^{-5}$. There is a unique minimum in the box, attained in its interior, and its value is between $Q(p)-\|g\|^2/(2\lambda)$ and $Q(p)$.
+\end{lemma}
+\begin{proof}
+Taylor's inequality gives $Q(p+h)\ge Q(p)+g\tr h+\lambda\|h\|^2/2$. On the sphere of radius $\delta$ the right side exceeds $Q(p)$. A minimum on the closed ball exists by compactness, lies in its interior and is stationary. Strong convexity on the entire box gives uniqueness there. Completing the square gives the lower bound.
+\end{proof}
+
+\begin{table}[htbp]
+\caption{\label{tab:stations}Local score checks for the supplied polynomials. Entries in the middle columns are pairs of fixed widths in $\mu$m. The last column gives the approximate increments at the second pair.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Density & $2.705543454$ pair & $3.84$ pair & $\Delta Q$ at $3.84$ pair\\
+\midrule
+Gaussian & 35.19, 35.20 & 37.06, 37.07 & 3.837291, 3.844322\\
+Exponential & 32.94, 32.95 & 34.89, 34.90 & 3.833871, 3.840584\\
+Yukawa & 31.39, 31.40 & 33.39, 33.40 & 3.837968, 3.844529\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The other two stations enclose Newton in $(275.11015,275.11016)$ and the Gaussian increment at $37\um$ in $(3.7953,3.7954)$. Across the second pairs of Table~\ref{tab:stations} the largest low absolute cost is approximately $278.948122$ and the smallest high cost $278.950738$. These meet the outward inequalities $Q_{\rm lo}\le278.94813$ and $Q_{\rm hi}\ge278.95073$. This is a straddling test at discrete points. To infer a unique crossing one must also assume continuity of the relevant branch and absence of better disconnected fits. The continuous endpoint and the normalized profiles remain numerical.
+
+\subsection{A direct short-gap calculation}
+
+For run 6302 the tabulated $49.6\um$ becomes $53.5\um$ at the nominal film shift. With $\epsilon=0.2\um$ and before applying gain and centering, a direct Arb quadrature checks every harmonic for four interactions. Table~\ref{tab:direct} gives the results. Each agrees with the corresponding constant term of Eq.~\eqref{eq:coefficients} within $10^{-8}\ft$. This independent check covers 12 entries at one separation.
+
+\begin{table}[htbp]
+\caption{\label{tab:direct}Direct centered torques in fN\,m. The three smeared widths are $37$, $34.90$ and $33.39\um$ in column order.}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Harmonic & Newton & Gaussian & Exponential & Yukawa density\\
+\midrule
+$120\omega$ & 1.72254953 & 1.70472555 & 1.70422607 & 1.70389865\\
+$18\omega$ & 1.07332328 & 1.07238928 & 1.07234913 & 1.07232148\\
+$54\omega$ & 0.12854665 & 0.12823667 & 0.12822385 & 0.12821506\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The radial quadrature uses Taylor expansions of $J_m$ through degree 40 on blocks of length 4. The value and first derivative at a center $c_0$ follow from $J_m(c_0)$ and $mJ_m(c_0)/c_0-J_{m+1}(c_0)$. The differential equation generates the higher coefficients. The angular integral for integer order bounds the absolute real derivative of order 41 by unity. With radial argument below 21200 the integrated remainder per block is at most
+\begin{equation}
+ 4.001\cdot21200\cdot\frac{2.00001^{41}}{41!}<3\tn{-32}.
+\end{equation}
+The checker includes that allowance in the accumulated primitive before dividing the difference by $k^2$.
+
+For the finite wavenumber integral use 46-point Gauss--Legendre panels of width one. On complex disks of radius 2 about $k\in[0,800]$, the angular representation bounds the radial product by $40000\ee^{104}$ using the two radial areas and the sum of outer radii. The integrated thickness form removes the apparent pole at zero. The Newtonian and Gaussian thickness factors have modulus below one on the disks. For the rational corrections $\operatorname{Re}(d^2)>41^2$, $|k|\le802$, $|dz|<172$ and $|\mu^2/(2d^2)|<1$. Substitution in Eq.~\eqref{eq:poly} gives a loose bound of $10^6$ on the differences. With the prefactor below 30, take $M=10^{13}\ee^{104}$. Cauchy's estimate with the Gauss error formula yields, for $n=46$,
+\begin{equation}
+ \frac{800M}{(2n+1)\binom{2n}{n}^{2}2^{2n}}<1.6\tn{-22}.
+\end{equation}
+For the real tails use $|H_G|\le\exp[-(kR)^2]$ beyond 220 and $400\exp(-ks)/k^2$ for the other vertical differences beyond 800. The bounds are below $10^{-22}\ft$ and $4\tn{-15}\ft$, respectively. A common allowance of $2\tn{-12}\ft$ covers panel and tail errors. Rounding and the radial enclosures propagate separately. These analytic estimates are external to the formal proof.
+
+\subsection{Radiation and root enclosures}
+
+For the white response the program uses 60 one-MeV panels with 16 Gauss--Legendre nodes each. The integer efficiency edges coincide with panel boundaries. On a complex disk of radius 5 around each panel center, $\operatorname{Re}E>15$ and $|E|<86$. The logarithm in Eq.~\eqref{eq:kn} stays on its analytic branch, $|\eta|>29$, $|1+2\eta|>57$, $|\log(1+2\eta)|<8$ and $|u|<0.62$ in the oxygen factor. A bound of 100 on the integrand suffices. Polynomial exactness through degree 31 and positive weights bound the combined integration and truncation remainder by
+\begin{equation}
+ 2\cdot60\cdot100\cdot10^{-32}/0.9<2\tn{-28}.
+\end{equation}
+This error allowance does not include uncertainty in a plotted marker or in the detector response. An independent adaptive complex-ball integration at 192 and 320 bits recovers the yield coefficient. It also checks the count brackets by the regularized upper incomplete gamma function.
+
+The interval program evaluates Eq.~\eqref{eq:poisson} by backward recurrence with 88 sign-checked bisections. The white powers use interval roots and the tied budgets use 84 sign-checked bisections. The SK-I envelope and the other unused channels lie below the selected tied root in each class at both counts. In particular, the scalar heating root in nm is between $64.43219452519$ and $64.43219452520$. The width of this enclosure expresses arithmetic precision at fixed decimal inputs.
+
+\subsection{Formal interface and failure tests}
+
+Release builds and builds with address and undefined-behavior sanitizers ran at 256 and 512 bits on three systems, one arm64 and two x86-64. All 12 runs passed, with matching station, direct and lower rows. Instrumentation covers the checker. The linked FLINT libraries were system builds. Four separate changes to a count, efficiency ordinate, measured torque and fitted gap triggered the intended failures.
+
+The Lean 4.37.1 file checks 16 statements. Four concern budgets and elimination of the spectral denominator, two the LPF and scalar floors, and six the white and tied decimal implications. The remaining four cover a reduced witness, a width inequality, threshold straddling and the count sum. The reported axioms are subsets of \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. An additional file verifies Proposition~\ref{prop:trans}. Its stronger strict $3\alpha/8$ variant fails.
+
+The formal input uses bounds rounded in the weaker direction. For example $P_{\sk}\le3.824\tn{-21}\pw$ covers both counts. In order DP, local and scalar the strict white lower cuts are $6.379\nm$, $26.19\nm$ and $4.927\um$. The corresponding tied cuts are $0.04457\nm$, $0.505\nm$ and $64.43\nm$. The width theorem proves $b/a<7.53$ given $a>4.927\um$ and $b\le37.07\um$. The value $7.52132$ comes from numerical endpoints. The $10\um$ witness checks a reduced white budget alone.
+
+The compiler rejects six strengthened lower cuts, a threshold of 3.85, a central count of 210 replacing 211, a ratio below 7.52, an $\alpha/2$ floor, a local floor of $2.6\tn{11}$ and a $1\um$ witness. The formal layer takes decimal inequalities as hypotheses. It has no verified parser for the numerical files and establishes neither selection validity nor global optimization.
+
+The statistical checks reconstruct the ordered grids, trial and refit totals, hit fractions, upper-tail ratios, guard counts and observed contrasts. The normalized contrasts are independently optimized at all 48 sampled widths across kernels. Arithmetic detects 13 of 14 altered tables. A coherently changed count and its recalculated fractions remain arithmetically possible. Comparison against a trusted digest detects that last change as well. A separate byte-for-byte simulation replay reproduces all 97 rows. Integrity relative to an authenticated reference and accuracy of a physical model remain distinct questions.
+
+\section{Data and computational record}\label{sec:record}
+
+The accompanying archive contains the five extracted experimental and comparison tables, the response coefficients, profile and simulation tables, the two forward calculations, the interval and formal sources, and the figure generator. The extraction instructions identify the original thesis, vector sources and water cross sections by URL and digest. The public research articles and their source archives remain available from the respective repositories. A digest identifies a byte sequence without certifying its publisher.
+
+The reference table uses harmonic-major order. Within each harmonic the run order is that of Appendix A.1 of Ref.~\cite{thesis}. Each coefficient block in Eq.~\eqref{eq:coefficients} is stored with ascending gap degree and, inside each degree, ascending overcut degree. The response data allow a separate likelihood calculation without repeating the Fourier integrals. The archived trials distinguish the number of generated datasets from the number of nuisance fits. Reproducing exact pseudorandom counts requires matching the generator, library and, for the independent grids, worker partition. A numerical replication can instead compare the tail probabilities with their Monte Carlo precision.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

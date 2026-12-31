@@ -1,0 +1,20 @@
+\foreach \offset/\lab/\desc in {0/A/Separated copies,8.0/B/Paired copies}{
+ \begin{scope}[xshift=\offset cm]
+ \node[navy] at (3.4,3.8) {\textbf{\lab}\quad\desc};
+ \draw[slate] (0,3.43)--(6.8,3.43);
+ \draw[navy] (1.1,2.52) -- (1.1,1.98) to[out=-90,in=90] (1.8,1.06);
+ \draw[rust] (5.7,2.52) -- (5.7,1.98) to[out=-90,in=90] (5,1.06);
+ \node[navy] at (1.1,2.98) {$o$};
+ \node[rust] at (5.7,2.98) {$L_-$};
+ \fill[navy] (1.1,2.52) circle (3pt);
+ \draw[rust,fill=white] (5.7,2.52) circle (3pt);
+ \foreach \x/\c in {1.8/navy,5/rust}{\draw[\c] (\x-.97,1.04)--(\x+.97,1.04);}
+ \end{scope}}
+\foreach \x/\c/\lab/\toX in {2.7/rust/o/5,4.1/navy/L_+/1.8,10.7/navy/o/9.8,12.1/rust/L_+/13}{
+ \node[\c] at (\x,2.98) {$\lab$};
+ \draw[\c] (\x,2.52) to[out=-90,in=90] (\toX,1.06);}
+\foreach \x/\c in {2.7/rust,10.7/navy}{\fill[\c] (\x,2.52) circle (3pt);}
+\foreach \x/\c in {4.1/navy,12.1/rust}{\draw[\c,fill=white] (\x,2.52) circle (3pt);}
+\foreach \x/\c/\labeltext/\kind in {1.8/navy/oL_+/non-null,5/rust/oL_-/non-null,9.8/navy/o^2/null,13/rust/L_+ L_-/non-null}{
+ \node[\c] at (\x,.68) {$\labeltext$};
+ \node at (\x,.15) {\small\kind};}

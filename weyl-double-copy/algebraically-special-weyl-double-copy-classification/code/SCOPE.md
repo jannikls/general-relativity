@@ -1,0 +1,20 @@
+# Scope and limitations
+
+## What the result covers
+
+* A real, smooth Lorentzian metric in four dimensions, with vanishing Ricci tensor. The Weyl tensor is nonzero on the constant-type patch under consideration. A local spin frame suffices.
+* Two potentially distinct smooth source-free Maxwell test spinors for that metric. A single fully symmetrized product is divided by a nowhere-zero scalar. The scalar is smooth and possibly complex. There is no prescribed equation for it. No independent alignment condition is imposed. Smoothness suffices for the main proof. Analytic continuation is used separately for the analytic exterior examples. Requiring a square only narrows the allowed products. The exhibited D and N examples already use squares.
+* The negative cases hold on **every** fixed-type II or III open region. The positive statement is existence after local restriction. For type N the smooth construction is given in each open twisting or twist-free regime. No extension through a change in optical rank, root collision, topological obstruction, caustic or zero of the curvature is asserted.
+* The jet statement uses the usual finite-dimensional topology on prolonged vacuum four-jets. It provides a necessary condition on local germs. It is not a probability assertion or a density claim for solutions with prescribed global data.
+* The static exterior witnesses cover unit positive Curzon mass and positive Zipoy–Voorhees length scale reduced by rescaling, with δ equal to 2 or 3. ZV 1 is a type D control. The regular exterior uses R positive. The analytic argument excludes an open copy elsewhere in that connected exterior.
+* For Schwarzschild, order ε in the metric and through order ε in fields expanding in √ε, with regular nonzero leading factors, differentiable coefficient expansions and both Maxwell equations through that order. At least one first-order extreme Weyl variation must be nonzero on an open set. Arbitrary smooth angular and time dependence is allowed.
+
+## What remains open or different
+
+The result gives no exclusion of **all** type I vacua, all values of δ, the polarised two-Killing-vector class, complexified Kundt II, matter, a cosmological constant, sums of products, sourced single copies, a separate flat background, linearized twistorial products on an auxiliary spacetime or asymptotic matching alone. Adding a scalar equation preserves the II and III exclusions. Sufficiency then requires checking that equation. For the D square the curved wave equation contains a curvature term, while the N square satisfies the homogeneous wave equation (see [the scalar calculation](PROOF.md)). There is no claim of an arbitrary-spin Kerr wave theorem. Parameter changes, gauge perturbations and other perturbations with both first-order extremes zero fall outside the radiative test. Singular factor families lacking the assumed expansion require their own analysis.
+
+The branch equations involve genuine differentiability. For example, taking an angular derivative of a zero branch is justified on an open subpatch. Vanishing at one event does not imply derivative vanishing. No condition on isolated events is being promoted to a local existence result.
+
+## Evidence boundary
+
+The classification uses classical geometry, weighted differential equations and local connectedness. The subsidiary jet and exterior arguments use real analyticity in jet coordinates and exterior coordinates respectively. SymPy and Singular check the displayed algebra. The computation trusts these programs and the translations of the formulas. The Arb evaluations use a second implementation of critical algebra and static Maxwell differentiation with shared rational metric inputs. The machines do not provide three independent geometric derivations. The Lean kernel checks 57 theorems under the hypotheses in the file. The link to the geometric problem is stated explicitly in [PROOF.md](PROOF.md). This package provides no editorial acceptance, independent peer review or guarantee of historical priority.

@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,tikz}
+\definecolor{navy}{HTML}{14305C}
+\definecolor{wine}{HTML}{8C2D19}
+\definecolor{slate}{HTML}{4A5568}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfpagewidth=460pt
+\pdfpageheight=155pt
+\pdfhorigin=0pt
+\pdfvorigin=0pt
+\pagestyle{empty}
+\begin{document}
+\pdfpagewidth=460pt\pdfpageheight=155pt
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,draw=navy,text=navy,line width=.9pt,line join=round,line cap=round,every node/.style={inner sep=1pt}]
+\path[use as bounding box] (0,0) rectangle (460,155);
+\begin{pgfinterruptboundingbox}
+
+\foreach \x/\title in {78/Periodic plane,230/Fixed wall,382/Insertion cell}{
+ \node[font=\bfseries] at (\x,144) {\title};
+}
+\begin{scope}[shift={(24,27)}]
+ \begin{scope}
+ \clip (0,0) rectangle (108,108);
+ \foreach \x in {24,132}{
+   \draw[fill=navy!8] (\x,54) circle (54pt);
+ }
+ \end{scope}
+ \draw[slate,dashed] (0,0) rectangle (108,108);
+ \draw[wine,->] (24,54) -- (61,92);
+ \fill[wine] (24,54) circle (2pt);
+ \node[text=wine,anchor=west] at (45,69) {$RN$};
+ \foreach \y in {17,91}{
+   \draw[slate,->] (-6,\y)--(-6,\y+6);
+   \draw[slate,->] (114,\y)--(114,\y+6);
+ }
+ \node at (54,-15) {$L=2RN$};
+\end{scope}
+\begin{scope}[shift={(176,27)}]
+ \draw (0,0) rectangle (108,108);
+ \draw[slate,dashed] (61,61) circle (47pt);
+ \draw[fill=navy!7,fill opacity=.8] (47,47) circle (47pt);
+ \draw[wine,fill=wine!18] (47,47) rectangle (61,61);
+ \fill[wine] (47,47) circle (1.8pt);
+ \draw[wine] (61,54)--(80,54)--(86,61);
+ \node[anchor=south,text=wine,fill=white] at (86,61) {$1$ step};
+ \node at (54,-15) {$L\geq\lceil2RN\rceil+1$};
+\end{scope}
+\begin{scope}[shift={(328,27)}]
+ \draw (0,0) rectangle (108,108);
+ \draw[wine,fill=wine!8] (27,27) rectangle (81,81);
+ \draw[slate,dashed] (27,81) circle (27pt);
+ \draw[slate,dashed] (81,27) circle (27pt);
+ \draw[fill=navy!8] (51,49) circle (27pt);
+ \fill[wine] (51,49) circle (2pt);
+ \draw[wine,<->] (27,15)--(81,15);
+ \draw[wine] (27,12)--(27,22) (81,12)--(81,22);
+ \node at (54,-15) {$L=mN$};
+\end{scope}
+\end{pgfinterruptboundingbox}
+\end{tikzpicture}}
+\shipout\box0
+\end{document}

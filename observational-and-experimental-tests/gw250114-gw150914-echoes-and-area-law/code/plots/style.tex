@@ -1,0 +1,24 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,tikz}
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{ink}{RGB}{60,71,91}
+\definecolor{grid}{RGB}{214,221,228}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pagestyle{empty}
+\begin{document}
+\newbox\chart
+\setbox\chart=\hbox\bgroup
+\begin{tikzpicture}[x=1pt,y=1pt,draw=ink,text=ink,font=\small,
+line width=.85pt,line join=round,every node/.style={inner sep=1.5pt}]
+\newcommand{\head}[3]{\node[anchor=west,text=navy,font=\bfseries] at (#1,#2) {#3};}
+\newcommand{\pointa}[2]{\fill[navy] (#1,#2) circle(2.6);}
+\newcommand{\pointb}[2]{\draw[fill=white,draw=rust,line width=1.15pt] (#1-2.3,#2-2.3) rectangle (#1+2.3,#2+2.3);}
+\newcommand{\legendpair}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[navy,line width=1pt] (0,0)--(18,0);\pointa{9}{0}
+\node[right,text=navy] at (21,0){GW250114};
+\draw[rust,dashed,line width=1pt] (90,0)--(108,0);\pointb{99}{0}
+\node[right,text=rust] at (111,0){GW150914};\end{scope}}

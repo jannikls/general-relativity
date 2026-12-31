@@ -1,0 +1,3 @@
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 GRPROOF_LOCAL_MAX_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export ASAN_OPTIONS=malloc_context_size=2:quarantine_size_mb=16:halt_on_error=1
+export UBSAN_OPTIONS=halt_on_error=1

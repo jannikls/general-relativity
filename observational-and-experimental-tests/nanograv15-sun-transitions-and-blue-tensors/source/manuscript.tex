@@ -1,0 +1,1228 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[stretch=30,shrink=30]{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in,columnsep=0.25in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Testing Four-Dimensional SU(N) Confining Phase Transitions and Blue-Tilted Primordial Tensor Spectra Against Public NANOGrav 15-Year and LVK O4a Data}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\Ne}{\Delta N_{\mathrm{eff}}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\nHz}{\,\mathrm{nHz}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Ayr}{A_{\mathrm{yr}}}
+\newcommand{\fyr}{f_{\mathrm{yr}}}
+\newcommand{\PT}{\mathcal P_T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\exr}{\operatorname{exprel}}
+\newcommand{\logt}{\log_{10}}
+\newcommand{\ten}[1]{\times 10^{#1}}
+\newcommand{\md}{\mathrm{MD}}
+\newcommand{\Treh}{T_{\mathrm{reh}}}
+\newcommand{\fig}[1]{\includegraphics[width=\textwidth]{figures/#1.pdf}}
+\newcommand{\ctab}{\centering\small\renewcommand{\arraystretch}{1.12}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\tolerance=900
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\title{Testing Four-Dimensional \texorpdfstring{$\SU(N)$}{SU(N)} Confining Phase Transitions and Blue-Tilted Primordial Tensor Spectra Against Public NANOGrav 15-Year and LVK O4a Data}
+\author{Jannik Schilling}
+\noaffiliation
+\date{31 December 2026}
+\begin{abstract}
+A short confining transition suppresses gravitational radiation and moves its peak away from the pulsar band. For a blue primordial spectrum the critical scale is instead the distance to the ultraviolet edge. We quantify both effects with the first 14 Hellings--Downs marginals of the public 30-mode NANOGrav release and external radiation and interferometer cuts. At nine values of $N$, a lattice-informed thin-wall prescription gives less than $0.001132$ of the lower grid power in every one of the 30 bins. Relaxing the duration and allowing prompt visible thermalization gives an acoustic Bayes factor of $1.29$ against a fixed $13/3$ binary spectrum. A free power law gives $5.79$ against the same control. With the adopted pivot and $25\Hz$ screens, neither tensor history extending to $25\Hz$ can supply $h^2\Omega_{\GW}(f_2)\ge10^{-10}$. A sharp cutoff at the horizon frequency for $\Treh=1.2\GeV$ admits $r=1.35\ten{-12}$ and $n_T=2.25$ in all 14 marginal bands, with $\Ne=0.003790$ and edge power $0.05972$. A pressureless tail spanning five natural logarithms in frequency fails a two-bin test under a unit power ceiling. These conditional results use a factorized likelihood and phenomenological transfer functions. Neither physical family outperforms the free power law under the primary priors.
+\end{abstract}
+\maketitle
+
+\section{The physical questions}\label{sec:intro}
+
+A pulsar timing array measures a sequence of low-frequency modes. A source must explain their relative powers as well as their absolute scale. For a thermal source this distinction matters because increasing the transition rate changes the frequency and the amplitude together. For a primordial source it matters because a spectrum that rises rapidly enough between two measured modes can expend its entire energy budget just beyond the last one.
+
+Consider bins 1 and 8 of the NANOGrav 15-year data set (NG15) \cite{agazie,data}. The upper end of the first central marginal interval lies below the lower end of the eighth by a factor exceeding eight. The constraint this places on a signal is easy to miss in a comparison at one reference frequency. The two bins give a lower bound on growth, while the power at the ultraviolet edge gives an upper bound. One of our main results is an explicit incompatibility between these bounds for a specified pressureless history.
+
+A different comparison is decisive for a confining gauge plasma. Even generous upper estimates of the power at the peak can be misleading. The low-frequency side of the peak falls steeply. Once its minimum frequency is fixed by the lowest allowed temperature and by a duration bound, one can bound the entire pulsar signal without locating a best fit. The relevant comparison is then with the \emph{lower edge of the numerical grid} on which a free-spectrum density is supplied. This edge has no interpretation as an instrumental sensitivity curve.
+
+These observations motivate three questions. Can a source put appreciable power into the measured band? Can one set of parameters meet pointwise marginal tests as well as external restrictions? How much likelihood survives an average over the original parameter prior? An amplitude bound answers the first question. An intersection of intervals answers the second. An integral over the likelihood answers the third. We give examples in which the answers differ.
+
+\subsection{Observations and controls}
+
+Our data reduction starts from the public NG15 free-spectrum release, version 2.0.0 \cite{data}, using the rapid spectral refitting approach of Lamb, Taylor and van Haasteren \cite{lamb}. Its attraction is that the entire comparison can be repeated from a few small arrays. The price is loss of information about joint fluctuations of the modes. The Hellings--Downs (HD) angular correlation pattern is already assumed in the main product. The inference here concerns spectral shapes conditional on that choice.
+
+Our first control describes circular supermassive black hole binaries (SMBHBs) driven by gravitational radiation. Only the amplitude varies. A second control also varies the slope. These hypotheses share an amplitude prior and make no ultraviolet prediction. This makes the denominator of each comparison explicit. It also limits the astrophysical question. We do not infer a galaxy merger rate or marginalize over environmental hardening, eccentricity or individual bright systems.
+
+Agazie et al.~\cite{agazie} established evidence for a background using spatial correlations. Afzal et al.~\cite{afzal} examined a broad set of cosmological sources, including signals added to an astrophysical population. Changing the astrophysical prior changes an evidence ratio even when the signal spectrum is held fixed. The odds reported below cannot be substituted into the model comparison of Ref.~\cite{afzal}.
+
+The high-frequency comparison uses the isotropic upper limits of LIGO, Virgo and KAGRA (LVK) \cite{othree,lvk,gdata,update}. We retain the historical O1--O4a curve and separately examine the change in the flat limit after revised line removal. An interferometer limit derived by weighting a whole band is only an approximate test of a spectrum that might end within the band. We state the consequences of the adopted screen as implications, with that assumption visible in the premises.
+
+\subsection{What the two source families specify}
+
+The transition calculation concerns pure Yang--Mills theory in four spacetime dimensions. Throughout, $N$ labels $\SU(N)$, following the common shorthand of calling $N$ the rank parameter. The Lie algebra has rank $N-1$. We fix central equilibrium inputs at nine values of $N$ and supply additional rules for nucleation, redshifting and conversion to gravitational waves. We then deliberately release two of those rules to measure what a successful transition would require.
+
+The tensor calculation prescribes a power law in primordial power, followed by either radiation entry up to a hard edge or a finite period of pressureless entry. In the latter case the primordial power continues unbroken to the edge, while the transferred energy spectrum changes slope. We reserve the term \emph{unbroken} for the primordial law. The edge is an independent phenomenological choice. Its existence in a fit does not derive a cutoff from a microscopic theory.
+
+The comparison therefore has a useful asymmetry. The most restrictive transition result uses a duration tied to equilibrium inputs. The surviving tensor example relies on freedom in the ultraviolet completion. A distinction of this kind would disappear if both families were represented solely by freely positioned peaks.
+
+Sections~\ref{sec:data}--\ref{sec:astro} define the likelihood and calibrate it on the controls. Section~\ref{sec:cuts} gives the external screens. Sections~\ref{sec:wall}--\ref{sec:relax} treat the transition map and its alternatives. Sections~\ref{sec:tensor}--\ref{sec:pair} derive the tensor window and the two obstructions. Sections~\ref{sec:compare}--\ref{sec:limits} compare models and discuss interpretation. The appendices distinguish the formal proofs from numerical and physical assumptions.
+
+\section{From timing power to a spectral likelihood}\label{sec:data}
+
+\subsection{Which data enter}
+
+The release of 7 August 2026, Zenodo record 21844115 \cite{data}, supersedes earlier free-spectrum products affected by a parallel-tempering problem. The associated \href{https://doi.org/10.3847/2041-8213/ae8764}{2026 erratum} concerns the SMBHB population-constraints paper. We specify the version because an identifier for the underlying timing data alone would leave the density estimate ambiguous.
+
+The ZIP archive contains more than one estimate of the common process. For the primary analysis we select the unique HD-only directory, retaining the space at the end of its name when addressing archive members. A separate common uncorrelated process (CP) supplies a sensitivity test. We never multiply the two products. We omit the multiprocess directory. Each selected product contains frequencies, a common grid in logarithmic timing amplitude and a natural log density on that grid for each mode.
+
+The frequencies are binary64 values. The first, fourteenth and last are, in nanohertz,
+\begin{equation}
+  (f_1,f_{14},f_{30})\simeq
+  (1.97683,27.67557,59.30479).
+\end{equation}
+To numerical precision $f_i=i f_1$. The inverse fundamental corresponds to about $16.03$ Julian years. In particular, replacing $f_1$ by the reciprocal of the nominal survey duration would alter both the evaluated spectrum and its conversion to residuals.
+
+Our default, denoted HD14, uses the first 14 rows of this 30-mode product. This choice follows the low-frequency emphasis of Ref.~\cite{agazie}. A timing-level analysis with only 14 common modes can redistribute power among pulsar noise and common components differently. Selecting rows does not reproduce that operation. We use HD5, HD7 and HD30 to examine frequency leverage.
+
+\subsection{A normalization that fixes the bin width}
+
+Let $S_r$ denote the one-sided timing-residual power spectral density and $h_c$ the characteristic strain. Let $\rho_i$ be the root mean square residual amplitude assigned to a Fourier bin. In the adopted convention,
+\begin{align}
+ \rho_i^2 &= f_1 S_r(f_i), \label{eq:rho}\\
+ S_r(f)&=\frac{h_c^2(f)}{12\pi^2 f^3},\\
+ Y(f)&\equiv h^2\Omega_{\GW}(f)
+ =\frac{2\pi^2}{3H_{100}^2}f^2 h_c^2(f).
+\end{align}
+Here $H_0=h H_{100}$, with
+\begin{equation}
+ H_{100}=\frac{10^5}{3.0856775814913673\ten{22}}\,
+ \mathrm{s}^{-1}.
+\end{equation}
+Thus the data-to-energy conversion is
+\begin{equation}
+  Y_i=C_i\rho_i^2,\qquad
+  C_i=\frac{8\pi^4 f_i^5}{H_{100}^2 f_1}.
+  \label{eq:c}
+\end{equation}
+The fifth power arises from the three powers of frequency in the residual response and two in the energy density. The Fourier spacing appears once. Since $C_i$ has dimensions of inverse time squared, $Y_i$ is dimensionless. The Hubble factor in $Y$ has already been absorbed into $H_{100}$.
+
+This bookkeeping imposes an important frequency dependence even before choosing a signal. A common residual grid in seconds gives an energy grid whose floor grows as $f_i^5$. For example, the first two lower grid powers are $1.13309\ten{-15}$ and $3.62589\ten{-14}$. A comparison to a horizontal floor in energy density would lose this effect. Conversely, an upper limit quoted in $\Omega_{\GW}$ must be converted to $Y$ once when applied to a prediction.
+
+\subsection{The likelihood coordinate}
+
+Write $x_i=\logt(\rho_i/\mathrm{s})$ and let $p_i(x)$ be the kernel density estimate (KDE) for the corresponding free-spectrum posterior. In formulas involving numerical powers of $C_i$ we take residuals in seconds. Define
+\begin{equation}
+ x_i(Y)=\tfrac12\big[\logt Y-\logt C_i\big].
+\end{equation}
+We assume a constant sampling prior in $x$ on the released grid. For a single mode the posterior density divided by that prior is proportional to a marginalized likelihood. Substituting a model prediction into this likelihood is a pullback of a function. The Jacobian needed to transform a probability density in $x$ to one in $Y$ would change the comparison if inserted here.
+
+A second approximation is needed to combine modes. Let $d_i(x)$ be the log density interpolated linearly in $x$. We approximate the log likelihood at parameters $\theta$ by
+\begin{equation}
+ \log\LL_{\mathcal I}(\theta)
+ =\sum_{i\in\mathcal I}\widetilde d_i
+    \big(x_i(Y_i(\theta))\big).
+ \label{eq:loglike}
+\end{equation}
+We use natural logarithms for likelihoods, evidences and frequency intervals. Base ten is indicated explicitly for amplitudes and priors. The extension of the log density is
+\begin{equation}
+ \widetilde d_i(x)=
+ \begin{cases}
+ d_i(-9),&x<-9,\\
+ d_i(x),&-9\le x\le-4,\\
+ -\infty,&x>-4.
+ \end{cases}\label{eq:floor}
+\end{equation}
+We use the first branch also at zero predicted power. The released grid has $10000$ samples per row. Trapezoidal areas of the unnormalized HD rows are between $0.9999959$ and $1.0000219$. The integration code removes a constant log normalization from each row. This convention cancels in ratios within a given product.
+
+One can see the role of unmeasured dependence by writing the joint density as a product of the marginals times a function of their cumulative probabilities. The latter function would be unity for independent modes. In general it is evaluated at different arguments for different $\theta$ and cannot be absorbed into an overall constant. A spectral fit through several adjacent high-power modes can therefore receive different weight in the joint analysis. Pulsar noise, the shared observing window and leakage between Fourier modes are reasons to take this distinction seriously.
+
+\subsection{Inverting a released marginal}
+
+The same interpolant defines a diagnostic that needs no assumption about dependence between bins. If $x_j$ and $x_{j+1}$ are adjacent knots, let $d_j$ and $d_{j+1}$ denote the log densities for a fixed mode, suppressing the mode index. Set
+\begin{equation}
+ \exr(z)=
+ \begin{cases}(e^z-1)/z,&z\ne0,\\1,&z=0.\end{cases}
+\end{equation}
+The integral of the density on this cell is
+\begin{equation}
+  m_j=(x_{j+1}-x_j)e^{d_j}\exr(d_{j+1}-d_j).
+  \label{eq:mass}
+\end{equation}
+For a fraction $u$ of the cell one multiplies the width and the log increment by $u$. This follows by integrating the exponential of an affine function. It also supplies a stable inverse using $\log(1+z)$ evaluated accurately at small arguments.
+
+Normalize the cumulative masses on the finite grid and write $F_i(Y)$ for the resulting CDF evaluated at $x_i(Y)$. We exclude the continuation of Eq.~\eqref{eq:floor} from the normalization. Its integral down to negative infinite log amplitude would diverge. For a chosen mode define the central marginal band
+\begin{equation}
+ [a_i,b_i)=
+ [F_i^{-1}(0.025),F_i^{-1}(0.975)).
+ \label{eq:band}
+\end{equation}
+The half-open convention fixes boundary cases. A positive lower bound excludes zero power, even though zero receives a finite score under Eq.~\eqref{eq:floor}.
+
+The event of lying inside all these bands is a deterministic check on a proposed spectrum. It carries no joint $95\%$ probability statement. Even under independence the probability of simultaneous membership for a draw from the product would be $(0.95)^{14}$. Moreover, a fitted spectrum is restricted to a low-dimensional surface. The diagnostic is useful precisely because its constraints can be combined algebraically, with a different interpretation from the integrated evidence.
+
+\begin{figure*}[!tbp]
+\centering
+\fig{bands}
+\caption{Two spectra evaluated on the HD marginals. In (a) the squares and whiskers mark the median and the central $95\%$ of each released marginal in energy units. Lines connect predictions at the measured frequencies. In (b) each pair shows the corresponding CDF values, offset horizontally for visibility. Shading extends from $0.025$ to $0.975$. The hard cutoff passes every band. The pressureless example with subunit edge power misses bin 8 at a CDF of $0.014875$. The examples are specified in Secs.~\ref{sec:window} and \ref{sec:pair}.}
+\label{fig:bands}
+\end{figure*}
+
+Figure~\ref{fig:bands} illustrates how the probability coordinate supplements a plot of the spectrum. In energy units the upper errors can be orders of magnitude larger than the lower ones. The CDF restores the probability scale without fitting a Gaussian or assigning a symmetric error to $\log Y$. It also shows why the eighth bin is especially useful in the pressureless test.
+
+\section{Astrophysical calibration}\label{sec:astro}
+\subsection{Common amplitude measure}
+
+Let $\fyr=(365.25\times86400\,\mathrm{s})^{-1}$. The control family in residual and energy units is
+\begin{align}
+ S_r(f)&=\frac{\Ayr^2}{12\pi^2\fyr^3}
+             (f/\fyr)^{-\gamma},\\
+ Y(f)&=\frac{2\pi^2\fyr^2}{3H_{100}^2}
+       \Ayr^2(f/\fyr)^{5-\gamma}.\label{eq:pl}
+\end{align}
+Thus the fixed $\gamma=13/3$ control has $Y\propto f^{2/3}$ and $h_c\propto f^{-2/3}$. The free control has uniform $\gamma\in[0,7]$. Both use uniform $a=\logt\Ayr$ between $-18$ and $-11$. This common amplitude measure matters because fitting a slope changes the relation of the reference amplitude to the best measured part of the spectrum.
+
+For normalized parameter prior $\pi_m$ and a set of cuts $\mathcal C_m$ we define
+\begin{equation}
+ Z_m=\int \LL_{\mathcal I}(\theta)
+ \mathbf{1}_{\mathcal C_m}(\theta)\dd\pi_m(\theta).
+ \label{eq:evidence}
+\end{equation}
+For the two controls the cut indicator is unity. The ratio $Z_m/Z_k$ is the Bayes factor in this approximate experiment. The cosmological cuts used below can equally be understood as idealized binary observations. We retain their cost in prior mass. Conditioning the original prior on survival before computing the integral would divide $Z_m$ by the survival probability. That is a different question.
+
+\subsection{Integration without a likelihood grid in amplitude}
+
+For any fixed slope, inserting Eq.~\eqref{eq:pl} into Eq.~\eqref{eq:rho} gives
+\begin{align}
+ x_i&=a+c_i(\gamma),\\
+ c_i(\gamma)&=\tfrac12\logt\left[
+ \frac{f_1}{12\pi^2\fyr^3}
+ \left(\frac{f_i}{\fyr}\right)^{-\gamma}
+ \right].
+\end{align}
+Consequently the sum of log densities is piecewise affine in $a$. Translate all knots of each row by $-c_i$ and merge them with the amplitude boundaries. Terminate integration at the first upper support limit, $\min_i(-4-c_i)$, if it occurs inside the prior. Modes below the lower edge contribute constants until they enter support.
+
+On each resulting interval the entire product can be integrated by Eq.~\eqref{eq:mass}, with $d$ replaced by the summed log likelihood. Coincident knots give zero width and can be dropped. Divide the sum by the prior width of seven decades to obtain $Z(\gamma)$. The free-slope evidence is
+\begin{equation}
+ Z_{\mathrm{free}}=\tfrac12\int_{-1}^1
+ Z\big(3.5(1+u)\big)\dd u.
+\end{equation}
+Only a single integral over slope remains. Table~\ref{tab:astro} gives convergence with Gauss--Legendre order. The agreement tests the slope quadrature at the quoted precision. It supplies no bound on error from the factorization of the data.
+
+\begin{table}[!htbp]
+\caption{Spectral calibration using translated knots. The fixed control has $\ln Z=-7.295976836$. The last column divides by its evidence.}
+\label{tab:astro}\ctab
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Order & $\ln Z_{\mathrm{free}}$ & Free / fixed\\
+\midrule
+96  & $-5.540246585$ & 5.78767265\\
+192 & $-5.540246918$ & 5.78767072\\
+384 & $-5.540246926$ & 5.78767068\\
+768 & $-5.540246927$ & 5.78767068\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Amplitude quantiles and the slope comparison}
+
+Inverting the fixed-slope cumulative integral gives the 5th, 50th and 95th percentiles in units of $10^{-15}$,
+\begin{equation}
+ \bm{A}
+ =(1.822066,2.311628,2.924365).
+\end{equation}
+A separate midpoint integration uses $65536$ equal cells in $a$. A cumulative sum through a midpoint cell represents mass through its \emph{right edge}. We place the cumulative values at those edges and prepend zero at the lower prior boundary. Placing the same values at cell centers would translate the inferred log quantiles downward by $7/(2\times65536)$ dex. The corrected median rounds to $2.312$ at three decimals.
+
+At the precision appropriate to the likelihood this gives
+\begin{align}
+ \Ayr&=2.31\,[1.82,2.92]\ten{-15},\\
+ Z_{\mathrm{free}}/Z_{\mathrm{fixed}}&=5.78767\simeq5.79.
+\end{align}
+The interval is central $90\%$. The fixed-slope amplitude in Ref.~\cite{agazie} is $2.4\,[1.8,3.1]\ten{-15}$. Agreement in scale is encouraging given the change in analysis. It is not an independent measurement. The free-slope weighted samples give central $90\%$ summaries
+\begin{align}
+ \gamma&=3.249\,[2.642,3.869],\\
+ \logt\Ayr&=-14.20\,[-14.46,-13.97].
+\end{align}
+The smaller residual index allows energy to rise more rapidly. Since the reference frequency lies above the retained harmonics, a steeper energy spectrum also changes the inferred reference amplitude substantially.
+
+A useful check comes from comparing individual bins at the two optimized points. Bin 1 contributes about $-1.218$ in log likelihood for fixed slope and $0.594$ for free slope. In bin 8 these contributions are $-2.821$ and $-0.287$. Several other bins favor fixed slope. These differences concern two globally fitted spectra. Removing a bin would move both optima and redistribute posterior mass. The differences therefore explain part of the preference without serving as leave-one-out Bayes factors.
+
+\section{External information as cuts}\label{sec:cuts}
+
+\subsection{Radiation and tensor normalization}
+
+We adopt the scalar power $A_s=2.1\ten{-9}$ at $k_*=0.05\,\mathrm{Mpc}^{-1}$, consistent with the scale of the Planck analysis \cite{planck}. We impose the BK18 ceiling $r_{0.05}<0.036$ \cite{bk}. Applying this bound unchanged to spectra with a large positive tilt extrapolates the cosmology used in its determination. It functions here as a declared upper normalization at the pivot.
+
+For gravitational radiation present sufficiently early, we use the conversion in Eq.~(23) of Afzal et al.~\cite{afzal},
+\begin{equation}
+ \Delta_{\GW}=\frac{1}{U_\nu}\int Y(f)\dd\ln f,
+ \quad U_\nu=5.6\ten{-6}.
+ \label{eq:bn}
+\end{equation}
+The normalization expresses the radiation density in units of one effective neutrino species under the assumed thermal history. We give the integration limits separately for each family. Late binaries receive no such charge. For a primordial contribution added to a late one we use the primordial part alone in Eq.~\eqref{eq:bn}.
+
+The default requirement is $\Ne<0.30$, including any assigned dark radiation. This scenario cap is motivated by the sensitivity of the cosmic microwave background and light-element abundances to extra radiation. For orientation, the Planck analysis with baryon acoustic oscillations quotes $N_{\rm eff}=2.99\pm0.17$ \cite{planck}. A second cut, $\Ne<0.226$, uses the one-sided result of Yeh et al.~\cite{yeh}, Eq.~(4.5), as a sensitivity proxy with its own baseline convention. Neither cut fits a light-element or microwave-background likelihood. A source that heats different plasma components after decoupling would require a dedicated calculation.
+
+\begin{table}[b]
+\caption{Flat log-uniform upper limits at $25\Hz$. Entries are in units of $10^{-9}$. The last two rows use the revised analysis \cite{update}.}
+\label{tab:lvk}\ctab
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Observations & $\Omega_{\GW}$ & $Y$\\
+\midrule
+O1--O3 & 5.761985 & 2.65651\\
+O1--O4a & 2.787177 & 1.28500\\
+O1--O4a revised & 3.9 & 1.79806\\
+O1--O4c1 & 2.8 & 1.29091\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Interferometer limits and their epochs}
+
+The historical release G2502630-v1 \cite{gdata} gives upper limits for power laws referred to $25\Hz$. The files labeled O3 and O4a represent accumulated O1--O3 and O1--O4a observations, respectively \cite{othree,lvk}. Let $U_3(s)$ and $U_{4a}(s)$ denote linear interpolation in the tabulated slope $s$ of the corresponding limits in $\Omega_{\GW}$. The table for the earlier observations skips $s=2$. We interpolate across the gap. A log interpolation of the limit would define a different screen.
+
+The more recent analysis P2600217-v10 \cite{update} reports revised values in its Table IV. In particular, changing the removal of lines affects the comparison on the same O1--O4a data. Table~\ref{tab:lvk} distinguishes the versions. We convert the dimensionless limits using $h=0.679$ throughout this comparison, including the sensitivity calculation.
+
+
+
+Define $U_0=2.8\ten{-9}$, the flat log-uniform O1--O4c1 limit. For a tensor signal the operational ceiling is
+\begin{align}
+ L(s)&=h^2\min\{U_0,U_3(s),U_{4a}(s)\},
+ \label{eq:lvk}\\
+ &\hspace{18mm}-1.333\le s\le4.\nonumber
+\end{align}
+Outside this range we use $h^2 U_0$ alone. The comparison for a transition uses $h^2 U_0$ irrespective of slope. The test is $Y(25\Hz)<L$ with the applicable value of $L$. A spectrum with no support at the reference frequency incurs no cost from this particular test.
+
+Several issues affect the interpretation. First, the observations overlap. Taking the minimum is a conservative choice of veto in the sense of rejecting a larger set of signals. It has no new combined $95\%$ coverage. Second, the measurements constrain power-law templates across a frequency band. An amplitude at one frequency is a convenient parameter for that family. The statistic changes when a break or edge changes the relative power assigned to the rest of the band. Even the local logarithmic slope of a transferred spectrum need not coincide with its nominal power-law index. Third, using a revised flat limit alone is a useful stress test of an inequality, without reconstructing the revised curve at every slope.
+
+For example, the revised O1--O4a comparison amounts to
+\begin{equation}
+ h^2(3.9\ten{-9})=1.7980599\ten{-9}.
+ \label{eq:revised}
+\end{equation}
+We will test the tensor obstruction against the weaker bound $Y(25\Hz)\le1.7981\ten{-9}$ by itself. Any high-frequency conclusion remains conditional on applying a pointwise screen. A full treatment would evaluate the expected cross-correlation statistic for each spectrum with the actual frequency weights.
+
+\subsection{Two uses of the same thermal history}
+
+We take the temperature-dependent energy and entropy degrees of freedom $g_\rho(T)$ and $g_s(T)$ from Saikawa and Shirai \cite{saikawa}. The first, second and fourth columns of the Standard Model table give $T$ in GeV and these two effective counts. We interpolate both counts linearly in $T$. In particular, changes around the QCD crossover enter the estimates rather than being replaced by an asymptotic count.
+
+For primordial tensors we also use the second and third columns of the transfer table of Ref.~\cite{saikawa}, giving cyclic frequency and the median $D(f)=Y(f)/\PT(f)$. We interpolate $\ln D$ linearly in $\ln f$. The transfer already averages rapid oscillations. Inserting a further factor of one half would halve the inferred energy at fixed primordial power. We hold $D$ constant below the first knot at about $9.5493\ten{-10}\Hz$. The tensor budget begins at $10^{-12}\Hz$. These low-frequency choices are part of the template.
+
+The redshift of a transition at a fixed epoch and the transfer of a primordial mode entering the horizon at a frequency-dependent epoch are distinct calculations. The former uses $g_\rho$ and $g_s$ at the transition. Applying $D(f)$ to the resulting redshifted transition spectrum a second time would change its shape and units of normalization. We denote the transition dilution factor by $\mathcal D$ to keep these operations separate.
+
+\section{A finite confinement benchmark}\label{sec:wall}
+
+\subsection{Prior work and the role of lattice information}
+
+Gravitational waves from dark Yang--Mills sectors have been studied using effective potentials constrained by symmetry and lattice thermodynamics \cite{halv,huang}. In particular, Huang, Reichert, Sannino and Wang \cite{huang} already used latent heat and interface tension to estimate nucleation in the thin-wall approximation and examined alternative large-$N$ scalings. Extensions to composite dynamics and different matter representations are discussed in Refs.~\cite{rw,reichert}. A holographic description of dark $\SU(3)$ by Morgante, Ramberg and Schwaller \cite{mrs} provides a different route to the action and energy budget.
+
+The sensitivity to dynamics is especially relevant here. Huber, Phipps and Reichert \cite{huber} incorporate updated interface information into a Polyakov-loop description and find deteriorating agreement with the thin-wall approximation at large $N$. Rummukainen, Sepp\"a and Weir \cite{rsw} investigate critical bubbles directly for $\SU(8)$. Equilibrium surface and bulk observables by themselves do not determine the real-time wall speed, the prefactor of the nucleation rate or the evolution of a metastable plasma.
+
+The calculation below asks a narrower question. Given a definite central-value prescription for those equilibrium inputs and a specified map from them to a spectrum, how much power could possibly enter the NG15 grid? The finite list of inputs permits interval bounds on the predicted amplitude even in regions of very small statistical weight.
+
+\subsection{Equilibrium inputs}
+
+Let $T_c$ be the critical temperature in the dark sector, $T_{D,*}$ its temperature at the transition and $H_*$ the Hubble rate there. Define
+\begin{align}
+ \ell&=L_{\rm heat}/T_c^4,\qquad
+ s=\sigma/T_c^3,\\
+ t&=T_{D,*}/T_c,\qquad b=\beta/H_*.
+\end{align}
+Here $s$ denotes interface tension in thermal units. It is unrelated to the slope argument in Eq.~\eqref{eq:lvk}. The inverse time scale $\beta$ describes the local logarithmic growth of the nucleation rate in the approximation below.
+
+At $N=3$ we combine the continuum latent heat of Giusti et al.~\cite{giusti} with the interface value at lattice spacing $aT_c=1/5$ in Table 15 of Lucini, Teper and Wenger \cite{ltw}. The tension in this row retains finite-spacing uncertainty. At $N=4,5,8,10$ we multiply the continuum coefficients in Tables IV and VIII of Rindlisbacher, Rummukainen and Salami \cite{rrs} by $N^2$. For the intervening values $6,7,9$ and for $30$ we use their fits, Eqs.~(21) and (30),
+\begin{align}
+ s&=0.0182N^2-0.194,\\
+ \ell&=0.360N^2-1.88.
+ \label{eq:large}
+\end{align}
+The $N=30$ entry is a substantial extrapolation. Its role is to test how far the assumed map can move toward longer transitions. All nine rows receive equal prior mass. We hold the central values fixed and separate a discrete sensitivity calculation from the primary bound.
+
+\begin{table*}[!tbp]
+\caption{Central inputs and derived thin-wall quantities. The first two numerical columns are dimensionless thermodynamic data. The next three use the upper root of Eq.~\eqref{eq:tw}, the fixed action and the trace convention in Eq.~\eqref{eq:strength}. The last column identifies the source prescription.}
+\label{tab:thermal}\ctab
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrl@{}}
+\toprule
+$N$ & $\ell$ & $s$ & $t$ & $b$ & $a_D$ & Input\\
+\midrule
+\tableinput tables/thermal.tex 
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Nucleation and the choice of branch}
+
+For a spherical bubble of radius $R_b$, assume a constant surface tension and pressure difference $\Delta p=L_{\rm heat}(1-t)$. The free energy is
+\begin{equation}
+ \mathcal F(R_b)=4\pi R_b^2\sigma
+       -\frac{4\pi}{3}R_b^3\Delta p .
+\end{equation}
+Its nonzero stationary point lies at $2\sigma/\Delta p$. Substituting that radius and dividing the barrier by $T_{D,*}$ gives the thermal exponent
+\begin{equation}
+ S(t)=\frac{16\pi s^3}{3\ell^2 t(1-t)^2}.
+\end{equation}
+We prescribe $S(t)=S_*=160$. This is a fixed threshold for comparing models. The full nucleation probability depends on the prefactor, expansion rate and integrated bubble history.
+
+Assume $T_D$ cools inversely with the scale factor while nucleation begins. Neglecting the derivative of the prefactor gives $\beta/H_*=dS/d\ln t$. Differentiation at the threshold yields
+\begin{align}
+ t(1-t)^2&=\frac{16\pi s^3}{3\ell^2 S_*},
+ \label{eq:tw}\\
+ b&=S_*\frac{3t-1}{1-t}.
+ \label{eq:b}
+\end{align}
+The function $t(1-t)^2$ has derivative $(1-t)(1-3t)$. On the interval $2/3<t<1$ it decreases strictly, so a bracketing sign change selects a unique solution. This upper branch is the one encountered when cooling from coexistence. The approximation to $\Delta p$ is also most credible near that point.
+
+A convenient numerical variable is $u=1-t$. The root obeys $u^2(1-u)=\pi s^3/(30\ell^2)$ and $b=320/u-480$. This form avoids the subtraction of nearly equal temperatures when evaluating the duration. Interval bisection on $0<u<1/8$ separates all nine roots. The resulting inverse durations range from $4242.90$ to $410158.12$ as shown in Table~\ref{tab:thermal}.
+
+\begin{lemma}\label{lem:duration}
+At the fixed threshold, a root with $0.932\le t<1$ has $b>4000$.
+\end{lemma}
+\begin{proof}
+Multiply Eq.~\eqref{eq:b} by $1-t>0$. If $b\le4000$, then $160(3t-1)\le4000(1-t)$. The left side is already larger than the right at $t=0.932$ and their difference increases with $t$.
+\end{proof}
+
+Near coexistence $u$ scales at leading order as $s^{3/2}/\ell$. The leading large-$N$ terms of Eq.~\eqref{eq:large} would therefore make $u$ grow roughly linearly with $N$. This observation also gives a reason to stop the extrapolation. The approximations of a small $u$ and a thin interface relative to the critical radius cannot be justified for arbitrarily large $N$ by that same scaling.
+
+\subsection{Temperature ratio and strength}
+
+Let $T$ be the visible temperature used for redshifting and $q$ the ratio of dark to visible radiation just before energy release. We assign the deconfined sector $g_D=2(N^2-1)$ ideal degrees of freedom. For a sector remaining dark,
+\begin{equation}
+ T_{D,*}=T\left(\frac{qg_\rho}{g_D}\right)^{1/4}.
+\end{equation}
+Here $T$ ranges from $0.005$ to $10\GeV$ and $10^{-3}\le q\le1$, independently uniform in their base-ten logarithms. A given sample then fixes $T_c=T_{D,*}/t$. In the prompt visible case the redshift temperature is interpreted as the temperature after thermalization. We retain $q$ as a parameter describing the energy before this release. Relating these two epochs dynamically would require specifying a portal.
+
+We adopt a trace-based strength with a factor $1/4$ relative to the latent heat divided by radiation density. Define
+\begin{align}
+ a_D&=\frac{30\ell}{4\pi^2g_Dt^4},&
+ \alpha&=\frac{a_D q}{1+q},\label{eq:strength}\\
+ K&=\frac{\alpha}{1+\alpha}.
+\end{align}
+The conversion from $a_D$ to $\alpha$ accounts for the dark share of the total pre-release radiation. The factor $K$ divides by the post-release energy in this convention. We impose $\alpha\le1$. This restriction is automatic for the central roots but can matter for strongly supercooled variants.
+
+In using $\ell/t^4$ far below $T_c$ one is effectively retaining a fixed energy scale while the radiation density decreases. The enhancement is a feature of that prescription. It should not be read as a lattice determination of the equation of state at those temperatures.
+
+\section{Gravitational radiation from the transition}\label{sec:source}
+
+\subsection{Fluid motion and walls}
+
+We use the acoustic and envelope shapes and relativistic-wall efficiency of Caprini et al.~\cite{cap}, especially Eqs.~(7)--(10), (13)--(15) and (20). The later treatment \cite{capnew} discusses kinetic energy, source length, lifetime and the sensitivity to the strength convention. We combine the shapes with the radiation-era lifetime factor of Guo et al.~\cite{guo}. This combination is a phenomenological prescription, particularly when the driving plasma is a subdominant component.
+
+Take wall speed unity. Let $w$ be the share assigned to walls, with $w=0$ for sound, $w=1$ for the envelope and uniform $w\in[0,1]$ for a mixture. The shares used in the two amplitudes are
+\begin{align}
+ \kappa_D&=\frac{a_D}{0.73+0.083\sqrt{a_D}+a_D},\\
+ K_s&=(1-w)\kappa_D K,\qquad K_e=wK .
+\end{align}
+The efficiency is evaluated at the dark strength, whereas $K$ uses the total strength. With these conventions $K_s+K_e\le K$. A fluid efficiency specified for a single thermal bath need not hold in a decoupled sector. Keeping its argument explicit permits the numerical prescription to be changed independently of the lattice inputs.
+
+For energy remaining in dark radiation define $\mathcal R=1+q(1+a_D)$. For prompt visible thermalization set $\mathcal R=1$. The redshift factors in the amplitudes and frequencies are
+\begin{align}
+ \mathcal D&=\frac{g_\rho}{100}
+       \left(\frac{100}{g_s}\right)^{4/3}\mathcal R,\\
+ X&=\frac{T}{100\GeV}
+   \sqrt{\frac{g_\rho\mathcal R}{100}}
+   \left(\frac{100}{g_s}\right)^{1/3} b .
+\end{align}
+The two peak frequencies are
+\begin{align}
+ f_s&=1.9\ten{-5}X\Hz,\\
+ f_e&=1.65\ten{-5}\frac{0.62}{2.7}X\Hz .
+ \label{eq:positions}
+\end{align}
+The square root in $X$ reflects the expansion rate, whereas the power $1/3$ comes from entropy redshifting. In the prompt visible prescription, $T$ already describes the heated visible plasma. Including an additional factor of $\mathcal R$ would count its enhancement twice.
+
+With a dimensionless sound duration $d$ the suppression factor is \cite{guo}
+\begin{align}
+ d&=\frac{(8\pi)^{1/3}}{b\sqrt{0.75K_s}},\\
+ \Upsilon(d)&=1-(1+2d)^{-1/2}.
+\end{align}
+As $d$ tends to zero, $\Upsilon$ decreases linearly in $d$. For large $d$ it approaches unity. The amplitudes are
+\begin{align}
+ A_s^{\rm ac}&=2.65\ten{-6}\frac{\mathcal D K_s^2}{b}
+                    \Upsilon(d),\\
+ A_e&=1.67\ten{-5}\frac{0.11}{1.42}
+                \frac{\mathcal D K_e^2}{b^2}.
+ \label{eq:peaks}
+\end{align}
+We set the sound amplitude to zero for $K_s=0$ by continuity. The superscript distinguishes the acoustic amplitude from the primordial scalar amplitude $A_s$.
+
+\subsection{Spectral profiles and total energy}
+
+For $x>0$ the two dimensionless profiles are
+\begin{align}
+ S_s(x)&=x^3\left(\frac{7}{4+3x^2}\right)^{7/2},\\
+ S_e(x)&=\frac{3.8x^{2.8}}{1+2.8x^{3.8}} .
+\end{align}
+The present spectrum is
+\begin{equation}
+ Y(f)=A_s^{\rm ac} S_s(f/f_s)+A_e S_e(f/f_e).
+ \label{eq:shape}
+\end{equation}
+We add energies and neglect interference, magnetohydrodynamic turbulence and any subsequent nonstandard entropy production.
+
+The logarithmic slopes of sound and envelope have the respective forms
+\begin{align}
+ \frac{\dd\ln S_s}{\dd\ln x}
+   &=\frac{12(1-x^2)}{4+3x^2},\\
+ \frac{\dd\ln S_e}{\dd\ln x}
+   &=\frac{2.8(1-x^{3.8})}{1+2.8x^{3.8}} .
+\end{align}
+Both change sign at unity, where the profile value is one. The ultraviolet slopes approach $-4$ and $-1$. The envelope consequently has a longer high-frequency tail, affecting the integrated cost of a signal of given peak power.
+
+Define $\mathcal A_j=\int_0^\infty S_j(x)\dd\ln x$. The change of variable $v=3x^2/4$ in the acoustic integral and $v=2.8x^{3.8}$ in the envelope integral gives
+\begin{align}
+ \mathcal A_s&=\frac12\left(\frac74\right)^{7/2}
+ \left(\frac43\right)^{3/2}
+ \mathrm B\left(\tfrac32,2\right),\\
+ \mathcal A_e&=\frac{\pi(2.8)^{-\lambda}}{\sin(\pi\lambda)},
+ \quad \lambda=\frac{2.8}{3.8}.
+\end{align}
+Here $\mathrm B$ is the Euler beta function. Direct integration over log frequency gives $1.45539210$ and $1.99963227$, respectively. We use the unrounded areas in
+\begin{equation}
+ \Delta_{\GW}=\frac{\mathcal A_s A_s^{\rm ac}+
+                               \mathcal A_e A_e}{U_\nu}.
+\end{equation}
+Using the full profile in this budget is a specified extrapolation beyond the band in which the source fits are most reliable.
+
+\subsection{Radiation remaining in the dark sector}
+
+Suppose the converted energy remains in freely redshifting light degrees of freedom. Entropy conservation in the visible plasma dilutes its relative importance. In units of one neutrino species at the reference epoch we charge
+\begin{align}
+ G_\nu(T)&=\frac{g_\rho}{7/4}
+        \left(\frac{10.75}{g_s}\right)^{4/3},\\
+ \Delta_{\rm dark}&=q(1+a_D)G_\nu(T),\\
+ \Ne&=\Delta_{\rm dark}+\Delta_{\GW}.
+\end{align}
+The factor $7/4$ counts a relativistic fermion with two helicity states. Charging the full dark energy and the gravitational waves separately overestimates the total if both draw on exactly the same released energy. It defines a conservative budget for the retained-radiation case.
+
+At given $T,t,N$ and proposed $q$ the inequality can be written
+\begin{equation}
+ q<\frac{\Delta_{\max}-\Delta_{\GW}}
+             {(1+a_D)G_\nu(T)}.
+ \label{eq:qbound}
+\end{equation}
+The right-hand side depends on $q$ through the gravitational radiation. Dropping that term gives a necessary upper bound for importance sampling. Applying the full test afterwards retains the intended prior mass.
+
+For prompt visible thermalization we count only $\Delta_{\GW}$. A pure confining gauge theory can instead produce massive glueballs. Such relics do not redshift as radiation throughout their history. To apply either of our prescriptions one would have to provide a decay or conversion mechanism, with the appropriate lifetime and branching fractions. The abundance of stable glueballs is outside this calculation.
+
+\section{Why the central signals miss every bin}\label{sec:floor}
+
+\subsection{A uniform bound}
+
+The strong suppression is a consequence of two uses of $b$. Dividing the amplitude by $b$ or $b^2$ reduces even an optimally placed peak. Multiplying its position by $b$ simultaneously forces the low-frequency tail into the observed band. This second effect is needed to compare with the very small grid floor at the fundamental.
+
+\begin{theorem}[Central thin-wall bound]\label{th:thin}
+Take any row of Table~\ref{tab:thermal}, the temperature and energy ranges of Sec.~\ref{sec:wall}, either redshift prescription, and $0\le w\le1$. With Eq.~\eqref{eq:shape} the transition alone satisfies
+\begin{align}
+ Y(f)&<4\ten{-11}\quad (f>0),\\
+ \frac{Y(f_i)}{C_i\,10^{-18}}&<0.001132,
+                 \quad i=1,\ldots,30 .
+ \label{eq:thin}
+\end{align}
+The second inequality uses $C_i$ in inverse seconds squared.
+\end{theorem}
+
+\begin{proof}
+The bracketed roots have $t>0.932$, so Lemma~\ref{lem:duration} gives $b>4000$. The central inputs give $0<a_D<0.19$. As $q\le1$, we have $\alpha\le a_D/2$ and both $K_s$ and $K_e$ are below $0.1$.
+
+For each thermal-table cell meeting the allowed temperature interval take the hull of its endpoint values separately for $g_\rho$ and $g_s$. Linear interpolation stays in that hull. The $1455$ cells give $g_\rho>10$, $g_s<100$ and
+\begin{equation}
+ \frac{g_\rho}{100}(100/g_s)^{4/3}<2.2.
+\end{equation}
+Since $1\le\mathcal R\le 2+a_D$, we can use $\mathcal D<6$ in both histories. These ranges and the root brackets are numerical premises checked by interval arithmetic.
+
+Using $\Upsilon\le1$ and the profile maxima, the contributions are bounded above by
+\begin{align}
+ B_s&=\frac{2.65\ten{-6}\cdot6}{100\cdot4000},\\
+ B_e&=\frac{1.3\ten{-6}\cdot6}{100\cdot(4000)^2}.
+\end{align}
+Here $1.67\ten{-5}(0.11/1.42)<1.3\ten{-6}$. The sum $B_s+B_e$ is less than $4\ten{-11}$. No coincident peaks or simultaneous maximization of the shares are needed.
+
+For the frequency bound use
+\begin{equation}
+ X>X_{\min}=\frac{0.005}{100}\sqrt{0.1}\cdot4000 .
+\end{equation}
+Let $s_0,e_0$ be the two frequencies in Eq.~\eqref{eq:positions} and its preceding equation evaluated at $X_{\min}$. Dropping positive denominator terms from the profiles gives
+\begin{align}
+ Y(f)&\le B_s(7/4)^{7/2}(f/s_0)^3 \nonumber\\
+     &\quad +3.8 B_e(f/e_0)^{2.8}.
+ \label{eq:lowtail}
+\end{align}
+Dividing by the grid floor leaves a sum of positive powers of inverse frequency, with exponents $2$ and $2.2$. Its maximum is at the fundamental. Evaluating with the stored frequencies gives a ratio bounded there by $0.00113125$. The separate interval evaluations at all 30 frequencies verify Eq.~\eqref{eq:thin}.
+\end{proof}
+
+\begin{figure*}[!tbp]
+\centering
+\fig{duration}
+\caption{From equilibrium inputs to a bound on the timing signal. (a) Inverse duration on the upper branch. Horizontal spacing is categorical. The square marks the extrapolated $N=30$ entry and the dashed line is the common lower bound. (b) The right side of Eq.~\eqref{eq:lowtail} divided by the lower grid power at each stored frequency. The dashed line at unity marks the start of KDE support. The bound applies to each of the nine rows and to either redshift prescription.}
+\label{fig:duration}
+\end{figure*}
+
+The margin in Fig.~\ref{fig:duration} is deliberately conservative. For example, the proof uses the smallest duration parameter for every rank and replaces both conversion efficiencies by common upper estimates. Those choices can be made independently because the goal is an envelope. Treating them as the spectrum of an actual parameter point would have no justification.
+
+\subsection{What the floor does to an evidence}
+
+All isolated central transitions have the same finite log likelihood by Eq.~\eqref{eq:floor},
+\begin{equation}
+ \ln\LL_{\rm low}=\sum_{i=1}^{14}d_i(-9)
+                  \simeq -87.37792.
+\end{equation}
+Hence the joint evidence is exactly this likelihood times the prior probability of surviving the cuts, within the adopted compression. A more precise computation of $Y_i$ far below the floor could not improve a likelihood ranking of these spectra. In particular any isolated best-fit parameters returned on this plateau are arbitrary.
+
+For the thin dark case we can check the surviving mass independently. Ignore the very small $\Delta_{\GW}$ for this estimate and set $q_0=\Delta_{\max}/[(1+a_D)G_\nu]$. The fraction of the allowed three-decade prior in $q$ is then
+\begin{equation}
+ v(T,N)=\min\left(1,\max\left(0,1+
+                           \frac{\logt q_0}{3}\right)\right).
+\end{equation}
+Average $v$ over $\ln T$ and the nine equally weighted rows. Numerical quadrature gives $0.595065$ and predicts $\ln Z\simeq-87.89701$. The full dark mixture gives $-87.89719$. The small difference is consistent with the precision of the prior integrations. The visible thin mixture retains the floor score.
+
+If a fixed binary signal is added, energies rather than logarithms add in each bin. In principle an arbitrarily small extra contribution can change a point just at a grid boundary. The numerical comparison is more useful here than assuming exact factorization. The thin dark mixture plus binaries has $0.596$ times the fixed-only evidence. This tracks the thermal survival fraction. There is no indication that a second component has supplied substantial resolved power.
+
+\subsection{Finite changes in the inputs}
+
+We vary the two equilibrium coefficients independently by $\pm10\%$, replace $160$ by $120$ or $200$, and evaluate each corner on $250$ log-spaced temperatures with $q=1$. For each of the two redshift prescriptions we add full sound and full envelope contributions as a deliberately generous test. This double use of the energy goes beyond the share rule in the primary model.
+
+The smallest sampled $b$ is $1988.44$ and the largest sampled ratio to the local grid floor is $2.03\ten{-5}$. The smaller duration parameter violates a premise of Theorem~\ref{th:thin}. The fact that this finite test still falls short is informative about the scale of the deficit. It does not extend the theorem to a continuum of perturbed inputs. Nor does an arbitrary rectangular variation encode correlations or uncertainties of the lattice measurements.
+
+\section{Relaxing the duration and energy disposal}\label{sec:relax}
+
+\subsection{A different dynamical hypothesis}
+
+In the relaxed family $t$ is uniform on $[0.35,1]$ and $\logt b$ is uniform between $\logt3$ and $5$. They are independent of one another and of the previous parameters. We retain $\ell$, $g_D$ and the strength and redshift conventions. Once Eq.~\eqref{eq:tw} is released, the interface tension no longer predicts a duration. The rank dependence remaining in the amplitude is largely through $\ell/(N^2-1)$.
+
+This change permits much stronger and slower signals. At fixed $T,q,N$ a decrease of $t$ increases $a_D$ as $t^{-4}$. It can improve conversion into fluid energy while increasing the charge in Eq.~\eqref{eq:qbound}. A decrease of $b$ reduces both peak frequencies and increases both amplitudes. In addition it raises the sound lifetime at fixed $K_s$. These correlated changes explain why a phenomenological fit might favor simultaneous departures from both central predictions.
+
+\begin{table*}[!tbp]
+\caption{Marginal posterior medians of the isolated relaxed variants under HD14, using the original priors and the default cuts. $T$ is in GeV. In a visible history only the gravitational radiation is charged. Entries in a row are separate marginal summaries and need not form a viable point together.}
+\label{tab:budget}\ctab
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source & $\logt(T/\mathrm{GeV})$ & $\logt q$ & $t$ & $\logt b$ & $\Ne$ & $\Delta_{\GW}$\\
+\midrule
+\tableinput tables/budget.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:budget} shows where the relaxed model obtains its likelihood. The dark sound case has median $t=0.378$, $b\simeq3.45$ and $\Ne=0.275$. It uses much of the available radiation budget, although gravitational waves contribute very little of that charge. The posterior pushes close to the lower bounds on both $t$ and $b$. Shifting these bounds would change the sampled model. At such strong supercooling the temperature history during percolation deserves separate treatment.
+
+\subsection{The cost of a dark remnant}
+
+Independent integration of the dark acoustic model gives
+\begin{align}
+ \ln Z(0.30)&=-15.7233\pm0.0009,\\
+ \ln Z(0.226)&=-18.3146\pm0.0018.
+\end{align}
+These estimates include the fraction of $q$ prior excluded by the necessary non-wave condition. The corresponding values from the primary sampling scheme are $-15.7224$ and $-18.3141$. The change with the cap is much larger than the difference between integration schemes.
+
+The dark remnant raises an obstacle that a simple bound on the integrated gravitational radiation would miss. In order to increase $\alpha$ with small $q$, the fit can lower $t$, yet the quantity $q a_D$ then grows in the relic charge as well. The same energy release that helps the acoustic amplitude also uses the budget. A model that efficiently removes the dark component before the radiation constraint acts changes both sides of this competition.
+
+\subsection{Prompt thermalization}
+
+For the visible sound model the median $t$ rises to $0.485$ and the median $b$ to about $7.04$. The median extra radiation is only $0.0020$. The source can employ a larger dark share before release. At similar peak positions the model therefore has appreciably more prior volume than the persistent dark case.
+
+\begin{table}[!htbp]
+\caption{Relaxed visible transitions from independent importance sampling. Errors quoted in the text measure integration scatter. The controls are integrated by translated knots.}
+\label{tab:visible}\ctab
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Channel & $\ln Z$ & $Z/Z_{\rm fixed}$ & $Z/Z_{\rm free}$\\
+\midrule
+Sound & $-7.03964$ & $1.2922$ & $0.2233$\\
+Envelope & $-7.63630$ & $0.7115$ & $0.1229$\\
+Mixture & $-7.28541$ & $1.0106$ & $0.1746$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The visible comparison in Table~\ref{tab:visible} uses common integration points for all wall prescriptions. The respective standard errors in the log evidences are $0.00274$, $0.00442$ and $0.00473$. For the strongest variant,
+\begin{equation}
+ \frac{Z_{\rm visible\ sound}}{Z_{\rm fixed}}
+       =1.2922\pm0.0035.
+\end{equation}
+Against the free power law its evidence is smaller by more than a factor of four. The modest gain over fixed slope cannot be assigned to the thin-wall calculation. The rank label persists, but the parameter responsible for most of the thin-wall suppression has become a free coordinate.
+
+Fujikura et al.~\cite{fuji} previously examined a confining transition, unequal temperatures, dark and visible decay, and an astrophysical contribution in the NG15 setting. Their nearly conformal dynamics differ from the equilibrium pure-gauge prescription. Prompt transfer to visible radiation is a physical assumption in either setting. A concrete realization would need a consistent entropy history, viable particle lifetimes, a percolation calculation and wall dynamics. The fits here constrain a set of effective spectra conditional on that assumption.
+
+\section{Blue tensors and horizon entry}\label{sec:tensor}
+
+\subsection{Which power is blue}
+
+For both histories we give the primordial dimensionless power summed over helicities a constant tilt $n=n_T$,
+\begin{align}
+ \PT(f)&=r A_s(f/f_*)^n,\qquad f\le E,\\
+ f_*&=\frac{0.05c}{2\pi\,\mathrm{Mpc}}
+       \simeq 7.7314383\ten{-17}\Hz .
+ \label{eq:pivot}
+\end{align}
+The scale factor today is unity. The primordial power is set to zero above $E$. We take $0\le n\le4$ and $10^{-24}\le r<0.036$. The tilt is uniform and $r$ is log uniform. We draw $\Treh$ independently, log uniform from $0.005$ to $10^9\GeV$. These ranges define a test of possible outputs, without imposing a relation between $r$, the energy at the end of inflation and reheating.
+
+Even when the primordial spectrum is an exact power law, the present logarithmic slope on the radiation branch is $n+\dd\ln D/\dd\ln f$. The transfer varies appreciably across the first few harmonics. Identifying a local fitted value of $5-\gamma$ with a primordial tilt would absorb this variation into $n$. An abrupt change in the horizon-entry history would introduce another bias.
+
+The use of pulsar, interferometer and radiation constraints on blue tensors has a long history. Kuroyanagi, Takahashi and Yokoyama \cite{kt1,kt2} examined high-frequency suppression and the thermal history, including an earlier NANOGrav interpretation. Vagnozzi \cite{vag} studied a steep NG15 spectrum with low reheating under a different prescription. Ben-Dayan et al.~\cite{bd1} explored the interplay of normalization, tilt, temperature and equation of state. These precedents motivate keeping separate the normalization at the pivot, growth within the PTA band and suppression at higher frequencies.
+
+\subsection{The reheating frequency}
+
+Let $a_R$ and $H_R$ denote the scale factor and Hubble rate at the start of radiation domination. For a plasma of temperature $T=\Treh$ and conserved comoving entropy thereafter,
+\begin{align}
+ \frac{a_R}{a_0}&=\frac{T_{\gamma0}}{T}
+                 \left(\frac{g_{s0}}{g_s(T)}\right)^{1/3},\\
+ \hbar H_R&=\sqrt{\frac{\pi^2g_\rho(T)}{90}}
+                  \frac{T^2}{\overline M_{\rm Pl}} .
+\end{align}
+The Hubble rate here is in inverse seconds. We set $T_{\gamma0}=2.34865\ten{-13}\GeV$, $g_{s0}=3.931$, $\overline M_{\rm Pl}=2.435\ten{18}\GeV$ and $\hbar=6.582119569\ten{-25}\,\mathrm{GeV\,s}$. The observed cyclic frequency corresponding to horizon entry at this transition is
+\begin{equation}
+ f_R=\sqrt{\frac{g_\rho(T)}{90}}
+ \frac{T T_{\gamma0}}{2\hbar\overline M_{\rm Pl}}
+ \left(\frac{g_{s0}}{g_s(T)}\right)^{1/3}.
+ \label{eq:fr}
+\end{equation}
+Here the factor of $\pi$ in the Hubble rate cancels the one in $a_R H_R/(2\pi a_0)$. Keeping this conversion synchronized with Eq.~\eqref{eq:pivot} is important when an edge is compared with individual harmonics.
+
+\subsection{Two endpoints and the expansion convention}
+
+Set $R=f_R$. In the hard case $E=R$. In the matter-dominated case, abbreviated MD, $E=e^5R$. The response per unit $r$ is
+\begin{equation}
+ \frac{K(f)}{A_s(f/f_*)^n}=
+ \begin{cases}
+ D(f),&f\le R,\\
+ D(R)(R/f)^2,&R<f\le E,\\
+ 0,&f>E .
+ \end{cases}
+ \label{eq:tensor}
+\end{equation}
+This use of $K$ denotes a frequency response, distinct from the energy share in the transition calculation. We take $Y=rK$. The upper frequency itself belongs to the signal. The second branch is empty for the hard case. For MD it has the continuous matching value at $R$ and holds the entry transfer fixed there.
+
+To understand the exponent, observe that during a pressureless era the background redshifts as $a^{-3}$, whereas a subhorizon freely propagating wave redshifts as $a^{-4}$. The fractional energy consequently decreases as $a^{-1}$ from entry to reheating. Since $aH\propto a^{-1/2}$, a mode with $f>R$ enters at $a_{\rm in}/a_R=(R/f)^2$. This gives the suppression in Eq.~\eqref{eq:tensor}. We ignore a smooth crossing region and any additional particle thresholds during the pressureless stage.
+
+If the earliest supported mode enters at $a_E$, then
+\begin{equation}
+ \ln(E/R)=\tfrac12\ln(a_R/a_E).
+\end{equation}
+Thus $\ln(E/f_R)=5$ corresponds to \emph{ten e-folds of expansion}. Afzal et al.~\cite{afzal} considered finite endpoints and histories with zero, five and ten expansion e-folds. The ten-e-fold duration already has a precedent. Our particular choices are the sharp matching, fixed tail transfer and a span independent of the other parameters.
+
+The primordial power ends at the same frequency as the propagated spectrum. In a separate test we impose
+\begin{equation}
+ \PT(E)<1.
+ \label{eq:unit}
+\end{equation}
+For $n\ge0$ this bounds the primordial power throughout the supported range. It is a useful necessary check on a weak-signal interpretation, with no assurance of perturbative control close to unity. Transfer suppression can keep $Y(E)$ small while $\PT(E)$ becomes very large. An integrated bound on $Y$ alone can therefore fail to diagnose loss of validity of linear propagation.
+
+\subsection{An elementary integral on the physical knots}
+
+Define $I=\int_{10^{-12}\Hz}^{E} K(f)\dd\ln f$ and let $K_a,K_b$ be positive values on either side of one log-linear segment of width $d=\ln(f_b/f_a)$. Its contribution is
+\begin{equation}
+ I_{ab}=d K_a\exr\big(\ln(K_b/K_a)\big).
+ \label{eq:segment}
+\end{equation}
+The formula follows by the same calculation as Eq.~\eqref{eq:mass}. The two interpolations are made in different variables. For likelihood quantiles we interpolate in $\logt\rho$. For thermal propagation we interpolate in $\ln f$.
+
+Sum over all transfer knots below $R$, adding the lower limit and the final partial cell ending at $R$. For MD add
+\begin{equation}
+ I_{\md}=5K(R)\exr\big(5(n-2)\big).
+ \label{eq:mdi}
+\end{equation}
+In particular the tail contributes exactly $5K(R)$ at $n=2$. This smooth limit is useful for detecting a removable pole in a numerical implementation. The hard case has no additional integral. The budget is $\Ne=rI/U_\nu$ in either case.
+
+\section{An obstruction to extension through the interferometer band}\label{sec:growth}
+
+\subsection{From the second harmonic to 25 Hz}
+
+A signal with $E\ge25\Hz$ must have $R\ge25 e^{-5}\Hz$. This is already far above $f_2=3.95365\nHz$. The second harmonic is then necessarily on the radiation branch, irrespective of how much of the pressureless tail lies below the interferometer frequency. This observation removes the unknown temperature from the low-frequency normalization.
+
+Let $F=25\Hz$ and $D_i=D(f_i)$. A useful way to express the frequency lever arm is
+\begin{align}
+ \frac{Y(F)}{Y_2}&=g\,d_D,\label{eq:grow}\\
+ g&=(F/f_2)^n\min(1,R^2/F^2),\\
+ d_D&=D(\min(F,R))/D_2 .
+\end{align}
+The bound $E\ge F$ implies a worst possible suppression $e^{-10}$ in $g$. In the hard case the suppression is unity. The transfer factor is bounded separately, so the argument continues to apply if the precise thermal steps shift while their extrema stay in the same range.
+
+\begin{theorem}[Extension test]\label{th:blue}
+Assume the pivot normalization and transfer of Sec.~\ref{sec:tensor}, either history in Eq.~\eqref{eq:tensor}, $E\ge25\Hz$ and the interferometer screen of Eq.~\eqref{eq:lvk}. Then
+\begin{equation}
+ Y_2<10^{-10}.
+\end{equation}
+The same implication holds if the only interferometer condition is $Y(25\Hz)\le1.7981\ten{-9}$.
+\end{theorem}
+
+\begin{proof}
+Split the tilt range at $n=0.75$. Below and including that tilt, the largest possible amplitude at $f_2$ is limited by the pivot. The measured frequencies and tabulated transfer give
+\begin{align}
+ (f_2/f_*)^{0.75}&<604720,\\
+ D_2&\simeq1.0312824\ten{-6}.
+\end{align}
+Using the central transfer gives $Y_2<4.715\ten{-11}$. Even the looser product
+\begin{equation}
+ 0.036\cdot620000\cdot(2.1\ten{-9})
+              (1.1\ten{-6})
+\end{equation}
+is below $10^{-10}$. This part of the proof does not use LVK.
+
+For $n>0.75$, the bare growth from $f_2$ to $F$ exceeds $2.24\ten{7}$. More precisely the value at the split is about $22423639.41$. Including the maximum pressureless attenuation still gives
+\begin{equation}
+ g\ge (F/f_2)^{0.75}e^{-10}>1018.
+\end{equation}
+Every transfer knot has $D>D_2/2$, and the log-linear interpolant stays between endpoint values. The actual minimum ratio is above $0.6568$. Allowing just $g\ge900$ and $d_D\ge1/2$, the proposed target would imply
+\begin{equation}
+ Y(F)\ge10^{-10}\cdot900/2=4.5\ten{-8}.
+ \label{eq:contra}
+\end{equation}
+The common flat limit in energy units is $1.2909148\ten{-9}$. The revised historical screen of Eq.~\eqref{eq:revised} is weaker and still contradicts Eq.~\eqref{eq:contra}.
+\end{proof}
+
+The proof also covers uninterrupted radiation entry through $F$ by setting the suppression to unity and evaluating the transfer at $F$. The choice of $0.75$ is a convenient separating value. It is not a fitted critical index. Numerically the HD marginal has
+\begin{equation}
+ F_2(10^{-10})\simeq0.0001858181.
+\end{equation}
+This number quantifies how low the target is on the released probability scale. It is neither the posterior probability of an unbroken history nor a frequentist significance for its rejection.
+
+\subsection{Scope of the contradiction}
+
+The high-tilt branch does not require the radiation integral or the unit power condition. It compares two amplitudes. In particular a change of the infrared integration limit cannot rescue a history violating Eq.~\eqref{eq:contra}. A break in the primordial tilt, an entropy release or a longer pressureless stage could alter the growth bound. A cutoff below $F$ simply removes the high-frequency premise.
+
+In Lean, \texttt{blueNoGo} uses the stricter bound $13/10^{10}$ appropriate to the common screen. It would be invalid to insert the revised flat limit into that premise without further argument. For the latter we reuse the lower bound in Eq.~\eqref{eq:contra} and compare it directly with Eq.~\eqref{eq:revised}. The independent interval program performs both comparisons. This separates the numerical robustness of the implication from the modeling issue of using a broadband limit at one frequency.
+
+\section{Solving for the hard-cutoff window}\label{sec:window}
+
+\subsection{Eliminating the overall amplitude}
+
+At fixed $n,T$ define
+\begin{align}
+ K_i&=K(f_i),\quad J=K(25\Hz),\\
+ P&=A_s(E/f_*)^n,\quad B=U_\nu\Delta_{\max}.
+\end{align}
+Then $rI$ is the integrated energy, $rJ$ the interferometer prediction and $rP$ the edge power. We use $s=n$ for $25\Hz\le R$ and $s=n-2$ on the MD branch when evaluating $L$. If the edge lies below $25\Hz$, the chosen slope cannot affect feasibility because $J=0$.
+
+\begin{proposition}[Amplitude interval]\label{prop:interval}
+For the external tests alone the allowed interval is $10^{-24}\le r<U$, where
+\begin{equation}
+ U=\min\{0.036,B/I,L/J\}.
+ \label{eq:upper}
+\end{equation}
+Omit $L/J$ at $J=0$. Insert $1/P$ in the minimum for the unit power condition. For positive marginal targets in a set $\mathcal I$ of supported modes, define
+\begin{align}
+ r_-&=\max\{10^{-24},\max_{i\in\mathcal I}a_i/K_i\},\\
+ r_+&=\min\{U,\min_{i\in\mathcal I} b_i/K_i\}.
+ \label{eq:intersection}
+\end{align}
+A solution exists precisely when $r_-<r_+$, in which case every $r\in[r_-,r_+)$ is a solution. A missing mode with a required positive lower target makes the set empty.
+\end{proposition}
+
+\begin{proof}
+Each cut is linear in $r$. The integral $I$ and $P$ are positive. Division by them preserves strict inequalities. For $J=0$ the condition $rJ<L$ holds for every $r$ since $L>0$. Otherwise divide by $J$. For each positive $K_i$ the marginal interval supplies one weak lower and one strict upper inequality. Intersecting them gives the stated endpoints. The lower endpoint itself witnesses nonemptiness when it is below the upper one. Equality cannot suffice.
+\end{proof}
+
+For the test $Y_2\ge10^{-10}$ one includes only $10^{-10}/K_2$ in the lower maximum in addition to the prior floor. The distinction between upper and lower inequalities becomes important at a mode entering support. A model can move discontinuously from zero power to a positive band at the exact edge. An interpolated map of viable grid points can blur this change. Equations~\eqref{eq:upper} and \eqref{eq:intersection} apply at arbitrary input coordinates.
+
+\subsection{Projection onto the tilt}
+
+The hard spectrum must reach $f_{14}$ to pass every band. Solving Eq.~\eqref{eq:fr} for $R=f_{14}$ gives approximately $1.110624\GeV$. At or above this edge all 14 mode responses are independent of temperature. Their log-amplitude bounds are straight lines in $n$. Set
+\begin{align}
+ A_i&=\ln\frac{a_i}{A_sD_i},&
+ B_i&=\ln\frac{b_i}{A_sD_i},\\
+ c_i&=\ln(f_i/f_*).
+\end{align}
+Include the log prior endpoints as a further pair with $c=0$. For every ordered pair of lower and upper lines we require
+\begin{equation}
+ A_i-B_j<n(c_i-c_j).
+ \label{eq:project}
+\end{equation}
+A positive difference of slopes produces a lower limit on tilt and a negative difference an upper limit. Equal slopes require $A_i<B_j$. The intersection of these half-lines gives the numerical band-and-prior projection
+\begin{equation}
+ 1.20338<n<3.06827
+ \label{eq:tilt}
+\end{equation}
+to the precision displayed. At the lower crossing the lower target of bin 8 meets the upper target of bin 1. At the upper crossing the binding bins are 2 and 13, respectively. These identities can be checked directly from the frequency table. Rounding the endpoints in Eq.~\eqref{eq:tilt} is unsuitable for deciding membership very near a crossing.
+
+If the edge just reaches $f_{14}$, the last upper band implies $\PT(E)\le b_{14}/D_{14}<0.23$. Throughout Eq.~\eqref{eq:tilt}, the integrated energy then satisfies
+\begin{equation}
+ rI\le\frac{1.307\ten{-6}\cdot0.23}{n}.
+\end{equation}
+This follows by bounding the transfer and integrating $(f/E)^n$ from zero. The result is below even the tighter radiation budget, and there is no interferometer response. Thus every interior tilt is attainable at the threshold edge under the adopted interpolation. At larger temperature the external upper bounds must be applied again.
+
+\begin{figure*}[!tbp]
+\centering
+\fig{window}
+\caption{Geometry of the hard-cutoff solution. (a) Width $\logt(r_+/r_-)$ at $E=f_{14}$ for the 14 marginal tests and the prior. Changes of slope identify changes of the active bound. (b) At $n_T=2.25$, the shaded region begins when all modes have support. The lower and dashed upper horizontal lines come from bins 2 and 9. The falling curve is the unit edge-power ceiling. At this tilt the radiation bound is weaker throughout the shaded region. The marked point uses $\Treh=1.2\GeV$.}
+\label{fig:window}
+\end{figure*}
+
+\subsection{A surviving point and its neighborhood}
+
+Consider the specific hard cutoff
+\begin{align}
+ r&=1.35\ten{-12},\quad n_T=2.25,\nonumber\\
+ \Treh&=1.2\GeV .
+\end{align}
+The corresponding $E=R=29.95868\nHz$ exceeds $f_{14}$. The direct calculation gives
+\begin{align}
+ Y_2&=6.46535\ten{-10},\quad Y(25\Hz)=0,\nonumber\\
+ \Ne&=0.00379002,\quad \PT(E)=0.0597232.
+\end{align}
+All 14 marginal CDFs fall between $0.17532$ and $0.92094$. The log likelihood is about $-0.202$. Table~\ref{tab:witness} lists the predictions against the actual marginal bands.
+
+\begin{table*}[!tbp]
+\caption{Central HD marginal bands and two examples, using the same mode definitions as Fig.~\ref{fig:bands}. All powers are multiplied by $10^9$. $F$ is the normalized HD marginal CDF at the indicated prediction. The MD column uses $r=0.0011$, $n_T=1.10$ and $\Treh=0.70\GeV$. The two predictions are evaluated separately.}
+\label{tab:witness}\ctab
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{HD marginal} & \multicolumn{2}{c}{Hard cutoff} & \multicolumn{2}{c}{MD tail}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$i$ & $f_i$ (nHz)& $2.5\%$ & $50\%$ & $97.5\%$ & $10^9Y_i$ & $F$ & $10^9Y_i$ & $F$\\
+\midrule
+\tableinput tables/witness.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The example has a finite neighborhood. Fixing tilt and temperature as above gives the capped interval
+\begin{equation}
+ 10^{12}r\in[0.672122,2.954118)
+ \label{eq:slice}
+\end{equation}
+to the indicated precision. The lower endpoint comes from bin 2 and the upper from bin 9. Before imposing the bands, the radiation ceiling is $1.06860\ten{-10}$ in $r$ and the power ceiling is $2.26043\ten{-11}$. The bands narrow the amplitude range to about $0.643$ decades. This width is a property of the slice and the chosen marginal levels. It is not a posterior mass.
+
+At this fixed tilt one can also solve for the maximum permitted edge at each amplitude,
+\begin{equation}
+ E<f_*(r A_s)^{-1/2.25}.
+\end{equation}
+The unit ceiling starts cutting into the band interval at about $74.01\nHz$ and exhausts it at about $142.91\nHz$. For the chosen witness amplitude the corresponding upper edge is $104.82\nHz$. Over this slice $\PT(E)<1$ implies $rI<1.307\ten{-6}/2.25$, safely within the budget. Figure~\ref{fig:window} shows how support and edge power act at opposite ends of this frequency interval.
+
+This construction does not explain why a source should end sharply. A finite transition width could alter the last harmonics and the integrated charge. The calculation establishes existence for a phenomenological template. The amplitude, tilt and cutoff would have to be produced together in a specific early-universe model.
+\section{A two-bin obstruction for a pressureless tail}\label{sec:pair}
+
+\subsection{The competing demands of growth and edge power}
+
+The pressureless model has more support at high frequencies than a hard cutoff at the same $R$. For $n<2$ the transferred energy decreases on the tail, even as the primordial power grows. This makes an integrated energy bound relatively easy to satisfy. Conversely, lowering $R$ to keep $\PT(E)$ modest risks losing the required growth between the first and eighth harmonic.
+
+Two numerical inequalities suffice to turn this observation into a test over the whole parameter domain. Evaluating the marginal CDFs by partial-cell integration gives
+\begin{align}
+ F_1(4.6\ten{-10})&=0.9785520\ \text{(rounded)},\\
+ F_8(3.5\ten{-9})&=0.0235730\ \text{(rounded)}.
+\end{align}
+Since the first is above $0.975$ and the second below $0.025$, passing both bands requires
+\begin{equation}
+ Y_1\le4.6\ten{-10},\qquad Y_8\ge3.5\ten{-9}.
+ \label{eq:demands}
+\end{equation}
+The actual quantiles imply the stronger ratio $Y_8/Y_1>8.2207$. We will use the weaker inequalities so that the required numerical precision is transparent.
+
+The second ingredient concerns the transfer. Its smallest observed logarithmic slope on the piecewise log-linear table is about $-0.29351$. For an interval check we only need
+\begin{equation}
+ f^{0.85}D(f)\ \text{strictly increasing}.
+ \label{eq:mono}
+\end{equation}
+Indeed, for each adjacent pair of frequencies $v_j,v_{j+1}$ we check
+\begin{equation}
+ \ln\frac{D(v_{j+1})}{D(v_j)}
+      +0.85\ln\frac{v_{j+1}}{v_j}>0.
+\end{equation}
+Log-linear interpolation propagates the sign over the entire cell. The constant extension below the first knot also satisfies Eq.~\eqref{eq:mono}. In particular $f^2D(f)$ increases.
+
+\begin{theorem}[Pressureless pair test]\label{th:pair}
+For Eq.~\eqref{eq:tensor} with $\ln(E/R)=5$, no amplitude, tilt and reheating temperature in the specified domain simultaneously satisfy the HD marginal bands for modes 1 and 8 and $\PT(E)<1$.
+\end{theorem}
+
+\begin{proof}
+If $E<f_8$, then $Y_8=0$ already fails. Otherwise both bins are supported. We split at $n=1.15$.
+
+For $n\le1.15$ and $R\ge f_8$, the ratio is bounded by
+\begin{equation}
+ \frac{Y_8}{Y_1}\le
+ \left(\frac{f_8}{f_1}\right)^{1.15}\frac{D_8}{D_1}
+ \simeq 7.35708.
+\end{equation}
+For $f_1\le R<f_8$ the same ratio at a given tilt acquires a multiplier $R^2D(R)/(f_8^2D_8)\le1$. For $R<f_1$ both modes lie on the tail and their ratio is at most $(f_8/f_1)^{-0.85}$. Hence in every low-tilt case $Y_8\le7.5Y_1$. With Eq.~\eqref{eq:demands} this gives $Y_8\le3.45\ten{-9}$, too small.
+
+For $n>1.15$ and $R\ge f_8$,
+\begin{equation}
+ \frac{Y_8}{\PT(E)}=D_8(f_8/E)^n
+                    \le D_8 e^{-5.75}.
+\end{equation}
+For $R<f_8$ set $z=f_8/R$. Support implies $1<z\le e^5$. By Eq.~\eqref{eq:mono}, $D(R)\le D_8 z^{0.85}$. Combining this with the tail suppression gives
+\begin{align}
+ \frac{Y_8}{\PT(E)}
+ &=D(R) z^{-2}(z/e^5)^n\nonumber\\
+ &\le D_8 z^{0.85-2}(z/e^5)^{1.15}\nonumber\\
+ &=D_8 e^{-5.75}<3\ten{-9}.
+\end{align}
+The powers of $z$ cancel exactly. Numerically the common upper coefficient is about $2.55518\ten{-9}$. The unit power ceiling therefore contradicts the eighth-bin lower requirement. This exhausts the two tilt regimes.
+\end{proof}
+
+The split was chosen to leave a strict low-tilt ratio margin and a compatible high-tilt transfer inequality. It avoids interpolation in a three-dimensional parameter scan. The result requires neither the pivot ceiling nor LVK. It is specific to the tail length, the fixed transfer at $R$, the adopted propagation exponent and the two bands.
+
+\subsection{Examples on either side of the power cut}
+
+At $r=0.0011$, $n_T=1.10$ and $\Treh=0.70\GeV$ the edge is at $2.56114\ten{-6}\Hz$. The model has $\Ne=0.001076$ and $\PT(E)=0.86259$. It passes 13 of the 14 bands. Only bin 8 fails, with predicted $Y_8=2.57101\ten{-9}$. Its CDF lies just below the lower probability boundary in Fig.~\ref{fig:bands}. This example also illustrates the caution needed for a power close to unity.
+
+At $r=3.30\ten{-12}$, $n_T=2.20$ and $\Treh=0.65\GeV$, all 14 bands can be met. The edge is $2.37371\ten{-6}\Hz$ and $\Ne=0.017745$. The formal extrapolation gives $\PT(E)\simeq817.52$. An acceptable radiation integral and a log likelihood of $0.916$ coexist with a failure of perturbative normalization by more than two orders of magnitude.
+
+Both cases have zero response at $25\Hz$. The first shows how an MD spectrum can have nonzero likelihood under the cap despite the two-bin obstruction. The second shows precisely which assumption permits a simultaneous fit when the cap is removed.
+
+\section{Model comparison}\label{sec:compare}
+
+\subsection{What is averaged}
+
+Table~\ref{tab:models} gives the primary numerical comparison. We retain separate entries for different thermal histories and wall prescriptions. We assign no odds to the choice among these models. An evidence for the union of several variants would require a distribution over the variants as well as over their continuous parameters.
+
+\begin{table*}[!tbp]
+\caption{Primary HD14 integrations for 18 models. Differences subtract the indicated log evidence in the same compression. SE denotes the estimated numerical standard error in $\ln Z$. The maximum is the highest log likelihood located, without a prior-volume penalty. The last column gives the effective count of weighted integration points, rounded to integers. Independent refinements of the controls and visible channels are given separately in Tables~\ref{tab:astro} and \ref{tab:visible}.}
+\label{tab:models}\ctab
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Model & $\ln Z$ & SE & $\Delta_{\rm fixed}$ & $\Delta_{\rm free}$ & $\max\ln\LL$ & Effective count\\
+\midrule
+\tableinput tables/primary.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The two free peaks provide a control on shape. For each profile we sample $\logt Y_{\rm peak}$ uniformly from $-13$ to $-5$ and $\logt(f_{\rm peak}/\mathrm{Hz})$ uniformly from $-10$ to $-6$. Only the wave charge and the flat interferometer cut apply. The frequency and amplitude can move independently. In particular these priors do not arise by transforming a lattice distribution. The free sound and envelope peaks give factors $1.27$ and $1.21$ relative to the free power law. Shape flexibility alone is sufficient for a modest gain.
+
+The hard cutoff and MD spectra give factors $0.92$ and $1.60$ relative to fixed slope. A sharp edge can yield a higher peak likelihood than any control, yet its prior average is lower than that for fixed slope. The strongest hard point found terminates between bins 12 and 13. The final two modes receive exactly the lower-boundary log densities. The example in Sec.~\ref{sec:window} instead has positive support in every mode. A likelihood maximum and a witness for simultaneous bands serve different purposes.
+
+For the relaxed visible sound model the primary log evidence of $-7.04489$ has a standard error of $0.01671$. The more focused integration yields $-7.03964$ with substantially smaller scatter. We use the latter to quote the factor $1.2922$. The numerical precision of either calculation exceeds the accuracy with which the assumed model of energy disposal is known.
+
+\subsection{How informative is the rank dependence?}
+
+Let $Z_{m,N}$ be the integral over the continuous parameters of a ranked family at fixed $N$. With equal discrete prior masses we have
+\begin{align}
+ Z_m&=\frac{1}{9}\sum_N Z_{m,N},\\
+ \Pr(N\mid m,\mathrm{data})
+   &=\frac{Z_{m,N}}{\sum_{N'}Z_{m,N'}} .
+\end{align}
+The second expression is conditional on the specified model and its cuts. It can be highly misleading to read it without the first. For example, a family with almost no evidence can still display relative preferences among rows.
+
+The near uniformity in the first column of Table~\ref{tab:rank} follows from the flat likelihood and the modest variation of the radiation acceptance. In the relaxed models $N=3$ typically receives smaller weight. At higher $N$, the ratios of equilibrium latent heat to ideal degrees of freedom become similar. Under the assumed dynamics there is limited information to distinguish these values. The large extrapolation at $N=30$ should not be given special significance because it is among the more favorable dark acoustic rows.
+
+\begin{table}[!htbp]
+\caption{Conditional rank weights in four families. The thin column is a dark mixture. The other columns use relaxed dark sound (DS), visible sound (VS) and the visible mixture (VM).}
+\label{tab:rank}\ctab
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$N$ & Thin & DS & VS & VM\\
+\midrule
+\tableinput tables/rank.tex
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The two mixture models with an added binary signal also illustrate prior volume. Each adds the fixed-slope spectrum of Eq.~\eqref{eq:pl} with its original amplitude prior. The released energy is charged solely to the transition. A relaxed dark mixture can improve the optimized log likelihood from $-3.547$ to $-1.117$ when added to binaries. The evidence still falls by $0.660$ in natural log units relative to binaries alone. There is little support for resolving the second source in this comparison.
+
+\subsection{Tensor posteriors and the weight of large power}
+
+\begin{table*}[!tbp]
+\caption{Tensor marginal percentiles, ordered as 5th, 50th and 95th. Capped rows additionally require $\PT(E)<1$. Each row comes from evidence-weighted resampling of the primary integrations. The columns are strongly correlated.}
+\label{tab:post}\ctab
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+History & $\logt r$ & $n_T$ & $\logt(\Treh/\mathrm{GeV})$\\
+\midrule
+\tableinput tables/posterior.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The contrast in Table~\ref{tab:post} is most pronounced for MD. The uncapped posterior median of the extrapolated edge power is about $1050$. The capped posterior favors a much shallower tilt and a larger pivot amplitude. This shift is expected from the low-frequency normalization. At fixed supported radiation-entry mode,
+\begin{equation}
+ \ln r=\ln\frac{Y_i}{A_sD_i}-n\ln(f_i/f_*).
+\end{equation}
+The logarithmic frequency lever arm makes even a small change in tilt expensive in pivot amplitude. Combining separate posterior medians as a candidate spectrum would ignore this correlation.
+
+For a cut $C$ applied to a model with the same original prior, $Z_C/Z$ equals the posterior mass of $C$ within the approximate experiment. This identity follows by inserting its indicator in Eq.~\eqref{eq:evidence}. It permits a more stable comparison than counting the number of resampled points in a rare tail. Independent integrations give about $81.6\%$ survival for the hard case and $0.18\%$ for MD at unit power. The larger uncapped MD evidence therefore depends strongly on extrapolating linear transfer beyond its expected range of validity.
+
+\section{Sensitivity and numerical resolution}\label{sec:sensitivity}
+
+\subsection{Coverage in frequency and spatial assumptions}
+
+\begin{table*}[!tbp]
+\caption{Changes in log evidence relative to fixed slope \emph{within each row}. S denotes a free acoustic peak. Thin denotes the central dark mixture, DS the relaxed dark acoustic source and VM the relaxed visible mixture. The final row uses the primary power-restricted estimates. Changing the data product changes the normalization of all scores.}
+\label{tab:stress}\ctab
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Analysis & Free slope & S & Hard & MD & Thin & DS & VM\\
+\midrule
+\tableinput tables/stress.tex
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:stress} changes one analysis choice at a time. Using only five or seven HD modes reverses the mild MD advantage relative to fixed slope. In either reduction the eighth harmonic no longer contributes. The change also removes higher modes that constrain where the spectrum can flatten or terminate. Increasing to 30 modes favors the free power law over the free acoustic peak. These results quantify analysis dependence across nested subsets of the same experiment.
+
+The CP14 analysis uses the common uncorrelated product. It probes how conclusions respond to a different treatment of spatial correlations. The CP likelihood and the HD likelihood already contain different marginalizations. Neither their product nor the difference of their raw log normalizations measures the odds for a spatial signal. The meaningful comparison in Table~\ref{tab:stress} is between spectral hypotheses applied to the same product.
+
+\subsection{Low-power tails and the radiation budget}
+
+The density at the lowest grid point can be very small. We test contamination by a constant density on the five-decade grid,
+\begin{equation}
+ p_i^{(\epsilon)}=(1-\epsilon)p_i+\epsilon/5,
+ \qquad \epsilon=10^{-4}.
+\end{equation}
+We use the same endpoint continuation afterwards. The thin dark mixture penalty against fixed slope changes from $-80.601$ to $-31.535$. The effect is concentrated in modes 2 and 3, each of which contributes approximately $-35.35$ in the unmodified floor likelihood. The relative power bound in Theorem~\ref{th:thin} is independent of these endpoint densities. Quoting the extreme odds to many significant digits would obscure the difference between these two statements.
+
+Removing the radiation test leaves the other vetoes intact. The dark sound difference from fixed slope then changes from $-8.426$ to $0.195$. Tightening the radiation test has the opposite effect. These changes expose a dependence on what becomes of released energy which is largely invisible in a plot restricted to nanohertz frequencies.
+
+\subsection{Ultraviolet and prior choices}
+
+Requiring positive support through $f_{14}$ gives $\ln Z=-7.790$ for hard and $-6.918$ for MD. This imposes no demand on the values inside the marginal bands. Tightening the power ceiling to $0.1$ gives $-8.042$ and $-19.341$, respectively. These additional cuts progressively remove regions supported by the compressed likelihood. They also show that a viable hard point at moderate power need not make the entire family competitive under broader priors.
+
+We can estimate the effect of shortening the logarithmic prior by reweighting the samples. For any restriction $A$ independent of the data, the new evidence under a normalized truncated prior is
+\begin{equation}
+ Z_{\rm trunc}=Z\,\frac{\Pr(A\mid\mathrm{data},m)}
+                            {\pi_m(A)}.
+\end{equation}
+The denominator distinguishes a prior change from a hard test. Starting the log-uniform $r$ prior at $10^{-12}$ gives estimates $-6.913$ and $-7.059$ for hard and MD. Changing only the upper temperature to $100\GeV$ instead gives $-6.418$ and $-5.860$. These are exploratory resample estimates. The cut locations are sensitivity choices and were not selected to maximize the comparison.
+
+A separate paired check uses $2^{18}$ prior points per history and substitutes only the common flat LVK bound for the minimum of the curves. The joint radiation and interferometer acceptance changes from $0.501663$ to $0.501667$ for hard and from $0.468449$ to $0.468475$ for MD. The two log-evidence changes on the shared points are zero at floating-point resolution. This is compatible with a strong interferometer obstruction. The excluded high-frequency spectra have little likelihood weight under a prior that already allows much lower cutoffs.
+
+\subsection{Resolving the rare capped integral}
+
+\begin{table}[!htbp]
+\caption{Numerical resolution of the tensor evidence. The final independent MD row uses conditional sampling in $r$ with the original prior mass restored.}
+\label{tab:rare}\ctab
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+History & Primary $\ln Z$ & Independent $\ln Z$\\
+\midrule
+Hard & $-7.37780$ & $-7.37790$\\
+Hard, capped & $-7.58058$ & $-7.58092$\\
+MD & $-6.82565$ & $-6.82552$\\
+MD, capped & $-13.14526$ & $-13.16857$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The last row of Table~\ref{tab:rare} deserves special care. The primary estimate $-13.1453$ has standard error $0.00967$ across twelve randomized nets. An integration that concentrates on the allowed amplitude interval gives $-13.1686$ with estimated error $0.00013$. A separate broad proposal gives $-13.17386\pm0.00569$. The difference between the first two is about $2.4$ primary standard errors.
+
+A comparison on identical points isolates the integrator from the spectral calculation. Re-evaluating $4194304$ draws from the conditional proposal in both implementations gives positive powers agreeing to within $2.9\ten{-15}$ relatively. Six positive-weight points change veto status near numerical boundaries. The aggregate log evidences differ by less than $2\ten{-11}$. Repeating the original twelve seeds returns the primary estimate. Applying the same procedure with 32 fresh scrambles gives $-13.17709\pm0.00519$.
+
+The evidence discrepancy is consistent with sampling variability in a region carrying a small fraction of the integral. The numerical conclusion we draw is $\ln Z\simeq-13.17$ and about $0.18\%$ surviving weight. We retain the original table entries to keep each sampling calculation identifiable. The two-bin theorem uses none of these integrals.
+
+\section{Physical interpretation and limits}\label{sec:limits}
+
+\subsection{What a blue spectrum can identify}
+
+Many mechanisms can produce a rising spectrum over a finite band. The relation between tilt, amplitude and endpoint supplies more information about a proposed mechanism than the sign of the tilt alone. Chowdhury, Nath and Show \cite{cns} study the dependence of an inflationary interpretation on the initial vacuum and reheating. Nemtinova et al.~\cite{nem} combine microwave-background, interferometer and pulsar information for a primordial power-law contribution and find strong restrictions on its share of the signal. Their joint inference and our conditional extension argument use different statistical information and assumptions about high-frequency support.
+
+The distinction also applies to string and bounce models. Brandenberger and Vafa \cite{bv} proposed an early string-gas setting. The explicit Hagedorn prediction of a slightly blue tensor spectrum was developed by Brandenberger, Nayeri, Patil and Vafa \cite{bn1} and discussed further in Ref.~\cite{bn2}. A small positive tilt supplies no derivation of the particular value $2.25$ in the hard example. Tan, Wu and Liu \cite{tan} study a string-cosmology spectrum with a distinct change of regime. Altering the slope at a new scale can invalidate a premise of Theorem~\ref{th:blue} without altering the observed timing harmonics.
+
+In loop quantum cosmology the scaling solutions studied by Copeland et al.~\cite{cop} give a tilt near two with suppression of large-scale tensor amplitude. Calcagni and Hossain \cite{calch} discuss regime dependence in effective tensor perturbations. The survey by Calcagni and Kuroyanagi \cite{calck} emphasizes the diversity of gravitational-wave predictions across quantum-gravity scenarios. Tilt proximity alone gives no basis to assign a model the normalization or cutoff used here.
+
+Ben-Dayan et al.~\cite{bd2} examine several bouncing scenarios with blue spectra and radiation constraints. Lai and Li \cite{lai} carry out Bayesian pulsar timing comparisons for bouncing cosmologies, including competing primordial sources. The relevant next calculation for any such interpretation is to propagate its own spectrum, including its endpoint relation and consistency conditions, into the timing likelihood. No bounce dynamics enter Eq.~\eqref{eq:tensor}. We draw no inference about the occurrence of a bounce.
+
+\subsection{Which conclusions survive changes of interpretation?}
+
+For confinement, the most stable result is the separation from the numerical grid under the central map. It is an upper bound before applying the radiation cut. A different assumption about the endpoint density can change the evidence dramatically while leaving that separation intact. A different nucleation history can change the separation itself. In particular lattice calculations of critical bubbles and a controlled treatment of supercooling would bear directly on the premises of the bound.
+
+For tensors, high-frequency growth and finite support impose different restrictions. A signal reaching $25\Hz$ violates the adopted amplitude test if it accounts even for the small bin-2 target. A low hard edge avoids that contradiction. The pressureless alternative can evade the same interferometer test yet still violate the pair bound. This distinction identifies where to seek a physical escape. A different tail length or a change in primordial slope affects the pair proof. A change of the upper limit at $25\Hz$ alone has no effect on it.
+
+The likelihood could be improved by fitting the same spectra to timing residuals with consistent pulsar noise models and spatial correlations. Such a comparison should include astrophysical population priors and a calibrated model of unresolved power. Near an interferometer cutoff it should use the frequency-dependent detector response. Those changes could move the evidence ranking even if the inequalities derived for the present benchmark remain correct.
+
+\section{Conclusions}
+
+The free power law has $5.79$ times the compressed evidence of the fixed binary slope. It exceeds the evidence of every ranked confinement model and both primordial histories under the primary priors. The best isolated relaxed transition, with visible thermalization and acoustic emission, has odds of only $1.29$ against fixed slope. Freely varying peak shapes can fit well without selecting the physical source that produced them.
+
+For the specified thin-wall map the short duration is decisive. Every central spectrum falls below the numerical support floor at every measured mode. Releasing the duration changes the physical hypothesis and shifts the question to the thermal history of the released energy. For primordial tensors the decisive freedom is the endpoint. The hard witness satisfies all 14 marginal tests with edge power below $0.06$. The pressureless continuation over ten expansion e-folds cannot satisfy even the first and eighth together at subunit power. Both statements are conditional tests of effective spectra. They establish neither a microscopic origin for the background nor a general exclusion of an early-universe source.
+
+\section*{Data and code availability}
+
+The public inputs are identified in Refs.~\cite{data,gdata,update,saikawa}. The companion archive contains the source URLs and SHA-256 digests, numerical tables, independent integration and interval programs, proof source, and scripts to regenerate the figures. It contains no third-party papers or raw release archives. The machine-readable source inventory includes both numerical inputs and the editions used for physical constants and context. Changes at a source URL are detected by the stored digests.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Numerical integration and reproduction}\label{app:numeric}
+
+\subsection{Original measure and independent nets}
+
+A sample includes the discrete index when present, all continuous coordinates, and a binary indicator for the cuts. A proposal with density $q_m$ relative to the prior measure contributes $\LL\mathbf1_{\mathcal C}/q_m$ in Eq.~\eqref{eq:evidence}. Every point in the proposal, including one rejected by a cut, counts toward the denominator of the numerical average.
+
+For each of 18 models we use twelve independently scrambled Sobol nets of $2^{18}$ points, reduced to $2^{15}$ for thin-wall models. The primary campaign thus has 216 nets. An additional 120 importance nets cover both tensors and the three isolated relaxed dark variants at each of two radiation caps. These estimates replace the corresponding prior averages except for the test with no radiation budget. In the relaxed dark mixture the effective count increases from about six to $5990$. This gain is substantial because the original sample was dominated by very few draws.
+
+Let $Z_j$ denote the linear estimate in scramble $j$, with $m$ scrambles. The estimates and numerical errors are
+\begin{align}
+ \widehat{\ln Z}&=\ln\overline Z,\quad
+          \overline Z=m^{-1}\sum_j Z_j,\\
+ {\rm SE}(\ln Z)&\simeq
+  \frac{\operatorname{sd}(Z_j)}{\sqrt m\,\overline Z}.
+\end{align}
+The standard deviation uses the sample divisor $m-1$. The effective count $1/\sum_k w_k^2$ uses nonnegative normalized point weights over the pooled nets. It measures concentration of weight. Quasi-random points within one scramble need not be statistically independent. For posterior summaries each scramble contributes $1024$ resamples with replacement, and their aggregate weight is proportional to $Z_j$. The reported errors exclude uncertainties in the interpolation model, astrophysical baseline and source physics.
+
+We optimize each unranked model once and each ranked model separately in each row. This gives 114 differential-evolution searches. We use vectorized evaluation, a population multiplier of 22 and at most 240 generations without a polishing step. Some searches reach that limit. The resulting coordinates are re-evaluated with the original transfer knots. In particular the maxima in Table~\ref{tab:models} are lower bounds on the achievable optimum and carry no guarantee of global optimality.
+
+\subsection{Importance coordinates}
+
+For tensors we bias the log temperature toward the low end with a squared uniform coordinate. In log amplitude a mixture retains $15\%$ of the original uniform proposal and focuses $85\%$ near the response of bin 2. The focused range starts at $-10.6-\logt K_2$, clipped to the prior, and extends up to $2.1$ decades. We use the prior when the response vanishes or the restricted interval collapses. The derivative of the inverse mixture CDF restores the original measure.
+
+For dark radiation, Eq.~\eqref{eq:qbound} with zero wave charge supplies an upper limit $q_0$ truncated to unity. With a uniform $u$ put
+\begin{equation}
+ \logt q=\logt q_0-(3+\logt q_0)u^3.
+\end{equation}
+The derivative divided by three restores the original density on this part of the prior. No rejected part can pass the full cut, since the wave charge is nonnegative. Further power transformations concentrate points near the low $t$ and low $b$ boundaries. Their derivatives are included in the weights.
+
+The independent calculation for the visible channels samples 16 scrambles of $2^{19}$ points with common ranks, temperatures and energies across the three channels. The four unit coordinates for log temperature, distance from the upper log energy ratio, $t$ and log duration are raised to $1.4,2,1.7,2.5$ respectively before linear mapping into their priors. These exponents affect numerical precision, not the intended prior.
+
+For the independent capped MD integral we first calculate the maximum allowed $r$ using Eq.~\eqref{eq:upper} and the power cap. With $s_r=\max(0,24+\logt U)$ we sample $\logt r=-24+s_r(1-u^3)$. The corresponding weight includes
+\begin{equation}
+ 3u^2\,\frac{s_r}{24+\logt 0.036}.
+\end{equation}
+This expression vanishes for an empty interval. Piecewise linear sampling in tilt and log temperature covers the full support while increasing the density near the allowed region. Sixteen scrambles of $2^{18}$ points give the paired diagnostic in the main text.
+
+\subsection{Transfer and likelihood checks}
+
+For fast sampling the primary implementation interpolates the radiation-branch integral divided by the terminal response on an $801\times8193$ grid in tilt and log frequency. Across $2054$ checks per history, including boundaries, the largest observed relative errors against direct segment sums were below $0.000928$. The $512$ selected unique resampled points nearest the radiation cap in each history all survived direct re-evaluation. These finite checks give no uniform interpolation error theorem.
+
+The independent tensor integrator expands the cumulative ratio at the original knots in Chebyshev polynomials of tilt, using 64 nodes. It evaluates the last partial cell directly. On 100 comparisons against direct sums the maximum relative discrepancy was below $1.18\ten{-14}$. The three example histories were also integrated by a 16-point Gauss rule on each log-frequency segment. The amplitude query program bypasses the acceleration grid by summing the union of physical knots and requested endpoints.
+
+\section{Scope of the computational certificates}\label{app:certs}
+
+The formal and numerical checks meet at inequalities with deliberately rounded rational constants. This construction allows a reader to change a physical input and see which implication needs to be established again.
+
+\subsection{Real-number deductions}
+
+Lean 4.37.1 checked the ten theorems in \texttt{Bounds.lean}, warnings treated as errors and zero admissions. The only axioms used were classical choice, quotient soundness and propositional extensionality. Four theorems handle the strict and weak endpoints, including zero response and existence. Two handle the low-tilt bound and the contradiction at high growth. One rearranges the dark radiation inequality, one gives the pair contradiction and two give the duration and peak bounds.
+
+Eighteen altered sources were compiled separately and rejected with proof or elaboration diagnostics. Ten changes target one theorem each. The other eight probe sensitive constants and boundary signs. For example, changing $r<U$ to $r\le U$ at only one occurrence can make a zero-width interval appear feasible. Raising the allowed pair ratio from $7.5$ to $8$ removes the contradiction for the rounded targets. A failure of an unchanged proof on a modified statement establishes sensitivity of that proof. It need not establish falsity of every altered statement.
+
+\subsection{Interval calculations}
+
+One implementation uses 192-bit Arb balls through Python and records 211 fields. It bounds marginal masses using lower and upper rectangles, allowing for an uncertain final partial cell. A separate C++17 calculation uses 224-bit balls, the actual binary64 knots and Eq.~\eqref{eq:mass} including the partial cell. Decimal physical inputs are parsed directly. The native checker verifies positivity and ordering, brackets the roots, tests the thermal hulls and transfer inequalities, and evaluates the three witnesses. All decisions use separated bounds.
+
+We used both GCC and Clang in release mode and with ASan and UBSan enabled. The four interval outputs were byte-identical. Both release builds rejected a deliberately negative first frequency. The sanitizers instrumented the checker, with the installed arithmetic libraries linked separately. The Python certificate matched its archived bytes. Optimized Python execution is refused on the numerical verification paths because it can remove assertions. File checks also reject a corrupted existing input and a changed download before installation.
+
+The full regeneration reproduced 166 evidence rows with maximum scaled difference below $7.1\ten{-15}$. The largest difference across the 108 rank rows was below $3.7\ten{-6}$ on the same scale, $|x'-x|/\max(1,|x|)$. We keep the original tables. The conditional algebra and selected interval inclusions have stronger guarantees than these numerical agreements. None of the computational checks establishes the observational calibration of the cuts, formalizes the thermal dynamics or certifies the Bayesian integrals as rigorous enclosures.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

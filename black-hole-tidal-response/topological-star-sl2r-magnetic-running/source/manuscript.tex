@@ -1,0 +1,1583 @@
+\documentclass[aps,prd,twocolumn,floatfix,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=0.96in,columnsep=0.24in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Five-Dimensional Topological Stars: Electric Ladders, Magnetic Running and Dynamical Response},pdfsubject={Static and dynamical tides, quadratic selection and slow rotation}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfcompresslevel=6
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\st}{\star}
+\newcommand{\bh}{\mathrm H}
+\newcommand{\la}{\lambda}
+\newcommand{\SL}{\mathrm{SL}(2,\R)}
+\newcommand{\pd}{\partial}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\bF}{\bm F}
+\newcommand{\bJ}{\bm J}
+\newcommand{\bZ}{\bm Z}
+\newcommand{\bG}{\bm G}
+\newcommand{\bU}{\bm U}
+\newcommand{\rp}{\mathsf P}
+\newcommand{\rQ}{\mathsf Q}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\sm}{\mathfrak s}
+\newcommand{\wt}{\widetilde}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\begin{document}
+\title{Five-Dimensional Topological Stars\texorpdfstring{\\}{ }
+Hidden \texorpdfstring{$\SL$}{SL(2,R)} Electric Ladder and Exact Minimal-Supergravity\texorpdfstring{\\}{ }
+Magnetic-Running Cancellation Through Degree 5\texorpdfstring{\\[3pt]}{ }
+\large Dynamical Black-String Comparison, Quadratic Parity Vanishing,\texorpdfstring{\\}{ }
+and Slow-Spin Quadrupole Law}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+A circle that closes smoothly and an absorbing horizon select different solutions of the same exterior field equations. We determine what this distinction measures in the coupled tidal problem for magnetically supported five-dimensional stars. At every integer degree $\ell\ge2$ the three static electric sources lift to smooth fields in weights $0,1,2$ of an auxiliary $\SL$ representation. Conical regularity removes the last irregular solution, giving a vanishing matrix of independent decaying coefficients. For the four magnetic sources we compute the logarithmic obstruction over the polynomial ring in the two radii and the Chern--Simons coupling $\lambda$. All entries through degree five have the factor $1-\lambda^2$. Of the 80 entries, 64 are generically nonzero. We derive the conservative quadrupolar finite part and its absorbing black-string counterpart from a radial Green identity. Horizon regularity fixes the real integration constant and recovers the Schwarzschild heating coefficient $16/45$. With a common real subtraction the continued star-minus-string coefficient is negative. In local Weyl variables angular selection excludes every polynomial resonance at quadratic order. Finally, a dipole integral relates spin to the twist of the closing circle. We obtain the positive slow-spin ratio on the twisted family as a direct corollary of the moments of Bianchi, Lochet and Panella.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{What does a smooth cap select?}\label{sec:intro}
+
+A static external field tests two features of a compact object at once. The field propagates through the exterior geometry and it must satisfy a condition at the inner endpoint. In a magnetically supported topological star the endpoint is an ordinary origin in a two-plane. A circle loses its length there. In the corresponding black string it is the time Killing vector that becomes null. A single pair of radial functions describes both exteriors~\cite{bahstar,bahweyl}. This makes it possible to keep track of the part of a tidal response that comes from the field equations and the part that comes from the boundary condition.
+
+Consider a gravitational quadrupole. At zero frequency the growing solution can have inverse powers of the radius in its metric reconstruction. At the next order in frequency a logarithm contributes to the same radial power as an induced quadrupole. At an absorbing endpoint the response also acquires a part odd in frequency. Extracting a single coefficient of the metric at large radius would mix these effects. We work first with independent solutions, then with the conserved pairing that measures their relative normalization. Both definitions can be implemented before matching to a radiative far zone.
+
+Three questions motivate the calculation. Does the cap select the entire growing electric subspace when the circle size and the Maxwell field fluctuate? Which entries of the magnetic response run when a Chern--Simons term is present? And, when the static answer vanishes, what is the first low-frequency quantity that distinguishes the cap from a horizon? The answers involve three different operations on the radial equations. They are a lift of associated Legendre solutions, a resonance calculation at infinity and an evaluation of a Green form at a singular endpoint.
+
+\subsection{Relation to earlier results}
+
+Bianchi, Di Russo, Grillo, Morales and Sudano studied scalar tides on a static star~\cite{scalar}. They found a static zero and a real dynamical response with no linear dissipation. Heidmann, Speeney, Berti and Bah investigated the scalar cavity spectrum~\cite{cavity}. The distinction between long-lived response and absorption also arises in capped microstates with an asymptotically anti-de Sitter region~\cite{thermal}. The cap alone cannot explain a static zero. Some perturbations of two-charge circular fuzzballs have nonzero static coefficients~\cite{circular}.
+
+The coupled problem has a further complication. A perturbation which appears singular in a reduced description can have finite five-dimensional components. A test of the period of the shrinking circle is then decisive. For the magnetized star and string, Dima, Melis and Pani studied radial perturbations and spectroscopy, identifying tidal coefficients as a further problem~\cite{dima}. Bena, Di Russo, Morales and Ruip\'erez developed the coupled odd gravitational and electromagnetic perturbation system and its mode analysis~\cite{odd}. Here we keep both Killing directions in the static source space and allow the Chern--Simons coefficient to vary. We take no dynamical stability assumption from the existence of a static solution. Nonlinear evolution and the fate of perturbed stars are separate questions~\cite{nonlinear}.
+
+There is a substantial history to the symmetry argument. Charalambous, Dubovsky and Ivanov related black-hole response to representations of a near-zone symmetry~\cite{kerr,hidden,love}. Hui, Joyce, Penco, Santoni and Solomon developed ladder operators and their geometric interpretation~\cite{ladder,near}. Scalar Love symmetries of non-dilatonic branes include a black-string example with two factors of $\SL$~\cite{brane}. Our use of a ladder requires the identification of three five-dimensional fields with neighboring orders of one equation. It also requires a check that these fields carry three independent sources. A differential intertwining relation alone leaves both points open.
+
+Charged response, magnetic susceptibility and mixed running matrices occur in other gravitational systems~\cite{charged,mixed}. The two-Killing reduction of minimal supergravity has a split $G_2$ symmetry~\cite{clement,compere,figueras}. These observations make a test at the supergravity coupling particularly natural. The calculation below uses polynomial division at each stated degree. An explanation based on the full reduced symmetry would have to identify the physical source and response subspaces and control their boundary conditions.
+
+\subsection{Organization and definitions of zero}
+
+We use the following conventions throughout.
+\begin{description}
+\item[Static electric response.] Fix the three growing amplitudes. Project onto the independent decreasing solutions in the normalized master basis. This defines the matrix $k_\ell^E$ up to harmless rescalings of the response rows.
+\item[Static magnetic running.] Read off the first decreasing logarithm for each unit source. We denote the resulting matrix by $\cB_\ell$. The coefficient of a log-free homogeneous solution at that order is an additional datum.
+\item[Dynamical response.] Normalize the gravitational source in the four-dimensional Einstein frame. Define the real coefficient at order $\omega^2$ by a specified radial finite part. The imaginary coefficient at order $\omega$ measures the ingoing flux.
+\item[Quadratic electric response.] Subtract a regular polynomial particular solution in local Weyl variables. The response is the independent decreasing homogeneous coefficient that remains.
+\end{description}
+In particular the magnetic logarithm is present already in a static calculation at generic coupling. The electric logarithm studied here is multiplied by two powers of the frequency. Their zeros have different origins.
+
+Sections~\ref{sec:geometry}--\ref{sec:module} give the electric proof. Sections~\ref{sec:odd} and~\ref{sec:resonance} specify the magnetic system and its finite certificate. Sections~\ref{sec:even}--\ref{sec:comparison} derive the two dynamical boundary terms. Sections~\ref{sec:weyl} and~\ref{sec:spin} treat nonlinear static tides and rotation. The appendices give working formulas for repeating the calculations without a choice of numerical fitting basis.
+
+\section{Geometry, units and sources}\label{sec:geometry}
+
+\subsection{Orientations and the two exteriors}
+
+Write $s=r_S$, $b=r_B$, $f_a=1-a/r$, $c=\cos\vartheta$ and $j=1-c^2$. The azimuth is $\phi$, and $y$ parametrizes the physical circle. We absorb the Maxwell normalization into $\widehat A$ and write $F=\dd\widehat A$. Our field equations are
+\begin{align}
+ R_{ij}&=2F_{ik}F_j{}^k-\tfrac13g_{ij}F_{kl}F^{kl},\label{eq:ein}\\
+ 0&=\pd_i\big(\sqrt{|g|} F^{ij}\big)
+  +\frac{\la}{2\sqrt3}\epsilon^{jikmn}F_{ik}F_{mn}.
+ \label{eq:max}
+\end{align}
+The alternating symbol is a density with $\epsilon^{tyrc\phi}=+1$. The Maxwell term in the gravitational Lagrangian is $-F_{ij}F^{ij}$. The minimal-supergravity magnitudes in Eq.~\eqref{eq:max} are $|\la|=1$. Fixing the orientation and the field signs is necessary for any assertion about the sign of $\la$.
+
+In these units the solution of Bah and Heidmann~\cite{bahstar,bahweyl} is
+\begin{align}
+ \dd s_5^2={}&-f_s\dd t^2+f_b\dd y^2+
+ \frac{\dd r^2}{f_s f_b}+r^2\dd\Omega_2^2,\label{eq:metric}\\
+ \dd\Omega_2^2={}&\frac{\dd c^2}{j}+j\dd\phi^2,\nonumber\\
+ \widehat A={}&-pc\,\dd\phi,\qquad P:=p^2=\frac{3sb}{4}.
+ \label{eq:potential}
+\end{align}
+Potential patches on the sphere differ by a constant multiple of $\dd\phi$. With this choice of polar coordinate, $\sqrt{|g|}=r^2$ and $F_{c\phi}=-p$. Thus $F^2=2P/r^4$, the Maxwell divergence vanishes, and $F\wedge F=0$. The mixed Einstein equations have right-hand sides $-2P/(3r^4)$ along $t,y,r$ and $4P/(3r^4)$ along the sphere. The corresponding curvatures of Eq.~\eqref{eq:metric} give precisely the last equality in Eq.~\eqref{eq:potential}.
+
+The exterior is $r>b$ for a star with $b>s>0$. It is $r>s$ for a string with $s>b\ge0$. At zero charge, equations written in rescaled fields may lose rank. Limits below refer to specified coefficients evaluated by continuity. The coincident case $s=b$ needs a different radial scaling and is excluded.
+
+For the unboosted background, circle reduction to the Einstein frame gives
+\begin{equation}
+ g^{(4)}_{tt}=-f_s\sqrt{f_b},
+ \quad M=\frac{2s+b}{4}.
+ \label{eq:mass}
+\end{equation}
+We use $G_4=1$. A circumference at infinity and a magnetic flux constrain which background parameters may vary together. Treating $s$ and $b$ as independent variables in an identity allows one to impose such constraints afterwards.
+
+\subsection{A polar origin and its linear test}
+
+Put $u=r-b$ in the star exterior. The two singular-looking factors in the $r,y$ plane have the expansions
+\begin{equation}
+ g_{rr}=\frac{b^2}{(b-s)u}+O(1),\qquad
+ g_{yy}=\frac{u}{b}+O(u^2).
+\end{equation}
+Consequently the variables
+\begin{equation}
+ \rho^2=\frac{4b^2u}{b-s},\qquad
+ \theta_y=\frac{\sqrt{b-s}}{2b^{3/2}}y
+ \label{eq:polar}
+\end{equation}
+give a flat polar metric at leading order. We take the fundamental period $\Delta\theta_y=2\pi$. In particular $\Delta y=4\pi b^{3/2}/\sqrt{b-s}$. The time metric is finite and negative at $\rho=0$.
+
+For a fixed circular identification the ratio of circumference to proper radius must retain its limiting value. If $h_r$ and $h_y$ denote the fractional changes of the two diagonal components, the linear condition in a gauge fixing the tip is
+\begin{equation}
+ h_r(b,c)=h_y(b,c).
+ \label{eq:conicbasic}
+\end{equation}
+For diagonal fields analytic in $\rho^2$, this equality also removes the dependence on the direction of approach to the origin. Indeed, the difference between the two coefficients multiplies $\dd\rho^2$ after extracting a multiple of the flat plane metric. A difference of order $\rho^2$ makes this contribution smooth in Cartesian coordinates. A finite nonzero difference would produce an angle deficit even though the individual fractional amplitudes are bounded.
+
+This test is local. It does not impose a new period at each latitude of a deformed star. The same period is held fixed across the sphere, and the perturbations in this problem carry zero momentum along $y$.
+
+\subsection{Angular decomposition}
+
+For a convenient representative at degree $\ell$ take $Y=P_\ell(c)$, $L=\ell(\ell+1)$. Two identities used repeatedly are
+\begin{equation}
+ (jY_c)_c=-LY,\qquad
+ \int_{-1}^{1}Y^2\,\dd c=\frac{2}{2\ell+1}.
+ \label{eq:angular}
+\end{equation}
+The axial one-form in this convention is $jY_c\,\dd\phi$. Integration by parts gives
+\begin{align}
+ \int_{-1}^{1}jY_c^2\,\dd c&=L\int_{-1}^{1}Y^2\,\dd c,\\
+ \int_{-1}^{1}j^2Y_{cc}^2\,\dd c&=L(L-2)\int_{-1}^{1}Y^2\,\dd c.
+ \label{eq:axial}
+\end{align}
+For the second identity differentiate the angular equation first and integrate against $jY_c$. These norms explain both the different leading powers used for the gauge potentials and the exceptional role of the dipole in the metric sector.
+
+The terms electric and magnetic specify the gravitational parity sectors. A background magnetic two-form couples a polar metric perturbation to an azimuthal potential. In this sector the full two-form still has a common $\dd\phi$ factor, so its Chern--Simons source vanishes identically. The axial metric perturbations instead require potentials along $t$ and $y$. Their wedges with the background flux are nonzero. Spherical symmetry allows us to use the representative above for each linear radial equation. At quadratic order the extension to general azimuthal dependence requires an angular selection argument.
+
+\section{Three static electric equations}\label{sec:reduction}
+
+\subsection{Target geometry}
+
+Write the static diagonal ansatz in the form
+\begin{align}
+ \dd s_5^2&=-e^{2a}\dd t^2+e^{2a_y}\dd y^2+
+ e^{-2\sigma}\gamma_{ij}\dd z^i\dd z^j,\\
+ \sigma&=a+a_y,\qquad d=a-a_y .
+\end{align}
+Here $d$ is a scalar field. The upright symbol $\dd$ denotes a differential. Introduce the dimensionless quantities
+\begin{align}
+ \delta&=\frac{b-s}{2},&
+ x&=\frac{2r-b-s}{b-s},&
+ X&=\frac{b+s}{b-s},\\
+ D&=x^2-1,&
+ H_*&=X^2-1,& r&=\delta(x+X).
+ \label{eq:x}
+\end{align}
+Thus $\delta^2D=(r-s)(r-b)$ and $\delta^2H_*=sb$. In units of $\delta$ the base metric is $\dd x^2+D\dd\Omega_2^2$.
+
+The Einstein term reduced on the two Killing directions gives a gradient form
+\begin{equation}
+ (\dd a)^2+(\dd a_y)^2+(\dd\sigma)^2
+ =\tfrac12(\dd d)^2+\tfrac32(\dd\sigma)^2 .
+\end{equation}
+For clarity, the sign in the remaining term can be seen by treating the spatial two-form as independent. Write $B= *_\gamma F$ in unit base variables. The Maxwell part has the dependence $-2e^{2\sigma}|B|^2$. A multiplier for the Bianchi identity supplies a term linear in $B\cdot\nabla\psi$. Choose its sign so that $B=(p/\delta)e^{-2\sigma}\dd\psi$ with base orientation $(x,c,\phi)$. Completing the square gives $+2(p/\delta)^2e^{-2\sigma}|\dd\psi|^2$ in the reduced Lagrangian. That Lagrangian has the form $R[\gamma]-G_{AB}\pd\Phi^A\cdot\pd\Phi^B$, where $\Phi=(d,\sigma,\psi)$ and
+\begin{equation}
+ G=\tfrac12(\dd d)^2+\tfrac32\big[(\dd\sigma)^2-
+ H_*e^{-2\sigma}(\dd\psi)^2\big].
+ \label{eq:target}
+\end{equation}
+The sign follows from eliminating the two-form with the multiplier present. Direct substitution into the original Maxwell term would miss the change of variational variable.
+
+Writing $E=e^\sigma$, the background map is
+\begin{align}
+ d&=\tfrac12\ln\frac{x+1}{x-1},&
+ E&=\frac{\sqrt D}{x+X},&
+ \psi&=\frac{1}{x+X}.
+\end{align}
+Define $T_* =-(Xx+1)/(x+X)$. Then
+\begin{equation}
+ T_*^2-H_* E^2=1,\qquad
+ \Phi'=-D^{-1}(1,T_*,E^2).
+ \label{eq:velocity}
+\end{equation}
+A prime in this section denotes $\dd/\dd x$. The radial harmonic-map equation states that $D\Phi'$ is parallel along the image curve. This is a geodesic parametrized by the harmonic radial variable with derivative $-1/D$.
+
+\subsection{Parallel frame and normal curvature}
+
+Consider the three vectors
+\begin{align}
+ e_f&=(-3,T_*,E^2),\nonumber\\
+ e_n&=(0,H_*E,T_*E),\nonumber\\
+ e_g&=(1,T_*,E^2).
+ \label{eq:frame}
+\end{align}
+They are pairwise orthogonal with squared norms $6,-3H_*/2,2$. On the curved factor the nonzero Christoffel symbols are $\Gamma^\sigma_{\psi\psi}=-H_*e^{-2\sigma}$ and $\Gamma^\psi_{\sigma\psi}=\Gamma^\psi_{\psi\sigma}=-1$. The relations $E'=-ET_*/D$ and $T_*'=-H_* E^2/D$ give $\nabla_x e_a=0$ for all three vectors. Orthogonality to $e_g$ separates the first two perturbations from the linear stress on the base.
+
+Write the map variation as
+\begin{equation}
+ \delta\Phi=Y(u_f e_f+u_n e_n+u_g e_g).
+ \label{eq:variation}
+\end{equation}
+In the absence of a base variation the linearized map equation consists of the scalar radial Laplacian and the curvature term from commuting the covariant variations. In the $e_f$ direction the curved projection is parallel to the background projection. The curvature term is zero. In the normal direction the sectional curvature is $-2/3$ and the squared projected velocity is $3/(2D^2)$. Their product times the radial volume factor $D$ gives $-1/D$. Thus the first two equations are
+\begin{align}
+ (D u_f')'&=L u_f,\\
+ (D u_n')'&=(L+D^{-1})u_n .
+ \label{eq:normal}
+\end{align}
+This calculation explains why the order-one term remains independent of the charge in the scaled coordinate. The coefficient $H_*$ has been absorbed into the normal frame. The frame itself becomes degenerate in a zero-charge limit.
+
+\subsection{The constrained tangent}
+
+To treat the tangent, take the base in diagonal angular gauge, with sphere radius $\sqrt D(1+K Y)$. For $\ell\ge2$ the trace-free angular Hessian of $Y$ is nonzero. Its coefficient in the angular equation fixes the radial lapse variation to zero. The mixed Ricci component varies as $-K'\nabla_A Y$. The variation of the mixed map stress is $-2u_g\nabla_A Y/D$ by Eq.~\eqref{eq:velocity}. The angular trace equation is $L K-(D K)''=0$. Together with the map equation these give
+\begin{align}
+ DK'&=2u_g,\label{eq:kfirst}\\
+ (L-2)K&=D K''+4xK',\label{eq:ksecond}\\
+ (D u_g')'&=L u_g+2K'.\label{eq:gmap}
+\end{align}
+For example, the last source comes from the variation $2KY$ of the sphere volume multiplying $D\Phi'=-e_g$. The radial Einstein equation follows by differentiation of the mixed constraint.
+
+Eliminating $K'$ adds $4/D$ to the potential for $u_g$. Conversely, given $u_g$, Eq.~\eqref{eq:ksecond} reconstructs
+\begin{equation}
+ K=\frac{2u_g'+4xu_g/D}{L-2}.
+ \label{eq:recover}
+\end{equation}
+Taking the derivative and using the tangent equation recovers Eq.~\eqref{eq:kfirst}. This converse removes the possibility that a spurious integration constant supplies an additional regular solution. The argument would fail at $L=2$.
+
+\begin{lemma}[Electric reduction]\label{lem:reduce}
+For integer $\ell\ge2$ the static circle-independent electric modes in this gauge reduce to
+\begin{equation}
+ \cH_{\ell m}u=(Du')'-\left(L+\frac{m^2}{D}\right)u=0
+ \label{eq:leg}
+\end{equation}
+with $m=0,1,2$ for $u_f,u_n,u_g$, respectively. The angular base perturbation is fixed by Eq.~\eqref{eq:recover}.
+\end{lemma}
+The index $m$ in this equation is an order of the radial operator. Neither the azimuthal quantum number on the sphere nor physical momentum around the closing circle enters its definition.
+
+
+\section{The five-dimensional lift}\label{sec:lift}
+
+\subsection{Two components of duality}
+
+Let $p_\ell$ be either solution of the degree-$\ell$ Legendre equation. To avoid a charge ambiguity put $q_\ell=p_\ell'$ and
+\begin{equation}
+ U_\ell=Lp_\ell-2xq_\ell=D p_\ell'' .
+ \label{eq:Useed}
+\end{equation}
+Differentiation of $(D p_\ell')'=Lp_\ell$ shows that the three amplitudes
+\begin{equation}
+ p_\ell,\qquad \sqrt D\,q_\ell,\qquad U_\ell
+ \label{eq:three}
+\end{equation}
+solve Eq.~\eqref{eq:leg} at successive orders. The tangent has $K=2q_\ell$ by Eq.~\eqref{eq:recover}.
+
+Suppress $Y$ on the scalar amplitudes and define $A$ by $\delta\widehat A_\phi=pA jY_c$. Linearizing the two independent components of the duality relation gives
+\begin{align}
+ A'&=-\frac{(x+X)^2}{D}\delta\psi,\label{eq:dual1}\\
+ LA&=2(K-\delta\sigma)-(x+X)^2\delta\psi'.
+ \label{eq:dual2}
+\end{align}
+The first equation comes from $F_{x\phi}$ and the angular derivative of the dual scalar. The second uses $F_{c\phi}$ and the perturbed area of the base sphere. In particular integration of the first relation alone would allow an arbitrary additive function of angle. The second fixes it for $L>0$.
+
+Along the flat direction, $\delta\psi=E^2p_\ell$ gives $A'=-p_\ell$. The angular equation then fixes $A=-Dq_\ell/L$. For the normal direction $\delta\psi=T_* Dq_\ell/(x+X)$, so $A'=(Xx+1)q_\ell$. For the tangent $\delta\psi=E^2 U_\ell$ gives $A'=-U_\ell$. The identity $(DU_\ell')'=LU_\ell+4q_\ell'$ integrates this last expression. The complete result is displayed in Table~\ref{tab:lift}.
+
+\begin{table*}[t]
+\caption{\label{tab:lift}Circle-independent lift in half-gap units. The scalar variations multiply $Y$. The perturbation of the Maxwell potential is $pA(1-c^2)Y_c\,\dd\phi$. Each row uses the same seed $p_\ell$ and its derivative $q_\ell$. The base radius varies by the fractional amount $K Y$.}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+Order & Master & $\delta d$ & $\delta\sigma$ & $K$ & $A$\\
+\midrule
+$0$ & $p_\ell$ & $-3p_\ell$ & $T_*p_\ell$ & $0$ & $-Dq_\ell/L$\\[3pt]
+$1$ & $\sqrt D\,q_\ell$ & $0$ & $H_*Dq_\ell/(x+X)$ & $0$ &
+$(Xx+1)p_\ell-XDq_\ell/L$\\[3pt]
+$2$ & $U_\ell$ & $U_\ell$ & $T_* U_\ell$ & $2q_\ell$ &
+$-(DU_\ell'-4q_\ell)/L$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The lift to diagonal metric components in the order $t,y,r,c,\phi$ is particularly simple. The fractional changes divided by $Y$ are
+\begin{align}
+ h_t&=\delta\sigma+\delta d,& h_y&=\delta\sigma-\delta d,\nonumber\\
+ h_r&=-2\delta\sigma,& h_c=h_\phi&=2K-2\delta\sigma .
+ \label{eq:liftmetric}
+\end{align}
+There is no physical circle phase in these expressions. A direct tensor check is possible without constructing a single Legendre polynomial. Differentiate the entries of Table~\ref{tab:lift} as functions of $x$ and $c$. Replace $p_\ell''$ using Eq.~\eqref{eq:Useed} and $Y_{cc}$ using Eq.~\eqref{eq:angular}, including the differentiated relations for higher derivatives. The coefficients of the independent products of $p_\ell,q_\ell$ and $Y,Y_c$ vanish in the Einstein and Maxwell residuals. Appendix~\ref{app:tensor} gives the underlying variation. This check also tests components discarded on fixing the base gauge.
+
+\subsection{Regularity is a condition on the lift}
+
+The polar condition~\eqref{eq:conicbasic} becomes
+\begin{equation}
+ (3\delta\sigma-\delta d)\big|_{x=1}=0 .
+ \label{eq:cone}
+\end{equation}
+For $p_\ell=P_\ell$ one has $P_\ell(1)=1$, $P_\ell'(1)=L/2$, $U_\ell(1)=0$ and $T_*(1)=-1$. Thus each column separately satisfies Eq.~\eqref{eq:cone}. All reconstructed entries are analytic in $x-1$. In particular the odd-looking square root in the normal master has disappeared in the lift. The potential is regular on the sphere because $j\,\dd\phi$ is a smooth axial one-form.
+
+Now use $p_\ell=Q_\ell$, on its real exterior branch. The singular part is
+\begin{equation}
+ Q_\ell(x)=\tfrac12\ln\frac{2}{x-1}+O(1),\qquad
+ \lim_{x\downarrow1} D Q_\ell'=-1 .
+ \label{eq:qtip}
+\end{equation}
+In a linear combination of all six columns the order-two irregular solution alone has a simple pole in $\delta d$. Its coefficient must vanish. With it removed, the order-zero irregular piece alone has a logarithm in $\delta d$, so its coefficient also vanishes. The order-one irregular column has $\delta d=0$. Its contribution to the conical mismatch per unit amplitude is
+\begin{equation}
+ -\frac{3H_*}{1+X}=-3(X-1)\ne0.
+\end{equation}
+The three regular columns have zero mismatch and cannot cancel this contribution. The last irregular coefficient therefore vanishes as well.
+
+This order of elimination matters. Requiring bounded reduced fields would allow the last column to escape the test in the metric variables. Conversely, imposing an analyticity condition on each unlifted master as a function of $r-b$ would eliminate a genuine smooth solution. The two-dimensional origin must be examined in the physical metric.
+
+\subsection{Source rank at infinity}
+
+Let $a_\ell=2^{-\ell}\binom{2\ell}{\ell}$ be the leading coefficient of $P_\ell$. Divide the three regular columns by $a_\ell$ times $1,\ell,\ell(\ell-1)$, respectively. Take the coefficients of $x^\ell$ in
+\begin{equation}
+ \left(\delta d,\ \delta\sigma,\ \frac{(\ell+1)A}{x+X}\right).
+\end{equation}
+For example, the normal potential has two leading contributions, $X a_\ell x^{\ell+1}$ and $-X a_\ell x^{\ell+1}/(\ell+1)$. Their combination is essential. The resulting source matrix is
+\begin{equation}
+ \cS=\begin{pmatrix}
+ -3&0&1\\
+ -X&H_*&-X\\
+ -1&X&-1
+ \end{pmatrix},\qquad \det\cS=-4 .
+ \label{eq:source}
+\end{equation}
+The determinant follows from $X^2-H_*=1$. It stays constant even though individual entries grow when the two radii approach one another.
+
+For the frequency calculation we need the leading data in a different basis. Let
+\begin{align}
+ U&=\delta\ln|g^{(4)}_{tt}|=\tfrac12(\delta d+3\delta\sigma),\nonumber\\
+ N&=\delta\sigma-\delta d .
+ \label{eq:UN}
+\end{align}
+For degree two take the $r^2$ coefficients of $U,N$ and the $r^3$ coefficient of $A$. With a convenient separate normalization of each source direction the matrix is
+\begin{equation}
+ C=\begin{pmatrix}
+ 9b&9bs&3(b+2s)\\
+ 6(2s-b)&6sb&6b\\
+ 2&b+s&2
+ \end{pmatrix}.
+ \label{eq:C2}
+\end{equation}
+Indeed, apply the first two linear forms in Eq.~\eqref{eq:UN} to Eq.~\eqref{eq:source} and multiply the third row by $1/(3\delta)$. The column multipliers taking this matrix to $C$ are $-6\delta,6\delta^2,-6\delta$. Hence
+\begin{equation}
+ \det C=72(s-b)^3 .
+ \label{eq:det2}
+\end{equation}
+The two rank tests answer slightly different questions. Equation~\eqref{eq:source} works at every tidal degree. Equation~\eqref{eq:det2} also tests the normalization and powers of radius used to turn on a gravitational tide while setting the two other growing sources to zero.
+
+\section{The auxiliary electric ladder}\label{sec:module}
+
+\subsection{Weight and degree operators}
+
+Introduce an auxiliary angle $\chi$ of period $2\pi$. The metric
+\begin{equation}
+ \dd h^2=\frac{\dd x^2}{D}+D\dd\chi^2
+       =\dd\eta^2+\sinh^2\eta\,\dd\chi^2
+\end{equation}
+with $x=\cosh\eta$ is hyperbolic. Separation of its Laplacian at eigenvalue $L$ yields Eq.~\eqref{eq:leg}. On the auxiliary functions define
+\begin{align}
+ E_0&=-\ii\pd_\chi,\nonumber\\
+ E_\pm&=e^{\pm\ii\chi}
+ \left(\sqrt D\,\pd_x\ \pm\frac{\ii x}{\sqrt D}\pd_\chi\right).
+ \label{eq:generators}
+\end{align}
+Acting on $e^{\ii m\chi}u(x)$ gives a new weight $m\pm1$ with radial action $\sqrt D\,u'\mp mxu/\sqrt D$. In composing the operators one must change the weight before taking the second derivative. This gives
+\begin{align}
+ [E_0,E_\pm]&=\pm E_\pm,& [E_+,E_-]&=2E_0,\label{eq:brackets}\\
+ \Delta_h&=E_+E_-+E_0^2-E_0 .
+ \label{eq:casimir}
+\end{align}
+For instance $E_+E_-$ on weight $m$ has radial part $(Du')'-m^2u/D-(m^2-m)u$. The signs in the Casimir are thereby fixed by the separated equation.
+
+For $m\ge0$ strip off $D^{m/2}e^{\ii m\chi}$. The radial polynomial $f$ that remains obeys
+\begin{equation}
+ D f''+2(m+1)xf'+[m(m+1)-L]f=0 .
+ \label{eq:stripped}
+\end{equation}
+Raising maps $f\maps f'$ and lowering, for $m>0$, maps $f\maps D f'+2mx f$. Thus a raise followed by a lower gives
+\begin{equation}
+ Df''+2(m+1)xf'=(\ell-m)(\ell+m+1)f .
+ \label{eq:return}
+\end{equation}
+Differentiating Eq.~\eqref{eq:stripped} directly gives its successor. At the top the derivative is zero. At weight zero the lower operator creates a negative weight.
+
+There is also a radial ladder that changes the spherical degree while preserving the order. Set
+\begin{align}
+ D_\ell^+&=D\pd_x+(\ell+1)x,\nonumber\\
+ D_\ell^-&=-D\pd_x+\ell x .
+\end{align}
+The two products are
+\begin{align}
+ D_{\ell+1}^-D_\ell^+&=-D\cH_{\ell m}+(\ell+1)^2-m^2,\nonumber\\
+ D_{\ell-1}^+D_\ell^-&=-D\cH_{\ell m}+\ell^2-m^2 .
+ \label{eq:products}
+\end{align}
+Associativity gives the intertwining identity
+\begin{equation}
+ D\cH_{\ell\pm1,m}D_\ell^\pm=D_\ell^\pm D\cH_{\ell m}.
+\end{equation}
+The lowest-degree solution $D^{m/2}$ at $\ell=m$ is killed by $D_m^-$. Applying the degree ladder produces the regular higher-degree functions up to normalization. It connects different spherical problems, while Eq.~\eqref{eq:generators} acts at one value of $L$.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\columnwidth]{figures/weights.pdf}
+ \caption{\label{fig:weights}Weight completion for the quadrupole. Solid nodes identify the three lifted directions. Open nodes are needed for closure. Above the links are the eigenvalues of $E_-E_+$ at their left endpoints. Below, the regular profiles are divided by their common growth $x^2$ and normalized to unity at infinity.}
+\end{figure}
+
+\subsection{Completion of the representation}
+
+For $-\ell\le m\le\ell$ define
+\begin{equation}
+ v_m=e^{\ii m\chi}D^{|m|/2}
+ \frac{\dd^{|m|}P_\ell}{\dd x^{|m|}} .
+ \label{eq:weights}
+\end{equation}
+They are linearly independent since their Fourier weights differ. Complex conjugation exchanges $v_m$ and $v_{-m}$ and interchanges the raising and lowering operations. The two end links vanish and every interior link is nonzero by Eq.~\eqref{eq:return} or its conjugate. For $\ell=2$, Fig.~\ref{fig:weights} displays both the closure and the distinct behavior of the three radial profiles at the origin.
+
+\begin{proposition}[Completed module]
+The span of the $v_m$ is an irreducible complex module of dimension $2\ell+1$. It comes from a real representation of $\SL$ on which the center acts trivially.
+\end{proposition}
+\begin{proof}
+Any invariant subspace is invariant under polynomials in $E_0$. Lagrange interpolation in its simple eigenvalues projects onto individual weight lines. Hence a nonzero invariant subspace contains some $v_m$, and the nonvanishing interior links give all the others.
+
+To see the group action, use the hyperboloid coordinates $X^0=x$, $X^1+\ii X^2=\sqrt D\,e^{\ii\chi}$. Every $v_m$ is a polynomial in these coordinates on the hyperboloid. Lower degrees can be homogenized with $(X^0)^2-(X^1)^2-(X^2)^2=1$. The homogeneous degree-$\ell$ extension is trace-free because the angular eigenvalue is $\ell(\ell+1)$, as follows by splitting the ambient wave operator into radial and hyperbolic parts. Conversely the trace-free homogeneous space has dimension $\binom{\ell+2}{2}-\binom{\ell}{2}=2\ell+1$. This realizes the space under $\mathrm{SO}^+(2,1)$. Pulling back along the double cover gives the claimed center action. Conjugate weights furnish a real basis by taking real and imaginary parts.
+\end{proof}
+
+The finite-dimensional action is nonunitary. The growing functions do not belong to the square-integrable spectrum of the hyperbolic plane. Nothing in this argument makes the auxiliary angle equal to $\theta_y$. To use the ladder on five-dimensional fields one removes the phase and reconstructs the new column by Table~\ref{tab:lift}. In particular the three physical directions do not form a closed module of their own.
+
+\subsection{Independent decreasing branch}
+
+\begin{definition}
+For each of the three radial orders use the derivative lifts of $P_\ell$ and $Q_\ell$ as the growing and decreasing bases. At fixed unit growing sources, $k_\ell^E$ records the coefficients of the independent $Q_\ell$ solutions, with any fixed nonsingular row normalization.
+\end{definition}
+
+The convention is meaningful even when the indicial roots differ by an integer. In the stripped problem $P_\ell$ is a terminating polynomial and $Q_\ell$ has leading behavior proportional to $x^{-\ell-1}$. On restoring $D^{m/2}$ the corresponding leading exponents are still $\ell$ and $-\ell-1$. Source reconstruction can nevertheless produce a term with a decreasing power. For example $T_*$ contains a multiple of $(x+X)^{-1}$. Dividing a polynomial by that factor's denominator leaves a rational remainder with an infinite inverse-power expansion.
+
+\begin{theorem}[Static electric vanishing]\label{thm:electric}
+For $b>s>0$ and every integer $\ell\ge2$ the regular circle-independent electric solutions carry the three independent sources in Eq.~\eqref{eq:source}. They occupy weights $0,1,2$ of the completed auxiliary ladder. In the independent-branch convention
+\begin{equation}
+ k_\ell^E=0_{3\times3}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:reduce} and the two duality relations exhaust the degrees of freedom in the given sector. The regular functions in Eq.~\eqref{eq:three} are the phase-stripped weights of Eq.~\eqref{eq:weights}. The pole, logarithm and period tests at the cap successively remove all three irregular amplitudes. Finally $\det\cS=-4$ gives a unique combination of the regular columns for every source vector. Its decreasing coordinates all vanish.
+\end{proof}
+
+The proof separates two possible causes of a vanishing coefficient. Regularity removes a homogeneous solution. Polynomial termination fixes the convention for the other solution at infinity. A source-dependent addition of the decreasing solution to the definition of a growing basis would shift the reported matrix. Matching a finite worldline coupling requires specifying that dictionary as well.
+
+
+\section{Four coupled magnetic fields}\label{sec:odd}
+
+\subsection{The axial ansatz}
+
+Return to the dimensionful coordinate $r$, and use primes for $\dd/\dd r$ in the magnetic and dynamical equations. Set $R_s=r-s$, $R_b=r-b$. We use the rescaling
+\begin{align}
+ h_{t\phi}&=p w jY_c,&
+ h_{y\phi}&=\sqrt3\, z jY_c,\nonumber\\
+ \delta\widehat A_t&=vY,&
+ \delta\widehat A_y&=\sqrt3\,p qY .
+ \label{eq:oddansatz}
+\end{align}
+Order the unknowns as $(w,v,z,q)$. The factors of $p$ ensure that the radial operator is polynomial in $P=p^2$ after clearing denominators. A zero of the polynomial at $b s=0$ has to be interpreted with this rescaling in mind.
+
+It is instructive to obtain the couplings by regarding $\phi$ as a fiber with metric term $r^2j(\dd\phi+\mathcal W)^2$. To first order,
+\begin{equation}
+ \mathcal W_t=p wY_c/r^2,\qquad
+ \mathcal W_y=\sqrt3\,zY_c/r^2 .
+\end{equation}
+The gauge gradient horizontal to the fiber is $\pd_a A_i-\pd_a A_\phi\,\mathcal W_i$ with $i=t,y$. Its angular components thus involve $v+Pw/r^2$ and $q+z/r^2$. The curvature of the fiber connection contributes $-r^2j(\dd\mathcal W)^2/4$ to the Einstein scalar. Comparing with the Maxwell term gives a factor of four in the shift equations. The angular derivative of $Y_c$ supplies $L-2$ by Eq.~\eqref{eq:axial}.
+
+For the Chern--Simons term, the two positions of the background flux contribute equally. There are also two possible orders of each antisymmetric pair. With the orientation of Eq.~\eqref{eq:max}, the unscaled contributions to the $t,y$ Maxwell rows, divided by $Y$, are
+\begin{equation}
+ +4\la P q',\qquad -4\la p v'/\sqrt3 .
+ \label{eq:CS}
+\end{equation}
+The relative minus sign disappears on normalizing the two rows because $g^{tt}$ and $g^{yy}$ have opposite signs. Flipping only one coupling after this step changes the system.
+
+\subsection{Flux equations and cleared equations}
+
+For a compact derivation let $(W,V,\bar V)$ be $(w,v,q)$ or $(z,q,v)$. The corresponding quadruples $(f,\bar f,C_*,D_*)$ are
+\begin{equation}
+ (f_s,f_b,1,P),\qquad (f_b,f_s,P,1/3).
+\end{equation}
+With $G=V+(P/C_*)W/r^2$ the two rows are
+\begin{align}
+ 0={}&-f\big[r^4\bar f(W/r^2)'\big]'\nonumber\\
+     &+(L-2)W+4C_*G,\label{eq:fluxodd1}\\
+ 0={}&-f(r^2\bar f V')'+LG+4\la D_* f\bar V'.
+ \label{eq:fluxodd2}
+\end{align}
+In particular the vacuum of the horizontal gauge gradient at $L=2$ admits constant changes of the angular frame. Taking $(w,v)=(r^2,-P)$ or $(z,q)=(r^2,-1)$ with the other pair zero solves these local equations. The second transformation can change the circle identification, so local frame solutions cannot all be discarded as globally trivial.
+
+Multiplication by $r^2$ and expansion give the four residuals
+\begin{align}
+ \mathcal R_w={}&-r^2R_sR_bw''-brR_sw'\nonumber\\
+ &+(Lr^2+3sb-2sr)w+4r^2v,\nonumber\\
+ \mathcal R_v={}&-rR_s(rR_b v')'+Lr^2v\nonumber\\
+ &+LPw+4\la P rR_sq',\nonumber\\
+ \mathcal R_z={}&-r^2R_sR_bz''-srR_bz'\nonumber\\
+ &+(Lr^2+3sb-2br)z+4Pr^2q,\nonumber\\
+ \mathcal R_q={}&-rR_b(rR_s q')'+Lr^2q\nonumber\\
+ &+Lz+\tfrac43\la rR_bv' .
+ \label{eq:cleared}
+\end{align}
+Each residual must vanish. As a check on the fiber calculation, the five-dimensional variation gives the $t\phi,y\phi$ Einstein residuals $p jY_c\mathcal R_w/(2r^4)$ and $\sqrt3\, jY_c\mathcal R_z/(2r^4)$. The Maxwell density residuals are $Y\mathcal R_v/(rR_s)$ and $-\sqrt3\,p Y\mathcal R_q/(rR_b)$. All other components vanish upon angular reduction. Keeping $L$ symbolic in this step prevents a special low-degree identity from reducing the number of equations.
+
+\subsection{The logarithmic datum}
+
+Let $S_r=\diag(r,1,r,1)$. For a matrix of four unit growing sources write
+\begin{align}
+ \mathcal X_\ell={}& S_r r^\ell\left\{
+ \sum_{k=0}^{N_\ell-1} C_k r^{-k}\right.\nonumber\\
+ &\left.{}+r^{-N_\ell}\big[C_{N_\ell}+\cB_\ell\ln(r/r_0)\big]
+ +\cdots\right\},
+ \label{eq:frob}\\
+ N_\ell={}&2\ell+1,\qquad C_0=I_4,\qquad C_{-1}=0 .
+ \nonumber
+\end{align}
+Here $r_0$ is a fixed length. Replacing $r_0$ by $e^\xi r_0$ leaves the same field if $C_{N_\ell}$ is increased by $\xi\cB_\ell$. This identifies $\cB_\ell$ as the running of the finite matrix in this convention. Its determination uses only the equations near infinity.
+
+Apply Eq.~\eqref{eq:cleared} to $S_r r^t$ times a constant column. Divide out $S_r r^t$. The result is a polynomial in $r$ with three matrix coefficients,
+\begin{equation}
+ r^2 I(t) I_4+r A(t)+B(t),\qquad I(t)=L-t(t+1).
+ \label{eq:bands}
+\end{equation}
+For example, the first row starts with $-(t+1)t+L$ and the second with $-t(t+1)+L$. The shift by one in the metric powers makes all four pivots coincide.
+
+Define $g_{bs}=(b+s)t^2+st-b-2s$ and $h_{bs}=(b+s)t^2+st$, with $g_{sb},h_{sb}$ given by interchanging the radii. Then
+\begin{equation}
+ A(t)=\begin{pmatrix}
+ g_{bs}&4&0&0\\
+ LP&h_{bs}&0&4\la Pt\\
+ 0&0&g_{sb}&4P\\
+ 0&4\la t/3&L&h_{sb}
+ \end{pmatrix}.
+ \label{eq:A}
+\end{equation}
+Writing $j_t=bs(4-t^2)$ and $k_t=-bs\,t^2$ gives
+\begin{equation}
+ B(t)=\begin{pmatrix}
+ j_t&0&0&0\\
+ 0&k_t&0&-4\la Pst\\
+ 0&0&j_t&0\\
+ 0&-4\la bt/3&0&k_t
+ \end{pmatrix}.
+ \label{eq:B}
+\end{equation}
+The two radii multiplying the off-diagonal entries of $B$ trace back to the factors $R_s,R_b$ in the last terms of the two gauge equations. They are an important check on the orientation and the field ordering.
+
+\section{Exact cancellation through degree five}\label{sec:resonance}
+
+\subsection{Resonance and sign transport}
+
+For $k\ge1$ put $t_k=\ell+1-k$ and define
+\begin{equation}
+ U_k=A(t_k)C_{k-1}+B(t_k+1)C_{k-2}.
+ \label{eq:lag}
+\end{equation}
+Since $I(\ell-k)=k(N_\ell-k)$, the nonresonant steps are
+\begin{equation}
+ C_k=-\frac{U_k}{k(N_\ell-k)},\qquad 1\le k<N_\ell .
+ \label{eq:rec}
+\end{equation}
+The next pivot vanishes. Differentiate $I(t)r^t$ at $t=-\ell-1$. The log term is multiplied by zero and the nonlogarithmic contribution is $I'(-\ell-1)=N_\ell$. Thus
+\begin{equation}
+ \cB_\ell=-U_{N_\ell}/N_\ell .
+ \label{eq:obstruction}
+\end{equation}
+In particular the free constant in Eq.~\eqref{eq:frob} has no effect on the obstruction. The preceding pivots are positive integers. Calculation at symbolic radii and coupling stays inside $\Q[b,s,\la]$, without localization at a possibly vanishing physical parameter.
+
+The diagonal matrix $D_y=\diag(1,1,-1,-1)$ implements a reversal of the second pair. Equations~\eqref{eq:A} and~\eqref{eq:B} show that changing $\la$ to $-\la$ conjugates both bands by $D_y$. With $C_0=I_4$ this implies
+\begin{equation}
+ \cB_\ell(-\la)=D_y\,\cB_\ell(\la)D_y .
+ \label{eq:sign}
+\end{equation}
+The right factor restores the unit-source convention for the last two columns. Within each pair the obstruction is even in $\la$ and between pairs it is odd. Together with a zero at $\la=1$, this would imply divisibility by $1-\la^2$. Sign transport alone cannot establish that first zero.
+
+\subsection{One obstruction in full}
+
+Take $\ell=2$ and the first unit column. Denote the column of $C_k$ by $c_k$ and put $a=\la$ in the following calculation. The pivots are $4,6,6,4$. Successive applications of Eq.~\eqref{eq:rec} give
+\begin{align}
+ c_1&=\left(-\tfrac{3b+4s}{4},-\tfrac{9bs}{8},0,0\right)\tpose,\nonumber\\
+ c_2&=\begin{pmatrix}
+ 3bs/4\\3bs(2b+3s)/8\\0\\a b s/4
+ \end{pmatrix},\quad
+ c_3=\begin{pmatrix}
+ 0\\-3b^2s^2/4\\-ab^2s^2/8\\-ab^2s/4
+ \end{pmatrix},\nonumber\\
+ c_4&=\begin{pmatrix}
+ 0\\3b^3s^2(1-a^2)/16\\ab^3s^2/8\\0
+ \end{pmatrix}.
+ \label{eq:foursteps}
+\end{align}
+At $k=5$ the first row receives $4(c_4)_v$. Both $(c_4)_w$ and $(c_3)_w$ vanish. As a result,
+\begin{equation}
+ \cB_{2,ww}=-\frac{3}{20}b^3s^2(1-\la^2).
+ \label{eq:ww}
+\end{equation}
+The term proportional to $a^2$ requires transfer from the first pair to the second and back. Its sign relative to the Einstein--Maxwell contribution is fixed by Eq.~\eqref{eq:CS}. At positive radii this one entry already rules out simultaneous cancellation of all matrices at any other real coupling.
+
+\begin{figure}[t]
+ \centering\includegraphics[width=\columnwidth]{figures/magnetic.pdf}
+ \caption{\label{fig:magnetic}Filled positions are nonzero polynomials at generic coupling. Rows are responses and columns are sources. The lower panel isolates the $ww$ entry at degree two. The marked roots are common to every position through degree five.}
+\end{figure}
+
+\subsection{A finite polynomial certificate}
+
+\begin{theorem}[Minimal-supergravity cancellation]\label{thm:mag}
+For each $\ell=1,\ldots,5$, the four-source magnetic logarithm has the identity
+\begin{equation}
+ \cB_\ell=(1-\la^2)\,\mathcal Q_\ell,\qquad
+ \mathcal Q_\ell\in\operatorname{Mat}_4(\Q[b,s,\la]).
+ \label{eq:factor}
+\end{equation}
+Among the 80 positions, 64 are generically nonzero. The gcd of the entries at each degree is $bs(1-\la^2)$ up to a nonzero rational factor. Consequently $\cB_\ell$ vanishes at both minimal-supergravity signs throughout this range.
+\end{theorem}
+
+\begin{table}[b]
+\caption{\label{tab:counts}Coverage of Eq.~\eqref{eq:factor}. Terms count nonzero monomials in the quotient, summed over all positions. Rows count four-component identities at the positive sign, including resonance.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell$ & Nonzero & Zero & Terms & Rows\\
+\midrule
+1 & 2 & 14 & 2 & 12\\
+2 & 14 & 2 & 26 & 20\\
+3 & 16 & 0 & 92 & 28\\
+4 & 16 & 0 & 188 & 36\\
+5 & 16 & 0 & 324 & 44\\
+\midrule
+Total &64&16&632&140\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We give two ways of verifying the divisibility. For the direct finite calculation, start each degree with the constant matrices in Eq.~\eqref{eq:frob}. Form the two products in Eq.~\eqref{eq:lag} by polynomial addition and multiplication. Divide only by the integer in Eq.~\eqref{eq:rec} until the last step, then use Eq.~\eqref{eq:obstruction}. For every resulting entry $p$ perform the following exact division. Write $p=\sum p_i\la^i$, initialize $q_i=0$ above degree $\deg p-2$ and descend by
+\begin{equation}
+ q_{i-2}=q_i-p_i,\qquad i=\deg p,\ldots,2.
+ \label{eq:division}
+\end{equation}
+The remaining tests are $p_0=q_0$ and $p_1=q_1$, with absent coefficients zero. Equivalently compare $p$ with the product of $1-\la^2$ and the exported quotient in the polynomial ring. Both remainders vanish at every position. The nonzero counts and sizes are given in Table~\ref{tab:counts}. Taking polynomial gcds including the zero entries gives the stated common factor. The data are specified in Appendix~\ref{app:cert}. Direct differentiation of the reconstructed fields, including the logarithm, gives zero at every power down to resonance in all four residuals.
+
+For the second check, specialize the bands to $\la=1$. At each degree there are four explicit chains of polynomial columns, beginning with the four standard unit vectors. Every step satisfies
+\begin{equation}
+ k(N_\ell-k)c_k+A(t_k)c_{k-1}
+ +B(t_k+1)c_{k-2}=0 .
+ \label{eq:witness}
+\end{equation}
+At $k=N_\ell$ put $c_k=0$. The equation then states precisely that the residual vanishes. Each chain is fixed up to this step by the nonzero pivots. The 140 identities in Eq.~\eqref{eq:witness} are verified by polynomial normalization over the reals in the accompanying formal proofs. Equation~\eqref{eq:sign} supplies the second zero. Since $\la-1$ and $\la+1$ are coprime over the rational coefficient ring, the two zeros imply Eq.~\eqref{eq:factor}.
+\end{proof}
+
+For the dipole the only nonzero quotients are $-2b^2s/3$ and $-2bs^2/3$ in the $vv$ and $qq$ positions. At degree two the empty positions are $wz$ and $zw$. Figure~\ref{fig:magnetic} makes visible the transition to full support at degree three. The statement of divisibility includes the identically zero entries. The quotient is the polynomial left after removing the factor.
+
+\subsection{Termination and the two endpoints}
+
+At either sign and for $2\le\ell\le5$ there is an additional property of the solutions just constructed. Set the free resonant column and all subsequent columns to zero. Since the operator has just two lower bands, only the equation at $k=N_\ell+1$ remains to be tested. It reads
+\begin{equation}
+ B(-\ell) C_{N_\ell-1}=0 .
+ \label{eq:lastband}
+\end{equation}
+In fact $t_{N_\ell+1}=-\ell-1$. Substitution of the terminating columns gives the displayed zero, and direct evaluation gives
+\begin{equation}
+ z(b)=q(b)=0,\qquad w(s)=v(s)=0 .
+ \label{eq:endpoints}
+\end{equation}
+For example the $w$ source at degree two and $\la=1$ gives
+\begin{align}
+ w&=\tfrac14 r(4r-3b)(r-s),\nonumber\\
+ v&=-\frac{3bs(3r-2b)(r-s)}{8r},\nonumber\\
+ z&=-\frac{b^2s^2(r-b)}{8r},\qquad
+ q=\frac{bs(r-b)}{4r}.
+\end{align}
+All powers are regular near a strictly positive endpoint. At the star cap the factors $r-b$ multiplying the two $y$ components ensure that they vanish as $\rho^2$, precisely what is needed for a smooth coefficient of $\dd\theta_y$. The tests at $s$ on the star side refer to continued Laurent polynomials.
+
+The dipole has the frame degeneracy noted above. We use only its resonance statement here. Even at higher degrees a terminating solution does not determine every possible definition of a finite magnetic response. In particular no uniqueness theorem for a magnetic boundary problem with arbitrary finite subtractions follows from the recurrence. The finite calculation stops at $\ell=5$. Establishing cancellation at every degree would require controlling the change in the length of Eq.~\eqref{eq:witness} as $\ell$ increases.
+
+\section{A dynamical Green identity}\label{sec:even}
+
+\subsection{Gravitational source and response}
+
+We now specialize to the polar quadrupole and adopt $e^{-\ii\omega t}$ with $h=-\ii\omega$. Write the field column as $\bF=(T,B,H,N,K,A)\tpose$. Here $H$ and $K$ denote the fractional radial and sphere metric amplitudes in five dimensions. In particular $K$ in this section includes the conformal variation of the base. Explicitly,
+\begin{align}
+ h_{tt}&=f_s TY,& h_{tr}&=BY,& h_{rr}&=g_{rr}HY,\nonumber\\
+ h_{yy}&=f_b NY,& h_{AB}&=g_{AB}KY,&
+ \delta\widehat A_\phi&=p A jY_c .
+ \label{eq:even}
+\end{align}
+Capital angular indices refer to the sphere. The component in Eq.~\eqref{eq:UN} is $U=-T+N/2$. We normalize the coefficient of $r^2$ in $U$ to one, and those of $r^2$ in $N$ and $r^3$ in $A$ to zero.
+
+In the radial matching region the source and response powers of the pure gravitational channel are
+\begin{equation}
+ U=r^2\big[1+\cdots+\cK/r^5+\cdots\big],\qquad
+ k_2=\frac{\cK}{2M^5}.
+ \label{eq:normalization}
+\end{equation}
+The ellipses include locally forced terms. At zero frequency $\cK$ is the independent amplitude of Theorem~\ref{thm:electric}. At nonzero frequency the dots can contain a logarithm. We use the finite part of the pairing with the static unit solution to specify which coefficient is called $\cK$. The convention requires a matching region where an expansion at small frequency and large radius can be compared order by order.
+
+\subsection{Why the star response is real}
+
+In the polar equations all terms with one time derivative connect $B$ to the remaining amplitudes. Replacing $B$ by $h$ times a new field and dividing the shift equation by $h$ leaves a real system in $h^2=-\omega^2$. The zero-frequency constraint is recovered by continuity. Smoothness fixes real linear boundary conditions at the cap, including $H=N$. The real source normalization therefore gives two solutions of the same problem whenever it gives one complex solution, namely the solution and its conjugate in the new variables.
+
+Off a cavity pole the map from regular solutions to sources is assumed invertible. Uniqueness forces the two solutions to agree. The phase carried by the original $B$ is a time derivative and does not change $U$. In particular the conservative inner $\cK$ is real at real frequencies in the domain of this boundary problem. The same conclusion follows from the vanishing flux through a polar origin. A regular field has finite local derivatives and the area of a shrinking cylinder tends to zero.
+
+This is the coupled counterpart of the scalar phenomenon in Ref.~\cite{scalar}. At a pole the real inverse used in this argument fails. A choice of how to pass the pole adds information. One must also distinguish the inner source problem from an outgoing radiation problem. A real inner response can participate in a scattering amplitude with a phase and in a spectrum of damped quasinormal modes.
+
+\subsection{Euler operator and adjoint}
+
+Start with the linear residual of Eq.~\eqref{eq:ein}, subtract half its trace times the metric, and contract with the metric variations of Eq.~\eqref{eq:even} using the density $-r^2$. The Maxwell equation is already a density and is contracted against $4p jY_c$. Integrate over $c$ with the common azimuthal factor omitted. In particular $\int Y^2\dd c=2/5$. This construction fixes the relative scaling of all rows.
+
+Let $\mathsf E(h)$ denote the resulting Euler operator. Write
+\begin{align}
+ \mathsf E(h)&=\rp(h)\pd_r^2+\rQ(h)\pd_r+\rr(h)\nonumber\\
+ &=\mathsf E_0+h\mathsf E_1+h^2\mathsf E_2 .
+ \label{eq:euler}
+\end{align}
+A subscript on $\rp,\rQ,\rr$ denotes the corresponding power of $h$. In these conventions $\rp$ has no frequency dependence, $\rQ$ is at most linear and $\mathsf E_2=\rr_2$. With $X^\dagger=X(-h)\tpose$ the adjoint relations are
+\begin{align}
+ \rp&=\rp^\dagger,\quad \rQ+\rQ^\dagger=2\rp',\nonumber\\
+ \rr-\rr^\dagger&=(\rQ-\rp')'.
+ \label{eq:adjoint}
+\end{align}
+They follow by integrating the second derivative twice and the first derivative once. A time derivative acting on the test field has the opposite sign. These identities also hold entry by entry in the projected equations of Appendix~\ref{app:tensor}.
+
+Put $\mathsf D_0=\rQ_0-\rp_0'$. The static boundary form is
+\begin{align}
+ W(\bF,\bG)={}&\bF\tpose\rp_0\bG'
+ -(\bF')\tpose\rp_0\bG\nonumber\\
+ &+\bF\tpose\mathsf D_0\bG .
+ \label{eq:W}
+\end{align}
+Here $(\bF')\tpose$ denotes the transpose of the derivative. The matrix $\mathsf D_0$ is antisymmetric. Differentiating gives
+\begin{equation}
+ W'=\bF\tpose\mathsf E_0\bG-
+ (\mathsf E_0\bF)\tpose\bG.
+ \label{eq:green}
+\end{equation}
+In particular two homogeneous static solutions have a constant pairing. This conservation law is useful because a source at infinity pairs with a different solution fixed by an endpoint condition.
+
+\subsection{Normalization by the decreasing fields}
+
+Let $\bG$ now collect the three regular columns with unit leading data in the $U,N,A$ basis. They are obtained by multiplying the lift on the right by the inverse of its leading matrix in the same units. The first column is the gravitational $\bF$ used below. At large radius the following test matrix has the three decaying normalizations,
+\begin{equation}
+ \bG_{\rm dec}\sim\frac{1}{r^3}
+ \begin{pmatrix}
+ -1&1/2&0\\0&0&0\\-1&-1/2&0\\
+ 0&1&0\\-1&-1/2&0\\0&0&r
+ \end{pmatrix}.
+ \label{eq:dec}
+\end{equation}
+Only the leading data contribute in Eq.~\eqref{eq:W} at infinity. Substitution gives
+\begin{equation}
+ \lim_{r\to\infty}W(\bG,\bG_{\rm dec})
+ =\diag(-2,-3/2,-36bs).
+ \label{eq:rawpair}
+\end{equation}
+For instance the growing $T,H,K$ are all $-r^2$ in the first column and the decreasing ones all $-r^{-3}$. Their contraction with the leading $\rp_0/r^2$ gives $2/5$ after removal of these powers. The difference of exponents is $-5$, giving $-2$. This factor sets both the sign and the scale of the gravitational response. Choosing a scalar Wronskian normalization without converting back would change the heating coefficient.
+
+\subsection{Elimination of the shift}
+
+At first order on the star write the shift contribution as $h\bJ$, where only $J_B$ is nonzero. Since $(\rr_0)_{BB}=12(r-b)/(5r)$ and there are no static radial derivatives of $B$, the constraint gives
+\begin{equation}
+ J_B=-\frac{(\mathsf E_1\bF)_B}{(\rr_0)_{BB}} .
+ \label{eq:shift}
+\end{equation}
+The apparent pole at $b$ cancels on the regular solution. Explicit fields are given in Appendix~\ref{app:source}. Both the static solution and the reconstruction through first order obey the unprojected tensor constraints.
+
+Write the even second-order field as $h^2\bU$ for the moment. The equation for it is
+\begin{equation}
+ \mathsf E_0\bU=-\mathsf E_1\bJ-\mathsf E_2\bF.
+\end{equation}
+From the odd part of Eq.~\eqref{eq:adjoint} one has
+\begin{align}
+ \bF\tpose\mathsf E_1\bJ+\bJ\tpose\mathsf E_1\bF
+ =(\bF\tpose\rQ_1\bJ)' .
+\end{align}
+Consequently the corrected boundary form and density obey
+\begin{align}
+ \mathcal W&=W(\bF,\bU)+\bF\tpose\rQ_1\bJ,\nonumber\\
+ \mathcal W'&=-\cT,\label{eq:density}\\
+ \cT&=\bF\tpose\mathsf E_2\bF-\bJ\tpose\mathsf E_1\bF\nonumber\\
+ &=\bF\tpose\rr_2\bF+(\rr_0)_{BB}J_B^2 .
+ \nonumber
+\end{align}
+The total derivative retained in $\mathcal W$ is essential at the horizon. Eliminating the shift from the differential equation without keeping its boundary term gives an incomplete matching prescription.
+
+\section{The cap finite part}\label{sec:capfinite}
+
+\subsection{Pole decomposition}
+
+Substitution of the unit solution gives a rational density with denominator $240(r-s)^2$. Let $\mathcal N=240(r-s)^2\cT$. Its coefficients are given in Appendix~\ref{app:source}. Division yields a unique polynomial primitive $A_{\rm pol}$ after imposing $A_{\rm pol}(0)=0$, with
+\begin{align}
+ \cT&=A_{\rm pol}'(r)-\frac{2\beta}{r-s}+
+ \frac{D_2}{(r-s)^2},\label{eq:partial}\\
+ \beta&=\frac{s^3(b-s)^2(b+4s)(3b+2s)}{240},\label{eq:beta}\\
+ D_2&=\frac{s^3(s-b)^3(b+2s)^2}{240}.
+ \label{eq:D2}
+\end{align}
+In particular $\mathcal N(s)=240D_2$ and $\mathcal N'(s)=-480\beta$. These are local evaluations of the numerator even when $s$ lies behind the star cap. The same meromorphic density supplies both branches. It has dimensions of length to the sixth power, as required for the integral to multiply $\omega^2$ in $\cK$.
+
+At $r=b$, $\rp_0$ vanishes. For a finite vector $V$ satisfying $V_H=V_N$, insertion into the remaining term of Eq.~\eqref{eq:W} gives $\bF\tpose\mathsf D_0 V=0$. Also $\bF\tpose\rQ_1\bJ=0$ there. Thus the regular cap fixes $\mathcal W(b)=0$, independently of the values of the unconstrained second-order fields.
+
+\subsection{The common subtraction}
+
+Use a length $\mu>0$ in the radial coordinate of Eq.~\eqref{eq:metric}. We discard growing polynomial terms in $r$, take the polynomial primitive to have zero constant in $r$ and replace a large-radius $\ln(r/a)$ by $\ln(\mu/a)$. We make this choice for both inner endpoints. In particular the zero of the primitive is defined algebraically. It does not require extending a solution through the cap to $r=0$.
+
+Integrating Eq.~\eqref{eq:density} from $b$ gives
+\begin{align}
+ \mathcal W_\star(r)={}&-A_{\rm pol}(r)+A_{\rm pol}(b)
+ +2\beta\ln\frac{r-s}{b-s}\nonumber\\
+ &+\frac{D_2}{r-s}-\frac{D_2}{b-s}.
+ \label{eq:Wstar}
+\end{align}
+To convert this to the coefficient of $\omega^2$, two signs enter. The decreasing gravitational normalization is $-2$ and $h^2=-\omega^2$. The finite part of $\mathcal W$ therefore enters with a positive factor of one half. In the adopted normalization
+\begin{align}
+ \cK_\star&=\omega^2\left[F_\star+
+ \beta\ln\frac{\mu}{b-s}\right]+O(\omega^4),\label{eq:Kstar}\\
+ F_\star&=\tfrac12\left[A_{\rm pol}(b)-\frac{D_2}{b-s}\right].
+ \label{eq:Fstar}
+\end{align}
+The expansion is for a regular low-frequency inner solution with fixed subtraction scale. If the matching scale is made frequency dependent, power counting of the logarithms must be changed accordingly.
+
+The scale derivative of the $\omega^2$ coefficient is $\beta$, which is strictly positive in the charged open star domain. Thus even a completely real response has scale dependence. Dynamical logarithms more generally are discussed in Refs.~\cite{logs,fluct}. The real finite piece alone can change sign under a scale change. We return to a sign that survives a common shift in Sec.~\ref{sec:comparison}.
+
+\subsection{Three-channel residue at the quadrupole}
+
+Apply the shift constraint to each column of $\bG$ and assemble the three shifts in $\bJ_G$. The matrix generalization of the density is symmetric,
+\begin{equation}
+ \cT_G=\bG\tpose\rr_2\bG+
+ (\rr_0)_{BB}(\bJ_G)_B\tpose(\bJ_G)_B .
+\end{equation}
+Let $\mathsf R_{\log}$ denote the derivative of $(r-s)^2\cT_G$ at $r=s$. To compare with the static ladder it is convenient to express the third decreasing source in dual-scalar units. Equation~\eqref{eq:dual1} differentiates the potential. The growing and decreasing powers $3$ and $-2$ therefore enter with different factors. In units set by the growing source, the decreasing potential column must be multiplied by $-3/2$. The pairing matrix becomes
+\begin{equation}
+ W_d=\diag(-2,-3/2,54bs).
+\end{equation}
+The resulting running matrix is $W_d^{-1}\mathsf R_{\log}$. In particular its first entry is $\beta$ because the simple pole in Eq.~\eqref{eq:partial} has coefficient $-2\beta$.
+
+Let $\mathsf L=W_d^{-1}\mathsf R_{\log}$ and take $C$ from Eq.~\eqref{eq:C2}. Direct multiplication yields
+\begin{align}
+ \mathsf L C&=C\,s^3(b-s)^4\,\Lambda,\nonumber\\
+ \Lambda&=\diag(1/180,-1/120,1/30).
+ \label{eq:eigen}
+\end{align}
+This gives another way to check the gravitational residue. Multiplying $C\Lambda C^{-1}$ and taking its first diagonal entry reproduces Eq.~\eqref{eq:beta} after restoring the common factor. Orthogonality here refers to $W_d$, since $W_d\mathsf L$ is symmetric. The mixed signs in Eq.~\eqref{eq:eigen} preclude interpreting all three eigenvalues as positive heating rates. The spectrum is a result for the quadrupole only.
+
+\section{The ingoing black string}\label{sec:horizon}
+
+\subsection{Which logarithm is ingoing?}
+
+On the string branch put $\Delta=s-b>0$ and $u=r-s$. Define
+\begin{equation}
+ \sigma_H=\frac{\Delta}{s^3},\quad y_H=\frac{h}{\sqrt{\sigma_H}}.
+\end{equation}
+The derivative of the tortoise coordinate and its singular primitive are
+\begin{align}
+ \frac{\dd r_*}{\dd r}&=\frac{1}{f_s\sqrt{f_b}},\nonumber\\
+ r_*&=\frac{L_H}{\sqrt{\sigma_H}}+O(1),\qquad
+ L_H=\ln(u/\Delta).
+ \label{eq:tortoise}
+\end{align}
+The bounded remainder is analytic locally. The advanced coordinate is $v_{\rm in}=t+r_*$. For our Fourier sign a mode regular in this coordinate has the radial factor $\exp(y_H L_H)$ times an analytic unit. Changing the sign of the exponent gives the outgoing branch.
+
+Suppress the shift component and write the other five fields through second order as
+\begin{align}
+ \bF&+y_H(\bF L_H+\bm g)\nonumber\\
+ &+y_H^2\big(\tfrac12\bF L_H^2+\bm g L_H+\bU_2\big).
+ \label{eq:series}
+\end{align}
+The pole structure of these amplitudes must be checked after transforming the metric. In particular a diagonal amplitude may have a simple pole because the static coordinates themselves degenerate at $u=0$.
+
+\subsection{First derivative field and absorption}
+
+The unshifted first derivative field solves the static equations. Its logarithmic coefficient at the horizon is fixed by Eq.~\eqref{eq:series}. The solution with zero growing sources can be constructed directly. Use the same linear combination of the entries in Table~\ref{tab:lift} that gives $\bF$, with the replacement
+\begin{equation}
+ P_2(x)\maps 2Q_2(x)
+ =P_2(x)\ln\frac{r-s}{r-b}-3x .
+ \label{eq:Q2}
+\end{equation}
+Here $x$ is the signed coordinate of Eq.~\eqref{eq:x}, so $x<-1$ outside the string and $(x+1)/(x-1)=(r-s)/(r-b)$. We use the real exterior branch. The apparent growing polynomial cancels the leading terms of the logarithm at infinity. In applying the lift one must differentiate the logarithm as well as the polynomial.
+
+Define the rational vector $\bZ$ by
+\begin{align}
+ \bF_1&=\bF\ln\frac{r-s}{r-b}+\bZ,\nonumber\\
+ \bm g&=\bZ-\bF\ln(1+u/\Delta).
+ \label{eq:Z}
+\end{align}
+For a second construction, put a common denominator $r^2R_s R_b$ under $\bZ$. Require the numerator to cancel every growing and slowly decreasing term of $\bF\ln[(r-s)/(r-b)]$. The series coefficients of this logarithm at $r^{-j}$ are $(b^j-s^j)/j$ for $j>0$. The remaining unknowns are the constant and linear terms in the four metric numerators and the terms through quadratic order in the potential numerator. Inserting the ansatz in the static equations gives 43 linear rows fixing all 11 coefficients. The resulting metric decays at least as $r^{-3}$ and the potential as $r^{-2}$. The full static tensor residual vanishes.
+
+With $d_L=1/u-1/(r-b)$, the constant pairing is
+\begin{align}
+ W_1&=W(\bF,\bZ)+d_L\bF\tpose\rp_0\bF\nonumber\\
+ &=\frac{\Delta^3(b+4s)(3b+2s)}{120}
+ =2\sigma_H\beta .
+ \label{eq:W1}
+\end{align}
+The first equality uses $W(\bF,\bF)=0$. It is a useful algebraic check that every rational function of $r$ in this combination cancels. Multiplying $W_1$ by $y_H$ and dividing by the unit response pairing $-2$ gives the leading imaginary response,
+\begin{align}
+ \Im\cK_{\bh}&=\omega\Gamma+O(\omega^3),\nonumber\\
+ \Gamma&=\sqrt{\sigma_H}\,\beta\nonumber\\
+ &=\frac{s^{3/2}\Delta^{5/2}(b+4s)(3b+2s)}{240}>0 .
+ \label{eq:gamma}
+\end{align}
+For positive frequency the sign is absorptive. An outgoing solution would reverse this sign while leaving the second-order forced equation unchanged.
+
+\subsection{A finite horizon calculation}
+
+The local real integration constant requires more than the sign of the flux. Extract the terms without $L_H$ at order $y_H^2$ in Eq.~\eqref{eq:series}. At this order $\bJ$ is the same constrained shift as in Eq.~\eqref{eq:shift}. The equation is
+\begin{align}
+ 0={}&\mathsf E_0\bU_2+
+ \rp_0\left(\frac{2\bm g'}u+\frac{\bF-\bm g}{u^2}\right)
+ +\rQ_0\frac{\bm g}{u}\nonumber\\
+ &+\sigma_H(\mathsf E_1\bJ+\mathsf E_2\bF).
+ \label{eq:jet}
+\end{align}
+The coefficients of $L_H^2$ and $L_H$ cancel by the static and first derivative equations. The $1/u^2$ term includes the second derivative of $L_H^2/2$. Its sign is tied to the same convention as Eq.~\eqref{eq:tortoise}.
+
+Take simple poles only in the $T,H$ entries of $\bU_2$ and retain constant and linear terms in all five entries. The static matrices have $\rp_0=O(u)$ and $\rQ_0,\rr_0=O(1)$ on these entries. An omitted term $O(u^2)$ therefore first contributes at order $u$ in Eq.~\eqref{eq:jet}. It cannot change the constant of the pairing. Equating the Laurent coefficients from $u^{-3}$ through $u^0$ yields 12 nontrivial rows of rank seven over $\Q(s,b)$ in 12 unknowns. One can retain the five free coefficients throughout the calculation.
+
+The regularity check can be made particularly transparent by eliminating the shift a second time. Write
+\begin{equation}
+ \mathfrak j(V)=-\frac{(\rQ_1 V'+\rr_1V)_B}{(\rr_0)_{BB}} .
+\end{equation}
+After removing the ingoing exponential the second shift coefficient, with $\sqrt{\sigma_H}$ factored out, is
+\begin{equation}
+ j_*=\mathfrak j(\bm g)-
+ \frac{(\rQ_1\bF)_B}{u(\rr_0)_{BB}} .
+ \label{eq:jstar}
+\end{equation}
+The second term differentiates the ingoing phase. In advanced coordinates the mixed component is proportional to $B-T/\sqrt{f_b}$ and the radial component to $(T+H-2\sqrt{f_b}B)/(f_s f_b)$. Thus, putting $S=\sqrt{\sigma_H f_b}\,j_*$, the pole residues of $U_{2,T}$ and $U_{2,H}$ must each equal the pole residue of $S$. The constant of their sum must equal twice the constant of $S$. Direct expansion gives
+\begin{align}
+ S={}&\frac{\Delta^3}{36u}
+ +\frac{\Delta(12b^2+49bs-88s^2)}{72s}+O(u).
+ \label{eq:Sjet}
+\end{align}
+The solutions of Eq.~\eqref{eq:jet} satisfy these conditions. With $\bm g$ and $J_B$ in place of $\bU_2$ and $j_*$ the corresponding first-order poles cancel as well.
+
+\subsection{Why the free data drop out}
+
+Define $\bF_2=\bF L_H^2/2+\bm g L_H+\bU_2$ and
+\begin{equation}
+ \mathcal W_2=W(\bF,\bF_2)+\sigma_H\bF\tpose\rQ_1\bJ .
+\end{equation}
+Equation~\eqref{eq:green} gives $\mathcal W_2'=-\sigma_H\cT$. Since $\rp_0(s)=0$, the dependence of the constant pairing on regular undetermined values can only come from the row
+\begin{align}
+ \left.\bF\tpose\mathsf D_0\right|_s
+ =-\frac{\Delta^2(b+2s)}{20}(1,0,1,0,0,0).
+ \label{eq:row}
+\end{align}
+This row selects exactly the sum already fixed by ingoing regularity. Derivatives of the two pole terms contribute as well, but both residues are fixed. The remaining free coefficients describe data invisible to this pairing.
+
+More explicitly, the nonlogarithmic expression to evaluate is
+\begin{align}
+ \frac{W(\bF,\bU_2)}{\sigma_H}
+ +\frac{\bF\tpose\rp_0\bZ}{\sigma_H u}
+ +\bF\tpose\rQ_1\bJ .
+ \label{eq:constant}
+\end{align}
+Replacing $\bm g$ by $\bZ$ here changes the result only at $O(u)$. For this expression through constant order one may use $(S,0,S,0,0,0)\tpose$ in place of $\bU_2$. This equality of pairings follows from Eq.~\eqref{eq:row} and does not require the replacement vector to solve the field equations. The logarithmic term is $W_1L_H/\sigma_H$. Evaluating Eq.~\eqref{eq:constant} or substituting the rank-seven solution gives
+\begin{align}
+ \mathcal W_2/\sigma_H
+ &=D_2/u+2\beta L_H+H_0+o(1),\label{eq:W2}\\
+ H_0&=\frac{s^3\Delta^2}{720}
+ (37b^2+154bs+28s^2).
+ \label{eq:H0}
+\end{align}
+The pole and log coefficients agree with integrating $-\cT$. The real constant $H_0$ is the additional information supplied by the ingoing boundary condition.
+
+Integrating outwards and fixing this constant gives
+\begin{align}
+ \frac{\mathcal W_2(r)}{\sigma_H}={}&-A_{\rm pol}(r)+A_{\rm pol}(s)+H_0\nonumber\\
+ &+\frac{D_2}{r-s}+2\beta\ln\frac{r-s}{\Delta}.
+\end{align}
+Applying the same subtraction as for the star yields
+\begin{align}
+ F_{\bh}&=\tfrac12\big[A_{\rm pol}(s)+H_0\big],\label{eq:FH}\\
+ \Re\cK_{\bh}&=\omega^2\left[F_{\bh}+
+ \beta\ln\frac{\mu}{s-b}\right]+O(\omega^4).
+ \label{eq:KH}
+\end{align}
+The argument assumes a perturbative ingoing solution extending to the exterior matching region. It determines the required boundary constant by a local expansion. Global existence of an exact finite-frequency inverse would require additional analysis.
+
+\section{Comparing the dynamical coefficients}\label{sec:comparison}
+
+\subsection{Two finite polynomials}
+
+It is useful to expand the two finite parts in a common basis,
+\begin{equation}
+ 50400F_X=\sum_{j=0}^7 f_{X,j} b^{7-j}s^j .
+\end{equation} The entries of Table~\ref{tab:polys} are obtained by evaluating Eqs.~\eqref{eq:Fstar} and~\eqref{eq:FH}. Both polynomials are homogeneous of degree seven. Their difference contains a third power of the gap even though the logarithmic residue has only a second power.
+
+\begin{table}[t]
+\centering
+\caption{\label{tab:polys}Integer coefficients of $50400F_X$ in descending powers of $b$. The same length $\mu$ and the same zero of the primitive are used on both sides.}
+\begin{tabular}{@{}crr@{}}
+\toprule
+Monomial & Star & String\\
+\midrule
+$b^7$&$-65$&$0$\\
+$b^6s$&$-301$&$0$\\
+$b^5s^2$&$-196$&$-105$\\
+$b^4s^3$&$140$&$-490$\\
+$b^3s^4$&$3745$&$1960$\\
+$b^2s^5$&$-315$&$2030$\\
+$bs^6$&$-2520$&$-2051$\\
+$s^7$&$420$&$-436$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Conservative cap and absorbing string]\label{thm:dynamic}
+For real frequencies away from poles the regular star with invertible real source data has $\Im\cK_\star=0$ in the conservative inner problem. Under the perturbative matching assumption, the ingoing string has the positive coefficient $\Gamma$ of Eq.~\eqref{eq:gamma}. At order $\omega^2$ both real responses have coefficient
+\begin{equation}
+ F_X+\beta\ln\frac{\mu}{|b-s|}
+\end{equation}
+in the common subtraction above. Continue the string polynomial to $b>s$ and use the same real logarithm. Then
+\begin{align}
+ F_\star-F_{\bh}&=-\frac{(b-s)^3}{50400}\,\mathcal P_4,\label{eq:split}\\
+ \mathcal P_4&=65b^4+496b^3s+1384b^2s^2\nonumber\\
+ &\quad+2099bs^3+856s^4 .
+\end{align}
+The difference is strictly negative for $b>s\ge0$.
+\end{theorem}
+\begin{proof}
+The reality argument in Sec.~\ref{sec:even} applies to the cap. Equation~\eqref{eq:W1} with the ingoing sign yields $\Gamma$. The two evaluations of the Green form yield the logarithm with equal coefficient. Subtract the columns of Table~\ref{tab:polys} and divide by $(b-s)^3$ to obtain Eq.~\eqref{eq:split}. Each coefficient of $\mathcal P_4$ is positive, and $b>0$.
+\end{proof}
+
+The continuation here is of the real finite polynomials. We prescribe the real logarithm of the absolute gap on both sides. Continuing a complex logarithm around a branch point instead would supply an extra phase. We do not continue the ingoing boundary condition onto a smooth star. The two physical domains are disjoint, and the negative quantity compares analytically continued coefficients at the same formal radii. Its contribution to the response vanishes at $\omega=0$.
+
+A finite change common to both prescriptions cancels from Eq.~\eqref{eq:split}. An independent finite change need not cancel. At $b=2$, $s=1$ the difference is $-7799/25200$. Adding the allowed degree-seven polynomial $b^7$ to the star alone reverses the sign. Thus the comparison does not imply an ordering of arbitrary measured deformabilities.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=\textwidth]{figures/response.pdf}
+ \caption{\label{fig:response}Low-frequency coefficients in their respective physical domains. The left panel shows the real star coefficient of $(M\omega)^2$ at $\mu=b$ on an interval containing its change of sign. The right panel shows the leading absorptive coefficient of the string in units of $s^6$. Points mark interval calculations. The curves use the analytic expressions. The horizontal variables are reciprocal ratios, each less than one in the indicated exterior.}
+\end{figure*}
+
+\subsection{Two neutral limits and tidal work}
+
+At $s=0$ one has $b=4M$, $\beta=0$ and $50400F_\star=-65b^7$. Thus the neutral bubble has
+\begin{equation}
+ k_{2,\star}=-\frac{3328}{315}(M\omega)^2+O((M\omega)^4).
+ \label{eq:bubble}
+\end{equation}
+At $b=0$ the string has $s=2M$ and $\Gamma=s^6/30$. With the same subtraction,
+\begin{align}
+ k_{2,\bh}={}&\ii\frac{16}{15}M\omega\nonumber\\
+ &+(M\omega)^2\left[\frac{32}{15}\ln\frac{\mu}{2M}
+ -\frac{872}{1575}\right]\nonumber\\
+ &+O((M\omega)^3).
+ \label{eq:schw}
+\end{align}
+This is a stringent normalization test. The dimensionless lag in Eq.~\eqref{eq:schw} is distinct from the heating coefficient.
+
+Let $\cE_{ij}$ be the electric tidal tensor. In our quadrupole convention $Q_{ij}=-\cK\cE_{ij}/3$ in frequency space. At first derivative order this means $Q_{ij}=\Gamma\dot{\cE}_{ij}/3$ in the time domain. The cycle average of the work is therefore
+\begin{align}
+ \langle\dot M\rangle_{\rm el}
+ &=\tfrac12\langle Q_{ij}\dot{\cE}^{ij}\rangle\nonumber\\
+ &=\frac{\Gamma}{6}\langle\dot{\cE}_{ij}\dot{\cE}^{ij}\rangle .
+\end{align}
+Substitution gives
+\begin{equation}
+ \frac{\Gamma}{6M^6}=\frac{2^6}{180}=\frac{16}{45},
+\end{equation}
+the electric term in Poisson's Eq.~(1.11)~\cite{poisson}. This comparison tests the Fourier sign, the conversion to a mass quadrupole and the factor in Eq.~\eqref{eq:rawpair} simultaneously.
+
+\subsection{The sign of a single response}
+
+For the star define the dimensionless coefficient
+\begin{equation}
+ c_\star(\mu)=\frac{F_\star+\beta\ln[\mu/(b-s)]}{2M^7}.
+ \label{eq:cstar}
+\end{equation}
+The exponent seven reflects the use of $(M\omega)^2$ as expansion variable. For $\mu=b$ the coefficient changes sign between $s/b=0.5$ and $0.6$. Figure~\ref{fig:response} and Table~\ref{tab:samples} show this directly. In the same range the continued difference remains negative. There is no contradiction since the two signs refer to different expressions.
+
+\begin{table}[t]
+\centering
+\caption{\label{tab:samples}Rounded interval results. In the upper block $b=1$ and $\mu=b$. In the lower block $s=1$. The last column in the upper block uses real continuation.}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s/b$ & $c_\star(b)$ & $F_\star-F_{\bh}$\\
+\midrule
+0.0&$-10.56507937$&$-0.00128968$\\
+0.2&$-1.92303247$&$-0.00241495$\\
+0.4&$-0.26646979$&$-0.00274753$\\
+0.5&$-0.00544719$&$-0.00241784$\\
+0.6&$0.10692248$&$-0.00180973$\\
+0.7&$0.13861065$&$-0.00107992$\\
+0.8&$0.12797486$&$-0.00044014$\\
+0.9&$0.09853575$&$-0.00007389$\\
+\midrule
+$b/s$ & $F_{\bh}$ & $\Gamma$\\
+\midrule
+0.0&$-0.00865079$&$0.03333333$\\
+0.3&$-0.01626794$&$0.02130102$\\
+0.7&$-0.00674636$&$0.00395798$\\
+0.9&$0.00809027$&$0.00030345$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The powers of the gap in the formulas are also informative. At fixed nonzero limiting radius, $\beta$ vanishes quadratically, $\Gamma$ as $\Delta^{5/2}$ and the polynomial difference cubically. The product of $\beta$ and the real gap logarithm goes to zero. These limits are taken after isolating each coefficient. The expansion parameter $y_H$ grows at fixed frequency as the gap closes. A vanishing coefficient in this order of limits cannot justify a uniform near-degenerate frequency expansion.
+
+
+\section{Quadratic electric perturbations}\label{sec:weyl}
+
+\subsection{Local Weyl prescription}
+
+A zero at linear order leaves the quadratic problem open. At second order a particular solution itself may generate the resonant power. For static Schwarzschild geometries this question has been studied using quadratic perturbations, nonlinear symmetries and Weyl coordinates~\cite{quadratic,nonlinearweyl,riotto}. Here the charged normal direction of Eq.~\eqref{eq:target} supplies additional nonlinear sources.
+
+Restrict first to axisymmetric, static, circle-independent electric fields. Use Weyl coordinates $(\varrho,z,\phi)$ for the three-dimensional base,
+\begin{equation}
+ \gamma=e^{2\nu}(\dd\varrho^2+\dd z^2)+\varrho^2\dd\phi^2 .
+\end{equation}
+The map depends only on $\varrho,z$. Then $\sqrt{\gamma}\gamma^{ab}=\varrho\delta^{ab}$ for these two coordinates, so the conformal factor drops out of the map equation. This is the local charged Weyl setting of Ref.~\cite{bahweyl}. In half-gap units the background prolate coordinates satisfy
+\begin{equation}
+ \varrho=\sqrt{D(1-c^2)},\qquad z=xc.
+\end{equation}
+The axisymmetric flat Laplacian multiplied by $x^2-c^2$ is
+\begin{equation}
+ \mathcal L=\pd_x D\pd_x+\pd_c(1-c^2)\pd_c .
+ \label{eq:weylop}
+\end{equation}
+Here each derivative acts on the product to its right. The corresponding rescaled gradient contraction of $f,g$ is $D f_xg_x+j f_cg_c$.
+
+The line factor of the target is exactly harmonic. On the curved factor choose Fermi coordinates $(\tau,n)$ around the background geodesic. Up to the constant scale in Eq.~\eqref{eq:target} the metric is
+\begin{equation}
+ \cos^2 n\,\dd\tau^2-\dd n^2 .
+\end{equation}
+The cosine follows from the geodesic-deviation equation along the timelike normal, with unit initial length and zero initial derivative. The background has $n=0$, $\tau_0'=-1/D$. The tangent in these coordinates is harmonic at linear order. The order-two master in Sec.~\ref{sec:reduction} included the angular metric constraint in another gauge. Identifying the two tangent amplitudes before reconstruction would give an incorrect source equation.
+
+\begin{definition}[Local quadratic response]\label{def:weyl}
+For each output degree solve the quadratic map equations after angular projection in the regular polynomial branch after removing the normal factor $\sqrt D$. Fix the homogeneous regular addition by the prescribed source. The quadratic response is the coefficient of an independent decreasing homogeneous Weyl solution.
+\end{definition}
+
+\subsection{Expansion about the geodesic}
+
+The two curved equations before expansion are
+\begin{align}
+ \nabla\cdot(\cos^2 n\,\nabla\tau)&=0,\nonumber\\
+ \nabla^2 n-\cos n\sin n\,|\nabla\tau|^2&=0 .
+ \label{eq:fermi}
+\end{align}
+Write $\tau=\tau_0+\ve\tau_1+\ve^2\tau_2$ and $n=\ve n_1+\ve^2 n_2$ through second order. Since $\cos^2 n=1-n^2+O(n^4)$ and $\cos n\sin n=n+O(n^3)$, the quadratic equations are
+\begin{align}
+ \nabla^2\tau_2&=\nabla\cdot(n_1^2\nabla\tau_0),\nonumber\\
+ (\nabla^2-|\nabla\tau_0|^2)n_2
+ &=2n_1\nabla\tau_0\cdot\nabla\tau_1 .
+ \label{eq:second}
+\end{align}
+Rescaling as in Eq.~\eqref{eq:weylop} turns the two right sides into $-\pd_x(n_1^2)$ and $-2n_1\pd_x\tau_1$, respectively. The normal potential on the left becomes $1/D$. In particular no angular derivative acts on the companion wave on either right side. This is the feature that makes a parity argument possible.
+
+At input degrees $i,j$ take the regular normal wave $\sqrt D\,P_i'(x)P_i(c)$ and the tangent wave $P_j(x)P_j(c)$. For the tangent source use two normal waves. For the normal source use one wave of each kind and extract $\sqrt D$ at the output. Up to source amplitudes, constant factors and interchange, the two radial shapes are
+\begin{align}
+ S_0&=(D P_i'P_j')',&
+ S_1&=P_i'P_j' .
+ \label{eq:shapes}
+\end{align}
+These are polynomials even though the unstripped normal waves each carry a square root. A constant tangent input produces no normal forcing. Order-zero normal input has zero derivative in this regular family.
+
+\subsection{Projection and missing pivot}
+
+The product $P_i(c)P_j(c)$ projects onto degree $k$ with coefficient
+\begin{align}
+ G_{ijk}&=\frac{2k+1}{2}\int_{-1}^1 P_iP_jP_k\,\dd c\nonumber\\
+ &=(2k+1)\begin{pmatrix}i&j&k\\0&0&0\end{pmatrix}^{\!2}.
+ \label{eq:gaunt}
+\end{align}
+It vanishes unless $|i-j|\le k\le i+j$ and $i+j+k$ is even. For the allowed triples the factorial expression for the symbol with zero lower row is nonzero. The radial parity of $P_i'P_j'$ is $(-1)^{i+j}$, while that of its derivative after multiplication by $D$ is $(-1)^{i+j+1}$. On an allowed output the scalar forcing has parity opposite to $P_k$ and the stripped normal forcing parity opposite to $P_k'$.
+
+Let $\mathcal L_{km}$ be the stripped operator~\eqref{eq:stripped} with $\ell=k$ and $m=0,1$. It acts by
+\begin{align}
+ \mathcal L_{km}x^n
+ &=d_n x^n-n(n-1)x^{n-2},\nonumber\\
+ d_n&=(n+m-k)(n+m+k+1).
+ \label{eq:monomial}
+\end{align}
+The only possible nonnegative resonant index is $n=k-m$. All powers in the source have the opposite parity. Writing the right side as $\sum s_n x^n$, solve for $v_n$ in descending order by
+\begin{equation}
+ v_n=\frac{s_n+(n+1)(n+2)v_{n+2}}{d_n}.
+ \label{eq:triangular}
+\end{equation}
+Set the coefficients above the largest source degree to zero. The step by two never reaches the missing pivot. At $n=0$ or $1$ the lower term in Eq.~\eqref{eq:monomial} is zero. This proves termination, including the case in which the source degree exceeds the degree of the regular homogeneous polynomial.
+
+\begin{theorem}[Quadratic parity vanishing]\label{thm:quadratic}
+For regular linear electric inputs, every tidal output $k\ge2$ in Definition~\ref{def:weyl} has zero independent decreasing coefficient at quadratic order. The statement extends to the rotationally covariant reduced coefficients of this electric prescription.
+\end{theorem}
+\begin{proof}
+The line component has no quadratic forcing. For the curved components the preceding inversion gives regular particular solutions of both projected equations. The remaining homogeneous solutions are the regular polynomial and the irregular Legendre branch, with the appropriate order. A regular addition changes the prescribed source, while the independent decreasing solution violates the local regular branch. This leaves its coefficient zero.
+
+For general azimuths the scalar angular products transform in the tensor product of degrees $i,j$. Each allowed degree occurs with multiplicity one. The parity rule is consistent with angular inversion accompanied by reversal of the magnetic charge convention, preserving the background sector. For each even allowed triple the axisymmetric Clebsch--Gordan coefficient is nonzero. The zero calculated there therefore fixes the reduced coefficient, and multiplication by any other magnetic-quantum-number coefficient still gives zero.
+\end{proof}
+
+\subsection{A resonant-looking example}
+
+For $i=j=2$ the unweighted shapes are $36x^3-18x$ and $9x^2$. Take the output $k=2$. In the scalar channel $d_3=6$, $d_1=-4$, so the polynomial solution is $6x^3-9x/2$. In the normal channel $d_2=6$, $d_0=-4$ and the solution is $3x^2/2-3/4$. Direct substitution verifies both equations. The two missing powers are $x^2$ for the scalar and $x$ for the stripped normal wave. Neither is encountered. The physical particular solutions include the Gaunt factor and the sign and multiplicity from Eq.~\eqref{eq:second}.
+
+The finite checks use ordered pairs $1\le i,j\le5$ and $0\le k\le i+j$. Retain even $i+j+k$ for both shapes and count the normal monopole separately. At fixed pair, $2(\lfloor(i+j)/2\rfloor+1)$ slots survive the even test before removing a normal monopole when $i+j$ is even. Summation gives 175 slots. Only 155 have nonzero projection. The difference consists of triangle violations. The extra 13 normal monopole slots are tested separately, and the 81 odd angular projections vanish. The finite counts check the convention used by the code. The proof uses Eq.~\eqref{eq:triangular} at arbitrary input degrees.
+
+A local solution in Weyl coordinates does not impose global axis balance on a distorted geometry. Monopole shifts, changes of gauge in the asymptotic metric and nonlinear matching to a worldline action require further specifications. At cubic order the expansion includes different products. The opposite-parity argument given here is specific to the quadratic sources.
+
+\section{Spin, twist and the mass quadrupole}\label{sec:spin}
+
+\subsection{A dipole charge}
+
+We return to Eqs.~\eqref{eq:fluxodd1} and~\eqref{eq:fluxodd2} at $L=2$. Choose $p=+\sqrt{3sb}/2$ and assume $b>s>0$. Put
+\begin{align}
+ w=r^2o,\qquad v=u-Po,\nonumber\\
+ B_r=r(r-b),\qquad A_r=r^2B_r .
+\end{align}
+Here $u$ denotes the horizontal gauge amplitude in the dipole problem. The physical angular shift is $po$. The first two radial equations read
+\begin{align}
+ (A_r o')'&=\frac{4r u}{r-s},\label{eq:dipole1}\\
+ -(B_r v')'+\frac{2r u}{r-s}+4\la P q'&=0 .
+ \label{eq:dipole2}
+\end{align}
+The common source $u$ drops out of their appropriate linear combination. Hence the following quantity is constant along the radius,
+\begin{align}
+ I&=-B_r v'+\tfrac12 A_r o'+4\la Pq,\nonumber\\
+ I'&=0 .
+ \label{eq:charge}
+\end{align}
+This charge follows without solving for the second pair of fields. Its two evaluations require information from both pairs.
+
+At infinity fix a nonrotating frame, impose $v,q=O(r^{-2})$ with differentiated falloff and set
+\begin{equation}
+ h_{t\phi}=-\frac{2J}{r}(1-c^2)+O(r^{-2}) .
+\end{equation}
+Since $Y_c=1$ for the dipole, $o=-2J/(pr^3)+O(r^{-4})$. Thus $I_\infty=3J/p$. The rigid frame mode would spoil the imposed asymptotic normalization.
+
+At the cap let the contracting vector be $k_y=\pd_y+\Omega\pd_\phi$ in this frame, to first order in the twist. The dipolar part of $\widehat A(k_y)$ is
+\begin{equation}
+ p c\,[\sqrt3\,q(b)-\Omega] .
+\end{equation}
+A constant patch transformation cannot remove this latitude dependence. Smoothness on a contractible orbit requires $q(b)=\Omega/\sqrt3$. For regular $o',v'$ the derivative terms of $I$ vanish at $b$. Equating its two endpoint values gives
+\begin{equation}
+ \frac{3J}{p}=\frac{4\la P}{\sqrt3}\Omega .
+ \label{eq:matching}
+\end{equation}
+This reasoning is conditional on the existence of a smooth decaying solution. It uses no global continuation in $\la$.
+
+\subsection{The zero-coupling identity}
+
+For $\la=0$ the charge vanishes at the cap. The equation $I=0$ is then
+\begin{equation}
+ u'=C_r o',\qquad C_r=r^2/2+P>0 .
+\end{equation}
+Combining this with Eq.~\eqref{eq:dipole1} gives
+\begin{equation}
+ (uA_r o')'=\frac{A_r}{C_r}(u')^2+
+ \frac{4r}{r-s}u^2 .
+ \label{eq:energy}
+\end{equation}
+The primitive vanishes at the cap by $A_r(b)=0$ and at infinity by the decaying conditions. Each term on the right is nonnegative and each coefficient strictly positive in the open exterior. Integration forces $u=0$ and $o'=0$. The fixed frame removes constant $o$. Thus the absence of angular momentum in this sector at zero coupling has a stronger local consequence than Eq.~\eqref{eq:matching} alone. The conclusion does not exclude other sectors or a family disconnected from this linearization.
+
+\subsection{Sign in the twisted family}
+
+Bianchi, Dibitetto, Morales and Ruip\'erez constructed the rotating solution and analyzed its twisted circle identification~\cite{twisted}. For the field conventions of Bianchi, Lochet and Panella~\cite{blp}, Eq.~(1.14) there, the potential used here is half the printed potential. Choose $a_s=a_b\sqrt{s/b}$. With the angular factors removed, the four leading fields are
+\begin{align}
+ h_{t\phi}&:\ -sa_s/r,&\delta\widehat A_t&:\ p a_s/r^2,\nonumber\\
+ h_{y\phi}&:\ b a_b/r,&\delta\widehat A_y&:\ -p a_b/r^2 .
+ \label{eq:rotfields}
+\end{align}
+For a direct sign test set $b=u_b^2$, $s=u_s^2$ and divide the linear fields by $a_b$. Both metric residuals vanish. The cleared gauge residuals in Eq.~\eqref{eq:cleared} become
+\begin{align}
+ \mathcal R_v/a_b&=
+ 2\sqrt3\,u_b^2u_s^2(\la+1)\frac{r-u_s^2}{r^2},\nonumber\\
+ \mathcal R_q/a_b&=
+ -\frac{4\sqrt3}{3}u_s^2(\la+1)\frac{r-u_b^2}{r^2}.
+ \label{eq:signcheck}
+\end{align}
+The published orientation therefore selects $\la=-1$. With these signs $\Omega=-a_b/b^2$ and $J=sa_s/2$, in agreement with Eq.~\eqref{eq:matching}. A consistent reversal of the $y$ sector flips the twist and the coupling as in Eq.~\eqref{eq:sign}. The two zeros of the magnetic logarithm coexist with this signed choice for a particular solution.
+
+\subsection{Mass-centered coordinates}
+
+We use the boosted parameters and multipoles of Bianchi, Lochet and Panella~\cite{blp}. On this branch
+\begin{equation}
+ \alpha^2=a_b^2-a_s^2,\qquad s a_b^2=b a_s^2,\qquad
+ \Sigma=r^2-\alpha^2 c^2 .
+\end{equation}
+Let $\xi$ denote the velocity parameter of the boost that removes the time component of the identification. The mass-centered coordinates $(R,C)$ obey
+\begin{equation}
+ R^2=r^2-\alpha^2(1-c^2),\qquad RC=rc .
+ \label{eq:acmc}
+\end{equation}
+At fixed $C$, expanding $1/r$ first gives
+\begin{align}
+ \frac1r&=\frac1R-\frac{\alpha^2(1-C^2)}{2R^3}+O(R^{-5}),\nonumber\\
+ \frac r\Sigma&=\frac1R+\frac{\alpha^2 P_2(C)}{R^3}
+ +O(R^{-5}).
+ \label{eq:acmc2}
+\end{align}
+The second equation includes the contribution $\alpha^2 C^2/R^3$ from the denominator of $r/\Sigma$. Using the old angle at fixed $r$ without the radial correction would produce a different quadrupole.
+
+To check the reduced coefficient explicitly, set $d_R=r/\Sigma$. Through inverse cubic order the boosted time-circle block is
+\begin{align}
+ g_{tt}&=-1+\frac{s-b\xi^2}{1-\xi^2}d_R+O(R^{-4}),\nonumber\\
+ g_{yy}&=1+\frac{s\xi^2-b}{1-\xi^2}d_R+O(R^{-4}),\nonumber\\
+ g_{ty}&=\frac{(s-b)\xi}{1-\xi^2}d_R+O(R^{-4}).
+\end{align}
+The explicit terms proportional to $\Sigma^{-2}$ first affect inverse quartic order. The reduced time metric is
+\begin{equation}
+ g^{(4)}_{tt}=\frac{g_{tt}g_{yy}-g_{ty}^2}{\sqrt{g_{yy}}}.
+\end{equation}
+The term proportional to $d_R$ supplies all of the quadrupole at inverse cubic order. Higher powers of $d_R$ contribute isotropic terms through that order. The coefficient of $d_R$ is $2M$, giving $M_2=+\alpha^2 M$. This recovers the positive moment printed in Eq.~(1.22) of Ref.~\cite{blp}.
+
+\subsection{The slow limit and its scope}
+
+The mass and spin of Eqs.~(1.19) and (1.20) of Ref.~\cite{blp}, with their corrected mass sign, are
+\begin{align}
+ M&=\frac{2s+b-\xi^2(s+2b)}{4(1-\xi^2)},\nonumber\\
+ J&=\frac{s a_s-b a_b\xi}{2\sqrt{1-\xi^2}} .
+ \label{eq:boost}
+\end{align}
+At fixed gap the cap shifts by order $a_b^2$, since its radial equation is $(r-s)(r-b)=\alpha^2$. The unboosted $g_{ty}$ and $\Omega g_{t\phi}$ are of order $a_b^2$ there. Orthogonality of the collapsing generator to the time direction, with $g_{tt}$ nonzero at zeroth order, therefore gives $\xi=O(a_b^2)$. It follows that
+\begin{align}
+ M&=(b+2s)/4+O(\alpha^4),\nonumber\\
+ J^2&=\frac{\alpha^2s^3}{4(b-s)}+O(\alpha^4).
+ \label{eq:jsquare}
+\end{align}
+
+\begin{theorem}[Spin and twist]\label{thm:spin}
+A smooth decaying first-order dipole with the twist and orientation specified above necessarily satisfies
+\begin{equation}
+ J=\frac{\la}{2}(r_Sr_B)^{3/2}\Omega .
+ \label{eq:law}
+\end{equation}
+The signs of the twisted fields in Eq.~\eqref{eq:rotfields} require $\la=-1$. The formal slow limit at fixed gap on this branch is a direct corollary of the published formulas of Bianchi, Lochet and Panella~\cite{blp} (arXiv:2611.39975v1, pp.~7--8, Eqs.~(1.12)--(1.23)),
+\begin{equation}
+ \lim_{\alpha\to0}\frac{M_2 M}{J^2}
+ =\frac{(b-s)(b+2s)^2}{4s^3}>0 .
+ \label{eq:ratio}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Insert $p=\sqrt{3sb}/2$ in Eq.~\eqref{eq:matching} and use Eq.~\eqref{eq:signcheck}. For the ratio divide the published moment times $M$ by Eq.~\eqref{eq:jsquare} before taking the limit. The gap and $s$ are positive.
+\end{proof}
+
+The moment and its prolate sign are prior results. Equation~\eqref{eq:ratio} expresses their consequence in the same normalization as the dipole calculation. For $b/s=3/2$ the ratio is $1.53125$, and for $b/s=2$ it is $4$. Kerr has $M_2M/J^2=-1$ in this convention. The ratio at exactly $J=0$ would be undefined. Quantization of a twisted identification can prevent taking a continuous path with all global circle data held fixed~\cite{twisted}.
+
+For comparison, the asymptotically standard circle of Heidmann, Pani and Santos~\cite{hps} belongs to a distinct family. Their Eq.~(2.38) gives $M_2=a^2(M^2-\bar M^2)/M$, denoting their second mass parameter by $\bar M$. Both signs occur. Multipoles as diagnostics of microstates have a longer history~\cite{multipoles}, and positive spin-induced moments also occur for part of the running Kerr--Taub--bolt family~\cite{bolt}. No sign assertion for a general rotating horizonless object follows from the twisted branch.
+
+
+\section{Conclusions}\label{sec:end}
+
+Two mechanisms remove static response data in this problem. In the electric sector, the three regular columns arise by differentiating a single polynomial. The absence of an independent decreasing component becomes a statement about arbitrary applied sources only after reconstructing the five-dimensional fields, checking the period of the cap and proving the source matrix invertible. At quadratic order the structure changes. The angular projection and the radial derivative count place the forcing in a parity class where the inverse exists on polynomials.
+
+In the magnetic sector the obstruction is an exterior quantity. Its vanishing through degree five at both signs of the minimal-supergravity coupling is an exact statement about a logarithm. The dependence of Eq.~\eqref{eq:ww} on the coupling shows why setting the Chern--Simons term to zero before reducing the equations would miss the cancellation. A useful next test of a symmetry explanation is whether it can generate the four normalized terminating columns with the correct behavior at the collapsing circle. The finite set of polynomial witnesses gives explicit data that such a construction must reproduce.
+
+Frequency makes the difference between the two inner endpoints particularly sharp. The same density and residue enter the real parts. The cap sets a boundary form to zero, whereas ingoing regularity fixes a pole, a logarithm and a finite constant. The dissipative coefficient and the continued difference then have distinct interpretations. Only the former measures a local loss of energy to the string. The spin integral provides a further example of the role of global data. A sign of angular momentum has a meaning only after fixing the orientation of the flux and the generator of the circle.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Tensor variation and the radial operator}\label{app:tensor}
+
+\subsection{An explicit construction of the rows}
+
+This appendix describes how to reconstruct the Euler matrices from the metric without using a gauge-fixed action. Let $g$ and $F$ denote the background matrices, $h_{ij}$ the metric change and $f_{ij}=\pd_i\delta\widehat A_j-\pd_j\delta\widehat A_i$. For this paragraph put $G=g^{-1}$ and $J_g=-GhG$. Differentiate the connection before imposing angular relations,
+\begin{align}
+ \delta\Gamma^i{}_{jk}={}&\tfrac12 J_g^{ia}
+ (\pd_j g_{ak}+\pd_k g_{aj}-\pd_a g_{jk})\nonumber\\
+ &+\tfrac12 G^{ia}
+ (\pd_j h_{ak}+\pd_k h_{aj}-\pd_a h_{jk}).
+\end{align}
+Then $\delta R_{ij}=\nabla_a\delta\Gamma^a{}_{ij}-\nabla_j\delta\Gamma^a{}_{ia}$. With $B_F=FGF\tpose$ and
+\begin{equation}
+ V=fGF\tpose+FGf\tpose+FJ_gF\tpose,
+\end{equation}
+the variation of the trace-reversed Einstein residual is
+\begin{align}
+ E={}&\delta R-2V+\tfrac13 h\,\tr(GB_F)\nonumber\\
+ &+\tfrac13 g\,\tr(GV+J_gB_F).
+\end{align}
+This form keeps the inverse metric in the electromagnetic contraction separate from the inverse metric in the trace.
+
+For the divergence part of Maxwell's equation use the antisymmetric density
+\begin{align}
+ \delta\mathcal F=r^2\big[&J_gFG+GFJ_g+GfG\nonumber\\
+ &+\tfrac12\tr(Gh)GFG\big].
+\end{align}
+The complete residual is
+\begin{equation}
+ \mathcal M^j=\pd_i\delta\mathcal F^{ij}
+ +\frac{\la}{\sqrt3}\epsilon^{jikmn}F_{ik} f_{mn}.
+\end{equation}
+In varying the Chern--Simons density no further determinant term is required. In Eq.~\eqref{eq:even} the alternating contraction is zero. For Eq.~\eqref{eq:oddansatz} it gives Eq.~\eqref{eq:CS}.
+
+Let $V_a$ stand for one of the first five amplitudes in Eq.~\eqref{eq:even}. For $E_{\rm Ein}=E-g\,\tr(GE)/2$ the corresponding Euler row is
+\begin{equation}
+ -\int_{-1}^1 r^2\tr\left(G E_{\rm Ein}G\,
+ \frac{\pd h}{\pd V_a}\right)\dd c .
+\end{equation}
+The final row is $\int_{-1}^1 4p jY_c\mathcal M^\phi\dd c$. In this expression $h$ in the metric variation denotes the perturbation tensor. In the projected operator $h$ again denotes the Fourier derivative. The three coefficient matrices of second, first and zeroth radial derivatives have respectively 8, 18 and 30 nonzero positions.
+
+\subsection{Blocks needed for the density}
+
+Here are compact intermediate formulas for checking the Green construction. In field order $(T,B,H,N,K,A)$, set $d_r=R_sR_b$. The nonzero entries of the symmetric $\rp_0$ up to transposition are
+\begin{align}
+ P_{TN}&=d_r/5,& P_{TK}&=2d_r/5,\nonumber\\
+ P_{NK}&=-2d_r/5,& P_{KK}&=-2d_r/5,\nonumber\\
+ P_{AA}&=36bs d_r/(5r^2).
+\end{align}
+For a static vector with $B=0$ the shift row is
+\begin{align}
+ 5(\mathsf E_1\bF)_B={}&-2r R_b(N'+2K')+(4r-3b)H\nonumber\\
+ &+\frac{r(s-b)}{R_s}N-\frac{2R_b(2r-3s)}{R_s}K .
+ \label{eq:Brow}
+\end{align}
+The remaining entries needed in Eq.~\eqref{eq:density} are contained in the contraction
+\begin{align}
+ \bF\tpose\rr_2\bF
+ =\frac{2r^3}{5R_s}\big[&
+ HN+2HK+2NK+K^2\nonumber\\
+ &-18bs A^2/r^2\big].
+ \label{eq:kinetic}
+\end{align}
+For example, the potential contribution follows by expanding the $(A,A)$ entry $-36bs(h^2r^3+6R_s)/(5r^2R_s)$ to second order in $h$. The $B$ column of $\rQ_1$ has nonzero entries only in the $N,K$ rows, equal to $-2rR_b/5,-4rR_b/5$. These give the explicit boundary term in Eq.~\eqref{eq:density}. The operator listing in the companion archive supplies the other static rows.
+
+\section{Unit quadrupole and radial numerator}\label{app:source}
+
+\subsection{A Laurent solution}
+
+Define $\mathcal D_T,\mathcal D_H,\mathcal D_K$ by
+\begin{align}
+ \mathcal D_T={}&12r^3-12(b+s)r^2\nonumber\\
+ &+(2b^2+11bs)r-b^2s,\nonumber\\
+ \mathcal D_H={}&12r^3-12(b+s)r^2\nonumber\\
+ &+(b^2+13bs)r-2b^2s,\nonumber\\
+ \mathcal D_K={}&6r^3-3br^2\nonumber\\
+ &+(-b^2+2bs-3s^2)r-b^2s .
+\end{align}
+The gravitational unit solution at $h=0$ has $B=0$ and
+\begin{align}
+ T&=-\frac{\mathcal D_T}{12r},\qquad
+ H=-\frac{\mathcal D_H}{12r},\qquad K=-\frac{\mathcal D_K}{6r},\nonumber\\
+ N&=\frac{b(-br-bs+2rs)}{12r},\nonumber\\
+ A&=\frac{b^2+2br+bs-6r^2+2s^2}{24}.
+ \label{eq:field}
+\end{align}
+For instance $A$ grows quadratically. A pure gauge-field source in this normalization would grow cubically. The subleading $A$ in Eq.~\eqref{eq:field} is induced even when its independent applied source is zero.
+
+There are two direct ways to reconstruct these functions. Take the linear combination of Table~\ref{tab:lift} determined by the source vector $(1,0,0)\tpose$ in Eq.~\eqref{eq:C2}, accounting for the column units. Alternatively allow each metric function to range from $r^{-2}$ to $r^2$ and the potential from $r^{-2}$ to $r^3$. Substitution in the unprojected tensor equations and the three source conditions gives 109 rows for 26 unknowns. The system has full column rank. Its solution agrees with the lift.
+
+Equation~\eqref{eq:Brow} now gives
+\begin{align}
+ J_B&=-\frac{r}{24R_s}\,\mathcal J,\nonumber\\
+ \mathcal J&=16r^3-(2b+12s)r^2-(2b^2+12s^2)r\nonumber\\
+ &\quad+3b^2s+3bs^2+6s^3 .
+\end{align}
+This representation makes its regularity at $b$ and its possible pole at $s$ explicit. It also shows why the correction to the boundary form has to be retained in the string calculation.
+
+\subsection{Numerator and primitive}
+
+The polynomial $\mathcal N$ in Sec.~\ref{sec:capfinite} has the expansion
+\begin{equation}
+ \mathcal N=\sum_{i=1}^{8}\sum_{a=0}^{8-i}
+ n_{ia}r^i b^a s^{8-i-a}.
+ \label{eq:numerator}
+\end{equation}
+Table~\ref{tab:numerator} gives every nonzero integer. The omitted $a=6,7$ terms vanish. The table can be recovered from Eqs.~\eqref{eq:density}, \eqref{eq:kinetic} and~\eqref{eq:field} by multiplication with $240R_s^2$.
+
+\begin{table}[t]
+\centering
+\caption{\label{tab:numerator}Radial numerator $n_{ia}$ by powers of $r$ and $b$. The column index is $a$. A dash denotes an absent monomial.}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$i$ &0&1&2&3&4&5\\
+\midrule
+8&544&---&---&---&---&---\\
+7&$-864$&$-704$&---&---&---&---\\
+6&$-240$&1092&100&---&---&---\\
+5&768&204&$-144$&92&---&---\\
+4&$-72$&$-720$&76&$-130$&$-6$&---\\
+3&$-168$&$-24$&$-112$&$-72$&$-8$&$-4$\\
+2&36&168&105&145&29&9\\
+1&---&$-24$&$-24$&$-30$&$-16$&$-6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a short reproduction of Table~\ref{tab:polys}, put $t_i=[r^i]\mathcal N/240$ and initialize $a_7=a_8=0$. Long division by $R_s^2$ is the descending recursion
+\begin{equation}
+ a_{i-2}=t_i+2s a_{i-1}-s^2 a_i,\qquad i=8,\ldots,2 .
+\end{equation}
+It gives $A_{\rm pol}=\sum_{i=0}^6 a_i r^{i+1}/(i+1)$. The two remainder coefficients determine $D_2$ and $\beta$. The highest power of the primitive is $34r^7/105$. Inserting $r=b$ or $s$ and adding the appropriate inner term gives the two columns. This procedure never evaluates a difference of divergent integrals.
+
+\section{Verification and reproducibility}\label{app:cert}
+
+\subsection{Exact calculations}
+
+The accompanying archive contains the five-dimensional tensor variation, the reductions, the exact resonance calculation, the formal witnesses and the interval driver. Python 3.12.3, SymPy 1.14.0 and python-flint 0.9.0 were used for the symbolic replay. Eight calculations cover the background and operators, radial density, horizon expansion, residue matrix, rotation, quadratic projection, static lift and magnetic recurrence. The generated formal witness source and the five data products agree byte for byte with their archived counterparts.
+
+The magnetic data use zero-based row and column indices in $(w,v,z,q)$ order. A record $(\ell,i,j,u,v,w,n,d)$ contributes
+\begin{equation}
+ (n/d)b^u s^v\la^w
+\end{equation}
+to entry $(i,j)$ of $\mathcal Q_\ell$. Summing the sparse records and multiplying by $1-\la^2$ reconstructs the logarithm. An additional table gives the factored quotient at every position including the zeros. The cap-compatible Laurent matrices are provided in the same row order. For the other sign conjugate by $D_y$.
+
+The density records $(i,a,c,n)$ encode $nr^i b^a s^c$ in Eq.~\eqref{eq:numerator}. The five horizon records $(a,c,n,d)$ encode $(n/d)b^a s^c$ in $H_0$. Keeping these files separate permits a change in one boundary coefficient to be detected without changing any input to the exterior quadrature.
+
+\subsection{Formal statements and their limits}
+
+Lean 4.37.1 accepted all 215 theorem declarations. The first file contains 73 statements, including the derivative and ladder identities, a quadrupole source chain at general coupling, parity arithmetic, and algebraic checks on the Green integrals, signs and spin formulas. The second contains 142 statements. Of these, two transport the sign and normalization, and 140 verify Eq.~\eqref{eq:witness}. Each vector equality contains four component checks, for 560 scalar equalities. There are four columns per degree, hence 20 chains in all.
+
+Every declaration has the same axiom list,
+\[
+ \texttt{propext},\quad\texttt{Classical.choice},\quad\texttt{Quot.sound}.
+\]
+There are no proof holes or additional postulates. The archive checker follows each chain from its specified unit vector to the last row with zero pivot. This checks that the individual identities cover every step of the intended recurrence.
+
+The analytic boundary arguments, interpretation of the fields and general polynomial division over the coupling remain outside the formalization. In particular a kernel check of an identity involving $H_0$ does not supply the physical condition selecting that constant. The derivation in Sec.~\ref{sec:horizon} and its rational expansion implement that step.
+
+\subsection{Interval calculations}
+
+The numerical code evaluates real balls with FLINT/Arb and uses ACB for analytic quadrature. Each precision run requires 4,246 successful assertions. For an expected zero the enclosure must be finite, contain zero and lie strictly inside
+\begin{equation}
+ (-2^{-p_{\rm bit}+74},2^{-p_{\rm bit}+74}),
+\end{equation}
+where $p_{\rm bit}=256$ or $512$. Strict signs require separation from zero. The test inputs are integers and ratios constructed in ball arithmetic. Decimal values in Table~\ref{tab:samples} are rounded for display.
+
+For the magnetic check the driver recomputes the recurrence independently of the sparse quotient evaluation. At $b=1$ it uses $s=1/3,3/5,2$ and $\la=0,1,-1,1/2,-3/2$. This gives $80\times3\times5=1200$ measured comparisons per precision. The derivative ladder is evaluated at $x=1,5/4,7/3$ for all nonnegative orders at degrees two through ten. For the quadratic calculation 175 radial solves precede the angular projection. The exact code separately tests which projections are nonzero.
+
+The eight star intervals are $[b,b+1]$ at the upper-block radii in Table~\ref{tab:samples}. The four string intervals are $[s+1/2,s+3/2]$ at the lower-block radii. The integrator receives the original numerator divided by $240(r-s)^2$. Its callback rejects complex boxes containing the pole. The relative goal is $p_{\rm bit}-26$ bits and the absolute tolerance is $2^{26-p_{\rm bit}}$. All 12 integrations must succeed, return finite enclosures compatible with a real result and agree with the primitive difference. Exterior integration does not test the singular endpoint directly.
+
+The same assertions passed at both precisions in Release and with AddressSanitizer and UndefinedBehaviorSanitizer on arm64 and x86-64. The respective FLINT versions were 3.6.0 and 3.0.1. The instrumented builds cover the driver and its header. The installed arithmetic libraries are external dependencies. An additional x86-64 Release replay gave the same counts. These checks exercise isolated inputs. Exact divisibility and continuum statements rely on the symbolic calculations and proofs.
+
+\subsection{Sensitivity and integrity}
+
+The negative controls change 30 formal statements while retaining their proof scripts. Each change must produce a mathematical failure at the changed statement after the original proofs succeed. The numerical controls alter one magnetic coefficient at each of the five degrees, one density coefficient and one horizon coefficient. Each must fail for the predicted arithmetic reason. All 37 distinct changes were rejected. Repetition across builds is counted only once.
+
+The archive verifier requires enabled Python assertions, checks the complete payload against its manifest and matches theorem names to the axiom reports. The interval reader validates indices, exponents, denominators and record counts before numerical use. These checks help distinguish a damaged data file from a change in the physics. They cannot establish provenance independently of a trusted copy of the archive digest.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

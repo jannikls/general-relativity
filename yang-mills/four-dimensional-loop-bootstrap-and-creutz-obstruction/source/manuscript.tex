@@ -1,0 +1,2749 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.96in,columnsep=0.27in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Certified Four-Dimensional Lattice Yang-Mills Loop-Space Bootstrap in the Scaling Window: Plaquette and Creutz Enclosures, Connected Correlator Lower Bounds, and Rational Creutz Obstructions}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\T}{\mathsf T}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\law}{\mathcal L}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\newcommand{\tab}[1]{Table~\ref{#1}}
+\newcommand{\secx}[1]{Sec.~\ref{#1}}
+\newcommand{\sub}[1]{Sec.~\ref{#1}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\title{Certified Four-Dimensional Lattice Yang--Mills Loop-Space Bootstrap\texorpdfstring{\\}{ }
+in the Scaling Window: Plaquette and Creutz Enclosures,\texorpdfstring{\\}{ }
+Connected Correlator Lower Bounds, and Rational Creutz Obstructions}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+We bound the real normalized plaquette and the Creutz ratio $\chi(2,2)$
+in symmetric volume limits of four-dimensional Wilson theory at fixed
+lattice spacing. The couplings are $\beta=2.30,2.40$ for $\SU(2)$ and
+$5.70,6.00$ for $\SU(3)$. We combine character inequalities on a reflection
+plane with 45 semidefinite dual certificates and a rational cover of
+16,384 cells. All four Creutz intervals contain zero. Eight exact
+rational completions of the truncated moments realize negative Creutz
+ratios, even after imposing incident plaquette insertions. Four survive
+all available scalar monotonicity checks. A common two-dimensional
+difference Hankel matrix rules out those four completions.
+For the Wilson measure itself, deleting four faces and controlling
+the variance in the modified action gives a strictly positive lower
+bound on the connected plaquette correlation at every fixed axial
+separation. The resulting bound on the exponential decay rate is an
+upper bound. Neither a positive mass gap nor the physical Creutz sign
+follows.
+\end{abstract}
+\maketitle
+\section{Three questions about one square}\label{sec:intro}
+
+A square of side two is small enough to occur in many local loop
+equations. It is also large enough to expose a difficulty in interpreting
+their solutions. Its expectation can be positive, as can the expectations
+of the smaller rectangles from which it is assembled, while the
+logarithmic mixed difference of those expectations has either sign.
+Which information is lost on passing from a gauge measure to a finite
+list of moments?
+
+We study this question with the Wilson probability measure. Let
+$W_{a,t}$ denote the expectation of the normalized real trace around
+an $a$ by $t$ rectangle. Put
+\begin{align}
+ P&=W_{1,1},\quad B=W_{1,2}=W_{2,1},\quad S=W_{2,2},\notag\\
+ \mathcal R&=SP/B^2,\quad \chi(2,2)=-\log\mathcal R .
+ \label{eq:creutz}
+\end{align}
+The combination in \eqn{eq:creutz} cancels a term proportional to
+perimeter in the logarithm of a rectangle. An area term survives.
+For this reason it is useful in lattice studies of string tension
+\cite{creutz,scales}. At the sizes in \eqn{eq:creutz} there is no
+reason to discard other terms in that logarithm.
+
+Write $w(Q)$ for the normalized real trace of a spatial plaquette $Q$,
+and $Q_n$ for its parallel translate by $n$ units along the fourth
+axis. A second use of the same plaquette is as a local random
+variable. Its connected correlation is
+\begin{equation}
+ C_n=\av{w(Q_0)w(Q_n)}-P^2 .\label{eq:cov}
+\end{equation}
+We will use both its magnitude and the shape of the sequence in $n$.
+One depends quantitatively on the action. The other supplies tests
+that can be applied even to a short list of candidate moments.
+
+\subsection{Results and quantifiers}
+
+In the following statements a volume limit means any common
+subsequential limit of local expectations on even periodic hypercubes
+with side tending to infinity. The action and normalization are
+specified in \secx{sec:law}. All lengths and rates are in lattice units.
+The phrase scaling window identifies the four bare couplings studied
+here. We impose no scaling law and interpolate in neither rank nor
+coupling.
+
+\begin{table*}[tp]
+\caption{Fixed-spacing enclosures in every symmetric volume limit.
+Only the left plaquette endpoints are designated strict. $U_*$ denotes
+the exact upper certificate before decimal rounding. The last column
+identifies the dual family giving $U_*$.}\label{tab:bounds}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Group & $\beta$ & $P$ & $\chi(2,2)$ & Family\\
+\midrule
+$\SU(2)$&2.30&$(0.511833346167,\ 0.699485258829]$&$[-0.240477549810,\ 0.669756202696]$& Extended\\
+$\SU(2)$&2.40&$(0.527049741982,\ 0.710991748083]$&$[-0.227514434898,\ 0.640460347833]$& Extended\\
+$\SU(3)$&5.70&$(0.425630110242,\ 0.73280191593955]$&$[-0.390568620536,\ 0.854184595709]$& Base\\
+$\SU(3)$&6.00&$(0.446651610566,\ 0.74551346100855]$&$[-0.365373524030,\ 0.805976382962]$& Base\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{mainthm}[Local enclosures]\label{th:a}
+For each row of \tab{tab:bounds}, $P,B,S$ are strictly positive.
+The two simultaneous enclosures in that row hold, with the indicated
+endpoint conventions.
+\end{mainthm}
+
+The theorem concerns a ratio at the same moment vector. A plaquette
+optimizer gives one possible value of the ratio if the optimizer
+exists and its other entries are known. Controlling all values requires
+an inequality in the three coordinates. We obtain a collection of
+such inequalities, with rational costs paid for every residual
+coefficient. The logarithm is taken last.
+
+\begin{table*}[tp]
+\caption{Signal and rate bounds. $A_-$ rounds the one-step floor down,
+$V_+$ rounds the variance ceiling up, and $m_+$ rounds the bound on
+the limiting decay rate up. The last column uses unrounded inputs.}
+\label{tab:signal}
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Group&$\beta$& $C_1\ge A_-$&$C_0\le V_+$&$m_Q\le m_+$\\
+\midrule
+$\SU(2)$&2.30&$1.13094\times10^{-8}$&0.355508132160&17.263422\\
+$\SU(2)$&2.40&$9.26746\times10^{-9}$&0.349841393017&17.446481\\
+$\SU(3)$&5.70&$1.14486\times10^{-13}$&0.251810181815&28.419238\\
+$\SU(3)$&6.00&$4.84974\times10^{-14}$&0.250783175259&29.274100\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{mainthm}[Axial signal]\label{th:b}
+For the same limits and the observable in \eqn{eq:cov},
+there are explicit $A>0$ and $V$ such that
+\begin{equation}
+ C_0\le V,\qquad C_n\ge A(A/V)^{n-1}>0\quad(n\ge1).
+ \label{eq:alln}
+\end{equation}
+The limit
+\begin{equation}
+ m_Q=\lim_{n\to\infty}-\frac{\log C_n}{n}
+ \label{eq:rate}
+\end{equation}
+exists and belongs to $[0,\log(V/A)]$. The bounds in
+\tab{tab:signal} hold. In \eqn{eq:alln} one may replace $A,V$ by
+$A_-,V_+$.
+\end{mainthm}
+
+In particular the argument excludes exact loss of this signal at
+any finite axial lag. A nonzero plateau remains possible.
+A lower bound on $C_n$ limits how \emph{fast} it can decay.
+It gives no positive lower bound on a mass gap.
+
+\begin{mainthm}[Finite obstruction]\label{th:c}
+At each coupling the extended finite program of \secx{sec:program}
+admits two rational moment vectors with the same $(P,B,S)$ and
+$SP-B^2>0$. Both pass the additional witness tests specified there.
+With $d_j=C_j-C_{j+1}$, the first has $d_0>0>d_1$.
+The second has $d_j>0$ for $0\le j\le6$, yet
+\begin{equation}
+ \Delta=d_3d_5-d_4^2<0 .\label{eq:common}
+\end{equation}
+Thus a common principal difference Hankel test of dimension two
+excludes all four second completions. This dimension is minimal
+for each of them in the specified scalar family.
+\end{mainthm}
+
+Theorem~\ref{th:c} is a statement about reasoning from a finite system
+of inequalities. If that system implied $\chi(2,2)\ge0$, substitution
+of any one of the vectors would give a contradiction. Adding the
+test in \eqn{eq:common} excludes the vectors on which it is negative.
+The same triples could still have other completions. In particular
+the sign of the physical Creutz ratio remains open here.
+
+\subsection{Structure of the proof}
+
+There are two distinct uses of a cut between time slices. On keeping
+one crossing kernel with a real trace insertion, we obtain new
+positive matrices in the loop program. On expanding four crossing
+kernels at once, we can retain one color contraction that cannot
+be eliminated by subtracting the mean. Controlling this contraction
+requires a variance estimate in a measure with four faces removed.
+It is useful that the force on a link is both a local sum and a
+logarithmic derivative. We exploit the first description to count
+the remaining faces and the second to evaluate mixed terms exactly.
+
+The arguments meet at two scalar bounds. An upper plaquette
+certificate controls a partition function ratio. A separate
+certificate controls the variance of the original observable.
+The deleted-action estimate needs neither an optimizer nor a
+thermodynamic limit of the deleted systems. The same reflection
+inequalities that propagate this estimate yield the failed test
+in Theorem~\ref{th:c}.
+
+\section{Comparison with earlier work}\label{sec:prior}
+\subsection{The four-dimensional plaquette}
+
+The transfer and reflection background is classical
+\cite{luscher,os}. Anderson and Kruczenski combined planar loop
+equations with positive matrices indexed by open paths, including
+four-dimensional calculations \cite{ak}. Kazakov and Zheng treated
+the planar bootstrap with a relaxation of nonlinear products
+\cite{kzlarge}. Large-rank factorization changes the moment problem.
+It gives no direct numerical comparison with a finite-rank interval.
+
+There are direct finite-rank precedents. Kazakov and Zheng
+\cite{kz} used finite-rank trace identities, symmetry and reflection
+positivity to derive and solve linear loop systems for $\SU(2)$.
+Their Fig.~12 shows four-dimensional plaquette results. Guo, Li,
+Yang, and Zhu \cite{guo} used multiple traces, double-trace loop
+equations and several path selections. Despite the emphasis on
+$\SU(3)$ in their title, their four-dimensional results include
+both groups considered here.
+
+To compare horizontal axes, first put the coefficient of
+$\Re\Tr U$ per unoriented plaquette equal to $\beta/N$.
+In the notation of the respective plots one obtains
+\begin{equation}
+ \lambda_{\rm KZ}=2N^2/\beta,\qquad
+ \lambda_{\rm GLYZ}=N^2/\beta .
+ \label{eq:lambda}
+\end{equation}
+In particular using the same numerical $\lambda$ for the two
+references would compare different actions. See Sec.~4.3 of
+Ref.~\cite{kz} and Appendix C of Ref.~\cite{guo}.
+
+\begin{table}[tbp]
+\caption{Approximate plot readings of $P$. The plot labels refer to
+Refs.~\cite{kz,guo}. The two abscissae use \eqn{eq:lambda}. No
+entry here is a certified endpoint.}\label{tab:plots}
+\centering\small
+\begin{tabular}{@{}ccrc@{}}
+\toprule
+$\beta$& Source and panel & $\lambda$ & Plotted band\\
+\midrule
+2.30& KZ 12, blue&3.47826&0.485--0.658\\
+2.40& KZ 12, blue&3.33333&0.501--0.673\\
+2.30& GLYZ 15(c)&1.73913&0.519--0.650\\
+2.40& GLYZ 15(c)&1.66667&0.537--0.666\\
+5.70& GLYZ 16(c)&1.57895&0.407--0.619\\
+6.00& GLYZ 16(c)&1.50000&0.428--0.640\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The readings in \tab{tab:plots} use the ordinate of the line segment
+between neighboring vertices after calibrating the vector plot
+against its ticks. This describes the drawn curve. It does not
+interpolate a rigorous feasible set. The blue curves of
+Ref.~\cite{kz} already involve interpolation at length 16.
+At their larger selective cutoff of length 24 the four-dimensional
+plot shows just three pairs. The pair labeled $3.48$ reads roughly
+$0.549$ to $0.624$. Its proximity to $8/2.30$ does not imply equality
+of couplings. There is no corresponding red point at $8/2.40$.
+The authors discuss precision limitations affecting lower bounds.
+
+Our two-color floors lie above the apparent blue lower curve, with
+higher ceilings as well. Both sides of the Guo et al. two-color
+bands appear tighter. In three colors our floors appear higher,
+but the difference in upper endpoints is larger in the other
+direction. In Fig.~16(c) of Ref.~\cite{guo} the lower calculation
+uses 2,911 paths and the upper calculation 6,241 paths, with
+reflection constraints in the latter. The plotted bands of Guo
+et al. appear narrower at all four couplings. These comparisons
+do not establish an exact ordering between numerical solves.
+
+\subsection{Other observables and other formulations}
+
+A joint bound is a different numerical question from evaluating
+a rectangle combination on a selected solution. Equation (4.7)
+and Fig.~11 of Ref.~\cite{kz} discuss a $3$ by $2$ estimate in
+three dimensions using loops at a plaquette optimizer. The
+four-dimensional plot concerns $P$. The four-dimensional numerical
+sections in Ref.~\cite{guo} also report plaquettes. A marginal
+plaquette band, however narrow, leaves undetermined the variation
+of $SP/B^2$ along a fiber of fixed $P$. Conversely, none of the
+negative examples below has been tested against the complete path
+and equation lists of either paper.
+
+Li and Zhou \cite{li} distinguish bounds from extremal estimates
+of Creutz ratios and discuss correlations of temporally separated
+plaquettes in Abelian theories. Cho, Gabai, Lin, Rodriguez, Sandor,
+and Yin \cite{cho} combine local spin identities and reflection
+positivity in the lattice Ising model. Lawrence has used semidefinite
+programs at finite fermion density \cite{law} and Lagrange duality
+for positive spectral reconstruction from Euclidean inputs
+\cite{lawdual}. In the present problem even the nonzero size of
+the initial connected signal must be deduced from the Wilson action.
+
+Liu and Yang \cite{liu} emphasize the distinction between direct
+equations and consequences obtained through longer intermediate
+loops. This matters when interpreting an exhaustive count of
+marked roots. Liu, Wu, and Yang \cite{ham} consider ground states
+and excitations in Hamiltonian lattice theory, including a single
+plaquette and $2+1$ dimensions. Their excitation bounds concern a
+different spectral problem.
+
+A weak-coupling manuscript \cite{axial} discusses strict axial
+positivity, log convexity and an upper rate estimate for sufficiently
+large $\beta$. Replacing $w$ by $\beta(1-w)$ multiplies the covariance
+by $\beta^2$ and preserves the exponential rate at fixed $\beta$.
+We use no threshold or theorem from that manuscript. The question
+here is quantitative at the four couplings in \tab{tab:bounds}.
+
+We make no claim of priority in the literature or of best width.
+The contribution is the combination of explicit proofs for the
+stated bounds, Arb-verifiable dual data for the joint problem,
+rational completions that exhibit a finite obstruction, and a
+quantitative lower bound on the connected signal. None of the
+results is a continuum confinement claim or a solution of the
+Clay Millennium Prize mass-gap problem.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/intervals.pdf}
+\caption{The enclosures and two different comparisons. (a) Open
+circles mark strict floors. Dashed and dotted segments are approximate
+readings from Refs.~\cite{guo,kz} as specified in \tab{tab:plots}.
+(b) Each diamond represents two completions of one triple in the
+finite program. The two-color diamonds lie just left of zero.
+The negative values are properties of the completions.}\label{fig:bands}
+\end{figure*}
+
+\section{Wilson moments at fixed spacing}\label{sec:law}
+\subsection{Measure and limiting procedure}
+
+Let $\Lambda=(\Z/L_{\rm box}\Z)^4$ with $L_{\rm box}$ even. The
+positive coordinate edges carry variables $U_e\in\SU(N)$ and
+$U_{-e}=U_e^*$ on a reversed geometric edge. The notation $-e$
+here includes the change of starting vertex. Products along
+paths are taken in traversal order. Write
+\begin{equation}
+ \tau(U)=N^{-1}\Tr U,\qquad w(U)=\Re\tau(U).
+\end{equation}
+With Haar probability $\dd U_e$ and one orientation chosen for each
+unoriented face $f$, the law is
+\begin{equation}
+ \dd\mu_\Lambda=Z_\Lambda^{-1}
+ \exp\!\left(\beta\sum_f w(U_f)\right)
+ \prod_{e>0}\dd U_e .\label{eq:law}
+\end{equation}
+The value of a trace around a loop is independent of its starting
+point. The starting point of a matrix transport matters. We keep
+it until all matrix products have been taken.
+
+Gauge changes act by $U_{xy}\mapsto g_x U_{xy}g_y^*$ and preserve
+\eqn{eq:law}. The measure also has translation, signed axis permutation
+and simultaneous complex conjugation symmetry. Each equality below
+is first an equality of finite integrals in boxes large enough for
+the displayed paths, or follows after passage to a common limit.
+For any finite support one can take the side large enough that no
+unintended identifications occur. In particular two distinct
+neighboring links of a square then lie together on just one face.
+
+There are countably many finite lists of based lattice paths.
+The corresponding products of normalized traces are bounded in
+modulus by one. Diagonal extraction gives a common limit along
+a subsequence of box sizes. Equivalently one can take a weak limit
+on the compact product of link spaces after periodic extension.
+We will only use local moments. Every symmetry just specified passes
+to these limits, as does positivity of each fixed finite quadratic
+form. No assumption of extremality, uniqueness or clustering is
+required.
+
+For bounds involving arbitrarily many lags the order of quantifiers
+is important. First fix the finite test, including all of its shifts.
+Pass that test to the common limit. All such tests now hold on the
+same infinite sequence. Only then can one use an argument by
+unbounded growth of successive ratios. The corresponding sequence
+on a fixed torus is periodic and would give a misleading large-time
+test.
+
+\subsection{Products and bases}
+
+If $a$ is a word in the signed coordinate axes, $U(a)$ also depends
+on its origin. For closed paths with specified origins put
+\begin{equation}
+ m(a_1,\ldots,a_s)=\av{\prod_{j=1}^s\tau(U(a_j))}.
+ \label{eq:prod}
+\end{equation}
+The empty product is one. Complex conjugation of the configuration
+shows that \eqn{eq:prod} is real. It need not agree with the
+expectation of the product of the real parts. For example
+\begin{align}
+ \av{w(U(a))w(U(b))}
+ &=\tfrac12 m(a,b)+\tfrac12 m(a,b^{-1}).
+ \label{eq:realpair}
+\end{align}
+This identity follows by expanding both real parts and pairing
+terms under simultaneous conjugation. It explains a factor of two
+in the crossing tests and in the scalar moment matrices.
+
+Two forms of path reduction are used. Adjacent inverse steps cancel
+in a transport. A trace also permits cyclic rotation, and the
+removal of a stem $v$ and its inverse from $vav^{-1}$ moves the
+origin to the endpoint of $v$. For a single trace translation then
+removes this offset. For a product, only a common translation can
+be removed. For instance $m(a,4^n a(-4)^n)$ has two equal words
+after stem removal, at different sites. Replacing it by $m(a,a)$
+would turn all the lags of a two-point function into a single
+second moment.
+
+We take orbits of products under common translations and signed
+axis permutations, relabel the commuting trace factors and allow
+simultaneous reversal. In two colors each trace is real and may be
+reversed separately. This last simplification would be incorrect in
+three colors. In particular, even a product of two traces of the same
+holonomy distinguishes $\tau(U)^2$ from $|\tau(U)|^2$.
+
+\subsection{The domain of a projected inequality}
+
+A useful convention is to keep a real coordinate $x_i$ for each
+distinct moment needed, with $x_0=1$, and the unit boxes
+$|x_i|\le1$. In addition to trace products we introduce coordinates
+for linear combinations. Whenever such a coordinate is used with a
+unit box we need a proof of that box. For a row
+\begin{equation}
+ b x_k=\sum_i a_i x_i,\qquad
+ b>0,\qquad \sum_i|a_i|\le b,\label{eq:box}
+\end{equation}
+it follows from the boxes on the right. Auxiliary coordinates
+below are either of this type or have a direct unit bound. This
+point matters because even a small residual weight on a coordinate
+without a valid box could invalidate a dual inequality.
+
+The Wilson law supplies a compatible value for every finite list of
+these names. Two programs may use different auxiliary lists and
+both project valid inequalities onto $P,B,S$. One may intersect
+the projected inequalities on physical moments without providing
+a map from arbitrary solutions of one program to solutions of the
+other. We will make this distinction explicit when combining the
+dual families.
+
+\section{Loop equations with oriented cuts}\label{sec:sd}
+\subsection{Trace normalization and the marked edge}
+
+Let $T_\alpha$ be a basis of traceless Hermitian matrices orthonormal
+for the \emph{ordinary} trace in this section. Completing the basis
+by $I/\sqrt N$ gives
+\begin{equation}
+ \sum_\alpha(T_\alpha)_{ij}(T_\alpha)_{kl}
+ =\delta_{il}\delta_{jk}-N^{-1}\delta_{ij}\delta_{kl}.
+ \label{eq:fierz}
+\end{equation}
+In particular the two contractions needed for a split and a join
+are
+\begin{align}
+ \sum_\alpha\Tr(T_\alpha X T_\alpha Y)
+  &=\Tr X\Tr Y-N^{-1}\Tr(XY),\notag\\
+ \sum_\alpha\Tr(T_\alpha X)\Tr(T_\alpha Y)
+  &=\Tr(XY)-N^{-1}\Tr X\Tr Y .
+ \label{eq:join}
+\end{align}
+The power of $N$ depends on whether the differentiated factor is the marked trace or a spectator.
+
+Choose a link $e$ starting at the origin. Change variables by left
+multiplication on this link by $\exp(\ii tT_\alpha)$. At a forward
+occurrence insert $\ii T_\alpha$ immediately before the link. At
+a backward occurrence insert $-\ii T_\alpha$ immediately after
+the inverse link. Both insertions are at the origin, the common
+color frame of all the contractions. Occurrences of the same axis
+on parallel displaced links contribute nothing. A cut at a return
+to the origin will be denoted $C=XY$ with sign $s=+1$ or $-1$
+according to the traversal. Empty pieces are allowed.
+
+Let $F=\prod_j t(f_j)$, where $t(a)=\tau(U(a))$ and the
+spectators are written at the marked base, using stems when needed.
+Write $F_j$ for the product with the indicated factor omitted.
+For each of the six incident plaquettes let $Q_\nu$ traverse $e$
+first and write $Q_\nu^-$ for its inverse. For example at $e=1$
+the words are $(1,\nu,-1,-\nu)$ with $\nu=\pm2,\pm3,\pm4$.
+
+\begin{proposition}[Marked identity]\label{prop:sd}
+The three random variables
+\begin{align}
+ D_C&=\sum_{C=XY}s\left[t(X)t(Y)-\frac{t(C)}{N^2}\right]F,
+ \notag\\
+ D_F&=\frac{1}{N^2}\sum_j\sum_{f_j=XY}s
+ \big[t(CYX)-t(C)t(f_j)\big]F_j,\notag\\
+ D_\mu&=\frac{\beta}{2N^2}\sum_{\nu,\sigma}\sigma
+ \big[t(CQ_\nu^\sigma)-t(C)t(Q_\nu^\sigma)\big]F
+ \label{eq:sd}
+\end{align}
+satisfy $\av{D_C+D_F+D_\mu}=0$. Here $\sigma$ runs over both
+orientations with signs $\pm1$.
+\end{proposition}
+
+\begin{proof}
+For each $\alpha$ integrate the derivative of
+$\tau(T_\alpha U(C))F$ times the unnormalized density, with the
+derivative acting on the entire product. Haar invariance gives
+zero. Divide the sum of these equations by $\ii N$. For a cut of
+$C$ the first contraction in \eqn{eq:join} gives the normalized
+product of traces and its traceless correction. For a derivative
+of $f_j$ cyclicity puts the generator at the beginning of $YX$,
+so the second contraction gives the joined word $CYX$. There is
+one extra normalized trace and the resulting coefficient of the
+join is $1/N^2$. Finally the derivative of the logarithm of the
+density contributes the two orientations of each incident face
+with weight $\beta/2$ and opposite signs. Apply the same join
+formula to each of them.
+\end{proof}
+
+A mark on a link absent from $C$ can still yield an equation.
+Its split sum is empty while the action is differentiated. Such
+tests are also called spike equations. At two colors the two
+products $t(C)t(Q_\nu^\sigma)$ in the action sum cancel by
+reality. This cancellation has no bearing on the signed split
+terms. In particular the first forward occurrence of a plaquette
+based at the mark gives $(1-N^{-2})t(C)$ even in two colors.
+
+\subsection{A check on signs and scale}
+
+Consider the contribution of the coincident incident square when
+$C=Q_\nu$. Before averaging, the bracketed terms summed over
+orientations give
+\begin{equation}
+ t(C^2)-1-t(C)^2+t(C)t(C^{-1}).
+ \label{eq:coincident}
+\end{equation}
+The constant comes from $CC^{-1}$ with a negative sign. In two
+colors this reduces to $t(C^2)-1$. Omitting the backward orientation
+would lose the constant that balances the leading split term.
+Repeated occurrences on a longer word require exactly the same
+local rule, applied once per occurrence.
+
+For no spectators the absolute coefficients on the leading split,
+the subtraction and the action, after a common denominator is
+cleared, can be taken from \tab{tab:scale}. The subtraction has the
+opposite sign to the split. Entries from distinct cuts can coalesce
+after the orbit reduction. The implementation adds all such integers
+before deleting a zero entry. This avoids inferring multiplicity
+from the number of different output shapes.
+\begin{table}[tbp]
+\centering
+\caption{Integer scales in \eqn{eq:sd} for a single marked trace.
+The ratio of the third coefficient to the first is $\beta/(2N^2)$.}
+\label{tab:scale}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$\beta$ & Split & Subtraction & Action\\
+\midrule
+2.30&80&20&23\\
+2.40&20&5&6\\
+5.70&180&20&57\\
+6.00&9&1&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite-rank relations}
+
+At $N=2$ the determinant-one identity $A+A^{-1}=2\tau(A)I$
+implies
+\begin{equation}
+ 2\tau(A)\tau(B)=\tau(AB)+\tau(A^{-1}B).
+ \label{eq:two}
+\end{equation}
+Both matrices must have been transported to a common base. The
+identity can be multiplied by spectator traces before integration.
+It also converts a crossing insertion into a sum of single-loop
+entries when the inserted face and sewn transport share a corner.
+
+For $N=3$ the characteristic equation is
+\begin{equation}
+ A^3-3\tau(A)A^2+3\tau(A^{-1})A-I=0.
+\end{equation}
+Right multiplication by $A^{-2}B$ followed by tracing yields
+\begin{align}
+ 0={}&3\tau(A)\tau(B)-\tau(AB)\notag\\
+ &-3\tau(A^{-1})\tau(A^{-1}B)+\tau(A^{-1}BA^{-1}).
+ \label{eq:three}
+\end{align}
+Multiplication by $A^{-1}B$ instead gives a version with
+$\tau(A^2B)$ as the leading single trace. The star of a link
+uses this latter form. With spectators, moving to a repeated
+vertex of a word requires retaining the old stem relative to the
+untouched factors.
+
+One more identity follows by contracting the vanishing
+antisymmetrizer on four slots in three dimensions against
+$A_1\otimes\cdots\otimes A_4$. If $\mathcal C(\pi)$ is the cycle
+set of a permutation of the four slots, one obtains
+\begin{equation}
+ \sum_{\pi\in S_4}(-3)^{|\mathcal C(\pi)|}
+ \prod_{c\in\mathcal C(\pi)}\tau\!\left(\prod_{i\in c}A_i\right)=0.
+ \label{eq:quartic}
+\end{equation}
+The order in a cycle is cyclic order. Each ordinary trace supplies
+a factor of three and the sign is $(-1)^{4-|\mathcal C(\pi)|}$.
+The relations are polynomial identities pointwise on the group,
+so their use requires no invertibility of a moment matrix.
+
+\subsection{Which marks are counted?}
+
+\begin{table}[tbp]
+\centering
+\caption{Rooted words up to signed axis permutations and the
+resulting unrooted shapes. The final two rooted rows form the long
+stream at each coupling.}\label{tab:roots}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Length & Rooted words & Shapes\\
+\midrule
+4&1&1\\
+6&7&3\\
+8&140&25\\
+10&3,585&238\\
+12&110,205&5,056\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Generate closed, freely and cyclically reduced words. At a fixed
+root, assign the first unseen absolute axis the next unused label,
+choosing its first sign positive. This produces a representative
+of each orbit under the signed coordinate group. For an unrooted
+single loop, take the least normalized word over all rotations and
+inverse rotations. The two counts in \tab{tab:roots} answer different
+questions. A rotation that preserves the observable can move the
+differentiated link to a different position in the polygon.
+
+The unrooted list has 5,323 nonconstant elements. Sewings of the
+ordinary and site paths through length six supply a second
+construction. Any reduced polygon of even length at most twelve
+can be cut into two paths of length at most six. Conversely a
+sewing of two such paths gives, after reduction, a polygon in the
+list or the constant. The sewing table includes every ordinary
+pair with the required displacement. The two index orders are
+related by a checked map including the empty word.
+
+At each coupling we check all 113,790 long marks from the last two rows. A single equation counts every traversal of its marked
+physical edge. Its outputs include words longer than the roots
+and products of loops, some nonplanar. For each rank a further
+pass splits single loops at repeated vertices and applies
+\eqn{eq:two} or \eqn{eq:three}. The resulting 4,065 or 30,466
+relations are separate from the long marks. The independent
+enumeration in the companion data checks the signed cuts, the
+reindexing and the sewn entries. Exhaustion here refers to a
+specified input list. The set of outputs need not close under the
+same operations.
+
+\section{Positivity at two types of cut}\label{sec:rp}
+\subsection{Ordinary and site forms}
+
+If $A_i$ are open transports with common endpoints, possibly
+multiplied by scalar trace products, then
+\begin{equation}
+ \sum_{i,j}\bar u_i u_j\av{\tau(A_i^*A_j)}\ge0
+ \label{eq:ordinary}
+\end{equation}
+by the squared matrix norm. In particular the adjoint acts on the
+scalar factors too. The common endpoints make each term gauge
+invariant. This proof also covers matrices of scalar observables
+by taking the transports to be constant.
+
+For a site reflection, fix a time slice and the opposite slice on
+the even torus. Reflect time in these slices. Conditional on the
+spatial boundary links the remaining variables separate into two
+halves. Put half of the boundary action on each side. Under
+reflection the domains and Haar measures of the two integrations
+coincide. A product of an upper-half function and the conjugate of
+its reflected copy therefore integrates, for fixed boundary data,
+to a modulus square. The same holds for a linear combination of
+functions. For a matrix transport apply the assertion entry by
+entry and sum. Integration of the boundary data against their
+positive measure preserves the inequality.
+
+In path notation let $r$ reverse the sign of axis four and leave
+the other steps fixed. A path $a$ used on the upper side has
+nonnegative time at every prefix and both endpoints at time zero
+in the coordinates of that side. The site sewing is $a r(b)^{-1}$.
+When making a matrix from these entries one may interchange the
+two indices, since the reflected form is Hermitian and the
+expectations here are real.
+
+\subsection{Link reflection and positive kernels}
+
+Reflection between time slices has no fixed sites. There are two
+cuts on the torus. Condition on the links crossing both cuts and
+make gauge changes at their endpoints to set those links equal
+to the identity. For large boxes the crossing links form disjoint
+pairs of vertices. For each fixed set of conditioned values these
+changes preserve the product Haar measure on all remaining links.
+In a gauge-invariant sewing the vertical connectors disappear.
+No change is made to the normalization of a reflected expectation.
+
+Set $p=z'/z$, where differentiation is in $\beta$, and write
+\begin{equation}
+ z=\int_{\SU(N)} e^{\beta w(U)}\dd U,\qquad
+ K(U)=e^{\beta w(U)}/z .
+ \label{eq:kernel}
+\end{equation}
+The action of a face across a cut contributes, apart from $z$,
+a kernel $K(XY^*)$ on corresponding spatial links. For a central
+function $J$ we write $J\succeq0$ if $J(XY^*)$ is a positive
+kernel. The symbol $1$ in a kernel inequality denotes the constant
+kernel, which projects onto the trivial representation under
+convolution.
+
+\begin{lemma}[Feature expansion]\label{lem:features}
+A central function with absolutely convergent character expansion
+and nonnegative coefficients defines a positive kernel. Replacing
+any subset of crossing kernels by such functions in the unnormalized
+reflected integral preserves nonnegativity.
+\end{lemma}
+\begin{proof}
+For a unitary representation $D_\lambda$,
+\begin{equation}
+ \chi_\lambda(XY^*)=
+ \sum_{a,b}D_\lambda(X)_{ab}\overline{D_\lambda(Y)_{ab}}.
+ \label{eq:features}
+\end{equation}
+Multiply the matrix entries by the square root of the relevant
+coefficient. Products of kernels use tensor products of these
+features. After expansion a reflected integral is a sum, over
+feature indices, of squared half integrals. The opposite cut is
+included in this expansion. Finite truncations give the conclusion,
+and uniform absolute convergence passes it to the full integrand.
+For the Wilson weight this convergence follows by evaluating the
+nonnegative dimension sum of each Taylor degree at the identity.
+\end{proof}
+
+Indeed $w$ is the normalized character of the fundamental plus
+its conjugate, with their total dimension in the denominator.
+Each $w^j$ is a normalized tensor character. The coefficient of
+the trivial representation in $K$ equals one by integration.
+Consequently $K\succeq0$ and $K-1\succeq0$. The lemma applies
+even if the test uses the same spatial links as the replaced
+factor. It also applies to the constant replacement, which deletes
+a face in the normalized convention.
+
+For a link reflection the word
+\begin{equation}
+ T_{ab}=(4)\,a\,(-4)\,r(b)^{-1} \label{eq:sew}
+\end{equation}
+contains the two connectors restoring gauge invariance before
+gauge fixing. Here each signed integer in parentheses denotes a
+step. The positive form with entries $m(T_{ab})$ follows by
+applying Lemma~\ref{lem:features} to the transport entries.
+
+\subsection{Rectangles and shifts}
+
+For fixed width $a$ put $W_t=W_{a,t}$ and $W_0=1$. A path
+ascending $i$ steps, crossing the width and descending $i$ steps
+gives, when paired with its counterpart at $j$, the rectangle of
+height $i+j$ at a site cut or $i+j+1$ at a link cut. A translation
+of the starting heights by $r$ gives two further shifts by $2r$.
+Hence for every finite index range,
+\begin{equation}
+ [W_{i+j+s}]_{i,j=0}^k\succeq0\qquad(s\ge0).
+ \label{eq:rect}
+\end{equation}
+The rectangle of height zero reduces to the identity. At width
+one the leading two by two unshifted minor gives $B\ge P^2$.
+At width two it gives $S\ge B^2$. Both inequalities are sensitive
+to the normalization of the constant row.
+
+\begin{lemma}[Contraction of a shifted form]\label{lem:contract}
+Suppose $a_j$ has positive semidefinite Hankel matrices at every
+nonnegative shift and $|a_j|\le M\rho^j$ with $\rho>0$. Then
+$[\rho a_{i+j+s}-a_{i+j+s+1}]_{i,j=0}^k\succeq0$ for every
+$k,s\ge0$.
+\end{lemma}
+\begin{proof}
+Fix a real vector $u$ of finite support and write
+$b_s=\sum_{i,j}u_i u_j a_{i+j+s}$. Positivity gives $b_s\ge0$.
+Using the span of $u$ and its one-place shift in the same form gives
+\begin{equation}
+ b_{s+1}^2\le b_s b_{s+2}.\label{eq:logconv}
+\end{equation}
+The direct majorant is
+$M\rho^s(\sum_i|u_i|\rho^i)^2$. If $b_s=0$ then $b_{s+1}=0$.
+Otherwise a ratio $b_{s+1}/b_s>\rho$ forces all subsequent terms
+positive with ratios at least as large. Their geometric lower
+bound contradicts the majorant. Thus $b_{s+1}\le\rho b_s$
+for every vector, proving the assertion.
+\end{proof}
+
+\subsection{A conditional contraction with constants}
+
+We give details of the rectangle majorant used with this lemma.
+Condition on all links other than one oriented link $U$.
+Its six return staples have mean $A$, an average of unitary
+matrices. The conditional density is proportional to
+\begin{equation}
+ \exp\!\left[(6\beta/N)\Re\Tr(UA)\right],\qquad
+ \norm{A}_{\rm op}\le1.
+\end{equation}
+Fix a unit vector $v$ and a complex two-plane containing it.
+Introduce an additional Haar average over left multiplication by
+$H\in\SU(2)$ on that plane, acting as the identity on the
+orthogonal complement. Haar invariance inserts this average into
+both numerator and denominator of the conditional mean.
+
+For fixed $U$ the variable part of the exponent is
+$(6\beta/N)\Re\Tr(HM)$ for a two-dimensional compression $M$ of
+$UA$. In quaternion coordinates $H=x_0 I+\ii\sum_{j=1}^3 x_j
+\sigma_j$ the vector $x$ is uniform on the real unit three-sphere.
+The exponent is linear in $x$, of coefficient norm at most
+$h=12\beta/N$ because $|\Tr(HM)|\le2$. Under the tilt the
+mean vector is radial, of length $F'(s)/F(s)$ at tilt $s$,
+where
+\begin{equation}
+ F(s)=\sum_{j\ge0}\frac{(s/2)^{2j}}{j!(j+1)!}.
+ \label{eq:sphere}
+\end{equation}
+For example this series follows by integrating the first coordinate
+with density $2\sqrt{1-x_0^2}/\pi$. The derivative of the logarithmic
+derivative is a variance, so the length increases with $s$.
+The norm of a real quaternion matrix equals the Euclidean length
+of its coefficient vector. Thus the tilted average on the plane
+has operator norm at most $F'(h)/F(h)$.
+
+To conclude, take a matrix element against $v$ on the left and
+any unit vector on the right. Only the plane component contributes
+on the left. The normalized result for the full conditional
+integral is a positive weighted average of these inner averages,
+each bounded by the same number. Taking the supremum proves the
+operator bound on the conditional mean of $U$. The adjoint satisfies
+the same estimate.
+
+Select all links on one straight side of height $t$. If $a\ge2$,
+select the opposite side as well. No face contains two selected
+links, so their conditional law given the complement factors.
+Each selected link occurs once in the transport. Integrating
+the matrix product in order replaces each by a conditional mean
+or its adjoint. Submultiplicativity now gives
+\begin{equation}
+ |W_{a,t}|\le
+ \begin{cases}
+ \rho_1^t,& a=1,\\
+ \rho_2^t,& a\ge2 ,
+ \end{cases}
+ \label{eq:cap}
+\end{equation}
+where $\rho_1$ dominates $F'/F$ and $\rho_2$ dominates its
+square. For $a=1$ the opposite links would share a face, so the
+second argument would fail.
+
+\begin{table}[tbp]
+\centering
+\caption{Rational contraction parameters. The middle column is a
+rounded upper estimate of the sphere mean. The two right columns
+are the exact cutoffs used in the program.}\label{tab:cap}
+\begin{tabular}{@{}crcc@{}}
+\toprule
+$\beta$ & Sphere bound & $\rho_1$ & $\rho_2$\\
+\midrule
+2.30&0.893431758528&0.8935&0.7983\\
+2.40&0.897780438461&0.8990&0.8083\\
+5.70&0.934965514754&0.9350&0.8742\\
+6.00&0.938179768849&0.9382&0.8802\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a rational check let $a_j$ be the term of \eqn{eq:sphere}
+at $h$. The ratio of derivative terms with indices $j+1,j$
+is $h^2/[4j(j+2)]$. For $h\le24$ and $j\ge120$ this is less
+than one half. A denominator truncated at 120 is a lower bound,
+and the corresponding derivative numerator plus twice its last
+term is an upper bound. These rational comparisons give
+\tab{tab:cap}. A second calculation truncates at 140.
+
+The rectangle bounds meet both hypotheses of Lemma~\ref{lem:contract}. We use the resulting localizing matrices with entries
+$(\rho W_t-W_{t+1})/2$. This factor of two preserves a unit
+box for each new coordinate. The stored widths run from one to
+five. At shift $s=0,1$ the dimension is
+$1+\lfloor(5-a-s)/2\rfloor$ when positive. There are nine
+such matrices and fifteen different half differences.
+
+\section{A plaquette insertion at the cut}\label{sec:kernel}
+
+A lower bound on $P$ does not by itself permit subtraction of that
+bound from a plaquette inside a reflected quadratic form. The
+subtraction must hold on every feature that the test can see.
+We therefore start with a single-face comparison.
+
+\subsection{Coefficient test}
+
+\begin{table}[tbp]
+\centering
+\caption{Single-face comparison data. The strict lower margin in
+the last column is in units of $10^{-15}$ for the unnormalized
+fundamental coefficient in \eqn{eq:sector}.}\label{tab:kernel}
+\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$\beta$ & $L$ & $c$ & Margin\\
+\midrule
+2.30&0.479279078304&0.302840135&1,631,887\\
+2.40&0.493512784071&0.282777176&1,792,507\\
+5.70&0.402716607316&0.166863527&1,499,894\\
+6.00&0.422531739649&0.153551738&4,048,624\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each irreducible type $\lambda$ let $b_{\lambda j}$ be its
+character coefficient in $w^j$. The tensor description gives
+$b_{\lambda j}\ge0$ and
+$\sum_\lambda \dim(\lambda)b_{\lambda j}=1$. Define
+\begin{equation}
+ Z_\lambda=\sum_{j\ge0}b_{\lambda j}\frac{\beta^j}{j!},
+ \qquad Z_{\boldsymbol 1}=z .
+\end{equation}
+For a nontrivial type the coefficient of
+$(w-p)K-c(K-1)$ multiplied by $z$ is
+\begin{align}
+ Z'_\lambda-(p+c)Z_\lambda
+ =\sum_{j\ge0} b_{\lambda j}\frac{\beta^j}{j!}
+ \left(\frac j\beta-p-c\right).
+ \label{eq:sector}
+\end{align}
+The trivial coefficient of the original expression vanishes
+exactly. In particular it must be handled separately from
+\eqn{eq:sector}.
+
+
+\begin{proposition}[Single-face comparison]\label{prop:k}
+At the parameters of \tab{tab:kernel},
+\begin{align}
+ L&<p<L+10^{-12},\label{eq:p}\\
+ (w-p)K&\succeq c(K-1)\succeq0.\label{eq:comparison}
+\end{align}
+In particular $(w-L)K\succeq0$.
+\end{proposition}
+\begin{proof}
+Set $U_p=L+10^{-12}$. Direct rational comparison gives
+$\beta(U_p+c)<2$ at two colors and $<4$ at three colors.
+Once \eqn{eq:p} is established all terms from these degrees on
+are nonnegative. At two colors the only nontrivial type appearing
+below the threshold is the fundamental. At three colors, up to
+conjugation, the types needed besides the trivial one have highest
+weights
+\begin{equation}
+ (1,0),\ (2,0),\ (1,1),\ (3,0),\ (2,1).
+\end{equation}
+For instance the square of the fundamental gives the symmetric
+square and the conjugate, while its product with the conjugate
+gives the adjoint and the trivial representation. One further
+tensoring gives the listed cubic and mixed types.
+
+Here is the finite arithmetic for the low types. For a truncation
+$J$ set
+\begin{align}
+ A_\lambda&=\sum_{j=0}^J b_{\lambda j}\beta^j/j!,\notag\\
+ B_\lambda&=\sum_{j=0}^J b_{\lambda,j+1}\beta^j/j!,\notag\\
+ e_\lambda&=\dim(\lambda)
+ \frac{\beta^{J+1}}{(J+1)!}\frac{1}{1-\beta/(J+2)}.
+ \label{eq:tail}
+\end{align}
+The character bound $|\chi_\lambda|\le\dim(\lambda)$ bounds each
+of the two omitted tails by $e_\lambda$. For the trivial type
+check $A_\lambda>e_\lambda$ and
+\begin{align}
+ B_\lambda-L A_\lambda&>(1+L)e_\lambda,\notag\\
+ B_\lambda-U_p A_\lambda&<-(1+U_p)e_\lambda .
+\end{align}
+For every other listed type the test is
+\begin{equation}
+ B_\lambda-(U_p+c)A_\lambda>(1+U_p+c)e_\lambda .
+ \label{eq:low}
+\end{equation}
+The degree-80 calculation uses Weyl integration for the character
+inner products. It verifies all sixteen sector records, including
+the trivial types, by rational arithmetic and enclosing balls.
+The fundamental lower margins in \tab{tab:kernel} have already
+paid both tails. Conjugate types have equal coefficients because
+$w$ is real and invariant under inversion.
+
+An alternative calculation, which also specifies a small
+reproduction algorithm for the group integrals, starts with unit
+multiplicity at the origin of the dominant weight lattice. In two
+colors add or subtract one at each multiplication, omitting a
+negative label. In three colors add one of
+\begin{equation}
+ (1,0),\quad(-1,1),\quad(0,-1)
+\end{equation}
+or its negative, dropping any term with a negative resulting
+component. These are the tensor product rules for the defining
+representation and its conjugate, obtained by adding one box
+to a Young diagram or taking the conjugate rule. Divide the resulting
+counts at degree $j$ by $2^j$ or $6^j$ respectively. This gives
+$b_{\lambda j}$, with the self-conjugate fundamental counted once
+in the two-color rule. The independent computation takes $J=96$
+and uses $b_{\lambda j}\le1$ in the tail. It checks both sides of
+\eqn{eq:p} and \eqn{eq:low} for all types including conjugates.
+
+Together with the tail signs in \eqn{eq:sector} this proves
+\eqn{eq:comparison}. Adding $(p-L)K$ proves the final assertion.
+\end{proof}
+
+\subsection{Incident insertions}
+
+For a signed spatial direction $j$, let $F_j=(4,j,-4,-j)$. With the sewing in \eqn{eq:sew}, replacing this face by
+$(w-L)K$ in Lemma~\ref{lem:features} proves
+\begin{align}
+ H^{(j)}_{ab}
+ &=\tfrac14\{m(T_{ab},F_j)+m(T_{ab},F_j^{-1})\}
+ \notag\\[-2pt]
+ &\hspace{1em}-\tfrac L2 m(T_{ab}),\qquad H^{(j)}\succeq0 .
+ \label{eq:insert}
+\end{align}
+The factor $1/2$ outside the expectation ensures \eqn{eq:box}.
+In two colors the numerator in braces can equally be written
+$m(T_{ab}F_j)+m(T_{ab}F_j^{-1})$ by \eqn{eq:two}. In three colors
+the relative orientation in the joint moment is kept.
+
+The path basis consists of freely reduced words of at most four
+steps with nonnegative time prefixes, beginning and ending at
+height zero. Use all sorted nonnegative spatial displacements
+with sum at most four. To enumerate faces incident at the first
+endpoint take one axis for each distinct component of the
+displacement and both signs if the component is nonzero.
+A zero component permits a sign flip and equal components permit
+a permutation. The other endpoint is obtained by reversing both
+paths, inverting spatial coordinates and translating, with the
+corresponding relabeling of $j$. This construction yields 35
+matrices. The largest has dimension 37.
+
+For the empty path alone this insertion tests a multiple of
+$P-L$. The other entries test correlations between the inserted
+face and a sewn loop. In particular the extended system is not
+obtained by merely moving the scalar floor. The distinction will
+also matter in deriving a stronger floor from four neighboring
+cubes.
+
+\section{Four faces and a strict floor}\label{sec:occupancy}
+\subsection{Deletion and the cyclic color contraction}
+
+Work for the moment at finite volume. Fix a square $Q$ in the
+spatial boundary of the upper half. Its four edges index four
+crossing factors on the first time cut. A deleted law replaces
+those factors by $1$ in the normalization of \eqn{eq:kernel}.
+It may also delete a specified set of additional factors on the
+same cut. Denote its expectation by $\E$. The opposite cut
+remains intact. For a function $F$ of the upper half write
+$\Theta F$ for the conjugate reflected function. The positive form
+of the deleted law satisfies
+\begin{equation}
+ \E[(\Theta F)F]\ge|\E F|^2
+ \label{eq:constant}
+\end{equation}
+by the minor on $1,F$. This holds also for complex $F$.
+
+\begin{lemma}[Cyclic projection]\label{lem:projection}
+Let $g=1$ for $N=2$ and $g=2$ for $N=3$. Restore the four factors
+around $Q$ with $K-1$ on each edge. Relative to the deleted
+normalization their contribution with $(\Theta F)F$ is at least
+\begin{equation}
+ g p^4\,|\E[F\Tr U(Q)]|^2
+ \label{eq:projection}
+\end{equation}
+for real $F$. For restoration by $K$, the all-trivial contribution
+of at least $|\E F|^2$ can be added.
+\end{lemma}
+\begin{proof}
+By character orthogonality and conjugation symmetry the fundamental coefficient of $K$ equals $Np$. Indeed, it is the integral of $\overline{\Tr U}$ against $K(U)\dd U$. Orient the four spatial links cyclically.
+In reversing an edge one can take the inverse variable on both
+sides of the cut since the central kernel is invariant under
+inversion. Select the fundamental representation for each of
+the four oriented links. All other terms are nonnegative in the
+integrated expansion.
+
+Let $X_1,\ldots,X_4$ be the four upper link matrices in this
+orientation. The tensor of their entries has a feature coordinate
+for each list of four input-output color pairs. In that space
+take the vector $v$ supported on
+\begin{equation}
+ (a,b),\ (b,c),\ (c,d),\ (d,a)
+\end{equation}
+with entries one, where $a,b,c,d$ vary independently. Then
+$\norm{v}^2=N^4$, and contracting the tensor with $v$ gives
+$\Tr(X_1X_2X_3X_4)$. Resolve the identity as the projection
+onto $v$ and its orthogonal complement. Each piece still gives
+a sum of reflected squares. The first carries coefficient
+\begin{equation}
+ \frac{(Np)^4}{\norm v^2}=p^4
+\end{equation}
+in front of the ordinary trace pair. Apply \eqn{eq:constant}
+to $F\Tr U(Q)$. In three colors the conjugate choice belongs
+to a disjoint character sector and gives the same squared
+modulus. In two colors the representation is self-conjugate.
+Counting it twice would overstate the lower bound. Finally the
+constant term of each $K$ is one, proving the last assertion.
+\end{proof}
+
+The trace in \eqn{eq:projection} is unnormalized. Rewriting it
+in terms of $\tau$ supplies a factor $N^2$, even though all four
+of the kernel coefficients have already contributed their powers
+of $N$. The distinction is important for both applications of the
+lemma.
+
+\subsection{A spatial reflection after deletion}
+
+One must justify a lower bound on the mean of the square in the
+deleted system. An invariance of the original action alone would
+not suffice. Undo the time gauge fixing, so each deleted factor
+is again the removal of a gauge-invariant time-like face. Take a
+spatial link reflection cutting the middle of a chosen edge of
+$Q$ perpendicular to that edge. It fixes the two parallel sides
+as unoriented edges and exchanges the two transverse sides. The
+four deletions are therefore invariant as a set. Additional
+deletions on edges parallel to the chosen edge with the same
+longitudinal midpoint are individually invariant.
+
+The retained spatial square $Q$ crosses this spatial cut with
+its full Wilson weight. Time-like faces removed across the new
+cut contribute constant kernels. Removed faces in the two halves
+are paired. The same proof as for time reflection applies with
+one crossing kernel replaced by $(w-p)K$, which is positive by
+\eqn{eq:comparison}. Taking the constant test gives
+\begin{equation}
+ q=\E w(Q)\ge p>L . \label{eq:q}
+\end{equation}
+No translation invariance of the deleted law has been used.
+This argument explains the specific placement of the additional
+deletions in the next calculation.
+
+\subsection{An expansion as a probability law}
+
+Expand each kernel on the first time cut as $1+(K-1)$.
+A configuration of the expansion assigns to each spatial edge
+either the constant term or the second term, called active.
+Every integrated weight is nonnegative by
+Lemma~\ref{lem:features}. Dividing by the original partition
+function gives a probability distribution on subsets of edges.
+The weights refer to integrated terms. The function $K-1$ need
+not be nonnegative pointwise.
+
+Let $r$ be the probability that a fixed edge is active and $y$
+the probability that all four edges of a spatial square are active.
+Homogeneity and spatial symmetry of the undeleted law make these
+choices immaterial. Applying \eqn{eq:comparison} at one edge
+with all other factors unchanged gives
+\begin{equation}
+ P-p\ge cr .\label{eq:activation}
+\end{equation}
+For an event specifying only some of the edge states, sum the
+remaining states back into full kernels.
+
+Fix an edge $e$ and enumerate its four incident squares in three
+spatial dimensions. In the $i$th square write $e_i'$ for the
+edge opposite $e$. Require all four of its edges active and require
+$e_j'$ inactive for $j<i$. These four events are disjoint, since
+a later event forbids one edge required by every earlier event.
+They are all contained in the event that $e$ is active.
+
+The specified set at step $i$ has $3+i$ edges. Compare the weight
+of this event with the weight having all those edges inactive.
+For the latter law, \eqn{eq:q} applies with the additional parallel
+opposite edges removed. Lemma~\ref{lem:projection} with $F=1$
+gives a comparison factor at least
+\begin{equation}
+ g p^4(Nq)^2\ge gN^2L^6=:a_6.
+ \label{eq:a6}
+\end{equation}
+There is no independence assumption on the edge states. The bound
+uses the partition function of the actual law with the indicated
+deletions.
+
+For every specified edge $b\ne e$ the joint activity of $e,b$
+has probability at least $y$, since one of the four squares
+contains both. Thus the probability that $b$ is active but $e$
+is inactive is at most $r-y$. By a union bound the all-inactive
+weight is at least
+\begin{equation}
+ 1-r-(2+i)(r-y).
+\end{equation}
+Use the first event alone and then the sum of all four to obtain
+\begin{align}
+ y&\ge a_6(1-4r+3y),\notag\\
+ r&\ge a_6(4-22r+18y).
+ \label{eq:occupation}
+\end{align}
+All four parameters satisfy $3a_6<1$. Substituting the lower
+bound on $y$ from the first inequality into the second gives
+\begin{equation}
+ r\ge \frac{a_6(4+6a_6)}{1+19a_6+6a_6^2}.
+\end{equation}
+
+\begin{proposition}[Full-action floor]\label{prop:floor}
+Let $f$ denote the lower endpoint in \tab{tab:bounds}. For each
+row,
+\begin{equation}
+ P>L+c\,\frac{a_6(4+6a_6)}{1+19a_6+6a_6^2}>f .
+ \label{eq:floor}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Combine \eqn{eq:activation} and \eqn{eq:occupation}. The strict
+slack $p-L$ is independent of the volume. The middle expression
+in \eqn{eq:floor} is rational and lies strictly between $f$ and
+$f+10^{-12}$ by the four occupation checks. Both strict
+comparisons therefore persist on taking a subsequence.
+\end{proof}
+
+The same proof shows why replacing $L$ by $f$ inside
+\eqn{eq:insert} would be unjustified. The trivial coefficient of
+$(w-f)K$ is $p-f$, which is negative in every row. The additional
+gain in \eqn{eq:floor} uses the spatial environment of the face.
+It is unavailable for an isolated convolution kernel.
+
+\section{Forces on a plaquette}\label{sec:force}
+\subsection{Metric and divergence}
+
+We now use the real vector space of traceless Hermitian matrices
+with inner product $\ip{A}{B}=\tau(AB)$. Its dimension is
+$D=N^2-1$. Relative to \eqn{eq:fierz} the basis vectors are
+multiplied by $\sqrt N$. For an orthonormal basis $T_b$ in
+this metric, $\sum_b T_b^2=D I$. Denote differentiation on one
+link along $\exp(\ii tT_b)$ by $\partial_b$. The divergence of
+a field with components $X_b$ in this frame is
+$\sum_b\partial_b X_b$, because each invariant derivative has
+zero Haar divergence.
+
+Orient each retained face in the star of the link so that it
+starts with the chosen link in its chosen direction. Let $U_j$
+be the resulting based holonomy. Define
+\begin{align}
+ K_j&=\left(\frac{U_j-U_j^*}{2\ii}\right)_0,\qquad
+ h=\sum_j K_j ,\notag\\
+ w_j&=w(U_j),\qquad k=\tau(K_Q^2),
+ \label{eq:forces}
+\end{align}
+where the subscript zero removes the scalar trace part and $Q$
+is one distinguished face. The subscripted matrices $K_j$ are
+distinct from the scalar function $K$ of \eqn{eq:kernel}.
+Derivatives give
+\begin{equation}
+ \nabla w_j=-K_j,\qquad
+ \operatorname{div}K_j=Dw_j .
+ \label{eq:grad}
+\end{equation}
+Indeed, the first derivative is $-\Im\tau(T_b U_j)$ and summing
+the second derivatives gives $-D w_j$.
+
+In the full or deleted measure, write $E$ for expectation in this
+paragraph and use only the retained faces in $h$. The weighted
+divergence is
+\begin{equation}
+ H_X=\operatorname{div}X-\beta\ip{X}{h},\qquad
+ E[\phi H_X]=-E[X\phi].
+ \label{eq:div}
+\end{equation}
+The formula follows by differentiating the density and integrating
+the total derivative. For a constant field it holds conditionally
+on the other links, and yields
+\begin{equation}
+ E[h\mid\text{all other links}]=0 .
+ \label{eq:meanforce}
+\end{equation}
+Taking $X=K_Q$ and $X=h$ with $\phi=1$ gives
+\begin{align}
+ \beta E\ip{K_Q}{h}&=D E w_Q,\notag\\
+ \beta E\norm h^2&=D\sum_j E w_j .
+ \label{eq:ibp}
+\end{align}
+These are identities for the star in the specified measure.
+Substitution of the full-measure plaquette into the second one
+after deletion would require a symmetry that has been lost.
+
+\subsection{Transport to a common corner}
+
+Return to the full action and traverse $Q$ cyclically. Orient
+each of its four edges along this traversal. At edge $i$ let
+$V_i$ be the product along the prefix before that edge and let
+$h_i$ be its six-face force. Put
+\begin{equation}
+ J_i=V_i h_i V_i^*,\qquad
+ J=\tfrac14\sum_{i=1}^4 J_i,\qquad K_Q=K_1^{(Q)},
+\end{equation}
+where the last symbol denotes the contribution of $Q$ at the
+starting edge. Cyclic transport makes that contribution identical
+in every $J_i$. All inner products can now be taken in one frame.
+
+For $i<j$, the prefix $V_j$ and the earlier transported force
+$J_i-K_Q$ with the common face removed are functions of links
+other than link $j$. For opposite sides this uses the fact that
+only the common square contains both edges. For neighboring sides
+it uses the same fact and the order of the prefixes. By
+\eqn{eq:meanforce},
+\begin{align}
+ \av{\ip{J_i}{J_j}}
+ &=\av{\ip{K_Q}{J_j}}=DP/\beta .
+\end{align}
+The diagonal terms are $6DP/\beta$ by \eqn{eq:ibp}.
+Consequently
+\begin{equation}
+ \av{\norm J^2}=\frac{4\cdot6+12}{16}\frac{DP}{\beta}
+ =\frac{9DP}{4\beta}.
+ \label{eq:JJ}
+\end{equation}
+In contrast, four independent copies of a star would miss all
+twelve ordered cross terms.
+
+\subsection{The force matrix}
+
+Write $w=w_Q$, $M_2=\av{w^2}$ and $k_i=\av{w^i k}$. Applying
+\eqn{eq:div} to $wK_Q$ at each edge gives the first row of the
+Gram matrix of $J,K_Q,wK_Q$. With $b=DP/\beta$ and $e=(DM_2-k_0)/\beta$, its scaled form is
+\begin{equation}
+ \frac18
+ \begin{pmatrix}
+ 9b/4 & b & e\\
+ b & k_0 & k_1\\
+ e & k_1 & k_2
+ \end{pmatrix}\succeq0 .
+ \label{eq:forcegram}
+\end{equation}
+The product rule gives $\operatorname{div}(wK_Q)=Dw^2-k$ from the two identities in \eqn{eq:grad}. The other entries follow directly from the
+inner product. Squaring the traceless projection gives
+\begin{equation}
+ k=\frac{1-\Re\tau(U_Q^2)}{2}-(\Im\tau(U_Q))^2 .
+ \label{eq:k}
+\end{equation}
+If $t=\tau(U_Q)$, the last summand including its minus sign
+is $\tfrac12\Re(t^2-t\bar t)$. Thus powers of $w$ in the
+matrix can be expanded by averaging over both orientations of
+each factor. In two colors the imaginary part vanishes, providing
+a check on this expansion.
+
+There is one auxiliary coordinate for each of the six independent
+entries. The absolute coefficient sum for $k_i$ before scaling
+is at most two, and that for $M_2$ is at most one. For the upper
+row the unscaled bounds are $9D/(4\beta)$, $D/\beta$ and
+$(D+2)/\beta$. At the four parameter pairs all are below eight.
+This proves the required boxes and explains why the factor $1/8$
+also applies to the first row. The six defining linear equations
+make the extension unique.
+
+
+\section{An absolute lower bound on the signal}\label{sec:signal}
+\subsection{Two sectors and the centering term}
+
+At the first time cut delete exactly the four normalized faces
+corresponding to the boundary of $Q$ as in Fig.~\ref{fig:cut}.
+Denote the deleted expectation by $\E$ and the ratio of deleted
+to full partition functions by $R$. Until the volume limit in
+\secx{sec:pass}, $P$ denotes the finite-volume full mean. Put
+\begin{align}
+ w&=w(Q_1),\qquad q=\E w,\qquad x=q-P,\notag\\
+ v&=\E[(w-q)^2],\qquad F=w-P .
+\end{align}
+The distinction between $w-q$ and $F$ is essential. The reflected
+product defining the full covariance uses $F$ even when we
+evaluate its contributions in the deleted measure.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/cut.pdf}
+\caption{Geometry of the lower estimate. (a) Crosses mark the four
+time-like faces between the spatial squares. Dashed connectors
+can be set to the identity when expanding the time cut.
+(b) In the upper square the two selected links leave the same
+corner $o$. Opposite orientations around $Q$ give opposite force
+contributions. Each selected link has five retained faces.}
+\label{fig:cut}
+\end{figure*}
+
+The contribution of the four constant factors is bounded below
+by $Rx^2$. The real part of $\E[F\tau(U_Q)]$ equals
+$\E[(w-P)w]=v+qx$. Retaining also the cyclic sector of
+Lemma~\ref{lem:projection} gives, with $a_4=gN^2 L^4$,
+\begin{equation}
+ C_1\ge R\{x^2+a_4(v+qx)^2\} .
+ \label{eq:twosector}
+\end{equation}
+The cyclic term alone can be small if $x$ and $q$ have opposite
+signs. A lower bound involving only $v$ follows by minimizing
+the entire quadratic over $x$. Write $b=1+aq^2$ for $a>0$. Then
+\begin{align}
+ x^2+a(v+qx)^2&=\frac{(b x+aqv)^2}{b}+\frac{av^2}{b}.
+\end{align}
+Since $|q|\le1$,
+\begin{equation}
+ C_1\ge R\,\frac{a_4v^2}{1+a_4}.
+ \label{eq:abs}
+\end{equation}
+This is the reason for keeping the trivial sector in a connected
+calculation. Subtracting the original mean removes the full
+constant component, but leaves room for a change of mean in
+the deleted component.
+
+The partition ratio can be estimated without information about
+correlations between the four crossing faces. Write $w_e$ for
+their real normalized traces. Inverting the four normalized
+factors in the original measure and using Jensen's inequality gives
+\begin{align}
+ R&=z^4\av{\exp\!\left(-\beta\sum_{e\in\partial Q}w_e\right)}
+ \notag\\
+ &\ge z^4 e^{-4\beta P} .
+ \label{eq:jensen}
+\end{align}
+The Haar second moments of $w$ are $1/4$ and $1/18$ respectively.
+In the first case use orthogonality of the real fundamental
+character. In the second case only the two mixed products of
+the fundamental and its conjugate contain a singlet in $w^2$.
+All Taylor coefficients of $z$ are nonnegative by the same tensor
+interpretation. Thus $z\ge z_0$ with
+\begin{equation}
+ z_0=\begin{cases}
+ 1+\beta^2/8,& N=2,\\
+ 1+\beta^2/36,& N=3.
+ \end{cases}
+ \label{eq:z0}
+\end{equation}
+
+\subsection{Two stars in the deleted action}
+
+Each spatial link of the upper square now belongs to five retained
+faces. Choose perpendicular links pointing out of the same corner.
+Call their total forces $h,h'$ and orient $Q$ so that it contributes
+$K_Q$ to the first force. The reversed cycle based at that corner
+has holonomy $U_Q^*$ and contributes $-K_Q$ to the second.
+We have $q\ge p>L$ by \eqn{eq:q}.
+
+Let $m=\E k$. Equation \eqref{eq:ibp} on the two stars gives
+\begin{align}
+ \E\ip{K_Q}{h}&=Dq/\beta,\qquad
+ \E\ip{K_Q}{h'}=-Dq/\beta,\notag\\
+ \E\norm h^2&\le5D/\beta,\qquad
+ \E\norm{h'}^2\le5D/\beta .
+\end{align}
+The field $h'+K_Q$ does not involve the first link, because $Q$
+is the only face common to the stars. Conditioning on the remaining
+links in \eqn{eq:meanforce} shows that
+\begin{equation}
+ \E\ip{h}{h'}=-Dq/\beta .
+\end{equation}
+With $Y=(h-h')/2$ we therefore obtain
+\begin{align}
+ \E\norm Y^2&\le (10+2q)D/(4\beta)\le3D/\beta,\notag\\
+ \E\ip{K_Q}{Y}&=Dq/\beta .
+\end{align}
+Cauchy--Schwarz in the space of random Hermitian matrices implies
+\begin{equation}
+ m\ge\frac{Dq^2}{3\beta}\ge\frac{D L^2}{3\beta}.
+ \label{eq:twoforce}
+\end{equation}
+For comparison the direct one-star argument would have denominator
+$5\beta$. The gain in \eqn{eq:twoforce} is used again to control
+a derivative term.
+
+\subsection{From mean gradient energy to variance}
+
+Consider the field $X$ on the first link whose components are
+those of $K_Q$. Its weighted divergence in the deleted law is
+\begin{equation}
+ H=Dw-\beta\ip{K_Q}{h}.
+\end{equation}
+Since $Xw=-k$, the choices $\phi=1,w-q,H$ in \eqn{eq:div} give
+\begin{align}
+ \E H&=0,\quad \E[(w-q)H]=m,\notag\\
+ \E H^2&=-\E[XH].
+ \label{eq:second}
+\end{align}
+It remains to bound the last expression by a constant times $m$.
+A pointwise estimate proportional to $k$ for every term is not
+needed.
+
+For each retained face the derivative of $U_j$ along $X$ is
+$\ii K_Q U_j$. The derivative of $K_j$ is thus the traceless
+projection of the Hermitian part of $K_Q U_j$. Both projections
+contract the normalized Hilbert--Schmidt norm and right
+multiplication by a unitary preserves it. In particular
+$\norm{XK_j}\le\sqrt{k}$. The term in which the derivative
+falls on the entire star satisfies
+\begin{equation}
+ |\E\ip{K_Q}{Xh}|\le 5m.
+\end{equation}
+For the other term apply the integrated Cauchy--Schwarz
+inequality, then \eqn{eq:twoforce},
+\begin{align}
+ |\E\ip{XK_Q}{h}|
+ &\le\sqrt{5Dm/\beta}\notag\\
+ &\le(\sqrt{15}/L)m<10m .
+ \label{eq:integrated}
+\end{align}
+The last comparison uses $L>2/5$ in every row. At configurations
+where $k$ is small the norm of the rest of the star could still be
+large. The use of the integrated estimate in \eqn{eq:integrated}
+avoids dividing by a random $k$.
+
+Differentiation of $Dw$ contributes $Dm$ to $-\E[XH]$. Including
+both product terms proves $\E H^2\le(D+15\beta)m$. Now
+$m^2\le v\E H^2$ and $m>0$ give the uniform estimate
+\begin{align}
+ v&\ge\frac{D L^2}{3\beta(D+15\beta)}
+ >v_0,\notag\\
+ v_0&=\frac{D L^2}{5\beta(D+10\beta)} .
+ \label{eq:v0}
+\end{align}
+The strict relaxation is valid since $3D+45\beta<5D+50\beta$.
+We state both expressions to identify exactly which lower bound
+is used in the certificates. All quoted signal numbers use $v_0$.
+
+\subsection{Passage to the limit}\label{sec:pass}
+
+Combining \eqn{eq:abs}, \eqn{eq:jensen}, \eqn{eq:z0} and
+\eqn{eq:v0} gives a finite-volume bound whose right side depends
+on the box only through $P$. Pass along a common subsequence
+and use the limiting inequality $P\le U_*$ established below.
+Since the exponential is decreasing in $P$, the result is
+\begin{equation}
+ C_1\ge A,\qquad
+ A=z_0^4 e^{-4\beta U_*}\frac{a_4 v_0^2}{1+a_4}>0 .
+ \label{eq:signal}
+\end{equation}
+This step would not be justified by assuming a bound proved only
+for infinite sequences at an intermediate finite box size.
+In particular, the use of rectangle contraction in determining
+$U_*$ causes no circularity. No sequence of deleted expectations
+has to converge.
+
+A variance objective provides the other scale in the argument.
+Suppose the full law satisfies
+\begin{equation}
+ (11/10)P-M_2\ge h_v .
+ \label{eq:variancecost}
+\end{equation}
+Then completing a square gives
+\begin{align}
+ C_0 &\le 121/400-h_v-(P-11/20)^2 \notag\\
+ &\le V,\qquad V=121/400-h_v .
+ \label{eq:V}
+\end{align}
+The two estimates come from different measures. In particular
+$v_0$ bounds a variance after deletion and $V$ bounds the original
+variance. Substituting either for the other would change the
+direction or the law of the comparison.
+
+\section{Propagation and the spectral question}\label{sec:prop}
+\subsection{All fixed axial separations}
+
+Pair the centered upper observables $w(Q_i)-P$ at a site and
+a link reflection. The constant term is available on either
+half and $P$ is the same at every translate. After taking the
+common limit these pairings give
+\begin{equation}
+ [C_{i+j+s}]_{i,j=0}^k\succeq0
+ \qquad(k,s\ge0).
+ \label{eq:center}
+\end{equation}
+The shifts again come from translating both tests further into
+their halves. By stationarity and Cauchy--Schwarz,
+$|C_n|\le C_0\le1$. Lemma~\ref{lem:contract} with $\rho=1$
+therefore proves
+\begin{equation}
+ [d_{i+j+s}]_{i,j=0}^k\succeq0,\qquad d_j=C_j-C_{j+1}.
+ \label{eq:diff}
+\end{equation}
+In particular $C_0\ge C_1\ge A$. The two by two minors in
+\eqn{eq:center} imply $C_{j+1}^2\le C_j C_{j+2}$.
+Starting at $j=0$ this proves strict positivity inductively.
+The ratios $r_j=C_{j+1}/C_j$ satisfy
+\begin{equation}
+ 0<A/V\le r_0\le r_1\le\cdots\le1.
+\end{equation}
+Multiplying from $r_1$ through $r_{n-1}$ gives \eqn{eq:alln}.
+The ratios have a limit $r_\infty>0$. Taking the Cesàro mean
+of $\log r_j$ in
+\begin{equation}
+ \frac{\log C_n}{n}=\frac{\log C_0}{n}
+       +\frac1n\sum_{j=0}^{n-1}\log r_j
+\end{equation}
+proves \eqn{eq:rate} with $m_Q=-\log r_\infty$.
+This proves the analytic part of Theorem~\ref{th:b}.
+
+\subsection{What the rate detects}
+
+There is an elementary spectral interpretation. On polynomials
+set $\law(t^j)=C_j$ and take the form $\law(fg)$ for real
+polynomials. It is positive by \eqn{eq:center}. The shifted
+form $\law(tfg)$ lies between zero and the original form by
+\eqn{eq:center} and \eqn{eq:diff}. Cauchy--Schwarz for the shifted
+form makes it well defined on the quotient by null vectors.
+It represents a positive contraction $T$ on the completion.
+For polynomials the vector $Tf$ is represented by $tf$ since
+their pairings with the dense polynomial subspace agree. The
+spectral theorem at the vector $1$ yields a positive finite
+measure $\nu$ on $[0,1]$ with
+\begin{equation}
+ C_j=\int_0^1 t^j\,\dd\nu(t) .
+ \label{eq:measure}
+\end{equation}
+
+Let $s_*$ be the largest point in the support. The upper bound
+$C_n\le C_0s_*^n$ and the lower bound obtained by restricting
+the integral to $[s_*-\epsilon,s_*]$ show that
+$C_n^{1/n}\to s_*$. Thus $s_*=r_\infty$. The bounds in this
+paper prevent the support from lying entirely too close to
+zero. A positive lower bound on a decay rate would require
+excluding support close to one. In particular a point mass at
+one would give a plateau, and support approaching one without
+an atom could also give rate zero.
+
+This is a spectral measure for one translation channel. It need
+not isolate any particular glueball state. An observable with
+zero overlap with a low-energy sector could miss it completely.
+The direction of the estimate and the restriction to one
+observable are separate limitations. Even exact knowledge of
+a positive $m_Q$ alone would not prove a uniform mass-gap lower
+bound in all channels.
+
+
+\section{Specification of the finite programs}\label{sec:program}
+\subsection{Coordinates and equality lists}
+
+A finite program here is a list of linear equalities, inequalities
+and positive semidefinite matrix pencils. An entry of a matrix
+is represented by a coordinate index. A linear combination that
+occurs as an entry is assigned an index by a defining equality.
+The program can thus be reconstructed using integer arrays even
+when the physical definition uses a rational coefficient.
+
+In the list of moments reserve the first four indices for $1,P,B,S$, starting at zero. Impose the unit boxes and the
+closed floor $P\ge f$ for the computational domain. The strict
+version is available for physical moments by
+Proposition~\ref{prop:floor}. The equality lists below are those
+in the companion generators. Tables~\ref{tab:equalities} and
+\ref{tab:blocks} give their sizes and the matrix inventory.
+We describe the lists in enough detail to distinguish changes in
+truncation from changes of numerical precision.
+
+\begin{table}[tbp]
+\centering
+\caption{Extended program per coupling. The first three rows
+count coordinates cumulatively. The explicit total counts each
+long mark once. The last line is supplementary.}
+\label{tab:equalities}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & $\SU(2)$ & $\SU(3)$\\
+\midrule
+Through long outputs &385,362&917,305\\
+With extra paths and products &388,134&919,953\\
+With force entries &388,140&919,959\\
+\midrule
+Prefix equations &2,472&8,415\\
+Extra definitions with force &2,593&2,461\\
+Long trace relations &4,065&30,466\\
+Long marks &113,790&113,790\\
+Explicit total &122,920&155,132\\
+Additional span tests &26,914&30,237\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Star and short loops.}
+At one oriented link label the six incident square holonomies
+and allow their inverses. The star equations apply
+Proposition~\ref{prop:sd} to products of one to three letters
+of this alphabet. They include partitions into a marked word
+and one or two spectators. The finite-rank substitutions include
+four-letter tests at two colors and \eqn{eq:quartic} at three.
+To relate this small alphabet to general paths, expand every
+letter as an oriented elementary square. Pairing opposite
+transverse directions is part of the expansion.
+
+For the square of side two take both orientations and every
+cyclic marking. Collect the reduced single-loop children produced
+by joining the incident faces and mark their traversals as well.
+Include short roots through length eight, with ordinary first
+marks and the spike choices in the generator. Apply the
+finite-rank rules at common vertices and self-intersections.
+Rows in this part are put in primitive integer form after summing
+coefficients of equal coordinates.
+
+\paragraph{The long list.}
+Append the single-loop dictionary and the additional names
+needed for the long roots of \tab{tab:roots} and their trace
+relations. In the extended dual order the prefix is followed
+by the extra definitions, then the force definitions, the long
+trace relations and the first 3,585 long marks. Only this last
+initial segment of marks is exposed to the extended dual files.
+The remaining 110,205 marks are also checked in each rational
+completion. This is a distinction between the equations tested
+on a witness and the support allowed in a dual proof.
+
+\paragraph{The base dual family.}
+A second list of equations is available at three couplings, $2.30$, $5.70$ and $6.00$. Its projection uses the same rectangle coordinates. It takes the common prefix and a separate map for the 5,324 single-loop names including the constant. The extra equations impose finite-rank identities on path entries and mark selected words of lengths ten and twelve. Each selected word uses at most two axes, except that a root of length ten at two colors can use three. A further pass supplies
+the corresponding trace substitutions. This gives 16,387
+additional rows at two colors and 30,783 at three. The base
+and extended auxiliary orderings need not match.
+
+\begin{table}[tbp]
+\centering
+\caption{Matrix inventory for one extended assignment. The
+first line includes nine rectangle localizers. The final line
+before the total is used only on the examples.}\label{tab:blocks}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Family & Count\\
+\midrule
+Physical prefix &52\\
+Ordinary and site through six &50\\
+Incident insertions &35\\
+Joint scalar observables &3\\
+Selected longer paths &6\\
+Transported force &1\\
+\midrule
+Physical subtotal &147\\
+Supplementary oblique tests &3\\
+Total &150\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Path and mixed matrices}
+
+The prefix contains ordinary Gram matrices on the link star and
+on pairs of squares, axial site and link tests, and rectangle
+forms including the localizers. A scalar spectator multiplies
+a transport before forming \eqn{eq:ordinary}. The link tests
+include the upper-half paths through five steps, with all sorted
+spatial endpoints in range. The 50 six-step sewing arrays contain
+4,914,505 ordered entries before any symmetry splitting.
+
+Fix the common link along the first axis. Let $V_j$ denote the six square holonomies traversing that link first, in the order of transverse steps $(2,-2,3,-3,4,-4)$. Put $V_{-j}=V_j^{-1}$.
+The sign of a letter thus reverses the square. A change to
+the opposite transverse direction uses another letter. Reflecting
+through the midpoint of the common link inverts all six
+holonomies up to a common conjugation. Indeed, if $V_j=U_e A_j$
+with $A_j$ the return staple, the reflected transport is
+$U_e^{-1}A_j^{-1}=U_e^{-1}V_j^{-1}U_e$. Cyclicity and simultaneous
+trace inversion therefore permit reversal of all letter orders.
+Transverse symmetries permute the opposite pairs and can
+interchange the members of a pair. This justifies the reduced
+letter enumeration before expanding to actual lattice words.
+
+Two small blocks deserve attention. Put
+$C_{\rm b}=\av{\tau(V_1V_3^{-1})}$, the boundary of two
+perpendicular plaquettes sharing the star link. A right-angle
+two-step path extruded one step along the common link gives this
+boundary. Thus $C_{\rm b}$ is a diagonal link pairing and is
+nonnegative. Taking a transverse direction as time instead gives
+the same boundary as the mixed link pairing of a straight unit
+path and a staple. The straight diagonal equals $P$. The staple
+diagonal is at most one by unitarity, so increasing it to one
+preserves positivity. This proves the prefix test
+\begin{equation}
+ \begin{pmatrix}P&C_{\rm b}\\C_{\rm b}&1\end{pmatrix}\succeq0.
+\end{equation}
+In contrast, pairing opposite coplanar faces at this link gives
+$\av{\tau(V_1V_2^{-1})}=B$.
+
+The geometry also ties seemingly different tests to a common
+coordinate. For instance the paths $(1,1,2,2)$ and $(2,2,1,1)$
+in the ordinary corner matrix give $S$ on sewing. The path
+$(4,1,1,-4)$ gives $S$ on its site diagonal and also in its
+link pairing with $(1,1)$. The latter straight path has link
+diagonal $B$. The same index must occur in every realization
+of each rectangle before the loop equations are applied.
+
+The 35 incident matrices use \eqn{eq:insert}. For the mixed
+part define five spatial words
+\begin{align}
+ p_1&=(1,2,-1,-2),&p_2&=(1,3,-1,-3),\notag\\
+ p_3&=(2,3,-2,-3),&p_4&=(1,-2,-1,2),\notag\\
+ p_5&=(2,1,-2,3,-1,-3).&&
+ \label{eq:channels}
+\end{align}
+Let $O_{j,t}$ in this paragraph denote the random real trace of
+$p_j$ with a time stem of length $t$, normalized by $N$.
+The ordered list begins with the constant. For each of the five
+words in order, append $O_{j,0},O_{j,1},O_{j,2}$, then finally
+append $O_{1,3}$ once. With this choice the first plaquette at
+the four heights occupies positions $1,2,3,16$ in zero-based
+numbering. The two reflected matrices of order 17 use shifts
+zero and one. Their entries are reduced by \eqn{eq:realpair}.
+An ordinary form of order eight pairs the constant, the five
+words at height zero and the first word at heights one and two.
+
+These forms explain how a single lag can have many occurrences
+in the arrays. For example, the lag-three entry for $p_1$ can
+be obtained with heights one and two at a site cut or one and
+one at a link cut. The identification is by a common translation
+and reflection of the pair. Deduplicating the individual words
+before recording their offsets would destroy this check.
+
+For the six longer-path matrices take displacement $u=1,2$
+along axis one. The basic paths have form $v\,1^u v^{-1}$.
+The fifteen transverse words are
+\begin{gather}
+ \varnothing,\ (4),\ (2),\ (-2),\ (3),\ (4,2),\ (2,4),\notag\\
+ (4,4),\ (4,3),\ (4,2,3),\ (2,3,4),\ (2,4,3),\notag\\
+ (4,4,2),\ (4,2,4),\ (4,4,4).
+\end{gather}
+For $u=2$ add the three paths
+\begin{gather}
+ (4,1,-4,2,1,-2),\quad (4,1,2,-4,1,-2),\notag\\
+ (4,1,-4,2,3,1,-3,-2).
+\end{gather}
+Each list is paired by the ordinary, site and link rules. This gives
+three matrices of order 15 and three of order 18. The maximum
+length eight refers to a path before sewing, and the extension
+at this length is selective. Finally include \eqn{eq:forcegram}.
+
+\subsection{The domain for a negative example}\label{sec:extra}
+
+Define $\mathcal F$ by the explicit extended rows, boxes, floor
+and 147 physical matrices just described. All physical limits
+belong to $\mathcal F$ after evaluating the named moments. For
+the enclosures we use, in addition, the valid projected base
+inequalities wherever available. In describing the examples
+we check those inequalities directly on the projected values.
+
+Three more matrices in the prefix exchange axes one and two
+across the oblique plane $x_1=x_2$. Their test paths stay in
+$x_1\ge x_2$. The displacements are a unit along axis three,
+the sum of unit steps along axes one and two, and zero, with
+length bounds five, four and four respectively. We require
+positive semidefiniteness of these three arrays only as a stress
+test on the rational assignments. No dual multiplier uses them.
+In particular no four-dimensional extension of the special
+two-dimensional twist-reflection argument of Ref.~\cite{guo}
+is invoked.
+
+A further test requires the earlier dictionary, apart from the
+fifteen auxiliary differences, to lie in a specified linear
+span of projected trace evaluations. The span is supplied by its
+annihilating equations. The two sizes before projection are
+385,347 and 917,290. The recorded span dimensions are 358,433
+and 887,053. Their codimensions give the last row of
+\tab{tab:equalities}. The same two-color equations are used at
+both couplings because the construction is kinematic.
+
+The logical direction is useful. Suppose a row $\ell$ is a
+pointwise trace identity with the common orbit symmetries.
+It annihilates each symmetrized evaluation vector. It also
+annihilates linear projections of evaluations obtained by
+combining configurations with central phases independently
+on physical links. In two colors such phases sort terms by
+traversal parity and in three by signed traversal modulo three.
+This is a way of testing an identity of functions. It does not
+assert invariance of the Wilson density under these phases.
+
+In a charged sector, orbit averaging counts all signed axis maps
+and translations realizing the given charges, including the
+applicable conjugations. In a neutral sector taking the difference
+of evaluations which change at one link cancels translations
+missing that link. A polynomial identity on the compact group
+also extends to determinant-one complex matrices. One may
+continue in each complex parameter of a product of Lie algebra
+exponentials, starting on the real slice. Inverses on this
+variety are polynomial by the adjugate formula. Clearing
+denominators therefore preserves the annihilation property.
+
+Membership in an evaluation span is sufficient to pass the
+identities it represents. A sampled span can be smaller than the
+full span and consequently impose accidental restrictions.
+Only the supplied equations are needed to define the additional
+test here. The replay checks their exact values on the examples,
+without requiring a fresh rank computation or using any such
+equation to constrain the Wilson law. For the enlarged list of
+names we claim only the programmed substitutions. We have no
+complete lift into a joint trace algebra or a probability measure.
+
+\section{From dual data to enclosures}\label{sec:dual}
+\subsection{An inequality with an explicit residual}
+
+Let $E$ be the equality matrix in one of the two orderings and
+$G_j(x)$ its physical pencils. Use $D_{\rm sc}>0$ for an
+integer scale. A certificate contains an integer cost vector
+$c$, row weights $y$, basis matrices $B_j$ and symmetric integer
+multipliers $Y_j$. We use the trace pairing to define the adjoint
+of a pencil. The residual is
+\begin{equation}
+ r=c+E^\T y-\sum_j G_j^*(B_j^\T Y_j B_j).
+ \label{eq:resid}
+\end{equation}
+Here $B_j$ is a selection or a signed combination of basis
+vectors and is unrelated to the rectangle expectation $B$.
+
+\begin{lemma}[Residual payment]\label{lem:resid}
+For $Ex=0$, $G_j(x)\succeq0$, $Y_j\succeq0$ and the normalized
+unit boxes,
+\begin{equation}
+ \frac{c^\T x}{D_{\rm sc}}\ge
+ h:=\frac{r_0-\sum_{i>0}|r_i|}{D_{\rm sc}} .
+ \label{eq:dual}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair \eqn{eq:resid} with $x$. Reordering the trace gives
+\begin{equation}
+ c^\T x=r^\T x+
+ \sum_j\Tr(Y_j B_j G_j(x) B_j^\T).
+\end{equation}
+Each trace is nonnegative, by inserting a positive square root
+of one factor and using cyclicity. The constant term of $r^\T x$
+is $r_0$. Every other term is bounded below by $-|r_i|$.
+\end{proof}
+
+All arithmetic up to $h$ is integer or rational. In a lower-triangle
+encoding a nondiagonal $Y_{ij}$ contributes twice, since the
+pencil in the chosen basis is symmetric. Each pair of signed
+basis vectors must still be expanded in full. Omitting one
+ordered contribution from within a basis vector can change the
+residual even when the printed multiplier is symmetric. The
+independent reader uses both ordered indices instead of a
+doubling rule.
+
+\begin{table}[tbp]
+\centering
+\caption{Certificate counts by objective. The two slope columns
+separate the base and extended families. The upper column counts
+both families.}\label{tab:costs}
+\small
+\begin{tabular}{@{}crrrrc@{}}
+\toprule
+$\beta$&Upper&Base&Extended&Variance&Total\\
+\midrule
+2.30&2&7&4&1&14\\
+2.40&1&0&3&1&5\\
+5.70&2&7&3&1&13\\
+6.00&2&7&3&1&13\\
+\midrule
+All&7&21&13&4&45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Objective identification}
+
+The 24 base files use scale $10^{14}$, the 21 extended files
+$10^{30}$. The three cost forms after division by the scale are
+\begin{equation}
+ -P,\qquad dB-S-qP,\qquad (11/10)P-M_2 .
+ \label{eq:costs}
+\end{equation}
+Here $q$ is a slope coefficient, separate from the deleted mean
+of \secx{sec:signal}. The first form gives $U_*=\min(-h)$ over
+the available upper files. The last gives $h_v$ in
+\eqn{eq:variancecost}. In the middle form $q\ge0$ and $d>0$.
+A filename may indicate the approximate slope used in the search.
+Only the integer objective determines its value in the proof.
+
+The checker verifies the exact objective support before using the
+coefficients of a slope. In particular it requires precisely the
+keys of $P,B,S$, forbids duplicates and checks the coefficient
+of $S$ against the negative scale. Counting three entries and
+reading a missing coefficient as zero would allow an unrelated
+moment to enter the cost and then disappear in its interpretation.
+The variance cost must use the diagonal second moment of the
+first channel, and the upper cost must use just the plaquette.
+Both readers also enforce the exclusion of oblique multipliers.
+The span equations lie outside the physical equality list.
+
+\subsection{A rational cover for the ratio}
+
+The distinction between joint and marginal information can be
+seen directly from a slope row. Let $[l,u]$ be contained in
+$[f,U_*]$. If $P$ belongs to that cell then
+\begin{equation}
+ dB-S\ge h+qP\ge t,\qquad t=h+ql .
+\end{equation}
+All $t$ used in the computation are strictly positive. Completing
+a square gives the identity
+\begin{align}
+ d^2 B^2-4tS&=(dB-2t)^2\notag\\
+ &\quad+4t(dB-S-t)\ge0 .
+ \label{eq:tangent}
+\end{align}
+Because $B\ge P^2>0$ and $S\ge B^2$, it follows that
+\begin{equation}
+ P\le\mathcal R\le \frac{u d^2}{4t}.
+ \label{eq:cell}
+\end{equation}
+Equivalently the upper expression uses the maximum of
+$(dB-t)/B^2$ for $B>0$, attained at $B=2t/d$. It requires
+no assertion that this maximizer is jointly feasible.
+
+Put $J=4096$ and use the exact rational edges
+\begin{equation}
+ e_i=f+(U_*-f)i/J,\qquad 0\le i\le J.
+\end{equation}
+For each row $\alpha$ with parameters $d_\alpha,q_\alpha,h_\alpha$
+define
+\begin{align}
+ M_i&=\min_\alpha
+ \frac{e_{i+1}d_\alpha^2}{4(h_\alpha+q_\alpha e_i)},\notag\\
+ M&=\max_{0\le i<J}M_i .
+ \label{eq:cover}
+\end{align}
+A cell includes both endpoints. Equality at a boundary can be
+assigned to either neighboring cell. The cover has no gaps
+and extends to the closed floor even though physical $P$ is
+strictly greater. From \eqn{eq:cell},
+\begin{equation}
+ -\log M\le\chi(2,2)\le-\log f .
+ \label{eq:chi}
+\end{equation}
+Each inequality holds throughout the physical fiber, with no
+choice of extremal solution. The use of a closed right endpoint
+in \eqn{eq:chi} is conservative.
+
+\begin{table}[tbp]
+\centering
+\caption{Ratio maxima from the cover, rounded here to six
+decimals for orientation. Counts group winning
+cells by row in order of increasing slope label. The calculations use
+rational maxima.}\label{tab:cover}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccr@{}}
+\toprule
+$\beta$&$M$ approximately& Cell counts\\
+\midrule
+2.30&1.271856&986, 2180, 930\\
+2.40&1.255476&1144, 2233, 719\\
+5.70&1.477821&692, 1932, 1472\\
+6.00&1.441052&105, 67, 743, 1679, 1502\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Checks on the end points}
+
+The score of one fixed row is controlled by a fractional linear
+function of the lower cell edge. With step $\delta$ its variable
+part is $(l+\delta)/(h+ql)$. Differentiation gives numerator
+$h-q\delta$ over a positive square. All accepted slope rows
+have negative $h$. Thus each score decreases with $l$ and so
+does their lower envelope. The first cell is the worst for these
+data. This provides a useful diagnostic independent of the
+winner counts. Row switches later in the interval need not
+improve the global bound.
+
+An even more direct diagnostic for the sign is
+$t-u d^2/4$. Strict positivity would prove $\mathcal R<1$ on
+a cell. The maximum sign evidence from the selected rows still
+falls short in every cell. Indeed every $M_i$ is greater than
+one. This failure of a sufficient test by itself proves no
+obstruction. The exact completions below are needed for that
+conclusion.
+
+The upper bound at $\beta=2.30$ changes from
+$0.70015178837762$ in the base calculation to the first upper
+endpoint of \tab{tab:bounds} after outward rounding. The base
+lower Creutz endpoint was $-0.254085854413$. Relative to the
+base widths the reductions are approximately $0.35393748\%$
+and $1.47301203\%$ for $P$ and $\chi$ respectively. The slope
+near $1.35$ wins 986 cells. There is no paired base result
+at $2.40$.
+
+The extended upper costs at $5.70$ and $6.00$ give about
+$0.738389$ and $0.749461$ after residual payment. Both are weaker
+than the corresponding base results. At $6.00$ an extended row
+wins 743 cells, yet both final widths at both three-color
+couplings agree exactly with the base widths. These changes are
+well below a reduction of $30$--$50\%$. Since the path list,
+auxiliary rows and multiplier supports also change, no individual
+improvement can be attributed solely to the incident insertions.
+
+\begin{proof}[Proof of Theorems~\ref{th:a} and \ref{th:b}]
+The strict floors follow from \eqn{eq:floor}. The two rectangle
+minors then give $B,S>0$. Lemma~\ref{lem:resid} applied to the
+verified costs gives the rational upper endpoints and
+\eqn{eq:variancecost}. Equations \eqref{eq:cover} and
+\eqref{eq:chi} give the Creutz bounds. For the signal, insert
+the upper endpoint in \eqn{eq:signal} and the variance cost in
+\eqn{eq:V}. Section~\ref{sec:prop} finishes the argument.
+The finite checks and directed evaluations used in these steps
+are specified in \secx{sec:replay}.
+\end{proof}
+
+
+\section{Exact rational counterexamples}\label{sec:obstruction}
+\subsection{The sign is a polynomial test}
+
+The rational assignments use one positive denominator per file.
+A file lists all numerators except for the six dependent entries
+of the force matrix. Those entries are recovered by solving their
+linear definitions over the rationals. A further common denominator
+clears any fractions introduced in this step. It suffices to check
+the resulting integer pencils because multiplication by a positive
+scalar preserves positivity.
+
+\begin{table*}[tp]
+\centering
+\caption{Exact triples shared by the first and second assignments.
+The gap column is an integer after multiplication by $10^{20}$.
+The final column is a rounded indication of scale only.}
+\label{tab:triples}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+$\beta$& $P$& $B$& $S$& $10^{20}(SP-B^2)$&
+$\chi(2,2)$ approximately\\
+\midrule
+2.30&0.602&0.4269447144&0.3030320325&14349441090243264&$-0.000787$\\
+2.40&0.627&0.45&0.3235&33450000000000000&$-0.001650$\\
+5.70&0.549&0.3818092257&0.2720165143&355878152106645951&$-0.024119$\\
+6.00&0.594&0.4378878562&0.3326992487&587757912036812156&$-0.030193$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The denominator is immaterial for the sign. If $p_*,b_*,s_*$
+are the three numerators, the test is
+\begin{equation}
+ p_*s_*-b_*^2>0,\qquad b_*>0 .
+\end{equation}
+It gives $\mathcal R>1$ and hence $\chi(2,2)<0$ by strict
+monotonicity of the logarithm. Table~\ref{tab:triples} gives
+a short exact calculation for all four pairs. For example at
+$\beta=2.40$ one obtains
+\begin{equation}
+ \frac{627}{1000}\frac{647}{2000}
+ -\left(\frac9{20}\right)^2=\frac{669}{2000000}.
+\end{equation}
+There is no use of floating-point optimization in the sign test.
+The substantial part of the proof is extending these small
+triples to the large arrays.
+
+At the three couplings with a base comparison the triples were
+retained from earlier assignments. Those earlier assignments
+fail incident tests, with a vector of coefficients
+$(-1,1,1,-1)$ in the two-color example and a singleton in each
+three-color example. Negativity of a quadratic form on a given
+assignment is an obstruction to that assignment. It says little
+about the projection if the entries of the form can move in a
+fiber of fixed $P,B,S$. The extended examples demonstrate this
+point by completing precisely the retained triples. The two
+assignments at $2.40$ use a separate triple.
+
+The construction uses a numerical search only to propose the
+high-dimensional entries. Sparse elimination reduces the equality
+constraints. Semidefinite fits and a penalty on negative eigenvalues
+guide the search towards a face on which the variables can be
+rounded. Rational back substitution then restores the equalities.
+For the second assignment the search holds the triple fixed and
+adds the terminal constraint $d_6\ge0$. The conclusion about
+all seven strict drops comes from checking the resulting vector.
+A search with a single additional constraint need not produce
+this outcome in general.
+
+\subsection{Reading the scalar channel}
+
+Write $g_j$ for the raw pair moment at separation $j$ in an
+assignment. For the two correlation arrays $G^{(s)}$ put
+$I=(1,2,3,16)$ and use
+\begin{equation}
+ g_{i+j+s}=G^{(s)}_{I_i,I_j},\qquad 0\le i,j\le3,\quad s=0,1 .
+ \label{eq:extract}
+\end{equation}
+The equalities must hold at every repeated occurrence. A separate
+presence flag for each lag is needed since the value zero is
+itself a possible entry. The centered sequence is $C_j=g_j-P^2$.
+The Schur complement of the constant in each matrix gives the
+corresponding centered positive form. In a difference the
+centering cancels exactly, $d_j=g_j-g_{j+1}$.
+
+\begin{table*}[tp]
+\centering
+\caption{All seven drops in the second completions, multiplied
+by $10^{12}$. All entries are exact. In particular
+the terminal drop is positive in every case.}\label{tab:drops}
+\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$\beta$&$d_0$&$d_1$&$d_2$&$d_3$&$d_4$&$d_5$&$d_6$\\
+\midrule
+2.30&155117159322&2038722175&983512924&613570377&374959822&196172013&9642927\\
+2.40&137065199058&2190757654&835427721&488190558&311945342&189722616&9877820\\
+5.70&45497274844&9939886675&4243947825&2267765224&1236694542&564491064&10169308\\
+6.00&46083164334.5&5727372771&2603027626&1518117205&876967022&418619658&10007468\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For the first four examples the rise from lag one to lag two
+already violates \eqn{eq:diff}. For the second four the complete
+list of differences appears in \tab{tab:drops}. Decay of the
+listed correlations and positivity of the original Hankel
+matrices do not force the differences to be log convex. In fact
+put
+\begin{equation}
+ D_j=\begin{pmatrix}d_j&d_{j+1}\\d_{j+1}&d_{j+2}\end{pmatrix}.
+ \label{eq:D}
+\end{equation}
+For a positive measure in \eqn{eq:measure},
+\begin{equation}
+ (a,b)D_j(a,b)^\T=\int_0^1 t^j(1-t)(a+bt)^2\dd\nu(t).
+ \label{eq:test}
+\end{equation}
+Thus an indefinite $D_j$ contradicts even a scalar transfer
+representation. It need not involve a new loop.
+
+\begin{table}[tbp]
+\centering
+\caption{Exact common determinant and two different earliest
+failures. $j_*$ is the first adjacent shift with $\det D_j<0$.
+$n_*$ is the last lag of the shortest impossible scalar prefix.}
+\label{tab:det}
+\small
+\begin{tabular}{@{}crcc@{}}
+\toprule
+$\beta$ & $10^{24}\det D_3$ & $j_*$ & $n_*$\\
+\midrule
+2.30&$-20229532141012783$&2&5\\
+2.40&$-4689106625237236$&3&6\\
+5.70&$-249280186014631428$&3&5\\
+6.00&$-133557452514532594$&2&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figures/differences.pdf}
+\caption{Signed test of log convexity of the positive drops.
+Each coordinate is $\log_{10}(d_jd_{j+2}/d_{j+1}^2)$.
+A square to the left of zero means a negative determinant.
+The central shifts exhibit the different first failures and the
+common rejection at shift three. The omitted shifts zero and
+four give positive and negative determinants respectively at all
+four couplings.}\label{fig:diff}
+\end{figure*}
+
+\begin{proof}[Proof of Theorem~\ref{th:c}]
+The rational row and matrix checks of \secx{sec:replay} give
+membership of all eight assignments in $\mathcal F$ with the
+supplementary tests. Each passes the projected base inequalities
+where present. Table~\ref{tab:triples} gives the sign. In each
+first assignment the direct comparison $g_0>g_1<g_2$ proves
+the asserted singleton failure. For the second assignments,
+\tab{tab:drops} proves strict positivity of every available
+singleton. On $D_3$ the vector $(d_4,-d_3)$ gives
+\begin{equation}
+ d_3(d_3d_5-d_4^2)=d_3\Delta<0
+\end{equation}
+by the integer products in \tab{tab:det}. Hence two is the
+smallest dimension of a failed principal first-difference test
+using these lags for each second assignment.
+\end{proof}
+
+All these calculations use the same seven drops.
+Figure~\ref{fig:diff} uses a dimensionless scale to show small
+violations close to the threshold. Only the exact comparisons
+are used in the theorem.
+
+\section{The shortest scalar obstruction}\label{sec:prefix}
+\subsection{A separate minimality question}
+
+The common matrix $D_3$ uses lags through six. One may ask
+instead how many initial lags are needed to rule out any measure
+on $[0,1]$. A larger matrix can require a shorter horizon than
+a specified smaller matrix at a later shift. We answer this
+question for the second completions using a finite moment
+criterion, including its sufficiency direction.
+
+\begin{proposition}[Interval test]\label{prop:moment}
+Let $C_0>0$ and let $C_0,\ldots,C_n$ be real. Write
+$H_s^k(u)=[u_{s+i+j}]_{0\le i,j<k}$. They are the first
+moments of a positive finite measure on $[0,1]$ if and only
+if the following two matrices are positive semidefinite,
+with a zero-size test omitted:
+\begin{align}
+ n=2r+1:\quad &H_1^{r+1}(C),\quad H_0^{r+1}(d),\notag\\
+ n=2r:\quad &H_0^{r+1}(C),\quad H_1^r(d).
+ \label{eq:hausdorff}
+\end{align}
+\end{proposition}
+\begin{proof}
+Necessity is integration of squares with the corresponding
+weights $t,1-t$ or $1,t(1-t)$. To prove sufficiency let $f$ be
+any polynomial of degree at most $n$ nonnegative on $[0,1]$.
+Its even transform
+\begin{equation}
+ F(z)=(1+z^2)^n f\!\left(\frac{z^2}{1+z^2}\right)
+\end{equation}
+is nonnegative for all real $z$ and has degree at most $2n$.
+If nonzero it has positive leading coefficient and every real
+root has even multiplicity. Choose half the real multiplicities
+and one root from each conjugate pair to obtain a complex
+polynomial $A$ of degree at most $n$ with $F=A\bar A$ on
+the real line. The real and imaginary parts express $F$ as a
+sum of two real squares. The zero case is immediate.
+
+Averaging these squares at $z$ and $-z$ separates each into
+the squares of its even and odd parts. The terms have forms
+$U(z^2)^2$ and $z^2 V(z^2)^2$. Substitute $z^2=t/(1-t)$
+and multiply by $(1-t)^n$. For $n=2r$ the resulting terms
+are squares of polynomials of degree at most $r$ and
+$t(1-t)$ times squares of degree at most $r-1$ before squaring.
+For $n=2r+1$ they are $(1-t)$ and $t$ times squares, with
+polynomials of degree at most $r$ in both cases. Extension
+to $t=1$ holds by polynomial equality.
+
+The proposed matrices make the functional $\law(t^j)=C_j$
+nonnegative on all these terms, hence on every such $f$.
+Normalize by $C_0$. If the normalized moment vector lay outside
+the compact convex hull of $(1,t,\ldots,t^n)$ for $0\le t\le1$,
+strict separation would give a polynomial nonnegative on the
+interval with negative normalized functional. The separating
+constant is absorbed by the first coordinate. This contradiction
+proves membership in the hull and gives a finitely supported
+representing measure after restoring the mass $C_0$.
+\end{proof}
+
+\subsection{Exact leading minors}
+
+For a fixed parity the smaller leading matrices in
+\eqn{eq:hausdorff} occur at earlier horizons. Thus it suffices to
+record the two final determinants at each successive horizon
+and start with $C_0>0$. The check forms each determinant by a
+signed permutation sum of rational products. Every centered
+determinant through the stopping horizon is strictly positive,
+as is every difference determinant before it. This verifies
+positive definiteness of the required earlier matrices by
+Sylvester's criterion, including the complementary centered
+tests.
+
+At $2.30$, $5.70$ and $6.00$ the first negative determinant
+in this ordering is $\det H_0^3(d)$ at horizon five. At $2.40$
+it is $\det H_1^3(d)$ at horizon six. For example the determinant
+needed at horizon five is the explicit cubic
+\begin{align}
+ d_0d_2d_4+2d_1d_2d_3
+ -d_0d_3^2-d_4d_1^2-d_2^3 .
+\end{align}
+At $5.70$ it fails even though the adjacent pair of shift two
+passes. This accounts for the difference between $j_*$ and
+$n_*$ in \tab{tab:det}. The exact pairs of leading minors are
+stored with the companion calculations.
+
+By Proposition~\ref{prop:moment}, every shorter prefix really
+extends to an infinite scalar moment sequence. This statement
+does not extend the other loop coordinates. Conversely, the
+failure at $n_*$ rules out the full specified sequence, without
+ruling out any projected triple on its own. No minimality is
+claimed over mixed observables, over other localizing polynomials,
+or over all possible completions.
+
+
+\section{Verification of the computational proofs}\label{sec:replay}
+\subsection{Separation of tasks}
+
+The computation has three obligations. The entries of every
+physical pencil and the row indices used by its dual must have
+the stated interpretation. For the resulting finite arrays the
+claimed equalities, inequalities and matrix signs must hold.
+Finally the displayed decimals must enclose the exact or
+transcendental expressions in the intended direction. A high
+precision solution of an optimization problem alone would leave
+all three obligations.
+
+The starting inventory was checked against all 128 entries of
+its SHA-256 manifest. The distribution includes the exact
+certificates and a verifier with explicit objective support,
+relation termination, repeated-lag and determinant checks. It has
+its own manifest. The generated inputs are identified by a second
+list of 99 hashes for each arithmetic platform. These cover the
+sewing table, single-loop names, generated rows and maps, main
+arithmetic sources and numerical inputs. A digest identifies a
+file. Its mathematical interpretation follows from the construction
+and checks below.
+
+\paragraph{Geometry.}
+The main generator builds a dictionary of canonical names and
+accumulates sparse rows. The alternate enumeration builds
+oriented polygons with their vertices, re-sews the six-step
+pairs, and reconstructs the signed cuts at the actual marked
+edge. It verifies all four maps and all 113,790 long marks at
+each coupling. Within a rank the long trace identities can be
+checked using the same words at either coupling. The prefix
+and additional pencils are checked by expanding their specified
+paths and scalar products, including the orientations
+in \eqn{eq:realpair}. For some finite-rank substitutions this
+check takes the input words from the generator and independently
+forms the contractions. It checks the realized equations without
+asserting a unique choice of truncation.
+
+\paragraph{Exact feasibility.}
+After solving the six dependent rows, the checker verifies
+normalization, the unit boxes and floor, then the explicit
+equations and the additional span equations. It reads through
+the end of the relation stream and checks the full length of
+the marked list. For each of the 150 arrays it verifies symmetry
+of indices, constructs the matrix of scaled entries and proves
+positive semidefiniteness. The totals for the two ranks are
+given in \tab{tab:rank}. A separate extraction checks the
+projected inequalities from both dual families directly on
+the rational examples. This last test needs no extension to
+the base auxiliary names.
+
+\begin{table}[tbp]
+\centering
+\caption{Per-vector matrix counts and sums before removal of
+null spaces. There are four vectors of each color number.}
+\label{tab:rank}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$N$&Matrices&Sum of ranks&Nullity sum\\
+\midrule
+2&150&10,189&101\\
+3&150&10,289&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Congruences and exact null spaces}
+
+Consider a large path matrix $G$ with an involutive permutation
+$P_0$ preserving the matrix of coordinate indices. If
+$P_0u=u$ and $P_0v=-v$, then
+\begin{equation}
+ u^\T Gv=(P_0u)^\T G(P_0v)=-u^\T Gv .
+\end{equation}
+The corresponding spaces are orthogonal for this form even
+before it is known to be positive. On a two-element orbit take
+the sum and difference of the two coordinate vectors. A fixed
+point contributes just a sum-space vector. These integral
+columns are invertible over the rationals. A sequence of such
+splittings gives a congruence to smaller independent blocks.
+
+The implementation verifies the path permutations, involution
+property, pairwise commutation and invariance of all entries.
+It uses reversal with the appropriate time convention, flips of
+unused axes and selected exchanges of equal endpoint components.
+The total dimension is checked after splitting. The matrices
+being split are the large ordinary and site arrays. Equality of
+dimensions alone would not justify dropping cross terms without
+the invariance check.
+
+For a singular block compute its rank $r$ by exact elimination.
+Choose a principal submatrix $A$ of order $r$ using independent
+columns and require a positive definite certificate on $A$.
+Writing the permuted matrix as
+\begin{equation}
+ G=\begin{pmatrix}A&B\\B^\T&C\end{pmatrix},
+\end{equation}
+the Schur complement $C-B^\T A^{-1}B$ has rank zero by rank
+additivity under block elimination. Hence $G\succeq0$. The
+rank-zero case is checked as a zero matrix. A failed
+positive definite test on a full-rank block cannot be converted
+into a success by discarding a small eigenvalue.
+
+\subsection{Two checks of each definite block}
+
+Let $G$ now denote an integer block required to be positive
+definite. First the verifier performs a ball Cholesky
+factorization and requires every diagonal ball to be strictly
+positive. It then factors $G-2^{-40}I$ and rounds the midpoints
+of that lower triangular factor at scale $2^{128}$ to an integer
+matrix $L_{\rm int}$. Form the exact integer residual
+\begin{equation}
+ E_{\rm int}=2^{256}G-L_{\rm int}L_{\rm int}^\T .
+ \label{eq:resgram}
+\end{equation}
+For every row require
+\begin{equation}
+ (E_{\rm int})_{ii}-\sum_{j\ne i}|(E_{\rm int})_{ij}|>0 .
+ \label{eq:dominance}
+\end{equation}
+For a real vector, bound each cross term from below by the
+negative absolute coefficient times the sum of the two squared
+components. Equation \eqref{eq:dominance} then bounds the
+quadratic form from below by a strictly positive diagonal
+form. Adding back the Gram product in \eqn{eq:resgram} proves
+$G\succ0$. This proof works for any proposed integer factor.
+Rounding the shifted decomposition is a way to find one with
+strict residual margins.
+
+On the dual side, rounded multipliers may be permuted and given
+a small diagonal increment during their construction. Both the
+definiteness check and the residual expansion use the final
+integer data after those operations. In particular a diagonal
+increment that makes factorization easier can increase the
+charge in \eqn{eq:dual}. No uncharged perturbation of a
+multiplier is allowed by that identity.
+
+\subsection{An independent Schur calculation}
+
+A second arithmetic path avoids using a Cholesky decision on the
+given matrices. Start at $2^{112}G$. Take a largest diagonal
+entry as pivot $p$ and permute it into the first position.
+If $p>0$, write the remaining column as $v$ and the remaining
+matrix as $T$ of order $m$. Use the following integer matrix for
+the next step:
+\begin{equation}
+ T-\lfloor vv^\T/p\rfloor_{\rm entrywise}-(m+1)I .
+ \label{eq:schur}
+\end{equation}
+The entrywise fractional error is symmetric and has absolute
+row sums at most $m$. This remains true for negative entries
+with floor division. Thus \eqn{eq:schur} is below the exact
+Schur complement in quadratic form order.
+
+For a positive pivot, the Schur quadratic form on the remaining
+variables is the minimum over the eliminated variable. It
+preserves the ordering of two forms whenever both pivots are
+positive. Induction therefore proves that $k$ successful steps
+give a positive definite principal submatrix of order $k$
+in the original block with the selected permutation. If the
+integer lower estimate ceases to have a positive pivot, the
+independent check requires exact rank $k$ in the original block.
+The zero Schur complement argument then applies again.
+
+This computation reconstructs the force coordinates, tests
+the rational equations and uses separate signed subspace
+splittings. It covers all 1,200 primal matrices before splitting.
+Every dual multiplier has full rank. For all 45 dual files
+the two expansions agree on $h$, the absolute residual charge
+and the number of positive multipliers. The independent
+calculation also repeats the cell cover with rational fractions
+and evaluates the elementary functions in 333-bit balls.
+
+\subsection{Precision, rounding and reproduction}
+
+\begin{table}[tbp]
+\centering
+\caption{Work in each completed arithmetic run. The same counts
+hold on three machines at each of 256 and 512 bits.}
+\label{tab:runs}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Count\\
+\midrule
+Rational completions & 8\\
+Primal matrices & 1,200\\
+Dual files & 45\\
+Definitive positive definite tests & 4,178\\
+Counted positive pivots & 141,738\\
+Covered cells & 16,384\\
+Cells with a certified strict sign & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six main runs of \tab{tab:runs} have identical arithmetic
+records at each precision. Removing the precision labels also
+makes the two precision records agree. The count 4,178 records
+completed proofs on definite blocks, including the full-rank
+principal parts of singular matrices. There may be a preliminary
+Cholesky attempt before rank handling. The ordinary and shifted
+factorizations are both required on a definite block. Counting
+low-level calls would give a different number.
+
+The rational records headed \file{RANGE} give $f,U_*$. We take
+the strict floors and the two three-color upper values directly
+from these fractions. The two-color upper endpoints are rounded
+up to twelve decimal places. Converting an exact rational at a
+decimal boundary to a ball and then printing both endpoints
+outwards may cost a unit in the last place. The generic interval
+printer is therefore allowed to give a looser interval than
+the exact range record. Both endpoints for $\chi$ are rounded
+outward from the logarithms in \eqn{eq:chi}.
+
+For each coupling the record headed \file{SIGNAL} gives the
+rational prefactor and exponent of $A$ separately. Recompute $V$
+from the rational variance objective. Bound $\log(V/A)$ with
+these inputs before rounding any of the three results. In
+particular, $\beta=5.70$ gives a rate ceiling just below
+$28.419238$. Inserting the short decimal $A_-$ back into the
+logarithm can increase a recomputed ceiling. This distinction
+does not affect the validity of \eqn{eq:alln} with the short
+decimals.
+
+\subsection{Sensitivity tests}
+
+The numerical negative controls include fifteen changes to the
+certificate and stream inputs and one change to a character
+comparison constant. The reader rejects a reversed base sign,
+a multiplier on an excluded block and indefinite multipliers
+in both formats. It rejects a changed normalization, a box
+violation, an altered numerator, an altered span row and an
+alteration at the end of the length-twelve stream. Changes in
+the incident and force matrices break symmetry. The remaining
+input checks change an upper cost, a signed basis entry, a
+variance cost and the end of a certificate. Increasing the
+two-color comparison constant fails the fundamental sector
+test. All sixteen prescribed changes are rejected.
+
+Two further controls substitute an unrelated key for the
+plaquette in a three-coordinate objective and append material
+to the trace relation file. Both fail at the intended reader
+checks. Each modified input is restored and digests are compared
+again. These tests demonstrate sensitivity to specific mistakes.
+They give no general correctness theorem for a file parser.
+
+
+\section{Formal implications and their inputs}\label{sec:lean}
+
+The formal component uses Lean 4.37.1 and a pinned Mathlib
+revision. It contains 47 checked theorems with zero occurrences
+of \texttt{sorry}. The declarations have no dependencies beyond
+subsets of the standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, as recorded
+by the transitive axiom reports. The source checks also exclude
+admitted proofs, extra axiom declarations and native decision
+shortcuts.
+
+\begin{table}[tbp]
+\centering
+\caption{Lean modules and their checked implications. Inputs
+that connect these implications to the lattice are discussed
+in the text.}\label{tab:lean}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Module & Count & Main content\\
+\midrule
+Site &12& Gram and reflection forms\\
+Cells&10& Cover and logarithm bounds\\
+Cross&25& Signal, propagation and signs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Site module of \tab{tab:lean} proves rules for positive forms,
+integral Gram implications, reflected factorizations, a path
+geometry implication and a unit minor. Its hypotheses include
+the relevant integrability and factorization data. The derivation
+of those data by gauge changes and splitting the Wilson integral
+is external. The generated path tables are checked by separate
+programs.
+
+The second module proves the square identity, the implication
+from a valid dual row to a ratio bound, interval coverage and
+the corresponding logarithm inequalities. It includes a
+strict-sign implication and an abstract witness obstruction.
+A theorem assuming that every cell admits a suitable row needs
+a separate check of the actual rows, signs and endpoints.
+The strict-sign antecedent is not realized by this cover.
+
+The third module proves implications for positive features,
+variance and the two-sector quadratic, propagation by induction,
+the tangent estimate and logarithmic comparison. For example
+\texttt{geometricLower} takes the starting inequality and log
+convexity as hypotheses. The lemma \texttt{massUpper} takes a
+positive $t$ with $t\le\exp(-m)$. The limiting argument in
+\secx{sec:prop} and the numerical value of the ceiling are
+external. Four explicit inequalities for real numbers verify
+the sign comparisons at the triples in \tab{tab:triples}.
+Their identification with the eight files requires the separate
+integer calculation.
+
+All 32 deliberately altered Lean proofs were elaborated live
+and failed within the affected declarations. The first 26 tests
+change signs, coefficients, hypotheses, index ranges or triple
+values. Six additional changes concern the ratio logarithm,
+covered logarithm, geometric propagation, upper rate, centered
+difference and feature positivity. A missing import or a syntax
+error would be poor evidence of the intended failure, so the
+tests check error locations and exclude such diagnostics.
+The outcomes do not show logical independence of the hypotheses.
+
+The formal result consists of conditional implications. The
+lattice integration by parts, character estimates, deletion
+geometry and force bounds are mathematical inputs proved here.
+The GMP and Arb computations, witness determinants and shortest
+prefixes are external computations. There is no single Lean
+theorem deriving the numerical tables from the Wilson measure.
+
+\section{What can be strengthened?}\label{sec:outlook}
+
+The computations distinguish three ways in which an enclosure
+can be limited. A rounded multiplier incurs a known residual
+charge, a cover uses a finite cell width, and the moment
+relaxation may admit an unwanted triple even with exact
+arithmetic. The first two effects can be investigated by changing
+numerical parameters at fixed constraints. The last one requires
+information absent from those constraints.
+
+For the sign question this distinction has a concrete consequence.
+A finer cover can reduce the loss from replacing $P$ by opposite
+cell endpoints. It cannot certify nonnegative $\chi$ everywhere
+on a domain containing the vectors in \tab{tab:triples}.
+The seven positive drops in \tab{tab:drops} also rule out a
+strategy based solely on adding the available scalar monotonicity
+constraints. The failure in \eqn{eq:common} suggests imposing
+difference positivity on the mixed basis of \eqn{eq:channels}
+and testing feasibility again at fixed triples. A useful outcome
+would be either a new rational completion or a separating
+inequality for an entire fiber. The present determinant is a
+separation only of the displayed completions.
+
+For the connected signal the principal loss is already visible
+in \eqn{eq:signal}. It includes a partition ratio estimate and
+the square of a variance floor. Improving either can lower the
+ceiling on the decay rate. A lower bound on that rate would
+require qualitatively different control of the upper end of
+the transfer support. The finite-spacing results establish
+neither clustering nor a positive mass-gap lower bound.
+The physical Creutz sign, an asymptotic area law and continuum
+confinement remain outside the conclusions.
+
+\onecolumngrid
+\section*{Data and code availability}
+The accompanying archive contains the integer certificates,
+rational completions, path and equation generators, verification
+programs, Lean sources and numerical records. The entry point
+is \file{replay.sh}. No optimization run is required. The
+arithmetic records include all row charges and the scalar lags
+needed to reconstruct the tables.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\twocolumngrid
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2845 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Area law, mass gap and electric flux in four-dimensional Wilson lattice gauge theory}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\allowdisplaybreaks[2]
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Zp}{\widehat Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\del}{\partial}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vct}{\boldsymbol v}
+\newcommand{\pur}{\mathfrak d}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bt}{\beta_*}
+\newcommand{\Def}{\mathcal D}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\law}{\mathcal P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\inv}{\mathfrak r}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\area}{\mathcal A}
+\newcommand{\dat}{\texttt}
+\newcommand{\ve}{\varepsilon}
+\setlength{\columnsep}{0.28in}
+\raggedbottom
+\begin{document}
+\title{Area law, mass gap and electric flux in four-dimensional Wilson lattice gauge theory\texorpdfstring{\\}{ }
+Two-step recoupling and transfer purity for SU(2) and SU(3)}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+A trace ratio on a periodic $2\times4^3$ lattice controls two
+infinite-volume observables at unit lattice spacing. Under the stated
+bounds on the inherited character expansions, recoupling tables and
+numerical errors, we obtain a physical transfer gap of at least
+$0.006$ for Wilson SU(2) through $\beta=1.025049$ and SU(3) through
+$\beta=2.409227$. The corresponding lower bounds on fundamental
+string tension are $0.000000551358$ and $0.000001129314$.
+The construction uses common product channels in SU(2) and a fourth
+moment over magnetic twists in SU(3). A separate layer argument bounds
+the fraction $z_L$ of the periodic $L^4$ trace in nonzero electric
+sectors of one cut. For every integer $L\ge2$ it gives
+$z_{2L}<0.80z_L$ for $0<\beta\le0.610$ and $0<\beta\le0.507$,
+respectively. A four-theory simulation finds a change of sign in the
+estimated first doubling of log purity. The simulation plays no role
+in the inequalities. All limits keep the lattice spacing fixed.
+\end{abstract}
+\maketitle
+\setlength{\rightskip}{0pt plus .32em}
+
+\section{Two questions about a torus}\label{intro}
+
+Consider a transfer matrix on a spatial torus. How much of its
+thermal trace comes from states other than the vacuum? How much
+comes from states carrying electric flux through one cut? The
+first question controls the error made by replacing a long cylinder
+by its vacuum. The second isolates the obstruction to transporting a
+fundamental charge around a periodic direction. In the Wilson
+theory~\cite{wilson} both questions admit answers in terms of
+partition functions on very small boxes. The dependence on box shape
+is essential.
+
+We use one finite test for the full trace and a different comparison
+for successive flux fractions. The full-trace calculation gains
+precision by resolving two sources of interference before taking
+absolute values. In two colors an electric pair allows only a small
+set of common representations on each link. In three colors an
+average over twists eliminates products of four amplitudes with
+incompatible periods. These improvements matter in the final cells,
+where changing the last few digits of a sufficient bound can change
+which interval is admitted.
+
+The flux calculation asks for a relative estimate even on the first
+few cubes, including odd side lengths. An upper estimate on a large
+cube alone is insufficient. We compare it with a variational or
+correlation lower bound on the smaller cube. The most restrictive
+size in the comparison is three for both groups. We will also
+distinguish this question from the behavior of full purity on the
+first doubling of a very short time direction.
+
+\subsection{Measure, units and observables}
+
+Let $G=\SU(N)$ with $N=2,3$ and let $\Lambda$ be a product of four
+integer cycles. The spacing is one. On each positive link take a
+matrix $U_e$ with normalized Haar reference measure, and set
+$U_{\bar e}=U_e^{-1}$. On a cycle of length two the two positive
+links are distinct. With $\Tr$ the ordinary fundamental trace, put
+\begin{align}
+ h(U)&=N^{-1}\Re\Tr U,\qquad
+ C(\beta)=\int_G e^{\beta h(U)}\dd U,\\
+ \dd\mu_{\Lambda,\beta}
+ &=\frac{1}{Z_\Lambda}\prod_{p\in P_+}
+ \exp\!\left(\frac{\beta}{N}\Re\Tr U_p\right)
+ \prod_{e\in E_+}\dd U_e .\label{action}
+\end{align}
+$P_+$ contains each positive plaquette once, indexed by a base
+point and an ordered pair of axes $\mu<\nu$. In particular no second
+copy is associated to reversed traversal. We often divide each face
+weight by $C$ and write $\Zp=Z/C^{|P_+|}$. This convention leaves
+expectations, ratios under a center twist, and the defect below
+unchanged.
+
+Write $W_\Lambda(R,T)$ for the expectation of the trace of the
+holonomy of a coordinate rectangle divided by $N$. Charge conjugation
+makes it real. A limit without a volume subscript always means
+\emph{all} periodic exhaustions with minimum side tending to
+infinity, for fixed support first. Let $V$ be the positive one-step
+transfer reconstructed in this state, with vacuum vector $\Omega$
+and vacuum eigenvalue one. Define
+\begin{align}
+ m&=-\log\|V|_{\Omega^\perp}\|,\label{defm}\\
+ \sigma&=\lim_{\min(R,T)\to\infty}
+             \frac{-\log W(R,T)}{RT}.\label{defs}
+\end{align}
+We take $-\log0=+\infty$. The gap concerns the physical
+gauge-invariant transfer. An eigenvalue controlling relaxation of
+a Monte Carlo update has a different interpretation.
+
+For time $t$ and spatial tuple $\vct$ define
+\begin{align}
+ D(t;\vct)&=2\log\Zp(t,\vct)-\log\Zp(2t,\vct),\label{defect}\\
+ D_n&=D(n;(2n)^3),\qquad \law_n=e^{-D_n}.
+\end{align}
+Here $(2n)^3$ denotes a tuple of three lengths. On an $L^4$ cube
+insert one center generator on the stack of faces in the time and
+first spatial directions with both corresponding base coordinates
+zero. Denote the resulting partition by $Z_*$. The electric
+observable is
+\begin{equation}\label{fraction}
+ z_L=\frac{N-1}{N}\left(1-\frac{Z_*}{Z}\right).
+\end{equation}
+The equality with a sum of sector fractions will follow directly
+from the cut projectors.
+
+\subsection{Quantitative statements}
+
+\begin{mainthm}[Periodic Wilson state]\label{main}
+Assume the inherited whole-cell, representation and arithmetic
+bounds specified in Secs.~\ref{inputs}--\ref{cells} and
+\ref{evidence}. For every real coupling in the corresponding
+closed interval of Table~\ref{bounds}, the periodic limit exists.
+Its vacuum is simple and the spectrum on the orthogonal complement
+is contained in $[0,e^{-0.006}]$. For all positive integers $R,T$,
+\begin{equation}\label{law}
+ 0\le W(R,T)\le \exp(-s_N RT).
+\end{equation}
+The joint limit in Eq.~\eqref{defs} exists and is at least $s_N$.
+It is finite for $\beta>0$.
+\end{mainthm}
+
+\begin{table}[tbp]
+\caption{\label{bounds}Uniform lower bounds in lattice units.
+The coupling endpoints belong to the certified intervals.
+The last column is rounded down in trillionths.}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & $\beta$ & Gap floor & $s_N$\\
+\midrule
+SU(2)&$[0,1.025049]$&$0.006$&$0.000000551358$\\
+SU(3)&$[0,2.409227]$&$0.006$&$0.000001129314$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The input used throughout the propagation is the single inequality
+\begin{equation}\label{trigger}
+        D_2\le 0.0543.
+\end{equation}
+The string estimate requires control of the \emph{sum} of
+excited contributions on growing slices. An operator norm alone
+would allow the number of such contributions to grow with volume.
+We use the same sum twice, first to remove the longest period one
+layer at a time and then to absorb the cost of increasing two
+transverse lengths before squaring charged traces.
+
+\begin{mainthm}[Electric contraction]\label{fluxthm}
+With the group-integral and interval bounds of
+Secs.~\ref{layer}--\ref{tail}, set $b_2=0.610$ and $b_3=0.507$.
+For $0<\beta\le b_N$ and every integer $L\ge2$,
+\begin{equation}\label{contraction}
+ 0<z_{2L}<0.80\,z_L .
+\end{equation}
+The proof uses no inherited small-box recoupling tables.
+\end{mainthm}
+
+At $\beta=0$ the product Haar measure gives a rank-one transfer
+and vanishing nontrivial fundamental rectangles. Both flux fractions
+vanish. This accounts for the different left endpoints in the two
+theorems. Neither the full-trace test nor propagation extends
+Eq.~\eqref{contraction} to the larger purity intervals.
+
+There is a direct obstruction to reasoning backwards from flux to
+purity. Tensor every sector with the same positive operator with
+eigenvalues $1,a$, $0<a<1$. Every sector trace at time $t$ is
+multiplied by $1+a^t$, leaving all fractions unchanged. The purity
+is multiplied by $(1+a^{2t})/(1+a^t)^2$, and the added neutral
+excitation can be arbitrarily slow. This example concerns the logic
+of trace comparisons. The Wilson structure enters separately in each
+proof.
+
+\subsection{Scope and organization}
+
+This is a computer-assisted result at a specified ultraviolet
+cutoff. We make no continuum Yang--Mills construction, no claim
+about the Clay Millennium Prize problem, no uniqueness claim for
+arbitrary boundary conditions and no claim about the complex
+convergence radius. There is no assertion of world priority.
+In particular, increasing a bare-coupling interval by a small amount
+does not control a weak-coupling scaling trajectory.
+
+We first describe the short boxes and their numerical premises.
+Sections~\ref{propagation}--\ref{charged} explain why the same
+time-two inequality gives both conclusions of Theorem~\ref{main}.
+Sections~\ref{layer}--\ref{tail} give the independent proof of
+Theorem~\ref{fluxthm}. The statistical comparison in
+Sec.~\ref{scan} concerns $\log(\law_2/\law_1)$, with the time-one
+self-interaction included. Section~\ref{evidence} separates
+interval evaluation, exact integer tests, conditional formal
+proofs and the physical identifications.
+
+\section{Relation to strong-coupling results}\label{prior}
+
+\subsection{Observable and normalization}
+
+Reflection positivity, positive transfers and qualitative
+strong-coupling confinement have classical antecedents
+in Osterwalder and Seiler, L\"uscher and Seiler's
+monograph~\cite{os,luscher,seiler}. M\"unster's expansions for
+vortex free energies, tension and excitation masses, including the
+corrections to the mass calculation~\cite{munv,munm,errone,errtwo},
+concern closely related observables. A coefficient sequence requires
+control of the omitted terms before it can yield a numerical
+inequality at a specified real coupling.
+
+The 1983 announcement by Tomboulis~\cite{tom83}, the
+Tomboulis--Yaffe comparison~\cite{ty} and the later proposed
+decimation arguments~\cite{tom07,tomrg} have distinct roles.
+The comparison and its generalization by Kanazawa~\cite{kanarea}
+are precedents for the use of center flux to bound a loop. The
+matching problems discussed by Ito and Seiler~\cite{ito} are one
+reason to specify every finite-volume operation here. We assume no
+all-coupling confinement result. Numerical studies of vortex free
+energy~\cite{kovacs} also use twists, whereas the simulated quantity
+below involves only untwisted partitions. Ba{\l}aban's large-field
+renormalization analysis~\cite{bal1,bal2} concerns ultraviolet
+control. The long-distance transfer estimate here has a different
+scale dependence.
+
+The large-$N$ result of Chatterjee~\cite{cha19} treats an
+orthogonal group. His confinement mechanism~\cite{cha21} uses
+boundary control stronger than the periodic convergence established
+below. This distinction motivates an explicit charged-transfer
+argument. Dual amplitudes and their recoupling have precedents in
+Oeckl and Pfeiffer and in the four-dimensional construction of
+Cherrington and Christensen~\cite{op,cc}. Random surfaces for
+compact groups were developed by Cao, Park and
+Sheffield~\cite{cps}. The large-$N$ and two-dimensional results
+of Borga, Cao and Shogren-Knaak~\cite{bcs,bcs2} illustrate the
+importance of cancellations in surface sums. We use only finite
+character identities and controlled completions of sums in the
+small-box calculation.
+
+\subsection{An explicit conversion}
+
+Shen, Zhu and Zhu~\cite{szz} study stochastic dynamics,
+uniqueness and decay in the strong-coupling regime. Cao, Nissim
+and Sheffield give a loop-equation result for $\mathrm U(N)$
+in Ref.~\cite{cnse} and a dynamical argument including $\SU(N)$
+in Ref.~\cite{cns}. In the latter, Eq.~(1.2), Definition~1.4 and
+Theorem~1.6 of version two use the coefficient $Nb$ of the
+ordinary real trace on positive plaquettes. Hence
+\begin{equation}
+ \beta=N^2b,\qquad b<\frac1{8(d-1)} .
+\end{equation}
+For $d=4$ the two ranges read $\beta<1/6$ and $\beta<3/8$.
+The conclusion allows a prefactor and applies to rectangles with
+sides at most half the torus size. The strict endpoint, family of
+groups and finite-volume geometry are relevant to comparison.
+The finite-observable constraints of the SU(3) bootstrap
+in Ref.~\cite{guo} address a further, distinct question.
+
+\subsection{One-scale criteria and computational inputs}
+
+Several recent preprints and repositories pose a one-scale test.
+George~\cite{george} uses a cubic condition with input $1/4096$ on
+dyadic volumes. Other formulations include
+Refs.~\cite{bhatt,remond,grover}. A cubic excess such as
+$16\log Z(n^4)-\log Z((2n)^4)$ has a different first box from
+Eq.~\eqref{defect}. Changing the starting size also changes the
+available propagation. Francescato's three-dimensional periodic
+gap, flux-cost and rectangular-slice arguments
+\cite{fracold,fracflux,frac} are close precedents. An area bound on
+a flux weight for integers starting at four does not directly
+compare two consecutive dyadic sizes starting at two.
+
+Canli's pinned seed implementation~\cite{canli} supplies low-layer
+algorithms used in the two-color calculation. The author's earlier
+vertex analysis~\cite{vertex} supplies the rational SU(3) inputs,
+the pressure construction and parts of the transfer argument.
+Details of these dependencies are reproduced below and in the
+companion notes. The changes measured against those inputs concern
+the common support of two electric shells and additional minors,
+the second and fourth moments over twists, the propagation schedule,
+and the lower and upper estimates for flux on adjacent scales.
+
+Among recent computational deposits, Rajabu~\cite{rajabu} discusses
+trace purity. For purity $\law=e^{-D}$ on the common branch, the
+inverse radius used below satisfies
+$-\log\inv(D)=2\operatorname{artanh}\sqrt{2\law-1}$.
+Therriault~\cite{therriault} reports a four-dimensional SU(3) area
+exponent of at least $0.0513$ through $\beta_W=1.2$, with the
+larger endpoint $1.8$ in three dimensions. A larger exponent on a
+shorter interval and a smaller uniform exponent on a longer
+interval answer different quantitative questions. These comparisons
+describe reported results and do not certify external computations.
+
+
+\section{Positive transfer and two short spatial periods}\label{inputs}
+
+\subsection{Character normalization}
+
+For a representation $r$ of dimension $d_r$ define
+\begin{align}
+ c_r&=\int_G e^{\beta h}\overline{\chi_r}\dd U,\quad
+ u_r=\frac{c_r}{d_r C},\quad u=\frac{C'}C,\\
+ f_\beta(U)&=e^{\beta h(U)}/C=\sum_r d_r u_r\chi_r(U).
+ \label{characters}
+\end{align}
+The scalar $u$ equals the fundamental multiplier by conjugation.
+Tensor multiplicities give nonnegative Taylor coefficients of
+$c_r$. For example, each step for SU(3) tensors with the fundamental
+or its conjugate, with factor $1/6$ in the power series for $h$.
+At the identity the dimension-weighted sum is $e^\beta/C$.
+Character domination therefore gives absolute and uniform convergence.
+All multipliers are positive at positive coupling, since tensor
+powers with the conjugate generate all the representations used
+here. At zero only the trivial coefficient remains.
+
+On one spatial slice let $K$ be the product of convolutions by
+$f_\beta$ on links, followed by averaging over independent site
+gauges. This average is an orthogonal projector by Haar invariance.
+It commutes with the convolutions by centrality. Before projection
+their eigenvalues are products of $u_r$, with the Peter--Weyl
+multiplicities. The identity sum proves trace class. Denote by $W$
+the multiplication operator given by the product of spatial
+$f_\beta$ factors. The two positive operators
+\begin{equation}\label{twoforms}
+ \T=\sqrt W K\sqrt W,\qquad M=\sqrt K W\sqrt K
+\end{equation}
+have identical nonzero spectra, by exchanging the two factors in
+$A^*A$ and $AA^*$ with $A=\sqrt K\sqrt W$. A spatial center twist
+changes $W$ but preserves positivity. The kernel of $\T$ is strictly
+positive in the untwisted case, so the top eigenvalue is simple
+with positive eigenfunction. In fact taking the absolute value of a
+sign-changing top vector would strictly improve its Rayleigh quotient.
+
+Gluing consecutive kernels integrates one temporal link per site
+from the gauge average. Spatial half weights then give full faces,
+and closing time gives $\Zp(t,\vct)=\Tr\T_{\vct}^t$. Thus
+$\law_n=\Tr[(\T^n/\Tr\T^n)^2]$, where the square is inside the
+trace. This accounts for every physical sector. Permutation of
+periods changes the transfer reading and preserves the integral.
+
+\subsection{When a normalized pressure increases}
+
+A nonconstant $c_r$ starts at degree at least one, so its logarithmic
+derivative is at least $1/\beta$. Since $u'=\operatorname{Var}_{f_\beta}(h)$,
+the endpoint test $\beta u<1$ suffices for monotonicity of all
+$u_r$ on a positive interval starting at zero. This condition
+is checked through $2.43$ in SU(3). In SU(2), writing $j$ for
+twice the spin, the class density $2\sin^2\theta/\pi$ gives
+\begin{equation}
+ C=2I_1(\beta)/\beta,\qquad u_j=I_{j+1}(\beta)/I_1(\beta).
+\end{equation}
+Each successive ratio $r_k=I_{k+1}/I_k$ is the mean of $s$ for
+a density proportional to $e^{\beta s}(1-s^2)^{k-1/2}$ on
+$[-1,1]$. Differentiation gives a variance. The recurrence
+$r_k'=1-r_k^2-(2k+1)r_k/\beta$ and the leading term
+$\beta/(2k+2)$ preclude a first crossing in order $k$. Thus
+$u_j\le u^j$ and all $u_j$ increase.
+
+Change only the couplings of one orientation family. Read one of
+its axes as time. In Eq.~\eqref{twoforms} the spatial multiplier
+is fixed, while the kinetic multipliers increase in operator order
+on the common electric basis. Congruence and eigenvalue order give
+monotonicity of the trace power. Repeating by orientations proves
+$\Zp\ge1$ and, on symmetric cubes, $W_\Lambda(1,1)\ge u$ by
+differentiation. The same argument applies to a spatial cube.
+It is important here to normalize each orientation by its own
+one-face integral. No monotonicity of the difference
+in Eq.~\eqref{defect} follows by subtraction.
+
+\subsection{Which flux is selected}
+
+Multiplication of links crossing a spatial cut by
+$\omega=e^{2\pi\ii/N}$ induces a unitary $U_c$ on functions.
+A spatial face crosses the cut with net multiplicity zero.
+The transformation commutes with $K$, $W$ and $\T$ and preserves
+the positive cone. Simplicity fixes the vacuum in its invariant
+subspace. Define
+\begin{equation}\label{cut}
+ P_j=N^{-1}\sum_{a=0}^{N-1}\omega^{-ja}U_c^a,\qquad
+ Z_j=\Tr(P_j\T^t).
+\end{equation}
+Inserting $U_c$ at the seam implements exactly the twist of
+Eq.~\eqref{fraction}. Thus $Z_*=\sum_j\omega^j Z_j$ in the
+same normalization. The single nonzero sector in SU(2) and the
+two equal conjugate traces in SU(3) give
+$z=\sum_{j\ne0} Z_j/Z$. All sector traces are nonnegative.
+The twisted integral is strictly positive, so
+$z<(N-1)/N$. A fundamental winding character supplies a nonzero
+charged vector with strictly positive transfer expectation for
+$\beta>0$. This also proves strict positivity of $z$ on these
+finite boxes.
+
+\subsection{The small-box reduction}\label{reduction}
+
+The short partition in Eq.~\eqref{trigger} has $768$ plaquettes.
+We bound it from above by starting on $(4,2,2,2)$, with the
+length-four direction designated as time. The three spatial
+twists $m=(m_{xy},m_{xz},m_{yz})$ label the stack phases in the
+three coordinate planes. Let $S_m$ bound the fourth trace for
+each choice. Reading $x$ as time converts the first two twists
+into commuting cut characters, with the third twist spatial.
+Resolve the two transverse electric sectors, leaving all other
+charges summed. If their nonnegative traces are $a_j$, the
+doubled traces sum to at most $\sum_j a_j^2$. Parseval identifies
+this sum with the normalized average of the squared twisted
+partitions. A second reading along $y$ converts the remaining
+twist into a cut character. Consequently
+\begin{align}
+ \Zp(2,4,4,4)&\le\Def(S),\label{nested}\\
+ \Def(S)&=\av_{yz}\left(\av_{xy,xz}S_m^2\right)^2 .
+\end{align}
+The spatially twisted integrals are positive, so pointwise upper
+bounds may be substituted before each square. Any phases left in
+a transfer reading can be removed for an absolute upper bound by
+the triangle inequality on nonnegative sector traces. The two
+averages cannot in general be interchanged with the squares.
+
+For the longer partition a variational calculation supplies a
+lower log bound $L_4$. On a closed cell a sufficient enclosure is
+therefore $2\log U_4-L_4$, where $U_4$ denotes a short partition
+upper bound, possibly improved by positive subtractions. At
+zero coupling all normalized partitions equal one. On positive
+cells both logarithm arguments must be controlled before rounding.
+
+\subsection{Premises of the computation}\label{premises}
+
+Three inputs to this reduction are inherited. First, we require
+the earlier closed covers through $0.951$ and $2.3841$, and the
+two-color continuation through $1.01508$, as bounds on every real
+coupling in their cells. Second, we require completeness of the
+low electric bases, signed layer contractions with their error
+estimates, and the shifted variational inequalities in the
+two-color calculation. Third, the rational networks, bounds for
+unresolved labels and positive vertex tables must bound the full
+three-color Haar contractions. These premises include the earlier
+nodes at $2.37$ and $2.40$. The corresponding notes and integer
+covers are collected in the companion directory \dat{prefix}.
+The extension uses the same arithmetic assumptions on new nodes.
+We describe the reductions explicitly to identify where a missing
+representation or a wrong error sign would enter the result.
+
+\section{Two colors and common electric channels}\label{two}
+
+\subsection{Counting invariant states}
+
+On the periodic spatial cube of side two there are eight sites and
+$24$ positive links. Assign twice-spins $\alpha_e$ and set
+\begin{equation}
+ E(\alpha)=\sum_e\alpha_e,\quad
+ d_\alpha=\prod_e(1+\alpha_e),\quad
+ D_\alpha=\prod_e u_{\alpha_e}.
+\end{equation}
+The cut parities give three electric bits. At a site multiply
+representations by successively admitting labels
+$|i-j|,|i-j|+2,\ldots,i+j$. Let $m_\alpha$ be the product of
+the multiplicities of zero at the sites. A parity assignment on
+the non-tree edges fixes all seven tree parities. The final site
+constraint follows from the others. Adding even increments in
+nondecreasing edge order then enumerates all assignments up to
+a chosen energy exactly once. Bipartiteness forces even energy.
+In the neutral sector the dimensions at $4,6,8,10$ are respectively
+$54,368,6423,74712$. A check using the weight-zero multiplicity
+minus the weight-two multiplicity gives the same counts.
+
+For the pairs used below both energies sum to twelve. A site
+singlet requires that the largest incident label not exceed the sum
+of the others. In particular any one label is at most half the
+total energy. At the tabulated arguments the Bessel ratios permit
+\begin{equation}
+ D_\alpha\le u^{E(\alpha)}w_\alpha/1000 .
+\end{equation}
+Start $w$ at $1000$, multiply by $0.690$ for a label two and by
+$0.360$ for each higher label, rounding up to an integer after
+each multiplication. It suffices to check these factors through
+label five for the input pairs. These weights reduce a dimension
+bound without changing the allowed product channels.
+
+\subsection{Projection before completion}
+
+Fix a twist and write $W=\sum_c W_c$ by the orthogonal Haar
+coefficient spaces of all links. Let $s_E$ bound the sum of
+$\|W_c\|_2^2$ at energy $E$ and $G_2$ bound $\|W\|_2^2$.
+The first quantities are obtained from the unweighted vacuum
+column. The last can be bounded by a spatial partition at twice
+the coupling times $[C(2\beta)/C(\beta)^2]^{24}$.
+The weight is cut invariant, so an energy-two winding cannot
+occur in this column.
+
+Consider the matrix from a shell of energy $a$ to one of energy
+$b$ in the same sector, $a+b=12$. An entry with input $\alpha$
+and output $\eta$ sees only
+\begin{equation}\label{channel}
+ c_e\in\{|\alpha_e-\eta_e|,|\alpha_e-\eta_e|+2,\ldots,
+                        \alpha_e+\eta_e\}.
+\end{equation}
+Site parity and the polygon inequality further restrict $c$.
+Split at $E(c)\le C_*$ with $C_*=6,8,10$. We describe squared
+Hilbert--Schmidt costs in units of $u^{12}/1000$.
+
+For fixed $\alpha$ group the low $c$ by their restrictions
+outside the support of $\alpha$. On those links $\eta_e=c_e$.
+Different groups thus have orthogonal output spaces. For each
+group let $S$ be the union of touched edges within the support.
+An upper bound on the marginal of the input evaluation diagonal
+on $S$ is
+\begin{equation}\label{forest}
+ m_\alpha\prod_{e\in S\setminus F}(1+\alpha_e)^2 ,
+\end{equation}
+where $F$ is a maximum weight forest with edge weights
+$\log(1+\alpha_e)$. Indeed the marginal on a forest is constant.
+Independent gauge changes starting at each root send its links
+to the identity, and its integral is $m_\alpha$. Evaluation
+on a removed edge costs at most the dimension squared by the
+reproducing kernel of its full matrix coefficient space. Applying
+this inequality successively proves Eq.~\eqref{forest}. The
+argument also treats two parallel edges, of which at most one
+can enter the forest.
+
+Complete the sum over output basis vectors by Bessel's inequality
+within each group. The resulting integral is bounded by the
+marginal bound times the squared norm of the grouped weight.
+Haar orthogonality turns the latter into a sum over distinct $c$.
+Thus one charges Eq.~\eqref{forest} times $w_\alpha$ only once
+per admissible $c$, using $w_\eta\le1000$. We may take the
+smaller of this bound and the whole-network bounds obtained by
+suppressing bivalent chains. Along a chain singlets force equal
+labels. Each resulting link retains one dimension factor in the
+squared norm. An even chain costs at most one further dimension
+by Cauchy--Schwarz, while odd chains join opposite colors and
+permit a common contraction of the two tensor norms. An isolated
+cycle costs its dimension squared. Sum over $\alpha$ and take
+the largest coefficient at each energy before multiplying by
+$s_E$. Call this low cost $L_0$.
+
+For the high part enlarge both spaces to all link coefficient
+spaces. Their single-link reproducing kernels multiply to
+$d_i d_j\chi_i\chi_j$ evaluated on the relative group element.
+The convolution eigenvalue in an allowed channel $k$ is
+$d_i d_j/d_k$ by multiplicity one and Schur orthogonality. It
+vanishes on all other channels. For each $c$ sum
+\begin{equation}
+ \frac{d_\alpha d_\eta w_\alpha w_\eta}{1000d_c}
+\end{equation}
+over compatible pairs and round the maximum at energy $E$ up to
+$r_E$. The high contribution is at most
+\begin{equation}
+ H=r_{12}G_2+\sum_{C_*<E<12}(r_E-r_{12})_+s_E.
+\end{equation}
+Repeat the high calculation on the subset of pairs satisfying
+$\sum_e|\alpha_e-\eta_e|\le C_*$. Denote its upper bound by $R_0$.
+
+\begin{lemma}[Interference on common entries]\label{commonentries}
+The squared norm of the paired block is at most
+\begin{equation}\label{paired}
+ \frac{u^{12}}{1000}
+ \left[L_0+H+2\sqrt{L_0\min(H,R_0)}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a pair outside this set, Eq.~\eqref{channel} forces the low
+matrix to vanish. Project the high matrix to these pairs in the
+Hilbert space of matrix entries before taking its inner product
+with the low one. Its projected norm squared is bounded by both
+$H$ and $R_0$ in the chosen units. Expanding the norm square and
+applying Cauchy--Schwarz now gives the assertion.
+\end{proof}
+
+There is no sign assumption on the low contractions in this
+lemma. Even a high part with a small total norm could interfere
+coherently on common entries. Dropping the square root without
+a support argument would underestimate that possibility.
+
+\begin{table*}[tbp]
+\caption{\label{gain}Upper costs of the energy-six pair at
+$\beta=1.024$ in units of $10^{-12}$. The left column counts
+charged axes. Each bound is uniform over the twists.}
+\centering
+\begin{tabular}{@{}crr@{}}
+\toprule
+Axes & Smoothed completion & Common channels\\
+\midrule
+0&5267044480&1775611579\\
+1&9321789606&3629171623\\
+2&4704330728&1539709952\\
+3&11649756340&3098793314\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{What is left after the pair estimate}
+
+For comparison let $\widetilde K$ have a nonnegative symmetric
+kernel and positive electric multipliers $\widetilde D_i$.
+Completing the output sum after paying the supremum of
+$D_j/\widetilde D_j$ gives
+\begin{align}
+ &\sum_{i\in A,j\in B}D_iD_j|W_{ij}|^2\notag\\
+ &\quad\le\sup_U\sum_{i\in A}D_i|i(U)|^2
+  \sup_{j\in B}\frac{D_j}{\widetilde D_j}\,
+       \ip W{\widetilde K W}.\label{smooth}
+\end{align}
+Here the basis index $i$ also denotes the corresponding function.
+The inequality follows by replacing the real part of
+$\overline{i(U)}i(V)$ by the mean of its two squared moduli under
+a symmetric positive measure. In particular the SU(2) Poisson
+kernel at $0<x<1$ is
+\begin{equation}\label{poisson}
+ P_x(s)=\sum_{j\ge0}(j+1)x^j\chi_j(s)
+       =\frac{1-x^2}{(1-2xs+x^2)^2},
+\end{equation}
+where $s$ is the cosine of the eigenangle. Gauge averaging its
+link product preserves positivity and supplies eigenvalues $x^E$.
+For $x\ge u$ the weight at energies at least $b$ costs at most
+$(u/x)^b$. The smoothed quadratic form is bounded by
+$x^{12}G_2+\sum_{E<12}(x^E-x^{12})s_E$.
+The actual estimates can retain the diagonal inside the integral
+and condition along chains, as detailed in the layer notes.
+
+For the unresolved block with both energies at least twelve,
+$2D_iD_j\le D_i^2+D_j^2$ reduces the cost to a squared-multiplier
+diagonal bound times $G_2$. With all links oriented from black
+to white, the diagonal at fixed labels is
+\begin{equation}\label{diagonal}
+ d_\alpha\Tr(P_{\rm b}\mathcal U P_{\rm w}\mathcal U^*),
+\end{equation}
+where $\mathcal U$ is the tensor product of link matrices and the
+projectors select the endpoint singlets. This follows by summing
+the two copies of each intertwiner. Dropping the white projector
+while imposing white parity bounds the trace by the black rank.
+Group by parity and multiply the single-site generating polynomials
+with degrees capped at twelve. The final coefficient collects
+all higher energies. For a label $j\ge8$, the Bessel series gives
+$(j+1)u_j\le(\beta/2)^j/j!$. The sum of their squared bounds is
+at most
+\begin{equation}
+ R_*=\frac{[(\beta/2)^8/8!]^2}{1-(\beta/18)^2}.
+\end{equation}
+A union bound over the link carrying the first omitted label,
+dropping both projectors, completes this estimate.
+
+Table~\ref{gain} illustrates why the choice of completion is made
+block by block. The six against six estimate improves in all four
+classes. For the four against eight and two against ten strips
+the earlier estimates remain competitive. Taking a minimum after
+each bound has been proved preserves the inequality.
+
+\subsection{Fourth trace on the neutral and charged sectors}
+
+Write the neutral compression in vacuum and complementary blocks
+as $\left(\begin{smallmatrix}a&c^*\\c&J\end{smallmatrix}\right)$.
+The constant electric vector here need not be the physical
+vacuum. Interlacing bounds the second eigenvalue by
+$\mu=\|J\|_{\HS}$. Use a trial vector $v$ determined by
+$\sqrt K v=1+\alpha Y$, where $Y$ is the signed sum of the $24$
+unnormalized face characters. Orthogonality gives
+$\|v\|^2=1+24\alpha^2/u^4$. Differentiating $a=\int W$ gives
+\begin{align}
+ \int YW&=2(a'+24ua),\\
+ \int Y^2W&=4[a''+48ua'+(24u'+576u^2)a].
+\end{align}
+These expressions determine the Rayleigh quotient $r$. Bound
+$H_v=\|Mv\|^2/\|v\|^2$ from above by the column through energy ten
+and a tail with multiplier $u^{12}$ using $|Y|\le48$. The
+expectation of $(M-\lambda_1)(M-\mu)$ is nonnegative, with
+$\lambda_1$ now denoting the largest eigenvalue of this block. Thus
+\begin{equation}
+ \lambda_1\le\frac{H_v-\mu r}{r-\mu},\qquad r>\mu.
+\end{equation}
+The denominator and $H_v>\mu^2$ are checked before using a lower
+$r$. Interlacing bounds the remaining fourth trace by $\mu^4$.
+
+In a single-axis sector let $A$ act on the four shortest strings. Denote by $V_1$ the squared Hilbert--Schmidt norm of the
+off-diagonal block and $H_1$ that of the complement. Squaring the
+matrix twice and using the ideal inequality gives the upper bound
+\begin{align}
+ &(\|A^2\|_{\HS}+V_1)^2+(H_1+V_1)^2\notag\\
+ &\hspace{12mm}{}+2V_1(\|A\|+\sqrt{H_1})^2 .
+\end{align}
+The three double-axis sectors and the triple-axis sector use the
+square of their second traces. Summing sectors and maximizing by
+twist weight supplies four numbers $S_0,\ldots,S_3$ for the
+two doublings.
+
+
+\subsection{Positive losses in the two doublings}
+
+In one projected sector the exact subtraction in replacing a
+fourth trace by a squared second trace is
+\begin{equation}\label{wedge}
+ (\Tr M^2)^2-\Tr M^4=2\|\wedge^2 M\|_{\HS}^2 .
+\end{equation}
+This follows by summing $\lambda_i^2\lambda_j^2$ over unordered
+distinct pairs. In any orthonormal basis the diagonal of the
+exterior power consists of principal two-by-two minors. We may
+therefore retain any distinct subset of their squares as a lower
+bound. Diagonal lower endpoints must first be clipped at zero
+before multiplication. A negative lower estimate of a determinant
+is also clipped before squaring.
+
+In the first reading on the slice $(4,2,2)$, pair the vacuum with
+the four fundamental windings around the long direction. The pairs
+are distinct by support and belong to the same transverse sector.
+The long cut kills the off-diagonal entry. For the diagonal,
+$\chi_1^2=1+\chi_2$ in twice-spin labels. Reading the long direction
+as time, insertion of the adjoint character amounts to adjoining
+an adjoint index to the site projector. Its trace is nonnegative
+even with a spatial transverse twist. The determinant is at least
+$u^4\Zp_3^2$. The untwisted short-direction trace is at most
+$1.034$ and the neutral vacuum contributes at least one, so even
+with the sign on the other sector the trace is at least
+$2-1.034=0.966$. This adds $8u^8(0.966)^4$ to the first
+subtraction. On the slice $(4,4,2)$ the sixteen long winding
+pairs analogously add $32u^8$.
+
+To improve the face minors, tilt an entire orientation by
+$1+t\chi_2$ on each face. For the trivial convolution multiplier
+the logarithmic derivative at zero is $3u_2$. For a positive
+label $j$ it is at least one because $j\otimes2$ contains $j$.
+Read an incident direction as time. As $3u_2<1$ on this range,
+the derivative of the kinetic product dominates the original
+product times the sum of the trivial-label derivatives. Conjugate
+by the spatial half weights and differentiate the trace power.
+Translation symmetry yields $\langle\chi_2\rangle\ge3u_2$
+per face. Thus an upper bound $p$ on the magnitude of the
+fundamental character mean gives the determinant lower bound
+$u^4\Zp_3^2(1+3u_2-p^2)$.
+
+At coupling $1.05$ the two spatial upper bounds are
+$1.033979219772$ and $1.034687806827$. At $1.10$
+the second is $1.045240692110$. Orientation monotonicity and a
+pressure chord therefore allow the following choices in the
+parallel-string estimate derived in the layer notes.
+\begin{align}
+ r&=0.185,\quad D_*=1.035[1+3u_2(4.16)^2],\notag\\
+ C_a&=(r^a+r^{4-a})D_*+4r^4,\notag\\
+ p&=2\left[u(1.10)+\frac{\log(1.046)}{32\cdot0.06}\right].
+\end{align}
+Here $r^2>0.034$ and the shifted argument of the chord is no
+larger than $1.10$. Including the string and face pairs supplies
+a second loss of at least $u^8$ times
+\begin{align}
+ &4[64(1-C_1^2)^2+56(1-C_2^2)^2]+32\notag\\
+ &\quad+192[1+3u_2(1.016)-p^2]^2\notag\\
+ &\hspace{12mm}\ge590.631012545594 .\label{second}
+\end{align}
+The last decimal is truncated down. The corresponding independent
+evaluation starts with $590.63101254559499908$. Rounding to the
+nearest last place would change the asserted inequality.
+
+Denote the two first subtractions by $R_1(j)$, $j=0,1$, and the
+second by $R_2$. With the inherited ring terms included, the short
+partition upper bound becomes
+\begin{align}
+ A_j&=(S_j^2+2S_{j+1}^2+S_{j+2}^2)/4-R_1(j),\\
+ U_4&=(A_0^2+A_1^2)/2-R_2 .
+\end{align}
+The signs are checked before the second square. This order
+retains a gain that would be lost by a uniform bound on the
+sector trace before the first doubling.
+
+\subsection{Shifted variational denominator}
+
+For the long partition shift a tangential weight on the two
+ends of an open step. Write $\Delta=4u^5$, $b_i=\beta+i\Delta$,
+and use $W_{b_1}/\sqrt{W_\beta}$ as trial function. Its Rayleigh
+quotient has a one-step integral in the numerator and the
+integral of $W_{b_1}^2/W_\beta$ in the denominator. The fourth
+power bounds the trace from below. Repeating in four directions
+makes each face tangential twice. With $I$ an open step and
+$\mathcal L$ an unnormalized log partition, the resulting bound is
+\begin{align}
+ \mathcal L(4^4;\beta)
+ &\ge256\mathcal L(I^4;b_2)-256\mathcal L(I^3;b_3)
+       \notag\\
+ &\quad-64\mathcal L(I^2 4)-16\mathcal L(I4^2)
+       \notag\\
+ &\quad-4\mathcal L(4^3;b_2).\label{shifted}
+\end{align}
+The $b_i$ in this display are local shift arguments, independent
+of the flux endpoints. In $I^2 4$ the two open directions span
+faces at $b_2$ and the others have $b_3$. In $I4^2$ the two periodic
+directions span faces at $b_3$ and the others have $b_2$. Restoring
+the normalization subtracts $1536\log C(\beta)$.
+
+The implementation retains positive squares of boundary amplitudes
+on the open four-cube. The sphere and ring terms use character
+orthogonality and the fourth trace of a fusion matrix. For the
+remaining ladder and square estimates use a positive block with
+entry $a$, column $c$ and complement norm at most $j<a$. Expanding
+the Schur complement for $\lambda\ge a$ and bounding
+$J^k\le j^{k-1}J$ gives
+\begin{equation}
+ \lambda\le a+\frac{\|c\|^2}a+\frac{c^*Jc}{a^2}
+               +\frac{(c^*Jc)j}{a^2(a-j)} .
+\end{equation}
+The trial calculation checks separation before division.
+For the square complement the auxiliary argument obeys
+$\beta+8u^5\le1.05$, allowing the spatial bound $1.035$.
+This is the reason for evaluating a node beyond the claimed
+four-dimensional interval.
+
+\section{Three colors and the magnetic twist average}\label{three}
+
+\subsection{Positive vertex majorants}
+
+Use dominant weights $r=(p,q)$, degree $p+q$, triality
+$p-q\bmod 3$ and dimension
+$d_r=(p+1)(q+1)(p+q+2)/2$. The six steps of the character walk
+are $(1,0),(-1,1),(0,-1)$ and their negatives. Discard exits
+from the dominant chamber. If $a_k(r)$ counts walks from the
+origin, then
+\begin{equation}\label{walk}
+ c_r=\sum_{k\ge0}\frac{a_k(r)}{k!}(\beta/6)^k .
+\end{equation}
+The step rule is the fundamental tensor rule and its conjugate.
+At degree $k$ the sum of the dimensions of all paths is $6^k$,
+so the ordinary exponential tail controls the remainder in the
+dimension-weighted sum. This permits rigorous completion even
+when a sparse representation list is used.
+
+The vertex inequality in Ref.~\cite{vertex} supplies a convenient
+way to separate representation theory from the finite twist sum.
+For fixed face representations let $I(r)$ be the integral of the
+product of oriented characters. At a site $v$ make a graph with
+one node per incident half-link. Each face corner contributes
+an edge with the face label, dualized on reversal. Write
+\begin{equation}\label{site}
+ S_v(r)=\int\prod_{e=(i,j)}\chi_{r_e}(h_i h_j^{-1})
+                              \prod_i\dd h_i .
+\end{equation}
+Only this paragraph uses $S_v$ for a local graph. For nonnegative
+coefficients $f_p(r_p)$ let
+\begin{equation}
+ \Psi_v=\sum_{\{r_p\}_{p\ni v}} S_v(r)^2\prod_{p\ni v}f_p(r_p),
+\end{equation}
+where the sum ranges over simultaneous incident assignments.
+The bounds are
+\begin{align}
+ &S_v\ge0,\quad |I(r)|\le\prod_v S_v(r)^{1/2},\\
+ &\sum_{(r_p)}\prod_p f_p(r_p)\prod_v S_v(r)^{1/2}
+ \le\prod_v\Psi_v^{1/4}.\label{vertexbound}
+\end{align}
+
+To see this, integrate a link as a tensor-product Haar projector.
+Resolving an orthonormal singlet basis gives one copy of each
+basis index at each end. Denote the contraction at a site by
+$A_v$. Sum the common indices in the absolute product of $A_v$
+by Cauchy--Schwarz, one index at a time. The two affected factors
+become partial square norms, so the procedure iterates even for
+parallel links. Recombining the resulting local sums of squares
+gives Eq.~\eqref{site}. Distribute $f_p^{1/4}$ to the four
+corners. Successive four-factor H\"older inequalities now give
+Eq.~\eqref{vertexbound}. Finite restrictions suffice before
+monotone convergence. This proof requires four distinct corners
+and two distinct link endpoints, both valid at period two.
+
+A column norm squared contains a spatial slice and its conjugate
+joined by one layer of temporal plaquettes. A diagonal block norm
+squared contains two temporal layers. The coefficients on the faces
+are $d_ru_r$ restricted to the specified classes. Dualization
+identifies the bounds for the two conjugate slices. Taking the
+square root leaves the product of eight quarter powers on a
+single spatial cube. Positivity has been used for bounds on
+absolute sums. Signed contractions can interfere within a block.
+
+\subsection{Metric and multiplicities in the inherited tables}
+
+One realization of $(p,q)$ uses harmonic polynomials of bidegree
+$(p,q)$ in $z,w\in\C^3$ with monomial squared norm
+$\alpha!\gamma!$ for $z^\alpha w^\gamma$. The generators and
+contraction are
+\begin{equation}
+ E_{ij}=z_i\partial_{z_j}-w_j\partial_{w_i},\qquad
+ \Delta_0=\sum_i\partial_{z_i}\partial_{w_i}.
+\end{equation}
+Here $E_{ij}^*=E_{ji}$, and the adjoint of $\Delta_0$ is
+multiplication by $\sum_i z_iw_i$. Injectivity of multiplication
+gives dimension $d_r$ for the kernel, which contains $z_1^pw_3^q$.
+Lower the highest vector and orthogonalize inside each weight
+space, clearing denominators. An intertwiner basis can then be
+found by the simple raising equations at the required highest
+weight followed by lowering. Test the invariant equations and
+compare the number of orthogonal nonzero vectors with the product
+multiplicity. Omitting a multiplicity changes the Haar projector.
+
+For an orthogonal integer basis with squared lengths $n_{v,i}$,
+install the metric on one end of each leg and contract a tensor at
+each node to a real scalar $C(r,i)$. The graph value is
+\begin{equation}\label{metric}
+ S(r)=\sum_{(i_v)}\frac{C(r,i)^2}{\prod_v n_{v,i_v}} .
+\end{equation}
+The two contractions of the projector outer products are
+conjugates. The divisor in Eq.~\eqref{metric} is the product of
+squared lengths because each projector uses one normalized
+outer product. This calculation is basis independent.
+
+On the tetrahedron the inherited list uses degree at most five,
+positive node multiplicities and orbit reduction by permutations
+and conjugation. There are $9916$ six-leg representatives.
+The twelve-leg octahedral list uses nonzero trialities with zero
+divergence. In class one its labels are
+$(1,0),(0,2),(2,1),(4,0),(1,3)$, and in class two their duals.
+Use at most one of the last three types, or two of type $(2,1)$
+with all others among the first two. Quotient by permutations
+and flips of the antipodal pairs and conjugation, testing the
+full four-leg multiplicities. This gives $45560$ representatives.
+These are finite exact lists inside a larger estimate.
+
+We bound all remaining terms by positive sums. For example
+in a character graph, each edge outside a chosen forest can be
+bounded by $d_r$ and the forest integrated by successive leaves
+using $\|\chi_r\|_1\le1$. When a bivalent node is first integrated
+by orthogonality the resulting edge carries the inverse dimension
+and the contracted graph has fewer independent variables. Counting
+the original vertices again in a spanning tree would give false
+savings. The inherited proof uses the quotient graph, retains
+multiplicities and bounds unlisted labels by the remaining
+dimension sums. We assume those completions, including their
+choice of graph after each elimination. Rechecking the rational
+numbers alone would leave this part of the proof open.
+
+\subsection{Finite Fourier decomposition}
+
+Let $t$ denote all link trialities, $q$ the spatial face
+trialities, and $P_t$ the corresponding electric projection.
+The boundary column of a face based at $x$ is
+\begin{equation}
+ (x,i)+(x+\hat\imath,j)-(x+\hat\jmath,i)-(x,j).
+\end{equation}
+The cycle space on the doubled cube has dimension $24-8+1=17$.
+Taking the three periods leaves a boundary space of dimension
+$14$. Thus a diagonal block admits $3^{10}=59049$ closed face
+patterns, since $\del q=0$. The three intersections $h(q)$ with
+dual coordinate lines raise the rank of the constraint matrix
+to $17$. All $27$ period classes occur.
+
+Expand by $q$ before applying a twist. For $m\in\F_3^3$,
+\begin{align}
+ P_t M_m P_t&=\sum_h\omega^{m\cdot h}A_{t,h},\label{Fourier}\\
+ \|A_{t,h}\|_{\HS}&\le a_{t,h}
+ =\sum_{\substack{\del q=0\\h(q)=h}}
+                    \prod_v\Psi_v(q,t)^{1/4}.
+\end{align}
+The estimate follows from Eq.~\eqref{vertexbound} on the two
+slices. The Hilbert space of Hilbert--Schmidt matrices permits
+Parseval with normalized expectation over $m$ and counting
+measure on $h$.
+
+\begin{lemma}[Fourth twist moment]\label{moment}
+For $X_t(m)=\|P_tM_mP_t\|_{\HS}$, write $a_h=a_{t,h}$. Then
+\begin{align}
+ \|X_t\|_\infty&\le D_t=\sum_h a_h,\quad
+ \|X_t\|_2^2\le E_t^2=\sum_h a_h^2,\\
+ \|X_t\|_4^4&\le\sum_s\left(\sum_h a_h a_{s-h}\right)^2.
+ \label{convolution}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first two inequalities follow by the triangle inequality and
+Parseval. Take the Hilbert tensor square of Eq.~\eqref{Fourier}.
+Its frequency $s$ has coefficient
+$\sum_h A_{t,h}\otimes A_{t,s-h}$. Its norm is at most the inner
+convolution in Eq.~\eqref{convolution}. The norm squared of the
+tensor square equals $X_t^4$. Applying Parseval a second time
+proves the bound.
+\end{proof}
+
+Thus unmatched pairs of periods are removed before replacing the
+remaining coefficients by their absolute majorants. The cheaper
+bound $D_t^2 E_t^2$ is also valid. Squaring the second moment
+instead reverses the useful direction of Jensen's inequality.
+In one signed integer check the square of the second moment is
+$3129731136$ while the fourth moment is $6014130444$.
+
+\subsection{From diagonal blocks to a fourth trace}
+
+If $P=\sum_iP_i$ is an orthogonal decomposition and $M\ge0$,
+the nonzero spectra of $PMP$ and $\sqrt M P\sqrt M$ agree.
+The Schatten triangle inequality on the latter gives
+\begin{equation}\label{compress}
+ \|PMP\|_4\le\sum_i\|P_iMP_i\|_4 .
+\end{equation}
+This comparison includes off-diagonal blocks of $PMP$.
+For individual resolved pieces bound the fourth norm by the
+Hilbert--Schmidt norm. Apply Minkowski in the twist variable
+within each shell. Fluxes with zero, one, two or three nonzero
+winding components have multiplicities $1,6,12,8$. The symmetries
+of a flux class permute the twist variables. These multiplicities
+are used after averaging, or for uniform bounds, without asserting
+equality of all members at a fixed twist.
+
+The inherited near matrices use cycle weights through $4,2,4,0$
+in the four classes. The weight counts nonzero link trialities.
+Their sizes are $84,4,20,0$, with nonempty all-neutral supports
+bounded separately. Through $2.40$ an unresolved set $J$ can use
+the shorter estimate
+\begin{align}
+ \|P_JMP_J\|_{\HS}^2
+ &\le\Tr(K_J^2 W^2)\notag\\
+ &\le \rho^{24}\Zp_3(2^3;2\beta)\sum_{t\in J} k_t,
+ \label{kernelrem}
+\end{align}
+where $K_J=P_J K$, $\rho=C(2\beta)/C(\beta)^2$ and $k_t$
+is an upper bound on the diagonal of $P_t K^2$. The first
+inequality is Hilbert--Schmidt Cauchy--Schwarz. The second uses
+the inherited diagonal bounds and the doubled face weight.
+Above $2.40$ all shells through weight $24$ are resolved. No
+doubled-coupling data are extrapolated past their range.
+
+Let $N_0$ be a uniform near and remaining-tail bound and let $X$
+be the sum of the resolved shell bounds. Use $E,H$ for upper
+bounds on $\|X\|_2,\|X\|_4$. One may decrease $E$ to $\min(E,H)$.
+By Cauchy--Schwarz, $\av X^3\le EH^2$, so
+\begin{align}
+ \av(N_0+X)^4&\le N_0^4+4N_0^3 E+6N_0^2E^2\notag\\
+ &\quad+4N_0 EH^2+H^4.\label{mixed}
+\end{align}
+Take the best proved bound separately for each norm over valid
+shell cutoffs. Add the separate nonempty all-neutral support
+bound by Minkowski. This procedure gives uniform, second and
+fourth norm bounds on the complementary compressions $g_f(m)$
+in each flux sector $f$.
+
+\subsection{The cost of two squares}\label{twosquares}
+
+In the neutral sector isolate the constant vector. Write $T_k$
+for an upper bound on its diagonal entry when $k$ planes are
+twisted. With $x$ the left cell endpoint one may use
+\begin{equation}
+ T_k=1+Z_{\rm n}+T_{\rm cl}-6ku(x)^4 .
+\end{equation}
+Here $Z_{\rm n}$ bounds the other neutral supports and
+$T_{\rm cl}$ the nonzero closed patterns. Each twisted orientation
+has two wrapped planes with two conjugate fundamental assignments
+each. Their exact weight is $u^4$ per assignment. Multiplication
+by a twist loses $1-\cos(2\pi/3)=3/2$ of the real part, giving
+the subtraction displayed above.
+
+Let $V_4$ be the squared column bound at weight four and $V_r$
+the rest. To specify the sign used for $V_4$, the plaquette orbit
+has $48$ oriented columns. Group its planar amplitudes by the
+three residues, writing the nonnegative sums as $A,B,C_1$.
+At a nontrivial twist the squared modulus is
+\begin{equation}
+ A^2+B^2+C_1^2-AB-BC_1-C_1A .
+\end{equation}
+Use right-end uppers in the squares and left-end lowers in the
+subtractions. If $a$ bounds the entire main contribution and $a_0$
+is a lower bound on its untwisted planar part, replacing it by
+$\min(a,(a-a_0)_++A_j)$ retains the remainder. Here $A_j$ includes
+the upward planar completion for twist status $j$. With $g$ a
+squared bound on the other orthogonal low alternatives and $f$
+the high norm bound, the squared row costs at most
+$(\sqrt{\min(a,(a-a_0)_++A_j)^2+g}+f)^2$. Weight these two
+row estimates by $16(3-k)$ and $16k$ and add the other weight-four
+orbits. The untwisted row is checked to be the larger.
+
+Set $V_c=V_4+V_r$ and let $\lambda_4$ bound the restricted row
+compression. Denote by $g_0$ the neutral complementary norm.
+With the twist argument suppressed put
+\begin{align}
+ B_m&=T_k^4+4T_k^2V_c+2V_c^2,\notag\\
+ Q_m&=(\sqrt{V_4\lambda_4}+\sqrt{V_r g_0})^2,\\
+ e_m&=4(T_k+g_0)Q_m+\sum_f g_f^4.\notag
+\end{align}
+Indeed, for the neutral column $c$ and complement $J$,
+$c^*Jc\le Q_m$ by splitting $J^{1/2}c$, and
+$c^*J^2c\le g_0 Q_m$. Direct block multiplication gives
+$\Tr M_m^4\le B_m+e_m$ including the charged sectors.
+In the mean of the first error term use uniform bounds at $k=0$
+for $T_k,V_4$. All powers of $g_0$ there lie between zero and
+two, so its second norm suffices. The last sum uses the fourth
+norm from Eq.~\eqref{mixed}.
+
+\begin{proposition}[Nested average]\label{nestedbound}
+If $B_m,e_m\ge0$ and $B_m+e_m\le M_*$ uniformly, then
+\begin{equation}\label{doubles}
+ \Def(B+e)\le\Def(B)+4M_*^3\,\av_m e_m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The inner squares differ by at most $2M_* e_m$. After the first
+average both quantities being squared are at most $M_*^2$.
+Multiply the averaged difference by $2M_*^2$ and take the last
+average. This proves Eq.~\eqref{doubles}.
+\end{proof}
+
+An average in place of the uniform $M_*$ would fail at the
+second step. We retain the minimum of Eq.~\eqref{doubles} and
+the direct uniform evaluation. Table~\ref{probes} shows the
+change in the resulting defect bound for identical probe cells.
+
+\begin{table*}[tbp]
+\caption{\label{probes}Three-color comparison on $[b-10^{-5},b]$
+in each row. Each entry is an upper bound on the defect. The last
+row uses the all-shell calculation. These are comparison probes,
+separate from the adaptive cover.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Right endpoint $b$ & Uniform completion & Second moment and interpolation
+& Fourth twist moment\\
+\midrule
+$2.385391$&$0.054313932106$&$0.035913878781$&$0.033335163033$\\
+$2.400000$&$0.099110202792$&$0.046663530993$&$0.041166964249$\\
+$2.430000$&$1.434556972588$&$0.271691459035$&$0.212784796944$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Closed coupling cells}\label{cells}
+
+\subsection{The three-color denominator}
+
+On a square of side four the trial vector $\sqrt W$ gives
+$\ip W{KW}/\int W$. Character gluing on the two-dimensional
+torus gives $\int W=\sum_r u_r^{16}$. Expand the numerator by
+supports of $f_\beta-1$. Retain the empty set and the supports
+of at most three faces with at most one adjacent pair. On the
+$4\times4$ torus there are $16$ singleton supports, $88$ separated
+pairs, $32$ dominoes, $208$ separated triples and $256$ triples
+with a domino. For a direct enumeration, loop over subsets of
+the sixteen face centers modulo four, count neighbor differences
+$\pm(1,0),\pm(0,1)$ and discard counts above one. The complement
+of each retained subset is connected. For distinct retained
+supports a link separates a face of their symmetric difference
+from the exterior of their union. Nontriviality on that link
+gives orthogonality preserved by convolution.
+
+With outer sums over nontrivial labels of degree at most five,
+let $N_{r\bar s}^a$ be tensor multiplicity and define
+\begin{align}
+ X&=\sum_r d_r^2 u_r^6,\quad
+ Y=\sum_{r,s}d_rd_s(u_ru_s)^5\sum_a N_{r\bar s}^a d_a u_a,\notag\\
+ B&=1+16X+88X^2+32Y+208X^3+256XY .
+\end{align}
+A singleton has four electric multipliers. Each face of a domino
+has three external links and the shared link has isotypic
+weights $N_{r\bar s}^a d_a/(d_rd_s)$. This gives the two expressions.
+Separated components factor. The degree cut drops positive diagonal
+terms only after support separation.
+
+To control interference with omitted supports, integrate the
+exterior links of a retained set of size $k$. A common label $S$
+is forced throughout its complement. The trivial complement gives
+only retained subsets. Otherwise the punctured torus gives a
+factor $u_S^{16-k}$ times normalized boundary characters of modulus
+at most one. For the empty support the exterior integral contributes
+nonnegatively. Let $\rho=C(2\beta)/C(\beta)^2$. Exposed links give
+an $L^2$ cost at most $\rho^{k/2}$ for each product on the
+support. There are at least $b_k=4,6,6$ external nontrivial links
+for $k=1,2,3$, respectively, and $n_k=16,120,464$ supports.
+For $[x,y]$ the inherited bound uses
+\begin{align}
+ \epsilon(y)&=2\sum_{k=1}^3 n_k\rho(y)^ku(y)^{b_k}
+                         \sum_{S\ne0}u_S(y)^{16-k},\notag\\
+ L_3(x,y)&=4\log\frac{B(x)-\epsilon(y)}{\sum_r u_r(y)^{16}} .
+\end{align}
+It uses $u_r\le u$ for nontrivial labels, checked on the retained
+range and by a dimension tail beyond it. The omitted part paired
+with itself is nonnegative. These facts give
+$\log\Zp_3(4^3)\ge L_3$ after checking a positive numerator.
+
+Apply the same trial on the spatial $4^3$ cube, retaining the
+constant, the $384$ oriented square characters and the $768$
+oriented $1\times2$ rectangle characters. Counting gives three
+planes per base point, two orientations, and two choices of long
+side for the rectangles. Distinct supports have an exposed link,
+and conjugates on a fixed support are orthogonal. Their multipliers
+are $1,u^4,u^6$. The normalized square mean is at least $u$.
+The rectangle mean is at least its square by the charged trace
+log convexity proved in Sec.~\ref{charged}, also at period four.
+Thus the lower log bound is
+\begin{align}
+ L_4&=4L_3(x,y)+4\log(1+384u^4(3u)^2\notag\\
+     &\hspace{10mm}{}+768u^6(3u^2)^2),\quad u=u(x).
+ \label{denfour}
+\end{align}
+Moving adverse terms to the right endpoint and retaining the
+left multipliers in the positive terms permits a closed-cell
+statement.
+
+\subsection{Two different interpolation arguments}
+
+For SU(2) the five nodes are $1.016$, $1.018$, $1.020$, $1.024$ and $1.028$.
+Write $F$ for the chord between nodal uppers on the
+\emph{unnormalized} short log partition. Add $768\log C$ at
+each node to form it. Convexity holds because the second
+derivative of this log partition is a variance. On $[x,y]$
+inside the chord the normalized log partition is at most
+\begin{align}
+ F(x)-768\log C(x)
+ +(y-x)[F'-768u(x)]_+ .
+\end{align}
+Indeed the tangent to $\log C$ at $x$ is a lower bound and the
+remaining expression is affine. Double the displayed bound and
+subtract the lower normalized log at $x$ from Eq.~\eqref{shifted}.
+This last step uses orientation monotonicity.
+
+For three colors the unreduced positive expressions admit
+interpolation in the logarithms of the multipliers. For nodes
+$a<b$ bracketing the cell set
+\begin{align}
+ \tau&=\frac{\log(y/a)}{\log(b/a)},\notag\\
+ h_*&=(1-\tau)\log C(a)+\tau\log C(b)-\log C(y),\notag\\
+ g&=\min\left(\log\frac{u(b)}{u(a)},
+          2\log\frac ba-\log\frac{C(b)}{C(a)}\right),\notag\\
+ \theta&=\min(1,\tau+h_*/g).\label{theta}
+\end{align}
+The check requires $g>0$. By Eq.~\eqref{walk} and H\"older,
+$\log c_r$ is convex in $\log\beta$. In particular $h_*\ge0$.
+A nontrivial label other than the two fundamentals starts at
+degree at least two. The log growth of every nontrivial multiplier
+is therefore at least $g$. Increasing the right chord weight
+by $h_*/g$ pays for dividing the coefficients by $C$.
+If the corrected weight exceeds one, use monotonicity alone.
+Consequently
+\begin{equation}
+ u_r(\beta)\le u_r(y)\le u_r(a)^{1-\theta}u_r(b)^\theta .
+\end{equation}
+This passes to products, positive sums and positive roots of the
+same underlying expressions at the nodes. In particular it passes
+to convolution squares in Eq.~\eqref{convolution}. A decreasing
+pair of numerical upper bounds can use the right bound throughout.
+Kernel and closed sums may simply take the right node. Signed
+subtractions, planar moduli and minima over alternative algorithms
+are recomputed after interpolation. A chord through independently
+optimized signed outputs would lack this justification.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=.97\textwidth]{figures/cells.pdf}
+\caption{\label{figcells}Distance below the sufficient cap on the
+last cells. Each horizontal stroke spans its full coupling cell.
+The origin of each horizontal axis is the reported endpoint.
+The short red stroke is the first rejected millionth. In SU(3)
+a ten-millionths cell comes closer to the cap than the last
+accepted cell, because the estimate tightens when the grid is
+refined. A negative margin describes the upper bound only.}
+\end{figure*}
+
+\subsection{Where the cover ends}
+
+Each recorded triple $(l,r,c)$ denotes the closed interval
+$[l,r]10^{-6}$ with ceiling $c\,10^{-12}$. The check starts at
+the claimed left integer, requires $l<r$ and the equality of each
+new left integer with the preceding right one, and compares
+positive ceilings with $54300000000$. The first failed refinement
+starts at the same left endpoint as the next finer test. Only
+accepted cells advance the cover. Table~\ref{cover} records the
+joins.
+
+\begin{table*}[tbp]
+\caption{\label{cover}Closed covers for Eq.~\eqref{trigger}.
+The upper bounds are on the full defect. The two-color intermediate
+calculation recombines $1540$ rows including unused continuation.
+Its last $92$ accepted additions start at $1.01508$.}
+\centering
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Group&Coupling range&Input or count&Upper bound\\
+\midrule
+SU(2)&$[0,0.85]$&Initial $21$ cells&$0.0445$\\
+&$[0.85,0.951]$&$404$ of $440$ recomputed cells&$0.053336547200$\\
+&$[0.951,1.016000]$&Signed layers and trial&$0.054168334520$\\
+&$[1.016000,1.025049]$&$305$ common-channel cells&$0.054299724861$\\
+\addlinespace
+SU(3)&$[0,2.3841]$&$245$ vertex cells&$0.053278618936$\\
+&$[2.3841,2.385391]$&$31$ rectangle-trial cells&$0.054299875121$\\
+&$[2.385391,2.409227]$&$72$ fourth-moment cells&$0.054299865669$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The largest two-color extension ceiling is $0.054299724861$ on
+$[1.025048,1.025049]$. The next interval
+$[1.025049,1.025050]$ gives $0.054300889333$. For the three-color extension the maximum is $0.054299865669$ on
+$[2.409210,2.409220]$. The final millionth gives $0.054298522175$,
+followed by $0.054300422666$ on $[2.409227,2.409228]$.
+The margins for the two extensions are $2.75139\times10^{-7}$
+and $1.34331\times10^{-7}$. In three colors the preceding
+rectangle-trial cover has a slightly larger maximum than the
+extension. Figure~\ref{figcells} shows why the cell width
+matters even within a single algorithm.
+
+The earlier tests first failed at $0.054424227371$ and
+$0.054301649944$, respectively. Improving the majorant permitted
+the new covers to continue. None of these rejected cells proves
+that the defect exceeds the cap anywhere. In particular it would
+be invalid to interpolate an alleged transition between the last
+accepted and first rejected values.
+
+\section{Propagation of the full excited trace}\label{propagation}
+
+\subsection{A one-sided inverse}
+
+Fix a slice with leading eigenvalue $\lambda_0$. Let
+$x_i=(\lambda_i/\lambda_0)^t$ for the excited states counted
+with multiplicity, and $S_p=\sum_{i>0}x_i^p$. Define
+\begin{align}
+ \pur(r)&=2\log(1+r)-\log(1+r^2),\notag\\
+ \inv(y)&=\frac{e^y-1}{1+\sqrt{1-(e^y-1)^2}} .
+\end{align}
+The latter inverts the increasing branch of $\pur$.
+The assertion stored on each geometry is $D\le\pur(r)$ with
+$0<r\le1/4$. The identity
+\begin{equation}\label{identity}
+ e^D=(1+S_1)^2/(1+S_2)
+\end{equation}
+first gives $1+S_1\le e^D\le25/17$ since $S_2\le S_1$.
+Now $S_2\le S_1^2$ implies $\pur(S_1)\le D$, hence $S_1\le r$.
+The converse fails. Splitting a positive sum $S_1=r$ over two
+equal states reduces the denominator in Eq.~\eqref{identity}
+and increases $D$ beyond $\pur(r)$.
+
+\begin{lemma}[Moment comparison]\label{common}
+For $q\ge1$ and the stored defect inequality,
+\begin{equation}
+ \frac{1+S_2}{1+S_{2q}}\le C_q=\frac{1+r^2}{1+r^{2q}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $p=2q-1$. The inequality $C_qpr^{p-1}\le1$ reduces to
+$1+(p-1)(1+r^2)\le r^{1-p}$. This follows from
+$-\log r\ge1+r^2$ on the guard and the exponential tangent
+bound. Hence $f(x)=x-C_q x^p$ increases on $[0,r]$.
+Sum $x_if(x_i)\le x_if(r)$ and use $S_1\le r$ to obtain
+$S_2-C_qS_{2q}\le rf(r)=C_q-1$.
+\end{proof}
+
+\subsection{Three operations}
+
+For a time increase $t\mapsto qt$ the new radius is $r^q$.
+Include $x_0=1$ and write $e^D-1$ as twice the sum of pair
+products with distinct indices divided by $1+S_2$. Each product
+is at most $r$. Raising all factors to $q$ contracts the numerator
+by at least the factor $r^{q-1}$ in the upper bound. Lemma~\ref{common}
+compensates the denominator. The result is at most
+$2r^q/(1+r^{2q})$.
+
+Next increase one spatial period from $2t$ to $2qt$. Read it as
+time in the short box. For nonnegative eigenvalue powers,
+$\sum_i a_i^q\le(\sum_i a_i)^q$, so the new short log partition
+is at most $q$ times its old value. In the subtracted partition
+the old periods coincide, allowing the enlarged side to be read
+on the original spectrum. Cancelling the vacuum terms gives
+\begin{align}
+ D'&\le qD+(q-1)\log(1+S_2)+\log\frac{1+S_2}{1+S_{2q}}
+ \notag\\
+ &\le T_q(r)=2q\log(1+r)-\log(1+r^{2q}).\label{side}
+\end{align}
+The last step uses the lemma and $S_2\le r^2$.
+
+Finally enlarge an arbitrary side $a$ to $qa$, leaving the
+two remaining sides $\vct'$ fixed. The same numerator argument
+applies. For the denominator retain only the leading eigenvalue
+on the rotated slice $(2t,\vct')$. If $s$ is a radius already
+proved for time $a$ on this second slice, the old vacuum term
+is at least $\Zp(2t,a,\vct')/(1+s)$. Raising it to $q$ gives
+\begin{equation}\label{aux}
+ D'\le q[\pur(r)+\log(1+s)] .
+\end{equation}
+The second radius cannot be read from the first tuple. A time
+increase on its own slice may supply it. These operations require
+integer final periods, although a ratio $q$ need not be integral.
+
+\subsection{Initialization and continuation}
+
+\begin{proposition}[Growing spatial windows]\label{window}
+With Eq.~\eqref{trigger} and $m_0=0.006$, for $t\ge2$ and all
+integer sides $4\le v_i\le2t$ one has
+\begin{equation}\label{windoweq}
+ R_t(\vct)=\sum_{i>0}(\lambda_i/\lambda_0)^t\le e^{-m_0t}.
+\end{equation}
+\end{proposition}
+
+\begin{table*}[tbp]
+\caption{\label{radii}Upper radii multiplied by $10^{12}$
+and rounded up. Each row gives two times and their maxima over
+all sorted triples in the indicated windows.}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$&$\lceil10^{12}r_t\rceil$&$t$&$\lceil10^{12}r_t\rceil$\\
+\midrule
+2&27922400551&8&29690387526\\
+3&29345390628&9&29505481699\\
+4&29662199250&10&29452281646\\
+5&29940528600&11&29335727628\\
+6&29788369684&12&29224314606\\
+7&29908532876&13&29101350628\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{proof}
+The starting radius on the time-two slice $(4,4,4)$ is $\inv(0.0543)$.
+Visit sorted triples in $[4,26]^3$ at times two through thirteen
+for up to twelve sweeps. Mark missing entries by one. At each
+write use only proved parents and reject an inverse outside the
+quarter guard. Round accepted radii upward. The existence of a
+finite derivation follows by induction on writes, even when a
+parent later improves. The calculation requires no convergence
+of a numerical optimization. For each time maximize over triples
+with largest side at most twice that time. A missing entry would
+fail this step. At time thirteen all $\binom{25}{3}=2300$ triples
+are covered, with radius at most $0.029101350628$
+(Table~\ref{radii}).
+
+For $j\ge13$ clip the target sides at $2j$. Release the clipped
+ones with factors at most $q=1+1/j$. Equation~\eqref{side}
+increases with either argument, so three applications of
+$\inv T_q$ suffice. Then raise the radius to $q$ for the time
+change. This covers odd periods without divisibility assumptions.
+Continue with outward rounding through $M=500$.
+
+For the tail let $z=\inv(T_s(a))$ up to first exit from
+$[a,1/4]$. Since $\pur'(z)=2(1-z)/[(1+z)(1+z^2)]$,
+the log derivative of $1/[z\pur'(z)]$ is
+$2/(1-z^2)+2z/(1+z^2)-1/z<0$. Evaluate the reciprocal at $a$
+and use $\log(1+a)\le a$. This gives
+\begin{equation}\label{deriv}
+ \partial_s\log z\le B(a)=\frac{1+a}{1-a}(1+a^2-a\log a).
+\end{equation}
+$B$ increases on the guard. Starting with $c_0=0$, $u_0=r_M$,
+form $c_i=c_{i-1}+B(u_{i-1})$, $u_i=r_M e^{c_i/M}$ for
+$i=1,2,3$. All $u_i<1/4$. Integration up to a possible first
+exit excludes it whenever $r_j\le r_M$.
+With $c=c_3$ and $g_j=-\log(r_j)/j$ the total cost of the three
+sides gives
+\begin{align}
+ g_{j+1}&\ge g_j-c/j^2,\notag\\
+ g_j&\ge g_M-c/(M-1)+c/(j-1).\label{budget}
+\end{align}
+The latter follows by telescoping. Its constant term is positive.
+Since $(j+1)/j^2<1/(j-1)$, the first inequality implies
+$\log r_{j+1}<\log r_j$, closing the induction.
+
+The independent calculation gives the following cost and
+minimum over all finite rates and the terminal budget,
+\begin{align*}
+ c&=3.05633807513809\ldots,\\
+ g_{\min}&=0.00601344405820026698\ldots .
+\end{align*}
+Thus $0.0060134440582$ is a conservative lower value. The computation uses only $0.006$
+thereafter. Apply the one-sided inverse to the stored defect
+bounds to obtain Eq.~\eqref{windoweq}.
+\end{proof}
+
+\subsection{A separate strict-growth region}\label{large}
+
+For $n\ge44$ and $0<D_n<\pur(e^{-3.57})$ define
+$\Psi_n=-\log\inv(D_n)-3.57$. Then
+\begin{equation}\label{grow}
+ \Psi_{2n}\ge2\Psi_n>\Psi_n .
+\end{equation}
+Here $\pur(e^{-3.57})=0.05474109032544\ldots$ is an open
+threshold. To verify the claim, retain
+$a-a^2/2+a^3/3$ in place of $a$ for the log term in
+Eq.~\eqref{deriv}. The derivative bound improves to
+\begin{equation}
+ \frac{1+a}{1-a}
+ \left[(1+a^2)(1-a/2+a^2/3)-a\log a\right].
+\end{equation}
+It increases through $0.0305$, where it is approximately
+$1.161156460049$, below $1.162$. In fact the negative polynomial
+contribution to the derivative in brackets is at worst
+$-(1+a^2)/2$, whereas $-1-\log a>2$. Also
+$e^{-3.57+3(1.162)/44}<0.030478$ and
+$3(1.162)45/44<3.57$. The same first-exit argument thus permits
+three side releases at time $j$ followed by the time change,
+at radius at most $(r_j e^{3(1.162)/j})^{1+1/j}$.
+The shifted negative log grows by at least $1+1/j$.
+Starting from $n$, this stores a defect at most
+$\pur(\exp[-3.57-(j/n)\Psi_n])$ on sides $2n\le v_i\le2j$.
+Inverting on the target cube at $j=2n$ proves Eq.~\eqref{grow}.
+The result concerns entry at large size. It makes no prediction
+for the sign of the first doubling at time one.
+
+
+\section{Periodic limit and physical mass}\label{limit}
+
+\subsection{Comparison to a slice vacuum}
+
+Every fixed slice with sides at least four eventually lies in the
+window of Proposition~\ref{window}. Taking a root of a single
+term in Eq.~\eqref{windoweq} bounds each excited eigenvalue ratio
+by $q=e^{-m_0}$. For a slab observable $A$ of span $a$, integrate
+the links in the slab with the half weights at the ends. Divide
+by $\lambda_0^a$ to obtain $\widehat A$. The absolute kernel
+is bounded pointwise by $\|A\|_\infty$ times the kernel of
+$U^a$, where $U=\T/\lambda_0$. Testing on absolute values gives
+$\|\widehat A\|\le\|A\|_\infty$. Gauge averaging can be done
+before the restriction to physical states.
+
+Let $P$ denote the slice vacuum projector. With time length $L$
+and all other lengths between four and $2(L-a)$, the trace formula
+gives
+\begin{align}
+ |\E_L A-\Tr(P\widehat A)|
+ &\le\|A\|_\infty(R_{L-a}+R_L)\notag\\
+ &\le 2\|A\|_\infty q^{L-a}.\label{slab}
+\end{align}
+The first term pays for the trace norm of $U^{L-a}-P$ and the
+second for replacing the denominator. This estimate compares
+tori with the same slice even if their lengths in the reading
+direction differ by one.
+
+Shorten a longest period $L$ to $L-1$ while $L>n\ge2a+4$,
+choosing $a$ to work for every reading. Even in a tie the other
+periods are at most $L\le2(L-1-a)$. In Eq.~\eqref{slab} the vacuum
+term cancels between the two boxes. Summing the resulting geometric
+series separately in each of four directions gives
+\begin{equation}\label{trim}
+ |\E_\Lambda A-\E_{n^4}A|
+ \le \frac{16\|A\|_\infty q^{n-a}}{1-q}
+\end{equation}
+whenever the minimum initial period is at least $n$. Thus cubes
+are Cauchy and every such periodic exhaustion has their limit.
+The bound is uniform over bounded observables on each fixed
+support, giving compatible limiting marginals. No upper bound on
+the aspect ratio is needed. Changing arbitrary boundary links
+would remove the trace identity used in the comparison.
+
+\subsection{Reflected space}
+
+On a cube of side $L$ put two slabs of spans $a,b$ at separation
+$t$. Set $s=L-a-b-t$ and $B_j=U^j-P$. The exact expansion is
+\begin{equation}
+ (1+R_L)\E_L(AB)=
+ \Tr[\widehat A(P+B_t)\widehat B(P+B_s)] .
+\end{equation}
+The two-projector term is the product of slice vacuum expectations.
+In units of $\|A\|_\infty\|B\|_\infty$ the other terms cost at most
+$q^t,q^s,q^tR_s$, using the operator norm on the short segment and
+the trace norm on the long one. Since $L\le2s$ eventually,
+Eq.~\eqref{slab} and passage to the limit give
+\begin{equation}\label{cluster}
+ |\E(AB)-\E(A)\E(B)|\le\|A\|_\infty\|B\|_\infty q^t .
+\end{equation}
+
+On even cubes condition on the two fixed slices of a site
+reflection. The half integrals in the reflected pairing are
+conjugates. For a link reflection keep the observables off the
+crossing links and integrate those links. Positivity follows
+from the two positive crossing kernels with their spatial half
+weights. Both inequalities pass to the periodic limit.
+The reflected positive-time local functions modulo the null
+space complete to a Hilbert space. Reflection covariance makes
+the one-step shift symmetric, and link positivity makes it positive.
+Repeated Cauchy--Schwarz on local functions gives
+\begin{equation}
+ \|VF\|\le\|F\|^{1-2^{-j}}\|V^{2^j}F\|^{2^{-j}} .
+\end{equation}
+The norm on the right before its last exponent is bounded by
+$\|F\|_\infty$. Taking $j$ large shows that the shift respects
+null vectors and extends to a positive self-adjoint contraction.
+
+For a centered local vector Eq.~\eqref{cluster} bounds the
+spectral moments by a support-dependent constant times $q^t$.
+Positive spectral mass above $q+\ve$ would contradict this
+bound for large $t$. Density and $\ve\downarrow0$ exclude the
+whole interval above $q$ on the centered space. The constant
+class is fixed, proving simplicity and Eq.~\eqref{defm} with
+$m\ge m_0$. This last argument identifies the infinite-volume
+operator. Merely taking limits of finite-slice eigenvalue lists
+would give no such identification.
+
+\section{Turning height control into area decay}\label{area}
+
+\subsection{The cost of a long transverse period}
+
+Write $\xi_t=\log(1+R_t)$. Keep two periods fixed and let
+$\mu_w$ be the leading eigenvalue on the slice with third period
+$w$. The trace inequality
+$\Zp(a+b,L)\le\Zp(a,L)\Zp(b,L)$ follows by reading the first
+period as time. Divide logs by $L$ and take $L$ to infinity in
+the other reading. This proves subadditivity of $\log\mu_w$.
+The bounded action gives linear upper and lower bounds. By
+subadditivity write $\log\mu_w=we+\gamma(w)$ with
+$\gamma(w)\ge0$ and $\gamma(w)/w\to0$. One may start at period
+two by leaving a final block between two and one more than the
+chosen block size in the division argument.
+
+Equating readings gives
+$\xi_t(w)=w\gamma(t)-t\gamma(w)+\xi_w(t)$. Use $w=2t$ to
+bound $\gamma(t)$, iterate dyadically, and use the vanishing
+remainder to get
+\begin{equation}\label{long}
+ \xi_t(w)\le \xi_w(t)+\frac{w}{2t}
+          \sum_{j\ge0}4^{-j}\xi_{2^jt}(2^{j+1}t).
+\end{equation}
+The other lengths are held fixed in this sum. Let $X_b(t,h)$
+bound $\xi_t$ when $b\le2$ heights are equal to $h$ and the
+remaining spatial sides fit the window. If $h\le2t$ or $b=0$,
+use $e^{-m_0t}$. Otherwise the first term on the right is
+bounded by $e^{-m_0h}$ and each summand uses one fewer height.
+Induction and $\sum_j4^{-j}=4/3$ give
+\begin{equation}
+ X_b(t,h)\le(1+2h/(3t))^b e^{-m_0t}.
+\end{equation}
+For better constants keep $j=0,1,2$ and bound the rest by $4/3$
+times the weighted crude term at $j=3$. The unweighted envelope
+decreases with $j$. This distinction matters at the initial
+aspect ratio.
+
+\subsection{Two heights and two widths}
+
+Use the torus $(n,n,h,h)$ with $h$ even and $h\ge2n$. Place a
+unit twist in the width plane. With $\kappa=(N-1)/N$ set
+\begin{equation}
+ F=-\log(Z_*/Z),\qquad z=\kappa(1-e^{-F}).
+\end{equation}
+The vacuum is neutral, so $z\le1-e^{-\xi_n}$. In a height reading
+the twist is spatial and identical on every slice. Positivity
+of this transfer and H\"older give convexity of $\log Z_*(h)$.
+Interpolate between $h/2$ and $4h$ with weights $6/7,1/7$.
+Using $Z_*(h/2)\le Z(h/2)$ and cancelling the leading untwisted
+eigenvalue terms yields
+\begin{align}
+ F(4h)&\le7F(h)+6\xi_{h/2}+\xi_{4h}-7\xi_h\notag\\
+      &\le7F(h)+6\xi_{h/2}+\xi_{4h}.\label{height}
+\end{align}
+Apply this twice. The short-time cost in the second application
+uses $X_1(h/2,4h)$ because the other height has already grown.
+
+In a width reading each charged trace after doubling is at most
+its old square. The denominator is bounded from below by the
+square of the old vacuum contribution. The $N-1$ charged traces
+are equal, so a single width step costs at most
+$z^2 e^{2\xi_n}/(N-1)$. Rotate and repeat. If $\widetilde z$
+is the fraction after both height increases, the result satisfies
+\begin{equation}\label{width}
+ z(2n,2n,4h,4h)\le
+ \frac{\widetilde z^4}{(N-1)^3}\exp[6X_2(n,4h)] .
+\end{equation}
+This equality of charged traces uses the particular two groups
+under study.
+
+\begin{table*}[tbp]
+\caption{\label{areaentry}Upper bounds on the charged fraction
+after successive applications of Eqs.~\eqref{height} and
+\eqref{width}. Display values are rounded up. The last line of
+the calculation uses unrounded intervals to set the area exponent.}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Step&Width $n$&Height $h$&SU(2)&SU(3)\\
+\midrule
+1&2048&9600&$5.668\times10^{-4}$&$9.803\times10^{-5}$\\
+2&4096&38400&$5.350\times10^{-7}$&$6.576\times10^{-11}$\\
+3&8192&153600&$4.723\times10^{-19}$&$1.348\times10^{-35}$\\
+4&16384&614400&$2.867\times10^{-67}$&$2.375\times10^{-134}$\\
+5&32768&2457600&$3.893\times10^{-260}$&$2.292\times10^{-529}$\\
+6&65536&9830400&$1.324\times10^{-1031}$&$1.987\times10^{-2109}$\\
+7&131072&39321600&$1.771\times10^{-4117}$&$1.122\times10^{-8429}$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Closing the recurrence}
+
+Start at $(n,h)=(1024,2400)$ with
+$z\le1-\exp[-X_2(n,h)]$. In the seven steps of
+Table~\ref{areaentry} the input upper on $z$ is checked below
+$\kappa$ before evaluating $-\log(1-z/\kappa)$. For the infinite
+continuation set $p=e^{-m_0 h/2}$ and $A=e^{-sn^2}$ and require
+\begin{align}
+ m_0 n&>4,\quad (1+8h/(3n))^2e^{-m_0n}<0.01,\notag\\
+ 1000z&\le A,\qquad 100000p\le A .\label{invariant}
+\end{align}
+Then $\kappa F\le2z$. The first height step costs at most $7p$
+in addition to $7F$. In the second the crude one-height bound
+is $(1+16/3)p$ at time $h/2$. Consequently the two steps cost
+at most $98z+100p$ in the resulting fraction, using
+$1-e^{-F}\le F$. The exponential width factor is below two.
+Therefore
+\begin{equation}
+ z'\le2(98z+100p)^4\le2(0.099)^4 A^4<A^4/1000 .
+\end{equation}
+Both $p$ and $A$ take fourth powers. The polynomial times
+exponential in Eq.~\eqref{invariant} decreases by a factor
+bounded by $4e^{-m_0n}<1$. This proves persistence.
+
+The admissible value computed at the last finite step is
+\begin{equation}
+ \frac1{n^2}\min\{-\log(1000z),\,m_0h/2-\log(100000)\}.
+\end{equation}
+The evaluated rates in group order are
+\begin{align*}
+ s_2^{\rm calc}&=0.000000551358329942247\ldots,\\
+ s_3^{\rm calc}&=0.000001129314016317750\ldots .
+\end{align*} The second has only about
+$1.63\times10^{-14}$ of margin over the value in
+Table~\ref{bounds}. Both are rounded toward smaller exponents.
+
+\section{Charged transfer and rectangular loops}\label{charged}
+
+Fix two widths $L_1,L_2$ with $R\le L_1/2$ and $T<L_2$.
+Read width two as time. Add a fundamental and its dual at
+the endpoints of the spatial segment to the gauge projector.
+The new average $P_Q$ is orthogonal. It commutes with link
+convolution tensored with the identity and with spatial
+multiplication. Thus the charged transfer $\T_Q$ given by
+Eq.~\eqref{twoforms} with this projector is positive trace class.
+
+The open parallel transporter transforms at the two endpoints.
+Choose the corresponding dual action on the endpoint spaces.
+Multiplication by the transporter divided by $\sqrt N$ defines
+an isometry $J$ from the ordinary physical space into the charged
+space, since the squared matrix norm is $N$. With $P(x)$ the
+\emph{unnormalized} winding character around direction two at
+coordinate $x$, gluing gives
+\begin{align}
+ W_\Lambda(R,T)&=\frac{\Tr(\T^{L_2-T}J^*\T_Q^T J)}{\Zp},
+ \label{open}\\
+ \Tr\T_Q^{L_2}/\Zp&=\E_\Lambda[\overline{P(0)}P(R)].
+ \label{pair}
+\end{align}
+In the first trace the two copies of $J$ contract the indices
+and supply the inverse dimension. In the closed trace each
+endpoint index is traced separately. This fixes the normalization
+also for the finite-cube lower bound below.
+
+The first expression is nonnegative. Applying Schatten H\"older
+with powers $L_2/(L_2-T)$ and $L_2/T$, and using the contraction
+of the norm under the isometric compression, bounds it above by
+Eq.~\eqref{pair} to the power $T/L_2$. Read width one as time
+in Eq.~\eqref{pair}. Multiplication by $P/N$ has norm at most
+one and shifts the center charge by one. Inserting the projectors
+of Eq.~\eqref{cut} and applying H\"older to the two segments
+bounds each normalized term by
+$p_j^{1-a}p_{j+1}^a$, where $p_j=Z_j/Z$ and $a=R/L_1$.
+At least one sector is charged and $a\le1/2$, so each product
+is at most $z^a$. Restoring the two dimensions and summing yields
+\begin{equation}\label{rect}
+ 0\le W_\Lambda(R,T)\le
+             \left(N^3 z^{R/L_1}\right)^{T/L_2}.
+\end{equation}
+No tiling by the rectangle is assumed.
+
+Choose both widths $n$ along the sequence of
+Sec.~\ref{area}. For fixed $R,T$ the logarithmic prefactor
+$3T\log N/n$ vanishes, and the flux term contributes at most
+$-s_N RT$. The minimum period diverges. Equation~\eqref{trim}
+identifies the resulting expectation with the common periodic
+limit. This proves Eq.~\eqref{law} before either loop side is
+sent to infinity.
+
+Finally expand Eq.~\eqref{open} in the eigenbases of the two
+transfers. The weights are squared overlaps, hence nonnegative.
+Cauchy--Schwarz implies discrete log convexity separately in each
+length, including the comparison to length zero where the value
+is one. This argument also applies on the spatial torus used for
+Eq.~\eqref{denfour}. In the infinite-volume state it gives
+$W(R,T)\ge W(1,1)^{RT}\ge u^{RT}>0$ at positive coupling.
+Convexity from zero makes $-\log W(R,T)/(RT)$ nonincreasing
+separately in $R,T$. Choose a pair within any given error of its
+infimum. Every larger pair in the product order stays within that
+error. The joint limit therefore exists and is finite and positive.
+This completes the proof of Theorem~\ref{main} under the stated
+input bounds.
+
+
+\section{Projecting electric charge in every layer}\label{layer}
+
+We now turn to Theorem~\ref{fluxthm}. Throughout its proof $N$
+counts colors, $L$ is the smaller side and $n=2L$ is the larger
+side. Write $b=b_N$ and $p=\beta/b$. The aim is to gain a power
+$p^{n^2}$ in the upper bound and pay only $p^{L^2}$ for the
+lower bound. Keeping the time projection at every layer is
+what makes these powers possible.
+
+\subsection{Uniform comparison of kernels}
+
+Fix successive spatial link configurations $U,V$. Apart from
+common normalization and spatial half weights the one-step
+kernel is a spin partition on the three-dimensional torus.
+For each bond $e=xy$ its interaction is
+\begin{equation}
+ \exp[\beta h(s_x U_e s_y^{-1} V_e^{-1})],\quad s_x\in G .
+\end{equation}
+The spins are the integrated temporal links. Introduce a phase
+$\omega^j$ on bonds crossing a cut in the first direction and
+denote the resulting integral by $K_j(U,V)$. Translating the cut
+amounts to a change of spin variables. The charge-projected
+kernel is
+\begin{equation}
+ K^{(a)}=N^{-1}\sum_{j=0}^{N-1}\omega^{-aj}K_j .
+\end{equation}
+Its neutral value is a positive average. We seek a bound uniform
+in both boundary configurations,
+\begin{equation}\label{layerbound}
+ |K^{(a)}|\le B_n(\beta) K^{(0)}\qquad (a\ne0).
+\end{equation}
+Because $P_a$ commutes with the transfer and is idempotent,
+$\Tr(P_a\T^n)=\Tr[(P_a\T)^n]$. Multiply the $n$ pointwise bounds
+in the closed integral. The common positive spatial weights
+cancel in the comparison. Thus $Z_a\le B_n(\beta)^n Z_0$,
+where $Z_0$ is the neutral trace. In particular with
+$Q_L=(N-1)B_{2L}(b)^{2L}$, if $B_n(\beta)\le p^n B_n(b)$ then
+\begin{equation}\label{upperflux}
+ z_{2L}\le p^{4L^2}Q_L\le
+ \frac{p^{4L^2}Q_L}{1-p^{4L^2}Q_L}
+\end{equation}
+when the denominator is positive. We retain the weaker last
+form for compatibility with the numerical comparison. A bound on
+one projected seam alone would lose the power $n$.
+
+\subsection{Counting reduced winding circuits}
+
+For a walk on the spatial torus forbid immediate reversals,
+including across its seam. Count rooted directed closed walks
+with factor $1/\ell$ at length $\ell$. For $0<t<1/5$ define
+\begin{align}
+ \cosh a_{ij}&=\frac{1+5t^2}{2t}
+    -\cos\frac{2\pi i}{n}-\cos\frac{2\pi j}{n},\notag\\
+ y_{ij}&=e^{-na_{ij}},\qquad 0\le i,j<n.
+\end{align}
+We will use the two sums
+\begin{align}
+ B^{[2]}_n(t)&=4\sum_{i,j}\operatorname{artanh} y_{ij},\notag\\
+ B^{[3]}_n(t,k)&=k\sum_{i,j}-\log(1-y_{ij}).
+ \label{walksum}
+\end{align}
+The first is twice the weighted count of odd first-coordinate
+winding. The second is $k/2$ times the count of all nonzero
+winding, thus including multiples of three.
+
+To verify these factors give each cut crossing weight
+$e^{\ii\alpha}$ or its inverse, and all other edges weight one.
+Let $H_\alpha$ be the directed-edge transition without reversal
+and $A_\alpha$ the phased adjacency. Write $H=ST-J$, where
+$S_{ex}$ indicates the head of $e$, $T_{xf}$ indicates the tail
+of $f$ times its weight, and $J_{ef}$ indicates reversal times
+the weight of $f$. Then $J^2=I$, $TS=A$ and $TJS=6I$. Factoring
+$I+tJ$ and exchanging rectangular products gives
+\begin{align}
+ \det(I-tH_\alpha)&=(1-t^2)^{|E|-|V|}\notag\\
+ &\quad{}\times\det[(1+5t^2)I-tA_\alpha].
+\end{align}
+The negative log has an absolutely convergent trace expansion.
+In a fixed transverse Fourier mode the product over longitudinal
+momenta is proportional to $\cosh(na_{ij})-\cos\alpha$ by the
+factorization over the $n$ roots of $e^{\ii\alpha}$. Its negative
+log has phase-dependent part
+$2\sum_{m\ge1} y_{ij}^m\cos(m\alpha)/m$. Subtract the phase
+average to retain nonzero winding. Half the difference at zero
+and $\pi$ retains odd winding. This gives Eq.~\eqref{walksum},
+including the two directions of traversal.
+
+\section{Two-color signed walks}\label{walks}
+
+\subsection{Unmarked loops in a frustrated background}
+
+Represent SU(2) by unit quaternions. Each interaction has exponent
+$\beta s_x\cdot O_e s_y$ with a fixed orthogonal rotation,
+possibly multiplied by a sign. Expand in labeled bond occurrences.
+At a vertex of degree $2d$ the spherical integral is the sum
+of pairings with weight
+\begin{equation}
+ w(d)=\prod_{j=0}^{d-1}(4+2j)^{-1}
+\end{equation}
+per pairing, obtained by dividing the Gaussian moment by the
+radial moment. Odd moments vanish. Pairing closes the occurrences
+into unoriented loops with a trace of a rotation product per loop.
+Individual traces may be negative.
+
+Equivalently sum ordered lists of $m$ rooted oriented walks,
+allowing immediate reversals, with denominator
+$m!\prod_i 2\ell_i$. Assigning distinct labels back to the
+occurrences of each bond cancels its exponential factorial.
+The labels distinguish the two directions even on a two-step
+loop. Include the factor $\beta^{\sum_i\ell_i}$ and vertex
+weights evaluated on \emph{total} visits. Bounding rotation
+traces by four and using $6\beta/4<1$ proves absolute convergence
+in this range.
+
+Expand each odd-winding sign as $1-2$ and mark the loops
+carrying the second term. For fixed marked visits $v_x$ the
+unmarked series has modified weights $w(d_x+v_x)$. Extract
+$w(v_x)$ at each site. The remaining correction is
+\begin{equation}
+ \frac{w(d+v)}{w(d)w(v)}
+   =\prod_{j=0}^{v-1}\frac{2+j}{2+j+d}.
+\end{equation}
+Each factor is a $d$th moment of a variable on $[0,1]$ with
+density $(2+j)t^{1+j}$. Scale the incident bonds at a site by
+the square root of the product of these independent variables.
+The unmarked sum is exactly the average of a positive partition
+function with these site scalings.
+
+For fixed neighbors the integral over one spin is the spherical
+average of $\exp(c s\cdot h_0)$, increasing in $c\ge0$ by spin
+reversal. Restore the scalings to one site by site. This bounds
+the unmarked partition by the original partition even in a
+frustrated background. It is now legitimate to take absolute
+values on the marked loops alone.
+
+\subsection{Paying for deleted pairs}
+
+If cyclic reduction deletes $k$ reversal pairs from a winding
+loop of length $\ell$, each deletion removes at most one distinct
+site because the core is nonempty. The original loop thus has
+at least $k$ visits beyond the first visits to its sites. The
+combined number of extra visits is at least the sum of those
+bounds. Pay $1/4$ per visit and a further factor $c=2/3$ per
+extra visit. With $x=\beta/4$ the marked-loop sum gives
+\begin{align}
+ \frac{|K_1-K_0|}{K_0}&\le e^{2B}-1,\notag\\
+ B&=2\sum_{\text{rooted directed odd walks}}
+                 x^\ell c^k/\ell .\label{marked}
+\end{align}
+The factor outside the sum is $4/2$ for the trace and direction.
+The exponent gains the factor two from marking. Choosing the
+marked subset separates the factorials of the marked and unmarked
+lists. Reversing the reference twist gives the same bound relative
+to $K_1$. Therefore
+\begin{equation}
+ \frac{|K_1-K_0|}{K_1+K_0}\le\tanh B\le B.
+\end{equation}
+
+To sum the reducible walks, keep the length of the reduced core
+fixed. On the degree-six covering tree let $X=t'/(1+5t'^2)$
+on the small branch. The resolvent between vertices at distance
+$s$ is $(t')^s/(1-6Xt')$ by nearest-neighbor recursion. A primitive
+oriented reduced circuit of length $p_0$, repeated to length $r$,
+defines a deck translation along an axis. Modulo the primitive
+translation there are $p_0$ root sites on the axis and
+$4p_0\,5^{j-1}$ at distance $j\ge1$. The displacement is
+$r+2j$. These exhaust the based lifts in this class since a
+commuting transformation preserves the oriented axis and acts
+by a power of its primitive translation.
+
+Summing the resolvent over these roots gives
+\begin{equation}
+ p_0(t')^r\frac{1+4(t')^2/(1-5(t')^2)}{1-6Xt'}
+ =p_0(t')^r\frac{X}{t'}\frac{\dd t'}{\dd X}.
+\end{equation}
+Integrating against $\dd X/X$ inserts the length divisor and
+yields $p_0(t')^r/r$. Now $2k=\ell-r$. Substituting
+$X=x\sqrt c$ and multiplying by $c^{-r/2}$ in each class gives
+\begin{equation}
+ B=B^{[2]}_n(t),\qquad
+ t=\frac{2x}{1+\sqrt{1-20cx^2}} .
+\end{equation}
+This counts reductions across the seam as well. Each odd winding requires at least $n$ bonds, so Eq.~\eqref{marked}
+gains at least $p^n$ relative to its endpoint upper bound.
+
+\section{Three-color active cycles}\label{cycles}
+
+\subsection{A positive decomposition}
+
+Put $h_-(U)=\min_j h(\omega^j U)$ for $j=0,1,2$ and split each
+factor as
+\begin{equation}
+ e^{\beta h}=e^{\beta h_-}+\beta A,\qquad
+ A=\int_{h_-}^{h} e^{\beta s}\dd s .
+\end{equation}
+Call the second term active. Both terms are nonnegative.
+If every cycle in the active graph has winding zero modulo three,
+assigning center phases along a spanning forest removes the cut
+from all its active bonds. Inactive factors are center invariant.
+Only bad graphs, containing a cycle of nonzero winding modulo
+three, can contribute to the charged Fourier sum. By the triangle
+inequality the ratio in Eq.~\eqref{layerbound} is bounded by the
+bad probability in the full mixture with denominator
+$(K_0+K_1+K_2)/3$. Using one untwisted partition in its place
+would require another estimate.
+
+In each twist choose a shortest bad simple active cycle. An
+active chord would split it into two shorter cycles whose
+windings add to its nonzero residue. Thus every chord is inactive.
+Condition on spins off a proposed cycle of length $\ell$. Sum
+the other statuses and drop inactive chord factors in the
+numerator using $h_-\le0$. At vertex $i$ there are $d_i\le4$
+external bonds. Write $V_i$ for the sum of their Wilson
+exponents and normalize $H_i=e^{V_i}/\int e^{V_i}$. The
+external normalizations cancel. The denominator retains every
+internal bond, including chords, under the product of these
+independent site laws.
+
+\subsection{A variance bound uniform in the external field}
+
+For a site with $d$ external bonds define
+\begin{equation}
+ v_d=C(2db)/C(db)^2-1,\quad v=v_4,\ b=0.507 .
+\end{equation}
+We claim $\|H_i-1\|_2^2\le v_d$. For $V=V_i$ the absolute value
+of $\int V^j$ is bounded by $(d\beta)^j\int h^j$. Indeed each
+product of translated traces integrates to a trace of an invariant
+projector times a tensor product of unitaries, divided by $6^j$
+after expansion into the fundamental and its conjugate. Its
+absolute value costs at most the projector rank divided by $6^j$.
+This argument bounds the signed integral before taking its
+absolute value.
+
+Write $a=\int e^{2V}$, $c=\int e^V$, $D=C(db)$ and $E=C(2db)$.
+Then $1\le c\le D$. In $a-4c$ the linear term integrates to
+zero, the quadratic term cancels, and all later coefficients
+are positive. Hence $a-4c\le E-4D$. The finite check $E<2D$
+for $1\le d\le4$ gives $4D^2\ge E(D+c)$. Consequently
+$a/c^2\le E/D^2$, proving the claim. The zero-field case is
+immediate and log convexity makes $v_d$ increasing.
+
+For the matrix mean $M_i=\int sH_i(s)\dd s$, the two orthogonal
+fundamental blocks have squared norm
+$6\|M_i\|_{\HS}^2\le v_{d_i}$. The expected normalized real trace
+on an internal bond under product site laws is at least
+$-\sqrt{v_{d_i}v_{d_j}}/18$. Jensen therefore bounds the full
+conditional denominator below by
+\begin{equation}
+ \exp\left[-\frac\beta{36}\sum_i(6-d_i)v_{d_i}\right]
+ \ge e^{-\ell\eta},\qquad \eta=bv/18.
+\end{equation}
+The last step uses $(6-d)v_d\le2v$ for each possible degree.
+Removing chords in this denominator would invalidate the count.
+
+\subsection{The cost per active edge}
+
+The central inversion-symmetric function $A$ obeys
+\begin{align}
+ 0.210&\le m_A=\int A\le m_*=0.21255,\notag\\
+ \|A\|_2^2&\le V_*=0.1145,\qquad r=0.0585 .
+\end{align}
+Every nonconstant convolution multiplier has absolute value at
+most $r$. On the fundamental pair it equals
+$r_1=C'(\beta)/\beta\in[1/18,r]$ by center invariance of the
+subtracted term. Other nontrivial dimensions are at least six,
+so Parseval gives $\sqrt{V_*}/6$. The bounds on the integrals
+are justified below.
+
+Let $\calB$ be the spectral absolute value of convolution by $A$,
+with nonconstant part $B$. Translations commute with this
+central operator, as does inversion. Splitting through the polar
+sign, a contraction, bounds the operator norm of the translated
+weighted edge $\sqrt{H_i}A_{ij}\sqrt{H_j}$ by
+\begin{equation}
+ \prod_{l=i,j}\|\calB^{1/2} H_l\calB^{1/2}\|_{\op}^{1/2}.
+\end{equation}
+We use the same letter for a density and its multiplication
+operator. Put $W_*=V_*-(0.210)^2$ and $U_*=W_*-1/18$.
+The kernel of $B$ has squared norm at most $W_*$. Removing
+$18r_1 h$ leaves squared norm at most $U_*$ because
+$18r_1^2\ge1/18$. A fundamental multiplier of convolution by
+the squared modulus of the kernel of $B$ is bounded above by
+\begin{equation}
+ J_*=(18r)^2\int h^3+36r\sqrt{U_*\int h^4}+U_*<W_* .
+\end{equation}
+Expand the square and apply Cauchy--Schwarz to the mixed term.
+Every other multiplier costs at most $W_*$ by the integral norm.
+
+For $f=H_i-1$ the squared Hilbert--Schmidt norm of
+$B^{1/2} f B^{1/2}$ is
+\begin{equation}
+ \iint f(x)f(y)|B(xy^{-1})|^2\dd x\dd y .
+\end{equation}
+One can first truncate the positive spectral expansion. Convergence
+of the kernels in $L^2$ gives convergence of their squared moduli
+in $L^1$, which justifies this identity for bounded $f$.
+The squared norm of $f$ outside constants and the fundamental
+pair is at most
+\begin{align}
+ E_d^*&=C(2db)-2C(db)+1\notag\\
+      &\quad-2db C'(db)+(db)^2/18
+\end{align}
+with $d=4$ here. To see it subtract $1+V_i$ before projection,
+use $\int e^{V_i}\ge1$ and apply Jensen to
+$(e^x-1-x)^2$ over four translates padded by zero. This function
+is convex and increases along each ray from zero. Expanding its
+integral gives the formula. The same argument applies with six
+staples below.
+
+Separate the constant and orthogonal blocks. The two diagonal
+costs are $m_*$ and $D_*=r+\sqrt{J_*v+(W_*-J_*)E_4^*}$,
+and the off-diagonal cost is $\sqrt{m_*rv}$. The largest
+eigenvalue of this scalar comparison matrix is
+\begin{equation}
+ T_*=\tfrac12\left(m_*+D_*+
+             \sqrt{(m_*-D_*)^2+4m_*rv}\right).
+\end{equation}
+For each weighted edge the squared Hilbert--Schmidt norm is at most
+$V_*(1+v)$ by Young's inequality for convolution by $A^2$.
+Use two Hilbert--Schmidt factors and $\ell-2$ operator factors
+in the cycle trace. The result, restoring the denominator and
+powers of $\beta$, is at most $k(\beta T_*e^\eta)^\ell$, where
+\begin{equation}
+ k=V_*(1+v)/T_*^2,\qquad t=b T_* e^\eta .
+\end{equation}
+Every simple unoriented cycle has $2\ell$ directed rooted
+representatives. Overcount by all cyclically reduced walks of
+nonzero winding. Equation~\eqref{walksum} now gives
+$B_n(\beta)\le p^n B^{[3]}_n(t,k)$, since each length is at
+least $n$. The finite bounds give $t<0.137851$ and $k<2.114762$.
+
+\subsection{Integrating the minimum over center rotates}
+
+For reproducibility we detail the nonsmooth part of the Haar
+calculation. Let $M_-(x)=\int e^{xh_-}$. Use torus eigenvalues
+$z,w,(zw)^{-1}$ and normalized angular density equal to the
+squared Vandermonde divided by six. In units $2\pi/3$, equality
+of two rotated real traces can occur only on integer lines in
+the two coordinates or their sum. Indeed equality reduces to
+vanishing of the imaginary part of a rotated trace, and factoring
+the sum of three sines gives the half-angle factors. Test the
+eighteen triangle centroids in a period cell. The region where
+$h$ is the minimum consists of the unit simplex translated by
+$(0,1),(1,0),(1,1)$ and the negatives of these triangles,
+modulo three. Ties are null sets.
+
+For a Laurent frequency $(p_1,q_1)$ let $a=2\pi/3$ and
+$F(j)=(e^{\ii aj}-1)/(\ii aj)$ with $F(0)=1$. Integration on
+the unit simplex gives
+\begin{equation}
+ \frac{e^{\ii aq_1}F(p_1-q_1)-F(p_1)}{\ii aq_1}.
+\end{equation}
+Swap coordinates for $q_1=0$ and use $1/2$ at zero frequency.
+Apply the translation phases, include conjugates, divide by
+nine for the torus and multiply by three for the center choices.
+The Laurent expansion of the density times $h^j$ through
+$j=16$ also recovers the unrestricted walk moments as a check.
+
+The three rotated real traces sum to zero. For the cross term
+in $A^2$, grouping pairs of distinct rotates by the third one
+therefore gives
+\begin{align}
+ \beta m_A&=C(\beta)-M_-(\beta),\notag\\
+ \beta^2\|A\|_2^2&=C(2\beta)-2C(-\beta)\notag\\
+ &\quad+[M_-(2\beta)+2M_-(-\beta)]/3 .
+\end{align}
+Cancel the removable powers before evaluating. Tail allowances
+are $4\cdot2^{17}\beta^{16}/17!$ and
+$8\cdot2^{17}\beta^{15}/17!$ respectively. For the ordinary
+moments in $C$ use the character walk through degree $69$ and
+the geometric remainder $2|x|^{70}/70!$ for $|x|<8$.
+The independent chamber computation with divided differences
+and degree $24$ gives first moments of $h_-$ about
+$-0.21047184902168945$ and $0.05160632039303111$.
+Thus the mean derivative of $A$ at zero is nonnegative.
+Both $A$ and $A^2$ are convex in $\beta$ by their integral
+representations. Endpoint enclosures give the stated uniform
+bounds, with mean and square integral about $0.212494924609$
+and $0.114434906309$ at $b$.
+
+
+\section{Paying for the smaller cube}\label{lower}
+
+Set $F_2=I_2(b_2)/I_1(b_2)$ and $F_3=b_3/18$ and use $F=F_N$
+in this section. The fundamental multiplier satisfies $u\ge pF$.
+In SU(2) the ratio of corresponding series coefficients of
+$I_2(\beta)/\beta$ and $I_1(\beta)$ is $1/[2(j+2)]$ at
+$\beta^{2j+1}$. It decreases with $j$, so cross multiplication
+and pairing indices shows that $u/\beta$ decreases. In SU(3)
+one has $C'\ge\beta/18+\beta^2/216$ and $C-1\le\beta/12$
+by positivity of coefficients and the endpoint check. Division
+gives the claimed lower bound. We use $W_\Lambda(1,1)\ge u$
+in the full, unprojected measure.
+
+\subsection{Trial at period two}
+
+On the $2^3$ slice take the four disjoint straight single windings
+in the chosen direction, including their duals in SU(3). Their
+unnormalized characters are orthonormal, have nonzero charge and
+electric eigenvalue $u^2$. The adjoint trace with a winding
+insertion is nonnegative by the charged projector in the winding
+reading. Since $|P|^2=1+\chi_{\ad}$, each diagonal of $M$ in
+these states is at least $u^2\int W$. Squaring these diagonals
+bounds the time-two charged numerator below by
+$4(N-1)u^4(\int W)^2$. We describe an upper denominator $\mathcal{N}_N$
+giving
+\begin{equation}\label{periodtwo}
+ z_2\ge p^4 y_2,\qquad y_2=4(N-1)F^4/\mathcal{N}_N .
+\end{equation}
+The $\mathcal{N}_N$ in this paragraph denotes a trial normalization only,
+distinct from the directional defects of Eq.~\eqref{defect}.
+
+For SU(3) split the six orientations into the three perfect
+matchings of four axes. H\"older with three equal exponents
+leaves eight independent two-dimensional planes per matching.
+Each normalized $2^2$ plane gives $\sum_r u_r^4$ by character
+orthogonality. By Parseval and minimum nontrivial dimension three,
+the sum over nonconstant multipliers squared is bounded by the
+normalized face variance divided by nine. Raising a bracket at
+least one to $24$ instead of eight is conservative. As
+$\int W\ge1$, one may thus take
+\begin{align}
+ \mathcal{N}_3&=\frac{C(3b)^{32}}{C(b)^{96}}
+       \left[1+\left(\frac{C(6b)/C(3b)^2-1}{9}\right)^2
+            \right]^{24}.
+\end{align}
+All face ratios used here increase by log convexity.
+
+For SU(2) restrict temporarily to the sector neutral under all
+three cuts. Its fraction is at least $1-3z_2$ by the union bound.
+The constant basis vector contributes $a^2=(\int W)^2$ to this
+second trace. Every other joint-neutral state has energy at least
+four. A two-link fundamental winding would be charged and a
+single edge cannot end in singlets. The two vacuum strips cost
+at most $2u^4 G$ with $G\ge\int W^2$. On the remainder use
+$2D_iD_j\le D_i^2+D_j^2$ on the electric multipliers and complete
+the other index. This costs at most $(K_*-1)G$ if $K_*$ bounds
+the joint-neutral diagonal with squared multipliers.
+
+To compute $K_*$ use Eq.~\eqref{diagonal}. Drop the white rank
+constraint except for parity and replace squared multipliers by
+$x^j$ with $x=u^2$. At each black vertex integrate the product
+of six kernels in Eq.~\eqref{poisson}. Average over the four
+white parity bits and the three cut bits. The two parallel links
+to a white neighbor have the sign of its bit with the cut bit
+toggling one of them. This enforces precisely the remaining
+parity and flux conditions. The constant occurs once.
+
+With $\rho(b)=C(2b)/C(b)^2$ we can take
+\begin{equation}
+ G=\rho(b)^{24}\rho(2b)^8
+       \frac{\left(\int P_{u(2b)^2}^4\right)^2}{1-u(4b)^4}.
+\end{equation}
+Squaring the spatial weight gives the first ratio. Read the
+resulting three-dimensional partition at time two and apply the
+same squared-multiplier inequality. The two black vertices on
+the square slice now have degree four. Dropping white parity gives
+the two fourth-power integrals. The remaining two-dimensional
+partition is bounded by the geometric series using $u_j\le u^j$.
+The production calculation uses $32$ sine nodes
+$\theta_j=\pi j/33$ of weights $2\sin^2\theta_j/33$, exact
+through degree $63$ in $\cos\theta$ by discrete orthogonality.
+For $d$ kernels, domination at $x=1/2$ bounds the discarded
+quadrature and integral tails together by
+$2\cdot12^d(2x)^{63}$. The independent calculation uses $48$
+nodes and discards degrees from $96$ onward.
+
+The joint-neutral trace divided by $a^2$ is thus at most
+$A=1+G(K_*-1+2u^4)$. If $1-3z_2>0$, comparison with the
+charged trial gives $4u^4(1-3z_2)\le z_2 A$. Otherwise the same
+inequality is automatic. This explains the extra $12u^4$ in
+$\mathcal{N}_2=A+12u^4$, evaluated at the endpoint in Eq.~\eqref{periodtwo}.
+
+\subsection{A lower envelope for every longer winding}
+
+Condition on all links other than a straight winding line.
+No plaquette contains two of the line links, so the conditional
+law factors with six staples per link. In SU(2) the conditional
+density is a translated Wilson weight of strength at most
+$6b_2$. In SU(3) apply the six-bond residual estimate of
+Sec.~\ref{cycles} and orthogonality in the adjoint of dimension
+eight. The adjoint Fourier matrices have operator norms at most
+\begin{equation}
+ \delta_2=I_3(6b_2)/I_1(6b_2),\qquad
+ \delta_3=\sqrt{E_6^*/8}.
+\end{equation}
+Both are below one. Multiplying along the line and bounding
+the trace yields
+\begin{equation}
+ \E |P|^2\le M=1+(N^2-1)\delta_N^3\qquad (L\ge3).
+\end{equation}
+This conditioning is in the unprojected law. Conditioning after
+a Fourier projection would have no such product argument.
+
+Apply Eqs.~\eqref{open} and \eqref{pair} at $R=T=1$.
+Then $(pF)^L\le W_\Lambda(1,1)^L\le\E[\overline{P(0)}P(1)]$.
+In the rotated reading insert sector projectors. For $a=1/L$
+scalar H\"older on the squared matrix elements bounds a term
+joining $j$ and $j+1$ by $m_j^{1-a}m_{j+1}^a$, where
+\begin{equation}
+ m_j=\Tr(P_j\T^L |P|^2)/\Zp .
+\end{equation}
+Normality of multiplication identifies the two sums. Their
+total over sectors is at most $M$, and each charged $m_j$ is
+at most $q_0=N^2z_L/(N-1)$ by conjugation and $|P|\le N$.
+
+We claim
+\begin{equation}\label{lowerflux}
+ z_L\ge p^{L^2} y_L,\quad
+ y_L=\frac{(N-1)F^{L^2}}{N^2(2.01)^L M^{L-1}}
+ \quad(L\ge3).
+\end{equation}
+Otherwise $q_0<F^{L^2}<M$ and $q_0^{1-a}<0.01$ since
+$F<0.2$. The two terms incident to the neutral sector cost at
+most $2M^{1-a}q_0^a$ in total. The only possible remaining
+term joins two charged sectors and costs at most $q_0$.
+This implies $(pF)^L\le2.01 M^{1-a}q_0^a$. Taking the $L$th
+power contradicts the assumed failure of Eq.~\eqref{lowerflux}.
+This sharper estimate is useful precisely at the first odd size.
+
+\section{Comparison at all integer sizes}\label{tail}
+
+\begin{table}[tbp]
+\caption{\label{fluxnums}Numerical inputs and values of
+$Q_L/[(1-Q_L)y_L]$ at the two flux endpoints. Decimals here
+are approximate. Strict tests use the interval values.}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity&SU(2)&SU(3)\\
+\midrule
+$t$&0.166610927208&0.137850155846\\
+$k$&1&2.114761516554\\
+$F$&0.150189270802&0.028166666667\\
+Trial denominator&1.199265206302&4.622714038585\\
+$M$&1.089375657541&1.206781741260\\
+\midrule
+$L=2$&0.452964504079&0.581156762403\\
+$L=3$&0.793109099846&0.725330884904\\
+$L=4$&0.001706959416&0.001744811189\\
+\midrule
+$\gamma$&0.680061496127&1.109149700607\\
+$J$&0.480000115931&0.477824746630\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[tbp]
+\centering\includegraphics[width=.97\textwidth]{figures/flux.pdf}
+\caption{\label{figflux}Endpoint comparison bounds, with circles for
+SU(2) and squares for SU(3). The small-size panel offsets the two
+symbols slightly and marks the target $0.80$. The logarithmic panel
+uses the same bounds from $L=4$ through $24$. The curves connect
+integer evaluations only. The analytic tail overlaps the last
+evaluation. These quantities majorize ratios of flux fractions.}
+\end{figure*}
+
+For each group evaluate the full transverse sums of
+Eq.~\eqref{walksum} for $2\le L\le24$. An alternative computation
+uses the reciprocal small root $1/(a+\sqrt{a^2-1})$ for
+$e^{-a_{ij}}$ with $a=\cosh a_{ij}$. The two independent
+tests at each size are
+\begin{equation}\label{twotests}
+ Q_L<0.005,\qquad Q_L<0.795 y_L .
+\end{equation}
+Table~\ref{fluxnums} and Fig.~\ref{figflux} display the numerical
+comparison. The largest upper ratios occur at $L=3$, about
+$0.7931091$ and $0.7253309$, respectively. These peaks belong to
+the envelopes. No maximum location for the actual physical ratios
+is inferred.
+
+For $n=2L\ge48$ let $a_0=a_{00}$ and put $c_N=4,1$ for two and
+three colors respectively. Use $k=1$ in the two-color formula.
+The check $e^{-48a_0}<1/2$ and the elementary log series give
+\begin{align}
+ B_n(b)&\le2kc_N n^2 e^{-a_0 n}\le e^{-\gamma n},\notag\\
+ \gamma&=a_0-\log(2kc_N48^2)/48 .
+\end{align}
+Indeed $\log(2kc_N n^2)/n$ decreases on this range. The
+exponents exceed $0.680$ and $1.109$, so
+$Q_L\le(N-1)e^{-4\gamma L^2}<0.005$. Factoring the denominator
+in Eq.~\eqref{lowerflux} gives
+\begin{align}
+ Q_L/y_L&\le 2J^{L^2},\notag\\
+ J&=\frac{e^{-4\gamma}}F(2.01MN^2)^{1/24}<1/2 .
+\end{align}
+Here $L^2/24\ge L$ absorbs the linear powers. Thus the tail
+implies the second inequality of Eq.~\eqref{twotests} as well.
+Dividing Eq.~\eqref{upperflux} by the smaller-cube lower bound,
+for every $0<p\le1$ we obtain
+\begin{equation}
+ \frac{z_{2L}}{z_L}\le p^{3L^2}\frac{0.795}{0.995}<0.80 .
+\end{equation}
+This proves Theorem~\ref{fluxthm}. The powers of $p$ are needed
+even though the worst numerical test is an endpoint computation.
+No assertion of monotonicity of the physical ratio in coupling
+was required.
+
+For comparison the same procedure with the trial endpoint
+$0.612$ in two colors or $0.510$ in three colors fails at
+$L=3$, with upper ratios near $1.05365449$ and $1.18072433$.
+Failure of a sufficient estimate does not disprove contraction.
+There is also a stronger consequence inside the smaller intervals.
+On even cubes the unsimplified large-$n$ bound decays as
+$(N-1)\exp[-(\gamma+\log(1/p))n^2]$. Applying Eq.~\eqref{rect}
+and using the periodic limit of Theorem~\ref{main} gives area
+exponent at least $\gamma+\log(1/p)$. This uses the full
+winding estimate. Iterating a constant ratio alone would give
+only a power law in side length.
+
+
+\section{First doubling of the full purity}\label{scan}
+
+\subsection{Observable and thermodynamic integration}
+
+We record a separate numerical experiment for four-dimensional
+SU(2), SU(3), compact U(1) and five-dimensional SU(2). In the
+last case use $d-1=4$ spatial directions. The abelian weight
+uses $h=\cos\theta$. The quantity of interest is
+\begin{equation}
+ \Delta=\log(\law_2/\law_1)=D_1-D_2 .
+\end{equation}
+Here a positive sign means increased purity upon doubling. The
+use of a log ratio avoids division by a noisy small defect.
+Neither this sign nor the ratio of two full traces represents the
+one-cut electric fraction. Other investigations of compact U(1)
+and five-dimensional SU(2) employ different ensembles and
+diagnostics~\cite{u1,five}.
+
+Let $\bar h_{t,L}$ be the volume mean of the normalized real
+plaquette at time length $t$ and spatial side $L$. Differentiating
+the two log partitions gives
+\begin{align}
+ D_n'(\beta)&=d(d-1)n(2n)^{d-1}\notag\\
+ &\quad{}\times\bigl(\E\bar h_{n,2n}-\E\bar h_{2n,2n}\bigr).
+ \label{integrate}
+\end{align}
+The two terms have identical total face counts after doubling
+the first. Both defects vanish under product Haar. We integrate
+Eq.~\eqref{integrate} from zero by composite Simpson panels
+on an integer coupling grid. Each reported value combines
+the four geometries for $n=1,2$ within a single replicate before
+means and errors are calculated.
+
+At time one the temporal links are independent self-links.
+A spatial link occurs twice in its temporal plaquette. A linear
+staple update would omit its quadratic self term. The simulation
+uses a symmetric Metropolis proposal evaluating the complete
+self term and the spatial staples there. Temporal links still
+have linear staples. At period two the parallel bonds are distinct.
+The ordinary SU(2) update samples the scalar quaternion coordinate
+with the Haar square-root acceptance and uniform vector direction.
+U(1) uses rejection against a uniform phase. SU(3) refreshes
+three embedded SU(2) subgroups successively. The corrected
+implementation compared the subgroup scalar with direct
+multiplication on $200$ random cases before production. An
+earlier pilot contributes no measurements.
+
+\subsection{Design and sign comparison}
+
+The primary run comprises $10560$ chains and $41113600$ sweeps
+including warmup. There are four identity and four disordered
+starts per nonzero node and geometry. Disordered SU(3) links
+use nine embedded Haar rotations without an assumption of
+exact Haar initialization. Separate seeded streams are used.
+The coarse-to-fine changes of step are recorded in
+Table~\ref{meshes}. A second run shares the implementation and
+mesh, with fresh streams, two starts of each type and half the
+warmup and measurement lengths. This gives $5280$ chains and
+$10278400$ sweeps. Both give $113$ reported points.
+
+\begin{table*}[tbp]
+\caption{\label{meshes}Integration panels. A pair $(b,\delta)$
+denotes the upper endpoint and step of a panel starting at zero
+or at the preceding endpoint. Reporting begins at the end of the
+first panel.}
+\centering
+\begin{tabular}{@{}llr@{}}
+\toprule
+Theory & Successive pairs $(b,\delta)$ & Points\\
+\midrule
+4D SU(2)&$(1.0,0.05)$, $(2.6,0.025)$&33\\
+4D SU(3)&$(4.0,0.125)$, $(6.0,0.05)$&21\\
+4D U(1)&$(0.8,0.025)$, $(1.3,0.0125)$&21\\
+5D SU(2)&$(1.4,0.05)$, $(1.6,0.0125)$, $(1.66,0.0025)$, $(2.0,0.01)$&38\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[tbp]
+\centering\includegraphics[width=.98\textwidth]{figures/scan.pdf}
+\caption{\label{figscan}Estimated $\Delta$ in the primary run.
+Each curve averages four integrated estimates for one choice of
+start. Points share integration prefixes. The horizontal zero line
+indicates equal purities. The different vertical scales show
+the large start dependence in five dimensions alongside the much
+smaller abelian signal. The connecting segments have no status as
+equilibrium interpolation.}
+\end{figure*}
+
+\begin{table*}[tbp]
+\caption{\label{signs}Selected first-doubling estimates with pooled
+sample standard errors. The coupling pairs were selected from the
+primary scan using agreement of replicate signs. The second sample
+uses those same couplings. Errors are descriptive.}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Primary run}&\multicolumn{2}{c}{Fresh streams}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Theory & $\beta_-,\beta_+$ & $\Delta_-$&$\Delta_+$&$\Delta_-$&$\Delta_+$\\
+\midrule
+4D SU(2)&$2.150,2.250$&$1.033\pm0.124$&$-1.319\pm0.120$&$1.105\pm0.244$&$-1.353\pm0.305$\\
+4D SU(3)&$5.400,5.600$&$7.354\pm0.282$&$-3.685\pm0.380$&$7.134\pm0.760$&$-4.152\pm0.912$\\
+4D U(1)&$0.950,0.975$&$0.540\pm0.076$&$-1.688\pm0.099$&$0.421\pm0.235$&$-1.983\pm0.363$\\
+5D SU(2)&$1.575,1.600$&$9.525\pm0.287$&$-3.997\pm0.304$&$9.417\pm0.905$&$-4.041\pm0.899$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All four estimated means change sign on the first doubling
+$n=1\to2$ as the coupling increases across the indicated pairs
+(Table~\ref{signs}). In the primary run all eight signs agree at
+each selected endpoint. The signs persist under leave-one-out
+averaging, splitting by start and using either temporal half.
+The fresh U(1) run moves the last unanimously positive point
+from $0.950$ to $0.925$. One fresh replicate at $0.950$ is
+$-0.083953$. Thus the boundary selected by unanimity is
+sensitive to the sample even though the sign of the mean
+repeats. The other three unanimous pairs repeat.
+
+The most serious qualification is the five-dimensional split in
+Fig.~\ref{figscan}. At $\beta=2.0$ the disordered and identity
+means are $-34.672$ and $-25.104$ in the primary sample and
+$-40.191$ and $-19.421$ with fresh streams. This is substantial
+start dependence consistent with unresolved hysteresis.
+Separate starts alone cannot establish hysteresis or demonstrate
+tunneling. Even for four-dimensional SU(3) at $6.0$ the primary
+split is $-6.092$ against $-7.467$. Persistent discrepancies at
+earlier nodes enter all subsequent integrals.
+
+\subsection{Uncertainty of a cumulative diagnostic}
+
+The tabulated error is the sample standard deviation over
+integrated replicates divided by the square root of their number.
+For the primary design with fixed equal allocation and independent
+streams, the within-start variance estimate of the mean is
+$(s_{\rm hot}^2+s_{\rm cold}^2)/16$. The pooled value can include
+variation between starts. Neither accounts for a shared bias
+from insufficient equilibration. The two half-chain summaries
+cannot determine an integrated autocorrelation time.
+
+In table order, changing to a grid with every second node and a
+terminal trapezoid when necessary changes the primary estimates
+by at most $0.346,0.353,0.343,0.681$. The maximum discrepancies
+with fine-grid trapezoids are below $0.080,0.076,0.094,0.165$.
+These are sensitivity measures. Common integration prefixes
+correlate points and changing the mesh changes the noise as well.
+The pooled errors give no simultaneous coverage for the selected
+pairs. Exponentiating a mean log ratio gives a nonlinear plug-in
+estimate. No equilibrium crossing bracket, exact zero, phase
+transition or asymptotic monotonicity follows from this scan.
+
+\section{Checks and limits of the computation}\label{evidence}
+
+\subsection{The chain of numerical evidence}
+
+The accompanying archive separates the two-step recoupling
+calculation (A) from the transfer and flux calculation (B).
+The two source manifests verified $177/177$ and $91/91$ files,
+or $268/268$ in total. The direct dependency lists verified
+$57/57$ and $46/46$ entries. Six earlier manifests account for
+$139+59+583+166+56+50=1053$ further successful file checks.
+These are counts of manifest entries, with possible shared content.
+Hashes establish consistency with a particular set of inputs.
+They cannot establish completeness of its mathematics.
+
+The $305+72=377$ additional closed cells agree in all $377$
+cases across three machines and two working precisions, $256$
+and $512$ bits, with FLINT/Arb~\cite{arb}. The comparison uses
+the integer ceilings, including the first failed refinements as
+separate controls. Recomputing a ceiling from common input
+tables tests its implementation but cannot detect a common
+omitted term. Independent calculations used a different parity
+enumeration, Bessel and chord evaluation, Weyl alternation and
+explicit three-index twist sum. They reproduce the extensions,
+the time schedule and the area budgets. The archive includes
+the numerical ledgers and independent routines.
+
+For SU(2) the signed layer program is based on the pinned sources
+in Ref.~\cite{canli}. Each layer is expanded on alternating
+disjoint squares. Inserting a complete intermediate invariant
+basis relates the two four-leg pairings by unitary recoupling.
+Triangle inequalities bound intermediate labels after the face
+cut. A missing pair contribution has bound
+$\sqrt{d_p\tau_a\tau_b}$ by Cauchy--Schwarz, where $d_p$ is the
+product of the intermediate dimensions and $\tau$ the omitted
+weighted norm obtained by completing one basis before subtracting
+the retained squares. The doubled-coupling integral controls
+that completion. This estimate requires coverage of the
+directional blocks and correctness of the signed contractions.
+
+The exact checks include $90$ rational $6j$ entries with weighted
+orthogonality and $897594$ captured $9j$ values, including $10068$
+zeros. A complete test of the captured calls does not prove that
+every required call was captured. The layer error calculation
+uses binary64 terms with absolute majorants. At $k$ roundings the
+allowance $1.01k\,2^{-53}$ is used over the certified range.
+It requires normal-range arithmetic, the stated operation counts
+for contractions and library dot products, and no unsafe
+reassociation. A fresh calculation of historical layers changed
+some fields by up to about $8.53\times10^{-14}$, with unchanged
+final ceilings in all $414$ recombined rows at both precisions.
+
+The main and doubled face cutoffs are twice-spins nine and ten.
+If $\eta$ bounds the omitted face weight and $w_{\min}$ the
+positive minimum, the doubled auxiliary guard $0.8$ is usable
+because the full factor $(1-\eta/w_{\min})^{-4}-1$ is retained.
+For eight faces the corresponding exponent is eight. The
+factorial tail from label $34$ is bounded using
+$35(2.08)^{34}/34!$ times the geometric factor, below $10^{-20}$.
+For differentiated main cuts the ratio from label ten is at most
+$(1.04/2)12/11^2<0.052$. The geometric bound gives first and
+second label moments below $11$ and $125$. The derivative
+allowances are $200\delta$ and $20000\delta$ for the eight-face
+relative error $\delta$. These estimates refer to the full
+relative errors before the directed endpoint choices.
+
+For SU(3) replays matched $9916$ six-leg and $45560$ twelve-leg
+entries. The $208283$ directed decimal comparisons found no
+downward conversions. The $2.43$ node uses degree-five and
+degree-seven product data and a $96$-point torus grid after
+a degree-nine cut. The frequency bound $10\cdot9+4<96$ ensures
+exactness for the retained polynomial. The remaining dimension
+tail and upward MPFR conversion are separate requirements.
+Rebuilding six vertex artifacts using all thirteen partitions
+gave five byte matches and one change confined to elapsed time.
+Earlier nodes and invariant bases remain shared inputs.
+
+Each of the three nodes supplies $79$ second-norm and $79$
+fourth-norm entries. Upward input roots feed positive binary64
+products. Factors above $10^{-16}$ keep squared eightfold
+products in normal range. Power-of-two scaling and raising very
+small convolution components to $10^{-50}$ protect later squares.
+For unit roundoff $\epsilon=2^{-53}$, serial relative error
+$n\epsilon/(1-n\epsilon)$ at $n=3^{14}$ is below
+$5.32\times10^{-10}$. Inner sums have at most $59049$ terms.
+The calculation pads by $1+10^{-8}$ and rounds up in units
+of $10^{-14}$ under the stated model for the remaining operations.
+An extended-precision calculation with half the padding stayed
+within all $474$ ceilings. It too shares the input roots.
+
+\subsection{Formal implications and negative controls}
+
+Lean 4.37.1 checked $106/106$ declarations in A and $104/104$
+in B, with zero admitted proofs. The $210/210$ total includes
+$92$ shared short names and $118$ distinct short names. Five
+and fourteen declarations respectively report no axioms. The
+others use only propositional extensionality, classical choice
+and quotient soundness. All $49$ renamed positive controls
+compiled. The $29+20=49$ live changes failed in the source
+ranges of the altered proofs. A failure of a tactic or a type
+mismatch shows sensitivity of that proof to the change. It
+does not establish the negation of the altered statement.
+
+The grid proofs test that each cell has positive width, joins its neighbor and meets the cap. The $305$ two-color additions
+are split into chunks of $100,100,100,5$. The $72$ three-color
+additions form one block. The preceding two lists in B check
+$92$ and $31$ additions. None of these declarations constructs
+a physical partition enclosure. The theorem
+\dat{shared\_channel} uses a supplied Cauchy bound.
+\dat{parseval\_block} checks scalar moment interpolation
+given a second-moment inequality. The finite Fourier derivation
+in Lemma~\ref{moment} remains analytic.
+
+In particular \dat{all\_sizes} assumes comparison with positive
+lower and nonnegative upper envelopes, the finite estimates,
+the tail and the coupling transport. For example $p=1$,
+$y_L=z_L=2^{-L^2}$, $Q_L=2^{-4L^2}$ and $J=1/2$ supply a
+nonempty scalar example. The Wilson bounds require the spin
+integrals above. The theorem \dat{finite\_trigger} assumes
+realizable spectra, update derivations and rate budgets over the
+fitting geometries, the flux start and iteration, convergence,
+charged comparison and spectral moment control. Its abstract
+hypotheses even allow degenerate zero-excitation data. Its
+existential area conclusion does not compute Table~\ref{bounds}.
+The action, truncation estimates and numerical executables are
+outside these formal statements. This is conditional formal
+coverage of selected steps.
+
+The public verifiers require their manifests, reject duplicates
+and refuse optimized Python. They regenerate every displayed
+simulation field and independently regroup the raw measurements.
+All nine deliberately altered and resealed evidence cases were
+rejected. They include one-machine cell changes, a missing
+fourth-moment row, guard changes, a modified tension floor, an
+altered flux comparison, a damaged scan row and a first summary
+difference replaced by $999$ in place of $2.578604979$.
+Six additional controls cover missing or duplicate manifests
+and disabled assertions. These checks are designed to detect
+specific failures. They offer no protection against coordinated
+replacement of the programs and all their evidence.
+
+\subsection{Why the coupling endpoints are real-variable bounds}
+
+A comparison with absolute polymer expansions helps locate the
+source of the gain. The identity value and nonnegative character
+coefficients give $\|f_\beta-1\|_\infty=t=e^\beta/C-1$.
+A connected set of $k$ occupied faces costs at most $t^k$.
+Each face has at most twenty neighboring slots from four links
+with five other faces at each. Deterministic exploration embeds
+rooted connected sets in ordered slot trees. Their weighted
+root sum is at most $M$ for a weight per face at most
+$M/(1+M)^{20}$ by iteration of the tree recursion.
+
+In a scalar Koteck\'y--Preiss test~\cite{kp}, incompatibility
+meets at most $21k$ sites. Use $21M\le a$ and
+$te^a\le M/(1+M)^{20}$. Differentiation at $a=21M$ gives the
+optimum $a=\sqrt{421}-20$. With the clique estimate of
+Fern\'andez and Procacci~\cite{fp}, assign each incompatible
+polymer to its first site. Those at one site are a clique.
+Dropping exclusions between sites bounds the independence
+polynomial by $(1+M)^{21k}$. Thus $t\le M/(1+M)^{41}$ suffices,
+maximized at $M=1/40$. The resulting activity thresholds are
+about $0.009025968618$ and $0.009083673749$. These two tests
+discard the link selection rules that enter the trace method.
+
+One can also keep signs on a finite family of connected shapes.
+Attach up to three elementary cubes to one face in distinct
+signed transverse directions. Haar integration over each
+five-face complementary disk leaves $1+g(U)$, with
+$g=\sum_{r\ne0}d_ru_r^5\chi_r(U)$. Under the central face law
+let $M_j=\int f_\beta g^j$. The second and third connected parts
+are $M_2-M_1^2$ and $M_3-3M_1M_2+2M_1^3$. For the third the
+enclosures in trillionths are $[-2386,-2385]$ at SU(2)
+$1.025049$ and $[25,26]$ at SU(3) $2.40$. These local
+cancellations supply no summability estimate over all remaining
+connected shapes. An infinite-volume series radius would require
+a specified complex variable and control of coefficient growth
+or singularities. The real transfer inequalities do not provide
+that information.
+
+\section{Conclusions}
+
+The full excited trace is what permits a comparison of arbitrary
+periodic aspect ratios. The neutral vacuum survives a change
+of reading, and the same trace estimate controls the increase
+of the two transverse periods needed in the area argument.
+Two distinct finite calculations improve the initial estimate.
+In two colors the interference cost is confined to the common
+entries of two product expansions. In three colors matched
+period sums survive a fourth-moment average, with a uniform
+bound paying for the nested squares.
+
+On the smaller coupling intervals, projection at every time
+step turns a spatial winding cost into an area exponent. A
+lower bound on the smaller cube then gives a strict ratio even
+at odd sizes. Extending that comparison to the full intervals
+of Table~\ref{bounds} remains open. The measured first doubling
+of full purity is a separate finite-volume diagnostic. Neither
+its sign nor a small charged fraction controls neutral excited
+states. The results leave the continuum scaling problem open.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

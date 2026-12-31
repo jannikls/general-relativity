@@ -1,0 +1,1331 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[vmargin=1in,hmargin=0.90in,columnsep=0.27in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Self-similar collapse, free-boundary stability and I-Love-Q bounds in four-dimensional Einstein-Euler theory}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\allowdisplaybreaks[2]
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\pdfminorversion=7
+\newcommand{\e}{\mathrm e}
+\newcommand{\Ib}{\bar I}
+\newcommand{\Qb}{\bar Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\pa}{\partial}
+\newcommand{\ssec}[1]{\subsection{#1}}
+\makeatletter\newcommand{\rows}[1]{\@@input #1.tex }\makeatother
+\begin{document}
+\title{Self-similar collapse, free-boundary stability and I--Love--Q bounds\texorpdfstring{\\}{ }
+in four-dimensional Einstein--Euler theory}
+\author{Jannik Schilling}
+\noaffiliation
+\date{31 December 2026}
+\begin{abstract}
+A sonic point and a stellar surface both select solutions of singular ordinary differential equations. We use absolute bounds on Taylor tails to continue from these boundaries and to distinguish local existence results from numerical spectral evidence. For radiation collapse we enclose an analytic similarity profile and two real spherical modes. Separate profiles exhibit a transverse exchange of sonic directions and a fold of outgoing null directions. For energy polytropes with exponents $2$ and $5/3$, differentiation of hydrostatic equilibrium, a node test and a boundary flux identity prove a downward crossing of the lowest radial squared frequency at each enclosed mass turn. We compute $53$ quadrupolar response rows, with $265$ absolute interval widths at most $2\times10^{-42}$. At tidal deformability $1000$, five causal models span $10.00777\%$ in dimensionless inertia and $18.27638\%$ in spin quadrupole. Two have numerically negative lowest radial eigenvalues. The three with positive estimates span $2.02107\%$ and $3.90098\%$. At $100000$ the five estimates are positive and the spreads are $6.61316\%$ and $13.17827\%$. We justify selection of the singular incompressible limit from finite central pressure. Coupled polar oscillations are reported separately as numerical candidates.
+\end{abstract}
+\maketitle
+\raggedbottom
+\spaceskip=.25em plus .16em minus .09em
+\rightskip=0pt plus .12em
+
+\section{Which boundary data select the solution?}\label{intro}
+Consider two uses of a vanishing denominator in relativistic hydrodynamics. In collapse, the speed of a sound characteristic relative to a similarity surface vanishes. A regular solution must satisfy a compatibility condition there. In a static star the sound speed itself can vanish. The free boundary then moves with the fluid, and the allowed perturbation is selected by a limiting flux. Either calculation can give a small shooting residual for the wrong solution if the singular end is displaced or its boundary data are imposed only approximately.
+
+This paper develops the two calculations together. The common object is an analytic germ with some free data, an ordinary propagation on an open interval and a finite-dimensional matching condition. The questions that can be answered depend on the last step. A zero of a vector mismatch can isolate a background. A sign change of a real frequency determinant guarantees existence. A signed derivative of a boundary flux can establish a change of stability. For a complex outgoing wave, the sign test is unavailable and an accurate zero of a truncated determinant has a different evidentiary status.
+
+Our convention is $G_{\rm Newton}=c_{\rm light}=1$, signature $(-,+,+,+)$ and
+\begin{align}
+ G_{\mu\nu}&=8\pi T_{\mu\nu},&
+ \nabla_\mu T^{\mu\nu}&=0,\\
+ T_{\mu\nu}&=(\rho+p)u_\mu u_\nu+p g_{\mu\nu},&
+ u^\mu u_\mu&=-1 .
+\end{align}
+Throughout, $\rho$ is total energy density. This choice matters both for hydrostatic balance and for the compression coefficient in the radial operator. The scale-free law $p=\kappa\rho$ and the star law $p=K\rho^\Gamma$ are used in different problems. There is no assumption that the collapsing spacetime settles to any of the stars in the tables.
+
+\ssec{Collapse, regularity and scale selection}
+Evans and Coleman \cite{EC} found a radiation similarity region and numerical mass scaling. Koike, Hara and Adachi \cite{KHA,HKA,KHAfluid} related scaling to a perturbation eigenvalue, already obtaining $0.3558019$ for the exponent. Maison \cite{Maison} established substantial dependence on the equation of state in numerical shooting. The precision sought here concerns a specific analytic boundary-value problem. Interpreting a reciprocal eigenvalue as the exponent observed in a nonlinear evolution needs additional dynamical hypotheses.
+
+A weak discontinuity, a nonspherical smooth mode and an escaping light ray probe different properties. Neilsen and Choptuik \cite{NC} located a degenerate sonic node near $1+\kappa=1.8896244$. Harada \cite{Harada} related a change of sonic direction to the stability of derivative jumps. Gauge-invariant stellar perturbations were developed by Gundlach and Mart\'in-Garc\'ia \cite{GMG}. The change near $\kappa=0.49$ in Gundlach's revised calculation \cite{Gundlach} is a smooth polar quadrupole. The low-pressure axial dipole has yet another criterion. Clark and Pimentel \cite{CP,CPtwo} discuss the distinction between regular and analytic crossing and the difficulty of detecting selection in a large-dimension expansion.
+
+Ori and Piran \cite{OP,OPtwo} studied the causal structure of self-similar fluid collapse. Harada \cite{HarReview} records the numerical scale $0.0105$ on the low-pressure branch. Guo, Had\v{z}i\'c and Jang \cite{GHJ} constructed relativistic Larson--Penston solutions for sufficiently small sound speeds and treated null escape and asymptotically flat data. Here an enclosed double direction and its unfolding determine the number of nearby constant similarity directions. Establishing global visibility at a specified pressure requires control beyond that local construction.
+
+\ssec{Stars and their response}
+At a free boundary one can change the central density and ask two distinct questions. Does the total mass increase? Does a particular radial eigenvalue become negative? Chandrasekhar's pulsation theory \cite{Ch} makes the second a variational question. The turning point principle of Had\v{z}i\'c and Lin \cite{HL} relates changes of stability to the geometry of the mass--radius curve under hypotheses on the equation of state. Saad and collaborators \cite{Poly} find critical pressure ratios near $0.42$ and $0.20$ for the two indices studied below. We prove local results directly for the two power laws, including the endpoint $\Gamma=2$.
+
+The connection with quadrupolar response is easiest to see by fixing the dimensionless tidal deformability $\Lambda$. Yagi and Yunes \cite{YY,YYlong,YYrev} showed how tightly inertia and spin quadrupole are related to this observable over important classes of stars. Their discussion of soft polytropes already shows the sensitivity of the comparison to sample choice. A sound-speed cut alone does not remove configurations beyond a mass turn. We compute finite ranges at common $\Lambda$, then examine the radial spectra of the actual witnesses. This keeps the static inequality independent of the accuracy of the stability classification.
+
+\ssec{Guide to the results}
+Sections~\ref{engine}--\ref{matching} give the analytic and arithmetic tests. Sections~\ref{collapse}--\ref{fold} apply them to collapse, with separate discussions of gauge, harmonics and causal continuation. Sections~\ref{star}--\ref{cow} prove the local stellar results. Sections~\ref{static}--\ref{selection} develop the response calculation, including a limiting problem with infinite central pressure. Sections~\ref{polar}--\ref{numerical} give the coupled polar equations and the numerical tests. The appendices specify how to read the enclosures and reproduce the calculations.
+
+We use \emph{certified} for an inequality or existence statement following from the analytic reductions and outward-rounded tests. The mathematical steps include compactness, gauge recovery, endpoint selection and Sturm theory. The programs check the finite inequalities on which those arguments depend. The proof is computer assisted and has not been formalized in a proof assistant.
+
+
+\section{Taylor continuation at a singular end}\label{engine}
+\ssec{The exact data behind a ball}
+Let $Y$ have $m$ components and consider
+\begin{equation}
+ xY_x=F(x,Y;\mu),\qquad F(0,Y_0;\mu)=0 .
+ \label{sing}
+\end{equation}
+Parameters $\mu$ can range over a closed box. Compatibility is an identity of the underlying exact data for each $\mu$. It frequently constrains the components of $Y_0$ to a curved subset of their joint interval box. An interval residual containing zero is only a consistency check. It cannot replace this identity.
+
+Write $x=x_0+ht$ with signed $h$ and $|t|\le1$. In the algebra $\mathcal A$ of absolutely summable Taylor coefficients,
+\begin{equation}
+ \norm{u}_1=\sum_{j\ge0}|u_j|,
+ \qquad \norm{uv}_1\le\norm{u}_1\norm{v}_1 .
+\end{equation}
+A model $(p,e)$ represents an exact polynomial prefix through degree $N$ in coefficient balls and a tail $u$ supported above $N$ with $\norm u_1\le e$. It gives the same absolute tail allowance at either end of the disk. In particular a series computed towards the interior can be used on the other side of a sonic point if the disk covers both evaluations.
+
+The algebraic rules used below have a short proof. For two inputs $(p,e)$ and $(q,d)$, the product tail is bounded by
+\begin{equation}
+ \norm{(pq)_{>N}}_1+\norm p_1d+\norm q_1 e+ed .
+ \label{prod}
+\end{equation}
+All four terms are necessary when both factors have uncertain high coefficients. For division, form the formal quotient $v$ through $N$ and the margin
+\begin{equation}
+ \delta_q=|q_0|-\norm{q-q_0}_1-d .
+\end{equation}
+Use a lower bound for $|q_0|$ and upper bounds for the norms. If $\delta_q>0$, the quotient tail is bounded by
+\begin{equation}
+ \frac{\norm{(vq)_{>N}}_1+e+\norm v_1 d}{\delta_q}.
+ \label{division}
+\end{equation}
+Indeed, for each compatible exact prefix the residual through $N$ vanishes by construction. The high residual has the indicated numerator as norm bound. The inverse of the full denominator has norm at most $1/\delta_q$ by geometric expansion about $q_0$. Multiplying the high residual by this inverse leaves its support above $N$. This explains why interval overestimation of the low residual is immaterial. The exact quotient recursion must have been used.
+
+\ssec{Prefix and tail solve different equations}
+At $x_0=0$ set $J=F_Y(0,Y_0;\mu)$. The unknown coefficient of order $j$ enters the right side only through $JY_j$. The prefix therefore solves
+\begin{equation}
+ (jI-J)Y_j=[F(ht,Y_{<j};\mu)]_j,\quad 1\le j\le N .
+ \label{prefix}
+\end{equation}
+For $x_0\ne0$, writing $F_j$ for the coefficients after substitution, the equivalent recurrence is
+\begin{equation}
+ jx_0Y_j=h\bigl(F_{j-1}-(j-1)Y_{j-1}\bigr).
+\end{equation}
+This follows by multiplying the derivative by $x_0+ht$ before extracting coefficients. The ordinary problem also admits direct series division followed by integration.
+
+\begin{theorem}[Tail inclusion]\label{thmtail}
+Fix compatible data, with $jI-J$ invertible for every positive integer $j$ at a singular start. Let $p$ be the resulting prefix. In a closed product of tail balls with radii $e_i$, evaluate the full nonlinear right side on $p+u$ using valid algebraic bounds. Require positive margins at all variable divisions. At a singular start suppose, componentwise,
+\begin{equation}
+ \norm{[F_i(ht,p+u)]_{>N}}_1 < (N+1)e_i .
+ \label{sincl}
+\end{equation}
+At an ordinary start use instead the coefficients of order at least $N$ of $hF_i/(x_0+ht)$. Then the models enclose the unique analytic solution with the prescribed data on the panel.
+\end{theorem}
+\begin{proof}
+Use the closed convex product of the specified balls in $\mathcal A^m$. At the singular end put
+\begin{equation}
+ \mathcal T_i(u)_j=\frac{[F_i(ht,p+u)]_j}{j},\quad j>N .
+\end{equation}
+At an ordinary point the numerator is the order $j-1$ coefficient of the entire derivative in $t$. Both maps take the product into itself. The algebraic bounds imply continuity and a uniform bound on the unintegrated coefficient norms. Truncating the output after $k>N$ has norm error bounded by this uniform bound divided by $k+1$. Thus the image is relatively compact. Schauder's fixed point theorem gives existence. The prefix equations and the tail equations together imply \eqref{sing} inside the disk. Absolute summability gives the boundary evaluations. Coefficient induction gives analytic uniqueness at zero, and ordinary uniqueness applies elsewhere.
+\end{proof}
+
+The division by $N+1$ bounds the inverse Euler derivative acting on the high coefficients of the \emph{full} right side. In particular it acts after $Ju$ and all nonlinear tail interactions have entered the estimate. The matrix resolvent in \eqref{prefix} has no corresponding general $1/j$ bound. For example $xy'=y/2+x^2$, $y(0)=0$, has $y_2=2/3$. With $N=1$ the inclusion test asks for $(1+e/2)/2<e$. Omitting feedback would accept every $e>1/2$, including radii that miss the solution.
+
+At an ordinary start the first omitted integral coefficient is the derivative coefficient of degree $N$ divided by $N+1$. A tail routine retaining the derivative through degree $N$ must add the absolute value of precisely this coefficient to its high remainder. This one-index difference is important when reusing the singular algebra for ordinary propagation.
+
+\ssec{Nonresonance and parameter dependence}
+In the collapse and stellar shooting codes a sufficient nonresonance test is positivity of all coefficients of
+\begin{equation}
+ \det\bigl((1+s)I-J\bigr).
+\end{equation}
+It excludes a real eigenvalue anywhere in $[1,\infty)$. In the response problem we give the indicial spectra explicitly. A repeated characteristic direction before the change of variables does not itself imply a positive integer eigenvalue in the divided system.
+
+For uniform bounds on a parameter box, let $\mu_i\to\mu$ and choose the exact solutions in the models. The same compactness estimate, now uniform in $\mu_i$, gives convergent subsequences in coefficient norm. Each limit solves the equations at $\mu$ and uniqueness identifies it. Thus the entire sequence converges. Ordinary propagation and concatenation preserve continuity. For derivatives, the compatible data and right sides here are analytic in a neighborhood of each base point in the chosen coordinates. Analytic dependence at the singular end can also be seen by treating finitely many low coefficients first. On a sufficiently small disk the derivative of the analytic right side is bounded in coefficient norm. Projecting above a sufficiently high order and integrating then gives a contraction on a small tail neighborhood. The low coefficients depend analytically by nonresonance, and the fixed point depends analytically by the implicit function theorem. This local argument justifies differentiation. The finite enclosures use Theorem~\ref{thmtail} on the differentiated systems themselves.
+
+\section{From continuation to a zero}\label{matching}
+\ssec{Vector matching}
+Let $\Phi$ be the difference of two shots at an interior section, possibly augmented by endpoint constraints. Let $X$ be a convex box, $m$ its trial point, and $B$ an interval matrix enclosing $D\Phi$ on $X$. All trial points passed to Newton solves are exact midpoints of balls. The interval linear solve must verify regularity for the whole matrix box.
+
+\begin{lemma}\label{newt}
+If the hull of $m$ with the interval image
+\begin{equation}
+ \mathcal N=m-B^{-1}\Phi(m)
+\end{equation}
+lies strictly inside $X$, then exactly one zero belongs to $X$, and it lies in $\mathcal N$.
+\end{lemma}
+\begin{proof}
+For $x\in X$ let $B_x$ be the integral of the derivative along the segment from $m$ to $x$, with parameter running from zero to one. Each entry belongs to its interval. The continuous map $x\maps m-B_x^{-1}\Phi(m)$ has image inside $X$, hence a fixed point by Brouwer's theorem. Multiplication by $B_x$ identifies a fixed point with a zero. The same mean derivative argument on a segment joining any two zeros proves uniqueness.
+\end{proof}
+
+An image can be far narrower than the input box. This distinction matters for the outgoing fold. For a scalar stationary point we use $\Phi=M_c$ and $B=M_{cc}(X)$. Values at the stationary point can then be sharpened by the mean value rule, for instance $M(m)+(X-m)M_c(X)$. The derivatives are obtained from the tangent equations. A second jet stores $(v,v_c,v_{cc})$ with ordinary derivatives, so the cross term in a product is $2v_c w_c$.
+
+\ssec{Real brackets}
+For a real frequency parameter $\eta$ a continuous determinant $D(\eta)$ with opposite strict signs at the two ends of an interval has at least one zero. The hypotheses include continuity of the regular solution basis, invertibility of any algebraic eliminations and absence of an intervening pole of the selected coordinates. In a linear system continued on a compact ordinary interval existence is automatic once the coefficients are bounded. For a Riccati variable one must additionally exclude zeros of its denominator solution. We use comparison in Sec.~\ref{cow}.
+
+At matched deformability the scalar parameter is the central pressure ratio. The entire static response is propagated on the full pressure box, and the endpoint residuals are obtained from two further propagations. A possible multiplicity of zeros inside a box has no bearing on the ranges of the other observables. In contrast, an assertion about a derivative of the matching point would require local simplicity.
+
+\ssec{Arithmetic and trust}
+All proof paths use FLINT/Arb ball arithmetic \cite{Arb}. Decimal strings specify inputs or outward-rounded outputs. Computation of an accurate seed can use floating point because the inclusion or sign tests subsequently treat it as an arbitrary trial point. Polynomial operations retain roundoff in their coefficients as well as an independent tail norm. The entire endpoint ball is passed to the next panel. No midpoint reset is permitted along a validated path.
+
+We test inequalities on a panel by covering its real parameter interval with closed subintervals and evaluating the polynomial plus the full tail bound on each. A panel test therefore has a different logical content from a plot of values at mesh points. All conclusions assume correct arithmetic primitives, compiler and execution environment. Agreement across architectures and independent equations is a useful diagnostic for implementation errors. It cannot detect every shared error in the field equations.
+
+
+\section{Continuous self-similarity}\label{collapse}
+\ssec{Fluid projections}
+Set $T=-t>0$, $x=r/T$, $\tau=-\log T$, $D=x\pa_x$, with a fixed reference unit inside the logarithm. At fixed areal radius $T\pa_t=D+\pa_\tau$. We write
+\begin{align}
+ ds^2&=-\alpha^2\dd t^2+a^2\dd r^2+r^2\dd\Omega^2,\\
+ u^\mu&=(\alpha^{-1},v/a,0,0)/\sqrt{1-v^2}.
+\end{align}
+Continuous self-similarity means that the metric coefficients, $v$ and $T^2\rho$ depend only on $x$. To derive the perturbation equations, retain the time derivatives until the end. Use
+\begin{align}
+ A&=a^2,& Z&=ax/\alpha,& w&=4\pi r^2 A\rho,\\
+ c&=\sqrt\kappa,&g&=1+\kappa,&\beta&=\operatorname{atanh}v .
+\end{align}
+The $(tt),(rr),(tr)$ Einstein relations prescribe $D\log a$, $D\log\alpha$ and $(D+\pa_\tau)\log a$, respectively, by the three functions
+\begin{align}
+ L&=(1-A)/2+w(1+\kappa v^2)/(1-v^2),\\
+ H&=(A-1)/2+w(\kappa+v^2)/(1-v^2),\\
+ J&=-wgv/[Z(1-v^2)] .
+\end{align}
+For example, $m=r(1-1/A)/2$ obeys $m_r=4\pi r^2\rho(1+\kappa v^2)/(1-v^2)$. This fixes the sign of the curvature term in $L$. The flux through a fixed sphere gives $J$. A positive outward velocity decreases the enclosed mass.
+
+Put $\mathcal U=D+\pa_\tau$. Project conservation along $u^\mu$ and along the unit radial normal to the flow. Dividing by the common dimensional factors gives
+\begin{align}
+ 0={}&(Z\mathcal U+vD)\log\rho \nonumber\\
+ &+g[(vZ\mathcal U+D)\beta+ZJ+v(H+2)],\\
+ 0={}&g[(Z\mathcal U+vD)\beta+H+vZJ]\nonumber\\
+ &+\kappa(vZ\mathcal U+D)\log\rho .
+\end{align}
+The $2v$ in the first equation comes from angular area expansion. For the background, $L=J$ fixes
+\begin{equation}
+ A=A_c=1+2\left[w\frac{1+\kappa v^2}{1-v^2}-J\right].
+\end{equation}
+The subscript on $A_c$ labels this algebraic expression. It does not denote a central value.
+
+\ssec{Characteristic variables}
+For $b=\pm c$ define
+\begin{align}
+ d_b&=Z(1+bv)+v+b,\\
+ F_b&=-(1+bv)H-(v+b)ZJ-2bv\nonumber\\
+ &\hspace{7mm}+2b(d_bL+v+b)/g .
+\end{align}
+Adding $b$ times the energy projection to the momentum equation, using $\log\rho=\log w-2\log r-\log(4\pi A)$ and dividing by $g$ gives
+\begin{align}
+ DZ&=Z(1+L-H),\label{Zeq}\\
+ d_b(D\beta+bD\log w/g)&=F_b.\label{acoustic}
+\end{align}
+For the two acoustic rows the determinant in $(D\beta,D\log w)$ is $-2c d_c d_{-c}/g$. The vanishing of one factor signals a characteristic similarity surface. It need not be a metric null hypersurface.
+
+Set $p_+=F_c/d_c$ and $p_-=F_{-c}/d_{-c}$. Away from a sonic zero,
+\begin{align}
+ Dv&=(1-v^2)(p_++p_-)/2,\\
+ Dw&=wg(p_+-p_-)/(2c).
+\end{align}
+These autonomous equations fix the background up to translation in $\log x$. We locate the sonic point at $x_s=1$. The physical part of the central chart has $Z,w>0$ for $x>0$, $A>0$ and $|v|<1$. At the centre use
+\begin{equation}
+ z=Z/x,\qquad B=v/x,\qquad u=w/x^2 .
+\end{equation}
+Here the lower-case $u$ without a tensor index denotes the density variable. The two free centre values are $z_0,u_0$. The leading acoustic relation is
+\begin{equation}
+ 3g B_0=-2z_0 .
+\end{equation}
+With this substitution the scaled field has rational coefficients in $x^2$ and the scaled state. Uniqueness enforces even parity. In particular $a=1+O(x^2)$ and the unscaled radial velocity is odd. The prescribed central lapse is $1/z_0$ in the sonic normalization.
+
+\ssec{Removing the sonic quotient}
+At $x=1$ write $s=v_s$. Setting $d_{-c}=F_{-c}=0$ gives
+\begin{align}
+ Z_s&=(c-s)/(1-cs),\\
+ w_s&=2c(c-s)(1+cs)/[g^2(1-s^2)] .
+ \label{sonicdata}
+\end{align}
+These data fix $p_+$ at the sonic point. For a finite minus slope $p_-=q$ the remaining condition is the quadratic
+\begin{equation}
+ \mathcal P(q)=DF_{-c}-qDd_{-c}=0
+ \label{sonicQuad}
+\end{equation}
+evaluated with $p_-=q$ in the derivatives. Its leading coefficient and the selected root determine the first derivative of the state.
+
+To continue through the joint zero write $t_s=1-x$, $y=(z,B,u)$ and $y=y_s+t_sY$. Each vanishing expression is evaluated by an exact divided difference along $(-1,Y)$. For clarity, write $a(t)=a_0+t a_1(t)$ and likewise for $b$. The divided pieces are
+\begin{align}
+ (ab)_1&=a_1 b(t)+a_0 b_1,\\
+ (a/b)_1&=\bigl(a_1-(a_0/b_0)b_1\bigr)/b(t).
+\end{align}
+Thus the $t_s$ cancels before any interval division. The divided denominator is nonzero at the selected slopes. Denoting the resulting expression for $Dy$ by $f$, the system becomes
+\begin{equation}
+ t_s Y'=-f(1-t_s,y_s+t_sY)/(1-t_s)-Y .
+\end{equation}
+Its constant equation is precisely the slope relation together with the other two rows. In the program the polynomial is $-\mathcal P$ because the local coordinate runs inwards. Except where a signed splitting is specified we take the plus square root in the quadratic formula for that polynomial.
+
+The shots meet at $x=5/8$. The three differences provide the three equations for $(z_0,u_0,s)$ at fixed $\kappa$. Their variations at zero temporal frequency are the centre and sonic derivatives. The sonic column enters with a minus sign. A match with nonsingular Jacobian fixes an isolated background in this gauge and branch.
+
+\section{Radiation modes and constraint recovery}\label{rad}
+\ssec{Variation with a moving time scale}
+For a perturbation proportional to $\e^{\lambda\tau}$ put $a_1=\delta\log a$. Subtraction of the radial and time equations for the metric now gives $\delta J-\delta L=\lambda a_1$. Solving the resulting algebraic constraint yields
+\begin{align}
+ a_1&=\frac{\delta A_c}{2(A-\lambda)},\\
+ \delta L&=\delta J-\lambda a_1,\qquad
+ \delta H=\delta H_c+\lambda a_1 .
+ \label{varsign}
+\end{align}
+Here $H_c$ uses the background expression $A_c$ before variation. Opposite signs in \eqref{varsign} are forced by the curvature terms. The variations of \eqref{Zeq} and \eqref{acoustic} use $\delta\beta=\delta v/(1-v^2)$ and
+\begin{align}
+ d_bD(\delta\beta+b\,\delta\log w/g)
+   &=\delta F_b-p_b\delta d_b+\mathcal S_b,
+\end{align}
+\begin{align}
+ \mathcal S_b&=-\lambda Z(1+bv)\nonumber\\
+ &\quad\times\left[\delta\beta+\frac b g(\delta\log w-2a_1)\right] .
+\end{align}
+In this formula $p_b$ denotes $p_+$ or $p_-$ according to the sign of $b$. The extra term is the time derivative of the scaled perturbation in the two fluid projections. In particular a time-dependent density perturbation involves $\delta\log w-2a_1$ at fixed $r$.
+
+\ssec{An exact four-dimensional constraint}
+There is a logical issue in using the algebraic elimination. It prescribes a metric from fluid data before verifying its differential Einstein equations. We give the missing implication explicitly.
+
+\begin{lemma}[Bianchi constraint]\label{bianchi}
+Let $C=D\log a-L$. A solution of the reduced equations satisfies $AC=0$ on the similarity background and
+\begin{equation}
+ (A-\lambda)C=0 \label{bian}
+\end{equation}
+at first order about that background, where in the latter expression $C$ denotes the residual amplitude.
+\end{lemma}
+\begin{proof}
+The difference of the metric equations fixes the same shift $C$ in the actual time and radial logarithmic derivatives of $a$. Equation \eqref{Zeq} shifts the radial lapse derivative by $C$ as well. If $E=G-8\pi T$, the residual components are
+\begin{equation}
+ (E^t{}_t,E^r{}_t,E^r{}_r)=\frac{2C}{Ar^2}(-1,x,1).
+\end{equation}
+In particular the radial pressure equation has a residual. Substitution of the shifted derivatives into the energy and momentum projections gives, respectively,
+\begin{equation}
+ (\kappa-1)(Z+v)C,\qquad (1-\kappa)(1+vZ)C .
+\end{equation}
+Recombining the projections gives $\nabla_\mu T^\mu{}_t=\rho x(1-\kappa)C/r$.
+
+Write $a_T=\mathcal U\log a$, $a_R=D\log a$ and $h_R=D\log\alpha$ for the true derivatives. In units $2x/(Ar^3)$ the derivatives in $\nabla_\mu E^\mu{}_t$ cancel the spatial derivatives of $C$ and give
+\begin{equation}
+ (1-\lambda+2a_T-2a_R)C .
+\end{equation}
+The connection terms, including $-\Gamma^r{}_{rt}E^r{}_r$, contribute $(h_R+a_R-2a_T)C$. The common shift drops out of $h_R-a_R=H-L$. Adding the matter divergence in the contracted Bianchi identity gives
+\begin{equation}
+ [1-\lambda+H-L+(1-\kappa)w]C=0 .
+\end{equation}
+The pressure and density fractions in $H-L$ differ by $-(1-\kappa)w$, proving \eqref{bian}. This computation first applies with $\lambda=0$ on the background. At linear order variations of factors multiplying the background residual vanish.
+\end{proof}
+For the radiation profile $0<A<2.81$ along the validated paths, with the regular central value $A=1$. This separates both frequency brackets below from the pole. Equivalently a nonzero factor at the centre already implies local vanishing and analytic continuation of the constraint. With the radial and time equations recovered, the radial Bianchi identity supplies the angular Einstein equation. The Lorentzian and speed inequalities are checked on eight subintervals of every physical panel.
+
+\ssec{Gauge and sonic regularity}
+There is a two-dimensional centre space for fixed $\lambda$ with
+\begin{equation}
+ 3g\delta B_0=-2\delta z_0-\lambda z_0\delta u_0/u_0 .
+\end{equation}
+Choose one column with $(\delta z_0,\delta u_0)=(0,1)$. A time reparametrization $T\maps T-\epsilon T^{1-\lambda}$ at fixed $r$ supplies the column
+\begin{equation}
+ Y_g=\bigl(Dz+(1-\lambda)z,\ DB+B,\ Du+2u\bigr).
+\end{equation}
+The lapse transforms with the time differential, accounting for the $-\lambda z$ contribution. These columns are independent for $\lambda\ne1$.
+
+At the sonic end fix $\delta d_{-c}=0$ and $\delta v_s=1$. This gives $\delta Z_s=(\kappa-1)/(1-cs)^2$. Solve the linear compatibility equation including $\mathcal S_{-c}$ for $\delta u_s$. The plus row and metric derivative leave just one linear slope condition. Nested variations of the divided differences give a regular singular system for the background slope and the perturbation slope. The gauge column has strictly nonzero variation of $d_{-c}$ there. A nonzero matched sonic column therefore cannot be pure gauge.
+
+Only the minus row is singular in the original perturbation problem. Its rank-one residue has two zero indices and a remaining index equal to the trace. Factoring out the first power of $t_s$ subtracts the identity from the slope linearization, so the original index is $3+\tr J_{\rm block}$ for its three-dimensional slope block. It is approximately $-0.090106$ for the background variation, $-2.64741$ at the growing mode and $1.31625$ at the decaying mode. The last case illustrates the need to specify regularity. A bounded nonintegral power can satisfy a value condition at the sonic point and still fail analyticity.
+
+\ssec{Two real zeros}
+\begin{theorem}[Radiation]\label{radt}
+For $\kappa=1/3$ the chosen sonic branch has a locally unique analytic centre-to-sonic solution in the certified parameter box. There are physical analytic spherical modes with one real $\lambda$ in each of the two indicated intervals in Table~\ref{cssdata}. The reciprocal in that table belongs to the growing bracket.
+\end{theorem}
+
+\begin{table*}[t]
+\caption{\label{cssdata}Similarity data and local transitions. Each entry gives the centre of an enclosing interval with the stated absolute radius. The radii include decimal rounding. The node and the outgoing fold use distinct backgrounds.}
+\centering
+\begin{tabular}{llr}
+\toprule
+Quantity & Centre & Radius\\
+\midrule
+Radiation $z_0$ & $0.80866895631844282947678654721846482$ & $10^{-35}$\\
+Radiation $u_0$ & $5.82098013163541640106708255797920031$ & $10^{-35}$\\
+Radiation $s$ & $0.11243940138809833622376302760313512$ & $10^{-35}$\\
+$\lambda_+$ & $2.81055254882714755580820083586060070$ & $10^{-35}$\\
+$1/\lambda_+$ & $0.35580192244308086478778287012628850$ & $10^{-35}$\\
+$\lambda_-$ & $-1.54562136517261016983781110774263079$ & $10^{-35}$\\
+\midrule
+Node $\kappa$ & $0.88962441849801013749082018366476940$ & $10^{-35}$\\
+Fold $\kappa$ & $0.01048512535580815492329257160074996$ & $10^{-35}$\\
+Fold $s$ & $-0.14136689586455331425688916449754135$ & $10^{-35}$\\
+Fold $\sigma$ & $7.24370682825114631012552687079126943$ & $10^{-35}$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{proof}
+The background residual is evaluated with degree $142$ and the three derivative columns with nominal degree $60$ on a box of radius $10^{-74}$. The first sonic panel takes at least degree $100$. Lemma~\ref{newt} applies and all three image radii are below $10^{-120}$. The mode determinant uses rows in the order centre, sonic, gauge at $5/8$. With nominal degree $88$ its endpoint signs in increasing $\lambda$ are $(-,+)$ at the growing bracket and $(+,-)$ at the decaying bracket. The radii used for the endpoint tests are $2\times10^{-50}$ and $2\times10^{-37}$ about the trial points listed in the code. Nonresonance and the gauge check hold throughout the respective brackets. Ordinary continuation, Lemma~\ref{bianchi} and the real sign test complete the proof.
+\end{proof}
+
+Suppose a family of initial data crosses a stable manifold of codimension one transversely. If the growing amplitude is proportional to the distance $\delta$ from threshold, departure occurs when $|\delta|\e^{\lambda_+\tau}$ is of order one. A length scale proportional to $\e^{-\tau}$ then has exponent $1/\lambda_+$. This is a conditional interpretation of the reciprocal. The determinant test neither counts complex modes nor establishes spectral dominance, and the nonlinear attraction and departure assumptions remain to be proved.
+
+
+\section{Angular perturbations of the similarity solution}\label{angular}
+\ssec{Implicit equations}
+The four-dimensional calculation can be carried further without choosing a minimal set of evolution variables. For $Y=P_2(\cos\vartheta)$ and $y=\pa_\vartheta Y$ suppress the common factor $T^{-\lambda}$. Use Regge--Wheeler gauge with the polar components
+\begin{align}
+ (h_{tt},h_{tr},h_{rr})&=Y(h_{00},h_{01},h_{11}),\\
+ h_{AB}&=r^2 K Y\,\Omega_{AB}.
+\end{align}
+Here $A,B$ are angular indices and $\Omega_{AB}$ is the unit sphere metric. The axial pair is $r\sin\vartheta\,y$ times two radial functions in $h_{t\phi},h_{r\phi}$. For the density use $\delta\rho=T^{-2}Y D_\rho$ and for the spatial contravariant velocity write
+\begin{equation}
+ \left(YU,\frac{yV}{r},\frac{yW}{r\sin\vartheta}\right).
+\end{equation}
+Normalization $2u_\mu\delta u^\mu=-h_{\mu\nu}u^\mu u^\nu$ fixes the temporal velocity. For the monopole put $Y=1$ and remove the angular and mixed metric perturbations in diagonal areal gauge.
+
+For reproducibility the archive gives the complete implicit rows, retaining the constraints. The metric rows vary the trace-reversed expression
+\begin{equation}
+ R_{ij}-8\pi\rho\left[g u_i u_j+\frac{1-\kappa}{2}g_{ij}\right] ,
+\end{equation}
+with $g=1+\kappa$ in the scalar coefficient. The fluid rows vary $\nabla_\mu T^{\mu i}$. The inverse-metric variation is $-g^{-1}hg^{-1}$ in matrix notation. It enters both the raised connection and the contractions. Differentiating first-kind connection coefficients and varying both factors in the connection products preserves all second metric derivatives. One sets $T=1,r=x$ only after these derivatives have been taken.
+
+The evaluation angle $\vartheta=\pi/4$ is permissible after angular differentiation. The scalar, gradient and trace-free Hessian coefficients used there are nonzero. Taking angular trace and difference separates the two even angular tensor components, and the odd components occupy distinct entries. Rotation invariance supplies the other azimuthal numbers. There are seven scalar-sector rows at $\ell=0$ and fourteen rows including both parities at $\ell=2$. These are redundant equations suitable for checking a later reduction. The order of the system cannot be inferred by counting them.
+
+\ssec{A necessary axial index}
+For an isentropic flow define the specific enthalpy $h_b$ up to a constant by $\dd\log h_b=\dd p/(\rho+p)$. For the linear law $h_b\propto\rho^{\kappa/g}$. In axisymmetry Euler transport along the axial Killing direction conserves $h_b u_\phi$. The background axial momentum vanishes, so the first variation is advected by the background. Extracting the factor $T^{1-2\kappa/g-\lambda}$ from this variation leaves an amplitude $j$ satisfying
+\begin{equation}
+ (1+v/Z)Dj=(1-2\kappa/g-\lambda)j .
+\end{equation}
+Smoothness at the centre gives a leading power $\ell+1+2k$, $k$ a nonnegative integer, for a nonzero circulation. The extra radial power compared with a scalar harmonic comes from the axial covector. Since $v/Z\to-2/(3g)$, the allowed index is
+\begin{equation}
+ \lambda=1-\frac{2\kappa}{g}-(\ell+1+2k)
+ \left(1-\frac{2}{3g}\right).
+\end{equation}
+For radiation at $\ell=2$ this reduces to $-1-k$. At the sonic point the transport coefficient remains nonzero. This test permits a purely gravitational solution with zero circulation and says nothing about a polar acoustic eigenvalue. Completing the polar problem would require a coupled indicial analysis, constraint propagation and an additional matching prescription at the past light cone.
+
+\section{A repeated sonic direction}\label{node}
+\ssec{Signed splitting}
+The discriminant of \eqref{sonicQuad} can be written
+\begin{align}
+ g^2\Delta={}&(5\kappa+1)^2s^2+\kappa(3\kappa-1)^2\nonumber\\
+ &+cs(12\kappa^3-6\kappa^2+16\kappa+2).
+\end{align}
+Solving directly for a root with the positive square root of $\Delta$ is ill conditioned at a repeated direction. Instead set $\Delta=\theta^2$, solve this quadratic in $s$ using its larger root and insert the \emph{signed} $\theta$ in the slope formula for $-\mathcal P$. The velocity so obtained is even in $\theta$ near zero. The slope is not. Losing the explicit derivative of the signed square root would remove exactly the column needed to test the transition.
+
+Write $\Phi(z_0,u_0,\kappa,\theta)$ for the three differences at $5/8$ with this prescription. At $\theta=0$ we solve for $b=(z_0,u_0,\kappa)$, then evaluate
+\begin{equation}
+ b_\theta=-\Phi_b^{-1}\Phi_\theta .
+\end{equation}
+The derivative includes variations of the sound speed in both charts and of the sonic data. In this calculation the first sonic disk has radius $1/128$. Differentiation is performed before the solution is evaluated at the end of that disk.
+
+\begin{proposition}[Exchange of directions]\label{nodeprop}
+At the node of Table~\ref{cssdata} the repeated value of $Dd_{-c}$ is positive. Along the analytic matched branch $\kappa_\theta<0$. Increasing $\kappa$ takes the selected direction from the faster to the slower direction.
+\end{proposition}
+\begin{proof}
+The Newton box has radius $10^{-68}$, with nominal degrees $108$ for the central residual and $45$ for the derivative columns. Strict inclusion and invertibility give a locally analytic curve by Lemma~\ref{newt} and the implicit function theorem. The enclosed derivatives round to
+\begin{align}
+ \kappa_\theta&\simeq-0.5775592002,\\
+ Dd_{-c}&\simeq 0.56507986489 .
+\end{align}
+To identify the two directions multiply the vector field by $d_{-c}$. On the quotient transverse to the critical set take coordinates $(d_{-c},F_{-c})$. If the linearization there has rows $(a,b)$ and $(c_1,d)$, the vector $(1,q)$ has eigenvalue $a+bq$ precisely when
+\begin{equation}
+ c_1+dq-q(a+bq)=0 .
+\end{equation}
+Its left side is $\mathcal P$. The derivative at a root is the trace minus twice the selected eigenvalue. Consequently the derivative of $-\mathcal P$ is the selected eigenvalue minus the other one, equal to $\theta$ in the signed formula. The selected eigenvalue is $Dd_{-c}$. Both are positive nearby and the sign of their difference reverses as asserted.
+\end{proof}
+Under the collapsing nodal hypotheses of Harada \cite{Harada}, the faster secondary direction is stable to the specified derivative jumps and the slower primary direction is unstable. The result is local in the matched branch. Its identification with a branch traced over a wide pressure interval uses numerical continuation. A general shock formation statement for smooth data would require a separate nonlinear analysis.
+
+\section{Outgoing light and a local fold}\label{fold}
+\ssec{Continuation into a regular coframe}
+The low-pressure solution in Table~\ref{cssdata} has negative sonic velocity. Continue on one analytic sonic disk to $x=1+1/256$ by evaluating the inward model at negative unit argument. The bounds $z,u>0$, $|xB|<1$ and
+\begin{equation}
+ 1+\frac{2x^2u(1+\kappa x^2 B^2+gB/z)}{1-x^2 B^2}>0
+\end{equation}
+are checked on the outward half as well. This last inequality is the radial metric test.
+
+Introduce $Q=1/Z$ and $\dd\sigma=Q\dd\log x$ on the initial side, with $\sigma=1$ at the exterior start. In this section $\sigma$ is a similarity coordinate and $Q$ is unrelated to a mass multipole. Set
+\begin{align}
+ j&=-wgv/(1-v^2),\\
+ H&=wg(1+v^2+Qv)/(1-v^2),\\
+ B_b&=1+bv+Q(v+b),\\
+ B_b P_b&=-(1+bv)H-(v+b)j-2bv\nonumber\\
+ &\quad +2b(B_bj+v+b)/g .
+\end{align}
+Using a dot for $\pa_\sigma$ gives an autonomous system
+\begin{align}
+ \dot Q&=H-1-Qj,\\
+ \dot v&=(1-v^2)(P_c+P_{-c})/2,\\
+ \dot w&=wg(P_c-P_{-c})/(2c).
+\end{align}
+No division by $Q$ remains. In fact $r\dd\sigma-Q\dd r$ equals $\alpha\dd t/a$ in the overlapping chart. The continued metric is
+\begin{align}
+ ds^2&=A[-(r\dd\sigma-Q\dd r)^2+\dd r^2]+r^2\dd\Omega^2,\nonumber\\
+ A&=1+2w(1+\kappa v^2+gQv)/(1-v^2).
+ \label{coframe}
+\end{align}
+For $r>0$ the determinant of the radial block is $-A^2 r^2$. The orthonormal fluid components remain $(1,v)/\sqrt{1-v^2}$. The acoustic denominators and physical inequalities are controlled in the continued chart, so the equations extend through $Q=0$ by analyticity.
+
+\ssec{The minimum along matched profiles}
+A future outgoing ray obeys
+\begin{equation}
+ \frac{\dd\sigma}{\dd\log r}=1+Q .
+\end{equation}
+At fixed $\kappa$ first solve the three interior matching conditions $\Phi(b,\kappa)=0$ for $b=(z_0,u_0,s)$. An outgoing direction is constant in $\sigma$ precisely when $Q+1=0$. A double direction adds $\dot Q=0$. The unknowns for the joint problem are $b,\kappa,\sigma$, with last derivative column $(0,0,0,\dot Q,\ddot Q)^{\mathsf T}$.
+
+\begin{theorem}[Local null fold]\label{foldthm}
+The fold data of Table~\ref{cssdata} enclose a matched solution with a double outgoing direction. In a neighborhood of that direction there are two simple directions just below the indicated $\kappa$, and none just above it.
+\end{theorem}
+\begin{proof}
+The five-dimensional Newton inclusion uses a radius $10^{-46}$, residual degree $79$, derivative degree $43$ and sonic degree at least $98$. The interior block $\Phi_b$ is separately regular. The curvature and variation of the minimum satisfy
+\begin{align}
+ \ddot Q&\simeq0.99630421>0,\\
+ \frac{\dd Q_{\min}}{\dd\kappa}
+ &=Q_\kappa-Q_b\Phi_b^{-1}\Phi_\kappa
+ \simeq339.445595>0 .
+\end{align}
+The second sign would not follow from a partial derivative at fixed sonic data. No term from the varying location of the minimum survives because $\dot Q=0$. By the implicit function theorem the minimum location is smooth. Taylor expansion about it factors $1+Q$ into its minimum value plus a positive smooth coefficient times the square of the displacement. This gives the stated multiplicity.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/directions.pdf}
+\caption{\label{figdirs}Two local normal forms. Left, the signed difference of sonic eigenvalues changes sign along the matched curve. Right, in a smooth coordinate about the null minimum, the zeros of $1+Q$ coalesce and disappear. The horizontal and vertical scales are local coordinates. The drawings encode the proved signs and multiplicities, with no extrapolation in $\kappa$.}
+\end{figure*}
+
+Figure~\ref{figdirs} distinguishes the two degeneracies. At the fold, along a constant-$\sigma$ ray with $Q=-1$, \eqref{coframe} gives $\Gamma^r{}_{rr}=\dot Q/r$. Thus $r$ itself is an affine parameter up to rescaling at the double direction. The density there is $w/(4\pi Ar^2)$ and the Ricci scalar is $8\pi(1-3\kappa)\rho$. The past end is singular while the similarity generator can run to unbounded area radius. A completion to asymptotically flat data and control of competing rays are separate requirements. No sharp global visibility threshold follows from the local loss of these two directions.
+
+
+\section{Equilibrium through the vacuum boundary}\label{star}
+\ssec{Energy polytropes}
+Return to areal radius and a static lapse $\alpha=\e^\nu$. Write $a=\e^\mu$, $A=a^2=(1-2m/r)^{-1}$ and $h=\rho+p$. The time-independent Einstein and normal Euler equations give the Tolman--Oppenheimer--Volkoff system \cite{Tol,OV}
+\begin{align}
+ m'&=4\pi r^2\rho,\qquad
+ \nu'=A(m/r^2+4\pi rp),\\
+ p'&=-h\nu',\qquad \e^{2\nu_R}=1-2M/R .
+ \label{tov}
+\end{align}
+The surface is the first zero of the pressure. The exterior lapse is normalized at infinity. Fix $K=1$ below. For general $K$ the length and mass scales acquire $K^{1/[2(\Gamma-1)]}$, and the energy density and squared frequency scales acquire $K^{-1/(\Gamma-1)}$. The scale drops out of all the response ratios used below.
+
+Let $d=1,2$ and set
+\begin{align}
+ \rho&=z^{2d-1},&p&=z^{3d-1},&
+ \Gamma&=1+\frac{d}{2d-1}.
+\end{align}
+From here through Sec.~\ref{cow}, $c=z_c$ denotes the central parameter. The enthalpy variable $\mathcal H$ vanishes at the surface and satisfies
+\begin{align}
+ \frac{\dd\mathcal H}{\dd z}
+ &=\frac{p_z}{\rho+p}=\frac{(3d-1)z^{d-1}}{1+z^d},\label{enthalpy}\\
+ \mathcal H&=\frac{3d-1}{d}\log(1+z^d)=\nu_R-\nu,\\
+ c_s^2&=\frac{\dd p}{\dd\rho}=\frac{3d-1}{2d-1}z^d .
+\end{align}
+In particular $\mathcal H=2\log(1+z)$ for $\Gamma=2$. The coefficient is fixed by the pressure power. Writing the law in terms of baryon density instead would change the equilibrium and the variational problem.
+
+Define $n=1/(\Gamma-1)$ and $\sigma=p_c/\rho_c=c^d$. Causality along the star follows if $\Gamma\sigma\le1$ because pressure and density decrease outwards. Either power law eventually becomes acausal when extended to arbitrary central density. Had\v{z}i\'c and Lin \cite{HL} assume, among other conditions, a low-density exponent strictly between $4/3$ and $2$ and a causal high-density law approaching linear behavior. These conditions motivate an independent local proof, especially at $\Gamma=2$.
+
+\ssec{An exact surface coordinate}
+Take $x=1-z/c$ and set
+\begin{equation}
+ r^2=xU,\qquad m/r=xV,\qquad a_0=4\pi z^{2d-1}.
+\end{equation}
+Let $H=V+a_0 z^d U$. Since $r\nu'=xAH$, hydrostatic balance gives $x r_x/r=G$ where
+\begin{equation}
+ G=\frac{(3d-1)c z^{d-1}(1-2xV)}{(1+z^d)H}.
+\end{equation}
+The system and centre data are
+\begin{align}
+ x U_x&=2UG-U,\label{UV}\\
+ x V_x&=(a_0U-V)G-V,\nonumber\\
+ U_0&=\frac{2(3d-1)c^d}{(1+c^d)4\pi c^{2d-1}(1/3+c^d)},\\
+ V_0&=4\pi c^{2d-1}U_0/3 .
+\end{align}
+The data enforce $G_0=1/2$. They also follow from $m\sim4\pi\rho_c r^3/3$. The interval tests verify $U,V,1-2xV>0$ up to $x=1$. Hence $G>0$ for $0\le x<1$ and the map to areal radius is strictly increasing there. We obtain $R=\sqrt{U(1)}$, $M=RV(1)$ without locating a zero numerically. For $d=2$ the factor $z$ in $G$ makes $r_x$ vanish at the surface. The equations for $U,V$ remain regular.
+
+In terms of the areal radius difference $s=R-r$ and $g_R=M/[R(R-2M)]$, integration of \eqref{tov} gives $\mathcal H\sim g_Rs$. Thus
+\begin{align}
+ \rho&\sim [g_Rs/(n+1)]^n,\\
+ c_s^2&\sim g_Rs/n,\qquad
+ (c_s^2)'(R^-)=-g_R/n .
+ \label{vac}
+\end{align}
+This is the physical-vacuum degeneracy. The one-sided derivative in proper distance acquires a factor $1/a_R$. The half-integer power of $s$ for $n=3/2$ poses no singularity for the integer-power expansions in $1-x$.
+
+The evolving physical vacuum in flat spacetime has a local well-posedness theory due to Disconzi, Ifrim and Tataru \cite{DIT}, and Disconzi, Hu and Luo \cite{DHL} construct expanding global solutions there. Guo, Had\v{z}i\'c and Jang \cite{GHJn} treat collapse of Newtonian stars. In general relativity Hao and Xu \cite{HX} study a liquid with positive boundary density and a Robin condition. The boundary condition below follows from vanishing density and the particular order of degeneracy in \eqref{vac}.
+
+\section{The radial operator and its domain}\label{radial}
+\ssec{Eliminating metric perturbations}
+Let $\xi$ denote areal displacement with time factor $\e^{-\ii\omega t}$. Put
+\begin{align}
+ \eta&=\omega^2,&\zeta&=r^2\e^{-\nu}\xi,&
+ F&=\e^\nu/r^2,& C_p&=h c_s^2 .
+\end{align}
+A static variation at $\eta=0$ is understood in the same constrained displacement class. Integration of the linear mass flux and differentiation of the mass constraint give
+\begin{align}
+ \delta m&=-4\pi r^2 h\xi,\\
+ \delta\rho&=-F(h\zeta'+\rho'\zeta),\\
+ \delta p&=F(-C_p\zeta'+h\nu'\zeta).
+\end{align}
+For example, the coefficient of $\zeta$ in the density equation follows from $h'+h\nu'=\rho'$. The lapse and radial force equations are
+\begin{align}
+ \delta\nu'&=4\pi rA\delta p+A(1+2r\nu')\delta m/r^2,\\
+ 0&=\delta p'+(\delta\rho+\delta p)\nu'+h\delta\nu'
+       -\eta h A\e^{-2\nu}\xi .
+\end{align}
+Use $\mu'+\nu'=4\pi rAh$ and multiply by $-\e^{\mu+2\nu}$. Collection of the derivative terms yields the pulsation equation \cite{Ch}
+\begin{align}
+ (P\zeta')'+(Q+\eta W)\zeta&=0,\label{puls}
+\end{align}
+\begin{align}
+ P&=\frac{\e^{\mu+3\nu} C_p}{r^2},\\
+ W&=\frac{\e^{3\mu+\nu}h}{r^2},\\
+ Q&=\frac{\e^{\mu+3\nu}h}{r^2}
+ \left[(\nu')^2+\frac{4\nu'}r-8\pi A p\right].
+\end{align}
+In particular $C_p=\Gamma p(1+p/\rho)$. Dropping the last factor would change the compression and the location of the zero mode. The Lagrangian pressure perturbation is
+\begin{equation}
+ \Delta p=\delta p+\xi p'=-FC_p\zeta' .
+\end{equation}
+Its vanishing is equivalent to zero limiting flux $P\zeta'$ at $R$ since the remaining metric factor tends to a strictly positive finite constant.
+
+\ssec{Admissible branches}
+The Hilbert space is $L^2((0,R),W\dd r)$. At the centre $P,W$ are positive constants times $r^{-2}$ to leading order, with $Q/W$ bounded. The indicial polynomial is $b(b-3)$. Only the $r^3$ branch is square integrable. At the surface let
+\begin{equation}
+ \begin{gathered}
+ P\sim P_0s^{n+1},\qquad W\sim W_0s^n,\\
+ (Q+\eta W)/s^n\longrightarrow B_0 .
+ \end{gathered}
+\end{equation}
+Here $P_0,W_0>0$. The indicial polynomial is $b(b+n)$. For the regular solution
+\begin{equation}
+ \zeta'(R)=\frac{B_0}{(n+1)P_0}\zeta(R).
+\end{equation}
+One can obtain this without assuming a full series in $s$. For fixed surface value $v_R$ integrate
+\begin{align}
+ P(r)v'(r)&=\int_r^R (Q+\eta W)v\dd t,\\
+ v(r)&=v_R-\int_r^R v'(t)\dd t .
+\end{align}
+The first integral is $O(s^{n+1})$ for bounded $v$. Substitution in the second gives a contraction on a sufficiently short interval by the additional factor of its length. It gives the stated derivative by passage to the limit. The regular solution with $v_R=1$ is nonvanishing near the surface. Reduction of order using $v\int\dd r/(Pv^2)$ gives a second solution with leading term proportional to $s^{-n}$, allowing subleading logarithms.
+
+The weighted square of the second solution behaves as $s^{-n}$. Its integral diverges for both exponents here, logarithmically for $n=1$. Thus both ends are limit point. This particular conclusion is used only for the two stars in the crossing proof. In particular it should not be carried over without checking the exponent to the much stiffer $n=1/2$ models used later.
+
+\ssec{Discreteness near the crossing}
+The acoustic length $\int_0^R\sqrt{W/P}\dd r$ is finite because the surface integrand is $O(s^{-1/2})$. More explicitly, set
+\begin{equation}
+ t=\int_0^r\sqrt{W/P}\dd r,\qquad
+ u(t)=(PW)^{1/4}\zeta(r).
+\end{equation}
+In this unitary coordinate the operator is $-\pa_t^2$ plus the potential $((PW)^{1/4})_{tt}/(PW)^{1/4}-Q/W$. At the centre $(PW)^{1/4}$ is asymptotic to a positive multiple of $t^{-1}$. At the other end, $s$ is of order $(t_R-t)^2$ and the multiplier has leading power $n+1/2$ in $t_R-t$. The leading inverse-square coefficients are therefore $2$ and $n^2-1/4$. The regular expansions of \eqref{UV} justify differentiation of these asymptotics. Since $Q/W$ is bounded, the potential is bounded below. The closed form domain embeds compactly in $L^2$ by the finite-interval Sobolev embedding. Limit-point uniqueness identifies the resulting self-adjoint realization. Eigenvalues are discrete and the admissible centre solution is one dimensional, giving simplicity at an eigenvalue.
+
+\section{Two transverse mass turns}\label{turn}
+\ssec{The static derivative}
+Define $S=(\pa_c m)_r$ with the derivative taken at fixed areal radius. The regular centre solution of \eqref{puls} at zero frequency can be normalized as
+\begin{equation}
+ \zeta=-\frac{\e^{-\nu}S}{4\pi h} .
+ \label{staticzeta}
+\end{equation}
+Indeed, identifying $\delta m=S$ in the displacement constraint produces \eqref{staticzeta}, and differentiating the remaining static field equations gives precisely the zero-frequency system. Since $\rho_c$ increases with $c$, the leading $r^3$ coefficient is strictly negative. Although the radius varies, $m'(R)=0$ implies $S(R)=M_c$ by the chain rule.
+
+For general $c$ the irregular coefficient of \eqref{staticzeta} is proportional to $M_c$. At $M_c=0$ consider
+\begin{equation}
+ M-m(r)=4\pi\int_r^R t^2\rho(t)\dd t .
+\end{equation}
+The leading term is a smooth coefficient times $s^{n+1}$. Its fixed-$r$ derivative has leading term $4\pi R^2\rho R_c$ when $R_c\ne0$. Taking the limit in \eqref{staticzeta} gives
+\begin{equation}
+ \zeta(R)=R^2\e^{-\nu_R}R_c .
+ \label{turnsurface}
+\end{equation}
+A mass turn has thus supplied an admissible zero mode. Identifying its radial order requires more information.
+
+\begin{table*}[t]
+\centering
+\caption{\label{startab}Local mass turns for $K=1$ and their fixed-metric quadrupoles. In the first five rows an absolute radius $10^{-30}$ about each displayed decimal suffices. The last two derivatives are given to six decimal places, with absolute error below $10^{-6}$. The central parameter in the right column is the cube root of the energy density.}
+\small
+\begin{tabular}{lrr}
+\toprule
+ & $\Gamma=2$ & $\Gamma=5/3$\\
+\midrule
+$c$ & $0.420528803299829256632685693938$ & $0.446213517547857080874637786665$\\
+$\rho_c$ & $0.420528803299829256632685693938$ & $0.088844013178459286483735757844$\\
+$M$ & $0.199521035831638993751179917636$ & $0.320265663292488805966606577168$\\
+$R$ & $0.753015966428357190682667108542$ & $1.803957413271859285026113883394$\\
+$\omega_{\rm Cow}^2$ & $0.693538190160698422878471134072$ & $0.126541093272496541376496691056$\\
+\midrule
+$M_{cc}$ & $-0.319333$ & $-2.304429$\\
+$R_c$ & $-0.484426$ & $-3.570377$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\ssec{Excluding an interior node}
+When differentiating \eqref{UV}, distinguish $U_c,V_c$ at fixed $x$ from $S$ at fixed $r$. Implicit differentiation of $r^2=xU$ gives
+\begin{align}
+ x_c|_r&=-\frac{x U_c}{2UG},\\
+ \frac{S}{rx}&=V_c+\frac{(V-a_0U)U_c}{2U},\label{Ssign}\\
+ z_c|_r&=1-x+\frac{cx U_c}{2UG} .
+\end{align}
+The second equation stays regular as the surface is approached but its left side tends to zero at the turn. A direct strict sign test there would be poorly conditioned. Instead split the interval. Up to $x=3/4$ verify the right side of \eqref{Ssign} is positive. In the outer part verify
+\begin{equation}
+ 2UG(1-x)+cxU_c<0 .
+\end{equation}
+This implies $z_c|_r<0$ throughout the open outer part. Hence $S'=4\pi r^2(\pa_c\rho)_r<0$ there. Since $S(R)=0$, both tests together give $S>0$ on $0<r<R$. The code covers each Taylor panel with $32$ closed subintervals for these inequalities. This division of the sign argument avoids subtracting two nearly equal surface masses.
+
+For the resulting nodeless $\zeta$, integration by parts on smooth compactly supported test functions $v$ gives
+\begin{equation}
+ \int_0^R(P|v'|^2-Q|v|^2)\dd r
+ =\int_0^R P\zeta^2 |(v/\zeta)'|^2\dd r .
+\end{equation}
+By the domain analysis the form is nonnegative, so the zero mode is the ground state. This step rules out a pre-existing negative radial eigenvalue at the enclosed turn.
+
+\ssec{Sign of the crossing}
+With the centre normalization in \eqref{staticzeta} extended to nearby $\eta$, let
+\begin{equation}
+ \F(c,\eta)=\lim_{r\uparrow R}P\zeta'(r;c,\eta).
+\end{equation}
+For $v$ the surface solution normalized to one, $P(v\zeta'-v'\zeta)$ at any common interior section equals this limit. Indeed, the second term is $O(s)$ even on the singular branch. This Wronskian representation gives differentiability in both parameters from the regular endpoint solutions. One may use the fixed $x$ chart to differentiate near the moving surface. At zero frequency the leading irregular power in \eqref{staticzeta} gives
+\begin{equation}
+ \F(c,0)=-\frac{\e^{\mu_R+2\nu_R}g_R}{4\pi R^2} M_c .
+\end{equation}
+To check the sign explicitly, the derivative of $s^{-n}$ with respect to $r$ is $n s^{-n-1}$. The factor $n$ cancels the denominator in $c_s^2\sim g_R s/n$.
+
+\begin{theorem}[Physical-vacuum stability crossings]\label{crossing}
+Each equilibrium box of Table~\ref{startab} contains a strict local maximum of mass along its central-density family. At that maximum $\omega_0^2=0$ for the lowest radial eigenvalue and
+\begin{equation}
+ \frac{\dd\omega_0^2}{\dd\rho_c}<0 .
+\end{equation}
+In a neighborhood of each turn the lower-density side has positive lowest squared frequency and the higher-density side has negative lowest squared frequency.
+\end{theorem}
+\begin{proof}
+The parameter intervals have radius $10^{-57}$ about the trial points of the stellar program. The integrations use degrees $136$ and $108$ respectively. The Newton images for $M_c=0$ lie strictly inside, $M_{cc}<0$ and $R_c<0$ on both boxes. The two sign tests above give the lowest mode. At the turn $\F_c>0$. Differentiation of \eqref{puls} with respect to $\eta$ and subtraction of the homogeneous equation multiplied by $\zeta_\eta$ give
+\begin{equation}
+ \zeta(R)\F_\eta=-\int_0^R W\zeta^2\dd r<0 .
+ \label{lagr}
+\end{equation}
+The centre term is zero by regularity. At the surface $P\zeta'=O(s^{n+1})$ and the possible $O(s^{-n})$ growth of $\zeta_\eta$ leaves no boundary term. Equation \eqref{turnsurface} gives $\zeta(R)<0$, so $\F_\eta>0$. The implicit derivative $-\F_c/\F_\eta$ is negative. The matched regular branches keep their sign near both ends and on every remaining compact subinterval for nearby parameters. This keeps the continued mode lowest. Finally $\dd\rho_c/\dd c>0$.
+\end{proof}
+The proof uses a surface flux at a stationary mass and exact signs of variations. It requires no finite differencing of small eigenvalues. It establishes neither first occurrence along the full equilibrium sequence nor absolute stellar maximality.
+
+\section{Fixed-metric quadrupoles}\label{cow}
+\ssec{Irrotational reduction}
+A useful independent frequency scale comes from perturbing only the matter on the same equilibrium. Define baryon density by $\dd\log n_b=\dd\rho/h$ and $h_b=h/n_b$. For isentropic potential flow $h_b u_\mu=\pa_\mu\Phi$. Linearization of baryon conservation gives a divergence operator with coefficient tensor
+\begin{equation}
+ (n_b/h_b)[g^{\mu\nu}+(1-c_s^{-2})u^\mu u^\nu] .
+\end{equation}
+For a quadrupole with radial potential $f$, the angular eigenvalue is $6$. Thus
+\begin{align}
+ (r^2\e^{\nu-\mu}D_b f')'
+ &=\e^{\nu+\mu}D_b(6-\eta r^2\e^{-2\nu}/c_s^2)f,\\
+ D_b&=n_b/h_b .
+\end{align}
+With $l=rf'/f$, $N=r\nu'$ and $B=r\mu'$ one has $r(\log D_b)'=(1-c_s^{-2})N$. This yields
+\begin{align}
+ rl'={}&6A-l^2-(1+2N-B)l\nonumber\\
+       &+(Nl-\eta r^2 A\e^{-2\nu})/c_s^2 .
+ \label{cowRic}
+\end{align}
+The regular centre solution has $l(0)=2$. Cancellation of the surface pole gives
+\begin{equation}
+ l(R)=\frac{\eta R^2}{(1-2V_R)V_R},\qquad V_R=M/R .
+\end{equation}
+
+\ssec{The acoustic multiplier}
+It is instructive to retain the entire singular term when changing variables. Set $f_0=1+z^d$ and $H=V+a_0z^d U$. Multiply the last term of \eqref{cowRic} by $G$ to obtain its contribution to $x l_x$,
+\begin{align}
+ &\frac{x(2d-1)}{(1-x)f_0}
+ \left[l-\frac{\eta U f_0^{2(3d-1)/d}}{(1-2V_R)H}\right].
+ \label{acmult}
+\end{align}
+In particular $z\mathcal H_z/c_s^2=(2d-1)/f_0$. The factor of two in $\pa_x(r^2)$ has already been used in \eqref{UV}. Halving \eqref{acmult} would preserve the zero of the bracket at the boundary while changing the solution everywhere inside. The powers in the redshift term are $4$ and $5$, respectively. Both identities are checked symbolically.
+
+\begin{proposition}
+For each of the two equilibria in Theorem~\ref{crossing} there is a regular nodeless quadrupolar potential mode in the fixed-metric approximation with squared frequency enclosed as in Table~\ref{startab}.
+\end{proposition}
+\begin{proof}
+The input balls in $(c,M,R)$ have radii $10^{-54}$ and contain the enclosed stellar data. The inward variable $1-x$ cancels the explicit pole in \eqref{acmult} by the regular initial condition. At each end of a frequency bracket of half-width $10^{-44}$ the two regular shots reach $x=1/2$ with finite logarithmic derivatives. The computation uses degree $98$. The centre value minus the surface value there has signs $+$ and $-$ in increasing $\eta$ for each star.
+
+For a regular solution, the derivative in $\eta$ of the logarithmic derivative on the centre side has the sign of minus the integral of the positive frequency weight times $f^2$ from zero. The surface solution gives the opposite sign by reversing the integration limits. The boundary terms vanish by the endpoint powers. Equivalently, scalar comparison in \eqref{cowRic} orders the solutions up to a first pole. The two finite endpoint shots trap each intermediate solution on its respective half, excluding such a pole. Continuity and opposite signs give a match. Scaling to equal potential values at the section reconstructs a nodeless solution.
+\end{proof}
+Metric radiation is absent from this operator. The result gives a real benchmark for comparing the coupled complex shooting calculation below.
+
+
+\section{Static tidal and rotational response}\label{static}
+\ssec{Normalizations}
+Let $C=M/R$ and denote by $Q_{\rm mass}$ the signed mass quadrupole, negative for the oblate configuration in our convention. With angular momentum $J$ and angular velocity $\Omega$ measured at infinity, the quantities compared are
+\begin{align}
+ \Ib&=\frac{I}{M^3},\qquad I=\frac{J}{\Omega},\\
+ \Lambda&=\frac{2k_2}{3C^5},\qquad
+ \Qb=-\frac{M Q_{\rm mass}}{J^2} .
+\end{align}
+The two spin quantities refer to their leading nonzero orders in a slow-rotation expansion. $M$ is the spherical reference mass. In particular a second-order monopole mass correction does not enter the leading $\Qb$. Perturbed matching, including such corrections at other orders, is discussed by Reina and collaborators \cite{Reina}.
+
+For this part use $E=\e^\nu$, $D=r\pa_r$ and the local quantities
+\begin{align}
+ c&=m/r,& a&=4\pi r^2\rho,& b&=4\pi r^2p,\\
+ f&=1-2c,& B&=c+b,& N&=B/f,\\
+ U&=(a+b)/f,& A&=\dd\rho/\dd p .
+\end{align}
+In particular the lower-case $a$ is now a scaled density and the radial metric is $1/f$. The background equations take the dimensionless form
+\begin{align}
+ Dc&=a-c,\qquad D\log E=N,\\
+ Db&=2b-(a+b)N,\\ Da&=2a-A(a+b)N .
+\end{align}
+For $p=K\rho^{1+1/n}$,
+\begin{equation}
+ E=\sqrt{1-2C}\,(1+p/\rho)^{-n-1}.
+\end{equation}
+The same lapse formula applies for $n=0$ interpreted as uniform density with pressure varying independently. This reference star is incompressible and lies outside the causal comparison.
+
+\ssec{Dragging and the quadrupole}
+We follow the slow-rotation expansion of Hartle and Hartle--Thorne \cite{Hartle,HT}. In corotating coordinates the angular line element uses $\dd\phi+w\dd t$ with $w=\Omega-\omega_{\rm drag}$. Write $d=Dw$ and $j_{\rm H}=\sqrt f/E$. Since $D\log j_{\rm H}=-U$, the first-order equation and surface matching give
+\begin{align}
+ Dd&=U(4w+d)-3d,\\
+ J&=R^3d_R/6,\qquad \Omega=w_R+d_R/3 .
+ \label{inertia}
+\end{align}
+Indeed $(r^4j_{\rm H}w')'+4r^3j_{\rm H}'w=0$ integrates in vacuum to $w=\Omega-2J/r^3$. The choice $w(0)=1$ merely fixes amplitude. It cancels in $I$.
+
+To second order let $Y=P_2(\cos\vartheta)$. In the lapse squared, radial metric and angular scale squared the relative quadrupolar coefficients multiplying $Y$ are
+\begin{equation}
+ 2h_2,\qquad 2(-h_2+F+G),\qquad 2(v_2-h_2),
+\end{equation}
+where
+\begin{align}
+ F&=r^2j_{\rm H}^2 d^2/6,\qquad
+ G=2r^2j_{\rm H}^2 U w^2/3,\\
+ X&=-2N+(a+b-2c)/B .
+\end{align}
+The Euler integral gives the coefficient of $\delta p/(\rho+p)$ as $-h_2-r^2 w^2/(3E^2)$. Keeping the angular shear equation and projecting away the monopole yields
+\begin{align}
+ Dh_2&=Xh_2-2v_2/B+N(F+G)\nonumber\\
+     &\hspace{9mm}+(G-F)/(2B),\\
+ Dv_2&=-2Nh_2+(1+N)(F+G).
+ \label{spineq}
+\end{align}
+The symbolic reconstruction tests these expressions against the trace-reversed field equations and the conservation equations, including the derivatives of the first-order relations.
+
+\ssec{A homogeneous ratio and a projected source}
+Set $F=G=0$ in the second-order system and write $H$ for the homogeneous $h_2$. Eliminating the other variable gives
+\begin{align}
+ 0={}&D^2 H+\frac{1-a+b}{f} DH\nonumber\\
+ &+\left[\frac{5a+9b+(a+b)A-6}{f}-4N^2\right]H .
+ \label{tide}
+\end{align}
+This is the static quadrupolar equation in the convention of Hinderer, including the erratum \cite{Hin,Hine}. It displays a potential difficulty. The derivative $A=1/c_s^2$ diverges at the physical vacuum and for some indices even $(a+b)A$ is unbounded. The first-order pair permits a regular alternative.
+
+\begin{proposition}[Projection]\label{project}
+For the centre-regular homogeneous solution put $L=v_{2,\rm hom}/H$ and for any regular forced solution put $S=v_2-Lh_2$. Then
+\begin{align}
+ DL&=-2N-L(X-2L/B),\\
+ DS&=2LS/B+(1+N-LN)(F+G)\nonumber\\
+   &\hspace{10mm}+L(F-G)/(2B).
+ \label{proj}
+\end{align}
+$S$ is independent of the arbitrary regular homogeneous addition. For finite central pressure the regular data have $L\sim-B/2$ and $S=O(r^4)$.
+\end{proposition}
+\begin{proof}
+Divide the homogeneous equations and apply the product rule to $S$. The terms proportional to $h_2$ cancel by the equation for $L$. Adding a homogeneous multiple changes $v_2$ by $L$ times the change in $h_2$. Near zero $X\to1$, $N\sim B=O(r^2)$ and the regular $H$ has power two. Thus $D\log H=X-2L/B$ gives $L/B\to-1/2$. Also $d=O(r^2)$ and $U=O(r^2)$, so $G=O(r^4)$, $F=O(r^6)$. The forced equation has a regular particular solution of order $r^4$, while its free singular solution diverges.
+\end{proof}
+Finiteness of the ratio throughout a validated chain suffices to reconstruct $H$ away from the centre by its logarithmic derivative. In particular a zero of $H$ has not passed undetected through a change of normalization. The ratio and the projected source avoid both the sound-speed derivative and subtraction of a large arbitrary homogeneous amplitude at the surface.
+
+\section{Vacuum matching and normalization checks}\label{vacmatch}
+\ssec{A surface density jump}
+Use the vacuum derivative at the surface,
+\begin{equation}
+ y=\frac{DH}{H}\bigg|_{R^+}=-\frac{2C}{1-2C}-2-\frac{2L_R}{C}.
+ \label{jump}
+\end{equation}
+The reason is visible already in $X$. If the surface density is finite, the tangential metric data give a continuous $L_R$, while the density term in $X$ disappears just outside. The change in $DH/H$ is $-4\pi R^3\rho(R^-)/M$, equal to $-3$ for a uniform star. Equivalently integrating the density-derivative term of \eqref{tide} through a thin transition uses $\dd p/\dd r=-(\rho+p)B/(rf)$, yielding a jump proportional to the density change divided by $m+4\pi r^3p$. The pressure contribution matters for internal transitions. See Postnikov, Prakash and Lattimer \cite{PPL} and Tak\'atsy and Kov\'acs \cite{TK}. At a surface facing vacuum $p=0$.
+
+For spin matching the displaced surface must also be considered. In a common radial gauge, the surface values of the quadrupolar lapse and angular perturbation are continuous because the background tangential metric and its first normal derivative agree. These two equalities determine continuity of $h_2,v_2$. The radial derivatives may jump. Imposing additional derivative continuity on a finite-density surface would overdetermine the problem. The zero-density moving-interface check in Sec.~\ref{polar} has a different hypothesis.
+
+\ssec{Exterior basis}
+Put $z=r/M-1$, $g=z^2-1$ and $\ell_z=\log[(z+1)/(z-1)]$. A growing tide is proportional to $g$, and the decaying pair is
+\begin{align}
+ H_D&=3g\ell_z/2-3z+2z/g,\\
+ V_D&=6+2/g-3z\ell_z .
+\end{align}
+These expressions can be obtained from the Legendre function of the second kind by $H_D=g Q_2''(z)$ and $V_D=-2Q_2'(z)$. The leading asymptotic term of $H_D$ is $8/(5z^3)$. For the linear combination $g+\chi H_D$ the surface slope condition gives $\chi=(Dg-yg)/(yH_D-DH_D)$. With the usual tidal normalization,
+\begin{equation}
+ k_2=\frac{4C^5}{5}\frac{Dg-yg}{yH_D-DH_D} .
+ \label{love}
+\end{equation}
+For an explicit check put $f_R=1-2C$ and $b_y=2-y+2C(y-1)$. The logarithmic version used for evaluation is
+\begin{align}
+ k_2&=\frac{8C^5 f_R^2 b_y}{5\mathcal B},\\
+ \mathcal B&=2C[6-3y+3C(5y-8)]\nonumber\\
+ &\quad+4C^3[13-11y+C(3y-2)+2C^2(1+y)]\nonumber\\
+ &\quad+3 f_R^2 b_y\log f_R .
+\end{align}
+Substitution of the exterior pair in \eqref{love} proves equality. The denominator undergoes considerable cancellation at small $C$, one reason to retain guard precision in the integration.
+
+For the forced solution add $K_2(H_D,V_D)$ to the asymptotically flat spin particular solution
+\begin{equation}
+ J^2\left(\frac{1}{Mr^3}+\frac{1}{r^4},-\frac{1}{r^4}\right).
+\end{equation}
+Projecting at the surface directly yields
+\begin{align}
+ K_2&=\frac{S_R+(J^2/R^4)[1+L_R(1+1/C)]}
+ {V_D-L_RH_D},\label{extK}\\
+ \Qb&=1+\frac{8 K_2 M^4}{5J^2}.
+\end{align}
+The unit term comes from the spin particular solution. Rescaling $w$ by any nonzero constant multiplies $S_R$, $J^2$ and $K_2$ by its square. This provides a useful normalization check on the limiting calculation.
+
+\ssec{Weak-field checks}
+At small $C$ the uniform Newtonian sphere has $I/(MR^2)\to2/5$, $y\to-1$ on the vacuum side and $k_2\to3/4$. The quadrupolar centrifugal potential has the tidal radial dependence $r^2P_2$. It follows that $-Q_{\rm mass}/\Omega^2\sim(2/3)k_2 R^5$ and
+\begin{equation}
+ \Ib\sim\frac{2}{5C^2},\qquad
+ \Lambda\sim\frac{1}{2C^5},\qquad
+ \Qb\sim\frac{25}{8C}.
+\end{equation}
+Even the leading coefficients depend on the density profile. For $n=1$ the Newtonian density ratio is $\sin(\pi r/R)/(\pi r/R)$. The ratio of its fourth and second radial moments, multiplied by $2/(3R^2)$, is $2(\pi^2-6)/(3\pi^2)$. The regular tidal solution is proportional to the spherical Bessel function $j_2(\pi r/R)$, giving $k_2=(15-\pi^2)/(2\pi^2)$. See also Yip and Leung \cite{YL}. These limits test normalizations. They give no uniform remainder estimate over a continuous range of indices.
+
+\section{A rational centre-to-surface system}\label{response}
+\ssec{Finite pressures}
+For the grid use $n=i/j$ in lowest terms with $j=1$ or $2$ and $(i,j)=(0,1)$ for the uniform case. In terms of $x$ and $t=1-x$ set
+\begin{equation}
+ p/\rho=\sigma t^j,\qquad \rho/\rho_c=t^i .
+\end{equation}
+The regular variables for the numerical integration are
+\begin{align}
+ u&=4\pi\rho_c r^2/x,\qquad v=c/x,\qquad l=L/x,\\
+ s&=4\pi\rho_c(1-2C)S .
+\end{align}
+Define $p_0=\sigma t^j$, $B_0=v+ut^i p_0$ and $a_1=ut^i(1+p_0)$. Thus $B=xB_0$, $U=xa_1/f$, $N=xB_0/f$ and $f=1-2xv$. The differential operator is $x\pa_x=g_xD$ with
+\begin{equation}
+ g_x=\frac{(i+j)\sigma t^{j-1}f}{(1+p_0)B_0} .
+\end{equation}
+The subscript on $g_x$ labels the coordinate conversion. It is a scalar multiplier. To specify the implementation fully set
+\begin{align}
+ y_0&=-2N+(a_1-2v-2l)/B_0,\\
+ T&=xuf(1+p_0)^{2+2n},\\
+ F_0&=Td^2/6,\qquad G_0=2TUw^2/3 .
+\end{align}
+The source normalization absorbs the unknown surface lapse. With $\D=x\pa_x$, the system is
+\begin{align}
+ \D u&=(2g_x-1)u,\\
+ \D v&=g_x(ut^i-v)-v,\\
+ \D l&=g_x(-2B_0/f-l y_0)-l,\\
+ \D w&=g_x d,\\
+ \D d&=g_x[U(4w+d)-3d],\\
+ \D s&=g_x\left[2ls/B_0+(1+N-xlN)(F_0+G_0)\right.\nonumber\\
+ &\hspace{23mm}\left.+l(F_0-G_0)/(2B_0)\right].
+\end{align}
+Since $2+2n$ is integral here, all entries are rational. At the surface $v=C$, $l=L_R$ and $s/[u(1-2C)]=S_R/R^2$. Thus the exterior calculation uses $d_R/6=J/R^3$ without choosing a dimensional density scale.
+
+\ssec{Indicial data and validation}
+The centre data are
+\begin{align}
+ u_0&=\frac{2(i+j)\sigma}{(1+\sigma)(1/3+\sigma)},\\
+ v_0&=u_0/3,\quad l_0=-u_0(1/3+\sigma)/2,\\
+ (w_0,d_0,s_0)&=(1,0,0).
+\end{align}
+Here $g_x(0)=1/2$ and substitution annihilates each constant equation. In the indicated order the centre Jacobian is block triangular. The first block has eigenvalues $-1,-3/2$, the ratio has $-5/2$, the dragging pair has $0,-3/2$, and the projected source has $-1/2$. The zero eigenvalue expresses amplitude freedom already fixed by $w_0$. There is no positive integer resonance.
+
+The C++ recurrence uses $576$ bits and degree $124$. It records each arithmetic operation, constructs coefficients in increasing order and then bounds high products, quotients and sums over the same sequence of operations. At the origin the current unknown is cleared when computing the right side of \eqref{prefix}. The solved coefficient is reinserted before advancing. Each candidate tail radius is $10^{-96}$, except for the third component of the singular limiting system below where it is $10^{-94}$. Tests of the inverse margins and full tail inclusions are made before accepting a panel. A failed trial reduces the step. The initial step is $1/32$ and successful trials can increase it to $1/8$.
+
+\begin{theorem}[Static enclosures]\label{enclosures}
+For each of the six indices $n=0,1/2,1,3/2,2,5/2$ at the seven pressure ratios in Appendix~\ref{grid}, for the ten matched brackets of Table~\ref{matched} and for the uniform limit of Sec.~\ref{buch}, the five responses $(C,k_2,\Ib,\Lambda,\Qb)$ lie in the accompanying intervals. Every interval has absolute width at most $2\times10^{-42}$.
+\end{theorem}
+\begin{proof}
+For the finite cases the centre data above and Theorem~\ref{thmtail} give existence and uniqueness on the chosen analytic branch. The positive denominator margins and continuation from the centre preserve $f>0$ and $B_0>0$. Hence $g_x$ is strictly positive in the open interval and the coordinate reaches the intended first pressure zero. Equations \eqref{inertia}, \eqref{jump}, \eqref{love} and \eqref{extK} propagate the enclosures through the surface matching. The sign tests in Sec.~\ref{spreads} give existence within each matched bracket. Section~\ref{buch} supplies the separate limiting construction.
+
+The 42-decimal-place I--Love--Q bounds use outward rounding in units of $10^{-42}$. An exact rational check on the complete list finds $255$ widths of one unit and ten widths of two units. The latter are precisely the ten matched deformabilities. This is an absolute-width statement. The number of guaranteed significant digits depends on the magnitude and proximity to decimal rounding boundaries.
+\end{proof}
+
+
+\section{Common deformability and sample choice}\label{spreads}
+\ssec{A finite optimization problem}
+The five energy polytropes have indices $n=1/2,1,3/2,2,5/2$. For a target $\Lambda_\star$ let $\mathcal S$ contain one solution for each selected index in the specified pressure bracket. Define a percentage range by
+\begin{equation}
+ \mathcal R_X(\mathcal S)=
+ 100\left(\frac{\max_{\mathcal S}X}{\min_{\mathcal S}X}-1\right).
+ \label{range}
+\end{equation}
+This denominator makes explicit the comparison with the smallest observable in the sample. The extrema can be attained by different stars for different $X$.
+
+For each index the decimal seed $s_0$ in the native source defines two exact trial ratios $s_0\pm10^{-66}$. The two signed residuals following the pressure box in each matched row refer to these two evaluations, lower ratio first. Outward conversion to decimal endpoints can enlarge the printed box. Evaluating at its printed edges need not recover the stored residuals.
+
+\begin{table*}[t]
+\centering
+\caption{\label{matched}Five energy polytropes at each target. Pressure ratio and static observables are rounded from interval boxes. The final column is a numerical Rayleigh--Ritz estimate in dynamical units and has no interval error guarantee. Negative values select the two softest, radially unstable candidates at the smaller target.}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$\Lambda_\star$ & $n$ & $\sigma$ & $C$ & $k_2$ & $\Ib$ & $\Qb$ & $\omega_0^2R^3/M$\\
+\midrule
+\rows{matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{theorem}[Pairwise ranges]\label{spreadth}
+Each of the ten brackets contains a star at its stated target with $c_s^2<1$ throughout the star. In increasing order of $n$ the moments $\Ib$ strictly decrease and $\Qb$ strictly increase within either group. The following percentages are correctly rounded to five decimal places for the specified index sets.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrr}
+\toprule
+$\Lambda_\star$ & Largest $n$ & $\mathcal R_{\Ib}$ & $\mathcal R_{\Qb}$\\
+\midrule
+$1000$ & $2.5$ & $10.00777$ & $18.27638$\\
+$1000$ & $1.5$ & $2.02107$ & $3.90098$\\
+$100000$ & $2.5$ & $6.61316$ & $13.17827$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All sets start at $n=1/2$ and advance in half steps.
+\end{theorem}
+\begin{proof}
+For each row the residual $\Lambda-\Lambda_\star$ is strictly positive on the left trial and strictly negative on the right trial. The uniform integration on the bracket supplies continuity and the enclosure of every matched response. Its upper pressure ratio satisfies $(1+1/n)\sigma_{\rm high}<1$. This gives the local sound-speed bound at every density encountered.
+
+For either observable the sorted boxes have disjoint neighbors. Denote the endpoint intervals of the ordered list by $[l_-,l_+]$ and $[h_-,h_+]$. Positivity gives
+\begin{equation}
+ 100(h_-/l_+-1)\le\mathcal R_X
+ \le100(h_+/l_--1).
+\end{equation}
+The archive evaluates both sides as rational numbers, first with all five indices and then with the two softest removed. Rounding either endpoint gives the reported percentage in each case.
+\end{proof}
+These are lower bounds on the supremum of the same range statistic for any larger family containing the witnesses. The sign of $\pa_\sigma\Lambda$ over the whole family is unspecified. In particular different branches at the same $n$ and $\Lambda$ have not been exhausted. Proving a continuous-family upper envelope would require simultaneous control of missing branches and the index dependence.
+
+\ssec{How the radial selection was made}\label{radtest}
+The causal condition concerns the local speed of sound. To test radial stability separately we solved the equilibrium in log enthalpy and formed a Rayleigh--Ritz approximation of \eqref{puls}. Put $q=1-\sqrt{\mathcal H/\mathcal H_c}$, so that
+\begin{equation}
+ p/\rho=\exp[(1-q)^2\log(1+\sigma)]-1 .
+\end{equation}
+The equilibrium variables in this calculation are $4\pi\rho_c r^2$ and $m/r$. Choose the regular trial functions
+\begin{equation}
+ b_j=r^3 T_j(2r^2/R^2-1)
+\end{equation}
+with Chebyshev polynomials $T_j$. The generalized symmetric eigenproblem uses the matrices
+\begin{align}
+ A_{ij}&=\int_0^R(P b_i'b_j'-Q b_i b_j)\dd r,\\
+ B_{ij}&=\int_0^R W b_i b_j\dd r .
+\end{align}
+The trial class has regular centre behavior and zero limiting surface flux. For $n=1/2$ this selects the physical boundary condition even though square integrability alone is insufficient. We compare $12$ functions and $200$ quadrature nodes with $22$ functions and $400$ nodes, using Gauss--Legendre integration after a further quadratic substitution in $q$.
+
+On this test the $n=2$ and $n=2.5$ stars at $\Lambda=1000$ are numerically radially unstable. The estimated lowest squared frequencies in dynamical units are $-0.122499$ and $-2.216135$. Both stars are also beyond the first numerical mass peaks, near $\sigma=0.09728$ and $0.03847$. The remaining three estimates are positive. Restriction to those apparently stable stars gives the smaller percentages in Theorem~\ref{spreadth}. At $\Lambda=100000$ all five estimated fundamental squared frequencies are positive, with the smallest approximately $0.065798$. The five-point comparison there retains substantial spread even after this numerical selection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/matches.pdf}
+\caption{\label{figmatches}Response and radial selection at fixed deformability. In each series the reference is the $n=1/2$ star. Panels (a) and (b) plot $100(1-\Ib/\Ib_{\rm ref})$ and $100(\Qb/\Qb_{\rm ref}-1)$. The deficit in (a) uses the largest inertia as denominator, whereas the tabulated range in \eqref{range} uses the smallest. Panel (c) gives the numerical radial diagnostic. Circles and squares denote the two targets. Straight segments only connect the five computed points.}
+\end{figure*}
+
+The distinction between the columns of Table~\ref{matched} is essential. For an exact form evaluated on an exact equilibrium, a negative trial quotient would give an instability test. Here the equilibrium, quadrature and eigensolve are floating point. Positive finite-dimensional minima in any case give upper bounds in an ideal Rayleigh--Ritz calculation. They cannot exclude a lower negative eigenvalue outside the trial space. Thus the smaller sample has a rigorous static range for its three specified indices and a numerical motivation for its selection. It supplies no proved envelope for stable stars.
+
+\ssec{Relation to universality studies}
+The extended Yagi--Yunes study \cite{YYlong}, especially its Fig.~9, already illustrates larger departures for $n=2,2.5,3$. Sham and collaborators \cite{Sham} compare five power laws at common deformability against an incompressible reference. The small variation near incompressibility has an analytic explanation in the expansions and stationarity analysis of Chan, Chan and Leung \cite{Chan,ChanII}. Majumder, Yagi and Yunes \cite{Maj} show how changing the normalization can alter apparent universality. These observations motivate specifying both the set and the denominator of a range.
+
+Silva and Yunes \cite{Silva} join extreme high-density models to a tabulated exterior equation of state. Our power laws run all the way to vacuum. Benitez and collaborators \cite{Ben} examine piecewise polytropes with different stable branches and include axial spacetime modes. The coupled calculation below is polar. Sun and Lattimer \cite{Sun} optimize individual observables subject to causal and thermodynamic conditions at specified mass or central energy density. Kehagias and Riotto \cite{KR} consider causality and passivity of the frequency-dependent tidal response. In the present comparison the only causal cut is a bound on the equilibrium sound speed. A residual around a fit, a bound on a dynamical Love coefficient and the finite common-deformability range answer different questions.
+
+\section{The uniform star at the Buchdahl radius}\label{buch}
+\ssec{Singular data}
+For uniform density choose units in which $2m/r=r^2$. In this section define
+\begin{align}
+ x&=1-\sqrt{1-r^2},\quad q=2-x,\quad y_0=1-x,\\
+ y_s&=\sqrt{1-2C},\qquad \epsilon=3y_s-1.
+\end{align}
+The regular interior Schwarzschild family has
+\begin{align}
+ E&=(\epsilon+x)/2,\qquad
+ p/\rho=(y_0-y_s)/(\epsilon+x),\\
+ C&=\frac12\left[1-\left(\frac{1+\sigma}{1+3\sigma}\right)^2\right].
+\end{align}
+The exact compactness lies in each of the seven corresponding finite grid intervals. As $\sigma\to\infty$ we have $\epsilon\downarrow0$, $C\to4/9$ and $x_R\to2/3$. The centre of the limiting model is singular. We compute limiting response coefficients along the positive-pressure sequence. No equilibrium with regular finite central data is asserted at the Buchdahl endpoint \cite{Bu}.
+
+At $\epsilon=0$ the homogeneous tide is proportional to $\sqrt{x/q^3}$ with $L=-2q$. Direct substitution gives $y_{\rm in}=5$, $y_{\rm out}=2$ by \eqref{jump}. Hence
+\begin{align}
+ k_2&=\frac{4096}{10935(308-81\log 3)},\\
+ \Lambda&=\frac{72}{5(308-81\log 3)} .
+\end{align}
+The first expression is Eq.~(114) of Damour and Nagar \cite{DN}, the second the isotropic limit in Eq.~(53) of Yagi and Yunes \cite{YYiso}. The surface jump is crucial to both.
+
+\ssec{Bounded dragging branch}
+At the singular endpoint the dragging equation is
+\begin{equation}
+ x^2(2-x)w''+x(3-4x)w'-4w=0
+\end{equation}
+with derivatives now in $x$. Its bounded solution, up to scale, is
+\begin{align}
+ \alpha&=(\sqrt{33}-1)/4,\\
+ w&=x^\alpha\,{}_2F_1(\alpha,\alpha+3;2\alpha+3/2;x/2).
+\end{align}
+The other indicial exponent is negative. The finite-pressure homogeneous rotation problem also has a Heun representation \cite{Petroff}. We compute the singular problem directly by evolving
+\begin{equation}
+ w/x^\alpha,\qquad d/x^\alpha,\qquad S/x^{2\alpha-1}.
+\end{equation}
+The first two initial coefficients are $1,2\alpha$ because $D=(xq/y_0)\pa_x$. In the third equation the coefficient of the scaled variable at zero is $-(2\alpha+1)$. The regular initial value is its independent source at zero divided by $2\alpha+1$. The other two indicial eigenvalues are $0$ and $-\sqrt{33}/2$. At the surface, leaving the dragging pair scaled requires division of the last variable by $x_R R^2$, which multiplies it by $27/16$. This keeps the spin normalization in \eqref{extK} consistent.
+
+\ssec{An independent quadrature}
+For $L=-2q$ the integrating factor in the projected equation is $(x/q)^2$. Substitution gives the positive integral
+\begin{align}
+ \frac{\dd}{\dd x}\left(\frac{x^2S}{q^2}\right)
+ &=\frac{4}{3}(q^2+q-1)(xw')^2\nonumber\\
+ &\quad+\frac{16}{3}(q+1)w^2 .
+ \label{posint}
+\end{align}
+The regular scaled solution has vanishing integration constant. To verify the numerical evaluation independently, put $t=x/(2/3)$ and remove the common power $x^\alpha$ from $w,xw'$. If the coefficients of the first series are $a_m$ with $a_0=1$, the second has coefficients $(m+\alpha)a_m$ and
+\begin{equation}
+ \frac{a_{m+1}}{a_m}=
+ \frac{(m+\alpha)(m+\alpha+3)}
+ {3(m+1)(m+2\alpha+3/2)} .
+\end{equation}
+For $m\ge160$ both successive coefficient ratios are bounded above by
+\begin{equation}
+ \frac{(m+3)(m+5)}{3(m+1)m}<\frac12 .
+\end{equation} Positivity bounds each entire tail on $0\le t\le1$ by twice the first omitted coefficient. Polynomial interval multiplication and integration with moments $1/(2\alpha+m+1)$ enclose \eqref{posint}. A constant error ball here is a pointwise allowance at each $t$. Integrating the resulting coefficient bounds preserves inclusion even when the pointwise remainder varies. This independent evaluation at $300$ bits lies inside all five endpoint intervals.
+
+\section{Selection by the finite-pressure sequence}\label{selection}
+A bounded solution of the singular problem need not be the limit of regular solutions in general. The next comparison supplies the selection argument for the uniform star.
+
+\begin{lemma}
+On compact subintervals away from the centre, the finite-pressure homogeneous ratio and the surface-normalized dragging field converge to $-2q$ and to the bounded hypergeometric branch normalized at the surface. The projected source converges to the solution of \eqref{posint} with zero integration constant.
+\end{lemma}
+\begin{proof}
+In these coordinates
+\begin{align}
+ B&=\frac{xq y_0}{\epsilon+x},\qquad N=B/y_0^2,\\
+ U&=\frac{(1+\epsilon)xq}{(\epsilon+x)y_0^2},\qquad X=1-2N .
+\end{align}
+For $L$ the region $[-5,0]$ is forward invariant. At zero $DL=-2N<0$ and at $-5$ it equals $5+(50-12BN)/B>0$, using $BN\le4$. The regular initial solution enters this region. Coefficients and derivatives are uniformly bounded on compact subintervals away from zero. Any subsequential limit there solves the limiting Riccati equation. For its difference from $L_0=-2q$ the coefficient in $\log r$ is
+\begin{equation}
+ -X+2(L+L_0)/B\le-1
+\end{equation}
+at $\epsilon=0$, since $B=qy_0$ and $q\le2$. Sending the initial radius to zero forces any bounded difference to vanish.
+
+Normalize $w_R=1$. The positive regular solution is nondecreasing by the divergence form of the dragging equation and $j_{\rm H}'\le0$. For $Z=d/w$,
+\begin{equation}
+ DZ=4U+(U-3)Z-Z^2 .
+\end{equation}
+Zero is a lower barrier. Since $U$ is uniformly bounded for small $\epsilon$, a sufficiently large constant is an upper barrier. Hence $0<w\le1$, and compactness off the centre selects a bounded limiting solution. The surface normalization persists by regular continuation near the limiting surface. The indicial exponents give uniqueness.
+
+To pass to the source integral we need a uniform estimate close to the singular centre. On $x\ge9\epsilon$, $U\ge1.8$. The right side of the $Z$ equation is uniformly positive for $0\le Z\le1.4$. Thus after a bounded length in $\log r$ the inequality $Z\ge1.4$ persists. Integrate backwards from the surface, absorbing that bounded length into the constant. Since $r^2=xq$, monotonicity below $9\epsilon$ gives
+\begin{equation}
+ w\le {\rm const.}\,(x+\epsilon)^{0.7}.
+\end{equation}
+For $x<9\epsilon$, use the upper barrier and integrate $DZ\le {\rm const.}\, x/\epsilon$ from zero to get $Z=O(x/\epsilon)$. Consequently $Z^2/B$ and $U/B$ are uniformly bounded on both regions.
+
+Now $r^2j_{\rm H}^2=O(x/(\epsilon+x)^2)$. The forcing in $DS$ is bounded by a constant times $x(x+\epsilon)^{-0.6}$. The propagator of $2L/B$ has magnitude at most one. Since $\dd\log r=y_0\dd x/(xq)$, a constant times $x^{-0.6}\dd x$ dominates the integral at the centre, uniformly in pressure. Dominated convergence gives the particular integral with no divergent homogeneous admixture.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\caption{\label{buchnumbers}Uniform-star limit from below at $C=4/9$. Each printed centre with absolute radius $10^{-40}$ encloses the respective response. The full integer endpoints have scale $10^{-42}$. The last column gives the black-hole comparison in the same normalization.}
+\begin{tabular}{lrl}
+\toprule
+Observable & Limiting centre & Black hole\\
+\midrule
+$k_2$ & $0.0017103005961489678623849401615362641313$ & $0$\\
+$\Ib$ & $4.0457835996521858257552871317938406542803$ & $4$\\
+$\Lambda$ & $0.0657497004570315125689897992178091540948$ & $0$\\
+$\Qb$ & $1.0212420525480094196487932247279255974793$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+In round numbers the limiting responses are
+\begin{align}
+ k_2&\simeq0.001710300596,\\
+ \Ib&\simeq4.045783600,\qquad \Qb\simeq1.021242053 .
+\end{align}
+All three coordinates differ from the black-hole triple $(0,4,1)$. The difference has a geometric origin. The isotropic positive-pressure sequence stops at $R/(2M)=9/8$, while a Schwarzschild horizon has $R/(2M)=1$. No continuation through an interior pressure pole is used.
+
+Chandrasekhar and Miller \cite{CM} and Posada \cite{Pos} studied homogeneous slow rotation. Beltracchi and Posada \cite{BP} explicitly give the corrected Buchdahl quadrupole, with Kerr factor $1.0212$ in their Table~1 and discussion near Fig.~17. Their inertia convention is $I/(MR^2)=C^2\Ib$. The enclosures in Table~\ref{buchnumbers} refine the spin comparison and agree with that corrected quadrupole. Pani \cite{Pani,Panie} and Uchikata, Yoshida and Pani \cite{UYP} treat gravastars with thin shells, for which the junction data differ. An anisotropic approach to black-hole compactness is considered in Ref.~\cite{YYiso}. These distinct limiting constructions should be kept separate when comparing endpoints.
+
+
+\section{Coupled polar oscillations}\label{polar}
+\ssec{Interior constraint and propagation}
+We now restore the metric perturbations. Thorne and Campolattaro \cite{TC} developed the relativistic nonradial problem. Lindblom and Detweiler \cite{LD} calculated complex quadrupole frequencies, and Detweiler and Lindblom \cite{DL} gave a fourth-order formulation. We specify our variables to make the comparison with the fixed-metric calculation unambiguous.
+
+Use $(t,\log r,z=\cos\vartheta,\phi)$, $Y=P_2(z)$ and $q=-\ii\omega$, suppressing $\e^{qt}$. The relative changes of the diagonal metric entries are $(h,-h,-k,-k)Y$ and the off-diagonal entry is $\delta g_{t\log r}=-qr^2jY$. The displacement components are
+\begin{equation}
+ \xi^{\log r}=fuY,\qquad \xi^z=-(1-z^2)vY_z .
+\end{equation}
+The letters $u,v$ now denote displacement variables. In Lindblom--Detweiler notation $h=r^2H_0$, $j=r^2H_1$, $k=r^2K_{\rm LD}$, $u=W/\sqrt f$, $v=V$ in the convention used here. Set
+\begin{equation}
+ o=\omega^2r^2/E^2,\quad P=ov+h/2,\quad T=P+Nfu .
+\end{equation}
+Angular Euler gives $\delta p=-(\rho+p)P Y$ and the material pressure change is $-(\rho+p)T Y$. The algebraic constraint is
+\begin{align}
+ (2+3c-a)h={}&(of-3B)j\nonumber\\
+ &+[2-o-N(3c-1+b)]k\nonumber\\
+ &+2(a+b)(ov+Nfu).
+ \label{polarconstraint}
+\end{align}
+Since density is nonincreasing, $a\le3c$ and the elimination is regular. The four first-order equations are
+\begin{align}
+ Dj&=-[1+(2c+b-a)/f]j\nonumber\\
+   &\quad+[h+k-4(a+b)v]/f,\\
+ Dk&=h+3j+(N-1)k-2(a+b)u,\\
+ Du&=-3u+[AT+h/2+k-6v-(c-a)u]/f,\\
+ Dv&=2(N-1)v-u+j .
+\end{align}
+In particular the mixed angular equation gives $Dh=Dk-2Nh-oj$. Differentiation of \eqref{polarconstraint} with these rows propagates the constraint. Evolving $v$ avoids explicitly dividing a pressure unknown by the enthalpy density.
+
+At the centre take the two free amplitudes $W_0$ and $K_{\rm LD}(0)$. Regularity requires
+\begin{align}
+ V_0&=-W_0/2,\qquad H_0(0)=K_{\rm LD}(0),\\
+ 3H_1(0)&=2K_{\rm LD}(0)+8\pi(\rho_c+p_c)W_0 .
+\end{align}
+The surface condition for finite regular displacement is $T_R=0$. Indeed $c_s^2\sim N_R(R-r)/(nR)$, and a nonzero limiting $T$ would induce a logarithm through $AT$ in $Du$. The weaker statement that $(\rho+p)T$ vanishes for bounded $T$ would lose this condition.
+
+\ssec{A moving interface}
+For positive $n$ we have $a,b\to0$. Equality of the interior and exterior $j,k$ gives continuity of $h$ by \eqref{polarconstraint}, and of the required metric derivatives by the differential equations. The interpretation at the displaced boundary can be checked directly. Let $s=\log r$ and $n_s=r/\sqrt f$ be the normal coefficient in this coordinate. For a graph displacement $\chi$ in $s$, the induced metric perturbation adds $\chi Dg_{AB}$ to $\delta g_{AB}$, now with indices tangent to the timelike surface. With a fixed choice of normal the change of extrinsic curvature is
+\begin{align}
+ \delta K_{AB}={}&\frac{1}{2n_s}
+ \left[D\delta g_{AB}-2\nabla_{(A}\delta g_{B)s}\right.\nonumber\\
+ &\left.\hspace{12mm}+(hY/2)Dg_{AB}\right]\nonumber\\
+ &+\chi D\left(\frac{Dg_{AB}}{2n_s}\right)
+   -n_s\nabla_A\nabla_B\chi .
+\end{align}
+Here the connection is intrinsic to the background interface. The shift and Hessian terms agree on both sides. The coefficients of the displacement agree by the limiting static equations with vanishing matter density. The remaining terms match by the vacuum limits of the perturbation equations. This is the reason to use the same material surface in both integrations.
+
+\ssec{Exterior and outgoing convention}
+In Schwarzschild vacuum let $\pa_*=f\pa_r$ and $L_*=\pa_* Z$. The polar master function gives
+\begin{align}
+ k&=\frac{6+6c+6c^2}{r(2+3c)}Z+L_*,\\
+ fj&=\frac{2-6c-3c^2}{r(2+3c)}Z+L_* .
+\end{align}
+The determinant from $(Z,L_*)$ to $(k,j)$ is $(2+3c)/(rf)$. Differentiation reduces the exterior problem to
+\begin{align}
+ \pa_*^2Z+(\omega^2-V_Z)Z&=0,
+\end{align}
+\begin{align}
+ V_Z&=\frac{2f(12+12c+18c^2+9c^3)}{r^2(2+3c)^2}.
+\end{align}
+With time factor $\e^{-\ii\omega t}$ the outgoing behavior is $\e^{\ii\omega r_*}$ and negative imaginary part corresponds to decay in time. The same sign produces exponential growth in space on the positive real exterior axis. Following the strategy of complex exterior integration \cite{AKS}, evolve the pair $(Z,L_*)\e^{-\ii\omega r_*}$ inward on the ray
+\begin{equation}
+ r/R=1+\ii t/(\omega R).
+\end{equation}
+The radiative amplitude decreases outwards on this ray before factoring. Leading outgoing data are imposed at finite $t$. The two centre columns are matched against one free surface displacement and one radiative column at $x=0.46$ in the finite-pressure chart. The determinant becomes a complex function of $\omega$. Setting the metric variations to zero instead gives the reduced two-column Cowling test.
+
+\section{Numerical frequency candidates}\label{numerical}
+\begin{table*}[t]
+\centering
+\caption{\label{freqtab}Numerical estimates, in units of $1/R$. The two pairs of real and imaginary parts give $R\omega_f$ and $R\omega_w$. The Cowling value is real. Decimal places identify the candidates for replay. They carry no certified complex error bounds. The two highest pressure ratios for $n=1/2$ are acausal.}
+\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $\sigma$ & $C$ & $R\omega_{\rm Cow}$ & $\Re f$ & $\Im f$ & $\Re w$ & $\Im w$\\
+\midrule
+\rows{frequencies}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/waves.pdf}
+\caption{\label{figwaves}Numerical candidates at the ten pressures in Table~\ref{freqtab}. Left, real fluid frequencies relative to the fixed-metric calculation, with the equality line dotted. Right, the damping magnitude of the spacetime candidate versus its oscillation frequency. The lines join consecutive pressure samples of each index and do not establish mode continuation.}
+\end{figure*}
+At the mass turns for $\Gamma=2$ and $5/3$, respectively, the ratios
+\begin{equation}
+ 100\left(1-\frac{\Re\omega_f}{\omega_{\rm Cow}}\right)
+\end{equation}
+are approximately $9.38\%$ and $9.17\%$. In the second comparison $\sigma=c^2$ must be used to select the equilibrium. Dividing the dimensionless Cowling values by the corresponding radii and squaring recovers the fixed-metric benchmarks to numerical precision. The sequence for $\Gamma=3$ also probes a numerical mass peak. Its continuation above $\sigma=1/3$ violates the sound-speed bound and plays no role in Theorem~\ref{spreadth}.
+
+\ssec{Two independent sensitivities}
+The primary calculation uses an adaptive explicit Runge--Kutta integrator and a two-real-variable root solve. Two runs use relative tolerances $2\times10^{-8}$ and $3\times10^{-11}$ with ray lengths $20$ and $34$. The largest change among the reported background and frequency components is below $2.3\times10^{-7}$. This quantity measures sensitivity to the initial offsets, propagation tolerances and outgoing truncation together.
+
+The second calculation uses the enthalpy background of Sec.~\ref{radtest} and evolves the material pressure divided by $-(\rho+p)(r/R)^2$. It replaces the exterior equation by an axial logarithmic derivative followed by a Darboux transformation. In units $R=1$ let $X$ be the axial master variable, $p_*=\pa_*X/X$ and
+\begin{equation}
+ W_D=\frac2M+\frac{3Mf}{r(2r+3M)} .
+\end{equation}
+Then $Z=(\pa_*+W_D)X$ gives the logarithmic derivative
+\begin{equation}
+ \frac{\pa_*Z}{Z}
+ =\frac{W_D^2-4/M^2-\omega^2+W_D p_*}{p_*+W_D}.
+\end{equation}
+The check changes ray angle from $70$ to $62$ degrees and the interior matching coordinate from $0.39$ to $0.32$ between corrections. It starts with the reported candidates and refines them locally. Across ten Cowling, ten $f$ and ten $w$ comparisons the maximum absolute complex discrepancy in $R\omega$ is approximately $4.21\times10^{-10}$. A comparison with independently refined values at high accuracy can be closer than the change between coarse and fine settings of a single implementation.
+
+Neither procedure bounds the analytic outgoing remainder on a complex neighborhood. The mode names describe the observed frequencies, damping and comparison with the fluid problem. We have no rigorous complex quasinormal-mode certificate, contour count, exclusion of poles with positive imaginary part or spectral completeness theorem. A proof would need control of analytic basis changes as well as truncation at both singular ends and at complex infinity. Agreement of the two shooting methods at isolated points cannot supply such control.
+
+\section{Consequences and limits}\label{conclusions}
+The proofs use three different mechanisms to turn a singular boundary calculation into information about the fluid. At the sonic point, analyticity removes a fractional branch and permits matching of a gauge-fixed mode. At a vacuum surface, differentiating the enclosed mass identifies the singular coefficient of a radial solution, and a signed Wronskian determines its crossing. At the infinite-pressure endpoint a comparison argument shows which bounded solution is selected by the regular family. Each mechanism supplies a condition that ordinary propagation alone would leave undetermined.
+
+The radial selection has a quantitative consequence. At the smaller common deformability the softest star determines both the minimum inertia and the maximum quadrupole, and its radial estimate is negative. Removing both negative estimates changes the apparent size of the departures substantially. At the larger target the same two indices have positive estimates. An index cut independent of the target would remove evidence about that second sample. The distinction between a static comparison and dynamical viability is therefore observable even within one simple equation-of-state family.
+
+Several global problems remain open. On the collapse side they include spectral dominance of the growing spherical mode, nonlinear selection and global visibility after an asymptotically flat completion. On the stellar side they include absolute maximality of the local turns, the continuous-family causal upper envelope at common deformability, rigorous complex outgoing mode certification and spectral completeness. The local interval tests and the numerical oscillations give separate starting data for these questions.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Reading the finite grid}\label{grid}
+Tables~\ref{gridone} and \ref{gridtwo} give rounded views of all prescribed finite grid cases. The separate matched and limiting data are in Tables~\ref{matched} and \ref{buchnumbers}. The machine-readable table in the response directory contains one row per model. The first field denotes a grid, match or limit. The second is $2n$. The third is $100\sigma$, the target $\Lambda$, or the Buchdahl marker, respectively. A matched row also includes the pressure box and two endpoint residual intervals before the five responses.
+
+Each interval is written as two signed integers in brackets followed by a decimal exponent. Thus $[a,b]\mathrm{e}{-p}$ represents the closed interval $[a,b]10^{-p}$. The five final fields are always $C,k_2,\Ib,\Lambda,\Qb$. Their order is part of the certificate format. The exact rational tests require unique keys and the proper row length, positivity and a width test on each of the five fields. They also require the two sides of $3\Lambda C^5=2k_2$ to overlap. The seven uniform compactnesses admit the independent exact check of Sec.~\ref{buch}. There is no certified interpolation between the listed pressures.
+
+\begin{table*}[t]
+\centering\small
+\caption{\label{gridone}Prescribed grid for the uniform reference and the two stiffest polytropes. The deformability is given in ordinary decimal notation throughout. The uniform row group has no finite sound-speed interpretation.}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $\sigma$ & $C$ & $k_2$ & $\Ib$ & $\Lambda$ & $\Qb$\\
+\midrule
+\rows{grid0}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{\label{gridtwo}Prescribed grid for the three softer indices. All positive-index grid points satisfy the equilibrium sound-speed cut. Radial stability is separate.}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $\sigma$ & $C$ & $k_2$ & $\Ib$ & $\Lambda$ & $\Qb$\\
+\midrule
+\rows{grid1}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproduction and independent checks}\label{replay}
+The accompanying code archive contains the sources, input seeds, arithmetic headers, integer enclosures and replay records. Its top-level instructions give the commands and dependencies. For the collapse and free-boundary calculations four interval jobs and three symbolic or numerical jobs run in separate interpreters with assertions enabled. The radiation job uses $650$ bits and the other three interval jobs use $680$ bits. The programs record the residuals, interval images, determinant signs, physical tests and derivatives needed in the proofs. The harmonic calculation writes the unreduced monopole and quadrupole rows as lists of common expressions followed by component equations.
+
+For the static calculation the native program partitions the table into $16$ ordered parts. Ten contain one match each and six contain the pressure grids, with the uniform endpoint included alongside the uniform grid. Independent optimized and combined address- and undefined-behavior-sanitized builds on ARM64 and x86\_64 reproduce the same certificate bytes. This check covers the static outputs. In particular it imposes no requirement of byte identity on floating-point integrations of complex oscillations.
+
+A separate high-precision check integrates a different state, including $m/r^3$, the tidal slope, a dragging derivative and two particular spin fields. It solves the exterior matching equations after propagation. It places all $260$ finite entries inside their printed intervals and reproduces the residual signs on narrower matched brackets. That calculation discards radii in intermediate operations and serves only as a numerical comparison. The independent bounded-branch integral of Sec.~\ref{buch}, in contrast, includes a rigorous series remainder.
+
+Finally, direct tensor substitution checks the static, rotational and dynamical reductions in four dimensions. In addition to symbolic propagation of the constraints, independent local rational jets compute the all-lowered Riemann tensor and fluid projections at three angles for each of six data choices per sector. Such point tests help identify sign and normalization errors. The universal identities rely on the symbolic reductions, and the analytic boundary arguments remain necessary for all the global-in-radius statements.
+\spaceskip=0pt
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

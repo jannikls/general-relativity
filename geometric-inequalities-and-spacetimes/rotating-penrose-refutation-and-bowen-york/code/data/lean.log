@@ -1,0 +1,363 @@
+051a75290fc10d88ce799c9dcec71e9c993b7e9bc75013ef9a870cd3a6113d1e  Certificate.lean
+86998c9af2cd63de5e251d93a355d517420111ed5cc98730e7e42879cd95b2ba  lake-manifest.json
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Audit.cylinder_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.schwarzschild_decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.strict_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rt_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.rt_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.slice_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.printed_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.sixth_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.homogenize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twist_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twist_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twist_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twist_penrose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.coarse_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.quadratic_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.improved_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.small_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.orbital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.twist_from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.physical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.horizon_tuning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mass_schwarzschild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.product_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+24/24 compiled; zero admissions; dependencies verified
+cylinder_impossible total = 8 => total = 0 exit 1 
+Neg.lean:11:2: error: linarith failed to find a contradiction
+total source : ℝ
+gb : total = 0 * Real.pi
+vacuum : source = 0
+limitEquation : total = source
+⊢ False
+failed
+
+REJECT cylinder_impossible
+schwarzschild_decrease s^2 < => s^2 > exit 1 
+Neg.lean:18:2: error: Type mismatch
+  add_lt_add_right (div_lt_div_of_pos_left (sq_pos_of_ne_zero hj) (pow_pos hr 2) sq) ?m.163
+has type
+  ?m.163 + j ^ 2 / s ^ 2 < ?m.163 + j ^ 2 / r ^ 2
+but is expected to have type
+  m ^ 2 + j ^ 2 / s ^ 2 > m ^ 2 + j ^ 2 / r ^ 2
+
+REJECT schwarzschild_decrease
+strict_tangent 3 - 2/u => 4 - 2/u exit 1 
+Neg.lean:25:2: error: linarith failed to find a contradiction
+u : ℝ
+hu : 0 < u
+hne : u ≠ 1
+h : 0 < (u - 1) ^ 2 * (u + 2)
+a✝ : 2 ≤ (4 - u ^ 2) * u
+⊢ False
+failed
+
+REJECT strict_tangent
+rt_area m^2 < A => m^2 > A exit 1 
+Neg.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.69 < ?m.70 / ?m.71
+in the target expression
+  m ^ 2 > A / (16 * Real.pi)
+
+A m remainder : ℝ
+hm : 0 < m
+hr : 0 < remainder
+integrated : A = 16 * Real.pi * m ^ 2 * (1 + remainder)
+⊢ m ^ 2 > A / (16 * Real.pi)
+
+REJECT rt_area
+rt_expansion h : k < => h : k > exit 1 
+Neg.lean:36:47: error: linarith failed to find a contradiction
+m r k : ℝ
+hm : 0 < m
+hr : 0 < r
+hk : 0 < k
+h : k > 1
+a✝ : 1 ≤ 1 * k
+⊢ False
+failed
+
+REJECT rt_expansion
+slice_lapse : 0 < S => : 0 > S exit 1 
+Neg.lean:42:2: error: linarith failed to find a contradiction
+S m r k b : ℝ
+hr : 0 < r
+hk : 0 < k
+h : b * k * r < 2 * m
+hs : 2 * m / (k * r) - b ≤ S
+lt : b < 2 * m / (k * r)
+a✝ : 0 ≤ S
+⊢ False
+failed
+
+REJECT slice_lapse
+printed_stability 0 < bounded => 0 > bounded exit 1 
+Neg.lean:48:2: error: linarith failed to find a contradiction
+bounded slope acceleration : ℝ
+hs : 0 < slope
+ha : -bounded < acceleration * slope
+a✝ : 0 ≤ bounded + slope * acceleration
+⊢ False
+failed
+
+REJECT printed_stability
+sixth_remainder 3/2*(t^4 => 2*(t^4 exit 1 
+Neg.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t ^ 6 - 1 - 3 / 2 * (t ^ 4 - 1)
+in the target expression
+  0 ≤ t ^ 6 - 1 - 2 * (t ^ 4 - 1)
+
+t : ℝ
+id : t ^ 6 - 1 - 3 / 2 * (t ^ 4 - 1) = (t ^ 2 - 1) ^ 2 * (t ^ 2 + 1 / 2)
+⊢ 0 ≤ t ^ 6 - 1 - 2 * (t ^ 4 - 1)
+
+REJECT sixth_remainder
+homogenize c ≤ a*b => c > a*b exit 1 
+Neg.lean:71:2: error: linarith failed to find a contradiction
+a b c : ℝ
+ha : 0 < a
+hb : 0 < b
+hc : 0 ≤ c
+hs : ∀ (t : ℝ), 0 < t → 2 * t ^ 3 * √c ≤ t ^ 2 * a + t ^ 4 * b
+z : ℝ := √(a / b)
+hz : 0 < z
+he : z ^ 2 * b = a
+h : 2 * z ^ 3 * √c ≤ z ^ 2 * a + z ^ 4 * b
+hk : √c ≤ z * b
+hsq : c ≤ z ^ 2 * b ^ 2
+a✝ : c ≤ z ^ 2 * b * b
+⊢ False
+failed
+
+REJECT homogenize
+twist_small < 2*q*s^2 => < q*s^2/4 exit 1 
+Neg.lean:78:2: error: linarith failed to find a contradiction
+s q : ℝ
+hs : 0 < s
+hs' : s ≤ 1 / 2
+hq : 1 < q
+h : q - 1 ≤ s + 3 / 2 * s ^ 2
+upper : q - 1 - s ^ 2 ≤ 5 / 4 * s
+lower : -(5 / 4 * s) ≤ q - 1 - s ^ 2
+a✝ : q * s ^ 2 / 4 ≤ (q - 1) ^ 2
+⊢ False
+failed
+
+REJECT twist_small
+twist_large < 2*q*(g-1) => < q*(g-1)/4 exit 1 
+Neg.lean:85:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (q - 1) ^ 2 < 2 * q * (g - 1)
+in the target expression
+  (q - 1) ^ 2 < q * (g - 1) / 4
+
+g q : ℝ
+hg : 6 / 5 ≤ g
+hq : 1 < q
+h : q ≤ 3 * g / 2
+hb : (q - 1) ^ 2 < 2 * q * (g - 1) ↔ q ^ 2 + 1 < 2 * q * g
+⊢ (q - 1) ^ 2 < q * (g - 1) / 4
+
+REJECT twist_large
+twist_key < 2*q*(g-1) => < 1/4*q*(g-1) exit 1 
+Neg.lean:97:4: error: Type mismatch
+  twist_large g q big hq h1
+has type
+  (q - 1) ^ 2 < 2 * q * (g - 1)
+but is expected to have type
+  (q - 1) ^ 2 < 1 / 4 * q * (g - 1)
+Neg.lean:107:4: error: Type mismatch
+  twist_small s q hs0 hs1 hq hb
+has type
+  (q - 1) ^ 2 < 2 * q * s ^ 2
+but is expected to have type
+  (q - 1) ^ 2 < 1 / 4 * q * s ^ 2
+
+REJECT twist_key
+twist_penrose 1+4*y ≤ => 1+5*y ≤ exit 1 
+Neg.lean:118:20: error: Application type mismatch: The argument
+  hs
+has type
+  1 + 4 * y < m ^ 2
+but is expected to have type
+  1 + 5 * y < m ^ 2
+in the application
+  le_of_lt hs
+Neg.lean:125:6: error: linarith failed to find a contradiction
+case neg.left
+g q y m : ℝ
+hg : 1 ≤ g
+hq : 0 < q
+hy : 0 ≤ y
+hm : g + 2 * y / q ≤ m
+key : 1 < q → (q - 1) ^ 2 < 2 * q * (g - 1)
+he : 2 * y / q * q = 2 * y
+hmq : (g + 2 * y / q) * q ≤ m * q
+large : ¬1 < q
+h : 2 * y ≤ 2 * y / q
+h1 : 1 + 2 * y ≤ m
+h2 : (1 + 2 * y) ^ 2 ≤ m ^ 2
+a✝ : m ^ 2 < 1 + 5 * y
+⊢ False
+failed
+
+REJECT twist_penrose
+coarse_energy 8/15*y => 1/15*y exit 1 
+Neg.lean:142:2: error: linarith failed to find a contradiction
+m y z : ℝ
+_hy : 0 ≤ y
+hz : 0 ≤ z
+h : 1 + 2 * y + 3 * z ^ 2 - 12 * y * z / √30 ≤ m
+low : m < 1 + 2 * y
+hs : 0 < √30
+he : √30 ^ 2 = 30
+bound : 3 * z ^ 2 * √30 < 12 * y * z
+comp : z * √30 ≤ 4 * y
+hsq : z ^ 2 * 30 ≤ (4 * y) ^ 2
+a✝ : 1 / 15 * y ^ 2 < z ^ 2
+⊢ False
+failed
+
+REJECT coarse_energy
+quadratic_loss error/(4*k) => error/(5*k) exit 1 
+Neg.lean:148:2: error: linarith failed to find a contradiction
+m base k z d error : ℝ
+hk : 0 < k
+he : d ^ 2 ≤ error
+hb : base + k * z ^ 2 - d * z ≤ m
+a✝ : error < (base - m) * (5 * k)
+⊢ False
+failed
+
+REJECT quadratic_loss
+improved_constant 7736/10000 => 9/10 exit 1 
+Neg.lean:155:14: error: linarith failed to find a contradiction
+m y b : ℝ
+_hy : 0 ≤ y
+hb : 0 ≤ b
+hm : b ≤ m
+bernstein : 1 + 4 * y + 4 * (46 / 55) * y ^ 2 ≤ b ^ 2
+h : 1 + 4 * y + 4 * (46 / 55) * y ^ 2 ≤ m ^ 2
+a✝ : m ^ 2 < 1 + 4 * y + 4 * (9 / 10) * y ^ 2
+⊢ False
+failed
+
+REJECT improved_constant
+small_spin 106/125 => 107/125 exit 1 
+Neg.lean:157:78: error: unsolved goals
+⊢ False
+
+REJECT small_spin
+finite_gap f < limit => f > limit exit 1 
+Neg.lean:163:18: error: linarith failed to find a contradiction
+case left
+f limit : ℝ
+hf : f < 838927746 / 1000000000
+hl : 83894165 / 100000000 < limit
+hu : limit < 83894166 / 100000000
+a✝ : f ≤ limit
+⊢ False
+failed
+
+REJECT finite_gap
+orbital J ≤ x => J < x exit 1 
+Neg.lean:167:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.41 ≤ ?m.42 + ?m.43
+in the target expression
+  J < x + J ^ 2 / (4 * x)
+
+x J : ℝ
+hx : 0 < x
+_hj : 0 ≤ J
+⊢ J < x + J ^ 2 / (4 * x)
+
+REJECT orbital
+twist_from_moments 1+4*y ≤ => 1+6*y ≤ exit 1 
+Neg.lean:182:10: error: Application type mismatch: The argument
+  pen.left
+has type
+  1 + 4 * y ≤ m ^ 2
+but is expected to have type
+  1 + 6 * y ≤ m ^ 2
+in the application
+  And.intro pen.left
+
+REJECT twist_from_moments
+physical_gap + c*J^4 => + 2*c*J^4 exit 1 
+Neg.lean:191:2: error: linarith failed to find a contradiction
+M R J c : ℝ
+hr : 0 < R
+h : R ^ 4 * (R ^ 4 + 4 * J ^ 2) + 4 * J ^ 4 * c ≤ R ^ 6 * 2 ^ 2 * M ^ 2
+a✝ : 4 * R ^ 6 * M ^ 2 < R ^ 4 * (R ^ 4 + 4 * J ^ 2) + 4 * J ^ 4 * c * 2
+⊢ False
+failed
+
+REJECT physical_gap
+horizon_tuning jerk/S - => jerk/S + exit 1 
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Neg.lean:196:32: error: unsolved goals
+rho speed jerk S : ℝ
+hr : 0 < rho
+hs : 0 < S
+⊢ rho * jerk * 2 - speed = rho * jerk * 2 + speed
+
+REJECT horizon_tuning
+mass_schwarzschild  = m  =>  = 2*m  exit 1 
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Neg.lean:201:31: error: unsolved goals
+r m : ℝ
+hr : 0 < r
+⊢ m * 2 = m * 4
+
+REJECT mass_schwarzschild
+product_obstruction 0 < scalar => 0 > scalar exit 1 
+Neg.lean:209:43: error: Application type mismatch: The argument
+  h
+has type
+  0 ≤ scalar
+but is expected to have type
+  ?m.35 ≤ 0
+in the application
+  mul_nonpos_of_nonpos_of_nonneg h
+
+REJECT product_obstruction
+24/24 negative controls rejected
+REJECT cylinder_impossible 'total = 8 * Real.pi' -> 'total = 0 * Real.pi' exit 1
+Mutant.lean:11:2: error: linarith failed to find a contradiction
+REJECT schwarzschild_decrease 'j^2/s^2 <' -> 'j^2/s^2 >' exit 1
+Mutant.lean:18:2: error: Type mismatch
+REJECT strict_tangent '3 - 2/u <' -> '4 - 2/u <' exit 1
+Mutant.lean:25:2: error: linarith failed to find a contradiction
+REJECT rt_area 'm^2 < A /' -> 'm^2 > A /' exit 1
+Mutant.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECT rt_expansion '(h : k < 1)' -> '(h : k > 1)' exit 1
+Mutant.lean:36:47: error: linarith failed to find a contradiction
+REJECT printed_stability '0 < bounded +' -> '0 > bounded +' exit 1
+Mutant.lean:48:2: error: linarith failed to find a contradiction
+REJECT sixth_remainder '3/2*(t^4-1)' -> '2*(t^4-1)' exit 1
+Mutant.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+REJECT twist_key '(q-1)^2 < 2*q*(g-1)' -> '(q-1)^2 < 1/4*q*(g-1)' exit 1
+Mutant.lean:97:4: error: Type mismatch
+REJECT twist_penrose '1+4*y ≤ m^2' -> '1+5*y ≤ m^2' exit 1
+Mutant.lean:118:20: error: Application type mismatch: The argument
+REJECT improved_constant '4*(7736/10000)' -> '4*(9/10)' exit 1
+Mutant.lean:155:14: error: linarith failed to find a contradiction
+REJECT finite_gap 'f < limit ∧' -> 'f > limit ∧' exit 1
+Mutant.lean:163:18: error: linarith failed to find a contradiction
+REJECT physical_gap '+ c*J^4/R^6' -> '+ 2*c*J^4/R^6' exit 1
+Mutant.lean:191:2: error: linarith failed to find a contradiction
+All 12 live negative controls rejected
+Scratch removed

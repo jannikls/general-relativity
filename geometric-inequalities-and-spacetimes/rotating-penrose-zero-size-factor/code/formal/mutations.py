@@ -1,0 +1,20 @@
+# Each declaration is self-contained and gets its own name.
+cases=[
+ ('komar','128 * Real.pi','129 * Real.pi'),
+ ('shearProjection','+ 2*c^2 :=','+ 3*c^2 :='),
+ ('gauss','-H^2/2-E :=','-H^2/3-E :='),
+ ('graphError','+H*Az+','-H*Az+'),
+ ('graphBudget','2*b+S-a','2*b+S-2*a'),
+ ('psdIdentity','16*h^2','17*h^2'),
+ ('gradCost','2*u*v','3*u*v'),
+ ('profileCS','4*T^2','5*T^2'),
+ ('kernelChord','107/100','101/100'),
+ ('timeBins','(622:ℝ)','(623:ℝ)'),
+ ('bksLarge','622/1000','623/1000'),
+ ('shareHigh','9503/10000','9510/10000'),
+ ('legacyDain','58/100','60/100'),
+ ('agmonAlgebra','10368*V','10367*V'),
+ ('timeAverage','2*b+3/2','b+3/2'),
+ ('halfLarge','130*s','120*s'),
+ ('thirdInterpolation','19*t :=','18*t :='),
+ ('kerrLinear','j^2/(m+1/2)','j^2/(m+1)')]

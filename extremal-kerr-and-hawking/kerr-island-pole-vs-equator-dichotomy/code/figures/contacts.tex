@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{tikz}
+\newsavebox{\chart}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{redwine}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\begin{document}
+\pagestyle{empty}
+\setbox\chart=\hbox\bgroup
+\begin{tikzpicture}[x=1pt,y=1pt,draw=slate,text=slate,line cap=round,
+ every node/.style={inner sep=2pt},guide/.style={slate!23,line width=.55pt},
+ pole/.style={navy,line width=1.2pt},eq/.style={redwine,line width=1.2pt,dash pattern=on 5pt off 2.4pt}]
+
+\node[anchor=west,navy] at (0,145){\textbf{First contact spin}};
+\node[anchor=west,navy] at (257,145){\textbf{Distance from onset}};
+\foreach \x/\l in {0/0.84,75/0.88,150/0.92,225/0.96}{
+ \draw[guide](\x,0)--(\x,130);
+ \node[below] at (\x,-3){$\l$};}
+\foreach \x/\l in {0/0,36/1,72/2,108/3}{
+ \draw[guide] (260+\x,0)--(260+\x,130);
+ \node[below] at (260+\x,-3){$\l$};}
+\node[below] at (372,-20){$\times10^{-3}$};
+\draw[slate] (0,0)--(225,0) (260,0)--(390,0);
+\foreach \i/\labeltext in {0/Graviton,1/Photon + graviton,2/Light,3/Photon,4/SM + graviton,5/Real scalar}{
+ \node[anchor=east] at (-5,120-22*\i){\labeltext};}
+\newcommand{\entry}[6]{
+ \begin{scope}[shift={(0,120-22*#1)}]
+ \draw[#6!45,line width=1pt] (0,0)--(.75*#2,0);
+ \draw[slate,line width=1pt] (260+#3,0)--(260+#5,0);
+ \draw[slate,line width=1pt] (260+#4,-5)--(260+#4,5);
+ \fill[navy] (260+#3,0) circle[radius=2.45pt];
+ \fill[redwine] (260+#5,0) ++(-2.2,-2.2) rectangle ++(4.4,4.4);
+ \ifnum#1=3 \fill[redwine] (.75*#2,0) ++(-3,-3) rectangle ++(6,6);
+ \else\ifnum#1=5 \fill[redwine] (.75*#2,0) ++(-3,-3) rectangle ++(6,6);
+ \else \fill[navy] (.75*#2,0) circle[radius=3.1pt];\fi\fi
+ \end{scope}}
+\entry{0}{36.38824}{0.0}{18.63466}{24.43731}{navy}
+\entry{1}{79.37552}{0.0}{48.34188}{70.70281}{navy}
+\entry{2}{138.37891}{0.0}{79.04959}{118.22665}{navy}
+\entry{3}{195.63302}{8.13357}{3.3197}{0.0}{redwine}
+\entry{4}{227.78336}{0.0}{15.76927}{23.21996}{navy}
+\entry{5}{271.1789}{27.94709}{9.62528}{0.0}{redwine}
+\fill[navy] (12,-37) circle[radius=2.9pt];\node[right] at (20,-37){Pole};
+\fill[redwine] (81,-40) rectangle (87,-34);\node[right] at (91,-37){Equator};
+\draw[slate,line width=1pt](169,-42)--(169,-32);\node[right] at (176,-37){Equal areas};
+\end{tikzpicture}
+\egroup
+\pdfpagewidth=\dimexpr\wd\chart+6pt\relax
+\pdfpageheight=\dimexpr\ht\chart+\dp\chart+6pt\relax
+\pdfhorigin=3pt\pdfvorigin=3pt
+\shipout\box\chart
+\end{document}

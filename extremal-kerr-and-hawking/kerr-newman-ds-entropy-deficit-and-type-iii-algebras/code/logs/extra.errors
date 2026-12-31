@@ -1,0 +1,138 @@
+Fault.lean:12:22: error: unsolved goals
+x y a : ℝ
+h : 0 < e x y a
+⊢ 0 < ?m.17
+Fault.lean:21:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ext (q a Q) (j a m) ≤ d x y a ∧ (d x y a = ext (q a Q) (j a m) ↔ z x y a = 0)
+but is expected to have type
+  ext (q a Q) (j a m) ≤ d x y a ∧ (d x y a = ext (q a Q) (j a m) ↔ z x y a = 1)
+Fault.lean:31:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |T L a m y|
+in the target expression
+  2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m) ≤ loss L G x y a ∧
+    (loss L G x y a = 2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m) ↔ T L a m x = T L a m x)
+
+x y a Q m L G : ℝ
+hl : 0 < L
+hg : 0 < G
+hx : 0 < x
+hxy : x < y
+f : H a Q m x = 0
+g : H a Q m y = 0
+hp : 0 < Hp a m x
+hc : Hp a m y < 0
+⊢ 2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m) ≤ loss L G x y a ∧
+    (loss L G x y a = 2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m) ↔ T L a m x = T L a m x)
+Fault.lean:41:23: error: Application type mismatch: The argument
+  le
+has type
+  2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m) ≤ loss L G x y a
+but is expected to have type
+  2 * π * L / G * ext (L * q a Q) (L ^ 2 * (a * m)) ≤ loss L G x y a
+in the application
+  lt_of_le_of_ne le
+Fault.lean:41:46: error: Application type mismatch: The argument
+  Eq.symm h
+has type
+  loss L G x y a = 2 * π * L / G * ext (L * q a Q) (L ^ 2 * (a * m))
+but is expected to have type
+  loss L G x y a = 2 * π * L / G * ext (L * q a Q) (L ^ 2 * j a m)
+in the application
+  eq.mp (Eq.symm h)
+Fault.lean:54:2: error: 'change' tactic failed, pattern
+  ?m.158 < 1 * (1 + a ^ 2)
+is not definitionally equal to target
+  4 * (d x y a * X a + a ^ 2) < 1 / 2 * X a
+Fault.lean:60:2: error: linarith failed to find a contradiction
+x b : ℝ
+hb : b ≤ 1
+a✝ : (1 + x ^ 2) * (x ^ 2 * (1 - b) + b) < x ^ 2 + b * (1 + b)
+⊢ False
+failed
+Fault.lean:66:63: error: unsolved goals
+a M : ℝ
+ha : |a| < M
+hm : 0 < M
+ht : 0 < √(M ^ 2 - a ^ 2)
+⊢ |a| = 2 * |a|
+Fault.lean:75:81: error: unsolved goals
+M a : ℝ
+⊢ 2 * π * |a| / √(M ^ 2 - a ^ 2) = -(2 * π * |a| / √(M ^ 2 - a ^ 2))
+Fault.lean:81:2: error: Type mismatch: After simplification, term
+  strict_gain hn (le_refl 0)
+ has type
+  log (1 + n) < rate n 0
+but is expected to have type
+  log (2 + n) < rate n 0
+Fault.lean:89:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Strict 2 t
+in the target expression
+  0 < Strict 2 (1 + t)
+
+t : ℝ
+h : 0 < t
+u : t < 1
+ht : 0 < 1 - t
+eq : Strict 2 t = 2 * (1 * t ^ 1) ^ 3 * (1 * t ^ 1 + 1) ^ 6 * (1 - t) ^ 9
+⊢ 0 < Strict 2 (1 + t)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Fault.lean:94:66: error: unsolved goals
+a s : ℝ
+ha : 0 < a
+hs : 0 < s
+h : s ^ 2 = 1 + a ^ 2
+⊢ s * a * 2 = s * a * 4
+Fault.lean:100:2: error: Type mismatch
+  div_pos_of_neg_of_neg hG
+    (lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_pf Mathlib.Tactic.Ring.Common.neg_zero
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero (x ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.atom_pf x rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => x ^ Nat.rawCast 1 * Nat.rawCast 1 = x ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (x ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul x (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (x ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero x (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt hx)
+            (Mathlib.Tactic.Linarith.sub_nonpos_of_le a))))
+has type
+  0 < G / x
+but is expected to have type
+  0 > G / (rexp x - 1)

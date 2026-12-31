@@ -1,0 +1,162 @@
+\section{The horizon calculation}\label{horizon}
+\subsection{The displacement between stationary cuts}
+We derive the other half of Proposition~\ref{master} directly from the null constraint. This also fixes the normalization needed to compare with the horizon loop of Ref.~\cite{companion}. Use $v_H$ for advanced time on the generators, $\rho$ for a transverse coordinate, and a dot for $\partial_{v_H}$. In Gaussian null coordinates at the horizon,
+\begin{equation}
+ g_{v_H\rho}=1,\quad g_{\rho\rho}=g_{\rho A}=0,\quad
+ g_{v_Hv_H}=-2\kappa\rho+O(\rho^2),\quad g_{v_H A}=-2\rho\Omega_A+O(\rho^2).
+\end{equation}
+The cut metric $\gamma$ in axial generator labels takes the form
+\begin{equation}
+ \gamma=\mathcal A\left[\frac{\e^{H_H}}p\dd x^2+
+             p\,\e^{-H_H}(\dd\phi+\beta_H\dd x)^2\right],
+ \qquad K^A{}_B=\tfrac12\gamma^{AC}\dot\gamma_{CB},\quad
+ \theta=\dot{\mathcal A}/\mathcal A .
+ \label{cut}
+\end{equation}
+The stretch $H_H$ is distinct from the radial metric entry $H$. Contracting the Ricci tensor at $\rho=0$ gives the axial Damour equation \cite{Gourgoulhon},
+\begin{equation}
+ R_{v_H\phi}=(\partial_{v_H}+\theta)\Omega_\phi+
+ \frac1{\mathcal A}\partial_x(\mathcal A K^x{}_\phi),\qquad
+ K^x{}_\phi=\half p^2\e^{-2H_H}\dot\beta_H .
+ \label{damour}
+\end{equation}
+For example, the last expression comes from $\gamma^{xx}\dot\gamma_{x\phi}+\gamma^{x\phi}\dot\gamma_{\phi\phi}$ divided by two. All derivatives of $\mathcal A$ and of the common azimuthal scale cancel in this combination. The full contraction keeps the transverse derivative of the inverse metric. A twice-transverse derivative of the cut data would be multiplied by $g^{\rho\rho}=0$ at the horizon.
+
+The linearized vacuum Raychaudhuri equation with future regularity gives $\theta_1=0$. Fix $\mathcal A=4$ on the unperturbed cut and set its first-order perturbation to zero initially. Multiply Eq.~\eqref{damour} by $\mathcal A$ and integrate in $v_H$. The endpoint connection term vanishes in the selected projections. The remaining integrated current is independent of $x$ and vanishes by regularity at a pole. Expanding $\e^{-2H_H}\dot\beta_H$ to mixed order therefore yields
+\begin{equation}
+ \Delta\beta_{H,2}=2\int H_{H,1}\dot\beta_{H,1}\dd v_H .
+ \label{loop}
+\end{equation}
+The second-order area perturbation multiplies zero background shear. The product in Eq.~\eqref{loop} comes from using the changing metric to raise the cut index. It is the loop integral that survives between stationary cuts.
+
+In the transported coordinates let $\Delta\phi$ denote the stationary azimuthal displacement, modulo a rigid rotation. Our convention is
+\begin{equation}
+ \Delta\phi=\partial_x B/4,\qquad
+ \Delta\beta_{H,2}=B''/4 .
+ \label{Bdef}
+\end{equation}
+The factor four is the squared area radius. Equivalently one takes the coexact gradient with the inverse physical cut metric. In Secs.~I.A and III.A of Ref.~\cite{companion} the end map is $\alpha=\Psi_{\rm disp}'$ and $B=\mu\Psi_{\rm disp}$ with $\mu=4$ on Schwarzschild. Here $\Psi_{\rm disp}$ denotes that paper's displacement potential, distinct from the odd radial wave $\Psi$. The magnetic scalar of its half-metric convention has the opposite sign on the round background at this order (Sec.~II.D). A change of normal connection and an accumulated displacement are different quantities even though the constraint relates them.
+
+\subsection{Evaluating the loop on the ingoing waves}
+In advanced coordinates the perturbed null surface has equation $r=2+\rho_1 P_i$ to first order in the electric amplitude. On the horizon $Dz=az$, $Dv=bv$. The ingoing metric gives
+\begin{equation}
+ h_{v_Hv_H}/P_i=(2a^2-a/2)z,\qquad
+ h_{v_H A}^{\rm odd}=b\Psi X_A .
+\end{equation}
+The null condition gives $(1/2-2a)\rho_1=(2a^2-a/2)z$, hence $\rho_1=-az$. The angular velocities of the generators are $-\rho_1\nabla^A P_i/4$ and $-b\Psi X^A/4$. Taking the trace-free part of the pulled-back cut metric gives
+\begin{equation}
+ H_{H,1}=\frac{pP_i''Z_H}{4},\qquad
+ \dot\beta_{H,1}=\frac{P_j'' b\Psi_H}{4}.
+ \label{inputs}
+\end{equation}
+Here the subscript $H$ on a wave denotes its regular ingoing amplitude. At zero output $b=\ii\omega$. Substituting these strains into Eqs.~\eqref{loop} and \eqref{Bdef}, the ordered product in $B''$ is
+\begin{equation}
+ \frac{\ii\omega}{2}\,p P_i'' P_j'' T_i^Z\overline{T_j^B}.
+\end{equation}
+Projecting onto $P_c''$ with weight $p^2$ gives the second part of Eq.~\eqref{kernels}. The sign follows from the actual motion of the generators. This calculation never uses the outgoing Green function. In the numerical implementation a separate Gauss rule integrates the null-surface strains without importing the radial source weights.
+
+\section{Angular reduction and the single-mode identity}\label{angular}
+\subsection{General zonal projection}
+For completeness we give a local polynomial proof of the angular reduction in Ref.~\cite{companion}, Eq.~(A.5). It both checks Eq.~\eqref{weights} and clarifies when a shape ratio can be independent of the radial dynamics. Put $\Lie=-\partial_x(p\partial_x)$ and define
+\begin{equation}
+ N(a_0,b_0,z_0)=a_0 b_0(a_0+b_0-2)
+ -\tfrac14(a_0+b_0-z_0)^2(a_0+b_0+z_0-2).
+ \label{poly}
+\end{equation}
+For $a_0=\lambda_i$, $b_0=\lambda_j$ the Legendre equations give
+\begin{align}
+ (p^3P_i''P_j'')''&=N(a_0,b_0,\Lie)(P_iP_j),&
+ (p^2P_c'')''&=L_cP_c .
+ \label{double}
+\end{align}
+One verification treats $u=P_i$, $v=P_i'$, $h=P_j$, $l=P_j'$ as independent symbols. Differentiate on this algebra with
+\begin{equation}
+ \partial_x+v\partial_u+l\partial_h
+ +\frac{2xv-a_0u}{p}\partial_v+\frac{2xl-b_0 h}{p}\partial_l .
+\end{equation}
+The difference of the two sides of the first identity reduces to zero after clearing powers of $p$. This verifies it for arbitrary degrees. For the second identity use the first derivative in Eq.~\eqref{eig} and one Legendre equation.
+
+In the two integrations by parts the polynomials inside the double derivatives and their first derivatives vanish at both endpoints. The self-adjoint operator $\Lie$ then acts on $P_c$. With $n_c=2/(2c+1)$, the result is
+\begin{equation}
+ g_c=\frac{1}{n_c}\int_{-1}^1P_iP_jP_c\dd x,\qquad
+ G_{ijc}=\frac{N(\lambda_i,\lambda_j,\lambda_c)g_c}{L_c}.
+ \label{gauntred}
+\end{equation}
+In particular the denominator of Eq.~\eqref{Gaunt} is $L_c n_c$. The parity rule follows under $x\maps-x$. All allowed $c$ of a fixed pair have the same incoming sign. At fixed frequencies the bracket in Eq.~\eqref{kernels} is therefore common to these outputs. The factor $G_{ijc}/\lambda_c$ carries their entire relative shape.
+
+\subsection{Zonal quadrupole, including vanishing signals}
+\begin{theorem}\label{shape}
+For the single $(\ell,m)=(2,0)$ incident mode in the stated frame, with the retarded data of Sec.~\ref{data} and common spectral weight, the orthonormal scalar multipoles satisfy
+\begin{equation}
+ \mem_{20}+30\sqrt5\,\mem_{40}=0 .
+ \label{shapeeq}
+\end{equation}
+This holds for all polarizations. The quotient is $-30\sqrt5$ whenever $\mem_{40}\ne0$.
+\end{theorem}
+\begin{proof}
+The expansion in the differentiated Legendre basis is
+\begin{equation}
+ 9(1-x^2)=p(P_2'')^2=\frac{18}{7}P_2''-\frac6{35}P_4'' .
+\end{equation}
+The two weights $G_{22c}/\lambda_c$ are $3/7$ and $-3/350$. Thus with $\mathcal A_S$ the common integral of $\omega(C_V V+C_U U)$ in the packet measure,
+\begin{equation}
+ \mem(x)=\mathcal A_S\left(\frac37P_2(x)-\frac3{350}P_4(x)\right).
+ \label{shapeleg}
+\end{equation}
+The Legendre ratio, where defined, is $-50$. Since $Y_{c0}=\sqrt{(2c+1)/(4\pi)}P_c$, the conversion factor in the ratio is $3/\sqrt5$. Multiplying out gives Eq.~\eqref{shapeeq} without dividing by the spectral integral.
+\end{proof}
+For the horizon the two Legendre weights are instead proportional to $18/7$ and $-6/35$. This recovers $-9\sqrt5$ in normalized harmonics. The extra $20/6$ in the spin-memory ratio is exactly the relative inverse Laplacian. This explains why a successful test of the circular shape alone cannot distinguish the two boundary laws.
+
+If either parity is absent, both infinity coefficients vanish. The tuned cancellation after Eq.~\eqref{circle} and cancellations across different carriers give further examples. At such points a reported ratio would amount to assigning a value to $0/0$. Near them the cross-multiplied residual remains well conditioned in absolute units. The theorem does not cover a rotated input analyzed as though only its zonal component were present, or different spectral filters applied to the two outputs.
+
+\section{Odd multipoles and the role of matching}\label{odd}
+\subsection{A projection without axial symmetry}
+For a divergence-free round vector $Y$, pair the full angular null constraint with $Y$ and integrate by parts on each sphere. Write $\gamma/4=q+h_1+h_2$ through second order. The first-order expansion vanishes, and the background inaffinity is spatially constant. Hence the gradient terms give no contribution at the order retained. With the endpoint conditions of Sec.~\ref{data} the projected equation becomes
+\begin{equation}
+ \int_{S^2}\Delta h_2:\Lie_Y q\dd\Omega
+  =-\int\dd v_H\int_{S^2}\dot h_1:\Lie_Y h_1\dd\Omega .
+ \label{pair}
+\end{equation}
+All contractions here use $q$. To see why inverse-metric corrections leave no additional term, work in a round orthonormal dyad. The two corrections give the anticommutator of the symmetric trace-free matrices $h_1$ and $\dot h_1$. For any such matrices $A,B$ in two dimensions, $AB+BA=\operatorname{tr}(AB)\mathbf 1$. The test tensor $\Lie_Y q$ has zero trace. Electric changes of the final cut are orthogonal to the magnetic test tensor.
+
+Use $Y^\phi=P_c'$ and suppress the common $2\pi$ azimuthal factor in all integrals in this subsection. The norm squared of $\Lie_Y q$ is $2L_c n_c$ and the magnetic part of the endpoint is $B_c\Lie_Y q/4$. For a tensor history $C$ let
+\begin{equation}
+ \flux_Y[C]=\int\dd\tau\int_{S^2}\partial_\tau C:\Lie_Y C\dd\Omega ,
+ \qquad B_c=-\frac{2}{L_c n_c}\flux_Y[h_1].
+ \label{fluxH}
+\end{equation}
+The time variable $\tau$ is appropriate to the corresponding boundary. Products of frequency components in $\flux_Y$ include both derivative placements. With general $m$ one must project each coupled pair before summing.
+
+\subsection{Conditional single-degree correspondence}
+We use the integrated magnetic angular momentum constraint at infinity \cite{spin,Nichols} in a specified matching convention. With coexact charges and independent incoming memory removed the hypothesis is
+\begin{equation}
+ \mem_c=-\frac{\flux_Y[C_{\rm out}]+(-1)^c\flux_Y[C_{\rm in}]}{\lambda_c L_c n_c}.
+ \label{fluxI}
+\end{equation}
+In these conventions the magnetic angular derivative term has eigenvalue $\lambda_c L_c/4$ on the potential. Angular integration by parts and removal of time endpoint terms give the quadratic flux $-\flux_Y/4$. The relative sign for the incident field is the one fixed in the zonal calculation by Lemma~\ref{moment}. We assume the extension of this matching to general angular data. We do not derive a spatial-infinity matching theorem.
+
+\begin{corollary}\label{antipode}
+For a single incident degree and odd output $c\ge3$, Eqs.~\eqref{pair} and \eqref{fluxI} imply $(\lambda_c/2)\mem_c=-B_c$ under the above hypotheses.
+\end{corollary}
+\begin{proof}
+Parity selects electric--electric (EE) or magnetic--magnetic (BB) pairs. The propagation sign of the odd shear occurs twice in BB. For either channel at fixed positive frequency the reflected flux is $r_0\flux_Y[C_{\rm in}]$. The common factor is a probability because the second amplitude is conjugated. On the horizon $h_1=T C_{\rm in}/2$ mode by mode. Consequently
+\begin{equation}
+ B_c=-\frac{t}{2L_c n_c}\flux_Y[C_{\rm in}],\qquad
+ \mem_c=\frac{1-r_0}{\lambda_c L_c n_c}\flux_Y[C_{\rm in}].
+\end{equation}
+Flux conservation proves the claim at each carrier and then under packet integration.
+\end{proof}
+
+\subsection{A nonzero octupole}
+Take the ordered azimuthal pair $m=2,-2$ with functions $3p\e^{\pm 2\ii\phi}$. For a unit transmitted electric amplitude the independent strain components in the $(x,\phi)$ orthonormal dyad, after removing the azimuthal phase, are
+\begin{equation}
+ (h_{xx},h_{x\phi})_{\rm dyad}=\left(\tfrac32(1+x^2),-\tfrac32\ii m x\right),\qquad
+ h_{\phi\phi}=-h_{xx}.
+\end{equation}
+The magnetic pair follows by rotating the trace-free tensor. In coordinate components the Lie derivative on a mode of azimuth $m$ is $\ii mP_3'h+J^Th+hJ$ with $J^\phi{}_x=P_3''$ its only nonzero entry. This shear of the test vector is required in addition to the derivative of the phase. The norm of the test tensor squared is $480/7$. Substitution in Eq.~\eqref{pair} and integration of the resulting polynomials gives, for both parities,
+\begin{equation}
+ \frac{B_3}{\omega t}=\frac{108}{25},\qquad
+ \frac{\mem_3}{\omega t}=-\frac{18}{25}.
+ \label{oct}
+\end{equation}
+These are Legendre coefficients per ordered pair. Interchanging the azimuthal signs reverses both results. The six direct tests below check this nontrivial realization of the corollary. They leave the general matching hypothesis open.

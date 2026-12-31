@@ -1,0 +1,60 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,tikz}
+\definecolor{navy}{HTML}{14305C}
+\definecolor{wine}{HTML}{8C2D19}
+\definecolor{slate}{HTML}{4A5568}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfpagewidth=460pt
+\pdfpageheight=155pt
+\pdfhorigin=0pt
+\pdfvorigin=0pt
+\pagestyle{empty}
+\begin{document}
+\pdfpagewidth=460pt\pdfpageheight=155pt
+\setbox0=\hbox{\begin{tikzpicture}[x=1pt,y=1pt,draw=navy,text=navy,line width=.9pt,line join=round,line cap=round,every node/.style={inner sep=1pt}]
+\path[use as bounding box] (0,0) rectangle (460,155);
+\begin{pgfinterruptboundingbox}
+
+\node[font=\bfseries] at (105,145) {Reflection across a wall};
+\node[font=\bfseries] at (346,145) {A rectangle off the walls};
+\begin{scope}[shift={(5,31)}]
+ \foreach \x in {0,99}{
+  \draw[navy] (\x,0) rectangle (\x+99,99);
+ }
+ \foreach \x in {0,198}{
+  \begin{scope}[shift={(\x,0)},xscale={1-\x/99}]
+   \foreach \i in {0,1,2}{
+    \foreach \j in {0,1,2}{
+      \draw[slate,fill=slate!5,line width=.8pt] (5+29*\i,5+29*\j) rectangle (30+29*\i,30+29*\j);
+    }
+   }
+   \draw[navy,fill=navy!16] (34,34) rectangle (59,59);
+   \fill[wine] (93.5,89) -- (97,92.5) -- (93.5,96) -- (90,92.5) -- cycle;
+  \end{scope}
+ }
+ \draw[navy,line width=1.2pt] (99,-3)--(99,103);
+ \node[text=wine] at (47,94) {$\omega$};
+ \node[text=wine] at (151,94) {$\omega^{-1}$};
+ \node at (46.5,46.5) {$E$};
+ \node at (151.5,46.5) {$E$};
+ \draw[slate,<->] (0,-9)--(99,-9);
+ \node[fill=white] at (49,-9) {$D_*$};
+ \node[text=slate] at (150,-11) {reflected copy};
+\end{scope}
+\begin{scope}[shift={(246,31)}]
+ \fill[navy!16] (44,19.8) rectangle (154,79.2);
+ \foreach \i in {0,...,9}{\draw[slate!68,line width=.8pt] (22*\i,0)--(22*\i,99);}
+ \foreach \j in {0,...,5}{\draw[slate!68,line width=.8pt] (0,19.8*\j)--(198,19.8*\j);}
+ \draw[wine,line width=1.2pt] (32,9) rectangle (161,91);
+ \node[fill=navy!16] at (99,49.5) {$1-r+2np_0$};
+ \draw[wine,->] (122,91)--(134,91);
+ \draw[wine,->] (75,9)--(63,9);
+ \node[text=wine] at (99,-12) {perimeter loss};
+\end{scope}
+\end{pgfinterruptboundingbox}
+\end{tikzpicture}}
+\shipout\box0
+\end{document}

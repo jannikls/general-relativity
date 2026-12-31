@@ -1,0 +1,1873 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Quantitative Vortex-Action Separators Between Four-Dimensional Lattice SU(2)/SU(3) Yang-Mills Theory, Z\string_2 Gauge Theory, and Adjoint-Higgs Models}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pQ}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\bS}{\overline S}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\half}{\tfrac12}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\title{Quantitative Vortex-Action Separators Between\texorpdfstring{\\}{ }
+Four-Dimensional Lattice SU(2)/SU(3) Yang-Mills Theory,\texorpdfstring{\\}{ }
+\texorpdfstring{$\Z_2$}{Z2} Gauge Theory, and Adjoint-Higgs Models}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+How much additional Wilson action does a center twist cost when a transverse
+flux is already present? On a periodic four-dimensional lattice with two
+transverse sides of length $N$, we compare the minima in the two sectors.
+For sufficiently large plane dimensions we construct localized trials of
+cost below $9.87617$ for SU(2) and $4.38754$ for SU(3), uniformly in $N$.
+A spectral projection at the vortex core makes a singular radial integral
+finite and permits certification by finite Fourier calculations. The same
+excess is exactly $2N^2$ for $\Z_2$ and lies between $2\min(1,\kappa)N^2$
+and $2N^2$ for SU(2) with two frozen orthonormal adjoints at hopping
+$\kappa>0$. For pure links, shorter profiles allow insertion behind a
+fixed boundary. A separate entropy and reflection argument gives
+$N^2\sigma\ge e^{-A\beta}$ for the lower area decay rate of fundamental
+rectangles when $\beta\ge C N^4(1+\log N)$. The sufficient pairs $(C,A)$
+are $(625000,11)$ and $(14500000,5)$, respectively. We take periodic
+subsequential plane limits at fixed width and coupling before growing the
+rectangles. The results concern fixed lattice spacing.
+\end{abstract}
+\maketitle
+
+\section{The cost of a second twist}\label{sec:start}
+
+A sheet of negative plaquettes crossing a transverse torus has a cost
+proportional to its area. Whether this cost can be reduced by spreading
+the flux depends on the available link variables. One can ask the
+question before integrating a single link. Minimize the action with
+one flux, add an orthogonal twist and minimize again. Even when the
+first flux costs a great deal, the difference can be small. This
+subtraction is essential for a comparison with matter.
+
+There is a second question. A trial configuration of low cost may have
+boundary values which are very unlikely in the Gibbs measure. Does a
+similar construction fit inside a field which has already been sampled?
+We will need a quantitative answer only for the pure theories. The
+answer involves the distribution of action among directions, the
+freedom to move the trial relative to the old field and the Haar volume
+available after insertion. A slightly more expensive profile can be
+preferable for all three purposes.
+
+\subsection{Conventions}
+
+Let $T_L=\Z/L\Z$ and put
+\begin{equation}
+ \Lambda=T_{L_1}\times T_{L_2}\times T_N^2,\qquad
+ L_1,L_2,N\ge2,\qquad n\in\{2,3\},\qquad \omega=e^{2\pi\ii/n}.
+\end{equation}
+We call directions $1,2$ the plane and directions $3,4$ the fibre.
+A positive bond carries a group element, its reverse the inverse.
+In particular the two positive bonds on a cycle of length two are
+distinct variables. Products follow the path from left to right.
+Use one orientation of each elementary square. For matrices set
+$|X|^2=\Tr(X^\dagger X)/n$. For a central multiplier $w_p$ the gauge action is
+\begin{equation}\label{eq:cost}
+ S_g(U;w)=\sum_p s_p,\qquad
+ s_p=1-\frac1n\Re\Tr(w_p U_p)=\half|w_p U_p-I|^2 .
+\end{equation}
+For signs the summand is $1-w_p U_p$. The weight is $e^{-\beta S}$
+with normalized Haar measures, or normalized counting measures.
+We use $\beta=2n/g^2$ for the pure matrix models.
+
+A unit of $\mu\nu$ flux means that a single $\mu\nu$ square in
+each parallel plane carries the same primitive center multiplier at
+the same two coordinates. This collection of squares is a stack.
+Changing the orientation in one of the two planes reverses its flux.
+Translating the marker along a dual path multiplies crossed bonds by
+central elements on every transverse copy. The mixed squares are
+unchanged. This is a bijection preserving the measure, and works for
+the adjoints as well. Write $34$ for the background sector, $12+34$
+for the doubly twisted sector and $00$ for the trivial sector.
+
+\begin{definition}
+The classical excess and the twist free energy in lattice units are
+respectively
+\begin{equation}\label{eq:delta}
+ \Delta S=\min S_{12+34}-\min S_{34},\qquad
+ F=-\log\frac{Z_{12+34}}{Z_{34}},\qquad
+ Z_w=\int e^{-\beta S(U;w)}\dd U .
+\end{equation}
+Matter variables, when present, are included in both extrema and
+integrals. Each minimum is taken separately.
+\end{definition}
+
+The matter model has an ordered orthonormal pair $e_1(x),e_2(x)$ in
+the real adjoint space at each site. Complete the frame with the
+oriented cross product and use invariant frame measure. The action is
+\begin{equation}\label{eq:hop}
+ S=S_g+\kappa\sum_{\ell=xy}\sum_{a=1}^2
+ (1-e_a(x)\cdot\Ad_{U_\ell}e_a(y)),\qquad \kappa>0 .
+\end{equation}
+Here $\kappa$ is \emph{inside} $\beta S$. A coefficient $\kappa_H$
+held fixed in the exponent instead gives $\kappa=\kappa_H/\beta$.
+Only the specified frame has been used below. A single adjoint leaves
+a continuous stabilizer, and allowing the relative angle to fluctuate
+changes the link estimate.
+
+\subsection{Two results and their quantifiers}
+
+\begin{mainthm}[Classical excess]\label{th:excess}
+Keep a primitive transverse flux in both minima. On every box as above
+the sign and frame theories satisfy
+\begin{equation}\label{eq:control}
+ \Delta S_{\Z_2}=2N^2,\qquad
+ 2\min(1,\kappa)N^2\le\Delta S_{\rm frame}\le2N^2 .
+\end{equation}
+For pure Wilson links the background minimum is zero. On periodic
+planes we obtain
+\begin{align}
+ 0\le\Delta S_{\SU(2)}&<9.876160035974<9.87617
+  &&(\min L_i\ge\lceil4.8N\rceil),\label{eq:two}\\
+ 0\le\Delta S_{\SU(3)}&<4.387529823057<4.38754
+  &&(\min L_i\ge\lceil7.2N\rceil).\label{eq:three}
+\end{align}
+Here the minimum over $i$ concerns $i=1,2$. With one additional
+lattice spacing on each side, the trials may be required to agree
+with the flat background on a prescribed exterior wall. On the
+separate periodic geometry $(L_1,L_2)=(N,(n-1)N)$ one has
+$\Delta S_{\SU(n)}<4\pi^2/n^2$.
+\end{mainthm}
+
+For a pure background, put the backward cyclic shift and the clock
+$\diag(\omega^j)_{j=0}^{n-1}$ on the closing seams in directions
+$3,4$. Multiply each by a scalar to make its determinant one. Their
+commutator is $\omega I$ and the marker $\omega^{-1}$ cancels it.
+All corrected squares are flat. This explains the lower bound zero
+and why the value of a pure trial bounds the excess directly.
+
+On a common sequence of sufficiently large boxes the difference
+between bounded and quadratic growth is uniform for fixed positive
+hopping. The frame coefficient is exact for $\kappa\ge1$. Below one
+we give a lower estimate, which remains valid pointwise if $\kappa$
+varies. It can lose uniformity as $\kappa$ tends to zero. A strict
+ordering at a particular size requires the corresponding estimates
+to separate there. For example $2N^2=8$ at $N=2$ lies below the
+displayed long SU(2) cap.
+
+For the next result take pure links in sector $34$. For an axis-aligned
+rectangle of sides $s,t$ in the plane at a fixed fibre site, write
+$W_{s,t}=\Tr U(\partial R_{s,t})/n$. At fixed $N,\beta$, let $\mu$
+be any subsequential state as both plane sides tend to infinity through
+even multiples of the cell side defined in Sec.~\ref{sec:reflection}.
+For the exceptional case $n=N=2$ use side one. Such limit points exist
+by compactness applied to local distributions. Define
+\begin{equation}\label{eq:rate}
+ \sigma=\liminf_{\min(s,t)\to\infty}
+ \frac{-\log|\langle W_{s,t}\rangle_\mu|}{st},
+ \qquad u=N^2\sigma,\qquad -\log 0=+\infty .
+\end{equation}
+No aspect ratio restriction or uniqueness of the state is assumed.
+
+\begin{mainthm}[Growing range]\label{th:rate}
+For $N\ge2$ put $\ell=1+\log N$. In the stated plane limits,
+\begin{equation}\label{eq:range}
+ \beta\ge C N^4\ell\quad\Longrightarrow\quad u\ge e^{-A\beta},
+ \qquad
+ (C,A)=
+ \begin{cases}
+ (625000,11)& n=2,\\
+ (14500000,5)& n=3 .
+ \end{cases}
+\end{equation}
+The estimate is uniform in the fibre site.
+\end{mainthm}
+
+The exponent $A$ is independent of the width. The threshold on
+$\beta$ grows with it, so any finite $\beta$ covers only bounded $N$.
+All statements are at fixed lattice spacing. The smooth coordinates
+used to generate links do not define a continuum limit. We make no
+claim of continuum confinement, a mass gap, or a solution of the
+Clay Millennium problem.
+
+\subsection{Relation to previous work}\label{sec:prior}
+
+The electric and magnetic flux sectors go back to
+'t~Hooft~\cite{flux}. Mack and Petkova compared disorder and Wilson
+expectations for signs and SU(2) and studied changes of vorticity in
+bounded regions~\cite{mp1,mp2}. We use their block strategy.
+Flux spreading, reflection bounds and tagged-vortex estimates were
+developed by Tomboulis, Tomboulis and Yaffe, Kanazawa, and Kov\'acs
+and Tomboulis~\cite{spread,ty,kan,tag}. The last authors also measured
+the vortex free energy~\cite{free}. Here we keep the second flux in
+the denominator and reserve the term free energy for the negative
+logarithm. Nothing in our argument transports control automatically
+between different volumes. See the discussion of partition functions
+and decimation in Refs.~\cite{vol,dec}.
+
+The constant-field construction owes its geometry to 't~Hooft and
+Gonz\'alez-Arroyo~\cite{torus,frac}. Vortex-like solutions for two
+and three colors and their large-rank counterparts were studied in
+Refs.~\cite{gm,mon,large}. Tanizaki and \"Unsal discuss confinement on a
+small twisted torus and the fractional action
+$8\pi^2/(ng^2)=\beta\,4\pi^2/n^2$~\cite{tu}. Cooling, monopole
+interpolation, size dependence and the extension to non-minimal
+fluxes have been studied in Refs.~\cite{wan,guv,berg,hay}.
+Related work concerns moduli on twisted tori~\cite{anb,pop},
+projected SU(3) surfaces~\cite{mic}, deformed numerical minima
+\cite{dob} and infrared wave functionals~\cite{jr}. We use the
+self-dual value as a benchmark. Neither self-duality of the trials
+nor a Wilson lower bound at that value is assumed.
+
+For a particularly close comparison, Eq.~(40) of
+Misumi~\cite{mis} bounds the SU(2) loop by
+$[\tanh(\beta N^2)]^{st}$. This already gives a positive fixed-width
+rate and suffices at $N=2$. Its large-$\beta$ rate scales as
+$2e^{-2\beta N^2}$. The change in \eqref{eq:range} is to keep the
+coefficient of $\beta$ in the exponent bounded by paying a width-dependent
+threshold. Kiichi, Shiori and Rin~\cite{ksr,trials} describe
+fixed-width insertion for a normalized sector difference, with the
+coordinate pairs exchanged. They report bounds $6.67401,9.09321,
+12.02057$ at widths $2,3,4$ in specific cells. Two are smaller than
+our uniform SU(2) cap. R\'emondi\`ere~\cite{rem} states a related
+$C(\varepsilon)N^4$ condition with long-side restrictions for a
+transfer-operator gap. A sector difference, a transfer gap and
+\eqref{eq:rate} are distinct observables. Eriksson's U$(n)$
+comparison~\cite{eri} reportedly assumes a trivial cycle commutator. Our transverse
+pair is projective. We cite these public records for their stated
+comparisons without claiming to have verified their proofs.
+
+For matter, Davis, Kibble, Rajantie and Shanahan~\cite{dav} used
+twists for defect free energies in three dimensions, including two
+adjoints. Hindmarsh, Rummukainen and Weir~\cite{hin} studied strings
+when two adjoints leave the center unbroken. Four adjoints, thermal
+continuity and mixed fundamental and adjoint matter lead to different
+models~\cite{cat,hkw,chi}. The coefficient in \eqref{eq:control}
+depends on the rigidity and normalization of \eqref{eq:hop}.
+
+Chatterjee's results on weak-coupling Ising loops, center symmetry
+and bulk free energy address different probabilistic questions
+\cite{ising,sym,bulk}. A center-invariant action alone does not establish
+the symmetry criterion. The construction question and scaling results
+for fundamental or Abelian matter also have different
+hypotheses~\cite{prob,chig,yak}. For surface formulas see Cao, Park
+and Sheffield~\cite{cps}, and for area laws by loop equations and
+dynamics see Cao, Nissim and Sheffield~\cite{cns,dyn}.
+
+Two unpublished research notes dated December 30, 2026, are immediate
+antecedents. We identify them by content and digest in the accompanying
+data. The first supplied the sign contour, the infinite-hopping
+comparison, the block argument and translation average, and reported
+a localized SU(2) bound of $10.75$. The second introduced the
+multiplication and base-point estimates and a general-rank strategy.
+It used $9.98$ for a radius-$1.6$ trial and reported a separate
+$9.9135\pm0.0001$ profile whose coefficients were unavailable.
+We give independent witnesses. At exponent $11$ the SU(2) sufficient
+coefficient changes by the factor
+\begin{equation}\label{eq:factor}
+ 360000000/625000=576 .
+\end{equation}
+Section~\ref{sec:previous} explains the conditional nature of the
+earlier numerical comparison. This factor applies solely to the
+SU(2) sufficient coefficient multiplying $N^4\ell$. We claim neither
+optimality nor publication priority for the mechanisms or the
+fourth-power scale. The contributions are the finite-hopping
+subtraction, the localized error bounds and the two explicit
+growing-range budgets.
+
+
+\section{Paying for a defect}\label{sec:frame}
+
+\subsection{Parity and a rigid frame}
+
+For signs, multiply all corrected squares on a $12$ plane. Each link
+occurs twice, so the product is $-1$. At least one square costs two.
+Counting $34$ planes separately gives a lower bound
+$2N^2+2L_1L_2$ in the double sector and $2L_1L_2$ in the background.
+Positive links attain both bounds, with all mixed costs zero. This
+proves the first identity in \eqref{eq:control}.
+
+In the frame model, lift the rotation carrying the reference axes to
+the matter frame independently at each vertex. Gauge by these lifts.
+The sign ambiguity acts through the center, the common stabilizer of
+the pair. A link with unit quaternion coordinates $(a,b,c,d)$ then
+has hopping cost
+\begin{equation}
+ 2\kappa(b^2+c^2+2d^2)\ge 2\kappa(1-a^2).
+\end{equation}
+Indeed, conjugation rotates the first two axes with diagonal entries
+$1-2(c^2+d^2)$ and $1-2(b^2+d^2)$. Write $U=sq$ where the sign
+$s$ makes the real part of $q$ nonnegative. Decide ties once per
+positive link and use the inverse residual on reversal. Write
+$t(q)=1-(\Re q)^2$.
+
+\begin{lemma}[Four residuals]\label{lem:four}
+On a square with negative corrected rounded product write
+$p=1+\Re(q_1q_2q_3q_4)$ and $T=\sum_{i=1}^4 t(q_i)$ in traversal
+order. Then
+\begin{equation}\label{eq:payment}
+ 1-\Re(q_1q_2q_3q_4)\le2T,\qquad
+ p+2\kappa T\ge2\min(1,\kappa).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both assertions are immediate if $T\ge1$. Otherwise pair consecutive
+residuals. For a pair $u,v$ let $a,b$ be their nonnegative real parts.
+We have $a^2+b^2>1$. The imaginary dot product is at most
+$\sqrt{(1-a^2)(1-b^2)}$. Since $a^2+b^2-ab\le a+b-ab\le1$,
+we may compare its square with that of $1-a^2-b^2+ab$. The difference
+in the desired direction is
+\[
+ (1-a^2-b^2+ab)^2-(1-a^2)(1-b^2)
+ =(a^2+b^2-1)(a-b)^2\ge0 .
+\]
+Thus $1-\Re(uv)\le t(u)+t(v)$. Apply the squared chord inequality
+$|1-AB|^2\le2|1-A|^2+2|1-B|^2$ to the two products. It gives the first
+bound. The second follows by minimizing $2(1-T)+2\kappa T$ over
+$0\le T\le1$.
+\end{proof}
+
+Apply sign parity to the rounded field and select \emph{one} negative
+corrected square in each $12$ plane. Its four hopping payments are
+available once, even at $L_1=2$ or $L_2=2$. Distinct planes use
+disjoint bonds. Charging every negative square its incident bonds
+would allow double counting. To instantiate the abstract sum in
+\texttt{Wall.frameStack}, give it auxiliary positive edge signs and
+a single negative marker at the selected square. Enter actual gauge
+prices everywhere and enter the link variable $l=T$ at the selected
+square, zero elsewhere. Its only defect hypothesis is then
+$T\ge1$ or $p+2T\ge2$. The resulting abstract sum is bounded by the
+physical budget.
+
+\subsection{A background that need not be thin}
+
+Let $b_N$ minimize the two-dimensional $34$ contribution, including
+its hopping. Compactness gives a minimizer. Dropping nonnegative
+mixed squares and applying the preceding estimate yields
+\begin{equation}
+ \min S_{12+34}\ge L_1L_2 b_N+2\min(1,\kappa)N^2 .
+\end{equation}
+In frame gauge, repeat a transverse minimizer at every plane vertex
+and set the long links to the identity. All mixed squares and all
+long hopping terms vanish. This realizes $\min S_{34}=L_1L_2 b_N$.
+Turning on the $12$ marker in this field adds exactly $2N^2$, proving
+both inequalities in \eqref{eq:control}. This subtraction works even
+when a thin transverse sheet is suboptimal.
+
+\begin{remark}
+A small-field test illustrates the origin of the coefficient. Take
+four equal residuals rotating about the first quaternion axis through
+quaternion angle $\theta$. At $\kappa=1$ the price above two is
+$1+\cos(4\theta)+8\sin^2\theta-2=8\sin^4\theta$. The quadratic
+savings in the plaquette exhaust the quadratic hopping contribution.
+This local comparison gives no construction of a global minimizer for
+$0<\kappa<1$.
+\end{remark}
+
+\subsection{A finite cold point}\label{sec:cold}
+
+The minimum difference alone does not estimate a ratio of integrals.
+Here is a separate contour estimate where one can control the entropy.
+
+\begin{proposition}
+On $N^4$ at $\beta=8$, for signs and for the frame at $\kappa=10^6$,
+\begin{equation}\label{eq:cold}
+ \frac{Z_{12+34}}{Z_{34}}\le\frac{e^{-2N^2}}{1-e^{-9}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under Haar measure the central sign is uniform independently of the
+hemisphere residual. Let $D$ denote the negative corrected sign
+squares. Define $W(D)$ by integrating residuals with square prices
+$1+\Re q_p$ on $D$ and $1-\Re q_p$ elsewhere, retaining the hopping.
+This definition makes sense for intermediate sets as well. If
+$X\subset D$, Lemma~\ref{lem:four} gives
+\begin{align}
+ \frac{W(D)}{W(D\setminus X)}
+ &\le e^{-16|X|}
+ \E_{D\setminus X}\exp\left(4\beta\sum_{p\in X}
+                    \sum_{\ell\in p}t_\ell\right)
+ \le (e^{-16}(1.021)^4)^{|X|} .\label{eq:moment}
+\end{align}
+For the second inequality a link has at most six occurrences.
+Condition on all others. The gauge tilt varies by a factor at most
+$e^{12\beta}$. Where $t\le10^{-4}$ the moment integrand
+$e^{24\beta t}$ is at most $e^{.0192}$. Elsewhere the hopping
+exponent is at least $1600$. Bound the denominator below on the
+chord ball of radius $10^{-5}$ about the identity, with mass at least
+$10^{-15}/6$ by the three-sphere radial density and hopping exponent
+at most $.32$. The full conditional expectation is thus at most
+\[
+ e^{.0192}+6\cdot10^{15}\exp(96+192-1600+.32)<1.021 .
+\]
+Apply this uniform bound one link at a time, to at most $4|X|$
+distinct links. For signs alone the moment factor is one.
+
+Every cube has even parity. Split $D$ into components joined by common
+cubes. Each is closed since all negative faces of any one cube lie in
+one component. The six coordinate plane parities classify closed
+sets modulo link coboundaries. Indeed over $\mathbb F_2$ the cellular
+complex of each circle splits into contractible pairs and one
+generator each in degrees zero and one. Their tensor product has six
+degree-two generators, detected by the coordinate tori. All sets in a
+sector have the same number of sign preimages, the size of the kernel
+of the link coboundary.
+
+Remove the union $X$ of components with nonzero parity vector. The
+remainder has trivial class. Each removed component meets every
+parallel copy of some coordinate plane and has size at least $N^2$.
+In the double sector the $12$ and $34$ counts give $|X|\ge2N^2$.
+For specified $X$ the deletion is injective. A connected set of $j$
+faces containing a given root can be encoded by a plane rooted tree
+with at most $4^j$ shapes and at most $20$ choices for each next face
+(four cubes, five other faces). For total size $m$ there are at most
+$2^m$ ordered size compositions and at most
+$(6N^4)^{m/N^2}\le4^m$ choices of roots. The latter follows at $N=2$
+and $\log(6N^4)/N^2$ decreases thereafter. Consequently
+\begin{equation}
+ \frac{Z_{12+34}}{Z_{00}}\le
+ \sum_{m\ge2N^2}(640 e^{-16}(1.021)^4)^m
+ \le \frac{e^{-18N^2}}{1-e^{-9}} .
+\end{equation}
+Here $\log(640\cdot(1.021)^4)<7$. Changing one stack costs at most
+$2N^2$ pointwise, giving $Z_{34}/Z_{00}\ge e^{-16N^2}$ and hence
+\eqref{eq:cold}.
+\end{proof}
+
+\section{A periodic comparison field}\label{sec:toron}
+
+It is useful to isolate the part of Theorem~\ref{th:excess} that
+requires no numerical integral. In the spirit of
+Refs.~\cite{torus,frac}, take a splitting into blocks of dimensions
+$1,r$ where $r=n-1$. Define
+\begin{equation}
+ H_*=\frac{1}{n}\diag(r,-1,\ldots,-1),\qquad D(t)=e^{2\pi\ii t H_*}.
+\end{equation}
+On an $L\times M$ plane, with coordinates starting at zero, use
+\begin{equation}\label{eq:periodic}
+ U_x(x,y)=
+ \begin{cases}
+ I& x<L-1,\\
+ D(-ty/M)P& x=L-1,
+ \end{cases}
+ \qquad
+ U_y(x,y)=D(tx/(LM))Q^{\mathbf 1_{\{y=M-1\}}}.
+\end{equation}
+For $12$ choose $(L,M,t)=(N,rN,1)$ and $P=Q=I$. For $34$ choose
+$(N,N,-1/r)$. The transverse pair is trivial at $n=2$. At $n=3$
+it is
+\[
+ P=\diag(1,\ii\sigma_1),\qquad Q=\diag(1,\ii\sigma_3),
+\]
+with Pauli matrices on the lower block. Extend each pair of links
+constantly in the complementary directions.
+
+\begin{proposition}\label{prop:toron}
+With corner multipliers $\omega^{-1}$ in both planes the field
+\eqref{eq:periodic} has action, for $x=2\pi/(rnN^2)$,
+\begin{equation}\label{eq:cos}
+ S=\frac{2rN^4}{n}\left[1-\cos(rx)+r(1-\cos x)\right]
+ <\frac{4\pi^2}{n^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The links have determinant one. The $12$ matrices act by scalars on
+each block, so all mixed plaquettes equal the identity. Each
+in-plane plaquette equals $D(t/(LM))$ except for an extra factor
+$D(-t)PQP^{-1}Q^{-1}$ at the double seam. For $12$ this is
+$D(-1)=\omega I$. At $n=3$ in the transverse plane the commutator is
+$\diag(1,-1,-1)$, converting $D(1/2)$ to $\omega I$. The matrix
+$\diag(-1,-1,1)$ obtained from just embedding the two-color center
+would be noncentral. For two colors $D(1)=-I$ suffices. The markers
+cancel both corner factors. The two corrected curvatures have equal
+absolute angles, giving \eqref{eq:cos} on summing their traces.
+Apply $1-\cos u<u^2/2$ at both nonzero angles.
+\end{proof}
+
+On the square plane $N\times N$ keep the same $t$ in each plane
+and change $LM$ in \eqref{eq:periodic}. The upper bound becomes
+$2\pi^2(r+1/r)/n^2$, hence $5\pi^2/9$ at three colors. In particular
+the stronger three-color comparison in \eqref{eq:cos} uses a plane
+of size $N\times2N$. The gap to the benchmark in \eqref{eq:cos} is
+of order $N^{-4}$ by the next cosine term.
+
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$N$ & SU(2), $N\times N$ & SU(3), $N\times2N$\\
+\midrule
+2 & 9.37258300 & 4.31195613\\
+4 & 9.83793643 & 4.38179572\\
+6 & 9.86334255 & 4.38556302\\
+8 & 9.86762277 & 4.38619726\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are rounded trial values. The equivalent half-angle expression
+$4rN^4[\sin^2(rx/2)+r\sin^2(x/2)]/n$ avoids cancellation. Direct
+matrix tests and the all-width cosine inequality have separate roles.
+In particular the field has nonzero corrected curvature throughout
+the plane. It supplies no flat exterior for insertion.
+
+
+\section{Localized witnesses and the singular core}\label{sec:profile}
+
+Use an auxiliary plane $\R^2$ with polar coordinates $\rho,\phi$ and
+a transverse torus $\T^2=\R^2/\Z^2$ with coordinates $y_3,y_4$.
+Rescaling to this unit torus will sample a lattice at mesh $1/N$.
+On the punctured cover take the anti-Hermitian connection
+\begin{equation}
+ A=\ii H(\rho,y)\dd\phi+A_3(\rho,y)\dd y_3+A_4(\rho,y)\dd y_4 ,
+ \qquad D_i=\partial_i+[A_i,\,\cdot\,] .
+\end{equation}
+Here $H$ is Hermitian and varies with both radius and fibre position.
+The radial gauge and angular symmetry give the functional
+\begin{align}
+ \cS&=\half\int\sum_{\mu<\nu}|F_{\mu\nu}|^2\dd^4x\notag\\
+ &=\pi\int_0^R\int_{\T^2}
+ \left[\frac{|\partial_\rho H|^2+\sum_i|D_iH|^2}{\rho}
+ +\rho\Big(\sum_i|\partial_\rho A_i|^2+|F_{34}|^2\Big)\right]
+ \dd^2y\dd\rho .\label{eq:radial}
+\end{align}
+The sums here run over $3,4$. For insertion we need two further
+bounds, written as
+\begin{equation}\label{eq:hbound}
+ \sup_\rho\int_{\T^2}|H|^2\dd^2y\le h,\qquad
+ \max_i\int_{\R^2\times\T^2}|A_i|^2\dd^4x\le b .
+\end{equation}
+In particular the first supremum is taken \emph{after} the fibre
+average. The proof of insertion will use a full fibre translation.
+
+\subsection{Matrix modes and interpolation}
+
+For $a=(k,l)\in\Z^2$ let the only nonzero entry in row $m$ of $W_a$
+be
+\begin{equation}\label{eq:mode}
+ (W_a)_{m,m-l}=
+ \exp\left[\frac{2\pi\ii}{n}
+ \left(ky_3+ly_4+k(m-l/2)\right)\right],\qquad 0\le m<n.
+\end{equation}
+Reduce the column modulo $n$ and keep the full integer $l$ in the
+phase. Row multiplication and conjugation give
+\begin{equation}
+ W_a W_{a'}=e^{\pi\ii(a\wedge a')/n}W_{a+a'},\qquad
+ W_a^\dagger=W_{-a},\qquad a\wedge a'=kl'-lk' .
+\end{equation}
+Indeed, the second factor starts at row $m-l$ and subtracting the
+phase for $a+a'$ leaves $(kl'-lk')/2$ inside \eqref{eq:mode}.
+The normalized trace kills every residue except $(0,0)$ modulo $n$.
+Integration over the torus then kills the remaining nonzero integer
+frequencies. Thus the modes are orthonormal in integrated normalized
+trace. The unit translations of $y_3,y_4$ conjugate by the backward
+shift and clock respectively. These are precisely the transition
+matrices of the flat background.
+
+Write
+\begin{equation}
+ H=\sum_a h_a W_a,\qquad A_3=-\sum_a x_a W_a,\qquad
+ A_4=-\sum_a y_a W_a .
+\end{equation}
+The real coefficients are even for $h_a$ and odd for $x_a,y_a$
+under reversal of the index $a$. All central residues vanish. These conditions
+impose the trace and adjoint relations exactly. The three-color
+construction has access to all eight noncentral residues.
+
+The eight JSON files in the accompanying data specify the finite
+fields. For each rank the tags \texttt{su} and \texttt{short} specify
+the long and short radial meshes with $18$ and $12$ intervals. Read
+decimals as rationals. The array \texttt{r} gives the endpoints. In
+each of the three arrays in \texttt{p}, nodes $2j,2j+1,2j+2$ give
+the left endpoint, midpoint and right endpoint. On the grid of
+cutoff $K=6$ the flattened index is $(k+K)(2K+1)+l+K$ starting
+at zero. Replace node zero by the corresponding \texttt{core}
+array \texttt{a} divided by $10^{15}$, with cutoff $28$ for SU(2)
+and $21$ for SU(3). The last node is zero. Continue the fields by
+zero beyond $R$.
+
+On $[\rho_j,\rho_j+d]$ use $v=(\rho-\rho_j)/d$. The three
+interpolation weights are
+\[
+ 1-3v+2v^2,\qquad 4v-4v^2,\qquad 2v^2-v.
+\]
+Only for $H$ on the first piece replace these by $1-v^2,0,v^2$.
+This forces $\partial_\rho H=O(\rho)$ there. The arrays were found
+using theta series and radial finite element optimization. Neither
+convergence of that search nor a tail estimate for an infinite
+series is needed. There remains one exact change to node zero.
+
+\subsection{Why both derivative tests are necessary}
+
+Write $P=H(0)+I/n$ before the change, with $D_i$ taken at this
+uncorrected node. Let $\|\cdot\|_1$ denote the sum of absolute mode
+coefficients. Unitarity gives $\|\cdot\|_{\op}\le\|\cdot\|_1$.
+The finite tests give
+\begin{align}
+ \|P^2-P\|_1&<10^{-12},& \|D_iP\|_1&<10^{-11},\label{eq:res}\\
+ \|H(0)\|_1&<2,& \|A_i(0)\|_1&<5 .\notag
+\end{align}
+A tiny nonzero constant term in a covariant derivative would have
+infinite squared integral against $\dd\rho/\rho$. Rounding that term
+to zero would invalidate the trial.
+
+\begin{lemma}[Exact repair]\label{lem:repair}
+Set
+\begin{equation}\label{eq:projection}
+ E=\mathbf 1_{(1/2,\infty)}(P),\qquad B_i=[E,D_iE].
+\end{equation}
+Replace $H(0)$ by $E-I/n$ and $A_i(0)$ by $A_i(0)+B_i$ before
+interpolation. The new core has central circle holonomy $\omega^{-1}I$
+and both corrected covariant derivatives of the angular field vanish
+at zero.
+\end{lemma}
+\begin{proof}
+Every real eigenvalue $\lambda$ obeys
+$|\lambda(\lambda-1)|<10^{-12}$, so its distance from zero or one
+is below $2\cdot10^{-12}$. Since $\Tr P=1$ the projection has rank
+one. The spectral gap gives a smooth equivariant projection by a fixed contour
+in the resolvent formula. Its difference from $P$ is traceless and
+Hermitian, and $B_i$ is traceless and anti-Hermitian. Differentiating
+$E^2=E$ gives $E(D_iE)E=0$ and
+\[
+ [[E,D_iE],E]=-D_iE.
+\]
+This sign cancels the entire constant. Finally
+$\exp(2\pi\ii(E-I/n))=\omega^{-1}I$ on both spectral subspaces.
+\end{proof}
+
+\subsection{Quantifying the change of field}
+
+The exact projection can have infinitely many modes. Define
+$S_{\rm mod}$ by using the finite fields in \eqref{eq:radial} and
+deleting only the constant coefficients in $v$ of $D_3H,D_4H$ on
+the first interval \emph{before} squaring. It is a finite comparison
+integral. The next estimate justifies using it.
+
+\begin{proposition}\label{prop:repair}
+For all four witnesses the corrected functional satisfies
+\begin{equation}
+ \sqrt{\cS}\le\sqrt{S_{\rm mod}}+10^{-5} .
+\end{equation}
+The bounds on the two quantities in \eqref{eq:hbound} may be
+increased from their finite-field bounds by $10^{-6}$ and $.001$
+respectively.
+\end{proposition}
+\begin{proof}
+Use pointwise operator norms in this proof. Put $e=E-P$,
+$\alpha=1-v^2$, $\gamma=1-3v+2v^2$. The changes on the first piece
+are $\alpha e,\gamma B_i$. Differentiating $[P,E]=0$ in a diagonal
+basis of $P$ expresses the off-block entries of $D_iE$ as entries of
+$D_iP$ divided, up to sign, by eigenvalue gaps exceeding $.99$.
+The diagonal blocks vanish. Passing through the unnormalized
+Frobenius norm costs at most $\sqrt{3}/.99$, so
+\[
+ \|D_iE\|_{\op}<2\cdot10^{-11},\qquad
+ \|B_i\|_{\op}<4\cdot10^{-11},\qquad
+ \|\partial_i e\|_{\op}<6\cdot10^{-11}.
+\]
+The last estimate follows from $D_iE-D_iP-[A_i(0),e]$.
+
+For the curl use the finite residual rather than differentiating an
+unbounded list of new modes. Each frequency index of $D_iP$ is at
+most $56$ in absolute value. Commuting the covariant derivatives gives
+\[
+ \|[F_{34}(0),P]\|_{\op}\le 2(56\pi+10)10^{-11},\qquad
+ \|F_{34}(0)\|_{\op}\le2\cdot28\pi\cdot5+50<1000 .
+\]
+Thus $\|[F_{34}(0),E]\|_{\op}<8\cdot10^{-9}$. The core curl is
+\[
+ D_3 B_4-D_4 B_3=2[D_3E,D_4E]+[E,[F_{34}(0),E]] .
+\]
+At radius $v$ multiply this by $\gamma$, add the two commutators
+with $A_i(v)-A_i(0)$ times $\gamma$, and add $\gamma^2[B_3,B_4]$.
+Each finite field on this interval has sum of coefficient norms in
+powers of $v$ below $12$. With $|\gamma|\le1$ the change in
+$F_{34}$ is bounded by $3\cdot10^{-8}$.
+
+For $D_iH$ keep the positive powers of
+\[
+ \alpha\partial_i e+\alpha[A_i,e]+\gamma[B_i,H]
+                   +\alpha\gamma[B_i,e].
+\]
+The constant has already been dealt with by Lemma~\ref{lem:repair}.
+The sums of the absolute coefficients of $\alpha,\gamma$ are $2,6$.
+Using the same bound $12$ and $v^j\le v$ for $j\ge1$ bounds the
+remaining discrepancy by $10^{-7}v$. Finally the radial derivatives
+change by at most $4\cdot10^{-12}v/d$ for $H$ and
+$1.2\cdot10^{-10}/d$ for each $A_i$, where $.03<d<.1$.
+
+The squared norm of the difference of the curvature vectors in
+\eqref{eq:radial} is bounded by
+\begin{equation}\label{eq:sqrtbudget}
+ \pi\left[\half(4\cdot10^{-12}/d)^2+
+ (1.2\cdot10^{-10})^2+(10^{-7})^2+
+ \half d^2(3\cdot10^{-8})^2\right].
+\end{equation}
+Here normalized Frobenius norm is at most operator norm. The square
+root is below $1.773\cdot10^{-7}$. The triangle inequality proves
+the advertised allowance. For \eqref{eq:hbound} use
+$|X+Y|^2-|X|^2\le2|X||Y|+|Y|^2$ with $|X|\le12$ and the same
+field increments. The torus term changes only on a disc of area at
+most $\pi d^2$.
+\end{proof}
+
+
+\section{Finite integration and transfer to the lattice}\label{sec:finite}
+
+\subsection{Two computations of the same integral}
+
+Define the twisted convolution
+\begin{equation}
+ {\cal B}(u,v)_c=\sum_{a+a'=c}2\sin(\pi(a\wedge a')/n)u_a v_{a'} .
+\end{equation}
+With $q=2\pi/n$ the coefficients of $D_3H/\ii,D_4H/\ii,F_{34}/\ii$
+at $(k,l)$ are, in order,
+\[
+ qkh-{\cal B}(x,h),\qquad qlh-{\cal B}(y,h),\qquad
+ q(lx-ky)+{\cal B}(x,y).
+\]
+Here the index is suppressed on the right. The signs follow from
+$A_3=-\sum x_a W_a$ and $A_4=-\sum y_a W_a$. For the two ranks the
+sine weights are integer multiples of $2$ and $\sqrt3$, respectively.
+Symmetrizing the product for $P^2$ uses the integer doubled cosine.
+Scaled integer convolutions therefore precede any ball arithmetic.
+Orthogonality reduces each squared norm to a coefficient contraction.
+
+After squaring, the radial polynomials have degree at most eight.
+For an interval $[a,a+d]$ with $a>0$ the two tables of moments of $v^j$ for $\rho\dd\rho$ and $\dd\rho/\rho$ are
+\begin{equation}\label{eq:moments}
+ U_j=d\left(\frac{a}{j+1}+\frac{d}{j+2}\right),\quad
+ W_0=\log\frac{a+d}{a},\quad W_j=\frac1j-\frac ad W_{j-1}
+ \quad(j\ge1).
+\end{equation}
+For $a=0$ only $W_j=1/j$ for $j>0$ is needed. The derivative of the
+angular interpolation has zero constant and
+Proposition~\ref{prop:repair} accounts for the two omitted terms.
+For the quartic $\int_{\T^2}|H|^2=\sum_{i=0}^4 c_i v^i$, an upper
+bound throughout the interval is
+\begin{equation}
+ \max_{0\le j\le4}\ \sum_{i=0}^j c_i
+ \binom ji\bigg/\binom4i .
+\end{equation}
+Indeed these are the Bernstein coefficients and the associated basis
+is a nonnegative partition of unity. This removes any need for
+sampling in $\rho$.
+
+The second implementation starts from matrix rows in \eqref{eq:mode}.
+For $z=e^{\ii\pi/n}$ the row phase is $z^{k(2m-l)}$ and
+$z^2=(n-2)z-1$. Sum over the intermediate color in this quadratic
+ring, then divide out the output phase. Row zero determines all rows
+by covariance. For input cutoff $M$ the two shifted indices and the
+power of $v$ can be packed in an integer polynomial with pitch
+$4M+1$, since each summed frequency occupies at most $4M+1$
+positions. This gives an independent check of both the sign and
+normalization of the commutator. For radial integration expand
+$(\rho-a)^j/d^j$ and integrate powers of $\rho$ directly, using a
+logarithm at exponent $-1$. This avoids the reciprocal recurrence in
+\eqref{eq:moments}. Both computations use FLINT/Arb.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/radial.pdf}
+\caption{\label{fig:radial}Contributions to $S_{\rm mod}$ by radial
+interval, starting at the core. Points give interval integrals on each
+profile's own nonuniform mesh. The lines guide the eye. The different
+locations of the maxima reflect both the mesh and the field. The short
+profiles reach their wall in fewer intervals.}
+\end{figure}
+
+\subsection{Certified inequalities}
+
+Table~\ref{tab:profiles} gives the bounds used below. Put
+$Q=(\sqrt{S_{\rm mod}}+10^{-5})^2$. The long-profile enclosures
+from the matrix calculation, displayed here with widened endpoints,
+are
+\begin{align}
+ 9.8761600359735448&<Q_2<9.8761600359735449,\label{eq:q2}\\
+ 4.3875298230569439&<Q_3<4.3875298230569440.\label{eq:q3}
+\end{align}
+In particular the twelve-place numbers in Theorem~\ref{th:excess}
+are outward upper bounds. The coarser caps $9.87617,4.38754$
+exceed $4\pi^2/n^2$ by less than $0.067\%$ and $0.024\%$,
+respectively. The slack to these caps exceeds $0.0000099640$
+and $0.0000101769$. No calculation of a minimum is implicit here.
+Figure~\ref{fig:radial} shows the interval contributions.
+
+\begin{table}[t]
+\caption{\label{tab:profiles}Four compactly supported witnesses.
+The model column is rounded to nearest for display. The next column
+bounds $Q$ strictly from above. The last three columns are the
+adopted action and corrected mean-square caps.}
+\centering
+\begin{tabular}{ccrrrrr}
+\toprule
+$n$ & $R$ & $S_{\rm mod}$ & upper bound on $Q$ & $\bS$ & $h$ & $b$\\
+\midrule
+2 & 2.4 & 9.876097183357 & 9.876161 & 9.87617 & .250002 & .291\\
+3 & 3.6 & 4.387487930294 & 4.387530 & 4.38754 & .222224 & .260\\
+2 & 1 & 10.043795093827 & 10.043859 & 10.044 & .250002 & .264\\
+3 & 1.5 & 4.444622659474 & 4.444665 & 4.445 & .222224 & .241\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maximal projector residuals are below $9.567\cdot10^{-14}$ and
+$2.421\cdot10^{-13}$ for the two ranks. All eight covariant residuals
+are below $6.383\cdot10^{-12}$. Before repair the angular bounds
+are below $.250001$ and $.222223$. The maxima over the two torus
+directions are below $.289605,.258886,.262312,.239073$ in table
+order. These figures explain the rounding in the last two columns.
+All cap comparisons use enclosing balls, independently of the shorter
+display decimals.
+
+\subsection{Averaging a translated grid}\label{sec:grid}
+
+\begin{lemma}\label{lem:transport}
+For any row of Table~\ref{tab:profiles}, a periodic plane with
+$L_i\ge\lceil2RN\rceil$ admits a trial with action at most $Q$.
+On a closed square of side at least $\lceil2RN\rceil+1$ it can be
+chosen to agree with the background on the wall. Averaging over a
+whole grid period in each coordinate bounds the mean action by
+$\cS$.
+\end{lemma}
+\begin{proof}
+Put $\varepsilon=1/N$ and use the path-ordered transports on positive
+coordinate segments. At a fibre seam compose on the right with its
+transition matrix. Equivariance identifies the translated transports
+and the multiplier $\omega^{-1}$ cancels the seam commutator. In
+each $12$ plane put the multiplier $\omega$ on the square containing
+the polar center. Discard offsets for which the center lies on a
+grid line, a null set. The choices of sign in
+Proposition~\ref{prop:toron} and here are related by a plane reflection.
+
+For a face avoiding the puncture sweep its boundary across the face.
+Differentiating a family of transported loops inserts $F_{\mu\nu}$
+between unitary partial transports, with the two endpoint terms
+canceled by the moving side segments. Integrating the norm of the
+derivative gives the curvature integral bound. One may subdivide
+where the sweep crosses a radial breakpoint, since the connection
+is continuous there and interior edges cancel. On a $12$ face
+containing the center excise a disc and connect the inner boundary
+to the base by a cut. Its holonomy tends to the scalar in
+Lemma~\ref{lem:repair}. Conjugation along the cut leaves this scalar
+unchanged and the marker cancels it. Mixed faces almost surely avoid
+the puncture. Hence
+\begin{equation}\label{eq:sweep}
+ |w_pU_p-I|\le\int_p |F_{\mu\nu}|,\qquad
+ s_p\le\frac{\varepsilon^2}{2}\int_p|F_{\mu\nu}|^2 .
+\end{equation}
+
+For this orientation the face integrals tile the two in-plane
+coordinates. In each remaining direction the offset identity is
+\[
+ \frac{1}{\varepsilon}\int_0^\varepsilon
+ \sum_j f(j\varepsilon+t)\dd t
+ =\varepsilon^{-1}\int f(x)\dd x ,
+\]
+using one period or the supported region as appropriate. The two
+factors $\varepsilon^{-1}$ cancel the $\varepsilon^2$ from
+\eqref{eq:sweep}. This is where four dimensions enter the transfer.
+Summing orientations proves the mean estimate.
+
+On a periodic plane periodize the discs with disjoint interiors.
+The fields vanish at their outer circles, so tangencies are allowed.
+The center can pass through a chosen seam, as in Fig.~\ref{fig:wall}. On a fixed wall the center
+must stay at least $RN$ lattice units inside each edge. The extra
+spacing leaves a full step available in both coordinates, ensuring
+the same average. A center substitution moves the marker to the
+chosen square without changing the boundary links. Some offset
+attains at most the mean, and a positive-measure set lies below each
+strict cap.
+\end{proof}
+
+Together with \eqref{eq:q2}--\eqref{eq:q3}, the lemma completes
+Theorem~\ref{th:excess}. The construction certifies existence by
+averaging. The numerical programs do not evaluate ordered
+exponentials at an individually certified minimizing offset.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/walls.pdf}
+\caption{\label{fig:wall}Translation freedom in the plane. Left,
+a disc can cross a periodic seam even at the support diameter.
+Center, admissible centers at a fixed wall form the small shaded
+square. Right, the short trial in a larger cell can move through a
+square of side $(m-2R)N$. Fibre positions in the last panel are
+averaged over an entire period independently.}
+\end{figure}
+
+
+\section{A gauge for a low-action cell}\label{sec:gauge}
+
+We turn to Theorem~\ref{th:rate}. With a fixed wall, a comparison of
+two conditional integrals can be based on the existence of a single
+low-action completion. First put this completion in a gauge close to
+the transverse background. Next multiply a translated short trial
+into it. The resulting configuration will be the center of a product
+of small Haar balls. Only the last operation is used for a lower
+bound on volume.
+
+\begin{table}[t]
+\caption{\label{tab:params}Parameters for insertion and pressure.
+The exceptional SU(2) width two is handled in
+Sec.~\ref{sec:exception}. The action and mean-square bounds come
+from the short rows of Table~\ref{tab:profiles}.}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Parameter & SU(2) & SU(3)\\
+\midrule
+Smallest width $N_0$ & 3 & 2\\
+Threshold $C$ and target $A$ & $625000,\ 11$ & $14500000,\ 5$\\
+Radius $R$ and side factor $m$ & $1,\ 4$ & $1.5,\ 7$\\
+$\bS,\ h,\ b$ & $10.044,\ .250002,\ .264$ & $4.445,\ .222224,\ .241$\\
+Quiet threshold numerator $a$ & $.00059$ & $.00034$\\
+Alignment $d_0$ and fibre constant $f$ & $.26,\ 1.85$ & $2.72,\ 7$\\
+Cross term $K$ and weight $\lambda$ & $28,\ 20$ & $36.4,\ 22$\\
+Entropy $C_e$ and embedding dimension $D$ & $15.4,\ 4$ & $68,\ 18$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $\mathcal D=[0,mN]^2\times T_N^2$ denote a closed lattice cell
+with $B=mN+1$ vertices along each plane side. Put $c=m+1/N_0$, so
+$B\le cN$. Let $A_{12},A_{34},A_M$ be sums of squared corrected
+plaquette distances, the last over mixed faces. Write
+\begin{equation}
+ 2E=A_{12}+A_{34}+A_M,\qquad
+ \eta=\frac{a}{\ell},\qquad \ell=1+\log N .
+\end{equation}
+A cell is quiet if $E\le\eta$. The existing plane markers will lie
+outside it. Write the gauged links as $b_j u_j$ with $b_j$ the flat
+transverse background, and put $d_j=|u_j-I|$. A subscript on $d$
+in a sum by directions will denote the bond direction. We distinguish
+the link $b_j$ from the scalar cap $b$.
+
+\begin{lemma}[Choice of gauge]\label{lem:gauge}
+A quiet cell admits a distribution of gauges with $d_2=0$ and
+\begin{align}
+ \E\sum d_1^2&\le .204 B^2 A_{12}/.95,\label{eq:g1}\\
+ \E\sum(d_3^2+d_4^2)&\le
+ (fN^2+.408 B^2)(A_{34}+A_M)/.95 .\label{eq:g2}
+\end{align}
+One may use a U$(n)$ gauge and common scalar seam phases for the
+background and the trial.
+\end{lemma}
+
+\subsection{Alignment of a based pair}
+
+Write $e$ for the squared-distance sum on a single $34$ fibre.
+Choose a base vertex uniformly among plane vertices with
+$e\le20 A_{34}/B^2$. At least $.95B^2$ vertices qualify. With
+$\delta=N\sqrt e$ we have
+\begin{equation}
+ \delta^2\le\frac{40a}{m^2\ell}<(.03)^2 .
+\end{equation}
+Peel faces from a rectangular strip of at most one period in each
+direction. After each removal a conjugated plaquette multiplies
+the boundary holonomy, so the corrected chord distance is at most
+the sum of the plaquette distances. For a full period pair $P,Q$
+based at the fibre origin, and a strip of width $j$, this gives
+\begin{equation}
+ |PQ-\omega QP|\le\delta,\qquad
+ \text{strip error}\le\delta\sqrt{j/N}.
+\end{equation}
+We align $P,Q$ by a single conjugation with an exact pair $P_0,Q_0$
+satisfying $P_0Q_0=\omega Q_0P_0$. Denote the two normalized
+Frobenius errors by $p,q$. We claim $p^2+q^2\le d_0\delta^2$.
+
+For SU(2), let $z$ be the length of the cross product of the
+imaginary quaternion vectors. The squared anticommutator norm is
+$4(1-z^2)$. The nearest orthonormal two-frame maximizes the sum of
+the two dot products. By the singular value decomposition this sum
+is the sum of the singular values of the matrix of the two vectors.
+It equals
+$\sqrt{|\vec P|^2+|\vec Q|^2+2z}\ge2\sqrt z$. The two orthogonal
+pure imaginary quaternions anticommute. Their total squared error
+is at most $4(1-\sqrt z)$. Dividing by $4(1-z^2)$ gives at most
+$.26$ in the stated range, with the limiting value at $z=1$.
+
+For SU(3), diagonalize $P$ with eigenvalues $\lambda_j$. Each
+column of $Q$ gives at least one $i$ with
+$|\lambda_i-\omega\lambda_j|\le\sqrt3\delta$ by the column norm.
+Iterate this choice. A cycle of length $s=1,2$ would give
+$\sqrt3=|1-\omega^s|\le s\sqrt3\delta$, which is impossible.
+Order the three indices by the resulting cycle. Match one eigenvalue
+exactly and use the forward and backward cycle edges for the other
+two, obtaining $p^2\le2\delta^2$. In each column the other two gaps
+from $\omega\lambda_j$ are at least $\sqrt3(1-\delta)$, by the
+gap to $\lambda_j$ and the backward edge. Thus the normalized
+off-cycle squared mass is at most $\delta^2/[3(1-\delta)^2]$.
+Replacing each surviving entry by its phase costs at most this
+mass again, since $(1-x)^2\le1-x^2$ for $0\le x\le1$. This gives
+$q^2\le.72\delta^2$. Diagonal rephasing makes the cycle a scalar
+times the standard shift. Use the same seam scalars on every fibre
+for the background and the vortex.
+
+\subsection{Smoothing the seam by complementary lifts}
+
+A gauge that leaves its entire error on a seam would lose a power
+of $N$. Work on the periodic cover. From the origin follow direction
+$3$ then direction $4$, writing $U(x,y),b(x,y)$ for the transports.
+If $k_0$ aligns the based pair, average
+\begin{equation}
+ \Phi(x,y)=b(x,y)^{-1}k_0 U(x,y)
+\end{equation}
+over $x=i,i-N$ with weights $1-i/N,i/N$, and independently over
+$y=j,j-N$ with weights $1-j/N,j/N$. Call the average $M(i,j)$.
+A period change in $x$ costs at most $p$. A period change in $y$
+costs $q+\delta\sqrt{|x|/N}$ by commuting the period past the
+horizontal strip. The marker phases cancel in the comparison.
+The four matrices have operator diameter at most
+$\sqrt n(1+\sqrt{2d_0})\delta$. Comparing the real inner product
+of their images of a unit vector with any one such image yields
+\begin{equation}
+ s_{\min}(M)\ge1-\half n(1+\sqrt{2d_0})^2\delta^2>.98 .
+\end{equation}
+
+Compare $M(x)U_{\rm edge}$ with $b_{\rm edge}M(x+\hat\mu)$.
+Along $4$ only the weights change. The error is bounded by the
+horizontal lift average of $(q+\delta\sqrt{|x|/N})/N$.
+The mean of $|x|/N$ is $2(i/N)(1-i/N)\le1/2$, so the root sum
+of squares is at most $q+\delta/\sqrt2$. Along $3$ the weight
+change costs $p/N$. Commuting the edge through the vertical
+transport gives complementary tails of lengths $j,N-j$. Let the
+two squared strip energies be $e_i^+,e_i^-$ with sum equal to the
+column energy $e_i$. With $t=j/N$ their weighted cost satisfies
+\begin{align}
+ (1-t)\sqrt{j e_i^+}+t\sqrt{(N-j)e_i^-}
+ &\le\sqrt{\big((1-t)^2 j+t^2(N-j)\big)e_i}\notag\\
+ &=\sqrt{Nt(1-t)e_i}.
+\end{align}
+The mean of $t(1-t)$ over the cycle is at most $1/6$. The translated
+end lift of weight zero drops out on a seam. The horizontal root
+sum of squares is therefore at most $p+\delta/\sqrt6$.
+
+Take the polar unitary of $M$. This operation is equivariant and
+$1/s$-Lipschitz for the present pairs of endpoint matrices with
+least singular value at least $s$. Indeed for polar forms $UH,VK$
+with $H,K\ge s I$, pairing $UH-VK$ with $U-V$ in the normalized
+real trace inner product gives at least $s|U-V|^2$ by positivity
+of $I-\Re_{\rm Herm}(U^\dagger V)$, where $\Re_{\rm Herm}$ is the
+Hermitian part. Thus on the base fibre
+\begin{equation}\label{eq:fibre}
+ \sum_{34\ {\rm bonds}}d_j^2
+ \le\frac{(\sqrt{d_0}+\sqrt{2/3})^2}{(.98)^2}\delta^2
+ \le fN^2 e .
+\end{equation}
+
+\subsection{The plane comb}
+
+Extend this gauge at each fibre point from the base vertex by
+transport, first along $1$, then along $2$. This sets $d_2=0$.
+For a path on $B$ vertices let $F$ be the primitive of a sequence
+of nonnegative bond costs. Then
+\begin{equation}\label{eq:path}
+ \frac1B\sum_{s,t}(F_s-F_t)^2
+ \le\frac{\sum_j(F_{j+1}-F_j)^2}{2\sin^2(\pi/(2B))}
+ \le .204 B^2\sum_j(F_{j+1}-F_j)^2.
+\end{equation}
+The left side is twice the centered sum of squares. The path
+Laplacian has eigenvectors $\cos(\pi k(j+1/2)/B)$ with eigenvalues
+$4\sin^2(\pi k/(2B))$. The last bound follows at $B=13$ and then
+by monotonicity of $\sin x/x$. Here $B\ge13$ in both branches.
+
+For a $1$-bond the only error is a $12$ strip from the base row to
+the destination row. For a fibre bond the error is the sum of the
+base error and two mixed strips along the comb. Apply \eqref{eq:path}
+to each line with the plaquette distances as costs. In the first
+mixed strip the destination-row sum cancels the base-row average.
+In the second the unused base column averages out. In
+\eqref{eq:fibre} the $B^2$ copies cancel the base-vertex average.
+Restricting to the admissible bases costs $1/.95$ once. Before this
+factor, the root sum for the fibre bonds is bounded by
+\[
+ \sqrt{fN^2 A_{34}}+
+ \sqrt{.204B^2 A_{1T}}+\sqrt{.204B^2 A_{2T}},
+\]
+where $A_{iT}$ denotes the mixed portion in direction $i$ and
+$A_{1T}+A_{2T}=A_M$. Squaring by Cauchy--Schwarz proves
+\eqref{eq:g2}. The single $12$ strip gives \eqref{eq:g1}, completing
+Lemma~\ref{lem:gauge}.
+
+
+\section{Insertion at fixed boundary values}\label{sec:insert}
+
+\subsection{Two conjugation errors}
+
+Keep the residual $u_j$ of each old link $b_j u_j$ and replace that
+link by $V_j u_j$, where $V$ is the short vortex with exterior $b$.
+The change is trivial on the wall. Undoing the gauge amounts to
+multiplying the original link on the left by a conjugate of
+$V_j b_j^{-1}$. Common scalar seam phases cancel from this product.
+Its determinant is one even though the auxiliary gauge took values
+in U$(n)$.
+
+Set $L(g)=|g-I|$ and $t_j=|V_j-b_j|$. For a square label its two
+outgoing edges at the low corner $1,4$ in directions $\mu,\nu$ and
+the two entering the high corner $2,3$ in directions $\nu,\mu$.
+Start at the high corner and let $\pQ(W)=W_3^{-1}W_4^{-1}W_1W_2$.
+For any center factor $s$,
+\begin{equation}\label{eq:split}
+ s\pQ(Wu)=
+ [u_3^{-1}(W_3^{-1}u_4^{-1}W_3)]\,
+ [s\pQ(W)]\,[(W_2^{-1}u_1W_2)u_2].
+\end{equation}
+This groups all changes outside the middle term into two
+conjugations. For unitaries $g,h,u$,
+\[
+ |g^{-1}ug-h^{-1}uh|\le\sqrt{2n}\,|g-h|\,|u-I| .
+\]
+Indeed the difference has the norm of the commutator of $gh^{-1}$
+and $u-I$. Diagonalize the first matrix. The squared gap on an
+off-diagonal entry is bounded by
+$2(|\lambda_i-1|^2+|\lambda_j-1|^2)\le2n|g-h|^2$.
+Diagonal entries contribute zero. Using bi-invariance and
+$s_0\pQ(b)=I$ for the old marker gives
+\begin{align}
+ L(s\pQ(Vu))&\le L(s\pQ(V))+L(s_0\pQ(bu))+X_p,\label{eq:cross}\\
+ X_p&=\sqrt{2n}\,(t_3d_4+t_2d_1).\notag
+\end{align}
+Both products are needed. Their bond indices in this formula are
+the local square labels.
+
+\subsection{Averaging the link costs}
+
+Let $d_* =m-2R=m-n$. Independently of the chosen base, move the
+center uniformly over the allowed square of side $d_*N$ in lattice
+units, and translate both fibre coordinates over a full period.
+The side length is integral, so Lemma~\ref{lem:transport} bounds
+the mean trial action by $\bS$. The two link estimates are
+\begin{equation}\label{eq:J}
+ \E t_j^2\le\frac{1}{(d_*N)^2}
+ \begin{cases}
+ hJ&\text{plane bond},\\
+ b&\text{fibre bond},
+ \end{cases}
+ \quad
+ J=\frac\pi2\left[3+\log(4R^2 N^2+1/6)\right].
+\end{equation}
+For a fibre bond bound the chord length by the integrated norm of
+$A_i$, apply Cauchy--Schwarz along the bond of length $1/N$, and
+integrate over the translations. The resulting $N^{-2}$ times the
+integrated mean square is divided by $d_*^2$ in auxiliary units.
+
+For a unit plane segment put the center at $(x,y)$ relative to the
+segment. Its absolute angle change has density
+$|y|/((x-s)^2+y^2)$ for $0\le s\le1$. The triangle inequality in
+fibre $L^2$ and \eqref{eq:hbound} give $\sqrt h$ times the angle
+change as a root mean square bound. Only $|y|\le RN$ contributes.
+Extend $x$ to the real line. The integral of the product of the
+two angle densities at $s,t$ over $x$ is
+$2\pi|y|/((s-t)^2+4y^2)$ by convolution of Cauchy kernels. Integration
+over $y$ yields the bound
+\[
+ \frac\pi2\int_0^1\int_0^1
+ \log\left(1+\frac{4R^2N^2}{(s-t)^2}\right)\dd s\dd t\le J.
+\]
+Use Jensen on the numerator with $\iint(s-t)^2=1/6$, and
+$\iint\log|s-t|=-3/2$ on the denominator. This logarithm is the
+source of $\ell$ in the quiet threshold.
+
+Put $P=hJ/\ell$ and $T=b/\ell$ in this paragraph. Group
+\eqref{eq:cross} by old bond direction. Since $d_2=0$, a $12$
+face charges only direction $1$. For $13,14$ use the weights
+$1+\lambda$ and $1+1/\lambda$ on the two squares in the squared
+sum, respectively for the old plane and fibre bonds. For $23,24$
+only the old fibre bond contributes. For $34$ use weights $2,2$.
+Each old bond occurs at most once in its assigned position for a
+given orientation. Independence of gauge and translation and
+Lemma~\ref{lem:gauge} now give
+\begin{align}
+ \E\sum_p X_p^2&\le2EK\ell,\label{eq:bigK}\\
+ K&\ge\frac{2n}{.95d_*^2}\max\left\{
+ \begin{aligned}
+ &.204c^2[P+2T(1+\lambda)],\\[-2pt]
+ &(f+.408c^2)[(2+1/\lambda)P+2T]
+ \end{aligned}\right\}.\notag
+\end{align}
+Both entries decrease with $N$. The bracket in $J$ exceeds $2\ell$
+and its derivative with respect to $\log N$ is below two. At $N_0$
+the two entries including the prefactor are bounded above by
+$(26.276,27.822)$ and $(35.811,36.211)$ respectively. This verifies
+the choices of $K$ in Table~\ref{tab:params}.
+
+\subsection{From one completion to positive volume}
+
+\begin{proposition}[Conditional comparison]\label{prop:ball}
+Suppose the fixed wall admits a quiet completion. The ratio of the
+interior integral with one additional primitive stack to the old
+integral is at least $\exp[-(A-.001)\beta]$ on the range
+\eqref{eq:range}.
+\end{proposition}
+\begin{proof}
+Take the $L^2$ norm jointly over the faces and the choices of base
+and translations in \eqref{eq:cross}. The triangle inequality and
+\eqref{eq:bigK} show that some choice has action at most
+\begin{equation}
+ S_1=\left(\sqrt{\bS}+\sqrt a\left(\sqrt K+1/\sqrt{\ell_0}\right)
+ \right)^2,\qquad \ell_0=1+\log N_0 .
+\end{equation}
+Move the stack to the desired square by interior center changes.
+Around this particular completion integrate independent chord balls
+of radius $r_0=10^{-5}N^{-2}$ on the free links. There are at most
+$4c^2N^4$ such links and $6c^2N^4$ faces. A face chord changes by at
+most $4r_0$. Apply the triangle inequality to the vector of chords,
+square and divide by two, using $S_1<A$ in the linear term.
+
+In ambient dimension $D=4$ on the quaternion sphere or $D=18$ in
+normalized complex matrix coordinates, a maximal $r_0$-separated
+set has at most $(1+2/r_0)^D$ elements by disjoint ambient balls.
+The covering balls have equal Haar mass, each at least $(r_0/3)^D$.
+The old integral is at most one with probability Haar measure. Fixed
+wall costs may be included in both integrals as they cancel. The
+negative logarithm of the ratio divided by $\beta$ is thus at most
+\begin{equation}\label{eq:ball}
+ S_1+4\cdot10^{-5}\sqrt{12Ac^2}+48\cdot10^{-10}c^2+
+ \frac{4c^2D(\log 300000+2\log N_0)}{C\ell_0}.
+\end{equation}
+The Haar term uses the decrease of
+$(\log 300000+2\log N)/\ell$. Table~\ref{tab:slack} proves the
+strict inequality needed in each branch. The optimizing choice
+provides a center for the balls. No field-dependent substitution in a
+Haar integral is required.
+\end{proof}
+
+\begin{table}[t]
+\caption{\label{tab:slack}Separate costs in \eqref{eq:ball}, rounded
+for display. The total is given as a strict upper bound and the
+reserve to $A-.001$ is rounded down.}
+\centering
+\begin{tabular}{crrrrr}
+\toprule
+$n$ & $S_1$ & Ball & Haar & Total below & Reserve above\\
+\midrule
+2 & 10.9860717484 & .0019915385 & .0033921161 & 10.99146 & .00754459\\
+3 & 4.9895723280 & .0023240600 & .0023091550 & 4.99421 & .00479445\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Entropy in the transverse flux sector}\label{sec:entropy}
+
+Write $V=L_1L_2N^2$ for the vertex count, $Z_0(\beta)=Z_{34}(\beta)$
+and $z(t)=\int e^{-t|U-I|^2/2}\dd U$. A useful feature of the
+following comparison is that the seam loss involves $L_1$, which
+goes to infinity while $N$ remains fixed.
+
+\begin{lemma}\label{lem:z}
+On the periodic lattice,
+\begin{equation}\label{eq:z}
+ Z_0(\beta)\ge z(6\beta)^{3V+1},\qquad
+ Z_0(\beta/5)\le z(\beta/5)^{3V(1-1/L_1)} .
+\end{equation}
+For fixed admissible $N,\beta$ and sufficiently large plane sides,
+\begin{equation}\label{eq:pressure}
+ \log[Z_0(\beta/5)/Z_0(\beta)]\le C_e V.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a spanning tree to the flat background by Haar substitutions
+from the root outwards. On each of the $4V-(V-1)=3V+1$ remaining
+bonds use an independent deviation from this background with density
+$e^{-6\beta L^2/2}/z(6\beta)$. Its mean is $sI$ with $s$ real by
+conjugation and inversion. As a function of coupling $s$ increases
+from zero by the variance formula, so $0\le s\le1$. The expected
+price of a square with $j$ free bonds is $1-s^j\le j(1-s)$.
+This uses distinct variables also at side two. Each bond occurs
+six times. Consequently
+\[
+ \E\left[-\beta S_g+6\beta\sum_{\rm free}L^2/2\right]\ge0 .
+\]
+Jensen applied to the density ratio gives the first inequality.
+
+For the other direction fix only the $1$-bonds off the closing seam
+to the identity, an open forest. Drop every face except $1\nu$
+faces off that seam. For each $\nu$-bond with the other coordinates
+fixed, the surviving integral is a chain of $L_1$ variables with
+$L_1-1$ differences. These integrate successively to independent
+one-link factors. There is no $34$ multiplier on a retained face.
+This gives the second inequality in \eqref{eq:z}.
+
+For the remaining scalar estimate, the chord $x$ on a unit real
+sphere $S^d$ has density proportional to
+$x^{d-1}(1-x^2/4)^{(d-2)/2}$ up to two. For $d=3,5$ the last
+factor extended by zero is between $1-x^2/2$ and one. Integrating
+against $e^{-t x^2}$ gives a lower fraction $1-d/(4t)$ of the
+full radial Gaussian. For SU(2) use $S^3$ with Gaussian parameter
+half the coupling.
+
+For SU(3) sample the first column on $S^5$, at distance $x$ from
+the first basis vector. Lift it by an SU(2) rotation in their
+complex span, using any orthogonal second vector if collinear.
+In a basis where the column is $(a,b,0)$ the other rotated
+column is $(-\bar b,\bar a,0)$, so its displacement is also $x$.
+Complete on the right by independent Haar SU(2) fixing the first
+basis vector. If $y$ is that group's chord, put $b'=\sqrt2\,y$.
+The unnormalized Frobenius norm satisfies
+\begin{equation}
+ \frac{x^2+b'^2}{3}\le x^2+(b'-x)_+^2\le\|U-I\|_F^2
+ \le x^2+(x+b')^2\le3(x^2+b'^2).
+\end{equation}
+The middle bounds use the triangle inequalities for the remaining
+columns. The outside inequalities follow by completing squares.
+With Wilson divisor six this bounds the integral by products of
+sphere integrals.
+
+The ratios of Gaussian parameters for the upper and lower
+comparisons are bounded by $30$ and $270$, respectively for two and
+three colors. At coupling $6\beta$ the lower fractions exceed $.99$,
+using $\beta\ge625000$ and, for three colors, the product
+$(1-5/(12\beta))(1-3/(24\beta))$. Therefore
+\begin{equation}
+ 3\log\frac{z(\beta/5)}{z(6\beta)}
+ \le
+ \begin{cases}
+ 3(1.5\log30-\log .99)<15.4,\\
+ 3(4\log270-\log .99)<68 .
+ \end{cases}
+\end{equation}
+The errors from the extra free link and the open seam in
+\eqref{eq:z}, divided by $V$, are bounded by
+$|\log z(6\beta)|/V+3|\log z(\beta/5)|/L_1$. Each vanishes at fixed
+$N,\beta$, leaving the strict slack needed for \eqref{eq:pressure}.
+\end{proof}
+
+
+\section{Reflection and the probability of finding a quiet cell}\label{sec:reflection}
+
+Choose the integer $k$ and coarse side $D_*$ by
+\begin{equation}\label{eq:k}
+ k=\lceil10000\sqrt\ell\rceil,\qquad
+ D_*=k(mN+1)+2 .
+\end{equation}
+Tile the plane with even counts of these coarse cells in each
+direction. A reference cell contains $k^2$ closed subcells of side
+$mN$, starting in each coordinate at $1+j(mN+1)$ for $0\le j<k$.
+The vertex sets are disjoint and avoid the outer walls. Put a
+representative $12$ stack in the unused rim. Reflect these positions
+with the local coordinates in alternate rows and columns. In
+particular no symmetry of the asymmetric rim is needed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\linewidth]{figures/reflection.pdf}
+\caption{\label{fig:reflection}Two scales in the reflection argument.
+At left the rim and gaps are enlarged. A representative stack
+(diamond) lies outside the closed subcells. The reflected copy
+reverses the marker and the coordinates. At right a rectangle
+cuts through some coarse cells. Shading indicates whole interior
+cells where a character gain can be retained.}
+\end{figure}
+
+Let $\mathcal N_c$ be the event that every designated subcell of
+coarse cell $c$ has action greater than $\eta$. For a label assignment
+$s$ giving one center power to each representative, let $G_s$ denote
+the corresponding Boltzmann weight including the original $34$
+background. Let $M$ be the total number of coarse cells.
+
+\begin{lemma}[Reflected estimate]\label{lem:chess}
+For any subset $B_*$ of the coarse cells, uniformly in $s$, on
+sufficiently large tiled boxes at fixed $N,\beta$,
+\begin{align}
+ Z_0^{-1}\int G_s\prod_{c\in B_*}\mathbf 1_{\mathcal N_c}\dd U
+ &\le p_0^{|B_*|},\label{eq:chess}\\
+ p_0&=\exp\left\{k^2\left[-\frac45\beta\eta+
+ C_e(c+.0001)^2N^4\right]\right\}\le e^{-20\beta}.\label{eq:pzero}
+\end{align}
+In the expression for $p_0$, $c=m+1/N_0$ is the side bound.
+\end{lemma}
+
+\begin{proof}
+Use the background-only probability measure. At each cell insert
+the positive ratio changing its stack and, for cells of $B_*$,
+the indicator. Condition on the links in two opposite reflecting
+walls. The remaining integrations in the two halves factor, since
+a plaquette cannot cross a wall without being contained in a closed
+half. Wall terms can be split equally. The $34$ twist is tangential,
+so the two conditional background weights are reflected copies.
+A reflection in one plane direction inverts the $12$ phase.
+In local reflected coordinates Cauchy--Schwarz bounds the original
+integral by the geometric mean of the two reflected tilings.
+
+Here are details of the iteration on an even torus. First regard
+entire columns of functions as labels, writing $M_1$ for the
+number of columns. Divide each column by the $M_1$-th root of the
+expectation of the tiling obtained by repeating it with reflections.
+For zero norms add a positive constant to the local functions and
+pass to the limit. Among all words of normalized columns attaining
+maximal expectation take one with a longest constant run. Either
+half reflection across opposite walls preserves the maximum since
+both new words are bounded by it. Cut at one end of the run and
+repeat the half containing as much of the run as possible. A run
+of length $l$ produces one of length at least $2\min(l,M_1/2)$.
+Hence a maximizing word must be constant, with expectation one.
+Undo the normalization. Repeat the argument with rows in each
+repeated tiling. This proves the bound by the product of the
+$M$-th roots of single-label reflected expectations.
+
+For a repeated label the alternating phase gives zero total plane
+charge. Any such stack pattern is a coboundary on the plane.
+Indeed transfer charges from successive leaves to the root of
+a dual spanning tree by multiplying crossed links by center
+elements. The last charge vanishes. Use the same change on every
+fibre copy to preserve mixed plaquettes. Without indicators the
+repeated expectation is therefore one. This includes the case
+$B_*=\varnothing$ in the claimed upper bound.
+
+With indicators everywhere, the action is greater than
+$Mk^2\eta$ by disjointness. Center changes transport corrected
+energies along with the markers. Keep one fifth of the Boltzmann
+weight, apply Lemma~\ref{lem:z} after removing the zero-total
+pattern and take the $M$-th root. Since
+\[
+ V/M=D_*^2N^2\le k^2(c+.0001)^2 N^4 ,
+\]
+where $2/(kN)\le.0001$, this gives \eqref{eq:pzero} before its last
+inequality.
+
+The unpadded pressure reserves are exactly
+\begin{equation}
+ .8Ca-C_ec^2=
+ \begin{cases}
+ 262/45 & n=2,\\
+ 119 & n=3 .
+ \end{cases}
+\end{equation}
+After replacing $c$ by $c+.0001$ in the entropy cost the reserves
+exceed $5.80887$ and $118.89799$. Each exceeds three. Using
+$N^4\le\beta/(C\ell)$, the bracket in \eqref{eq:pzero} is at most
+$-3\beta/(C\ell)$. Finally $k^2\ge10^8\ell$ and $C\le14500000$
+give $p_0\le e^{-20\beta}$.
+\end{proof}
+
+The use of disjoint closed subcells allows their entire energy to
+be charged simultaneously. A fourfold overlap allowance here would
+exceed the available two-color pressure reserve.
+
+\section{Center characters and arbitrary rectangles}\label{sec:loop}
+
+\subsection{Comparison conditional on the walls}
+
+Condition on all coarse wall links, writing $Z_j(b)$ for a single
+cell integral of sector $j\in\Z_n$ with wall data $b$ and wall-only
+terms excluded. Let $N_j(b)$ be its part on $\mathcal N_c$. Choose
+a maximizing sector $j_*$ with a fixed tie rule. Call the wall data
+good for the cell if the $j_*$-probability of at least one quiet
+subcell is at least $1/2$. Otherwise
+\begin{equation}\label{eq:bad}
+ \sum_j N_j\ge Z_{j_*}/2\ge\frac{1}{2n}\sum_j Z_j .
+\end{equation}
+
+On good data some specified subcell has quiet probability at least
+$1/(2k^2)$ by a union bound. Condition on its boundary and all
+exterior variables within the coarse cell. For each boundary admitting
+a quiet completion, Proposition~\ref{prop:ball} gives the conditional
+ratio for inserting a primitive stack. Integrating over these
+boundaries retains at least the mass of the quiet event. One may
+now move the new stack to the representative along a dual path
+inside the coarse cell, fixing its outer wall. In the chosen
+orientation this proves
+\begin{equation}\label{eq:neighbor}
+ \frac{Z_{j_*+1}}{Z_{j_*}}\ge
+ \delta_*=\frac{e^{-(A-.001)\beta}}{2k^2}.
+\end{equation}
+The subcell is chosen from the wall data before integrating its
+interior. This avoids assigning a Jacobian to a map selected by
+the old configuration.
+
+For a nontrivial character $\chi$ put $r=\delta_*/4$. Then on good
+data
+\begin{equation}\label{eq:fourier}
+ \frac{|\sum_j\chi(j)Z_j|}{\sum_j Z_j}\le1-r.
+\end{equation}
+For two colors use $(1-x)/(1+x)$ with $x\in[\delta_*,1]$.
+For three colors denote the cyclic weights from the maximum by
+$a',b',c'$ and their sum by $T$. The squared magnitude is
+$T^2-3(a'b'+b'c'+c'a')$. Since $a'\ge b'$,
+$2(a'b'+b'c'+c'a')\ge Tb'$. The squared magnitude is therefore
+at most $(T-3b'/4)^2$. Now $T\le3a'$ and
+$b'\ge\delta_* a'$ prove the claim for both nontrivial characters.
+
+\subsection{The global normalization}
+
+Let $s_c$ be independent uniform $\Z_n$ labels. For a fixed finite
+rectangle $R$ in the periodic plane let $I(R)$ be the set of cells
+whose representative squares lie inside it. Write
+$\chi_j(x)=\omega^{jx}$. For any assignment with $\sum s_c=0$,
+the dual-tree substitution used above changes the fundamental loop
+by a scalar, the product of the interior phases up to inversion.
+This follows by multiplying the plane coboundary over $R$. Choose
+the label orientation to make $\chi_1$ the compensating character.
+Conditioning on zero total charge costs a factor $n$, because its
+probability is $1/n$. This cancels the $1/n$ of the Fourier
+projector. The exact identity is
+\begin{align}
+ \langle W_R\rangle_{34}
+ =\frac{1}{Z_0}\sum_{j=0}^{n-1}
+ \E_s\int W_R G_s
+ \prod_{c\in I(R)}\chi_{j+1}(s_c)
+ \prod_{c\notin I(R)}\chi_j(s_c)\dd U .\label{eq:global}
+\end{align}
+The expectation here uses all independent assignments. In particular
+there is no volume-dependent normalization still to be estimated.
+
+Given the walls, cells disjoint from the loop links integrate
+independently. For cells touching those links, take absolute values,
+use $|W_R|\le1$ and retain the full positive averaged weights.
+Among the remaining cells let $q$ have a nontrivial character.
+Each such integral is bounded by the positive average times
+$1-r+\mathbf1_{\rm bad}$, by \eqref{eq:fourier}. Expand the product
+over subsets of the bad indicators. For each selected factor,
+\eqref{eq:bad} bounds the indicator times the positive average by
+$2n$ times the average with $\mathcal N_c$ imposed. Integrate the
+walls and use Lemma~\ref{lem:chess} separately for every assignment.
+The absolute value of this normalized term in \eqref{eq:global} is
+at most
+\begin{equation}\label{eq:product}
+ \sum_{l=0}^q\binom ql(1-r)^{q-l}(2np_0)^l
+ =(1-r+2np_0)^q .
+\end{equation}
+This step bounds correlated bad wall data without supposing that the
+wall variables are independent.
+
+\subsection{Taking limits in order}
+
+The elementary size estimates are
+\begin{equation}
+ D_*\le8kN,\qquad 1024k^4\le e^{.001\beta},\qquad 12p_0\le r .
+\end{equation}
+Indeed $k\le10001\sqrt\ell$, $\log\ell\le\ell$ and
+$\log(1024\cdot(10001)^4)+2<C/1000$. This gives the middle estimate
+since $\beta\ge C\ell$. Then $96k^2\le e^{.001\beta}$ together with
+\eqref{eq:pzero} and $A\le11$ implies the last. Thus the base
+of \eqref{eq:product} is less than one.
+
+First hold $R$ fixed. As the tiled plane grows, all terms with
+$j\ne0$ have unbounded exterior counts and vanish. For $j=0$
+the interior count is $st/D_*^2$ up to an error bounded by a
+constant times $1+(s+t)/D_*$. Indeed every cell meeting the
+boundary lies in one of four strips of width at most two cell
+sides. This remains true when the rectangle cuts through cells,
+as in Fig.~\ref{fig:reflection}. Taking the lower rate as both
+sides grow gives
+\begin{align}
+ u&\ge\frac{-\log(1-r+6p_0)}{64k^2}
+ \ge\frac{r}{128k^2}
+ =\frac{e^{-(A-.001)\beta}}{1024k^4}
+ \ge e^{-A\beta}.\label{eq:close}
+\end{align}
+Here $-\log(1-x)\ge x$ for $0\le x<1$. The argument uses no limit of
+a finite-volume string tension and is uniform in the fibre site.
+
+\subsection{The exceptional width}\label{sec:exception}
+
+For $n=N=2$ take one plane plaquette per cell. The direct single-stack
+estimate is the one in Eq.~(40) of Misumi~\cite{mis}. Conditional on
+the links, the two weights differ by an action change at most
+$2N^2=8$. Their normalized difference is at most
+$\tanh(\beta N^2)\le1-e^{-8\beta}$. In \eqref{eq:global} the loop
+is fixed under this conditioning and the label averages factor
+pointwise. The positive averaged integral is at most $Z_0$, by
+the same even-wall reflection estimate without indicators (or by
+conditioning on plane signs). The exterior term again vanishes.
+Thus $u\ge4e^{-8\beta}$, which suffices for \eqref{eq:range}.
+This completes the proof of Theorem~\ref{th:rate}.
+
+
+\section{An earlier one-link estimate}\label{sec:previous}
+
+The comparison \eqref{eq:factor} calls for care because an earlier
+SU(2) entropy estimate used a truncated asymptotic expansion as a
+lower bound. In the notation of Sec.~\ref{sec:entropy}, set
+$G(t)=\sqrt{2/\pi}\,t^{-3/2}$. The exact integral is
+\begin{equation}
+ z(t)=\frac{2}{\pi}\int_0^2 e^{-t x^2/2}x^2
+             \sqrt{1-x^2/4}\dd x
+ =2e^{-t} I_1(t)/t=e^{-t}(I_0(t)-I_2(t)) ,
+\end{equation}
+where $I_j$ are the modified Bessel functions. The integral follows
+from the quaternion scalar density, and the substitution
+$x^2=2-2\cos\theta$ gives the Bessel expression. The proposed lower
+estimate $G(t)(1-3/(8t))$ is actually too high. Indeed on the
+support $\sqrt{1-x^2/4}\le1-x^2/8$, with strict inequality away
+from zero. The continuation of this tangent becomes negative for
+large $x$, so a comparison of the integrated expressions requires
+care. Directed evaluation gives the positive discrepancies in
+Table~\ref{tab:prior}.
+
+\begin{table}[ht]
+\centering
+\caption{\label{tab:prior}Excess of the proposed lower expression
+over the one-link integral, rounded for display. In the last two rows
+$\beta=C\,2^4(1+\log 2)$. The final column gives conservative lower
+bounds on the earlier quiet ratios after the correction, conditional
+on the earlier trial inputs.}
+\begin{tabular}{ccrc}
+\toprule
+$t$ & $C$ & Excess & Quiet ratio above\\
+\midrule
+100 & \textemdash & $9.43320\cdot10^{-9}$ & \textemdash\\
+$6\beta$ & $3.6\cdot10^8$ & $1.92922\cdot10^{-39}$ & 1.01615\\
+$6\beta$ & $5.6\cdot10^9$ & $1.29952\cdot10^{-43}$ & 1.02115\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A direct bound for all $t>0$ is
+\begin{equation}\label{eq:repairZ}
+ G(t)(1-3/(4t))\le z(t)\le G(t).
+\end{equation}
+Extend the density factor by zero and bound it below by $1-x^2/4$
+on the full half-line. The second moment of the radial Gaussian is
+$3/t$. The resulting correction $-3\log(1-1/(8\beta))$ at $6\beta$
+is below $10^{-5}$ throughout both earlier ranges.
+
+For reproducibility, the scalar comparison uses the reported
+$S=9.98$, angular parameter $1.029$ and torus parameter $.6175$.
+At width two the earlier envelope uses
+\begin{align}
+ J_o&=\tfrac{\pi}{2}[3+\log(1+(6.4)^2)],\qquad
+ K_o=2(7.5/3.5)^2[4(1.029)^2 J_o+8(.6175)],\notag\\
+ \theta&=v/(2S),\qquad
+ \eta_o=\frac{v\theta}{2(1+\theta)(1+\sqrt{K_o})^2},\\
+ E_o&=4.5\log12+.75[1.5\log(\beta/2)+.23]+10^{-5}.\notag
+\end{align}
+Here $v=1,.26$ in the order of the last two rows. The reported
+ratios are $\beta\eta_o/(16 E_o\cdot49\cdot16)$. The width
+majorant uses $\lfloor3.8N\rfloor/N\ge3.5$ by inspection at two and
+three and the floor loss thereafter. The angular bracket divided by
+$\ell$ decreases as in \eqref{eq:J}. Along either threshold
+$\dd\log\beta/\dd\log N\le5$, so the seam contribution proportional
+to $(1/N+1/N^2)[1.5\log(\beta/2)+.23]$ decreases. Above threshold
+the logarithmic costs grow more slowly than the linear budget.
+The function \texttt{old} in \texttt{floor.py} checks the remaining
+ball and size inequalities. These comparisons preserve the two scalar
+budgets under their assumed inputs. They cannot validate the separate
+unavailable profile. The proof of Theorem~\ref{th:rate} uses the
+independent bounds of Lemma~\ref{lem:z}.
+
+\section{Finite-box measurements}\label{sec:mc}
+
+We report a separate experiment on periodic $N^4$, retaining the
+negative $34$ stack and varying the $12$ stack at the origin. Put
+$R_Z=Z_{12+34}/Z_{34}$ and $F=-\log R_Z$. The coupling is
+$\beta=2.4$ for the primary comparison and $.8$ for an additional
+control experiment. The frame uses $\kappa=8$. These couplings lie outside the scope of~\eqref{eq:cold}.
+
+\subsection{Translation and the bridge identity}
+
+Interpolate the origin stack multiplier from $t=1$ to $t=-1$.
+For each plane location $j$ define $S_j$ as minus the sum of the
+fully twisted signed normalized $12$ traces there. Thus $S_0$ is
+the unsigned sum on the marked stack. Relative to the fully twisted
+law the density is proportional to $e^{c S_0}$ with $c=\beta(1+t)$.
+A dual path of sign flips followed by a translation defines a
+bijection $T_j$ of the fully twisted law that moves $S_j$ to the
+origin and the old $S_0$ to $S_{-j}$. It preserves hopping and the
+transverse stack. Choose $j$ with probability
+$e^{c S_j}/\sum_i e^{c S_i}$ and apply $T_j$. In the new variables
+the weighted integrand has factor
+\[
+ \frac{e^{c S_0} e^{c S_{-j}}}{\sum_i e^{c S_i}} .
+\]
+Summing over $j$ recovers $e^{c S_0}$. This proves invariance of
+the translation update even away from the endpoints.
+
+Let $l_t=\log\sum_j e^{\beta(1+t)S_j}$. On invariant observables,
+averaging the change of variables gives density $e^{l_t}/N^2$
+relative to the final unnormalized law. For adjacent parameters
+$a,b$ this gives
+\begin{equation}\label{eq:bridge}
+ \frac{Z_b}{Z_a}=
+ \frac{\langle e^{(l_b-l_a)/2}\rangle_a}
+      {\langle e^{(l_a-l_b)/2}\rangle_b} .
+\end{equation}
+Multiplying the two expectations by their own partition functions
+produces the same geometric-mean integral. Summing negative
+logarithms therefore avoids quadrature bias in the interpolation
+parameter. Taking logarithms of finite estimates can still be biased.
+
+\subsection{Measurements and their limits}
+
+The primary ladders have $33$ equally spaced parameters, $600$
+discarded and $2000$ retained sweeps per parameter. The controls
+at $.8$ have $21$ parameters, $500$ discarded and $1500$ retained
+sweeps. Each sweep visits all links and includes a translation
+heatbath. Adjacent replica exchanges alternate parity, with log ratio
+$\beta(t_i-t_{i+1})(S_0^{i+1}-S_0^i)$. Pure SU(2) uses the quaternion
+staple heatbath, signs use their conditional sign law, and the
+frame uses inversion-symmetric quaternion proposals with a
+Metropolis step followed by a sign heatbath. Pure links start in a
+flat transverse background and both controls start at the identity.
+
+\begin{table}[t]
+\centering
+\caption{\label{tab:data}Mean estimates $\bar F$ with one empirical
+standard error over $12$ separately seeded primary ladders and $8$
+secondary ladders per entry. A star indicates unresolved spread.
+The pure ratio column is $e^{-\bar F}$, a geometric mean.}
+\begin{tabular}{crrrr}
+\toprule
+$N$ & Pure SU(2) & Pure ratio & Signs & Frame\\
+\midrule
+\multicolumn{5}{c}{$\beta=2.4$}\\
+2 & $3.573\pm.010$ & .0280821 & $17.814^*$ & $16.727\pm.002$\\
+4 & $1.861\pm.020$ & .155545 & $74.027^*$ & $69.590\pm.003$\\
+6 & $.638\pm.024$ & .528321 & $169.216^*$ & $159.235\pm.004$\\
+8 & $.152\pm.055$ & .859321 & $303.041^*$ & $285.309\pm.007$\\
+\midrule
+\multicolumn{5}{c}{$\beta=.8$}\\
+2 & \textemdash & \textemdash & $4.963\pm.001$ & $3.721\pm.006$\\
+4 & \textemdash & \textemdash & $22.706\pm.002$ & $17.877\pm.007$\\
+6 & \textemdash & \textemdash & $53.756\pm.002$ & $42.955\pm.010$\\
+8 & \textemdash & \textemdash & $97.775\pm.003$ & $78.614\pm.014$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:data} the pure geometric-mean ratio rises and
+the estimated negative logarithm falls. Both trends reverse for
+the controls. At $\beta=2.4$ all sign replicas coincide to printed
+precision with the translation orbit of a flat sheet,
+\begin{equation}
+ F_{\rm flat}=2\beta N^2-\log(N^2)+
+ \log\left(1+(N^2-1)e^{-4\beta N^2}\right).
+\end{equation}
+Vanishing empirical spread gives no error bound for unsampled
+excitations. The small ratios are computed from bridges in log
+space. At $\beta=.8$, $N=8$, the sign estimate $97.775$ is
+distinguishable from the flat value about $98.241$. At $N=8$
+the primary pure estimates range from $-.136$ to $.475$.
+Such variation, including negative estimates, is compatible with
+sampling noise. Exchange rates and deterministic replays do not
+certify mixing. The errors omit possible initialization and
+tunneling biases. No phase conclusion or part of either theorem
+depends on these measurements.
+
+\section{Verification and scope}\label{sec:verify}
+
+\subsection{What the computations establish}
+
+The accompanying archive contains exact input arrays, programs,
+output transcripts and a declaration index. Table~\ref{tab:checks}
+summarizes the checks on those inputs. The analytic proofs use the
+finite inequalities of Secs.~\ref{sec:profile}--\ref{sec:finite}
+and the scalar budgets of Secs.~\ref{sec:gauge}--\ref{sec:reflection}.
+The primary implementation used \texttt{python-flint} 0.9.0. All
+three machines reproduced the four output suites in order at both
+precisions, disregarding elapsed seconds. Repetition on two processor
+architectures checks reproducibility. The matrix calculation changes
+the derivation and implementation but shares the arithmetic library.
+
+\begin{table}[ht]
+\centering
+\caption{\label{tab:checks}Verification record. Counts of simulation
+replays refer only to replica zero at each combination of model,
+coupling and width.}
+\begin{tabular}{ll}
+\toprule
+Check & Coverage\\
+\midrule
+Arb & Three hosts, $256$ and $512$ bits, four profiles\\
+Matrix products and alternate moments & $384$ bits, four profiles\\
+Periodic link matrices & $N=2,3,4,6,8,16$ at both precisions\\
+Noncommuting multiplication tests & $32$ per rank and precision on each host\\
+Lean 4.37.1 & $25/25$ declarations checked\\
+Intentional changes rejected & $8/8$ Lean and $12/12$ numerical\\
+Stored ladder rows reprocessed & $144$ primary and $64$ secondary\\
+Sorted ladder rows reproduced byte for byte & $12+8=20$ of $20$ selected\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Auxiliary controls enumerate the sign assignments on $2\times2$,
+$2\times3$ and $3\times3$ planes. A separate exact test at $\kappa=1$
+uses a subset of $67$ hemispherical unit quaternions with denominator
+five. Among $20151121$ ordered quadruples, $23616$ have zero
+plaquette price. The minimum combined payment is $1250/625=2$.
+These checks supplement the all-input proof. The simulation kernel
+agrees with recomputed full scores and translated scores to better
+than $10^{-9}$ in its tests. The selected replays used three worker
+threads plus the main thread. The original data generation used
+eighteen workers. Job seeds are independent of worker assignment.
+
+\subsection{Formal statements and hypotheses}
+
+All $25$ declarations in the namespace \texttt{Wall} report only
+subsets of \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, with no proof placeholders or project axioms.
+
+\begin{itemize}
+\item The $13$ declarations in \texttt{Separator} concern parity,
+defect payment and summation, the ordered word and metric implication,
+and scalar pressure and budget estimates. The lemma \texttt{budget}
+takes the numerical action caps as hypotheses. The application of
+\texttt{frameStack} uses the allocation in Sec.~\ref{sec:frame}.
+\item The $8$ in \texttt{Algebra} cover projector cancellation,
+eigenvalue and weighted-sum estimates, quaternion inequalities, a
+weighted square and the three-sector character estimate.
+\item The single \texttt{Toron} result proves the strict trigonometric
+inequality for positive real parameters in \eqref{eq:cos}.
+\item The $3$ in \texttt{Floor} close the exponential estimates. In
+\texttt{growing} the pressure parameter is $C_e(c+.0001)^2$. The
+hypotheses on bad weight, loop rate and gain come from
+\eqref{eq:pzero}, \eqref{eq:product} with the plane limit, and
+\eqref{eq:neighbor}--\eqref{eq:fourier}, respectively. An infinite
+rate is immediate separately.
+\end{itemize}
+Lean does not read the trial arrays, perform spectral calculus or
+construct the Gibbs measure. Parallel transport, the base-point
+average, Haar estimates, reflections and the passage to rectangles
+are analytic arguments. The negative tests change signs, hypotheses, data or constants.
+Rejection tests sensitivity of the argument and cannot exclude a
+stronger result by another method.
+
+\subsection{What remains open}
+
+The width restriction comes from \eqref{eq:pzero}. The quiet energy shrinks as
+$1/\ell$ while the entropy allowance grows as $N^4$ per subcell.
+Adding subcells multiplies both terms equally. A better isolated
+minimum alone would leave this competition unresolved. Open questions
+include uniformity at fixed coupling, the optimal hopping coefficient
+below one and the behavior along continuum trajectories.
+
+\clearpage
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

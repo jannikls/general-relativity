@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amssymb,tikz}
+\definecolor{navy}{RGB}{20,48,92}
+\definecolor{redwine}{RGB}{140,45,25}
+\definecolor{grey}{RGB}{74,85,104}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\pagestyle{empty}
+\begin{document}
+\setbox0=\hbox{\begin{tikzpicture}[color=navy,line width=.93pt,>=stealth]
+\foreach \x/\p/\f in {0/P/14,3.98/Q/30}{
+\begin{scope}[shift={(\x,0)}]
+\node at (1.07,1.04) {\textsc{Jet} $\p$};
+\foreach \a [count=\i from 0] in {U,V,W,Y,Z}
+  \node at (.52*\i,.47) {$\a$};
+\foreach \jk [count=\i from 0] in {01,02,03,12,13,23}{
+\node[grey,anchor=east] at (-.32,-.48*\i) {$\jk$};
+\foreach \j in {0,...,4}{
+\draw[grey!26,line width=.4pt] (.52*\j-.26,-.48*\i-.24) rectangle ++(.52,.48);
+\pgfmathtruncatemacro{\yes}{(\f==30)||(((\i==2)||(\i==3))==mod(\j+1,2))}
+\ifnum\yes=1
+\draw[redwine,line width=1.2pt] (.52*\j-.097,-.48*\i-.097)--++(.194,.194) (.52*\j-.097,-.48*\i+.097)--++(.194,-.194);
+\else
+\draw[navy,line width=.85pt] (.52*\j,-.48*\i) circle(2.3pt);
+\fi}}
+\node[redwine] at (1.04,-3.07) {$\f/30$ nonzero};
+\end{scope}}
+\draw[grey!50,line width=.6pt] (2.78,1.19)--(2.78,-3.22);
+\end{tikzpicture}}
+\pdfpagewidth=\wd0
+\pdfpageheight=\dimexpr\ht0+\dp0\relax
+\pdfhorigin=0pt\pdfvorigin=0pt
+\shipout\box0
+\end{document}

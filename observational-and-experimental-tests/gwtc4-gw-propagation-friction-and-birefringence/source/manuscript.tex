@@ -1,0 +1,1255 @@
+\documentclass[aps,prd,twocolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=0.96in,columnsep=0.26in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Gravitational-wave propagation in public GWTC-4.0 data}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\setlength{\emergencystretch}{1.6em}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eV}{\mathrm{eV}}
+\newcommand{\GeV}{\mathrm{GeV}}
+\newcommand{\Mpc}{\mathrm{Mpc}}
+\newcommand{\unitH}{\mathrm{km\,s^{-1}\,Mpc^{-1}}}
+\newcommand{\PL}{E_{\rm Pl}}
+\newcommand{\MG}{10^{-23}\,\eV/c^2}
+\newcommand{\al}{\alpha_M}
+\newcommand{\X}{\Xi_0}
+\newcommand{\asf}{a_{\rm FLRW}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\bnd}{B_{90}}
+\newcommand{\pr}{\mathop{\rm Pr}\nolimits}
+\newcommand{\tstart}{\centering\small\renewcommand{\arraystretch}{1.13}}
+\raggedbottom
+\begin{document}
+\title{Gravitational-wave propagation in public GWTC-4.0 data\texorpdfstring{\\}{ }
+Friction and conformal running, cumulative graviton-mass bounds,\texorpdfstring{\\}{ }
+dispersion scales and anisotropic birefringence in O4a}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+A standard siren measures an accumulated change in amplitude. How strongly can that measurement constrain the peak running of the effective Planck mass? In the positive two-parameter distance family of Belgacem, Dirian, Foffa and Maggiore the peak is exactly $2n|\X-1|$. An analytic history outside the family can exceed any prescribed threshold and recover the general-relativistic distance exactly at $z=1.5$. Applying three conditional thresholds to public GWTC-4.0 products, we find a wide-prior dark-siren median $\X=1.376$ with central $90\%$ interval $[0.757,4.176]$. The corresponding distance ratio at $z=1.5$ is $1.310$ $[0.802,2.798]$. A positive near-threshold example gives $1.00419$. General relativity remains compatible with these data. Independent reductions of the dispersion products recover the published sequence of graviton-mass upper limits $(2.42,2.23,1.92)\times10^{-23}\,\eV/c^2$ and reveal sensitivity to the lower integration endpoint. Folding the signed amplitude distributions gives unit-coefficient lower scales of $0.71949$ Planck energies, $0.34242\,\GeV$ and $0.04333\,\eV$ at powers $2.5$, $3$ and $4$. We reproduce all $16$ marginal birefringence bounds from $40$ O4a events. We distinguish published forecasts from specified Gaussian distance experiments and identify which steps admit arithmetic and formal verification.
+\end{abstract}
+\maketitle
+
+\section{Three observables in one catalog}\label{intro}
+
+Consider a wave of known intrinsic amplitude emitted at redshift $z$. One way for its detected strain to be small is for its two tensor polarizations to have lost the same fraction of amplitude on the way to the detector. A second possibility is that the two circular modes have acquired different phases, changing the projection onto the detector. A frequency-dependent propagation time could also change the waveform used to infer the source. These effects enter a detector response in different places. Even an exact luminosity distance would leave some of them unconstrained.
+
+The public fourth Gravitational-Wave Transient Catalog (GWTC-4.0) gives unusually direct access to this distinction. The LIGO Scientific, Virgo and KAGRA Collaborations (LVK) release samples for parameters of the distance law~\cite{cosfour,datafour}. They also release one-dimensional densities for propagation phase corrections and weighted event samples for direction-dependent polarization rotation~\cite{overview,tests,dccfour}. The first set permits a calculation in a cosmological population posterior. The second permits reconstructions of specific combinations across events. Each has a different statistical unit. Counting posterior draws as binaries, or using the number of events in the largest selection throughout, would give a misleading description of the experiment.
+
+We ask how much can be learned by changing the question posed to each of these products while leaving its observational inputs fixed. For amplitudes the question concerns a derivative. A conformal scalar model can require a large maximum of the running of its tensor kinetic coefficient on a finite interval. A siren at the far end of that interval measures a signed integral. Whether the maximum predicts an observable distance therefore depends on which histories are admitted between the source and the observer.
+
+For phase propagation the question concerns a probability measure. A table of signed intervals for the coefficient of a power of momentum can be used to calculate characteristic energies. A lower credible limit on such an energy requires a choice about both tails, especially when the posterior is displaced from zero. The physical massive branch raises a further issue. A uniform measure in mass has a singular density in the squared mass near zero. The location of the first grid point can then matter at the precision of a published result.
+
+For polarization the question concerns a choice of basis. A collection of line-of-sight coefficients can constrain angular structure even though a single measurement samples only one direction. The real and imaginary parts of the underlying multipoles enter with definite signs and normalization. A marginal bound on a magnitude hides much of this information. We reconstruct the angular system before taking magnitudes.
+
+\subsection{Which results depend on which data?}
+
+Table~\ref{sets} identifies the data used in each calculation. The inclusion of older products serves two purposes. It fixes the interpretation of a change in integration convention, and it provides distance and expansion-rate controls whose statistical content is known independently of the propagation fit. We retain the versions of the papers that describe the respective reductions. In particular, the overview of the general relativity (GR) tests and Part II have different roles. Our signed and anisotropic targets are Tables 5 and 6 of Part II~\cite{tests}.
+
+\begin{table*}[t]
+\tstart
+\caption{Observational units. A plus sign in the event column denotes an extension of a selection. The two cosmology pipelines share the same underlying observations. Counts in different rows must not be added to estimate the size of an independent catalog.}\label{sets}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Product & Selection & Released quantity & Operation here\\
+\midrule
+GWTC-4.0 propagation~\cite{cosfour,datafour}&141 dark candidates&Joint parameter draws&Weighted quantiles and cuts\\
+GW170817~\cite{bright,sbf}&One counterpart&Distance summaries&Descriptive quotient\\
+GWTC-3 cosmology~\cite{costhree,datathree}&46 dark sirens&Expansion-rate grids&GR control\\
+GWTC-3 dispersion~\cite{old,dccthree}&$31+12$&Signed and mass grids&Sign-split limits\\
+Revised dispersion~\cite{tests,dccfour}&43, then $43+40$&Signed density grids&Mass, intervals and folding\\
+O4a birefringence~\cite{tests,dccfour}&40&Weighted sky samples&Angular inversion\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+We do not refit strain, rerun parameter estimation for a binary, or reconstruct a population likelihood from independent public strain segments. We keep the nuisance distributions implicit in the released products. This choice permits direct comparisons at the level at which numerical results can be reproduced. It prevents using these calculations to claim a joint constraint on a theory that modifies generation, propagation and the background at once.
+
+\subsection{Structure of the comparison}
+
+Sections~\ref{transport}--\ref{cancel} derive the distance map, its domain of validity and a counterexample to extrapolating it. Sections~\ref{population}--\ref{bright} apply the map to released samples and compare to the nearby counterpart. The distinction between propagation time and phase fixes the dispersion prescription in Sec.~\ref{disp}. Sections~\ref{grid}--\ref{light} reconstruct the mass and signed results and set out the probability conventions behind energy comparisons. Sections~\ref{sky} and \ref{parity} treat the angular information and its relation to other parity tests. Sections~\ref{forecasts} and \ref{gauss} address sensitivity. The final sections and appendices describe the verification, its limitations and the operations needed for reproduction.
+
+\section{Tensor transport and the distance ratio}\label{transport}
+\subsection{Local normalization and propagation}
+
+Take the Jordan metric to define the redshift, detector clocks and electromagnetic (EM) luminosity distance. Normalize $\asf=1$ today. For a luminal tensor mode $h$ with comoving wave number $k$, take a positive kinetic coefficient $F=M_*^2=2G_4$. In this section set $c=1$. In conformal time $\eta$, the free quadratic action per mode, up to a constant, is
+\begin{equation}
+ S_h=\tfrac12\!\int q^2\bigl(|\partial_\eta h|^2-k^2|h|^2\bigr)\dd\eta,
+ \; q=\asf M_*.
+\end{equation}
+Variation gives $(q^2\partial_\eta h)_{,\eta}+q^2k^2h=0$. For $v=qh$ it follows that
+\begin{equation}
+ \partial_\eta^2 v+
+ \left(k^2-\frac{\partial_\eta^2q}{q}\right)v=0 .
+\end{equation}
+In geometric optics the scale of variation of $q$ is long compared with the wave period. The envelope of $v$ is then constant to leading order along a plane ray. Restoring geometric dilution for a bundle gives the usual area factor in addition to $1/q$. Comparing with GR on the same background leaves the relative factor $\sqrt{F(z)/F(0)}$ in the received strain.
+
+A distance inferred at fixed intrinsic amplitude is inversely proportional to strain. With standard source and detector calibration this yields the relation of Refs.~\cite{dist,form,cosfour},
+\begin{equation}\label{ratio}
+ R(z)\equiv\frac{d_L^{\rm GW}(z)}{d_L^{\rm EM}(z)}
+       =\frac{M_*(0)}{M_*(z)}
+       =\sqrt{\frac{F(0)}{F(z)}} .
+\end{equation}
+A local change of the source normalization would multiply the right-hand side by an additional factor. We assume no such change, no extra opacity, no conversion to other states, and no screening correction between the local environments and the intervening cosmology. These assumptions matter even if a homogeneous $F$ can be specified exactly. At zero redshift both distances vanish, and $R(0)=1$ denotes the continuous extension.
+
+\subsection{Sign and a factor of two}
+
+Introduce $x=\ln(1+z)=-\ln\asf$ and use a prime for differentiation in $x$ from now on in the distance calculation. A function of $z$ written with argument $x$ means its composition with $z=e^x-1$. The running convention is
+\begin{align}
+ \al &=\frac{\dd\ln F}{\dd\ln\asf}=-(\ln F)',\\
+ 2\ln R(x)&=\ln F(0)-\ln F(x)
+             =\int_0^x\al(t)\dd t . \label{bridge}
+\end{align}
+Here and below $\dd$ in a numerator denotes a differential. The integral equality follows for absolutely continuous $\ln F$ with the derivative understood almost everywhere. Our analytic profiles are smooth. In particular
+\begin{equation}\label{inverse}
+ \al=2\frac{R'}{R}=2(1+z)\frac{\partial_z R}{R}.
+\end{equation}
+As a check, let the running be constant and positive. Then $F(x)=F(0)e^{-\al x}$ and $R=(1+z)^{\al/2}$. This elementary solution checks the orientation of the distance quotient. Using the logarithmic derivative of $M_*$ in place of that of $F$ would halve the inferred running.
+
+One can also write the wave equation with friction $2\mathcal H(1-\delta)$, where $\mathcal H=\partial_\eta\ln\asf$. Since $2\partial_\eta\ln q=(2+\al)\mathcal H$, the convention in Ref.~\cite{form} has $\al=-2\delta$. Their Eqs.~(22)--(24) already contain the distance family and its logarithmic derivative. The peak argument below is a corollary of that profile. Our use of it is to translate specified conformal conditions into regions of released parameter space.
+
+\subsection{What would a perfect distance measure?}
+
+If distances were known without error at redshifts with coordinates $x_i<x_j$, the measured quantity
+\begin{equation}
+ \frac{2\ln[R(x_j)/R(x_i)]}{x_j-x_i}
+ =\frac{1}{x_j-x_i}\int_{x_i}^{x_j}\al(t)\dd t
+\end{equation}
+would be a signed average. It gives a lower bound on the peak magnitude by the integral triangle inequality. This is the easy direction of inference. Starting from a lower bound on the peak gives no reverse triangle inequality. Even if cancellation is forbidden, an arbitrarily short interval of running can have a very small area. The redshift support and the functional form control which direction of inference is available.
+
+A sufficiently smooth and densely sampled distance curve would permit differentiation in principle. In a discrete experiment even a small uncertainty in a difference of logarithms is divided by the bin separation. Shrinking the separation can amplify observational noise. A two-parameter profile avoids such differentiation by prescribing the relation of the local slope to the whole curve. Its apparent precision about a derivative can therefore reflect a strong structural assumption.
+
+\section{From conformal thresholds to siren parameters}\label{threshold}
+\subsection{The imported premise}
+
+Fix the interval $J=[0,T]$ with $T=\ln(5/2)$. We use three background histories associated with the Dark Energy Spectroscopic Instrument (DESI) second data release, cosmic microwave background (CMB) data and separate supernova compilations~\cite{desi,premise}. Let $m$ be today's matter fraction. In the background comparison, radiation is neglected, dust is separately conserved and
+\begin{align}
+ w(z)&=w_0+w_a z/(1+z),\\
+ E^2(x)&=m e^{3x}+(1-m)e^{3D(x)},\\
+ D(x)&=(1+w_0+w_a)x-w_a(1-e^{-x}) .
+\end{align}
+Here $E=H/H_0$. These decimals, given in Table~\ref{inputs}, are fixed marginal means. They are correlated across rows. We do not assign a likelihood to the rows or interpret the tabulated cuts as confidence bounds.
+
+\begin{table*}[t]
+\tstart
+\caption{Background inputs and strict thresholds from Tables I and III of Ref.~\cite{premise}. $H_0$ is in $\unitH$. The last three columns are the infima of $|\X-1|$ at fixed $n=1.91$, fixed $n=2.5$ and under $n\le10$. Thresholds $a$ and $s$ are fractions. All displayed boundaries are rounded after the strict comparison.}\label{inputs}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+History & $m$ & $H_0$ & $w_0$ & $w_a$ & $a$ & $s$ & $a/3.82$ & $a/5$ & $a/20$\\
+\midrule
+Pantheon+ &0.3114&67.51&$-0.838$&$-0.62$&0.0144&0.00245&0.003770&0.002880&0.000720\\
+DESY5 &0.3191&66.74&$-0.752$&$-0.86$&0.0170&0.00266&0.004450&0.003400&0.000850\\
+Union3 &0.3275&65.91&$-0.667$&$-1.09$&0.0192&0.00285&0.005026&0.003840&0.000960\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+It is useful to specify the dynamical setting of the premise. Consider a Jordan action with gravitational and scalar terms $F(\phi)\mathcal R/2+P(\phi,X)$, where $\mathcal R$ is the Ricci scalar and $X=-\nabla_\mu\phi\nabla^\mu\phi/2$. Matter couples minimally to the metric. There is no independent cubic braiding term. With $h_H=\dot H/H^2$ and $K_J=2XP_X/H^2$, the homogeneous acceleration equation reads
+\begin{equation}\label{acc}
+ F''+(1-h_H)F'+2h_H F=-\rho_m/H^2-K_J .
+\end{equation}
+Indeed, $\dot F=-HF'$ and $\ddot F=H^2(F''-h_H F')$. The kinetic condition used in the conformal comparison is positivity of the mixed spatial contribution
+\begin{equation}
+ K_E=K_J+\frac{3(F')^2}{2F}>0 .
+\end{equation}
+This allows the metric mixing to contribute to the sign. By itself it does not ensure a healthy time kinetic term, and it does not determine the scalar mass.
+
+For regular rolling, $F>0$, the light-scalar response regime and the normalization of Ref.~\cite{premise}, take $F(0)\le\exp(2\times10^{-5})$ in units of the reference squared Planck mass. The running row of its anchored comparison supplies the necessary condition
+\begin{equation}\label{prem}
+ \exists x\in J\quad |\al(x)|>a .
+\end{equation}
+The force and slip bounds use the additional one-sided condition $\al(0)\ge-0.001$. We do not impose that condition here. The threshold on the maximum Weyl response $|\Sigma-1|$ is denoted by $s$ and will be used separately. These premises distinguish a question about a solution of Eq.~\eqref{acc} from a question about propagation given one feature of such a solution. Only the latter is tested against the siren products.
+
+\subsection{An exact peak map}
+
+Write $b=\X$. The distance family used in Refs.~\cite{form,cosfour} is
+\begin{align}
+ R_{b,n}(z)&=b+\frac{1-b}{(1+z)^n},\qquad b,n>0,\label{ansatz}\\
+ R_{b,n}(x)-1&=(b-1)(1-e^{-nx}).
+\end{align}
+It interpolates monotonically from unity to $b$. For $b>1$ the distance is enhanced relative to the EM distance. For $b<1$ it is reduced. In both cases $\ln R$ is well defined. The asymptote fixes the total signed integral of the running on the half-line to $2\ln b$.
+
+\begin{theorem}[Peak running]\label{peak}
+For the family \eqref{ansatz},
+\begin{align}
+ \max_{0\le z\le1.5}|\al(z)|
+ &=\sup_{z\ge0}|\al(z)|\notag\\
+ &=2n|\X-1| .
+\end{align}
+On either domain the strict condition $\sup|\al|>a$ is equivalent to $2n|\X-1|>a$. Unless $b=1$, the maximum is unique.
+\end{theorem}
+\begin{proof}
+Put $u=e^{-nx}$. For $x\ge0$, $0<u\le1$ and $R=u+b(1-u)\ge u$. Differentiation gives $R'=n(b-1)u$. Thus
+\begin{equation}\label{run}
+ \al(x)=\frac{2n(b-1)}{1+b(e^{nx}-1)} .
+\end{equation}
+The denominator starts at unity, has derivative $bne^{nx}>0$ and tends to infinity. For $b\ne1$, the magnitude decreases strictly and achieves the claimed value at the origin. For $b=1$ the numerator vanishes. Both domains contain zero, so evaluation there also proves sufficiency of the strict inequality.
+\end{proof}
+
+The proof requires neither a high-redshift extrapolation of the DESI histories nor a maximum finder. The half-line statement concerns the analytic propagation family wherever it is continued. The finite interval statement is the one needed for \eqref{prem}. If zero is removed but remains an accumulation point, the supremum is unchanged, with attainment lost away from GR. For observations restricted to $z\ge z_{\min}>0$, the exact maximum instead becomes
+\begin{equation}
+ \frac{2n|b-1|}{1+b[(1+z_{\min})^n-1]} .
+\end{equation}
+A threshold on the largest running sampled by a survey can therefore be a different cut.
+
+The positivity conditions do real work. A nonpositive asymptote can make the distance vanish at a finite epoch or in the limit. The limit $n=0$ at finite $x$ gives $R=1$ for every $b$ and destroys the interpretation of $b$ as the large-redshift distance. Even within the open domain, recovering $n$ near GR is difficult. At $b=1$ all $n$ give the same entire curve.
+
+\subsection{Distance at a specified redshift}
+
+\begin{corollary}\label{finite}
+For any $x>0$ and fixed $n>0$, condition~\eqref{prem} is equivalent within \eqref{ansatz} to
+\begin{equation}\label{point}
+ |R(x)-1|>\frac{a}{2n}(1-e^{-nx}).
+\end{equation}
+If $0<n\le N$ the sharp infimum at $x$ is $a(1-e^{-Nx})/(2N)$.
+\end{corollary}
+\begin{proof}
+Multiply $|b-1|>a/(2n)$ by $1-e^{-nx}>0$. The remaining dependence of the boundary on the index is proportional to
+\begin{equation}
+ \frac{1-e^{-nx}}{n}=\int_0^x e^{-nt}\dd t ,
+\end{equation}
+which decreases strictly with $n$. At $N$ take $b=1+a/(2N)+\epsilon$ with $\epsilon\downarrow0$. This sequence approaches the boundary from the allowed side.
+\end{proof}
+
+The construction uses the positive branch. At small $n$ the negative branch could be truncated by $b>0$. No such truncation affects the displayed infima. For $N=10$ and $z=1.5$ they are $0.071992\%$, $0.084991\%$ and $0.095990\%$ in Table~\ref{inputs} order. Equality at the exact boundary fails the strict test. A rounded boundary should never replace it in a computation on samples.
+
+Equation~\eqref{point} also illustrates the importance of a bound on duration. Let $A>a$ and take $b_n=1+A/(2n)$. The peak stays exactly $A$, but
+\begin{equation}
+ \sup_{x\ge0}|R_{b_n,n}(x)-1|=\frac{A}{2n}\to0 .
+\end{equation}
+Thus a sign fixed throughout the history does not suffice for a distance floor. The prior cap on $n$ has supplied a time scale. It comes from the chosen family and prior, independently of the conformal kinetic condition.
+
+\subsection{The second LVK profile}
+
+The dark-siren products also include an example tied to the dark-energy fraction in a flat matter-plus-$\Lambda$ background. Let $m=0.3065$, $\lambda=1-m$ and take
+\begin{equation}
+ E^2=m e^{3x}+\lambda,\qquad \al=c_M/E^2 .
+\end{equation}
+Since $E^2$ increases from one, the peak magnitude is $|c_M|$. A direct primitive yields
+\begin{equation}\label{cmodel}
+ R_c(x)=[m+\lambda e^{-3x}]^{-c_M/(6\lambda)} .
+\end{equation}
+Differentiating $2\ln R_c$ gives $c_M e^{-3x}/(m+\lambda e^{-3x})$ as required. Its asymptote is $m^{-c_M/(6\lambda)}$. The peak cut is now $|c_M|>a$ with no free relaxation index.
+
+This calculation uses the background of the public fit. Substituting any of the three evolving $w$ histories into the denominator would change the primitive. It would also leave the released population posterior tied to an inconsistent expansion model. In the comparison below only a number, the conditional threshold $a$, passes from one calculation to the other. The exercise assigns no joint DESI--LVK likelihood.
+
+\section{An analytic history invisible at the endpoint}\label{cancel}
+\subsection{Cancellation with a prescribed initial slope}
+
+\begin{proposition}\label{counter}
+Given $a>0$, $T>0$ and any $\epsilon>0$, there is a positive analytic $F$ with $F(0)=1$, $|\al(0)|>a$, $R(T)=1$ and $\sup_{[0,T]}|R-1|<\epsilon$.
+\end{proposition}
+\begin{proof}
+Fix $A>a$. For $K>0$ define
+\begin{align}
+ f_K(x)&=Ax(1-x/T)e^{-Kx},\\
+ F_K(x)&=e^{-f_K(x)},\qquad R_K=e^{f_K/2}.
+\end{align}
+All three functions are analytic and the last two are positive. Both endpoints of $f_K$ are zero. From Eq.~\eqref{bridge} the running equals
+\begin{equation}\label{bump}
+ f_K'=Ae^{-Kx}\left[1-\frac{2x}{T}-Kx(1-x/T)\right] .
+\end{equation}
+It starts at $A$ and ends at $-Ae^{-KT}$. The signed integral vanishes exactly. Since $xe^{-Kx}$ has maximum $1/(eK)$ on the positive half-line,
+\begin{equation}
+ 0\le R_K-1\le \exp\!\left(\frac{A}{2eK}\right)-1 .
+\end{equation}
+It suffices to take $K>A/[2e\ln(1+\epsilon)]$. Changing the sign of $f_K$ gives the opposite initial slope and an equally small absolute departure.
+\end{proof}
+
+In the example plotted in Fig.~\ref{histfig}, $T=\ln(5/2)$, $A=1.01(0.0192)=0.019392$ and $K=5$. The interior maximum solves
+\begin{equation}
+ Kx^2-(2+KT)x+T=0 .
+\end{equation}
+The smaller root lies between $0$ and $T$ because the polynomial takes opposite signs there and tends to positive infinity at large $x$. Its stable expression is
+\begin{equation}
+ x_*=\frac{2T}{2+KT+\sqrt{4+K^2T^2}} .
+\end{equation}
+The shift peaks near $z=0.171457$ at $0.0575553\%$. At $z=1.5$ the shift is exactly zero. In particular the wave distance there is exactly its GR value on the prescribed background, despite a present slope above every threshold in Table~\ref{inputs}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/histories.pdf}
+\caption{Four histories with the same positive present running $0.019392$. The constant profile, the two LVK families and the cancelling profile begin with the same distance slope. The signed area in logarithmic redshift controls the distance. For the cancelling solution the area returns to zero at $z=1.5$. The abscissa in both panels is ordinary redshift, so visual areas in the left panel require the weight $(1+z)^{-1}$.}\label{histfig}
+\end{figure*}
+
+\subsection{What extra hypotheses can accomplish}
+
+The example addresses the peak premise alone. In particular, it does not solve the conformal acceleration equation with a verified kinetic sign. The distinction can be made quantitative. In the light-scalar regime where $\Sigma=1/F$, Eq.~\eqref{ratio} gives
+\begin{equation}
+ R^2(z)=\frac{\Sigma(z)}{\Sigma(0)} .
+\end{equation}
+With the extra normalization $F(0)=1$, a maximum $|\Sigma-1|>s$ implies at the corresponding epoch
+\begin{equation}
+ |R-1|>\sqrt{1+s}-1 .
+\end{equation}
+Indeed, writing $d=|R-1|$ gives $|R^2-1|\le d(2+d)$. The three floors on the maximum distance shift are about $0.1224\%$, $0.1329\%$ and $0.1424\%$. Even the smallest exceeds the maximum of the plotted cancelling curve. This provides a concrete reason to resist reading the example as a scalar reconstruction. A one-sided bound on $F(0)$ alone does not set $\Sigma(0)=1$.
+
+There is another route to a lower bound if the running varies slowly. Suppose $\al(0)=A>0$ and $|\al'|\le L$ for $L>0$. On $[0,u]$ with $u=\min(T,A/L)$ the envelope $\al(x)\ge A-Lx$ gives
+\begin{equation}
+ 2\ln R(u)\ge Au-\tfrac12 Lu^2 .
+\end{equation}
+A reflected inequality holds for the negative branch. This controls a distance somewhere on the interval. Later cancellation can still restore the endpoint. The envelope fails uniformly in the family of Proposition~\ref{counter}, since $f_K''(0)=-2A(K+1/T)$. A bound on the derivative of the running would be additional physical information.
+
+\subsection{Matching profiles locally}
+
+For each threshold we set $A=1.01a$ and compare $\al=\pm A$, $b=1\pm A/(2n)$ with $n=1.91$, and $c_M=\pm A$. Their first-order distance expansions agree. The second derivative follows by differentiating $R'=\al R/2$,
+\begin{equation}
+ R''(0)=\tfrac12\al'(0)+\tfrac14\al(0)^2 .
+\end{equation}
+Equation~\eqref{run} gives $\al'(0)=-nb\al(0)$, so $R''(0)=-n\al(0)/2$. For the $c_M$ profile it is the slope of $E^2$ that matters, with $\al'(0)=-3m\al(0)$. For constant running only the square term survives. At small redshift the predictions nearly coincide. Their differences at large redshift can be as large as the signal itself.
+
+\begin{table*}[t]
+\tstart
+\caption{Conditional $R(1.5)$ examples. Each pair is ordered by negative and positive present running. Only the peak test is applied. The constant profile has no finite positive high-redshift asymptote for nonzero running.}\label{examples}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+History & Constant & $\X,n$ with $n=1.91$ & $c_M/E^2$\\
+\midrule
+Pantheon+ & 0.993359,\ 1.006686 & 0.996854,\ 1.003146 & 0.996346,\ 1.003667\\
+DESY5 & 0.992165,\ 1.007897 & 0.996286,\ 1.003714 & 0.995688,\ 1.004331\\
+Union3 & 0.991155,\ 1.008924 & 0.995806,\ 1.004194 & 0.995131,\ 1.004893\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The distance pairs in Table~\ref{examples} also show a useful distinction between symmetries. The two values of $b$ are reflected around unity and so are the resulting distances. For a running linear in its amplitude, changing that amplitude's sign negates $\ln R$. In that case the two distances are reciprocal. These distinctions already enter with perfectly known redshifts and no instrumental noise.
+
+\section{Population posteriors and the running cut}\label{population}
+\subsection{Data version and conditioning}
+
+The cosmology analysis of Abac \textit{et al.}~\cite{cosfour} uses $141$ FullPop-4.0 candidates for the propagation comparison, excluding GW170817. The dark-siren analysis uses GLADE+ galaxy information with $K$-band luminosity weights. The spectral analysis uses information in the source population to constrain the relation between redshifted masses and distance. We follow the cosmology data release, version 2, record 22284039~\cite{datafour}. The earlier record 16919645 and the paper's version number are distinct identifiers. Reproducing the numerical results requires matching the actual files.
+
+The use of sources without unique hosts rests on population information~\cite{leyde,population,icaro}. For example, an accurately measured detector-frame mass $\mathcal M_{\rm det}$ selects a curve
+\begin{equation}
+ \mathcal M_{\rm det}=(1+z)\mathcal M_{\rm src}
+\end{equation}
+in source mass and redshift. Moving the source distribution moves the redshift assigned to a given point on this curve. At the same time the reference EM distance in a flat background is
+\begin{equation}\label{em}
+ d_L^{\rm EM}(z)=\frac{c(1+z)}{H_0}\int_0^z\frac{\dd u}{E(u)} .
+\end{equation}
+An overall shift of $H_0$ modifies the distance scale. An amplitude change can consequently be shared among the propagation law, cosmological parameters and source distribution. Galaxy weights and catalog completeness affect this sharing through the available redshifts.
+
+A schematic likelihood conditional on the number of detections makes this explicit. Let $\theta$ denote population, expansion and propagation parameters, $\lambda_i$ latent source variables and $\beta(\theta)$ the selection probability. For independent observations $d_i$ under the model, the schematic form is
+\begin{equation}
+ \mathcal L(\theta)\propto
+ \frac{\prod_i\int p(d_i|\lambda_i,\theta)
+                 p(\lambda_i|\theta)\dd\lambda_i}
+      {\beta(\theta)^{N_{\rm det}}}.
+\end{equation}
+The amplitude law can enter both the integral and the selection probability. This expression illustrates why changing the propagation law in the likelihood would require more than transforming a distance column. Our operations are functions of parameters already fitted. The selection, galaxy and mass assumptions remain those implicit in the posterior draws.
+
+\subsection{Which priors enter?}
+
+Both pipelines use a wide uniform $H_0$ interval $[10,120]$ or, in the designated narrow analysis, $[65,77]$, in $\unitH$. For the two-parameter model the stored uniform prior ranges are
+\begin{equation}
+ b\in[0.435,10],\qquad n\in[0.1,10] .
+\end{equation}
+The separate $c_M$ fit uses $[-2.95,10]$. We check these ranges against the prior metadata in each result. They delimit distinct analyses. In particular the narrow analysis contains a different conditional distribution of $n$ and $b$. It is not obtained here by applying a later cut to the one-dimensional wide $b$ posterior.
+
+We read the paired $b,n$ arrays or the $c_M$ array from each of the eight result files. Their $43\,494$ rows span four pairs of fits. The primary wide dark pair contains $4596$ and $6540$ draws. Table~\ref{sizes} shows the count to use for every denominator. Treating the total over fits as an effective sample size for any one estimate would combine different distributions.
+
+\begin{table}[htbp]
+\tstart
+\caption{Draw counts and exact counts failing the strict peak condition. The three right columns denote Pantheon+, DESY5 and Union3. I and G denote \textsc{icarogw} and \textsc{gwcosmo}, respectively.}\label{sizes}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Analysis & Fit & Draws & P & D & U\\
+\midrule
+Wide dark & I&4596&31&37&40\\
+ &G&6540&31&36&39\\
+Narrow dark &I&4307&42&46&54\\
+ &G&6265&39&48&54\\
+Spectral &I&4406&24&33&35\\
+ &G&6410&32&37&38\\
+Dark $c_M$ &I&4494&28&38&39\\
+ &G&6476&16&19&23\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Equal pipeline weights}
+
+Let $Y_{ji}$ be any scalar derived from draw $i$ in pipeline $j$. For a given pair of fits the cumulative distribution function (CDF) we use is
+\begin{equation}\label{mix}
+ \widehat G(y)=\frac12\sum_{j=1}^2\frac{1}{N_j}
+      \sum_{i=1}^{N_j}\mathbf1\{Y_{ji}\le y\} .
+\end{equation}
+The empirical quantile $Q_p$ is the least value at which $\widehat G\ge p$. This gives each pipeline half the mass as in Sec.~4 of Ref.~\cite{cosfour}. Both pipelines analyze the same sky. The mixture averages over their implementations and has no interpretation as an independent product.
+
+All comparisons to a quantile level can use integers. Assign weight $N_2$ to each draw of pipeline one and $N_1$ to each draw of pipeline two. The total is $2N_1N_2$. With $p=r/10000$, accept the first sorted row for which the cumulative weight times $10000$ reaches $2rN_1N_2$. This avoids rounding a cumulative sum of small floating-point weights. We use $p=0.05,0.1585,0.5,0.8415,0.95$. Central intervals have equal tail probabilities in the population convention, subject to the steps of the empirical CDF.
+
+Pooling the wide samples with equal weights for all draws changes the $\X$ median to $1.40653$ and its upper $95$th percentile to $4.38740$. The shift comes entirely from the change in pipeline weights. Repeating the shorter chain to an arbitrarily large length should not change a comparison between implementations. Equation~\eqref{mix} has this invariance.
+
+\subsection{The distance as a derived random variable}
+
+For every draw in the two-parameter fit we compute
+\begin{equation}
+ Y_{ji}(z)=1+(b_{ji}-1)(1-e^{-n_{ji}x}) .
+\end{equation}
+Using the two fields from the same row preserves their dependence. The factor $1-e^{-nx}$ can be evaluated as minus the exponential minus one function at $-nx$, using $\ln(1+z)$ evaluated accurately for small $z$. In the second profile we use Eq.~\eqref{cmodel} per draw. Sorting comes after the transformation. Even an exactly known pair of marginal CDFs would not supply the joint law needed for the first operation.
+
+\begin{table*}[t]
+\tstart
+\caption{Equal-pipeline posterior summaries from the version 2 cosmology files. The parameter is $\X$ for the first three rows and $c_M$ for the last. Brackets give central intervals. The right pair of columns is computed from the distance of each individual draw.}\label{qtable}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Propagation parameter} & \multicolumn{2}{c}{$R(1.5)$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Analysis & Median & $68.3\%$ & $90\%$ & Median & $90\%$\\
+\midrule
+Wide dark &1.376&$[0.945,2.434]$&$[0.757,4.176]$&1.310&$[0.802,2.798]$\\
+Narrow dark &1.140&$[0.853,1.792]$&$[0.709,2.833]$&1.114&$[0.753,2.071]$\\
+Wide spectral &1.417&$[0.946,2.563]$&$[0.737,4.144]$&1.322&$[0.769,2.657]$\\
+Wide dark $c_M$ &1.315&$[-0.514,3.564]$&$[-1.508,4.749]$&1.392&$[0.684,3.304]$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Table~\ref{qtable} gives the marginal and derived results. The wide dark median of $\X$ is $1.375842$ before rounding to $1.376$, and the $90\%$ endpoints are $0.756679$ and $4.176233$. The corresponding $R(1.5)$ values are $1.310410$, $0.801532$ and $2.797758$. The collaboration summarizes the wide result as $1.4^{+2.8}_{-0.6}$ and the narrow result as $1.1^{+1.7}_{-0.4}$~\cite{cosfour}. The extra figures here identify a particular empirical reduction. They do not narrow the astrophysical uncertainty.
+
+Figure~\ref{sirfig} and Table~\ref{curve} give the redshift dependence. The positive Union3 profile at $n=1.91$ gives $R(1.5)=1.00419$. Its departure is small compared with the space between the lower and upper quantiles. The negative and positive examples for each of the two LVK forms lie inside their respective central $90\%$ intervals at all five tested redshifts. GR, represented by $b=1$ or $c_M=0$, is also compatible with the intervals. We find no detection of modified friction.
+
+\begin{table}[htbp]
+\tstart
+\caption{Pointwise wide dark distance quantiles and the positive Union3 example. The last column is $100(R-1)$ for the example alone.}\label{curve}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$z$ & $Q_{0.05}$ & $Q_{0.5}$ & $Q_{0.95}$ & Shift (\%)\\
+\midrule
+0.01 &0.991&1.010&1.051&0.00956\\
+0.1 &0.930&1.085&1.401&0.08449\\
+0.5 &0.838&1.233&2.128&0.27364\\
+1 &0.813&1.287&2.556&0.37256\\
+1.5 &0.802&1.310&2.798&0.41944\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+These are pointwise probability statements. At distinct redshifts a draw retains its $b,n$ values and defines an entire curve. The identity of the draw at a given quantile can change as the redshift changes. In general the boundaries traced by the pointwise quantiles need not themselves be realizable curves. A probability for containment of a whole trajectory would require imposing all the inequalities on the same draw before averaging.
+
+\subsection{How much posterior weight fails the test?}
+
+Define the closed strip
+\begin{equation}
+ D_a=\{(b,n):2n|b-1|\le a\} .
+\end{equation}
+For $c_M$ the region is $[-a,a]$. Because the strict test excludes equality we use rational comparisons on the stored decimal strings. For counts $k_1,k_2$ in $D_a$, the fraction is
+\begin{equation}\label{fraction}
+ \widehat p_a=\tfrac12(k_1/N_1+k_2/N_2).
+\end{equation}
+For example, the first two counts in the Pantheon+ column of Table~\ref{sizes} give
+\begin{equation}
+ \frac12\left(\frac{31}{4596}+\frac{31}{6540}\right)
+   =\frac{3596}{626205} .
+\end{equation}
+There are only $62$ draws in this strip. Precision of the rational ratio is distinct from precision in a posterior probability estimated with a finite chain.
+
+\begin{table}[htbp]
+\tstart
+\caption{Weight in the closed region failing the peak condition, in percent. The prior rows describe the corresponding uniform measures in the released coordinates.}\label{cuts}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ &Pantheon+&DESY5&Union3\\
+\midrule
+Wide dark &0.5743&0.6778&0.7333\\
+Narrow dark &0.7988&0.9171&1.0579\\
+Spectral &0.5220&0.6631&0.6936\\
+$b,n$ prior &0.0700&0.0827&0.0934\\
+\midrule
+Dark $c_M$ &0.4351&0.5695&0.6115\\
+$c_M$ prior &0.2224&0.2625&0.2965\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With uniform independent priors, the width along $b$ at fixed $n$ is $a/n$. Even at the largest $a$ and smallest $n$ the strip lies wholly within the prior. Hence
+\begin{align}
+ p_a^{(b,n)}&=\frac{a\ln(100)}{9.565\cdot9.9},\\
+ p_a^{(c)}&=\frac{2a}{12.95}.
+\end{align}
+Table~\ref{cuts} shows that all twelve posterior percentages exceed the corresponding geometric prior percentages. This is possible even though every posterior percentage is below $1.1\%$. A narrow strip embedded in a broad rectangle has little prior mass. A posterior can concentrate toward the GR locus and still place almost all its mass outside that strip.
+
+A different prior on the initial slope would change this comparison. With $s_0=2n(b-1)$, the Jacobian for $(s_0,n)\mapsto(b,n)$ is $1/(2n)$. A uniform density in $b,n$ therefore gives more density per unit $s_0$ at low $n$ within the transformed support. A model placing a discrete atom at GR raises another question entirely. Its posterior mass would depend on the probability assigned to that atom and its evidence. Counting a set of small width under a continuous distribution supplies neither input.
+
+A high weight outside $D_a$ does not establish that the associated conformal theory fits the data. A history passing this cut may violate Eq.~\eqref{acc}, a stability condition or an independent bound on lensing. Conversely, a model with a different time dependence cannot be excluded from a panel of $b,n$ samples by applying a condition whose sufficiency used Eq.~\eqref{ansatz}. These two limitations are important for interpreting the apparent precision of the percentages.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/sirens.pdf}
+\caption{Left, the wide dark distance distribution at five redshifts, equally spaced as categories. Thin ranges enclose the central $90\%$, thick ranges the central $68.3\%$, and red dots mark medians. The broken line is GR. Right, equal-pipeline percentages failing each strict peak cut compared with the corresponding prior percentages. The three dots per row are offset vertically to keep close values visible.}\label{sirfig}
+\end{figure*}
+
+
+\section{A nearby siren and expansion-rate controls}\label{bright}
+\subsection{The two distances to NGC 4993}
+
+GW170817 provides a useful check on the size and sign of a local signal. The counterpart fixes the sky position, but inclination still affects the amplitude inferred for the binary. The counterpart-conditioned GW distance reported in Ref.~\cite{bright} is a mode with a minimum-width $68.3\%$ interval,
+\begin{equation}
+ d_L^{\rm GW}=43.8^{+2.9}_{-6.9}\,\Mpc .
+\end{equation}
+The surface-brightness-fluctuation distance to NGC 4993 from Cantiello \textit{et al.}~\cite{sbf} is
+\begin{equation}
+ d_L^{\rm EM}=(40.7\pm1.4_{\rm stat}\pm1.9_{\rm sys})\,\Mpc .
+\end{equation}
+The descriptive quotient of the central estimates is $43.8/40.7=438/407\simeq1.0762$. A mode divided by a central estimate need not be the mode, mean or median of a ratio.
+
+For an indication of the width, define $u=\sqrt{1.4^2+1.9^2}$ in Mpc units. Pairing the extremes gives the interval
+\begin{equation}
+ \left[\frac{36.9}{40.7+u},\frac{46.7}{40.7-u}\right]
+ \simeq[0.85694,1.21805].
+\end{equation}
+We assign this rectangle of inputs no joint probability. A posterior for the ratio would require a joint model of distance, calibration, inclination and host information. In particular, drawing independent Gaussians centered on the two published numbers would replace the asymmetric GW likelihood and make an additional distributional assumption about the systematic uncertainty.
+
+At the illustrative redshift $z=0.01$, the positive Union3 choice gives
+\begin{equation}
+ R-1=\frac{0.019392}{3.82}(1-1.01^{-1.91}) .
+\end{equation}
+This is $0.00955674\%$, about $0.00956\%$. The factor $1.01$ entering $0.019392$ is the chosen margin above the cut. The base $1.01$ inside the power is $1+z$. They play independent roles. The illustrative shift is far smaller than either of the distance uncertainties. Comparing it with the central quotient provides no measurement of the slope.
+
+\subsection{Low-redshift leverage and earlier samples}
+
+Expanding Eq.~\eqref{ansatz} at fixed $n$ gives
+\begin{align}
+ R-1&=n(b-1)z\notag\\
+ &\quad-\tfrac12n(n+1)(b-1)z^2+O(z^3) .
+\end{align}
+The local scale of the effect is half the present running times redshift. Even with a precise counterpart the fractional distance uncertainty is divided by a small number when converted to a constraint on $b$. A peculiar velocity error also enters the inference through redshift. These issues motivate the simultaneous treatment of cosmology and modified propagation for counterpart samples~\cite{counterpart}.
+
+Finke \textit{et al.}~\cite{finke} give $\X<14.2$ at $68.3\%$ for $n=1.91$ in their low-redshift treatment. Their selected five-event dark-siren analysis gives $2.1^{+3.2}_{-1.2}$ for $\X$ with the same $n$, $H_0=67.88\,\unitH$ and a prior uniform in the logarithm of $\X$. This is a maximum a posteriori estimate with a $68\%$ highest-density interval. We leave the proposed GW190521 flare association out of the comparison.
+
+For $35$ GWTC-3 binary black holes including GW190521, Mancarella, Genoud-Prachex and Maggiore~\cite{manc} give $1.2^{+0.7}_{-0.7}$ and $1.0^{+0.4}_{-0.8}$ for flat and logarithmic priors, respectively, in their maximum-density convention. See also Ref.~\cite{more}. A maximum of a density can change under a transformation to the logarithm because of the Jacobian. A highest-density interval likewise depends on the coordinate. Our equal-tail quantiles and the earlier summaries thus have distinct meanings even before differences in selection are considered.
+
+\subsection{Independent checks on the meaning of released columns}
+
+The original release for GW170817~\cite{dccbright} includes samples of the Hubble constant for Extended Data Fig.~2. In its canonical column, $131\,072$ values give median $73.90$ and central $90\%$ interval $[62.38,106.90]$ in $\unitH$. The later bright grid in Ref.~\cite{datafour} has $1000$ points. Normalizing the cumulative trapezoidal area and inverting gives $77.89$ and $[61.71,130.11]$ in the same units. The population prescription, injection treatment and prior differ. Neither file provides the joint distances just discussed.
+
+As a further control, we combine the $46$ dark-siren event grids of Refs.~\cite{costhree,datathree}. If each posterior has the same prior $\pi(H_0)$ and the likelihoods factorize at fixed assumptions, then on their common support
+\begin{equation}
+ p(H_0|\{d_i\})\propto
+ \pi(H_0)^{1-N}\prod_i p(H_0|d_i) .
+\end{equation}
+A common uniform prior contributes a constant in the interior. On the baseline $K$-band grid this gives a mode of $67.27$, a median of $68.42$ and $16$th and $84$th percentiles of $56.88$ and $81.71$ in $\unitH$. The mode is restricted to grid points. The quantiles use the integrated density. All eight released configurations are tabulated in the accompanying data.
+
+The role of this calculation is diagnostic. A GR posterior for $H_0$ cannot be multiplied directly into a marginalized modified-propagation posterior. Shared events would be counted twice, and the marginalization has removed information about which values of $H_0$ occur with which propagation parameters. The same issue would arise in an attempt to combine the bright grid with the wide dark $\X$ marginal without a joint model.
+
+\section{Dispersion from group velocity to phase}\label{disp}
+\subsection{Local propagation}
+
+Now keep the amplitude prescription separate and consider a correction to phase propagation. Write $P=pc$ for momentum in energy units and $E$ for energy in this section. The positive branch of the phenomenological dispersion law~\cite{myw,ez,tests} is
+\begin{equation}\label{mdr}
+ E^2=P^2+A_\alpha P^\alpha,\qquad
+ [A_\alpha]=[\text{energy}]^{2-\alpha} .
+\end{equation}
+One exponent is varied at a time. Define $y=A_\alpha P^{\alpha-2}$ and $r=\sqrt{1+y}>0$. Taking the derivative of the positive root gives
+\begin{equation}\label{vg}
+ \frac{v_g}{c}=\frac{\dd E}{\dd P}
+   =\frac{1+\alpha y/2}{r}
+   =1+\frac{\alpha-1}{2}y+O(y^2).
+\end{equation}
+This relation concerns the local speed of a wave packet. It differs from both the phase speed $E/P$ in units of $c$ and the particle prescription $P/E$ used for earlier dispersion tests. Ezquiaga \textit{et al.}~\cite{ez} discuss the relation between the group treatment and the short-wavelength calculation. We use the group prescription of Part II for the revised results~\cite{tests,baka}.
+
+\begin{lemma}[Control of the expansion]
+For $r^2=1+y$ and $r\ge1/2$, the error of the linear expression for $v_g/c$ has magnitude at most $(1+|\alpha-1|)y^2$.
+\end{lemma}
+\begin{proof}
+Substituting $y=r^2-1$ and collecting powers of $r-1$ gives the exact difference
+\begin{align}
+ &\frac{1+\alpha y/2}{r}-1-\frac{\alpha-1}{2}y\notag\\
+ &\qquad=\frac{(r-1)^2}{2r}
+               [1-(\alpha-1)(r+1)] .
+\end{align}
+The bracket has magnitude bounded by $(1+|\alpha-1|)(r+1)^2$, while $2r\ge1$. The product $(r-1)^2(r+1)^2$ is $y^2$.
+\end{proof}
+
+At $\alpha=0$ a positive coefficient slows the wave to first order, as expected for a mass. Above $\alpha=1$ the same sign increases the speed. At $\alpha=1$ the leading group delay vanishes. The exact remainder need not vanish, so this statement concerns the order retained in the analysis. At $\alpha=2$ the speed changes by a constant and internal frequency differences of arrival time lose sensitivity. These two exceptional powers have distinct explanations.
+
+In the older prescription $P/E=1-y/2+O(y^2)$. At fixed momentum the coefficients producing the same leading local delay obey
+\begin{equation}
+ A_\alpha^{\rm particle}=(1-\alpha)A_\alpha^{\rm group}.
+\end{equation}
+This equality explains a sign change for powers above unity. It cannot convert the earlier posterior into the revised one. Sampling, priors and construction of the products also changed. In particular the legacy constraint at unity cannot be inserted into a table of first-order group delays.
+
+\subsection{Cosmological flight time}
+
+Take a wave with observed cyclic frequency $f$. At redshift $z'$ its unperturbed energy is $hf(1+z')$, where $h$ denotes Planck's constant. Equivalently it is $\hbar\omega_{\rm obs}(1+z')$ with $\omega_{\rm obs}=2\pi f$. Since the velocity correction is already first order in $A_\alpha$, the zeroth-order energy is sufficient in that term.
+
+A comoving path has length $\int v_g\,\dd t/\asf$ in the spatial comoving coordinate. Subtract the luminal result for the same path and vary the arrival time at the upper endpoint, where $\asf=1$. At first order the correction accumulated along the path and $c\Delta t$ sum to zero. Using $\dd t/\asf=-\dd z'/H(z')$ gives
+\begin{align}
+ I_\alpha(z)&=\int_0^z\frac{(1+z')^{\alpha-2}}{H(z')}\dd z',\\
+ \Delta t(f)&=-\frac{\alpha-1}{2}A_\alpha(hf)^{\alpha-2} I_\alpha .
+ \label{delay}
+\end{align}
+The sign convention is positive for a later arrival. At $\alpha=0$ the lower frequencies lag for positive $A_0$. An unknown emission time means that the frequency dependence of this delay is critical. A common time translation is absorbed in the fitted arrival time.
+
+\subsection{The Fourier convention}
+
+In the convention of Eqs.~(11)--(13) of Ref.~\cite{tests} the generalized distance is $D_\alpha=c(1+z)^{1-\alpha}I_\alpha$. After substitution, a phase with the required derivative is
+\begin{equation}\label{phase}
+ \delta\Psi(f)=-\pi A_\alpha h^{\alpha-2}f^{\alpha-1}I_\alpha .
+\end{equation}
+One has $\partial_f\delta\Psi=2\pi\Delta t$. The additive integration constant has no role in the frequency-dependent delay. In particular, formally substituting $\alpha=1$ gives a constant term, and substituting $\alpha=2$ gives a term linear in frequency. We make no constraint on a frequency-independent phase by other methods.
+
+A dimensional check can catch several normalization errors at once. The combination $A_\alpha(hf)^{\alpha-2}$ is dimensionless, $I_\alpha$ has dimension of time and $fI_\alpha$ is dimensionless. Writing the right side as $-\omega_{\rm obs}A_\alpha(\hbar\omega_{\rm obs})^{\alpha-2}I_\alpha/2$ reproduces the cyclic expression. Replacing $h$ by $\hbar$ without changing frequency would introduce a spurious power of $2\pi$. Applying $D_\alpha$ and the path integral in succession would count the propagation twice.
+
+The released coefficient axes already refer to the dispersion law. After a posterior on $A_\alpha$ has been obtained under that convention, converting it to an energy scale requires no second factor of $(\alpha-1)/2$. Such a factor would arise in a different convention defining a coefficient directly in the velocity law.
+
+\section{Reconstructing the released combinations}\label{grid}
+\subsection{Products of one-dimensional densities}
+
+For each power, the numerical input is a set of nonnegative ordinates on individual grids. Denote the linear interpolant for event $i$ by $p_i(a)$ with $a$ here a generic coefficient coordinate. On a common grid $a_j$ define
+\begin{align}
+ L_j&=\sum_i\ln p_i(a_j),\\
+ y_j&=\exp(L_j-\max_k L_k).
+\end{align}
+Zero ordinates are allowed and contribute $-\infty$ to the sum. There must be a point with finite $L_j$. Subtracting the maximum keeps the peak at unity without changing normalized areas. Cumulative trapezoidal area divided by total area defines the tabulated CDF. An independent calculation instead multiplies densities directly, rescaling after each multiplication.
+
+This procedure combines events under a shared parameter. It presumes the release's prior treatment and the interpretation of one coefficient across all contributing events. It does not describe a population in which each source draws a new coefficient from a broad distribution. When changing a prior, one must distinguish a posterior ordinate from a likelihood. Multiplication of generic marginalized posteriors can duplicate prior factors or integrate out shared nuisance parameters inconsistently. We use the event products in exactly the roles for which the collaboration provided them.
+
+\subsection{Legacy sign conditioning}
+
+For GWTC-3 Table VII~\cite{old,dccthree} the lists specify $31$ earlier events and $12$ additional events. Each contributes grids for eight powers and a separate mass analysis, making $387$ grids. We interpolate onto $5000$ points spanning the union of supports and set each interpolant to zero beyond its own grid. The product then vanishes outside the common nonzero region even though the abscissae span a wider range.
+
+Let $G$ denote the full signed CDF. For a continuous distribution without an atom at zero, define for $v\ge0$
+\begin{align}
+ G_-(v)&=\frac{G(0)-G(-v)}{G(0)},\\
+ G_+(v)&=\frac{G(v)-G(0)}{1-G(0)} .
+\end{align}
+The negative and positive limits in Table~\ref{legacy} are quantiles of these two conditional magnitude distributions. In implementing the legacy rule, retain only strictly negative nodes or strictly positive nodes, put magnitudes in ascending order, and integrate each half separately. This matches the treatment of the small grid cell straddling zero in the release. Interpolate the $90$th percentile of each normalized half. For the GR percentile use the full signed CDF at zero.
+
+\begin{table}[htbp]
+\tstart
+\caption{Legacy GWTC-3 Table VII reconstruction. Multiply the magnitudes by $10^p\,\eV^{2-\alpha}$. The sign refers to $A_\alpha$. $Q_{\rm GR}$ is given in percent. The separate mass row appears in Table~\ref{mass}.}\label{legacy}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$\alpha$ & $p$ & Negative & Positive & $Q_{\rm GR}$\\
+\midrule
+0&$-45$&1.88&0.89&86\\
+0.5&$-38$&0.51&0.19&91\\
+1&$-32$&1.16&0.32&96\\
+1.5&$-26$&3.69&0.93&98\\
+2.5&$-14$&1.16&2.95&13\\
+3&$-8$&0.66&2.33&2\\
+3.5&$-2$&0.45&1.16&7\\
+4&4&0.30&0.74&15\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The order can be checked directly from the release's negative and positive arrays and by recomputing the two sign restrictions. At $\alpha=0$ the negative side has a larger magnitude limit and much more probability. At $\alpha=3$ the ordering of both comparisons reverses. Exchanging the labels would retain two plausible-looking positive numbers at every power but reverse their interpretation.
+
+\subsection{Revised central intervals}
+
+Part II uses the updated procedure for the earlier $43$ events and then adds $40$ from O4a. We use $830$ grids for the ten powers in Table~\ref{revised}. The event GW231123\_135430 is excluded because of waveform concerns~\cite{tests}. The selected O4a sets for dispersion and the angular analysis coincide. The earlier $43$ are included only in the dispersion combination of these two tests.
+
+The common uniform grid of $10\,000$ abscissae spans the intersection of all $83$ grid supports for a given power. We evaluate the earlier and cumulative products on this same grid. Normalize each to unit peak, calling the results $y^{(3)},y^{(4)}$. The release uses indices passing
+\begin{equation}
+ \max(y_j^{(3)},y_j^{(4)})>10^{-3}.
+\end{equation}
+Take the span from the first passing index up to, but excluding, the last passing index. This operation keeps interior points even if some individual values fall below the threshold. It is a common trim, so a tail retained on behalf of one product is available to the other.
+
+\begin{table*}[t]
+\tstart
+\caption{Revised GWTC-3 and cumulative GWTC-4.0, using Part II Table 5 conventions~\cite{tests}. The two signed columns give the lower and upper endpoints of central $90\%$ intervals in units of $10^p\,\eV^{2-\alpha}$. The GR percentiles refer to the signed CDF. The first-order group prescription drops $\alpha=1$.}\label{revised}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrcrcr@{}}
+\toprule
+ & &\multicolumn{2}{c}{Revised, 43 events}&\multicolumn{2}{c}{Cumulative, 83 events}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$\alpha$ & $p$ & Signed interval & $Q_{\rm GR}$ (\%) & Signed interval & $Q_{\rm GR}$ (\%)\\
+\midrule
+$-3$&$-84$&$[-0.38,1.59]$&15.7&$[0.19,1.18]$&1.1\\
+$-2$&$-71$&$[-0.53,1.42]$&22.3&$[0.06,1.13]$&3.4\\
+$-1$&$-58$&$[-0.86,1.04]$&45.5&$[-0.15,0.97]$&10.3\\
+0&$-45$&$[-1.63,0.41]$&84.1&$[-0.96,0.42]$&71.7\\
+0.5&$-39$&$[-9.40,0.66]$&92.2&$[-4.94,1.20]$&84.8\\
+1.5&$-26$&$[0.95,6.83]$&1.3&$[-0.40,3.11]$&10.5\\
+2.5&$-14$&$[-2.50,-0.11]$&96.4&$[-1.22,0.15]$&90.0\\
+3&$-9$&$[-8.53,0.95]$&90.4&$[-3.42,1.08]$&79.8\\
+3.5&$-3$&$[-3.89,0.85]$&85.0&$[-1.44,0.38]$&84.2\\
+4&3&$[-1.69,0.64]$&75.3&$[-0.62,0.19]$&82.5\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+On this trimmed grid we recompute the CDF and take the first index at which it reaches $0.05$ or $0.95$. The reported $Q_{\rm GR}$ uses $100$ times the CDF at the first nonnegative grid point. A continuous interpolation at zero would be a different finite-grid rule. To restore physical units, the displayed energy coefficient for a numerical input in $\mathrm{peV}^{2-\alpha}$ is
+\begin{equation}\label{units}
+ A_\alpha[\eV^{2-\alpha}]
+  =10^{12(\alpha-2)} A_\alpha[\mathrm{peV}^{2-\alpha}] .
+\end{equation}
+For example, the factors at powers $2.5$, $3$ and $4$ are $10^6$, $10^{12}$ and $10^{24}$, respectively. A scale inferred from a coefficient can be wrong by many decades if the axis is read in eV at the start.
+
+With the mass entries below, the two reconstructions recover $25$ of $25$ and $62$ of $62$ published numbers. A central interval need not include zero. In particular the first two cumulative intervals in Table~\ref{revised} lie above zero. LVK discusses the effect of priors for GW231028\_153006 at these negative powers~\cite{tests}. That event remains in the combination. Multiple powers probe overlapping data and can respond to the same waveform or prior feature. We attach no discovery significance to a tail probability in this set.
+
+\section{A mass prior and a missing grid endpoint}\label{masssec}
+\subsection{Physical branch}
+
+On the massive branch $A_0=m_g^2c^4$ with $m_g\ge0$. At fixed other assumptions, denote the product likelihood as a function of $A_0$ by $\mathcal L_0$. A prior flat in the nonnegative mass gives the CDF
+\begin{equation}\label{mcdf}
+ G_m(M)=
+ \frac{\int_0^M\mathcal L_0(m^2c^4)\dd m}
+ {\int_0^\infty\mathcal L_0(m^2c^4)\dd m} .
+\end{equation}
+Here the upper endpoint in the numerical calculation is supplied by the grid. Under a flat prior in nonnegative $A_0$ the implied mass measure would instead be proportional to $2mc^4\dd m$. Conversely a flat mass prior induces an integrable inverse square-root weight in $A_0$. The distinction is relevant even if the same likelihood ordinates are used at every node.
+
+A signed coefficient fit also admits negative values. Folding those into a positive magnitude would identify both signs with masses, changing the model again. Neither the square root of the upper signed endpoint nor the folded statistic below gives Eq.~\eqref{mcdf}. For the legacy calculation the release supplies dedicated mass grids. For the updated calculation we follow the final mass construction in the public plotting routine. The intermediate mass products alone would not reconstruct the published table.
+
+\begin{table*}[t]
+\tstart
+\caption{One-sided $90\%$ upper limits on $m_g$ in $\MG$. The fourth column follows the published numerical procedure. The fifth and sixth columns are sensitivity tests with the lower endpoint restored. The last uses a full grid of $40\,001$ points and interpolation in the mass CDF.}\label{mass}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Product & Events & Published & Recovered & Trimmed with zero & Full with zero\\
+\midrule
+GWTC-3, Table VII~\cite{old}&43&2.42&2.41927978&\multicolumn{1}{c}{---}&\multicolumn{1}{c}{---}\\
+Revised, Table 5~\cite{tests}&43&2.23&2.22808477&2.20936427&2.20955386\\
+Cumulative, Table 5~\cite{tests}&83&1.92&1.91903369&1.90351087&1.90121794\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Why the first cell matters}
+
+Write $u=A_0/(10^{-45}\,\eV^2)$ and measure $m_g$ in $\MG$. Then the numerical mass coordinate is $\sqrt{10u}$ on $u\ge0$. Select the nonnegative nodes of the trimmed grid, evaluate this square root, and integrate the corresponding likelihood ordinates by trapezoids in the new coordinate. The limit is the first mass whose cumulative fraction reaches $0.9$. The first nonnegative point corresponds to about $0.06179359$ in these mass units. The grid used by that rule omits the interval between zero and this point.
+
+There is a simple way to anticipate the direction of the effect. Suppose the area retained in mass is $S$ and restoring the missing region contributes $s_0>0$. At an old node above the gap the new CDF in terms of the old one is
+\begin{equation}
+ G_{\rm new}=\frac{s_0+S G_{\rm old}}{s_0+S} .
+\end{equation}
+The new $p$ quantile in the overlap region corresponds to an old cumulative fraction
+\begin{equation}
+ p-(1-p)s_0/S .
+\end{equation}
+Thus the mass limit can decrease when zero is restored. On a first-crossing grid it can also stay on the same node. The argument does not depend on the exact shape of the missing piece, only on the added area and the unchanged higher ordinates.
+
+To isolate this effect we insert one point at zero, with likelihood obtained by linear interpolation across zero on the signed coefficient grid. We retain the trim and the upper-node convention. Table~\ref{mass} gives the resulting $2.21$ and $1.90$ after rounding. For the cumulative sample, changing just the inverse-CDF interpolation while leaving out zero gives $1.91892217$. The sensitivity to the lower support is larger than this latter change.
+
+A uniform grid in $A_0$ has a nonuniform resolution in mass. If the first surviving coefficient is of order the mesh width, its square root is of order the square root of that width. Increased resolution alone can therefore remove the missing mass interval slowly. The position of zero within a grid cell can also change when the grid is refined. The high-resolution full-grid column illustrates the effect of including the physical boundary explicitly.
+
+\subsection{Attribution and comparisons over time}
+
+Baka \textit{et al.}~\cite{baka,bakadata} developed the improved analysis for the earlier events and report $2.21$ in the same units. The number $2.23$ in Table~\ref{mass} is the value in LVK Part II Table 5. The numerical experiment shows that a change of endpoint can be large enough to bridge the rounded values. It cannot establish the historical cause of their difference. We preserve both attributions and retain the LVK values for the catalog comparison.
+
+The progression breaks into two comparisons. At fixed event count the older and revised results differ in analysis methodology. Under the updated procedure adding O4a moves the published upper limit from $2.23$ to $1.92$, a ratio $2.23/1.92\simeq1.16146$. The samples overlap. Multiplying their posteriors as independent evidence would double count the earlier observations. A ratio of upper limits summarizes a change in reported reach, without assigning a probability to the difference.
+
+At the printed cumulative bound the squared rest energy is $3.6864\times10^{-46}\,\eV^2$. The numerical square is exact for the displayed decimal. It conveys no additional observational digits. This caution will be especially important for fractional powers, where inverse powers of an amplitude can amplify rounding in a scale conversion.
+
+\section{Folding the signed distributions}\label{fold}
+\subsection{Which interval answers the scale question?}
+
+Let $A$ have a continuous signed CDF $G$ at a single power. The magnitude CDF is
+\begin{equation}\label{foldcdf}
+ H(B)=G(B)-G(-B),\qquad B\ge0 .
+\end{equation}
+We use $\bnd=\inf\{B:H(B)\ge0.90\}$. This statistic allows an asymmetric division of the omitted probability between positive and negative tails. It differs from both the separate limits in Table~\ref{legacy} and the signed intervals in Table~\ref{revised}.
+
+\begin{proposition}[A bound from an interval]
+Suppose $[l,u]$ has probability at least $p$. With $B=\max(|l|,|u|)$ the magnitude quantile of order $p$ is at most $B$. Equality need not hold.
+\end{proposition}
+\begin{proof}
+The interval lies in $[-B,B]$, so that region has at least the stipulated probability. If $|l|>|u|$ and the density is positive on $(u,|l|)$, the larger region contains extra mass. Continuity then allows the radius to be reduced while retaining probability $p$. Reflection gives the other case.
+\end{proof}
+
+The proposition applies to one probability measure. The publication trim and our full-grid calculation use slightly different measures. We therefore compute the folded value directly from the full common grid, without treating the printed endpoints as exact quantiles of that grid. The difference matters conceptually even if the change of normalization is small.
+
+Use piecewise-linear interpolation of the tabulated cumulative probabilities, with constant extension beyond support. All breakpoints of Eq.~\eqref{foldcdf} are then among the absolute values of the original abscissae and the origin. On each intervening segment the difference is linear and nondecreasing. Inverting it at $0.9$ is a one-dimensional interpolation. In the present data the crossing lies above the smallest absolute node. A separate bracketed root solution agrees for all $20$ folded values across the two selections.
+
+\subsection{Energy conventions and the direction of a bound}
+
+For $\alpha>2$ define the ultraviolet energy $E_*$ by
+\begin{equation}
+ |A_\alpha|=E_*^{-(\alpha-2)} .
+\end{equation}
+This fixes the magnitude of the dimensionless coefficient in the energy-squared law to one. For a coupling $g$ on the right, the energy would instead be $(|g|/|A_\alpha|)^{1/(\alpha-2)}$. At a fixed coupling the inverse power is decreasing, so that
+\begin{equation}\label{uv}
+ |A_\alpha|\le \bnd
+ \quad\Longrightarrow\quad
+ E_*\ge \bnd^{-1/(\alpha-2)} .
+\end{equation}
+With a continuous posterior the derived lower boundary retains $90\%$ probability above it. This is a transformation of a posterior fitted in coefficient space. Reanalyzing under a uniform energy prior would change the probability measure.
+
+For $\alpha<2$ define an infrared energy by $|A_\alpha|=E_*^{2-\alpha}$. Now the map is increasing, and
+\begin{equation}\label{ir}
+ E_*\le \bnd^{1/(2-\alpha)}
+\end{equation}
+is an upper limit. In particular the row $\alpha=0$ of Table~\ref{energy} describes a folded signed dispersion amplitude. It lacks the physical branch restriction and mass prior of Sec.~\ref{masssec}.
+
+\begin{table*}[t]
+\tstart
+\caption{Folded magnitudes on the untrimmed common grids and derived unit-coefficient scales. The two middle columns are mantissas in $10^p\,\eV^{2-\alpha}$. The arrows apply to the cumulative energy, with $\downarrow$ for an upper bound and $\uparrow$ for a lower bound. The last column uses the unreduced Planck energy $\PL=1.22\times10^{28}\,\eV$.}\label{energy}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrccc@{}}
+\toprule
+$\alpha$ & $p$ & $\bnd$ (43) & $\bnd$ (83) & Sense & $E_*$ ($\eV$) & $E_*/\PL$\\
+\midrule
+$-3$&$-84$&1.36816&1.07126&$\downarrow$&$1.607\times10^{-17}$&$1.317\times10^{-45}$\\
+$-2$&$-71$&1.22547&1.01596&$\downarrow$&$1.785\times10^{-18}$&$1.463\times10^{-46}$\\
+$-1$&$-58$&0.96122&0.86126&$\downarrow$&$4.416\times10^{-20}$&$3.620\times10^{-48}$\\
+0&$-45$&1.41352&0.79183&$\downarrow$&$2.814\times10^{-23}$&$2.307\times10^{-51}$\\
+0.5&$-39$&8.23935&4.15661&$\downarrow$&$2.585\times10^{-26}$&$2.119\times10^{-54}$\\
+1.5&$-26$&6.15653&2.66829&$\downarrow$&$7.120\times10^{-52}$&$5.836\times10^{-80}$\\
+\midrule
+2.5&$-14$&2.25055&1.06735&$\uparrow$&$8.778\times10^{27}$&0.71949\\
+3&$-9$&7.50128&2.92043&$\uparrow$&$3.424\times10^8$&$2.807\times10^{-20}$\\
+3.5&$-3$&3.31619&1.25034&$\uparrow$&86.16&$7.062\times10^{-27}$\\
+4&3&1.41008&0.53259&$\uparrow$&0.04333&$3.552\times10^{-30}$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Three powers in detail}
+
+For the fractional power the numerical conversion is
+\begin{align}
+ \bnd\big|_{\alpha=2.5}\!\!&\simeq1.06735277\times10^{-14}\,\eV^{-1/2},\\
+ \bnd^{-2}&\simeq8.77777\times10^{27}\,\eV .
+\end{align}
+This corresponds to $0.71949\,\PL$, or $0.71949\,M_{\rm Pl}$ in units with $c=1$. We use the unreduced Planck convention throughout and restore dimensions by $\PL=M_{\rm Pl}c^2$.
+
+For comparison, taking the magnitudes of the two rounded signed endpoints at this power gives scales of $0.551$ and $36.43$ Planck energies. These are transformations of two different one-tail locations. The smaller positive amplitude endpoint happens to lie near zero, and inversion amplifies its proximity. In particular $36.43\,\PL$ is not an unconditional $90\%$ lower bound. Figure~\ref{coefffig} shows the asymmetry in common units for each power.
+
+At $\alpha=3$ we obtain $2.92042520\times10^{-9}\,\eV^{-1}$ and hence $E_*\ge0.34242\,\GeV$. At $\alpha=4$ the value $532.590336\,\eV^{-2}$ gives $E_*\ge0.04333\,\eV$. The coefficient units depend on the exponent. The large difference among these energies reflects the physical frequency range and the exponent of an inverse power. The fractional result alone is no evidence for a microscopic threshold near the Planck energy.
+
+The logarithmic sensitivity is explicit. For a fixed power above two,
+\begin{equation}
+ \frac{\partial\ln E_*}{\partial\ln \bnd}
+       =-\frac{1}{\alpha-2}.
+\end{equation}
+At $2.5$ this doubles relative errors in magnitude to leading order. For a check on gridding, replacing $10\,000$ points by $40\,001$ in the full-grid calculation changes the three folded amplitudes of interest by less than two parts per million in relative terms. This tests quadrature and interpolation on the supplied densities. It leaves intact their statistical and waveform uncertainties.
+
+\section{A comparison with energetic photons}\label{light}
+
+The calibrated maximum-likelihood columns in LHAASO Table I for GRB 221009A~\cite{photons} give $95\%$ photon confidence limits. To see which signs to compare, let $q=\alpha-2>0$. In the leading power-law photon convention with a positive sign parameter $s_\gamma$ for a delay, the energy-squared coefficient reads
+\begin{equation}
+ A_\alpha^\gamma=-s_\gamma/E_{\rm QG}^q .
+\end{equation}
+The leading fractional speed change is
+\begin{equation}
+ \frac{\Delta v}{c}=-\frac{s_\gamma(q+1)}{2}\left(\frac{E}{E_{\rm QG}}\right)^q .
+\end{equation}
+The slower photon branch therefore pairs with the negative GW coefficient at $\alpha=3,4$ under the same kinematic sign convention. We use both signed endpoints for this comparison so that the two photon branches remain visible.
+
+\begin{table*}[t]
+\tstart
+\caption{Numerical comparison by velocity sign. Photon entries are calibrated maximum-likelihood $95\%$ confidence lower limits~\cite{photons}. GW entries use the corresponding rounded signed endpoint from Part II Table 5, transformed in the unit-coefficient convention. The ratio uses common energy units before rounding.}\label{phottab}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrccc@{}}
+\toprule
+Velocity correction & Branch & $\alpha$ & GW endpoint & Photon ($\GeV$) & Photon/GW\\
+\midrule
+Linear & Subluminal &3&$0.2924\,\GeV$&$1.1\times10^{20}$&$3.762\times10^{20}$\\
+Linear & Superluminal &3&$0.9259\,\GeV$&$1.0\times10^{20}$&$1.080\times10^{20}$\\
+Quadratic & Subluminal &4&$0.04016\,\eV$&$7.2\times10^{11}$&$1.793\times10^{22}$\\
+Quadratic & Superluminal &4&$0.07255\,\eV$&$7.0\times10^{11}$&$9.649\times10^{21}$\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+For example, the negative cubic endpoint is $-3.42\times10^{-9}\,\eV^{-1}$. Its inverse magnitude in GeV is $1/3.42$. The subluminal photon scale divided by this energy gives the first ratio in Table~\ref{phottab}. For the negative quartic endpoint the same procedure uses $1/\sqrt{620}$ in eV. Converting the photon scale from GeV before division is essential. We retain the numbers from the specified calibrated columns instead of substituting a summary of the strongest limits across methods.
+
+The $5$th and $95$th signed percentiles of a Bayesian GW posterior are neither frequentist photon limits nor sign-conditioned GW magnitude quantiles. The comparisons in Table~\ref{phottab} are ratios of numerical scales. They convey no combined coverage and require no identification of photon and tensor couplings. Emission-time structure in a transient photon source and the generation phase of a compact binary give different nuisance problems. A common quantum-gravity energy would require a model specifying both sectors, the relevant operators and their relative normalization.
+
+In a related application, Ara\'ujo Filho \textit{et al.}~\cite{horava} relate a quartic dispersion constraint from GWTC-4.0 to a coefficient in Ho\v{r}ava--Lifshitz gravity. The calculations here concern a specified magnitude statistic and its relation to the signed table. Inferring parameters of any particular action would also require checking whether the amplitude, generation and polarization predictions of that action are consistent with the likelihood used to obtain the coefficient.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coefficients.pdf}
+\caption{Left, the cumulative signed intervals from Table~\ref{revised} divided by the full-grid folded magnitude at the same power. The dashed lines mark unit magnitude. Right, the $16$ marginal O4a limits in the real harmonic basis. Labels give $\ell m$ with real or imaginary part where needed. Red indicates an imaginary component. The panels refer to distinct operators, event selections and units.}\label{coefffig}
+\end{figure*}
+
+\section{Anisotropic birefringence in O4a}\label{sky}
+\subsection{The real sky basis}
+
+In the gravitational sector of the Standard-Model Extension (SME), the dimension-five coefficients considered here can produce opposite phase changes for the two circular tensor modes~\cite{sme,mewes}. A direction-dependent effective coefficient is expanded in spherical harmonics. In the convention of Ref.~\cite{tests}, write the expansion as
+\begin{equation}
+ K(\hat{\boldsymbol n})=
+ \sum_{\ell=0}^3\sum_{m=-\ell}^{\ell}
+ Y_{\ell m}(\hat{\boldsymbol n})\,k^{(5)}_{(V)\ell m}.
+\end{equation}
+The coefficients have dimensions of length. In this section abbreviate them to $k_{\ell m}$. Right ascension is the azimuth $\varphi$, and the colatitude is $\theta=\pi/2-\mathrm{dec}$. We use the Condon--Shortley phase in the associated Legendre functions.
+
+Reality of $K$ imposes $k_{\ell,-m}=(-1)^m k_{\ell m}^*$. Combining this with the corresponding harmonic identity gives, for $m>0$,
+\begin{align}
+ Y_{\ell m}k_{\ell m}+Y_{\ell,-m}k_{\ell,-m}
+ &=2\Re(Y_{\ell m}k_{\ell m})\notag\\
+ &=2\Re Y_{\ell m}\Re k_{\ell m}\notag\\
+ &\quad-2\Im Y_{\ell m}\Im k_{\ell m}.
+\end{align}
+The real design row therefore contains $Y_{\ell0}$ and the pair $(2\Re Y_{\ell m},-2\Im Y_{\ell m})$ for each positive $m$. There are $1+3+5+7=16$ independent real coordinates, including the monopole. Their joint estimation allows direction dependence even though one of the fitted terms is isotropic.
+
+Both the factor of two and the sign deserve care. Dropping the factor rescales a component. Changing the sign of a column can reverse the corresponding fitted coefficient while leaving its absolute value unchanged. An exact match to all tabulated magnitudes alone could not detect the latter error. The real-basis derivation and a second evaluation with normalized associated Legendre functions supply an independent convention check.
+
+\subsection{From weighted samples to simultaneous solutions}
+
+Use only the $40$ O4a events selected for Sec.~3.2 of Part II. In each event group the release provides right ascension, declination, an effective coefficient and weights. We sample the row index with probability equal to its weight divided by the sum of weights for that event. A row is taken intact. Independently drawing the sky direction from its marginal and the coefficient from another marginal could remove a correlation that affects the inversion.
+
+The release restores an unknown sign with equal probabilities. We reproduce this step after sampling the row index. For event index $j$ and batch $b$, both starting from zero, the random generator is PCG64 with seed $121j+b$. In each of $50$ batches it generates $4000$ weighted indices for each event followed by the sign variates. The order of events and of random requests is part of the finite simulation specification. The sign restoration encodes a convention of the supplied analysis. It cannot be used to infer which sign a binary physically selected.
+
+For realization $s$, form a real $40\times16$ matrix $Y_s$ and a vector $\boldsymbol d_s$ of the sampled effective coefficients. The reconstruction is the least-squares solution
+\begin{equation}
+ \widehat{\boldsymbol k}_s=
+ \arg\min_{\boldsymbol k}\|Y_s\boldsymbol k-\boldsymbol d_s\|_2^2 .
+\end{equation}
+The weights have already entered through resampling. Introducing them again as a diagonal metric in this minimization would change the release procedure. With a thin singular value decomposition $Y_s=U_s S_s V_s^\top$ and full column rank,
+\begin{equation}
+ \widehat{\boldsymbol k}_s=V_s S_s^{-1}U_s^\top\boldsymbol d_s .
+\end{equation}
+We require positive computed singular values. A second implementation forms associated Legendre functions at $\sin(\mathrm{dec})$, restores the complex azimuthal factors in real coordinates and uses reduced QR. With $Y_s=Q_s T_s$ it solves $T_s\widehat{\boldsymbol k}_s=Q_s^\top\boldsymbol d_s$.
+
+All $200\,000$ realizations gave finite solutions. The minimum absolute diagonal element of the triangular QR factor was about $0.4696$ for this ordering. This statistic is a diagnostic of the realized solve, not a basis-invariant condition number. The two routes agree on the reported quantiles to within $1.60\times10^{-14}$ in table units. They share the random realizations, so this agreement tests implementation, not sampling variability.
+
+\subsection{All marginal limits}
+
+Take the empirical $90$th percentile of each $|\widehat k_{s,i}|$ across the full set of realizations using linear quantile interpolation. Table~\ref{polar} lists the complete results in the order of the real system. Each entry rounds to the printed Part II Table 6 value. As a sensitivity check, restricting the same stream to its first $100\,000$ draws moves the imaginary $\ell=1,m=1$ result from $0.98412$ to $0.98681$ in table units. This would change the rounded final digit. The extra digits identify the simulation rather than finer physical resolution.
+
+\begin{table}[htbp]
+\tstart
+\caption{O4a only. Marginal $90\%$ upper limits on magnitudes of the dimension-five coordinates in $10^{-14}\,\mathrm m$. The last column reproduces Part II Table 6~\cite{tests}. The middle column gives the reconstruction before rounding to the published precision.}\label{polar}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrlrr@{}}
+\toprule
+$\ell$ & $m$ & Part & Recovered & Published\\
+\midrule
+0&0&Real&1.51969&1.52\\
+1&0&Real&1.45777&1.46\\
+1&1&Real&1.05249&1.05\\
+1&1&Imaginary&0.98412&0.98\\
+\midrule
+2&0&Real&1.38839&1.39\\
+2&1&Real&0.94951&0.95\\
+2&1&Imaginary&0.93738&0.94\\
+2&2&Real&0.81235&0.81\\
+2&2&Imaginary&0.99106&0.99\\
+\midrule
+3&0&Real&1.42224&1.42\\
+3&1&Real&0.94556&0.95\\
+3&1&Imaginary&0.85443&0.85\\
+3&2&Real&0.86868&0.87\\
+3&2&Imaginary&0.98313&0.98\\
+3&3&Real&0.87811&0.88\\
+3&3&Imaginary&1.04516&1.05\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The sixteen marginal bounds do not define a simultaneous $90\%$ region. For instance, evaluating a credible interval in a new direction requires applying the new design row to the vector from each realization and then taking the desired quantile. Multiplying each tabulated magnitude by the absolute value of its angular weight and adding would at best describe extrema of a rectangular set. There is no supplied probability for that rectangle.
+
+Likewise an isotropic-only fit is a restriction of the design, not a relabeling of the monopole in the full solve. If the directions sampled a perfectly orthogonal quadrature the columns would decouple in the normal equations. A finite, nonuniform selection need not have this property. Marginalization in the full basis and setting all higher multipoles to zero can give different distributions even for the monopole.
+
+\subsection{Normalization and selection history}
+
+Earlier anisotropic searches include the work of Haegel \textit{et al.}~\cite{haegel}. The normalized monopole has $Y_{00}=1/\sqrt{4\pi}$ and hence $Y_{00}^2=1/(4\pi)$. Part II discusses a historical normalization issue involving this factor in earlier analysis and does not provide an updated joint GWTC-3 combination in this test. We apply no further correction to the released O4a limits. Appending earlier rows without resolving normalization and shared assumptions would change the target.
+
+GW231123 is absent from both combinations examined here. Liu, Shao and Liao~\cite{liu} examine polarization rotation in that individual event and its dependence on waveform family. Event-specific information on a frequency-dependent rotation is valuable for diagnosing waveform dependence, but it does not supply a missing row in the prescribed angular solve. Adding it would require a consistent event likelihood and a new selection decision.
+
+\section{Phase rotation and helicity attenuation}\label{parity}
+
+\subsection{Which observable is odd under helicity exchange?}
+
+Let $h_R,h_L$ be the two circular tensor components. A useful way to distinguish propagation tests is to write a diagonal transfer in this basis as
+\begin{equation}
+ h_{R,L}=h^{(0)}_{R,L}\,R^{-1}
+   e^{i\Psi_{\rm even}}\exp[\pm(t+i\varphi)] .
+\end{equation}
+This expression is a way of organizing the effects. It is not a fitted model with all functions free. A common luminosity-distance modification affects the two amplitudes equally. A common phase delay enters through $\Psi_{\rm even}$. A real $t$ changes their relative amplitudes, whereas a real $\varphi$ changes their relative phases.
+
+Where both components are nonzero the ratio of the two transfer factors is $e^{2t+2i\varphi}$. Their product is independent of the odd terms. For $t=0$ the two circular magnitudes are individually preserved by the odd transfer. In a linear basis the relative phase rotates the components. Detector projections, source inclination and polarization angle can then affect how well this rotation is resolved. A bound on differential amplification cannot be inferred merely by converting the units of a phase coefficient.
+
+\subsection{Comparisons with isotropic and amplitude tests}
+
+Wang, Niu, Zhu and Zhao~\cite{wang} report a velocity-dominated $90\%$ lower bound $M_{\rm PV}>0.09\,\GeV$ from $12$ compact binary coalescences, absorbing the coupling magnitude in the scale convention. Their amplitude-only comparison gives $M_{\rm PV}>10^{-22}\,\GeV$. The large difference within a single analysis indicates how strongly the observable and the frequency dependence matter.
+
+Ng \textit{et al.}~\cite{ng} use $71$ binary black holes from GWTC-3 to constrain frequency-dependent amplitude birefringence. With a comoving distance $d_c$ their amplification exponent is of the form
+\begin{equation}
+ t=\kappa d_c\frac{f}{100\,\mathrm{Hz}} .
+\end{equation}
+They report a shared $\kappa=-0.019^{+0.038}_{-0.029}\,\mathrm{Gpc}^{-1}$ at $90\%$ credibility, and separately $|\kappa|<0.04\,\mathrm{Gpc}^{-1}$. In their mapping $M_{\rm PV}\gtrsim6.8\times10^{-21}\,\GeV$. For $d_c=1\,\mathrm{Gpc}$ and $f=100\,\mathrm{Hz}$, the magnitude bound gives the interval of factors
+\begin{equation}
+ [e^{-0.04},e^{0.04}]\simeq[0.96079,1.04081] .
+\end{equation}
+The factors are reciprocal for either sign of $\kappa$. Interpreting one as a friction distance and applying it equally to both helicities would erase this property.
+
+Zhao, Cao and Wang~\cite{zhao} analyze $65$ O3 binary black holes with the isotropic dispersion convention $\omega^2=k^2\pm2\zeta k^3$ in natural units. Their quoted $90\%$ interval is
+\begin{equation}
+ \zeta\in[-6.33,14.27]\times10^{-17}\,\mathrm m .
+\end{equation}
+An isotropic cubic difference between helicities, a common cubic coefficient in Eq.~\eqref{mdr}, and the angular expansion of a helicity-dependent cubic term describe different restrictions. Matching a power of momentum does not match the operator. Even a proposed monopole correspondence must keep track of $Y_{00}$, the helicity signs, normalization of the phase and the redshift dependence.
+
+No common parity-violation mass limit follows from these studies. To make such a comparison one would have to specify an action, derive the tensor eigenmodes, choose the observer frame, identify the response along each ray and propagate all relevant priors. The availability of $16$ marginal numbers cannot substitute for that derivation.
+
+\section{Sensitivity from published experiments}\label{forecasts}
+\subsection{A comparison in the fitted coordinate}
+
+The peak condition is an inequality on a population parameter only after the history has been specified. To compare it to quoted precisions, choose a profile just above the cut with $\al(0)=1.01a$. In a study with reference index $n_{\rm ref}$ and representative width $\sigma_\Xi$, define
+\begin{equation}\label{proxy}
+ W=\frac{1.01a}{2n_{\rm ref}\sigma_\Xi}.
+\end{equation}
+This is the displacement in $\X$ divided by a published or rescaled width. It would have the interpretation of a displacement in standard deviations for a single normally distributed parameter with known width. Several of the underlying analyses instead fit other parameters and quote asymmetric posterior intervals. We use $W$ only to put the size of the displacement in context.
+
+There is a structural reason to be careful about forecast ellipses near GR. At fixed $x$, the derivatives of the fitted law are
+\begin{equation}
+ \partial_b R=1-e^{-nx},\qquad
+ \partial_n R=(b-1)xe^{-nx}.
+\end{equation}
+For $b=1$ the second derivative in this pair vanishes at every redshift. No collection of distances can then determine $n$ within this parametrization. The column of a local information matrix for that derivative vanishes. A Gaussian approximation that assigns a finite data-only error to both parameters at this point needs justification. Quoting the index used to convert a slope avoids treating it as measured in GR.
+
+\begin{table*}[t]
+\tstart
+\caption{Published sensitivities and the derived width ratios $W$ of Eq.~\eqref{proxy}. The O5 entries use fractional precision evaluated at a unit fiducial. The last three rows include external cosmology. The columns headed by supernova samples describe the three chosen displacements.}\label{widths}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Source and scenario & $n_{\rm ref}$ & Width & Pantheon+ & DESY5 & Union3\\
+\midrule
+O5, spectroscopy~\cite{ofive}&2.7&0.075&0.0359&0.0424&0.0479\\
+O5, photometry~\cite{ofive}&2.7&0.41&0.00657&0.00776&0.00876\\
+ET, spectral binaries~\cite{third}&1.91&0.18&0.0212&0.0250&0.0282\\
+ET and CE, spectral binaries~\cite{third}&1.91&0.06&0.0635&0.0749&0.0846\\
+ET, counterparts~\cite{form}&2.5&0.008&0.364&0.429&0.485\\
+LISA, realistic~\cite{lisa}&2.5&0.023&0.126&0.149&0.169\\
+LISA, optimistic~\cite{lisa}&2.5&0.011&0.264&0.312&0.353\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{O5 and the normalization of a quoted percentage}
+
+Tagliazucchi \textit{et al.}~\cite{ofive} study O5-like samples with $300$ binary black holes. We take the GR rows with $H_0$ free and reference $n=2.7$ from their Tables 1 and 2. Spectroscopic and photometric redshifts give very different sensitivities. The nominal spectroscopic precision of $7.5\%$ is represented by $0.075$ at unity.
+
+For the photometric case, the recovered median is $1.27$ with upper and lower differences $0.67$ and $0.36$. The quoted $41\%$ is relative to that recovered median. Table~\ref{widths} rescales the fraction to unity. Using the literal average half-width $(0.67+0.36)/2=0.515$ would give $W\simeq0.00697$ for Union3 in place of $0.00876$. Both conventions leave the displacement well below the width. Presenting the normalization explicitly matters when asymmetric intervals are broad even under a GR injection.
+
+\subsection{Third-generation ground networks and LISA}
+
+In their spectral analysis, Nanadoumgar-Lacroze \textit{et al.}~\cite{third} model the binary neutron star mass distribution as a spectral redshift indicator. The modified-propagation comparison fixes $H_0$ and $\Omega_m$ and uses a network signal-to-noise threshold of $50$. For reference $n=1.91$ their Tables 1 and 3 give a width of $0.18$ for the Einstein Telescope (ET) configurations and $0.06$ with a $40\,\mathrm{km}$ Cosmic Explorer (CE) added. The latter is a network sensitivity. A CE-only width cannot be read from it.
+
+The counterpart comparison in Eq.~(92) of Belgacem \textit{et al.}~\cite{form} uses $1000$ ET sources together with CMB, baryon acoustic oscillation and supernova information. For fixed $n=2.5$ its width is $0.008$. For the Laser Interferometer Space Antenna (LISA), Table 2 of Ref.~\cite{lisa} gives widths $0.023$ and $0.011$ for the heavy-seed scenario without delay in the realistic and optimistic cases, respectively, also with external information and fixed $n=2.5$.
+
+The $21$ values in Table~\ref{widths} are all below one half. This is a result for the specified offsets. A larger physical slope could give a larger displacement, and a different time dependence could yield a smaller one. Nor are these rows independent measurements to be combined in quadrature. Some rows describe alternative designs, some share cosmological information and some use entirely different redshift inference.
+
+\section{Specified Gaussian distance experiments}\label{gauss}
+\subsection{A simple-hypothesis calculation}
+
+We next choose the statistical experiment directly. The inputs below are assumptions of a calculation, separate from the literature widths. Suppose the EM baseline and redshifts are known. Let $y_i$ be a fractional distance residual with mean zero in GR and mean $\Delta_i=R(z_i)-1$ under the alternative. Take a fixed positive definite covariance $C$ under both hypotheses. Then
+\begin{align}
+ \ln\frac{\mathcal L_\Delta}{\mathcal L_0}
+ &=\boldsymbol\Delta^\top C^{-1}\boldsymbol y
+   -\tfrac12\rho^2,\\
+ \rho^2&=\boldsymbol\Delta^\top C^{-1}\boldsymbol\Delta .
+\end{align}
+The mean log likelihood ratio is $\rho^2/2$ under the alternative and $-\rho^2/2$ in GR. Its variance is $\rho^2$ in either case. Thus $\rho$ is the separation of the two means in units of their common standard deviation for this statistic. It is distinct from the matched-filter signal-to-noise ratio for observing an individual waveform.
+
+At equal redshift and identical independent fractional errors $\sigma$ one obtains
+\begin{equation}\label{gaussian}
+ \rho=\frac{\sqrt N|\Delta|}{\sigma},\qquad
+ N_3=\left\lceil\frac{9\sigma^2}{\Delta^2}\right\rceil
+\end{equation}
+for nonzero $\Delta$. The integer $N_3$ refers to a separation of three, with no specified threshold on a search statistic or adjustment for selecting among alternatives. For unequal redshifts at the same independent error the numerator of $\rho^2$ becomes $\sum_i\Delta_i^2$. The square of a mean shift generally gives a different answer.
+
+\begin{table*}[t]
+\tstart
+\caption{Chosen simple Gaussian experiments with the $n=1.91$ profiles of Table~\ref{examples}. $N$ and the fractional baseline error $\sigma$ are specified here. The last column is the required integer count for the Union3 example under the same independent errors. These rows have no detector response simulation.}\label{budgets}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Illustration & $z$ & $N$ & $\sigma$ & $\rho$ (Pantheon+) & $\rho$ (DESY5) & $\rho$ (Union3) & $N_3$ (Union3)\\
+\midrule
+O5&0.1&10&0.10&0.0200&0.0237&0.0267&126079\\
+ET&1&1000&0.05&1.767&2.086&2.356&1621\\
+CE&1.5&1000&0.05&1.990&2.349&2.653&1279\\
+LISA&1.5&30&0.03&0.574&0.678&0.766&461\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The illustrative budgets in Table~\ref{budgets} use only the two-parameter examples at $n=1.91$. At $z=1.5$ the Union3 shift is approximately $0.00419439$. With $1000$ measurements at fractional precision $0.05$ the resulting separation is $2.653$. Keeping the redshift and changing to $30$ measurements at $0.03$ gives $0.766$. The two labels identify the chosen budgets. No inference about the relative information attainable by two actual instruments follows without a source model and a selection function.
+
+For the ET example, the continuous count before applying the ceiling is about $1620.9941$ for Union3. Rounding the distance first could change the integer. We take the ceiling only after evaluating the full shift. The proximity to an integer highlights the difference between specifying a mathematical experiment exactly and predicting how many usable events a future survey will obtain.
+
+\subsection{A shared calibration and a free baseline}
+
+If there is a Gaussian error common to all fractional residuals with standard deviation $\tau$, take
+\begin{equation}
+ C=\sigma^2 I+\tau^2\boldsymbol 1\boldsymbol 1^\top .
+\end{equation}
+The vector $\boldsymbol 1$ has eigenvalue $\sigma^2+N\tau^2$ and orthogonal directions have eigenvalue $\sigma^2$. For a common shift,
+\begin{equation}
+ \rho^2=\frac{N\Delta^2}{\sigma^2+N\tau^2}.
+\end{equation}
+For $\tau>0$ the limiting separation is $|\Delta|/\tau$. Even an arbitrarily large identical sample cannot achieve three at finite $N$ unless $|\Delta|>3\tau$.
+
+An unknown additive fractional offset can instead be profiled as an unconstrained nuisance parameter. Minimizing the quadratic separation over offsets $u\boldsymbol 1$ gives
+\begin{align}
+ \rho_{\rm prof}^2
+  &=\rho^2-\frac{(\boldsymbol 1^\top C^{-1}\boldsymbol\Delta)^2}
+                   {\boldsymbol 1^\top C^{-1}\boldsymbol 1} .
+\end{align}
+A common shift then disappears completely. With independent equal errors the residual information is the sum of squared deviations of the shifts about their mean divided by $\sigma^2$. This identifies a benefit of redshift diversity quite apart from adding events. A common calibration can mimic a constant fractional effect, while a resolved variation with redshift can survive its removal.
+
+Real distance likelihoods include inclination uncertainty, lensing magnification, peculiar velocities, host ambiguities, detector selection and cosmological uncertainty. These effects need not be Gaussian or independent. Neither a guaranteed detection nor a detector-specific minimum separation follows from the peak theorem. In particular every equal-redshift experiment at the cancellation endpoint has zero separation for Proposition~\ref{counter}, however large its sample.
+
+\section{Verification and its limits}\label{verify}
+\subsection{Data integrity and independent reductions}
+
+The calculation has three distinct inputs to verification. The first is a collection of public release files, papers and landing pages. The second is a set of reduced decimal data including grids, paired draws and fitted summaries. The third is a mathematical specification of the transformations. A proof about a function of the reduced data cannot establish that the correct release file was read. Conversely, a checksum on the release cannot establish the choice of a prior in a change of variables.
+
+The source manifest records the byte lengths, URLs and SHA-256 digests of all $37$ public inputs as captured. All $37$ digests matched, as did all $10$ publisher MD5 values for the Zenodo files. The manifest separates $14$ numerical inputs, $16$ papers and seven web pages. A landing page can change when usage statistics are updated. In particular the version 2 Zenodo page has shown this behavior. An exact snapshot check on a changed page should fail. Numerical retrieval has a separate mode so that such a change does not prevent verification of the data files themselves.
+
+The direct reduction reads named regular members of the releases and parses selection lists as literal data. It does not import a downloaded analysis program. The independent reduction uses sorted streams for the mixtures, renormalized direct multiplication for the densities, bracketing for the folded CDF and QR for the angular solve. It starts from the public numerical inputs and compares products only after computing its own summaries. Both routes use the same event lists and statistical targets. Their agreement tests the translation from a release to a statistic under those choices.
+
+All $12$ fractions agree exactly. The $32$ quantile rows, including the bright grid, agree at the precision relevant here. The largest difference of the folded mantissas in Table~\ref{energy} before rounding is below $8\times10^{-14}$. This check does not turn an interpolated density or finite Monte Carlo quantile into an exact astrophysical observable.
+
+\subsection{Interval arithmetic}
+
+The C++ evaluator uses FLINT/Arb ball arithmetic. Decimal input strings are read directly into balls. A midpoint can propose an ordering of draws, but every adjacent pair must then have strictly separated intervals. The comparison to a cut likewise requires strict interval separation on these samples. A tie would require separate treatment, because the empirical definition includes equality in the failing region. No such decision was left unresolved.
+
+Each execution emits $592$ named quantities. A finite result at precision $P$ must pass a relative accuracy check of at least $P-42$ bits before decimal formatting. This is a guard on arithmetic, not the number of significant observational digits. In particular the output reports deliberately shorter decimal balls. We compare those reports as exact rational endpoints, including their printed radii.
+
+On three hosts, one arm64 and two x86-64, we ran release and AddressSanitizer plus UndefinedBehaviorSanitizer builds at both $256$ and $512$ bits. The $12$ evaluations performed $635\,101$ guard checks each. Release and instrumented outputs matched byte for byte at each host and precision. The $592$ of $592$ interval intersections were nonempty. Independent high-precision or rational evaluations agree for every output. Instrumentation covers the executable linked to prebuilt numerical libraries.
+
+The seven injected errors per configuration concern the factor of two, a forecast width, an inverse power, a unit conversion, mass, helicity and draw running. Three further controls alter the precision, supply a negative index or damage an angular limit. All $84$ injected cases and $36$ external controls failed with their intended diagnostics. The Python verification entry points explicitly reject optimized execution because optimization can remove assertions. The eight programs rejected all $16$ tests with the two optimization levels.
+
+\subsection{Formal statements}
+
+Lean 4.37.1 checked $275$ of $275$ theorems with zero admissions. The $36$ analytical declarations use only standard axioms as needed, namely propositional extensionality, classical choice and quotient soundness. The $239$ closed arithmetic comparisons have no axiom dependencies. Nine supplied and six additional mutations were all rejected. Among the changes tested were a reversal of the distance quotient, replacement of the strict peak cut by a non-strict one, a changed endpoint of the analytic example, and a change of power in an arithmetic comparison.
+
+The general proofs include the integral identity given its derivative and integrability hypotheses, bounds on the positive distance family, the location of the peak, the strict finite-interval equivalence, bounds on the cancelling logarithmic profile, the group-velocity remainder and the directions of scale inequalities. The half-line peak follows immediately from the pointwise upper bound and equality at zero. For the counterexample the formal smallness result controls $\ln R$ directly. Passing to distance uses continuity of the exponential. The proof files do not derive the effective action from a microscopic theory or prove the empirical coverage of any posterior.
+
+\begin{table}[htbp]
+\tstart
+\caption{Closed arithmetic declarations and their operands. The analytical declarations are counted separately.}\label{census}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Comparison & Count\\
+\midrule
+Energy endpoints in two units &144\\
+Exact fractions and cut bounds &12\\
+Published-width ratios &21\\
+Fixed-index gaps &6\\
+Angular rounding tests &16\\
+Pointwise distance containments &40\\
+\midrule
+Total &239\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{census} counts formal statements. Several can depend on the same measurement. A separate parser checks the integer operands and comparison relations in all $239$ statements against the intended reduced quantities. For example, the angular statements establish that an externally computed absolute difference is smaller than half a unit in the last printed decimal. They do not prove that the weights, random draws or matrix decompositions were correct. Those operations are instead compared between the two numerical implementations.
+
+\section{Conclusions}
+
+A peak constraint on conformal running has an exact image in the positive $\X,n$ distance family because the largest magnitude is attained at the observer. The model fixes the sign throughout the interval, and its relaxation index controls the amount of time over which the derivative contributes to the distance. For a general analytic history one can exceed the prescribed peak while recovering the GR distance at the far endpoint. A uniform lower bound on the largest distance shift requires more information, for example an independent lensing condition with the appropriate normalization.
+
+The wide dark-siren posterior includes the GR locus and the small conditional distance shifts considered here. The low weight failing the running cut is understandable from the geometry of the released priors. A preference for a conformal scalar cannot be inferred by taking its complement. Future measurements of a resolved redshift dependence would be especially useful in separating a shift of the absolute calibration from propagation.
+
+The updated cumulative mass limit of $1.92\times10^{-23}\,\eV/c^2$ is reproduced under the LVK mass integration rule. The low-end support in mass affects the last quoted digits. For general dispersion, folding the full signed CDF gives energy boundaries with an explicit probability interpretation. The photon comparison probes a different sector with different coverage. For birefringence the $40$ O4a events constrain a vector of angular coefficients. Phase rotation, differential amplification and a common change of amplitude remain observationally distinct. A combined claim about a fundamental scale would require a theory and a likelihood that connect them.
+
+\section*{Data and code availability}
+
+The accompanying archive contains reduction code, vector figure sources, proof files, interval reports, derived tables and a manifest of the public inputs. The primary numerical sources are the cosmology releases~\cite{datafour,datathree}, the counterpart data~\cite{dccbright} and the LVK Document Control Center releases~\cite{dccthree,dccfour}. The manifest identifies the exact numerical files within these releases. The observational archives and third-party papers remain with their providers. Appendix~\ref{replay} describes the separation between data retrieval and arithmetic replay.
+
+\begin{acknowledgments}
+The author thanks the collaborations for making the data products available and acknowledges the support for the observatories as specified in the releases.
+
+This material is based upon work supported by NSF's LIGO Laboratory which is a major facility fully funded by the National Science Foundation, as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Society for the Promotion of Science (JSPS) in Japan, National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea, Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan.
+
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Checks on quantiles and energies}\label{details}
+\subsection{Ordering before aggregation}
+
+For a draw $(b_i,n_i)$ the ordinate at $x$ is $1+(b_i-1)(1-e^{-n_i x})$. At the origin every draw has the same value. Away from the origin two draws on opposite sides of unity can never cross. For two draws with the same sign of departure, their ordering depends on
+\begin{equation}
+ \frac{|b_i-1|}{|b_j-1|}
+ \frac{1-e^{-n_i x}}{1-e^{-n_j x}} .
+\end{equation}
+The second factor tends to $n_i/n_j$ at small $x$ and to unity at large $x$. If one draw has a larger absolute initial slope but a smaller asymptotic departure, its order must reverse. This is a direct reason for sorting at each redshift independently.
+
+There is at most one such crossing at positive $x$ for distinct indices and nonzero departures. Differentiate the logarithm of the second factor to find
+\begin{equation}
+ \frac{n_i}{e^{n_i x}-1}-\frac{n_j}{e^{n_j x}-1}.
+\end{equation}
+At fixed $x>0$, $n/(e^{nx}-1)$ decreases strictly in $n$. The derivative has the sign of $e^u(1-u)-1$ with $u=nx>0$, which is negative since it vanishes at zero and has derivative $-ue^u$. Thus the ratio is strictly monotone. In contrast, the $c_M$ law is monotone in $c_M$ with the same ordering for every positive $x$. This gives a check on a per-redshift implementation without replacing the full draw calculation.
+
+\subsection{Clearing denominators in a scale test}
+
+Let $A>0$ denote an amplitude magnitude as a number in the appropriate eV units. Put $k=2|\alpha-2|$, a positive integer for the powers used here. If $s$ is the energy unit expressed in eV and $v=E_*/s$, then
+\begin{equation}
+ v^k=\begin{cases}
+  A^{-2}/s^k,&\alpha>2,\\
+  A^2/s^k,&\alpha<2 .
+ \end{cases}
+\end{equation}
+Writing the right side as $p/q$ with positive integer operands, a proposed interval $[l_1/l_2,u_1/u_2]$ of positive values contains $v$ exactly when
+\begin{equation}
+ l_1^k q\le p l_2^k,\qquad
+ p u_2^k\le u_1^k q .
+\end{equation}
+Positivity makes raising to the power order preserving. The generated theorems keep the integer powers in the expressions and use kernel reduction for the comparisons. Applying both units to $72$ amplitude inputs gives the $144$ energy tests. Inputs comprise legacy sign limits, both endpoints when a revised interval straddles zero or a single magnitude envelope otherwise, and the full-grid folded magnitudes. These tests are exact conditional on the decimal values entering them.
+
+\section{Reproducing the numerical boundary}\label{replay}
+
+The archive separates three possible starting points. For a purely arithmetic check the reader can intersect the six deposited interval tables and regenerate the closed comparisons. The analytical and arithmetic proof files can also be checked directly against the indicated Lean version and a matching mathlib installation. Neither step needs the strain data or the event archives.
+
+For a new interval evaluation the cosmology results supply the paired decimal draws and bright grid. They are regenerated from the nine indicated version 2 files. Together with the deposited small summaries they suffice for a fresh numerical evaluation on the frozen decimal inputs. For a new observational reduction, additionally obtain the earlier cosmology data, counterpart CSV and three propagation archives. The latter route permits the independent QR and grid sensitivity checks.
+
+Regenerating floating-point reductions can change a last digit across numerical libraries. For example, in units of $10^{-9}\,\eV^{-1}$ the folded cubic coefficient was recorded as $2.920425202400657$ in one reduction and $2.920425202400656$ in another. An interval describing arithmetic at one of these inputs need not contain the result for the other. The difference is negligible for the reported scale but important for verification. A fresh reduction should regenerate its interval files and its arithmetic statements together. The deposited comparison route retains the deposited decimals.
+
+Each numerical record represents a closed interval with rational decimal endpoints after formatting. For intervals $[l_j,u_j]$ a common enclosure exists if and only if
+\begin{equation}
+ \max_j l_j\le\min_j u_j .
+\end{equation}
+All identifiers must occur exactly once in each file before this test is applied. Ten intersections are singletons. Repeated agreement at higher precision checks numerical stability only within the stated operations. The CDF discretization, the mass boundary, the catalog selection and the validity of the propagation model remain separate scientific questions.
+
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

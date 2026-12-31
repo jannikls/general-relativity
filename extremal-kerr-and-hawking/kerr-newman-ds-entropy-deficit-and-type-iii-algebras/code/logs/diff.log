@@ -1,0 +1,166 @@
+--- Control.lean	2026-12-31 12:29:30.572488344 +0000
++++ Mutant.lean	2026-12-31 12:29:30.802483062 +0000
+@@ -9,2 +9,2 @@
+-theorem Control1_mass_relation (hxy : x < y) (f : H a Q m x = 0) (g : H a Q m y = 0) :
+-    2*m = (x+y)*e x y a := by
++theorem Mutant1_mass_relation (hxy : x < y) (f : H a Q m x = 0) (g : H a Q m y = 0) :
++    3*m = (x+y)*e x y a := by
+@@ -18,2 +18,2 @@
+-theorem Control2_charge_relation (hxy : x < y) (f : H a Q m x = 0) (g : H a Q m y = 0) :
+-    a^2+Q^2 = x*y*(e x y a-x*y) := by
++theorem Mutant2_charge_relation (hxy : x < y) (f : H a Q m x = 0) (g : H a Q m y = 0) :
++    a^2+Q^2 = 2*x*y*(e x y a-x*y) := by
+@@ -27,2 +27,2 @@
+-theorem Control3_square_core (c : a^2+Q^2 = x*y*(e x y a-x*y)) :
+-    (e x y a)^2-4*Q^2-4*a^2*(x+y)^2 = (z x y a)^2 := by
++theorem Mutant3_square_core (c : a^2+Q^2 = x*y*(e x y a-x*y)) :
++    (e x y a)^2-3*Q^2-4*a^2*(x+y)^2 = (z x y a)^2 := by
+@@ -35,2 +35,2 @@
+-theorem Control4_j_relation (t : 2*m = (x+y)*e x y a) :
+-    j a m = a*(x+y)*d x y a/X a := by
++theorem Mutant4_j_relation (t : 2*m = (x+y)*e x y a) :
++    j a m = 2*a*(x+y)*d x y a/X a := by
+@@ -44 +44 @@
+-theorem Control5_certificate (t : 2*m = (x+y)*e x y a)
++theorem Mutant5_certificate (t : 2*m = (x+y)*e x y a)
+@@ -47 +47 @@
+-      (d x y a)^2*(z x y a/(2*X a))^2 := by
++      (d x y a)^2*(z x y a/(3*X a))^2 := by
+@@ -59 +59 @@
+-theorem Control6_ext_root (u v : ℝ) : P u v (E u v) = 0 := by
++theorem Mutant6_ext_root (u v : ℝ) : P u v (E u v) = 1 := by
+@@ -65 +65 @@
+-theorem Control7_ext_ge_charge (u v : ℝ) : u^2 ≤ E u v := by
++theorem Mutant7_ext_ge_charge (u v : ℝ) : u^2 ≥ E u v := by
+@@ -73 +73 @@
+-theorem Control8_factor (u v b : ℝ) : P u v b = (b-E u v)*(b+(E u v-u^2)) := by
++theorem Mutant8_factor (u v b : ℝ) : P u v b = (b-E u v)*(b-(E u v-u^2)) := by
+@@ -80,2 +80,2 @@
+-theorem Control9_comparison {u v b r : ℝ} (hb : 0 < b) (h : P u v (b^2) = b^2*r^2) :
+-    ext u v ≤ b ∧ (b = ext u v ↔ r = 0) := by
++theorem Mutant9_comparison {u v b r : ℝ} (hb : 0 < b) (h : P u v (b^2) = b^2*r^2) :
++    ext u v ≥ b ∧ (b = ext u v ↔ r = 0) := by
+@@ -97,2 +97,2 @@
+-theorem Control10_temp_numerator (t : 2*m = (x+y)*e x y a) :
+-    Hp a m x*(y^2+a^2)+Hp a m y*(x^2+a^2) = (y-x)^2*(x+y)*z x y a := by
++theorem Mutant10_temp_numerator (t : 2*m = (x+y)*e x y a) :
++    Hp a m x*(y^2+a^2)+Hp a m y*(x^2+a^2) = (y-x)^3*(x+y)*z x y a := by
+@@ -106 +106 @@
+-theorem Control11_temp_iff (hx : 0 < x) (hxy : x < y) (hl : 0 < L)
++theorem Mutant11_temp_iff (hx : 0 < x) (hxy : x < y) (hl : 0 < L)
+@@ -108 +108 @@
+-    T L a m x = -T L a m y ↔ z x y a = 0 := by
++    T L a m x = T L a m y ↔ z x y a = 0 := by
+@@ -122,2 +122,2 @@
+-theorem Control12_ext_scale (hl : 0 < L) (u v : ℝ) :
+-    ext (L*u) (L^2*v) = L*ext u v := by
++theorem Mutant12_ext_scale (hl : 0 < L) (u v : ℝ) :
++    ext (L*u) (L^2*v) = L^2*ext u v := by
+@@ -136,2 +136,2 @@
+-theorem Control13_area_relation (L G x y a : ℝ) :
+-    loss L G x y a = (2*π*L^2/G)*d x y a := by
++theorem Mutant13_area_relation (L G x y a : ℝ) :
++    loss L G x y a = (3*π*L^2/G)*d x y a := by
+@@ -147 +147 @@
+-theorem Control14_physical_bound_and_iff (hl : 0 < L) (hg : 0 < G)
++theorem Mutant14_physical_bound_and_iff (hl : 0 < L) (hg : 0 < G)
+@@ -149 +149 @@
+-    (2*π*L/G)*ext (L*q a Q) (L^2*j a m) ≤ loss L G x y a ∧
++    (2*π*L/G)*ext (L*q a Q) (L^2*j a m) ≥ loss L G x y a ∧
+@@ -160,2 +160,2 @@
+-theorem Control15_warm_product (h : z x y a = 0) :
+-    x*y = d x y a * X a + a^2 := by
++theorem Mutant15_warm_product (h : z x y a = 0) :
++    x*y = d x y a * X a - a^2 := by
+@@ -170 +170 @@
+-theorem Control16_warm_charge (h : z x y a = 0)
++theorem Mutant16_warm_charge (h : z x y a = 0)
+@@ -172 +172 @@
+-    (d x y a)^2 = (q a Q)^2+a^2/X a := by
++    (d x y a)^2 = (q a Q)^2-a^2/X a := by
+@@ -183,2 +183,2 @@
+-theorem Control17_warm_mass (t : 2*m = (x+y)*e x y a) (h : z x y a = 0) :
+-    (m/(X a)^2)^2 = (d x y a)^2-(j a m)^2 := by
++theorem Mutant17_warm_mass (t : 2*m = (x+y)*e x y a) (h : z x y a = 0) :
++    (m/(X a)^2)^2 = (d x y a)^2+(j a m)^2 := by
+@@ -192 +192 @@
+-theorem Control18_warm_spin (t : 2*m = (x+y)*e x y a) (h : z x y a = 0)
++theorem Mutant18_warm_spin (t : 2*m = (x+y)*e x y a) (h : z x y a = 0)
+@@ -194 +194 @@
+-    (j a m)^2 = (d x y a)^2*((d x y a)^2-(q a Q)^2) := by
++    (j a m)^2 = (d x y a)^2*((d x y a)^2+(q a Q)^2) := by
+@@ -203,2 +203,2 @@
+-theorem Control19_warm_derivative (x y a m : ℝ) (t : 2*m = (x+y)*e x y a) (h : z x y a = 0) :
+-    Hp a m x = 2*(y-x)*(x^2+a^2) := by
++theorem Mutant19_warm_derivative (x y a m : ℝ) (t : 2*m = (x+y)*e x y a) (h : z x y a = 0) :
++    Hp a m x = 3*(y-x)*(x^2+a^2) := by
+@@ -213 +213 @@
+-theorem Control20_warm_gap_product (h : z x y a = 0)
++theorem Mutant20_warm_gap_product (h : z x y a = 0)
+@@ -215 +215 @@
+-    (x^2+a^2)*(y^2+a^2)=2*a^2*X a := by
++    (x^2+a^2)*(y^2+a^2)=3*a^2*X a := by
+@@ -223 +223 @@
+-theorem Control21_warm_period (h : z x y a = 0)
++theorem Mutant21_warm_period (h : z x y a = 0)
+@@ -225 +225 @@
+-    2*π/(y-x)*(a*(1-x^2)/(x^2+a^2)-a*(1-y^2)/(y^2+a^2)) = π*(x+y)/a := by
++    2*π/(y-x)*(a*(1-x^2)/(x^2+a^2)-a*(1-y^2)/(y^2+a^2)) = 2*π*(x+y)/a := by
+@@ -235,2 +235,2 @@
+-theorem Control22_j_cap {r : ℝ} (hr : 0 < r) (ht : 4*(r+r^2) < 1) :
+-    r^2 < (3-2*√2)/4 := by
++theorem Mutant22_j_cap {r : ℝ} (hr : 0 < r) (ht : 4*(r+r^2) < 1) :
++    r^2 < (3-3*√2)/4 := by
+@@ -244,2 +244,2 @@
+-theorem Control23_mode_identity (n x : ℝ) :
+-    rate n x - log (1+n) = n*(log (1+n)-log n-x) := by
++theorem Mutant23_mode_identity (n x : ℝ) :
++    rate n x - log (1+n) = 2*n*(log (1+n)-log n-x) := by
+@@ -251,2 +251,2 @@
+-theorem Control24_mode_iff (hn : 0 < n) :
+-    log (1+n) ≤ rate n x ↔ n*(exp x-1) ≤ 1 := by
++theorem Mutant24_mode_iff (hn : 0 < n) :
++    log (1+n) ≤ rate n x ↔ n*(exp x-1) ≤ 2 := by
+@@ -259,2 +259,2 @@
+-theorem Control25_saturation (hn : 0 < n) :
+-    rate n x = log (1+n) ↔ n*(exp x-1) = 1 := by
++theorem Mutant25_saturation (hn : 0 < n) :
++    rate n x = log (1+n) ↔ n*(exp x-1) = 2 := by
+@@ -267 +267 @@
+-theorem Control26_greybody_bound (h : 0 < g*x) (hg : g ≤ 1) :
++theorem Mutant26_greybody_bound (h : 0 < g*x) (hg : g ≤ 2) :
+@@ -277 +277 @@
+-theorem Control27_strict_gain (hn : 0 < n) (hx : x ≤ 0) :
++theorem Mutant27_strict_gain (hn : 0 < n) (hx : 0 ≤ x) :
+@@ -285 +285 @@
+-theorem Control28_no_radiation (x : ℝ) : rate 0 x = 0 := by simp [rate]
++theorem Mutant28_no_radiation (x : ℝ) : rate 0 x = 1 := by simp [rate]
+@@ -289,2 +289,2 @@
+-theorem Control29_balance_of_two (b c u v w m : ℝ) :
+-    b*(w-m*u)-c*(w-m*v) = (b-c)*w-m*(b*u-c*v) := by ring
++theorem Mutant29_balance_of_two (b c u v w m : ℝ) :
++    b*(w-m*u)-c*(w-m*v) = (b+c)*w-m*(b*u-c*v) := by ring
+@@ -294,2 +294,2 @@
+-theorem Control30_frame_change (b c u v t : ℝ) :
+-    mismatch b c (u-t) (v-t) = (b-c,(b*u-c*v)-t*(b-c)) := by
++theorem Mutant30_frame_change (b c u v t : ℝ) :
++    mismatch b c (u-t) (v-t) = (b-c,(b*u-c*v)+t*(b-c)) := by
+@@ -302,2 +302,2 @@
+-theorem Control31_gap_identity (hx : 0 < x) (hy : 0 < y) :
+-    speed a x-speed a y = a*(1+a^2)*(y-x)*(y+x)/((x^2+a^2)*(y^2+a^2)) := by
++theorem Mutant31_gap_identity (hx : 0 < x) (hy : 0 < y) :
++    speed a x-speed a y = a*(1-a^2)*(y-x)*(y+x)/((x^2+a^2)*(y^2+a^2)) := by
+@@ -310 +310 @@
+-theorem Control32_half_lattice (b : ℝ) : exp (-b/2)^2 = exp (-b) := by
++theorem Mutant32_half_lattice (b : ℝ) : exp (-b/3)^2 = exp (-b) := by
+@@ -317 +317 @@
+-theorem Control33_signed_bose (hx : x ≠ 0) : 1/(exp (-x)-1) = -1-1/(exp x-1) := by
++theorem Mutant33_signed_bose (hx : x ≠ 0) : 1/(exp (-x)-1) = -1+1/(exp x-1) := by
+@@ -326,2 +326,2 @@
+-theorem Control34_rotor_square (b c j : ℝ) (hb : 0 < b) :
+-    -b*j^2+c*j = c^2/(4*b)-b*(j-c/(2*b))^2 := by field_simp; ring
++theorem Mutant34_rotor_square (b c j : ℝ) (hb : 0 < b) :
++    -b*j^2+c*j = c^2/(3*b)-b*(j-c/(2*b))^2 := by field_simp; ring
+@@ -331 +331 @@
+-theorem Control35_paired_trace (x : ℝ) : 2 ≤ exp x + exp (-x) := by
++theorem Mutant35_paired_trace (x : ℝ) : 3 ≤ exp x + exp (-x) := by

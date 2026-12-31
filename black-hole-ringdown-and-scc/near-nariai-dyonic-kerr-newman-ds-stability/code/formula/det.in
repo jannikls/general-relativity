@@ -1,0 +1,95 @@
+#include "grproof/arb_core.hpp"
+#include <iostream>
+using namespace grproof;
+namespace {
+Arb sq(const Arb &x) { Arb z; arb_sqr(z.v,x.v,precision); return z; }
+Arb unit(int i,int N) { return hull(Arb(i)/N,Arb(i+1)/N); }
+void geometry(const Arb &x,const Arb &c,const Arb &a) {
+  const Arb d=@d@, R=@R@, aa=@aa@, H=@H@;
+  const Arb Y=@Y@, q=@q@, h=@h@, Q=@Q@;
+  const Arb v=@v@, hg=@hg@;
+  const Arb B=@B@, k=@k@;
+  const Arb e=@e@, f=@f@, b=@b@;
+  const Arb P=@P@, A=@A@, Om=@Om@;
+  require(@require@,"chart");
+  require(@require_2@,"v");
+  require(@require_3@,"f,Hq");
+  const Arb T=@T@, Zm=@Zm@, Zt=@Zt@;
+  require(@require_4@,"X envelope");
+  require(@require_5@,"Z envelope");
+  require(@require_6@,"axial");
+}
+struct Certificate {
+  Arb score=@score@;
+  int tests=0;
+  void keep(const Arb &x,const char *label) {
+    if (!(x>0)) throw std::domain_error(std::string(label)+" "+x.str());
+    arb_min(score.v,score.v,lower(x).v,precision);
+    ++tests;
+  }
+  void verify(const Arb &v,const Arb &y,bool tail) {
+    // (D3), after substituting y=vn, w=v^2 and f=1+u-w.
+    const Arb w=@w@, p=@p@, f=@f_2@;
+    const Arb b=@b_2@, u=@u@;
+    // The operator uses h q in W, the polynomial uses f/E = b h q.
+    const Arb H=@H_2@;
+    const Arb t=@t@, l=@l@;
+    const Arb C0=@C0@;
+    const Arb C1=@C1@, C2=@C2@;
+    const Arb C=@C@;
+    const Arb A0=@A0@;
+    const Arb A1=@A1@;
+    const Arb A2=@A2@;
+    const Arb A=@A_2@;
+    const Arb Az=@Az@;
+    const Arb T=@T_2@, d=@d_2@;
+    const Arb J=@J@;
+    require(@require_7@,"discarded terms");
+    const Arb Csq=@Csq@;
+    if (tail) {
+      // n < -.59 forces j=0 or |j| >= .59, by integrality of m.
+      const Arb Z0=@Z0@;
+      require(@require_8@,"axial A");
+      keep(@axial@,"axial determinant");
+      // For |Z| >= .33, X <= -1.5 Z^2. The remaining term in Z^2 is positive.
+      const Arb Amin=@Amin@;
+      require(@require_9@,"nonaxial tail");
+      keep(Csq,"nonaxial determinant");
+      return;
+    }
+    // X<=.023 everywhere. On the first interval A-Az*Z^2 is positive.
+    require(@require_10@,"small Z A");
+    Arb nonpos; arb_min(nonpos.v,lower(J).v,Arb(0).v,precision);
+    keep(@small@,"small Z");
+    for (int i=0;i<36;i++) {
+      const Arb Z=@Z@, z2=@z2@;
+      const Arb U=@U@, a=@a@;
+      require(@require_11@,"quadratic derivative");
+      keep(@large@,"large Z");
+    }
+  }
+};
+}
+int main(int argc,char **argv) {
+  try {
+    require(argc==2 && precision==256,"precision/argument");
+    const int id=std::stoi(argv[1]); require(id>=0 && id<256,"id");
+    int count=0;
+    for (int i=id%16;i<128;i+=16)
+      for (int j=id/16;j<128;j+=16)
+        for (int k=0;k<64;k++) {
+          geometry(@grid_x@,@grid_c@,@grid_a@);
+          ++count;
+        }
+    Certificate cert;
+    const Arb v=@grid_v@;
+    for (int i=id/16;i<2048;i+=16)
+      cert.verify(v,@grid_s@,false);
+    for (int i=id/16;i<1024;i+=16)
+      cert.verify(v,@grid_t@,true);
+    std::cout<<id<<" "<<count<<" "<<cert.tests<<" "<<cert.score.canonical(12)<<"\n";
+  } catch (const std::exception &ex) {
+    std::cerr<<(argc>1?argv[1]:"?")<<" "<<ex.what()<<"\n";
+    return 1;
+  }
+}

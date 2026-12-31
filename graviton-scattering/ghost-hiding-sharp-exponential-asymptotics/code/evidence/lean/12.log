@@ -1,0 +1,40 @@
+Mut12.lean:119:2: error: Tactic `apply` failed: could not unify the conclusion of `sum_congr rfl`
+  Finset.sum ?m.76 ?m.73 = Finset.sum ?m.76 ?m.74
+with the goal
+  (fun j => K a s * R (2 * a) s j) 0 = 2 * K a s * R (2 * a) s 0
+
+Note: The full type of `sum_congr rfl` is
+  (∀ x ∈ ?m.76, ?m.73 x = ?m.74 x) → Finset.sum ?m.76 ?m.73 = Finset.sum ?m.76 ?m.74
+
+case e_a
+a s : ℝ
+ha : 0 < a
+hs : 0 < s
+n : ℕ
+⊢ (fun j => K a s * R (2 * a) s j) 0 = 2 * K a s * R (2 * a) s 0
+Mut12.lean:143:2: error: Type mismatch
+  LT.lt.le (mul_pos (kernel_pos ha hs) (err_pos ha hs n))
+has type
+  0 ≤ K a s * E a s n
+but is expected to have type
+  0 s ≤ 2 * K a s * E (2 * a) s n
+Mut12.lean:153:9: error: Type mismatch
+  LE.le.trans
+    (mul_le_of_le_one_left
+      (LT.lt.le
+        (err_pos
+          (mul_pos
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+              (Eq.refl (Nat.ble 1 2)))
+            ha)
+          hs n))
+      (kernel_max ha hs))
+    (geometric
+      (mul_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl (Nat.ble 1 2)))
+        ha)
+      hs h)
+has type
+  K a s * E (2 * a) s n ≤ (1 / 2) ^ n
+but is expected to have type
+  2 * K a s * E (2 * a) s n ≤ (1 / 2) ^ n

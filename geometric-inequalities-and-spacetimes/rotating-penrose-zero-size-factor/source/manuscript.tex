@@ -1,0 +1,1916 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Universal Zero-Size-Factor Four-Dimensional Rotating Penrose Inequalities and Explicit Small-Spin Bounds}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\D}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\MK}{M_{\mathrm K}}
+\newcommand{\wh}{\widehat x}
+\newcommand{\HH}{m_{\mathrm H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\newcommand{\HI}{Huisken--Ilmanen}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title{Universal Zero-Size-Factor Four-Dimensional Rotating\texorpdfstring{\\}{ }
+Penrose Inequalities and Explicit Small-Spin Bounds}
+\author{Jannik Schilling}
+\noaffiliation
+\date{December 31, 2026}
+\begin{abstract}
+Let $A=4\pi R^2$ be the area of a connected outermost minimal boundary in a maximal,
+axisymmetric, asymptotically flat vacuum exterior. For the class specified below we prove
+$M\ge R/2+0.622J^2/R^3$ and $M^2\ge A/(16\pi)+0.6401(4\pi J^2/A)$,
+where $M$ is ADM energy and $J$ is the conserved axial flux.
+Together with the boundary mass--angular momentum theorem, the first estimate
+gives at least $95.03\%$ of the Kerr comparison mass.
+For $j=|J|/R^2>0$ the shortfall of $(M/R-1/2)/j^2$ from one is at most
+$\min\{19j^{1/3},130j^{1/2},6000j^{2/3}\}$.
+We retain shear and logarithmic mean-curvature energy in weak inverse mean
+curvature flow. Their graph limits define a measure that controls losses even
+at singular times. A one-dimensional variational estimate removes the extra
+size measurement. A joint moment estimate yields the small-spin rates and
+raises the quadratic coefficient to $0.640100000003$.
+Interval arithmetic certifies the finite estimates. The geometric argument
+is analytic. We identify the conditional overlap with a stronger Riemannian
+comparison in the OpenAI preprint of October 5, 2026.
+\end{abstract}
+\maketitle
+
+\section{The mass comparison}\label{intro}
+
+A sphere of fixed area can have a large moment of inertia about a symmetry
+axis. The difficulty for a rotating Penrose inequality is already visible in
+Cauchy's inequality for the angular momentum flux. It places this moment in
+the denominator of the contribution to Hawking mass. A large moment then
+appears to make rotation arbitrarily inexpensive. The shape of the sphere
+and the curvature of its motion are coupled, however. In inverse mean
+curvature flow (IMCF) that coupling can be used to charge part of the cost
+of a large moment to the other positive terms in the mass variation.
+
+We work in geometric units on a three-dimensional initial slice of a
+four-dimensional spacetime. The symbol $M$ denotes the Arnowitt--Deser--Misner
+(ADM) energy in the chosen asymptotic frame. Define
+\begin{equation}\label{units}
+ R=\sqrt{A/(4\pi)},\qquad m=M/R,\qquad j=|J|/R^2,\qquad
+ \MK=\sqrt{\frac{A}{16\pi}+\frac{4\pi J^2}{A}}.
+\end{equation}
+The censorship argument of Penrose \cite{penrose} motivates the area
+benchmark $R/2$. The later rotating refinement, discussed for example
+by Dain, Lousto and Takahashi \cite{dlt} and by Mars \cite{mars},
+uses $\MK$ on the branch $A\ge8\pi|J|$. It is this expression that
+enters our percentage. By a \emph{zero-size-factor} bound we mean a
+bound with no further measurement of circumference, orbit radius or
+flow geometry besides the area and spin in \eqn{units}.
+
+\subsection{Data and conventions}\label{data}
+
+Consider a smooth, orientable, connected initial data set
+$(\mathcal M,g,K)$, complete up to its boundary. We impose the following
+hypotheses throughout the vacuum argument.
+
+\begin{enumerate}
+\item The data are maximal, $\tr_g K=0$, with $R_g=|K|^2$ and
+$\operatorname{div}_g K=0$. An effective isometric circle action preserves
+$K$, has a regular axis and agrees asymptotically with the standard rotation
+of period $2\pi$. Write $\eta$ for its generator.
+\item The manifold is a single exterior region in the sense of
+\HI\ \cite{hi}, henceforth HI, Lemma 4.1. It has one asymptotically
+flat end and a smooth compact connected outermost minimal boundary
+$\Sigma$ of area $A$. There are no other compact minimal surfaces in
+the exterior, including immersed ones.
+\item We require finite ADM energy, HI (0.1)--(0.2) and the end
+conditions (1.5)--(1.6) of Bryden, Khuri and Sokolowsky \cite{bks},
+henceforth BKS, with zero Maxwell fields. In end coordinates of
+radius $d$, the HI estimates read
+\[
+ |g-\delta|\le C/d,\qquad |\partial g|\le C/d^2,\qquad
+ \Ric_g\ge-Cg/d^2 .
+\]
+The differentiated conditions include
+$g-\delta=o_k(d^{-1/2})$, $\partial g\in L^2$ and
+$K=O_{k-1}(d^{-\alpha})$ for $k\ge5$, $\alpha>3/2$, with the
+density integrability in BKS. Subscripts count derivatives, each with
+one additional inverse power. A sufficient common vacuum class is
+$g-\delta=O_5(d^{-1})$, $K=O_4(d^{-2})$ in adapted coordinates.
+\end{enumerate}
+For a homologous enclosing surface $N$, with normal towards the end, set
+\begin{equation}\label{komar}
+ J=\frac1{8\pi}\int_N K(\eta,\nu)\dd A .
+\end{equation}
+The Killing equation and the momentum constraint make the divergence
+of $K(\eta,\cdot)^\sharp$ zero. Thus \eqn{komar} is conserved and agrees
+with the convention of BKS (1.8). Maximality allows nonzero spin. Time
+symmetry would force $K=0$. We impose neither reflection symmetry nor
+vanishing spatial twist.
+
+\begin{remark}[Matter extension]\label{matter}
+The argument also applies with $R_g=16\pi\mu+|K|^2$,
+$\operatorname{div}_g K=8\pi P$, $\mu\ge0$, $P(\eta)=0$ and zero
+Maxwell fields. Retain all exterior and end hypotheses, including
+integrability of $\mu$, the components of $P$ and $P(\eta)$ at the end.
+In this extension we separately require $A\ge8\pi|J|$ and $M^2\ge|J|$.
+The axial condition alone gives no dominant energy inequality
+$\mu\ge |P|$. We use the vacuum area theorem only in vacuum.
+\end{remark}
+
+\subsection{Results}
+
+\begin{mainresult}[Universal bounds]\label{thmA}
+Under the hypotheses of Sec.~\ref{data} the following estimates hold simultaneously.
+\begin{align}
+ M&\ge\frac R2+\max\{0.622,\,0.6401-0.245j^2\}\frac{J^2}{R^3},
+ \label{linear}\\
+ M^2&\ge\frac A{16\pi}+(0.6401+0.0799j^2)\frac{4\pi J^2}{A},
+ \label{quadratic}\\
+ M&\ge0.9503\,\MK .\label{share}
+\end{align}
+The second estimate and the second entry in the maximum are independent
+of the boundary mass--angular momentum inequality.
+\end{mainresult}
+
+\begin{mainresult}[Small spin]\label{thmB}
+On the same class,
+\begin{equation}\label{small}
+ M\ge\frac R2+\bigl(1-\min\{19j^{1/3},\,130j^{1/2},\,6000j^{2/3}\}\bigr)
+ \frac{J^2}{R^3}.
+\end{equation}
+In particular the uniform quadratic estimate improves to
+\begin{equation}\label{combined}
+ M^2\ge\frac{A}{16\pi}+0.640100000003\,\frac{4\pi J^2}{A}.
+\end{equation}
+\end{mainresult}
+
+Every decimal in a theorem is an exact rational. All the lower bounds
+may be maximized. The last digits in \eqn{combined} record a strict
+improvement obtained by joining two estimates with very different
+ranges of effectiveness. They carry no assertion of numerical optimality.
+
+For $j=0$ the area inequality follows from HI. For $j>0$, set
+\begin{equation}\label{deficit}
+ \Delta(j)=1-\frac{m-1/2}{j^2},
+\end{equation}
+where the data are understood. Theorem~\ref{thmB} gives a one-sided upper
+bound on $\Delta(j)$. In particular the excess ratio has lower limit at
+least one along any family with $j\downarrow0$. It can exceed one, and
+we obtain no upper bound for it. Even in exact Kerr,
+\begin{equation}\label{kerrcoef}
+ \frac{\MK/R-1/2}{j^2}=\frac1{1/2+\sqrt{1/4+j^2}}<1\qquad(j>0).
+\end{equation}
+Thus the sharp target for the method is coefficient one in the
+\emph{squared} mass inequality.
+
+The boundary used here has $H=0$. A future marginally outer trapped
+surface (MOTS) satisfies $H+\tr_\Sigma K=0$ in our convention. These
+conditions can differ even on maximal slices. The argument does not
+cover general future trapped boundaries, multiple horizons, exterior
+sources of angular momentum or the replacement of energy by invariant
+rest mass in a boosted frame. We make no rigidity claim.
+
+\subsection{Organization of the proof}
+
+The starting inequality has the form
+\[
+ m-\tfrac12\ \ge\ j^2 L+\tfrac18\int_0^\infty e^{t/2}(2V+a)\dd t .
+\]
+Here $L$ averages the reciprocal of a normalized axial moment, $V$ is
+the Dirichlet energy of $\log H$ and $a$ is integrated squared shear.
+For a round foliation $L=1$. The proof uses the last two terms in two
+different ways. First, a weighted $H^2$ variation and completion of
+squares give a lower bound uniform over all meridional profiles.
+Second, on the branch $m-1/2<j^2$ the same inequality bounds the
+remaining energy by a multiple of $j^2(1-L)$. Transport of a truncated
+moment then bounds $1-L$ in terms of this smaller energy.
+
+Sections~\ref{geometric}--\ref{joint} justify these operations on weak
+leaves. Sections~\ref{variational}--\ref{uniform} establish
+Theorem~\ref{thmA}, and Secs.~\ref{return}--\ref{rates} prove
+Theorem~\ref{thmB}. We give two geometric tests and describe the
+computational evidence separately. The comparison with a sharp
+preprint in Sec.~\ref{overlap} is logically independent of both proofs.
+
+
+\section{Relation to other comparisons}\label{overlap}
+
+\subsection{Area, angular momentum and size}
+
+The Riemannian Penrose inequality was established for a connected
+horizon by HI using weak IMCF and by Bray \cite{bray} via conformal flow,
+with the latter method treating the total area in the multicomponent
+case. See also Bray and Chru\'sciel \cite{bc}. In applying the rotating
+form of Mars \cite{mars}, Sec.~8, (72)--(73), one must distinguish the
+two area branches and the minimum enclosing area from the area of a
+particular trapped surface. Here outward minimization identifies the
+enclosing area with $A$ for our minimal boundary.
+
+Dain's mass--spin theorem \cite{dain}, Theorem 1.1, concerns Brill data
+satisfying his Condition 2.5. We use the boundary result of BKS,
+Theorem 1.1(i), in the range of larger spins. It gives the strict
+$M^2>|J|$ in the vacuum compact-boundary setting, of which we use only
+the weak inequality. The complementary local area estimate is due to
+Dain and Reiris \cite{dr}. For related extremality and shape estimates
+see Dain, Khuri, Weinstein and Yamada \cite{dkwy} and Reiris and
+Gabach Cl\'ement \cite{rg}. The intermediate leaves below need not be
+stable minimal surfaces.
+
+Anglada, Gabach-Clement and Ortiz \cite{ago} and Anglada
+\cite{ang,ang2} developed the flux and size estimates that underlie the
+present approach. For smooth spherical IMCF, Anglada \cite{ang},
+Theorem 3.2 and (21)--(22), (29)--(30), obtains a term
+$J^2/(R_A\mathcal R^2)$ involving a flow radius $\mathcal R$. His
+apparent-horizon result \cite{ang2}, Theorem 3.1, also retains an
+auxiliary radius under additional flow assumptions. Replacing
+$\mathcal R$ by $R_A$ would require a new estimate. Theorem~\ref{thmA}
+bypasses this substitution by estimating a sum of energies. It gives
+no comparable general bound for $\mathcal R$ in isolation.
+
+Jaracz and Khuri \cite{jk}, Theorem 2, (3.5), assume a proper solution
+of the coupled Jang and IMCF system, the charged dominant energy
+condition and specified horizon and density conditions. Their angular
+term in geometric units involves $J^2/(4\mathcal R^2)$.
+Khuri, Sokolowsky and Weinstein \cite{ksw}, Theorem 1.1, (1.8),
+use a matched model area and a horizon-rod integral. Corollary 1.2
+adds constant rod data and an area condition, with a sharp special
+case for actual area matching. Quasilocal circumference estimates
+\cite{aky} and estimates for gravity probe surfaces \cite{lsi}
+have different surface inputs. A universal prefactor can coexist with
+a further length measurement. For instance, Ng \cite{ng}, Theorem 1.1,
+assumes the charged dominant energy condition and a twist-free axial
+field. The factor $3.3701\times10^{-4}$ multiplies the whole square
+root, and the spin denominator still involves $R_\eta$.
+
+\subsection{A sharp Riemannian comparison on an overlapping class}
+
+The October 5, 2026 preprint of OpenAI \cite{openai} states a sharp
+Kerr--Newman inequality. Its Theorem 2.2 has, among other inputs, a
+smooth one-ended rotation exterior with the specified ball-complement
+topology, electrovacuum constraints, positive energy, zero ADM
+momentum, differentiated decay including $K=O_3(d^{-3})$, Coulomb
+asymptotics and conserved total angular momentum. The connected
+future MOTS is outer area minimizing and has no enclosing weakly
+future trapped competitor in the exterior. The physical area condition
+is $A\ge4\pi\sqrt{Q^4+4J^2}$ in its charge notation. That theorem
+does not impose maximality. With vanishing electromagnetic fields its
+mass conclusion reduces to the sharp Kerr comparison. Minimal
+outermostness by itself gives neither the trace condition nor the
+required trapping condition. Weak electromagnetic tails introduce a
+separate distinction between gravitational and total spin \cite{tails}.
+
+There is a closer overlap that survives this boundary distinction.
+Proposition 5.1 of \cite{openai} admits a smooth stable minimal
+boundary and waives strict positivity of scalar curvature for a
+single stable minimal sphere. We spell out the conditional application,
+since a comparison restricted to the two spacetime statements would
+miss it.
+
+\begin{proposition}[Conditional implication]\label{conditional}
+Suppose the axial reduction and Riemannian comparison of
+\cite{openai}, Secs.~3 and 5, hold as stated. Restrict the present
+vacuum data to the rotation exterior and meridian topology of that
+reduction, with all its regularity, potential, asymptotic and energy
+inputs. Then Proposition 5.1 and Corollary 5.2 of that work imply
+$M\ge\MK$ and hence all the numerical conclusions here, without
+imposing a MOTS condition in this Riemannian application.
+\end{proposition}
+
+\begin{proof}
+For this paragraph let $X=|\eta|$, $h$ be the horizontal metric and
+$l=K(\eta/X,\cdot)_{\rm hor}$. Set the electromagnetic potentials to
+zero. In the meridian variables of \cite{openai}, (3.3)--(3.6), the
+angular constraint gives
+\[
+ \D z=X^2 *_h l,\qquad z|_{\rm axis}=\pm2J,\qquad
+ |D_X|^2=|\D z|_h^2/X^4=|l|_h^2 .
+\]
+Indeed the divergence-free horizontal flux on the quotient carries
+one power of $X$ from the orbit measure and one from the generator.
+Integrating the rotated one-form across the meridian gives the jump
+$4J$, up to orientation. Use the polar parity and differentiated
+bounds of Lemma 3.3 there, including the corrected fourth-order
+estimate (3.7).
+
+By Proposition 3.4 and (3.10) there, the polarized metric
+$g_0=h+X^2\D\phi^2$ preserves energy, invariant areas and mean
+curvatures. It has
+\[
+ R_{g_0}\ge R_g=|K|^2\ge 2|l|_h^2.
+\]
+We require its specified smoothness, asymptotic order greater than
+$1/2$ through at least two derivatives and finite ADM energy.
+The first eigenfunction of the stability operator on the polarized
+sphere can be taken positive. Its normalization and simplicity force
+invariance. A negative mode would therefore give a decreasing
+invariant variation, represented by the same curves with the same
+areas for the original metric. Outward minimization rules this out.
+
+In the half-annulus quotient, a simple crossing of the two axis
+sides sweeps out an enclosing cut of area $2\pi$ times its length in
+$X^2h$. Trim a general crossing to its last departure from the first
+side before its first arrival on the other side. Erase loops and
+approximate by simple piecewise smooth arcs. Contacts with the inner
+boundary can be pushed out with arbitrarily small extra length.
+Near an axis endpoint the factor $X$ permits rounding to orthogonal
+incidence with length cost tending to zero. The same lower bound
+therefore holds for rectifiable crossings by approximation.
+Outward minimization gives the length bound $L_0=A/(2\pi)$.
+
+These are the source, stability and crossing requirements of
+Proposition 5.1(i)--(iv) with the other inputs stipulated above.
+Since $L_0/2=R^2\ge2|J|$, Corollary 5.2, (5.22), gives the sharp
+energy comparison. The branch endpoint is reached by the limiting
+strictly subextremal model. Finally set $d_*=1/2+\sqrt{1/4+j^2}$.
+By \eqn{kerrcoef},
+\[
+ 1/d_*\ge 2(\sqrt2-1),\qquad 1-1/d_* = j^2/d_*^2\le j^2.
+\]
+The first bound exceeds both universal linear entries and the second
+is below each small-spin error for $0<j\le1/2$. The quadratic and
+percentage comparisons follow directly.
+\end{proof}
+
+This implication gives no validation of the conformal-cut argument
+of \cite{openai}. Nor do the hypotheses here alone immediately give
+all its end estimates. For example $K=O_4(d^{-2})$ allows
+$X^2|l|=O(1)$, giving only an $O(d)$ estimate on a potential
+difference along an arc of length comparable to $d$. Inclusion at
+that decay remains undecided by this argument. The date on a
+preprint also gives insufficient information to settle first public
+availability or absolute priority.
+
+\subsection{Perturbative and other routes}
+
+An and He \cite{ah,ah26} give a dynamical approach. In particular
+Theorem 2.5, (2.4), of their March 17, 2026 exposition \cite{ah26}
+states, for an axially symmetric vacuum perturbation of Kerr with
+a perturbed MOTS,
+\[
+ A\le 8\pi M\bigl(M+\sqrt{M^2-J^2/M^2}\bigr).
+\]
+On the physical branch this gives $M\ge\MK$. The perturbative regime
+and the Kerr stability qualifications surrounding their Theorems
+2.4--2.5 matter, especially for extension to the full subextremal
+range. Small $j$ alone carries no such norm control.
+
+Xu \cite{xu}, Theorem 1.1, states a sharp comparison under hypotheses
+including a strictly stable outermost MOTS and vacuum exterior.
+One difficulty with the printed argument can be isolated on the
+two-ended Schwarzschild bridge. Write the metric as
+$\D s^2+r(s)^2\D\Omega^2$, and choose $u'=c/r^2>0$ with unit total
+change. This is harmonic, with regular umbilic levels and $R_g=0$.
+At $p=2$ the area derivative in Proposition 6.25, (38), would give
+$\int 2H^2/|\nabla u|\dd A$. Directly,
+\[
+ \frac{\D}{\D u}(4\pi r^2)=8\pi rr'/u'=\int H/|\nabla u|\dd A ,
+\]
+which is negative on the decreasing side. This tests that auxiliary
+formula as printed, also used in (76). The conjecture itself is
+unaffected.
+
+Feng and coauthors \cite{feng} give a quasi-stationary estimate
+involving a spinor and angular velocities. Han and coauthors
+\cite{han} treat several ends in the mass--spin problem. Ellithy
+\cite{ellithy} uses a quasi final state hypothesis. Weighted
+mean-curvature evolution has precedents in smooth Euclidean flow
+\cite{km} and weak hyperbolic flow \cite{gao}. Stability of the
+Riemannian Penrose inequality \cite{dong} concerns a different
+question from control of joint leaf moments.
+
+Our own earlier working calculations already included a
+size-independent weighted estimate, the idea of retaining the
+gradient and shear terms, a joint test and dichotomy, and a
+qualitative cube-root rate. We include the earlier tables for
+comparison. The contributions developed below are the passage
+through concentrating graph energies, the quantitative profile and
+time estimates and the explicit rates, in particular the square-root
+and two-thirds bounds. We claim no absolute priority for a
+size-independent inequality.
+
+
+\section{Axial geometry of weak leaves}\label{geometric}
+
+Rescale lengths by $R$ so the initial area is $4\pi$. Angular
+momentum scales as length squared, hence its magnitude is now $j$.
+The HI exterior hypotheses give an outward-minimizing boundary.
+A negative first eigenvalue of the minimal-surface stability operator
+would give a positive eigenfunction decreasing the area to second
+order under an outward variation. Thus the boundary is stable.
+Theorem 1 of Dain--Reiris \cite{dr} gives
+\begin{equation}\label{branch}
+ 8\pi |J|\le A,\qquad 0\le j\le \tfrac12.
+\end{equation}
+For clarity the first inequality uses the original units. The flux
+normalization is important. In version 2 of \cite{dr} use the twist
+jump following (35). Indeed their (4)--(5) give
+$|\Delta\omega|=2|\int |\eta|K(\eta,\nu)\dd s|=8|J|$ after
+integrating longitude in \eqn{komar}. The overall $1/(8\pi)$ in
+the flux convention is missing from their display (3).
+In the matter extension use Remark~\ref{matter}.
+
+\subsection{Existence, symmetry and topology}
+
+Fill the ball inside $\Sigma$ to obtain a precompact starting set.
+All estimates use the exterior. HI Lemmas 1.6, 4.1--4.2 and Theorems
+2.2, 3.1 furnish the exterior topology of a ball complement, a proper
+unique weak flow with arrival time $u$, connected leaves and the area law
+\begin{equation}\label{area}
+ N_t=\partial\{u<t\},\qquad |N_t|=4\pi r^2,\qquad r=e^{t/2}.
+\end{equation}
+The logarithmic barrier at infinity in the asymptotically flat end
+gives the required subsolution. Uniqueness preserves invariance.
+For elliptic regularization use invariant domains cut off far out by
+the radial barrier in adapted coordinates. Dirichlet comparison gives
+invariance for the regularized graphs as well.
+
+\begin{lemma}\label{poles}
+Every connected enclosing regular $C^1$ leaf has two poles, is a
+sphere and has free circle action off the poles.
+\end{lemma}
+\begin{proof}
+The boundary sphere has an effective action. An element acting
+trivially there fixes an oriented frame, hence is the identity.
+At an isolated fixed point the rotation in the tangent plane has
+index one and absolute weight one, since a nontrivial kernel would
+again fix a frame. Thus the boundary has two poles. The fixed locus
+in the exterior is a smooth one-manifold meeting the boundary
+orthogonally at those points.
+
+If a fixed arc joined the boundary poles, close it through the filling
+ball. A small orbit around an interior point of the arc would link
+the resulting circle once in absolute value. The complement of the
+fixed locus is path connected by codimension two. Moving the orbit
+base along a path to the far end gives a homotopy disjoint from the
+circle. Sufficiently distant orbits stay outside a large ball by
+compactness of the action and have linking number zero. This
+contradiction and properness of the closed fixed locus give an
+escaping axis ray from the boundary.
+
+Each enclosing leaf meets the ray. Its invariant tangent plane at
+a fixed point is the rotation plane, so the index there is one.
+Equivalently one may compute the index in the local equivariant
+graph over that plane. Positivity of the Euler characteristic and
+orientability now give genus zero and exactly two fixed points.
+Away from them an isotropy element fixes the oriented normal and
+the orbit direction and so fixes a frame.
+\end{proof}
+
+\subsection{Coordinates and integrals}
+
+Lift the quotient interval horizontally and use its arclength $s$.
+This removes the connection along the interval even if the ambient
+metric is twisted. The intrinsic metric is
+$\D s^2+\lambda^2\D\phi^2$, with $\lambda=|\eta|$. Set
+\begin{equation}\label{coordinate}
+ x=\lambda/r,\qquad w=\log x,\qquad
+ \D\zeta=\D s/\lambda,\qquad w'=\lambda_s ,
+\end{equation}
+where a prime on a leaf quantity means differentiation in $\zeta$.
+The two poles correspond to infinite ends in this coordinate.
+For invariant integrands write
+\begin{equation}\label{averages}
+ \ell(f)=\frac1{4\pi}\int_{N_t} f\dd A,\qquad
+ \av f=r^{-2}\ell(f)=\frac12\int_{\R}f x^2\dd\zeta,\qquad
+ \int_{\R}x^2\dd\zeta=2 .
+\end{equation}
+Let $B$ be the outward second fundamental form, $H=\tr B$,
+$B^0=B-Hg_{N_t}/2$, and $\K$ the intrinsic Gauss curvature.
+Use $D$ for a tangential gradient, $v=D\log H$ and $l=(\log H)'$.
+In the orthonormal meridian and orbit frame,
+\begin{equation}\label{mixed}
+ \sigma=B_{\phi\phi}-B_{ss},\qquad
+ |B^0|^2=\sigma^2/2+2B_{s\phi}^2 .
+\end{equation}
+There is no principal-direction assumption. The basic scalar quantities are
+\begin{align}
+ W&=\ell(H^2),& S&=\ell(R_g),& a&=\ell(|B^0|^2),&
+ V&=\ell(|v|^2)=\tfrac12\int l^2\dd\zeta,\label{energy}\\
+ \HH&=\tfrac r2(1-W/4),& X&=\av{x^2},&
+ N&=2X=\int x^4\dd\zeta,& \rho&=e^{-3t/2}.\label{moments}
+\end{align}
+Here $N$ without a subscript is a number. HI Geroch Monotonicity
+Formula 5.8 and Lemma 7.4 give monotonicity of $\HH$ and
+\begin{equation}\label{asymptotic}
+ \tfrac12\le\HH\le m,\qquad W\le4(1-1/r),\qquad
+ \lim_{t\to\infty}X=\tfrac23 .
+\end{equation}
+For the last assertion use the $C^1$ spherical blowdown of HI (7.5).
+The leading rescaled Killing field is the standard unit rotation.
+The limiting average of $\sin^2\theta$ is $2/3$. We need no rate.
+
+\begin{lemma}[Weighted curvature]\label{gauss}
+On almost every leaf, for a bounded locally absolutely continuous
+$\Psi(\zeta)$ with limits $\Psi_\pm$ and $\Psi'w'\in L^1$,
+\begin{equation}\label{W1}
+ \ell(\Psi\K)=\frac{\Psi_-+\Psi_+}{2}
+                    +\frac12\int\Psi'w'\dd\zeta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+HI (5.17)--(5.19) and Lemmas 5.4--5.5 give $C^1\cap W^{2,2}$
+graphs with integrable Gauss curvature. On compact free-orbit
+subintervals use a quotient chart. The graph function is independent
+of longitude, so Fubini gives one-variable $W^{2,2}$ regularity.
+Arclength is a regular change of parameter. Smooth the curve in
+$C^1\cap W^{2,2}$ and lift. For the smooth metric
+$\K\lambda=-\lambda_{ss}$. Strong $L^2$ convergence of second
+fundamental forms gives $L^1$ convergence of determinants, proving
+the formula distributionally. At the ends invariant normal
+coordinates express the surface as a $C^1$ graph tangent to the rotation
+plane. Thus the entry and exit slopes of $\lambda$ are $+1,-1$.
+Integration by parts on truncated intervals gives \eqn{W1} with both
+pole terms after exhaustion.
+\end{proof}
+
+In particular $\ell(\K)=1$. For the tests used below, spatially
+constant parts have zero derivative near the poles. The remaining
+factors vanish at least as $x^2$. The derivative $w'$ is bounded on
+each finite slab for fixed data by the ambient bounds on $\nabla\eta$.
+Equations \eqn{averages} and \eqn{energy} then control terms with
+$l$ by Cauchy's inequality. These checks are needed when the test
+itself depends on $H$.
+
+\section{Compactness and the graph energy measure}\label{passage}
+
+The two uses of dissipation require opposite directions of estimate.
+An upper evolution inequality can discard negative concentrations.
+A lower evolution inequality must keep track of their magnitude.
+We first prove a passage result for linear pairings, then retain
+the quadratic energy in the graph equality.
+
+\subsection{A common sequence on time slabs}
+
+Use the downward-oriented translating hypersurfaces in
+$\mathcal M\times\R$ of HI Sec.~5,
+\[
+ P_i(t)=\{(p,z):z=(u_i(p)-t)/\eps_i\},\qquad \eps_i\downarrow0.
+\]
+Their normal speed is $1/H_i$, $H_i>0$. Choose a smooth
+nonnegative cutoff $\varphi(z)$ compactly supported in $(2,4)$
+of integral one. Let $\ell_i$ denote graph integration divided by
+$4\pi$, without a cutoff. For fixed data and $0<t<T$, the support
+misses the graph boundary. HI (5.3)--(5.8) give a fixed compact
+spatial region in the slab, uniform area and mean-curvature bounds,
+and
+\begin{equation}\label{slab}
+ b_i^*(t)=\ell_i\bigl(\ind_{[2,4]}(z)
+           (|B_i|^2+|D\log H_i|^2)\bigr),\qquad
+ \int_0^T b_i^*(t)\dd t\le C_T .
+\end{equation}
+Here $B_i$ is the second fundamental form of a three-dimensional
+graph. In particular \eqn{slab} is an integrated estimate.
+
+Use the diagonal selection of HI (5.10)--(5.14). For almost every
+$t$ the graphs converge locally in $C^1$ to $N_t\times\R$. First
+variation identifies the weak limit of $H_i$. HI (5.13) supplies
+convergence of the $\varphi$-weighted squared norms. To compare in
+one Hilbert space, take common graph charts, a square partition of
+unity and multiply by the square roots of the cutoff and surface
+densities. Weak convergence and convergence of norms give strong
+$L^2(\varphi)$ convergence along the selected sequence. The
+subsequence in HI (5.12) alone could depend on time. Include auxiliary
+cutoffs positive on successively larger compact subslabs of $(2,4)$
+in the diagonal selection. This gives local strong convergence even
+where the first cutoff vanishes. HI Lemma 5.1 gives $H>0$ almost
+everywhere on almost every slice.
+
+\begin{lemma}[Passage of linear pairings]\label{P}
+Let $U_i$ be $B_i$ or $D\log H_i$, with corresponding horizontal
+cylindrical field $U$. Suppose measurable tensor coefficients $c_i$
+are uniformly bounded, supported in a compact subslab and converge
+strongly in chart $L^2$ to $c$ on almost every converging slice.
+Then
+\begin{equation}\label{pair}
+ I_i(t)=\ell_i(c_i:U_i)\ \longrightarrow\
+ I(t)=\frac1{4\pi}\int_{N_t\times\R} c:U\dd A\dd z
+ \quad\text{in } L^1(0,T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a time in the common full-measure set and a number $\Lambda>0$.
+Consider only indices with $b_i^*(t)\le\Lambda$. Every subsequence
+of those indices has a further weakly convergent subsequence on
+the smaller charts. Differentiating the normal weakly identifies
+the limit of $B_i$ as in HI (5.17)--(5.18).
+
+For the logarithmic gradients subtract the medians of $\log H_i$
+on connected common charts. Uniform chart Poincar\'e and Rellich
+give a subsequence converging in $L^2$ and almost everywhere after
+subtraction. The medians are bounded above by the bound on $H_i$.
+If a subsequence of medians tended to $-\infty$, bounded convergence
+would force the limiting mean curvature to vanish on the chart.
+This contradicts positivity. Restore a finite limiting median and
+exponentiate to identify the limit as $\log H$ by weak mean-curvature
+convergence. This is the compactness argument of HI Lemma 5.2
+applied to any energy-bounded subsequence. Both tensor limits have
+zero vertical entries. Strong convergence of $c_i$ now determines
+every cluster value of the pairings along these indices.
+
+For measurability one can take the least positive integer $k(t)$
+such that $b_i^*(t)\le k(t)$ infinitely often. It is finite almost
+everywhere by Fatou and \eqn{slab}. The defining events are countable
+intersections of countable unions. Choose the first qualifying index
+past each integer. The scalar pairings on these measurable selections
+converge to $I$. Squared limit norms may likewise be represented by
+the supremum of dual tests over a countable dense family on compact
+slabs. Slice lower semicontinuity and Fatou give time-integrable
+limit energy. Thus $I\in L^2(0,T)$, and the $I_i$ are uniformly
+bounded there in $L^2$.
+
+The crucial truncation is
+\[
+ \ind_{\{b_i^*\le\Lambda\}}(I_i-I)\longrightarrow0
+ \quad\text{almost everywhere}.
+\]
+It holds also at times with only finitely many qualifying indices.
+Its absolute value is bounded by $C_T\sqrt{\Lambda}+|I|$.
+The complementary set has measure at most $C_T/\Lambda$. On that
+varying set Cauchy's inequality bounds the integral of
+$|I_i|+|I|$ by $O_T(\Lambda^{-1/2})$. Apply dominated convergence
+at fixed $\Lambda$, then send $\Lambda$ to infinity.
+\end{proof}
+
+For later use the same argument gives lower bounds on sums of
+squares. Test $|U_i|^2\ge 2U_i:C-|C|^2$ against nonnegative continuous
+weights with bounded smooth ambient space-time tensors $C$ projected
+tangentially. Apply Lemma~\ref{P} and take the supremum by density
+in the limiting finite measure on compact slabs. For a sum take
+a tuple of test tensors. Strongly converging bounded additive terms
+may be included in the fields being squared. This argument needs
+no convergence in norm of the graph shear.
+
+\subsection{An equality before lower semicontinuity}
+
+Let $Z$ be the tangential projection of the vertical unit vector onto
+$P_i(t)$ and put $\Pi=g_{P_i}-Z^\flat\otimes Z^\flat$.
+The tensor $\Pi$ need not be a projection before passage to the
+cylinder. Its use removes the limiting horizontal trace. In fact
+\begin{equation}\label{expand}
+ E_i=|B_i-H_i\Pi/2|^2
+   =|B_i|^2-H_i^2/2+H_i B_i(Z,Z)+H_i^2(|\Pi|^2-2)/4 .
+\end{equation}
+The last two terms vanish after integration against $\varphi$ and
+time tests. The first uses Lemma~\ref{P} with strong $H_i$ and the
+horizontal tensor limit, the second $C^1$ convergence and the
+curvature bound. This remains true with bounded multipliers satisfying
+the same strong convergence, since the products with $H_i$ still
+converge strongly. The tensor in the square tends weakly on
+energy-bounded slices to horizontal $B^0$. Moreover $Z\perp e_\phi$
+for the orbit unit vector, so
+$|B_i(e_\phi,e_\phi)-H_i/2|\le\sqrt{E_i}$.
+
+\begin{proposition}[Graph energy identity]\label{measure}
+On the open time axis there is a positive locally finite measure
+$\D b$ with
+\begin{align}
+ \D b&=\lim_i\ell_i\bigl(\varphi(|D\log H_i|^2+E_i)\bigr)\dd t
+       \ \ge (V+a)\dd t,\label{graphlimit}\\
+ \D D&:=8r^{-1}\D\HH=2\D b+(S-a)\dd t .\label{W2}
+\end{align}
+The limit is local weak star convergence of measures. In particular
+\begin{align}
+ \D D&\ge\D b+S\dd t,\qquad
+ \D D\ge(2V+a+S)\dd t,\label{W2a}\\
+ \int_{(0,\infty)} r\dd D&\le8(m-\tfrac12).\label{total}
+\end{align}
+\end{proposition}
+\begin{proof}
+Local compactness follows from \eqn{slab} and \eqn{expand}. Take
+a diagonal measure limit. The preceding duality argument gives
+\eqn{graphlimit}. To identify it, retain the equality of HI (5.1)
+on the graphs. With $v_i=D\log H_i$ its derivative is
+\begin{align*}
+ \frac{\D}{\D t}\ell_i(\varphi H_i^2)
+  ={}&\ell_i\bigl(\varphi[H_i^2-2|B_i|^2-2\Ric_i-2|v_i|^2]\bigr)\\
+    &+\ell_i(H_i\partial_{\nu_i}\varphi-2D\varphi\cdot v_i),
+\end{align*}
+where $\Ric_i$ is the ambient product Ricci curvature on $\nu_i$.
+Horizontal normal convergence removes the first cutoff term.
+For the second, the limiting tangential cutoff gradient is vertical.
+Apply Lemma~\ref{P} to pair it with the horizontal limit of $v_i$.
+Using \eqn{expand} and testing in time therefore gives
+\[
+ \D W=-2\D b-2\ell(\Ric_g(\nu,\nu))\dd t .
+\]
+Only now use the two-dimensional Gauss equation,
+\[
+ 2\Ric_g(\nu,\nu)=R_g-2\K+H^2/2-|B^0|^2.
+\]
+Lemma~\ref{gauss} gives
+$\D W=-2\D b+(2-S-W/2+a)\dd t$. Differentiate
+$\HH=r(1-W/4)/2$ in bounded variation (BV) to obtain \eqn{W2}.
+This determines every subsequential limit on the interior.
+Both estimates in \eqn{W2a} follow from \eqn{graphlimit}.
+Exhaustion and \eqn{asymptotic} give \eqn{total}.
+\end{proof}
+
+The negative sign of the leaf shear in \eqn{W2} is essential.
+The inequality $\D b\ge a\dd t$ absorbs it once. On the singular part,
+$\D D_{\rm s}=2\D b_{\rm s}$. At an atom the mass increase is the
+difference of the one-sided BV traces. The statement also allows
+singular continuous time dependence. No mass contribution at zero is
+required. A lower bound for leaf dissipation alone would leave the
+concentration term in a lower variation estimate uncontrolled.
+
+
+\section{Two weighted variations}\label{joint}
+
+We need an upper estimate for a weighted curvature and a lower
+estimate for a joint moment. We use $h_w=xh_x$ and $F_w=xF_x$, with
+the other variables held fixed. All differentiations are first made
+on smooth translating graphs. The inequalities in time are
+distributional on $(0,\infty)$.
+
+\begin{proposition}[Weighted upper variation]\label{upper}
+Let $h=h(x)$ be nonnegative and bounded, smooth in $x^2$ near the
+axis and smooth elsewhere for the moment. For $Q=\ell(hH^2)$,
+\begin{equation}\label{W3}
+ \D Q\le\mathcal R_h\dd t,\quad
+ \mathcal R_h=\ell\bigl(2h\K-h(R_g+|B|^2)-2h|v|^2
+               -2Dh\cdot v+\tfrac12 h_w H\sigma\bigr).
+\end{equation}
+The initial right trace of $Q$ is zero and its singular derivative is
+nonpositive.
+\end{proposition}
+\begin{proof}
+On the graphs extend $h(|\eta|/r)$ independently of $z$. In normal
+motion the area element has derivative equal to itself, and
+\[
+ \dot H_i=-\Delta_{P_i}(1/H_i)-(|B_i|^2+\Ric_i)/H_i .
+\]
+Integrating by parts, with graph indices suppressed on the fields,
+gives
+\begin{align*}
+ \frac{\D}{\D t}\ell_i(\varphi hH^2)
+  ={}&\ell_i\bigl(\varphi[h(H^2-2|B|^2-2\Ric_i)
+                   -2h|v|^2-2Dh\cdot v]\bigr)\\
+    &+\ell_i\bigl(\varphi[H\partial_\nu h+H^2\partial_t h]\bigr)
+     +\ell_i\bigl(h[H\partial_\nu\varphi-2D\varphi\cdot v]\bigr).
+\end{align*}
+Here $\partial_t$ fixes the ambient point. The cutoff terms vanish
+as in Proposition~\ref{measure}. Lemma~\ref{P} applies to the mixed
+derivative. Lower semicontinuity of the two squared terms, multiplied
+by their negative weights, gives the upper inequality. Strong
+convergence of $H_i$ and convergence of the graphs handle the
+remaining terms. For the limiting cylinder the Killing equation
+gives
+\[
+ \partial_\nu\log\lambda
+  =-\av{\nabla_{e_\phi}e_\phi,\nu}=B_{\phi\phi},\qquad
+ \partial_t h=-h_w/2 .
+\]
+Thus the two derivatives of $h$ combine to
+$h_wH(B_{\phi\phi}-H/2)=h_wH\sigma/2$. Apply the Gauss equation
+on the cylinder to obtain \eqn{W3}. An integrable upper density
+makes $Q$ locally BV by subtracting its primitive and using
+monotonicity. The bound $0\le Q\le\|h\|_\infty W$ and
+\eqn{asymptotic} give the zero trace.
+\end{proof}
+
+\subsection{Transport with small mean curvature}
+
+Set $y=r^2H^2/4$, so $\av y=W/4\le1$. For the next result take
+$F=F(x,y,t)$ smooth in $x^2$ at the axis with locally bounded
+derivatives of the orders used below. Suppose $F_y\ge0$,
+$F,F_w=O(y)$ as $y\downarrow0$ on compact ranges and
+\begin{equation}\label{MF}
+ |F_y|+2|yF_{yy}|\le M_F(t)
+\end{equation}
+on the whole quadrant, with $M_F$ continuous and locally bounded.
+We will use only a function linear in $y$ and a $C^2$ cubic
+truncation. All cutoff parameters are fixed before the graph limit.
+
+\begin{proposition}[Joint lower variation]\label{lower}
+For $G=\av{F(x,y,t)}$, there is a locally BV representative with
+\begin{align}
+ \D G\ge{}&
+ \left[\frac12\ell(F_y\K)-\frac12\av{yF_y}
+       -\frac12\ell(F_{xy}Dx\cdot v)+\av{F_t}
+       -\frac12\sqrt{a\av{F_w^2/y}}\right]\dd t
+       -\frac12 M_F\dd D .\label{W4}
+\end{align}
+The quotient is extended continuously at $y=0$.
+\end{proposition}
+
+\begin{proof}
+Differentiate $r^{-2}\ell_i(\varphi F)$. The growth of the graph
+area cancels the derivative of $r^{-2}$. The orbit direction is
+tangential by invariance. Consequently the material derivatives are
+\begin{equation}\label{material}
+ \dot x=x(B_{\phi\phi}/H-1/2),\qquad
+ \dot y=y-\tfrac12 r^2 H\Delta_{P_i}(1/H)
+            -\tfrac12 r^2(|B_i|^2+\Ric_i).
+\end{equation}
+The transport in $x$ pairs $F_w/H$ with the orbit component of
+$B_i-H_i\Pi/2$. This coefficient is bounded and strongly convergent
+on each finite slab. Its vanishing factor at the axis permits
+continuous extension of the contracted expression. Lemma~\ref{P}
+gives precisely the cylindrical pairing. Since
+$|B_{\phi\phi}-H/2|\le|B^0|$ and $r^2\av{|B^0|^2}=a$,
+\[
+ \left|\av{(F_w/H)(B_{\phi\phi}-H/2)}\right|
+ \le\tfrac12\sqrt{a\av{F_w^2/y}} .
+\]
+There is no concentration loss in this term.
+
+For the Laplacian in \eqn{material}, $Dy=2yv$ and integration by
+parts give the contribution
+\[
+ -\tfrac12\ell_i\bigl(\varphi[(F_y+2yF_{yy})|v_i|^2
+       +F_{xy}Dx\cdot v_i]+F_yD\varphi\cdot v_i\bigr).
+\]
+The last pairing vanishes by Lemma~\ref{P}. The normal cutoff term
+$r^{-2}\ell_i(F\partial_\nu\varphi/H)$ vanishes by strong bounded
+convergence of $F/H$ and horizontal normal convergence. In
+$-\ell_i(\varphi F_y|B_i|^2)/2$ use \eqn{expand}. The
+$-H_i^2F_y/4$ term cancels the positive $yF_y/r^2$ term. The errors
+vanish by the multiplier form of \eqn{expand}. The remaining two
+quadratic contributions, in $E_i$ and $|v_i|^2$, together have
+lower bound $-M_F\dd b/2$ in the limit, by \eqn{MF} and
+\eqn{graphlimit}.
+
+The limiting Ricci contribution is
+\[
+ -\tfrac14\ell(F_yR_g)+\tfrac12\ell(F_y\K)
+ -\tfrac12\av{yF_y}+\tfrac14\ell(F_y|B^0|^2).
+\]
+Drop the last, nonnegative, term. Since $R_g\ge0$, the combined
+scalar and graph cost is at most
+\[
+ M_F\left(\tfrac12\D b+\tfrac14 S\dd t\right)
+ \le\tfrac12 M_F\dd D .
+\]
+This proves \eqn{W4}. A distributional lower bound by a locally
+finite signed measure gives the asserted local BV property.
+\end{proof}
+
+\subsection{Corners and endpoints}\label{corners}
+
+In \eqn{W3} we use bounded piecewise smooth profiles with finitely
+many positive knots and bounded one-sided logarithmic slopes. Smooth
+locally in $\log x$ using an even mollifier. Pass to the leaf formula
+at fixed smoothing scale and then send the scale to zero on compact
+time slabs. On a level set of positive surface measure $Dx=0$ almost
+everywhere there. The tangential derivative terms thus have an
+unambiguous limit. For the normal term the symmetric limit picks
+the mean of the one-sided slopes. This respects every convex slope
+constraint satisfied by both traces. We will take the comparison
+kernel to be zero at knots if necessary. No uniform margin for
+smoothed profiles is inferred from a mesh calculation.
+
+For \eqn{W4} use the same procedure in $x$. The slope in the
+transport cost has a symmetric limiting value between its two
+traces. Locally uniform bounds and dominated convergence apply,
+including to $F=f_0(x)y$ below since $\av y\le1$. The cubic function
+of $y$ used later is $C^2$, as required by the calculation. One
+can take spatial smoothings of the nonnegative cutoff preserving
+its supremum bound. The estimates never require an unweighted
+bound for $1/H$.
+
+We integrate at common Lebesgue points avoiding atoms, called
+generic endpoints below. The inequalities for BV representatives
+follow by approximation from smooth time tests. Singular changes
+have the stated signs or are charged to the indicated measure.
+In particular no use is made of a smooth-obstacle coincidence
+formula at a general weak jump.
+
+\section{A variational estimate for the mass}\label{variational}
+
+\subsection{Flux and the two positive remainders}
+
+For $j>0$, conservation of \eqn{komar} and
+$R_g\ge |K|^2\ge2K(e_\phi,\nu)^2$ give
+\begin{equation}\label{flux}
+ 2(8\pi j)^2\le\int_{N_t}R_g\dd A\int_{N_t}\lambda^2\dd A,\qquad
+ \int_{N_t}\lambda^2\dd A=2\pi r^4 N,\qquad
+ S\ge\frac{16j^2}{r^4 N}.
+\end{equation}
+The divergence theorem applies to the enclosing $C^1$ leaves. The
+first factor of two comes from the two equal off-diagonal entries
+of $K$. By \eqn{W2a} and \eqn{total},
+\begin{equation}\label{A1}
+ m-\tfrac12\ge j^2 L+\tfrac18\int_0^\infty r(2V+a)\dd t,\qquad
+ L=\int_0^\infty\frac{\rho}{X}\dd t
+  =\int_0^\infty\frac{2\rho}{N}\dd t.
+\end{equation}
+The first term is the flux mechanism of \cite{ang}. We now use the
+other two terms to control the derivative cost of an axial weight.
+
+\begin{lemma}[Weighted dissipation]\label{squares}
+Take a fixed bounded positive profile $h$ as in
+Sec.~\ref{corners}. Set $p=-h_w\ge0$, $u_*=j^2e^{-2t}$ and suppose
+\begin{equation}\label{kernel}
+ p^2\le16h^2+2h/u_*,\qquad
+ K_{u_*}^2=p-\frac{2u_*p^2}{1+8u_*h}\ge0 .
+\end{equation}
+Then with $D_{u_*}=\int K_{u_*}^2 w'^2\dd\zeta$,
+\begin{equation}\label{A2}
+ m-\tfrac12\ge j^2\int_0^\infty
+      \rho\bigl(2/N+D_{u_*}-2h(0)\bigr)\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $[\eps,T]$ with generic endpoints the right side of
+\eqn{A1} can first be restricted by positivity. Add to it
+\[
+ j^2[\rho Q]_\eps^T-
+ j^2\int_\eps^T \rho(\mathcal R_h-3Q/2)\dd t\le0
+\]
+by \eqn{W3}. Drop the favorable terminal term. The lower-end
+contribution tends to zero as $\eps\downarrow0$.
+The new scalar term $hR_g$ is nonnegative. Divide the remaining
+density inside $\ell$ by $j^2\rho$ and use $j^2\rho/r=u_*$.
+Apart from $-2h\K$, the shear and mean-curvature terms are bounded
+below by
+\[
+ 2hH^2+\tfrac12pH\sigma+
+             \bigl(\tfrac h2+\tfrac1{16u_*}\bigr)\sigma^2 .
+\]
+Here \eqn{mixed} retains the full multiplicity of the nonnegative
+mixed square. Multiplication by $32h$ gives
+\[
+ (8hH+p\sigma)^2+(16h^2+2h/u_*-p^2)\sigma^2\ge0.
+\]
+It suffices to check this determinant condition at the largest
+allowed spin and the smallest height in each constant-slope cell.
+The gradient terms satisfy
+\[
+ \bigl(1/(4u_*)+2h\bigr)|v|^2+2Dh\cdot v
+      \ge-\frac{4u_*}{1+8u_*h}|Dh|^2.
+\]
+By \eqn{W1} and the meridian metric,
+\[
+ -2\ell(h\K)=-2h(0)+\int p w'^2\dd\zeta,\qquad
+ \ell(|Dh|^2)=\tfrac12\int p^2w'^2\dd\zeta .
+\]
+Together these give \eqn{kernel} and \eqn{A2}. Move the integrable
+constant to the left before exhausting the time axis by monotone
+convergence.
+\end{proof}
+
+\subsection{From two poles to one scalar variable}
+
+At each time put $F_*=\max x$. For a lower kernel $0\le k\le K_{u_*}$
+define
+\begin{equation}\label{two}
+ T(F)=\int_0^F k(x)\sqrt{F^2-x^2}\dd x,\qquad
+ B_k(F)=\frac{1+\sqrt2 T(F)}F .
+\end{equation}
+
+\begin{lemma}\label{paths}
+Every leaf above satisfies $2/N+D_{u_*}\ge B_k(F_*)^2$.
+\end{lemma}
+\begin{proof}
+Write $F=F_*$. Choose any maximum and apply the chain rule to a
+primitive of $k(x)\sqrt{F^2-x^2}$ along each of the paths to the
+poles. Each total variation is at least $T(F)$, even with several
+local extrema. Since $x'=xw'$,
+\begin{equation}\label{twopath}
+ 2T(F)\le\int k(x)|x'|\sqrt{F^2-x^2}\dd\zeta
+       \le\sqrt{D_{u_*}(2F^2-N)}.
+\end{equation}
+Continuity at the poles and \eqn{averages} give $0<N<2F^2$.
+The two-denominator Cauchy inequality yields
+\[
+ \frac2N+D_{u_*}\ge\frac2N+\frac{4T(F)^2}{2F^2-N}
+ \ge\frac{(\sqrt2+2T(F))^2}{2F^2}.
+\]
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/paths.pdf}
+\caption{Left, the two variations in \eqn{twopath} on a schematic
+meridian with more than one local maximum. Right, the square-root
+factors for the two endpoints of a radius interval $[a,b]$. Both
+integrals stop at $a$. The dashed continuation is discarded even
+at $F=b$.}\label{figpaths}
+\end{figure}
+
+Since $\int_0^\infty\rho\dd t=2/3$, a sufficient condition for the
+coefficient $c$ of $j^2$ in $m-1/2$ is
+\begin{equation}\label{A3}
+ B_k(F)\ge s_c:=\sqrt{3c/2+2h(0)}\qquad (0<F<\infty).
+\end{equation}
+If \eqn{A3} is available only in a time interval it gives the
+pointwise integrand bound $3c/2$ there inside the parentheses
+of \eqn{A2}. Changing the lower kernel from one interval to another
+is legitimate because the differentiated profile $h$ stays fixed.
+
+
+\section{Certification on the entire radius axis}\label{certificate}
+
+\subsection{Integer data and analytic tails}
+
+The nine profiles in the accompanying \texttt{weights} directory
+are part of the proof. A file has three rows. The header gives
+$J_*,c,h_n,n$, the second row $x_0,\ldots,x_n$, and the third
+$p_0,\ldots,p_{n-1}$. Divide every integer except $n$ by $10^9$.
+Here $J_*$ bounds the dimensionless spin. The tests require
+$0=x_0<x_1<\cdots<x_n=30$, $p_0=0$, $p_i\ge0$, $h_n>0$.
+Proceed backwards from $x_n$ by
+\begin{equation}\label{profile}
+ h(x)=
+ \begin{cases}
+ h_1,&0\le x\le x_1,\\
+ h_{i+1}+p_i\log(x_{i+1}/x),&x_i\le x\le x_{i+1},\quad 1\le i<n,\\
+ h_n(30/x)^2,&x\ge30 ,
+ \end{cases}
+ \qquad h_i=h(x_i).
+\end{equation}
+The six earlier profiles have $h_n=0.0002$ and the other three
+$h_n=0.000005$. For the analytic tail $p=2h$, so the determinant
+condition follows from $4h^2\le16h^2+2h/u_*$ and the kernel
+square is $2h(1+4u_*h)/(1+8u_*h)>0$. On a finite cell the
+determinant is checked using $h_{i+1}$ and $J_*^2$. The kernel
+square decreases with $u_*$ and increases with $h$. For $u_*\le q^2$
+one may therefore use
+\begin{equation}\label{cellkernel}
+ k_i(q)=\sqrt{p_i-\frac{2q^2p_i^2}{1+8q^2h_{i+1}}}
+\end{equation}
+on the open cell, and zero on the tail and at knots. The radicands
+are checked. For the zero-parameter calculation in
+Sec.~\ref{uniform} the kernel $k_i(0)$ is used with a separate loss
+estimate. No bound $u_*\le0$ is imposed there.
+
+The profiles were selected using floating-point constrained
+optimization with variables $\sqrt{p_i}$ and a common height $s$
+for trial radii. The objective $2h(0)-s^2$ comes from \eqn{A3}.
+Extra logarithmic intervals towards the axis allow small changes
+there without moving the whole profile. The selection calculation
+is dispensable once the integer data are specified. Its heuristic
+cost used a trial factor $1.06$. The rigorous loss below uses $1.07$.
+
+\subsection{Two finite coverings}
+
+\begin{lemma}[Common truncation]\label{cut}
+Let $k$ be a nonnegative step function supported on $[0,30]$.
+For $0<a\le F\le b$ a lower bound for $B_k(F)$ is the smaller
+of the values at $v=1/a$ and $v=1/b$ of
+\begin{equation}\label{concave}
+ v+\sqrt2\int_0^a k(x)\sqrt{1-v^2x^2}\dd x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Truncation at $a$ decreases the integral in \eqn{two} divided by
+$F$. At $v=1/F$ it gives \eqn{concave}. The second derivative of
+the radical in the interior is $-x^2(1-v^2x^2)^{-3/2}$. Concavity
+extends by continuity to the endpoint and is preserved by positive
+integration. A concave function lies above its endpoint chord.
+\end{proof}
+
+For the first covering start with $[0.7,30]$. With $z=x/F$, use
+the primitive
+\[
+ P_F(x)=\tfrac F2(z\sqrt{1-z^2}+\arcsin z),\qquad P_F(F)=F\pi/4 .
+\]
+Accumulate its differences on cells cut at $a$ for \emph{both}
+endpoints as in Fig.~\ref{figpaths}. Endpoints and cuts are compared
+as integers before evaluation, so equality does not involve a
+decision between overlapping balls. Accept a box only if both
+lower bounds strictly exceed $s_c$ for every row of the test.
+Otherwise bisect at an interior integer in the fixed-point units.
+An unresolvable box fails the test. For $F\le0.7$ use $1/F$ alone.
+For $F\ge30$ discard $1/F$ and use the integral at $30$ by
+monotonicity. This covers the two unbounded ends of the calculation
+in the logarithmic radius.
+
+The second implementation uses rational knots, differences of
+logarithms and the complementary primitive
+\[
+ C_F(x)=\tfrac12\bigl(F\arccos(x/F)-x\sqrt{1-(x/F)^2}\bigr)
+ \quad(0\le x\le F),
+\]
+extended by zero for $x>F$. It calculates the integral from $x$ to
+$F$. Define $I(F)=B_k(F)-1/F$. As $F$ increases the domain grows
+and the integrand increases pointwise. Hence throughout $[a,b]$,
+\begin{equation}\label{rectangle}
+ B_k(F)\ge 1/b+I(a).
+\end{equation}
+Start from $[2/3,30]$ and bisect rationally. The outside tests are
+$3/2>s_c$ and $I(30)>s_c$. This proof needs no concavity or shared
+mesh with the first one.
+
+\begin{table}[tb]
+\centering
+\caption{Whole-axis certificates. The two counts refer to accepted
+intervals in the common-truncation and rectangle proofs. The last
+two columns give strict lower bounds for the rectangle margins in
+the interior and on the right tail. The ten timed rows share one
+covering. The entry $0.622$ is their header floor.}\label{cells}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Profile&$n$&$J_*$&$c$&First&Second&Interior&Right tail\\
+\midrule
+\texttt{legacy0}&46&0.1&0.581&101&745&$4.27\times 10^{-6}$&0.00848\\
+\texttt{legacy1}&46&0.15&0.577&90&649&$2.76\times 10^{-6}$&0.00864\\
+\texttt{legacy2}&46&0.2&0.573&113&867&$6.30\times 10^{-6}$&0.00815\\
+\texttt{legacy3}&46&0.25&0.5675&114&906&$3.60\times 10^{-6}$&0.00812\\
+\texttt{legacy4}&46&0.305&0.5605&114&908&$3.53\times 10^{-6}$&0.00806\\
+\texttt{legacy5}&46&0.5&0.533&116&926&$6.53\times 10^{-7}$&0.00794\\
+\texttt{full}&159&0.5&0.5801&208&2329&$2.74\times 10^{-7}$&0.000420\\
+\texttt{new}&197&0.5&0.6401&720&15822&$2.66\times 10^{-9}$&0.0000662\\
+\texttt{timed}&160&0.316&0.622&387&5872&$1.22\times 10^{-7}$&0.000115\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Finite profile inequalities]\label{finite}
+The profiles of Table~\ref{cells} satisfy the shear condition for
+$j\le J_*$. Inequality \eqn{A3} holds for their step kernels with
+$q=J_*$ for the first seven profiles, $q=0$ for \texttt{new} and
+the ten pairs $(q_i,c_i)$ in \eqn{bins} for \texttt{timed}.
+\end{proposition}
+\begin{proof}
+Apply the two coverings just described to \eqn{profile} and
+\eqn{cellkernel}. The finite comparisons use outward enclosures in
+Arb \cite{arb}, at 256 and 512 bits for the first covering and
+192 bits for the second. The accepted counts and strict lower
+margins in Table~\ref{cells} are obtained by \texttt{src/profile.py}
+and \texttt{checks/independent.py}. Both procedures check the two
+tails. In the first one a floating conversion records the minimum
+for display only after strict ball comparisons. In the second one
+\eqn{rectangle} is compared directly to the target using balls.
+The integer input checks and the enclosed comparisons for all
+eighteen tests are included with the tables.
+\end{proof}
+
+As a check on normalization, the first six profiles give the
+full-range linear bound $0.533$. In successive intervals up to
+$j=0.305$ from the first five rows, squaring gives the coefficient
+$c+c^2j_{\min}^2$ with $j_{\min}$ the preceding breakpoint, initially
+zero. These five floors are
+\[
+ 0.581,\quad 0.58032929,\quad 0.5803874025,\quad
+ 0.58038225,\quad 0.580135015625 .
+\]
+On $[0.305,0.5]$, $j-1/4-0.58j^2$ is concave and positive at
+both ends. Thus BKS completes the earlier quadratic floor $0.58$.
+Its crossing with $m^2\ge j$ at $j=1/[2(1+\sqrt{0.42})]$ gives
+a mass fraction above $0.9417$. The \texttt{full} row by itself
+gives $0.5801$ in the linear bound. The two remaining rows exploit
+the time dependence in different ways.
+
+\section{Universal coefficients and the Kerr fraction}\label{uniform}
+
+\subsection{The cost of a nonzero parameter}
+
+For \texttt{new} put $s=s_{0.6401}$. The finite slopes satisfy
+$p_i\le0.47$. For $0\le z\le0.47/4$,
+\[
+ \sqrt{1-2z}\ge1-1.07z ,
+\]
+since the right side is positive and $(1.07)^2 z<0.14$. Taking
+$z=p_i u_*$ in the lower bound obtained by dropping $8u_*h$
+from the denominator in \eqn{kernel} yields
+$K_{u_*}\ge\sqrt{p_i}(1-1.07p_i u_*)$. The analytic tail can be
+omitted. Since $\sqrt{1-x^2/F^2}\le1$, Proposition~\ref{finite} gives
+\begin{equation}\label{cost}
+ B_{K_{u_*}}(F)\ge s-\Lambda u_*,\qquad
+ \Lambda=1.07\sqrt2\sum_{i=1}^{n-1}(x_{i+1}-x_i)p_i^{3/2}.
+\end{equation}
+The finite enclosures give
+\[
+ s>1.3857,\qquad \Lambda<0.30716,\qquad
+ s-\Lambda/4>0,\qquad 4s\Lambda/7<0.245 .
+\]
+For orientation, $s\simeq1.3857527962$,
+$\Lambda\simeq0.3071507792$ and $4s\Lambda/7\simeq0.2432200292$.
+Positivity in \eqn{cost} allows squaring before dropping
+$\Lambda^2u_*^2$. Inserting the result in \eqn{A2}, using
+$\int\rho\dd t=2/3$ and $\int\rho e^{-2t}\dd t=2/7$, gives
+\begin{align}
+ m-\tfrac12
+ &\ge j^2\left[\tfrac23(s^2-2h(0))-\tfrac47s\Lambda j^2\right]
+ \ge (0.6401-0.245j^2)j^2 .\label{A4}
+\end{align}
+The decay $u_*=j^2e^{-2t}$ accounts for the second moment factor.
+Freezing the parameter at its maximum throughout time would lose it.
+
+For $j\le1/2$ the last coefficient is at least $0.57885>0.57$.
+Retaining this weaker positive floor when squaring the excess gives
+\[
+ m^2-\tfrac14=(m-\tfrac12)+(m-\tfrac12)^2
+ \ge 0.6401j^2+((0.57)^2-0.245)j^4 .
+\]
+This proves \eqn{quadratic} since $(0.57)^2-0.245=0.0799$.
+No boundary mass theorem entered this step.
+
+\subsection{One weight in ten intervals}
+
+For $j\le0.316$ take \texttt{timed}. Change variables to
+$z=e^{-3t/2}$ and split $(0,1]$ into tenths. In the $i$th
+interval $u_*=j^2 z^{4/3}\le q_i^2$ with
+\begin{align}
+ q_i&=0.316(i/10)^{2/3},\qquad 1\le i\le10,\nonumber\\
+ 10^4(c_1,\ldots,c_{10})
+   &=(6332,6314,6293,6270,6246,6220,6193,6163,6116,6068).
+ \label{bins}
+\end{align}
+These are ordered by increasing $z$. The weight and its initial
+height in \eqn{A2} are the same in all intervals. Only the estimate
+\eqn{cellkernel} varies. There are therefore no internal endpoint
+terms. Since $\rho\dd t=-2\dd z/3$, Proposition~\ref{finite} and
+Lemma~\ref{paths} give
+\[
+ m-\tfrac12\ge j^2\frac1{10}\sum_{i=1}^{10}c_i=0.62215j^2.
+\]
+
+For $0.316\le j\le0.5$ use $m^2\ge j$ from BKS or the assumption in
+Remark~\ref{matter}. The function
+$j-(1/2+0.622j^2)^2$ is concave, with endpoint values above
+$0.00003186$ and $0.07031$, respectively. Positivity of $m$
+proves the remaining part of \eqn{linear}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/share.pdf}
+\caption{Lower bounds on the ratio to the Kerr mass. The linear
+curve uses $0.622$, the dashed curve the standalone $0.6401$
+quadratic coefficient. The rising curve uses $m^2\ge j$. Its
+lower portion is clipped. The dot locates the lower of the two
+split values used in the proof.}\label{figshare}
+\end{figure}
+
+\subsection{Proof of the percentage in Theorem~\ref{thmA}}
+
+Divide the two lower bounds by the dimensionless Kerr mass.
+For $c=0.622$ and $b=0.316$ the relevant functions are
+\[
+ f(j)=\frac{1/2+cj^2}{\sqrt{1/4+j^2}},\qquad
+ g(j)=\sqrt{\frac{j}{1/4+j^2}} .
+\]
+On $[0,b]$, $f$ decreases because $c(1+2b^2)<1$.
+On $[b,1/2]$, $g^2$ increases since its derivative has the sign
+of $1/4-j^2$. Squaring positive rationals at the split gives
+$f(b)>0.9503355$ and $g(b)>0.9503834$. Rounding down proves
+\eqn{share} and completes Theorem~\ref{thmA} upon restoring $R$.
+
+The two inputs play distinct roles in Fig.~\ref{figshare}.
+At $j=1/2$ the standalone quadratic coefficient $0.6401$ would give
+only $\sqrt{0.82005}$ as a fraction of $\MK$. The linear bound
+$0.622$ alone also gives less than $0.9503$ there. The percentage
+uses the larger-spin estimate as well.
+
+
+\section{Small spin and returns to a bounded radius}\label{return}
+
+The estimate for small spin starts from \eqn{A1} again. It will
+control the axial moment in a time average with no pointwise
+roundness hypothesis. Throughout the next three sections a time
+integral with unspecified limits is over $(0,\infty)$.
+
+\subsection{The remaining energy}
+
+There is nothing to prove in \eqn{small} if $j=0$ or
+$m-1/2\ge j^2$. In the complementary branch let
+\[
+ 0<j,\qquad m-\tfrac12<j^2,\qquad \gamma=1-L .
+\]
+Equations \eqn{flux} and \eqn{total} give $\int rS\dd t\ge8j^2L$
+and
+\begin{equation}\label{B1}
+ 0\le L\le1,\qquad \int r\dd D\le8j^2,\qquad
+ \int r(a+V)\dd t\le8j^2\gamma .
+\end{equation}
+The last inequality follows by subtracting the scalar term using
+\eqn{W2a}. The full measure need not carry the factor $\gamma$.
+We exploit that factor only where we estimate the remaining energy.
+In this branch $\Delta(j)\le\gamma$ by \eqn{A1}.
+
+\begin{lemma}[Returns]\label{window}
+In every open interval of length one in positive time, the times
+with $F_*<5$ have positive measure.
+\end{lemma}
+\begin{proof}
+Use $h=(1+z^2)^{-1}$, $z=x/(5/2)$ and $p=-h_w$. In \eqn{W3}
+discard the nonpositive scalar term. Since $p\le2h$, the mixed
+term in $H\sigma$ is absorbed by $h(H^2+\sigma^2)/2$. Maximize
+$-2h|v|^2-2Dh\cdot v$ to obtain $|Dh|^2/(2h)$. Lemma~\ref{gauss}
+gives
+\begin{equation}\label{returnweight}
+ \D Q\le(2-D_0)\dd t,\qquad
+ D_0=\int k^2 w'^2\dd\zeta,\qquad
+ k^2=p-\frac{p^2}{4h}=\frac{z^2(2+z^2)}{(1+z^2)^3}.
+\end{equation}
+Here $D_0$ is local to this return estimate. Since $0\le Q\le4$,
+the integral of $D_0$ over a unit interval is at most six by
+approximation with generic endpoints. On the other hand
+\eqn{twopath} implies
+\[
+ D_0\ge2\left(\int_0^{F_*}k(x)\sqrt{1-x^2/F_*^2}\dd x\right)^2 .
+\]
+The right side increases with $F_*$. At $F_*=5$ divide $[0,2]$
+in the $z$ variable into $n=256$ equal intervals $[a_i,b_i]$.
+A lower sum for the integral is
+\begin{equation}\label{sum}
+ G_n=\frac5n\sum_{i=1}^n
+ \frac{a_i\sqrt{2+a_i^2}}{(1+b_i^2)^{3/2}}\sqrt{1-b_i^2/4}.
+\end{equation}
+Using left endpoints for increasing factors and right endpoints
+for decreasing ones gives $2G_{256}^2>7.05$. This finite comparison
+is checked by ball arithmetic and independently by downward integer
+square roots applied to squared rational summands. If $F_*\ge5$
+almost everywhere on the interval the upper bound six is violated.
+\end{proof}
+
+\subsection{A ramp and two bands}
+
+Let $b_0(t)=e^{t/4}$. To avoid ambiguity at the origin set $f_0=0$
+for $x\le5$, and elsewhere put
+\[
+ f_0=\min\{1,\log^2(x/5)\},\qquad p_0=(f_0)_w,\qquad
+ q=\av{f_0y},\qquad I=\int p_0w'^2\dd\zeta .
+\]
+The derivative satisfies $0\le p_0\le2$ and $p_0^2\le4f_0$.
+This last inequality is the reason for the square in the ramp.
+
+\begin{lemma}[Large orbits]\label{shell}
+For $U=\int_{6<x<12}w'^2\dd\zeta$,
+\begin{equation}\label{B3}
+ \int b_0 U\dd t\le1000j^2,\qquad
+ \int_{\{F_*>6\}}b_0\dd t\le4000j^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{lower} with $F=f_0y$ and $M_F=1$.
+By \eqn{W1} the curvature and gradient cross terms sum to
+\[
+ \tfrac14\int p_0(w'^2-w'l)\dd\zeta
+ \ge I/8-V/2 .
+\]
+The transport cost is at most $\sqrt{qa}\le(q+a)/2$, by the
+squared derivative bound. The other costs are $q/2$ and $\D D/2$.
+Since $(V+a)\dd t\le\D D$, we may use the relaxed inequality
+\begin{equation}\label{B2}
+ \D q+q\dd t\ge (I/8)\dd t-\tfrac32\D D .
+\end{equation}
+In particular the transport cost has not been replaced by a term
+of order $\sqrt a$ independent of $q$.
+
+For a generic starting time $t$ choose a common Lebesgue point
+$t'<t+1$ with $t'>t$, $F_*(t')<5$ and no endpoint atom.
+Lemma~\ref{window} allows this choice. Then $q(t')=0$. Multiplying
+\eqn{B2} by $e^t$ and integrating forward gives
+\[
+ 0\le q(t)\le(3e/2)D([t,t+1]).
+\]
+Here $D(E)$ denotes the mass of $\D D$ on $E$. Integrating the
+window bound by Tonelli gives
+$\int b_0q\dd t\le(3e/2)\int b_0\dd D$, since $b_0$ increases.
+Also $b_0(t)q(t)\to0$ at late generic times by \eqn{B1}.
+Multiply \eqn{B2} by $b_0$. Integration by parts leaves
+$b_0-b_0'=3b_0/4$ on the $q$ term. Dropping the favorable initial
+term gives
+\begin{equation}\label{ramp}
+ \int b_0 I\dd t\le12(1+e)\int b_0\dd D<360j^2 .
+\end{equation}
+
+On $6<x<12$ one has $p_0\ge2\log(6/5)>0.36$. This proves the
+first assertion. Whenever $F_*>6$ the band $5.5<x<6$ is crossed
+twice. The total variation of $x$ on this band is at least one.
+By Cauchy and $\int x^2\dd\zeta=2$, the integral of $w'^2$ there
+is at least $1/2$. On this band $p_0\ge2\log(11/10)>0.19$.
+Use \eqn{ramp} again and $360/(0.19/2)<4000$.
+\end{proof}
+
+This controls the time spent with large maximum radius. It gives
+no bound for the untruncated moment on those exceptional times.
+
+\section{A joint moment at low mean curvature}\label{moment}
+
+\subsection{Spatial cutoff and curvature truncation}
+
+Let $\delta_0>0$, $\delta=\delta_0/b_0$, and define
+\begin{align}
+ f(x)&=
+ \begin{cases}
+  x^2,&0\le x\le6,\\
+  6(12-x),&6<x<12,\\
+  0,&x\ge12 ,
+ \end{cases}
+ &g(z)&=1-(1-z)_+^3,\label{cutoffs}\\
+ F&=f(x)g(y/\delta), &G&=\av F,\qquad
+ \theta=\frac3\delta(1-y/\delta)_+^2 .\label{test}
+\end{align}
+Write $\wh=\min(x,6)$ and
+$P=\int_{x<6}\theta x'^2\dd\zeta$ in this section.
+Then $f\le\wh^2\le36$, $|f_w|\le72$, $F_y=f\theta$ and $F_t\ge0$.
+The test records the actual moment for $x\le6$ and $y\ge\delta$.
+Its derivative in the remaining region will control the discarded
+part of the moment.
+
+By \eqn{W1} with $\Psi=f\theta$ and $y'=2yl$, the curvature and
+spatial cross terms of \eqn{W4} sum to
+\begin{equation}\label{cross}
+ \tfrac14\int\bigl\{f_w\theta w'^2+
+               (2fy\theta_y-f_w\theta)w'l\bigr\}\dd\zeta.
+\end{equation}
+On $x<6$ this is the integral of
+$\theta x'^2/2+x x'(y\theta_y-\theta)l/2$.
+For $z=y/\delta\le1$, $y\theta_y-\theta=-3(1-z)(1+z)/\delta$,
+so $(y\theta_y-\theta)^2\le12\theta/\delta$ everywhere. Young's
+inequality and $x^2\le36$ give the lower bound
+\[
+ P/4-(108/\delta)\int_{x<6}l^2\dd\zeta .
+\]
+On $6<x<12$, use $|f_w|\le72$, $f\le36$ and the separate bounds
+$\delta\theta\le3$, $2\delta|y\theta_y|\le3$. The loss is at most
+\[
+ \delta^{-1}\int_{6<x<12}(54w'^2+81|w'l|)\dd\zeta
+ \le\delta^{-1}\left(95U+41\int_{6<x<12}l^2\dd\zeta\right).
+\]
+Since these regions are disjoint, the $l^2$ cost over both is at
+most $216V/\delta$. Corner values are covered by Sec.~\ref{corners}.
+The transport term is bounded by $36\sqrt{3a/\delta}$ because
+$g(z)^2\le3z$ for $z\ge0$.
+
+\begin{lemma}[The omitted moment]\label{agmon}
+With $d_0=\av{\wh^2(1-g(y/\delta))}$,
+\begin{align}
+ \tfrac12\av{yf\theta}&\le P/8+6\delta+51\sqrt V,\label{ag1}\\
+ d_0^2&\le\tfrac43\delta P+1152V,\qquad
+ X\le G+d_0\quad\text{if } F_*\le6 .\label{B4}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $u_0=\wh\sqrt\theta$, which vanishes at both ends of the
+meridian. The derivative of the positive part in $\sqrt\theta$
+satisfies $|(\sqrt\theta)'|\le2\sqrt{3/\delta}|l|$. Thus
+\[
+ \|u_0\|_2^2\le6/\delta,\qquad
+ \|u_0'\|_2^2\le2P+1728V/\delta.
+\]
+Indeed the derivative of $\wh$ contributes only on the inner
+region, and the other term uses $\wh^2\le36$ and $\int l^2=2V$.
+Integrating $(u_0^2)'$ from both ends of the line and adding the
+absolute estimates gives the two-ended Agmon inequality
+$\sup u_0^2\le\|u_0\|_2\|u_0'\|_2$. Consequently
+\begin{equation}\label{sup}
+ (\delta\sup u_0^2)^2\le12\delta P+10368V .
+\end{equation}
+The support of $\theta$ has $y\le\delta$, so the left side of
+\eqn{ag1} is at most $\delta\sup u_0^2/2$. Use
+$\sqrt{3\delta P}\le P/8+6\delta$ and $\sqrt{10368}<102$.
+Also $1-g(y/\delta)\le\delta\theta/3$. The estimate for $d_0$
+follows upon division of \eqn{sup} by nine. On the indicated good
+leaves $f=\wh^2=x^2$ everywhere.
+\end{proof}
+
+\subsection{The combined cost}
+
+A separate estimate of each derivative in \eqn{MF} would be wasteful.
+For $0\le z=y/\delta\le1$,
+\[
+ \delta(\theta+2|y\theta_y|)
+ =3(1-z)^2+12z(1-z)=3+6z-9z^2\le4 .
+\]
+Thus $M_F=144/\delta$ includes the full factor $f$. Combining
+the graph and scalar cost with the $l^2$ cost gives at most
+$(72+216)\dd D/\delta\le301\dd D/\delta$. Substitution of
+\eqn{cross} and \eqn{ag1} into \eqn{W4} now proves
+\begin{equation}\label{B5}
+ \D G\ge\left(\frac P8-6\delta-51\sqrt V
+        -36\sqrt{3a/\delta}-\frac{95U}{\delta}\right)\dd t
+        -\frac{301}{\delta}\dd D .
+\end{equation}
+The single cubic test is used both in \eqn{B4} and in \eqn{B5}.
+In particular the small-curvature estimate uses energy generated
+by the same variation that transports the truncated moment.
+
+\subsection{Integration and reciprocal moments}
+
+\begin{proposition}\label{average}
+In the branch of \eqn{B1}, define
+\begin{equation}\label{E}
+ E=24\delta_0+204j+\frac{97500j^2}{\delta_0}
+                    +\frac{353j\sqrt\gamma}{\sqrt{\delta_0}},
+ \qquad \D\omega=\tfrac32\rho\dd t,\qquad B_*=\int d_0\dd\omega .
+\end{equation}
+Then for generic $t$,
+\begin{align}
+ G(t)+\tfrac18\int_t^\infty P\dd t&\le\tfrac23+E,
+ &\int P\dd t&\le8(\tfrac23+E),\label{B6}\\
+ B_*^2&\le16\delta_0(\tfrac23+E)+13824j^2,
+ &\gamma&\le12000j^2+\tfrac32(E+B_*).\label{B7}
+\end{align}
+\end{proposition}
+\begin{proof}
+By $f\le x^2$ and \eqn{asymptotic}, $\limsup G\le2/3$ at
+infinity. Integrate \eqn{B5} to late generic times. We have
+$\int b_0^{-1}\dd t=4$, $\int r^{-1}\dd t=2$ and
+$\int b_0/r\dd t=4$. Hence $\int6\delta\dd t=24\delta_0$,
+and Cauchy's inequality gives
+\[
+ 51\int\sqrt V\dd t\le51\sqrt{8j^2\cdot2}=204j,\qquad
+ 36\int\sqrt{3a/\delta}\dd t
+ \le36\sqrt{96j^2\gamma/\delta_0}.
+\]
+The second bound retains the smaller energy in \eqn{B1}.
+Use $36\sqrt{96}<353$, $b_0\le r$, \eqn{B3} and
+$301\cdot8+95\cdot1000=97408<97500$ for the remaining terms.
+This proves the first inequality of \eqn{B6}. The second follows
+by letting the initial time decrease to zero since $G\ge0$.
+
+The measure $\D\omega$ has mass one and density at most $3/2$.
+Apply Cauchy to $B_*$ and use \eqn{B4}, $\delta\le\delta_0$ and
+\eqn{B6} to get
+\[
+ B_*^2\le 2\delta_0\int P\dd t+1728\int V\dd t
+        \le16\delta_0(\tfrac23+E)+13824j^2 .
+\]
+By \eqn{B3}, the bad probability $\omega(F_*>6)$ is at most
+$6000j^2$. On the good times take the tangent
+$1/X\ge3-9X/4$ at $X=2/3$, and on the bad times use zero.
+Since $X\le G+d_0$ on good times and both summands are nonnegative,
+\[
+ L=\tfrac23\int X^{-1}\dd\omega
+ \ge 2(1-6000j^2)-\tfrac32(\tfrac23+E+B_*).
+\]
+Subtract from one to finish \eqn{B7}. In particular this proof never
+integrates the untruncated $X$ on the bad set.
+\end{proof}
+
+
+\section{Explicit rates and the combined floor}\label{rates}
+
+\subsection{Two choices of the curvature scale}
+
+First let $s=\sqrt j\le1/340$ and choose $\delta_0=50j$. Using
+$\gamma\le1$ in \eqn{E} gives
+\[
+ E\le(24\cdot50+204+97500/50)s^2+(353/\sqrt{50})s
+    \le 3354s^2+50s\le60s .
+\]
+This uses $3354/340+50<60$. Equation \eqn{B7} then gives
+\[
+ \frac{B_*^2}{s^2}\le800\left(\frac23+\frac{60}{340}\right)
+                 +\frac{13824}{340^2}<26^2,\qquad
+ \frac{\gamma}{s}\le\frac{12000}{340^3}+\frac32(60+26)<130 .
+\]
+In this range $\Delta(j)\le130\sqrt j$. For $s\ge1/340$,
+$130s>0.378$, so \eqn{linear} supplies the same mass conclusion.
+The extension requires no estimate for $L$ outside the branch
+of \eqn{B1}.
+
+The cube-root estimate is a consequence of this global statement.
+Indeed for positive $j$,
+\begin{equation}\label{third}
+ \Delta(j)\le\min\{0.378,130\sqrt j\}
+    \le(0.378\cdot130^2)^{1/3}j^{1/3}<19j^{1/3}.
+\end{equation}
+This is an interpolation of mass bounds. In particular the
+cube-root estimate can be stated independently even though the
+minimum with the uniform bound and the square-root estimate
+already implies it.
+
+For the second choice put $z=j^{2/3}\le1/12000$ and
+$\delta_0=100z^2$. Keeping $\gamma$ in the transport term gives
+\begin{align}
+ E&=2400z^2+204z^{3/2}+975z+35.3\sqrt{z\gamma}\nonumber\\
+  &\le978z+35.3\sqrt{z\gamma}\le0.404 .\label{boot}
+\end{align}
+Here $2400z+204\sqrt z+975<978$. Use $\gamma\le1$ only for the
+last constant upper bound. Then
+\[
+ B_*^2/z^2\le1600(2/3+0.404)+13824/12000<44^2 .
+\]
+Substitute the first bound of \eqn{boot} and $B_*\le44z$ back
+into \eqn{B7}. The result is
+\begin{equation}\label{absorb}
+ \gamma\le1535z+53\sqrt{z\gamma}.
+\end{equation}
+In fact $12000z^2+3(978+44)/2<1535$ and $3(35.3)/2<53$.
+For $p=\sqrt{\gamma/z}$ this says $p^2\le1535+53p$.
+The positive root is below $\sqrt{6000}$ because
+$1535+53\sqrt{6000}<6000$. Hence $\Delta(j)\le6000j^{2/3}$.
+For $z\ge1/12000$, $6000z\ge1/2>0.378$, so \eqn{linear} again
+extends the mass estimate.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.94\linewidth]{figures/loss.pdf}
+\caption{Upper bounds on the one-sided coefficient deficit, in
+logarithmic coordinates. The lowest curve gives the best of these
+four estimates. The constant bound dominates for larger spins.
+Keeping the factor $\sqrt{\gamma}$ in \eqn{boot} makes the
+two-thirds power effective at the smallest spins.}\label{figloss}
+\end{figure}
+
+\subsection{Completion of Theorem~\ref{thmB}}
+
+When $m-1/2<j^2$ the desired bounds follow from
+$m-1/2\ge Lj^2$. On the branch $m-1/2\ge j^2$ they are automatic.
+This proves \eqn{small}, with the comparison of the powers shown in
+Fig.~\ref{figloss}. For the uniform gain in the squared mass split
+at $j_0=1/160000$. If $j\le j_0$ then
+$1-130\sqrt j\ge0.675$ and
+$m^2-1/4\ge m-1/2\ge0.675j^2$. For $j\ge j_0$,
+\eqn{quadratic} gives at least the additional coefficient
+\[
+ 0.0799 j_0^2=\frac{0.0799}{160000^2}
+       =0.00000000000312109375>3\times10^{-12}.
+\]
+Rounding down proves \eqn{combined}. In restoring the original
+units we used $Rj^2=J^2/R^3$ and $R^2j^2=4\pi J^2/A$.
+
+\section{Geometric checks of the variation formulas}\label{examples}
+
+\subsection{A calibrated jump with changing axial moment}
+
+A radial weak solution shows why the axial moment cannot simply be
+assumed to decrease at a jump. Consider a time-symmetric metric for
+$s\ge0$ with $u=s/4$, $S_\theta=\sin^2\theta$ and
+\begin{align}
+ g&=\D s^2+f^2(e^{2b S_\theta}\D\theta^2+
+                e^{-2b S_\theta}S_\theta\D\phi^2),\nonumber\\
+ f(s)&=1+0.04(u^4/4-5u^3/3+3u^2)\quad(0\le s\le12),\label{warped}\\
+ b(s)&=0.02\exp[-1/(1-(s/11)^2)]\quad(0\le s<11),\qquad
+ b(s)=0\quad(s\ge11).\nonumber
+\end{align}
+The pole expansions are smooth. Cancellation in the angular
+determinant gives area $4\pi f^2$, $H=2f'/f$ and
+$x^2=S_\theta e^{-2bS_\theta}$, where primes here mean $\D/\D s$.
+Extend $f$ for $s>12$ by
+\[
+ f''=\chi f_{\rm poly}''+(1-\chi)(1-f'^2)/(2f).
+\]
+Here $\chi$ decreases smoothly from one to zero on $[12,12.1]$
+and is flat at the endpoints, with zero continuation. For example
+use $\chi=B(12.1-s)/(B(12.1-s)+B(s-12))$ for
+$B(t)=e^{-1/t}$ on $t>0$ and zero otherwise. The final portion is
+an increasing spatial Schwarzschild end.
+
+For the unit-radius angular metric the curvature and the full
+scalar curvature are
+\begin{align*}
+ k&=e^{-2bS_\theta}
+      \bigl(1-2bS_\theta+4b\cos^2\theta(2-2bS_\theta)\bigr),\\
+ R_g&=2(k-f'^2-2ff'')/f^2-2(b'S_\theta)^2 .
+\end{align*}
+The first follows from meridional differentiation of the orbit
+radius. For the second, the principal curvatures of the slices are
+$f'/f\pm b'S_\theta$. On the polynomial portion $k>0.92$,
+$1\le f<1.11$, $|f'|\le0.03$, $f''\le0.015$ and $|b'|<0.004$,
+the latter by maximizing $z^2e^{-z}$ for $z\ge1$. These bounds
+give positive scalar curvature. On the transition, integration up
+to first exit gives $0\le f'\le0.05$, $f<1.11$ and the polynomial
+second derivative is between zero and $0.02$. With $b=0$ the
+convex combination preserves $2ff''\le1-f'^2$. Thus $R_g\ge0$.
+There is matter and there are additional minimal spheres. The
+initial minimal sphere is minimizing but fails outermostness, so
+this example lies outside Theorems~\ref{thmA} and \ref{thmB}.
+
+Set $p(s)=\min_{z\ge s} f(z)$. Factoring gives
+\[
+ f'=u(u-2)(u-3)/100,\qquad
+ f-1.09=(u-3)^2(3u^2-2u-3)/300 .
+\]
+Consequently $p=f$ except on the plateau $[s_-,12]$, where
+$s_-=4(1+\sqrt{10})/3$ and $p=1.09$. Define the proper arrival
+time $U=2\log p$ and the continuous field
+$Y=(p/f)^2\partial_s$. We have
+\[
+ |Y|\le1,\qquad \operatorname{div}Y=(p^2)'/f^2=|\nabla U|,
+ \qquad Y\cdot\nabla U=|\nabla U| .
+\]
+Continuity across the seams gives the divergence identity also
+in distributions. For a compactly supported change $v-U$, integrate
+$|\nabla v|-|\nabla U|\ge Y\cdot\nabla(v-U)$ to obtain the
+variational inequality for weak IMCF. This includes nonsymmetric
+competitors. The sphere at $12$ realizes the same area as the
+incoming sphere. Flux of $Y$ bounds the area of every enclosing cut
+from below, and positive divergence beyond $12$ excludes an
+equal-area enlargement there. This is a genuine hull jump.
+
+For $h=(1+x^2)^{-1}$ and $\mu=\cos\theta$ the unnormalized
+curvature is $Q_{\rm raw}=16\pi f'^2\int_0^1 h\dd\mu$.
+It drops to zero at $t_*=2\log(1.09)$, whereas the Hawking mass
+increases by $1.09 f'(s_-)^2/2$. Because $b(s_-)>0=b(12)$, the
+axial moment increases. Values rounded from ball enclosures are
+\begin{align*}
+ s_-&\simeq5.54970354689117,& t_*&\simeq0.172355392482105,\\
+ Q_{\rm raw}^-&\simeq0.00589998033456139,& Q_{\rm raw}^+&=0,\\
+ \Delta\HH&\simeq0.000102370007850856,&
+ \Delta X&\simeq0.00555301325512794.
+\end{align*}
+An independent series check uses the exact moments of
+$(1-\mu^2)^k$, exponential Taylor remainders and the geometric
+series in $(1-2x^2)/3$ through degree 80 with remainder bounded
+by $3^{-81}$. The finite-volume sum of absolute differences between
+increments of $2\log p$ and increments of $p^2$ divided by midpoint
+$f^2$ is about $8.20\times10^{-12}$ at 65536 cells. This last
+calculation is a diagnostic of the calibrated solution. It does
+not measure concentration in elliptic regularizations.
+
+\subsection{Kerr and an instantaneous variation}
+
+Write $a_{\rm K}=J/M$ and $r_+=M+\sqrt{M^2-a_{\rm K}^2}$.
+The horizon relation $R^2=r_+^2+a_{\rm K}^2=2Mr_+$ implies
+$m^2=1/4+j^2$ and \eqn{kerrcoef}. The linear quotient tends
+to one at zero and $2(\sqrt2-1)$ at extremality. Extremality is
+a cylindrical-end limit. Enclosures at ten spins check consistency,
+and the separate exact calculation squares with sign checks.
+
+For an independent test of \eqn{W3} put $M=1$, $a=a_{\rm K}$
+and use Boyer--Lindquist radius $r$ in this paragraph. Put
+\[
+ \Sigma=r^2+a^2\mu^2,\qquad \Delta=r^2-2r+a^2,\qquad
+ P=(r^2+a^2)^2-a^2\Delta(1-\mu^2).
+\]
+The spatial diagonal in $(r,\theta,\phi)$ is
+$(\Sigma/\Delta,\Sigma,P(1-\mu^2)/\Sigma)$.
+A coordinate sphere has $H=\sqrt{\Delta/\Sigma}\,P_r/(2P)$,
+so a first-order normal motion of speed $1/H$ is the graph
+$r+\tau\,2P/P_r$. The test uses a centered difference of the integral of
+$H^2/(1+\lambda^2e^{-\tau})$ with unit reference length at
+$\tau=\pm10^{-4}$. It computes the exact graph normal divergence.
+The other side uses the smooth equality in \eqn{W3} with
+\[
+ R_g=\frac{\lambda^2}{2\alpha^2\Sigma}
+ \bigl(\Delta\omega_r^2+(1-\mu^2)\omega_\mu^2\bigr),\qquad
+ \alpha^2=\Sigma\Delta/P,\qquad \omega=-2ar/P .
+\]
+This follows from the stationary shift
+$K_{i\phi}=\lambda^2\partial_i\omega/(2\alpha)$, also used to
+check the flux. Both hemispheres must be counted in the derivative
+term of \eqn{W1}. An early single-hemisphere implementation gave
+errors exceeding nine. With this factor corrected at $r=r_++0.35$,
+the finest grid gives absolute derivative errors approximately
+$4.54,4.67,5.13$ in units of $10^{-8}$ for $a=0.2,0.9,0.999$,
+and flux errors below $2\times10^{-11}$. This is an instantaneous
+test. We have assumed no foliation by Kerr coordinate spheres
+moving under IMCF.
+
+\section{Extent of the computational verification}\label{verification}
+
+The accompanying archive contains integer profiles, source programs,
+Lean declarations and execution transcripts. The geometric inputs
+are the external theorems specified above and the analytic arguments
+in this paper. In particular, Lemma~\ref{P}, the concentration
+identity, the two weak variations and their use at generic endpoints
+are mathematical proofs open to expert scrutiny. Table~\ref{scope}
+describes the division of verification.
+
+\begin{table}[tb]
+\centering
+\caption{Scope of the 76 checked declarations in source order.
+The ranges count declarations, independently of equation numbering.}
+\label{scope}
+\begin{tabular}{rl}
+\toprule
+Range & Content\\
+\midrule
+1--17 & Flux scaling, graph and Gauss algebra, shear and gradient squares\\
+18--27 & Profile inequality, scalar concavity, kernel chord and integration\\
+28--43 & Time bins, mass implications, split, earlier bounds and rescaling\\
+44--64 & Ramp, cutoffs, moment and energy inequalities, conditional rate\\
+65--69 & Integral combination, interpolation and bootstrap implications\\
+70--76 & Kerr and jump signs, derivative costs and combined floor\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite comparisons and diagnostics}
+
+Each of three remote hosts ran the profile and constants programs
+at 256 and 512 bits, giving twelve successful combinations. Each
+profile run checks nine files, with ten kernels for the timed
+file. The constants program also tests the envelope, small-spin
+absorptions, jump and Kerr enclosures. The stable numerical lines
+agree across hosts. All use one computational thread in
+\texttt{python-flint} 0.9.0 with FLINT 3.6.0. The comparison relies
+on inclusion of the real values in the computed balls and the
+correctness of the arithmetic library and runtime. Repetition
+across hosts cannot exclude common software or mathematical errors.
+
+The second covering changes the primitive, subdivision and
+monotonicity argument while sharing Arb. A separate rational
+calculation uses integer square roots and elementary remainders
+for the scalar bounds. For example it gives
+$2G_{256}^2>7.05446960$, $2G_{1024}^2>7.21941174$, and the square
+of the positive root in \eqn{absorb} after division by $z$ is
+below $5446.378$. The C++17 tests use three worker threads and a
+waiting main thread for three hull grids and nine Kerr variations.
+Their double-precision residuals carry no interval guarantee.
+
+\subsection{Proof checking and controls}
+
+Lean 4.37.1 with Mathlib checked all 76 declarations in
+\texttt{formal/Certificate.lean}. Their axiom reports contain
+exactly \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The positive run had no proof holes or warnings.
+The declaration \texttt{combined} consumes an integrated variational
+estimate, a low-spin time-bin inequality and the boundary mass
+inequality. The rate implications \texttt{smallSpin},
+\texttt{thirdSpin} and \texttt{strongSpin} require the appropriate
+scalar hypotheses. The analytic dichotomy and the identification
+of real parameters with powers of $j$ are supplied externally.
+The last declaration \texttt{combinedFloor} joins two mass
+estimates. The scalar square inequality in \texttt{cellConcavity}
+does not formalize the primitive or the covering algorithm. There
+is no kernel-checked derivation from table bytes to real bounds,
+construction of a manifold or solution of a weak-flow equation.
+
+For each of eighteen extracted Lean declarations the unchanged
+control compiled and a single substitution led to a proof error in
+the corresponding block. Nineteen diagnostics cover eighteen
+distinct mutated blocks. A failed script need not mean that the
+modified assertion is false. Two unchanged numerical controls passed
+and all twenty-one numerical mutations were rejected at the intended
+checks. Recompilations with a missing hemisphere factor, halved
+flux and reversed moment comparison gave three runtime rejections.
+These are sensitivity tests for the implementations.
+
+The archive uses explicit remote dispatch for all three numerical
+hosts. Earlier files labeled by a destination could have been
+produced on the invoking machine. Only fresh remote transcripts
+enter the counts here. An optimized Python interpreter can remove
+assertions and once allowed a changed coefficient header to pass.
+The distributed verification programs refuse that mode before
+testing any inputs.
+
+\subsection{What remains}
+
+The formula for Kerr suggests a precise remaining question. For $j>0$
+the target $m\ge\sqrt{1/4+j^2}$ is equivalent to
+\[
+ \Delta(j)\le\frac{j^2}{(1/2+\sqrt{1/4+j^2})^2}.
+\]
+This identity also identifies the scale of a possible improvement.
+Even if the constant in the two-thirds estimate were reduced by a
+fixed factor, its right side would still decay more slowly than the
+target as $j$ tends to zero.
+
+The profile argument uses one spatial weight throughout the flow.
+The moment argument discards the untruncated moment on exceptional
+times. Both losses merit further study. Neither the finite searches
+nor the small-spin argument establishes optimality.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

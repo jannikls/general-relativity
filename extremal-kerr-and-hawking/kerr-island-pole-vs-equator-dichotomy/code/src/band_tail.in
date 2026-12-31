@@ -1,0 +1,80 @@
+ R thermal=1/(expR(x)+(f?1:-1)),em=gam*(sr?(f?1-thermal:-1-thermal):thermal);
+ R back=sr?thermal+em:thermal-em;
+ auto ent=[&](R r){check(0<r&&(!f||r<1),"occupation");R h1=f?1-r:1+r;return (f?-1:1)*h1*ln(h1)-r*ln(r);};
+ check(0<em,"transmission");
+ return ent(thermal)-ent(back);
+}
+#include <flint/arb_hypgeom.h>
+#define main response_program
+#include "response.cpp"
+#undef main
+struct Node{Mode mode;R a,w,weight;};
+struct Result{V v;R err;};
+int main(int argc,char**argv){
+ prec=atoi(argv[1]);string id,spin;int mask,L,g;
+ while(cin>>id>>spin>>mask>>L>>g){
+  R a(spin),s=root(1-a*a),om=a/(2*(1+s)),temp=s/(4*piR()*(1+s));
+  vector<Node> nodes;
+  for(int j=0;j<4;j++)if(mask&(1<<j)){
+   double h=vector<double>{0,.5,1,2}[j];
+   for(double l=h;l<=L+.5;l++)for(double m=-l;m<=l;m++){
+    R sync=m*om;
+    for(int dir:{-1,1}){
+     if(dir<0&&m<=0)continue;
+     R low=dir>0&&m<0?-sync/temp:R(0),upper=dir>0?R(34):sync/temp;
+     for(int cut:{2,5,9,14,20,27,34,44,56,70,90,120,160,250}){
+      if(!(low<upper))break;
+      R hi=R(cut)<upper?R(cut):upper;
+      if(!(low<hi))continue;
+      for(int k=0;k<g;k++){
+       R x,w;arb_hypgeom_legendre_p_ui_root(x.z,w.z,g,k,prec);
+       R tau=(hi+low+x*(hi-low))/2;
+       R weight=w*temp*(hi-low)*(h>0?2:1)/(4*piR());
+       nodes.push_back({{spin,"",h,l,m},a,sync+dir*tau*temp,weight});
+      }
+      low=hi;
+     }
+     check(!(low<upper),"panels");
+    }
+   }
+  }
+  atomic<size_t> next{0};vector<thread> pool;vector<Result> results(nodes.size());
+  for(int j=0;j<atoi(argv[2]);j++)pool.emplace_back([&]{
+   for(size_t p;(p=next++)<nodes.size();){
+    auto node=nodes[p];auto &r=results[p];
+    R f=point(node.mode,node.a,node.w,r.v,r.err)*node.weight;
+    for(auto &x:r.v)x=f*x;
+    r.err=r.err*magR(f);
+   }
+   flint_cleanup();
+  });
+  for(auto &t:pool)t.join();
+  map<double,Result> sum;
+  for(size_t j=0;j<nodes.size();j++){
+   Result &r=sum[nodes[j].mode.h];
+   for(int i=0;i<K;i++)r.v[i]=r.v[i]+results[j].v[i];
+   r.err=r.err+results[j].err;
+  }
+  auto print=[&](string who,array<int,4> count){
+   V v;R err;
+   for(int k=0;k<4;k++){
+    if(!count[k])continue;
+    auto &r=sum.at(vector<double>{0,.5,1,2}[k]);
+    err=err+count[k]*r.err;
+    for(int i=0;i<K;i++)v[i]=v[i]+count[k]*r.v[i];
+   }
+   Sol y(a,v);
+   R q=s-s*s*(1-s)/(4*(1+s)),dy=2*err/(piR()*q);
+   y.po.widen(dy);y.eq.widen(dy);y.hi.widen(dy);
+   cout<<id<<" "<<spin<<" "<<who<<" "<<L<<" "<<g<<" "<<nodes.size()<<"\t"<<v[0].str(15)<<"\t"<<y.po.str(14)<<"\t"<<y.eq.str(14)<<"\t"<<bounds(y.hi)<<"\t"<<dy.str(5)<<endl;
+  };
+  if(mask&1)print("scalar",{1,0,0,0});
+  if(mask&2)print("weyl",{0,1,0,0});
+  if(mask&4)print("photon",{0,0,1,0});
+  if(mask&8)print("grav",{0,0,0,1});
+  if((mask&12)==12)print("pg",{0,0,1,1});
+  if((mask&14)==14)print("light",{0,3,1,1});
+  if(mask==15)print("full",{4,45,12,1});
+ }
+ return 0;
+}
