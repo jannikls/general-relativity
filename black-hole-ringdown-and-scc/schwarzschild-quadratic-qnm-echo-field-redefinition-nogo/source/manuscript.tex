@@ -1,0 +1,1323 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{physnavy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Quadratic quasinormal-mode echoes in four-dimensional Schwarzschild spacetime: A field-redefinition no-go theorem for one-pass bulk growth}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pd}{\partial}
+\newcommand{\ep}{\epsilon}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\scri}{\mathcal I^+}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\cN}{C_{\!N}}
+\newcommand{\cav}{\mathrm{cav}}
+\newcommand{\tJ}{\widetilde J}
+\newcommand{\tc}{\widetilde c}
+\newcommand{\tW}{\widetilde W}
+\newcommand{\Rhat}{\widehat R}
+\newcommand{\ww}{\omega_{220}}
+\newcommand{\ch}{22\times22\to44}
+\newcommand{\src}{S_\chi}
+
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\tikzset{ink/.style={draw=physnavy,line width=1.05pt},warm/.style={draw=rust,line width=1.05pt},axis/.style={draw=slate,line width=.8pt},guide/.style={draw=slate!32,line width=.45pt},every picture/.style={font=\small,line cap=round,line join=round,>=Latex}}
+\begin{document}
+\title{Quadratic quasinormal-mode echoes in four-dimensional Schwarzschild spacetime\texorpdfstring{\\}{ }A field-redefinition no-go theorem for one-pass bulk growth}
+\author{Jannik Schilling}
+\noaffiliation
+\date{January 1, 2027}
+\begin{abstract}
+A wave reflected just outside a Schwarzschild horizon travels a tortoise distance of order
+$|\ln\ep|$ when the surface is at $r=2M(1+\ep)$. Can a quadratic gravitational wave accumulate an amplitude proportional to this distance? For the even $\ch$ channel I derive a local quadratic change of the Zerilli field that cancels both the simple pole and the finite horizon term in all 24 source coefficients. The calculation allows order-one ingoing and outgoing derivatives independently. An exact rational bound on the remaining coefficients gives a uniform energy estimate for fixed-width packets, zero initial cavity contribution and a homogeneous dissipative boundary on the regular daughter. This excludes unbounded logarithmic growth of the one-pass bulk amplitude in that norm. A passive nonlinear surface can still generate a logarithmic second variation. For comparison, a continuous residual estimate encloses the driven black-hole strain ratio with complex radius below $8.121\times10^{-18}$, in agreement with the modulus and phase published by Chen and Xie. A tapered parent gives first-return peak ratios near $0.155$ for a Neumann wall. Changing the initial profile moves the ratio to $0.477$. These finite-resolution measurements illustrate the dependence on the data.
+\end{abstract}
+\maketitle
+
+\section{The cost of a long cavity}\label{intro}
+Take a packet through the potential barrier of a compact object and let it reflect once. A detector can register the extra flight time even if the wave suffers almost no interaction during most of that time. The distinction matters for quadratic ringdown. Two pieces of a parent wave can travel together for the entire length of the cavity. If their product drives a daughter with constant strength along a characteristic, the source integral can grow in proportion to the delay. Rapid phase cancellation is a poor defense against this mechanism. On the characteristic itself the driving phase can be constant.
+
+Consider a surface at $r_0=2(1+\ep)$ in units $G=c=M=1$. The Schwarzschild tortoise coordinate $x$ and its differential satisfy
+\begin{equation}
+ x=r+2\ln(r/2-1),\qquad \frac{\mathrm dr}{\mathrm dx}= f=1-\frac2r .
+\end{equation}
+Between $x_0=x(r_0)$ and $x_b=x(3)$ there are two natural measures of length,
+\begin{equation}\label{lengths}
+ L=x_b-x_0=1-2\ep-2\ln(2\ep),\qquad
+ L_f=\int_{x_0}^{x_b} f\dd x=1-2\ep .
+\end{equation}
+The distinction between them is decisive. To use the second measure one must show that the coefficient of \emph{every} independent quadratic product contains a factor $f$. A finite, nonzero horizon limit is already too large for this argument.
+
+There is an additional obstruction at a reflecting surface. At a future black-hole horizon one often tests the source on fields smooth in advanced coordinates. For $v=t+x$ and $u=t-x$, a derivative at fixed $v$ acts by
+\begin{equation}\label{fixedv}
+ \pd_u=-\tfrac12 f\pd_r\big|_v .
+\end{equation}
+Smoothness then suppresses the outgoing family. A reflected profile $g(u)$ of fixed width can have $g'=O(1)$ as the surface approaches $r=2$. Its radial derivative at fixed $v$ grows like $1/f$. A regularity test confined to the infalling branch can therefore miss a pole multiplying the product of counterpropagating derivatives.
+
+The key calculation here keeps these derivatives independent until after applying the daughter operator. In the raw Regge--Wheeler (RW) reconstruction, nine mixed products have a simple pole. Their residues satisfy a polynomial divisibility relation. The quotient fixes the singular part of a field change. Extending that quotient by finite terms cancels the next Laurent coefficient as well. The resulting equation admits a bound with $L_f$ in place of $L$. The field change is singular on generic two-way data, so it also changes what it means to place a mirror at $x_0$.
+
+\subsection{Three measurements}
+The \emph{parent} is the even first-order $22$ master field. The \emph{daughter} is the even second-order $44$ field it drives. Three questions about the daughter require different calculations.
+\begin{enumerate}
+\item How large can the part generated \emph{inside the cavity} become in one traversal? The answer below is an upper bound for the square root of the energy of a regular field.
+\item What strain does an outgoing, unit-normalized, pure black-hole parent produce at its doubled complex frequency? This is a separated boundary-value problem with an ingoing horizon. Its answer is a complex coefficient $R$.
+\item What is the height of a first return of specified data? The statistic $\Rhat_1$ uses two independently located peaks of the absolute news. It is real, positive for the examples below, and sensitive to both the incident wave and the surface.
+\end{enumerate}
+The second and third numbers happen to be close in one experiment. The first calculation explains why increasing the flight distance need not drive them apart without predicting either number. A peak can change under interference between radiation generated on different parts of the path, even when every individual contribution is bounded.
+
+\subsection{Antecedents and the issue of priority}\label{prior}
+Quadratic changes of perturbation variables have a long history. Campanelli and Lousto constructed a second-order Kerr curvature waveform with gauge and tetrad corrections~\cite{9811019}. Ioka and Nakano treated the dominant harmonic coupling in Eqs.~(12)--(13) of Ref.~\cite{0704.3467}. In the extended treatment by Nakano and Ioka~\cite{0708.0450}, Eq.~(6.2) uses an infalling function of $t+r_*$. Equations~(6.3)--(6.5) change the field, apply the operator to the change, and give the regularized source. The raw source is already well behaved on their horizon expansion. They also discuss the freedom in a completion.
+
+Brizuela, Mart\'in-Garc\'ia and Tiglio~\cite{0903.1134} implement a quadratic completion in a general Schwarzschild framework, with ingoing regularity playing a role in Eqs.~(79) and (86)--(88). Spiers, Pound and Wardell~\cite{2306.17847} give covariant and gauge-invariant formulations. Guo and Huang~\cite{2601.00162} treat reconstruction on general spherical backgrounds. The distinction relevant here can be tested locally. Hold both $\pd_u^a\psi$ and $\pd_v^b\psi$ fixed while taking the Laurent coefficients, then compare with a restriction to smooth data in Eq.~\eqref{fixedv}. The two procedures test different identities.
+
+Bucciotti and collaborators~\cite{2405.06012,2406.14611} impose falloff at both endpoints. In Eqs.~(3.2)--(3.7) and Appendix E.3 of Ref.~\cite{2406.14611} they use the logarithmic derivatives of linear modes on the relevant branches. Their discussion of inverse frequencies in generic regularizations is compatible with a local derivative formula for a particular channel. Even here conversion to strain involves an integral. Their reflection symmetry in the angular problem is distinct from a radial wall. Their Eq.~(5.6) already gives a coupling near $0.154e^{-0.068\ii}$. Parity, the definition of the waveform at null infinity, and the choice of master variable matter in comparing published ratios~\cite{2405.10270,2503.07432,2512.00943}.
+
+The scattering calculation of Bucciotti, Redondo-Yuste, Zhong, Kuntz and Cardoso~\cite{2609.20934} is particularly close. Their Eqs.~(10), (27), (32) and (33) connect scattering data and the two regularization strategies. Waves move in both directions at infinity. The future horizon remains ingoing, with a time-domain inner boundary inside it. Their normalization refers to the incident wave. A two-way horizon test and a unit outgoing normalization require separate steps.
+
+Chen and Xie~\cite{2610.27048} give the even $220$ square into the even $(4,4)$ harmonic in Table S1 of version 3. Their published modulus $0.15347838$ and phase $-0.06810072$ rad agree to all eight decimal places with the result below. Their method extends to higher orders and mixed scattering. The contribution here concerning this number is a continuous residual and inverse estimate for a specified map and branch. The value was already known.
+
+\subsection{Ringdown, scattering and returns}
+Cheung et al.~\cite{2208.07374}, Lagos and Hui~\cite{2208.07379}, and Mitman et al.~\cite{2208.07380} first posted their papers on the same day. Cheung et al.\ and Mitman et al.\ presented numerical evidence for nonlinear ringdown. Lagos and Hui analyzed causal generation and propagation. Khera et al.~\cite{2306.11142} measured nonlinearities at the horizon. Such a measurement alone supplies no reflected boundary condition.
+
+Symmetry arguments by Kehagias et al.~\cite{2301.09345}, the light-ring source model of Perrone et al.~\cite{2308.15886}, and the uniform approximation of Bucciotti et al.~\cite{2309.08501} offer different estimates. The work of Redondo-Yuste et al.~\cite{2308.14796} concerns spin dependence and initial data in perturbation theory. Eikonal, Penrose-limit and plane-wave analyses~\cite{2501.17950,2503.09350,2507.01919,2509.03598} probe distinct limits of the interaction. In this paper the angular indices stay small and fixed as the wall moves.
+
+The early light-ring argument of Cardoso, Franzin and Pani~\cite{1602.07309} and the linear Green function of Mark et al.~\cite{1706.06155} separate prompt propagation from delayed returns. In particular Eqs.~(2.17)--(2.18) of the latter identify the transfer function for a linear cavity. Numerical-relativity waveforms, excitation factors and successive scattering orders have since been used to construct and interpret echoes~\cite{2203.03174,2511.08692,2605.15429}. A quadratic source can act \emph{between} successive encounters with the barrier. Its radial weight must be determined from the nonlinear equation.
+
+The explicit completion and the first comparison evolutions originate in the author's earlier unpublished Schwarzschild calculation. A separate earlier Kerr calculation by the author provides the Hertz-reconstruction benchmark. The companion archive includes the relevant source of both calculations. The present analysis rederives the projector from the metric, checks the coefficient identities, supplies quantitative error estimates and states the boundary hypotheses explicitly. A regularization in other variables might implement the same cancellation implicitly. No exclusive priority claim is needed for the result.
+
+\section{Statement of the theorem}\label{statement}
+Write $y=2/r$ and $d=r-2$. In the master equation the subscript $n$ denotes the Zerilli parameter $\lambda_\ell=(\ell-1)(\ell+2)/2$. In particular $\lambda_2=2$ and $\lambda_4=9$. Define
+\begin{align}
+ V_n&=\frac{2f\,[n^2(n+1)r^3+3n^2r^2+9nr+9]}{r^3(nr+3)^2},\label{pot}\\
+ L_n&=\pd_x^2-\pd_t^2-V_n=-4\pd_u\pd_v-V_n .\label{op}
+\end{align}
+For the metric convention of Sec.~\ref{metric}, $L_2\psi=0$ and $L_9\Psi_2=S[\psi]$. The subscript on $\Psi_2$ denotes perturbative order. The independent null derivatives, or jets, and their scaled versions are
+\begin{align}
+ J_0&=\psi,\quad J_k=U_k=\pd_u^k\psi,\quad J_{-k}=W_k=\pd_v^k\psi,\qquad 1\le k\le3,\\
+ \tJ_i&=J_i\quad (i\ge0),\qquad \tJ_{-k}=\tW_k=y^{-k-1}W_k .\label{scaled}
+\end{align}
+A product of these fields is bilinear without a complex conjugate. Energy and amplitude norms do use complex conjugation.
+
+\begin{definition}[One traversal]\label{packet}
+On $[x_0,x_b]$ suppose $|\tJ_i|\le J_*$ for all seven indices. Restrict the source to the union of a strip $u\in I_u$ and a strip $v\in I_v$, each of coordinate width at most $w$. This restriction is automatic if the jets have that support. More generally one can select the part of the forcing in those strips by a multiplier of modulus at most one. Set the forcing to zero elsewhere. The bound is uniform for $J_*,w$ independent of $\ep$.
+\end{definition}
+
+\begin{definition}[Boundary energy]\label{storage}
+For the regular daughter set $A=\pd_u\chi$ and $B=\pd_v\chi$ at $x_0$. The law is homogeneous, causal and energy dissipating. In the presence of memory this means that, for every admissible history and every finite $T\ge t_i$, a storage functional $\mathcal S$ satisfies
+\begin{equation}\label{pass}
+ \mathcal S(T)+\int_{t_i}^T \bigl(|A|^2-|B|^2\bigr)\dd t\le \mathcal S(t_i)=0,\qquad
+ \mathcal S(T)\ge0 .
+\end{equation}
+The boundary starts at rest. No radiation enters at the outer end. The solution is assumed to exist in the energy class with traces satisfying the integrated energy balance.
+\end{definition}
+
+\begin{theorem}[One-pass bulk no-go theorem]\label{main}
+In the four-dimensional even Schwarzschild $\ch$ channel the 13-term quadratic field $Q$ in Eq.~\eqref{Q} gives $\chi=\Psi_2-Q$ with
+\begin{equation}\label{mainid}
+ \src=S-L_9Q=fy^2\sum_{(i,j)\in\mathcal M}\tc_{ij}(y)\tJ_i\tJ_j,\qquad
+ \sum_{\mathcal M}\norm{\tc_{ij}}_{\infty,[0,1]}<27.15875<27.235 .
+\end{equation}
+The 24 raw and operator coefficients have identical $d^{-1}$ and $d^0$ parts. In the notation $X^aY^b\leftrightarrow U_a W_b$ their common residue is
+\begin{equation}\label{residue}
+ -\frac{2}{105}XY(4X+1)(4Y-1)(2XY-4X+4Y-29).
+\end{equation}
+Both null families may be independently of order one at the horizon.
+
+For $0<\ep<1/2$ let $\chi_{\cav}$ solve the equation with just the forcing of Definition~\ref{packet}, zero initial field and velocity, and the boundary of Definition~\ref{storage} applied to $\chi_{\cav}$. For $\eta=\chi_{\cav}$ put
+\begin{equation}\label{energy}
+ E(t)=\tfrac12\int_{x_0}^{\infty}
+ \left(|\eta_t|^2+|\eta_x|^2+V_9|\eta|^2\right)\dd x .
+\end{equation}
+Then at every time of existence
+\begin{equation}\label{bound}
+ \sqrt{E(t)}\ \le\ \sqrt{2}\,27.235\,J_*^2\sqrt w\, (1-2\ep+w/3).
+\end{equation}
+In particular an unbounded one-pass bulk amplitude proportional to $|\ln\ep|$ in this norm is impossible.
+\end{theorem}
+
+The estimate concerns the retarded solution of an isolated forcing problem. For a linear homogeneous boundary one can separate it by superposition. A nonlinear boundary need not allow that separation. Neither a second-order impulse at the wall nor a free initial daughter is included. Throughout, extraction at infinity uses the common Bondi frame, integration constants and identical-parent convention of Sec.~\ref{bondi}. Equation~\eqref{bound} makes no assumption that a strain peak is an energy norm. A peak estimate needs additional trace regularity, and normalization by a parent peak requires a lower bound.
+
+Sections~\ref{metric}--\ref{bern} prove the algebraic part of Theorem~\ref{main}. Section~\ref{estimate} proves the energy bound. This separation is useful because the coefficient test is local and can be repeated independently of any choice of wave packet.
+
+\section{From the four-metric to the raw source}\label{metric}
+\subsection{Angular projection and order convention}
+Use $g=g^{(0)}+\alpha h^{(1)}+\alpha^2 h^{(2)}+\cdots$ with no factorial. Work with complex highest weights. In $z=\cos\theta$, $q=\ii\phi$, write $\mathcal Y=(1-z^2)e^{2q}$ for the unnormalized parent harmonic. Its square is exactly the corresponding daughter harmonic. The product representation has total angular momentum at most four, while $m=4$ forces $\ell\ge4$. Angular covariant differentiation preserves the representation index when the tensor indices are retained. The even product therefore has a single allowed polarization here. There is no independent odd RW source in this projection. For real radiation, adding the conjugate generates other azimuthal sectors that are outside the projection.
+
+The background metric and the nonzero parent components in RW gauge are
+\begin{align}
+ \mathrm ds_0^2&=-f\mathrm dt^2+\mathrm dr^2/f+r^2\Omega_{AB}\dd\theta^A\dd\theta^B,\\
+ h^{(1)}_{tt}&=fH_0\mathcal Y,\quad h^{(1)}_{tr}=H_1\mathcal Y,\quad
+ h^{(1)}_{rr}=H_2\mathcal Y/f,\quad h^{(1)}_{AB}=r^2 K\Omega_{AB}\mathcal Y .
+\end{align}
+Here $\Omega$ is the round unit metric. With $H_0=H_2=H$ from the trace-free angular constraint, the radial constraint and inversion of the master definition give
+\begin{align}
+ K&=\psi_x+\frac{6r^2+6r+6}{r^2(2r+3)}\psi,\label{recon}\\
+ H&=\frac{2+3/r}{f}\left(\frac{3\psi}{r}-K\right)+r K_r,\\
+ H_1&=r\psi_{tr}+\frac{2r^2-6r-3}{(r-2)(2r+3)}\psi_t .
+\end{align}
+For example, substituting $K,H$ in $r[K+f(H-rK_r)/(2+3/r)]/3$ returns $\psi$ identically. The last line fixes the time constraint. A direct check in the coefficient calculation substitutes all three expressions in the ten symmetric Ricci components at orders zero and one and obtains zero using $L_2\psi=0$. This checks the normalization and the sign of $h_{tr}$ before squaring the metric perturbation.
+
+\subsection{An off-shell projection}
+Let the second-order metric have independent amplitudes $(A,B,C,D)$ occupying the slots $(H_0,H_2,H_1,K)$ with harmonic $\mathcal Y^2$. The new letters here denote radial and temporal functions. In particular $C$ in this calculation is the mixed component. Define the linear functional
+\begin{equation}\label{master}
+ \Psi_2=\frac r{10}\left[D+\frac f{9+3/r}(B-rD_r)\right].
+\end{equation}
+One can obtain an exact source without solving the constrained daughter equations. Evaluate angular tensors at the equator and $\phi=0$ \emph{after} taking their angular derivatives. There $\Omega$ in $(z,q)$ has diagonal entries $1,-1$. The trace-free Hessian of $\mathcal Y^2$ has entries $6,6$ since the ordinary second derivatives at the point are $-4,16$ and the scalar Laplacian is $-20$. Thus set
+\begin{equation}
+ P_R=\frac{R_{zz}-R_{qq}}{2r^2},\qquad N_R=\frac{R_{zz}+R_{qq}}{12},\qquad
+ R_{r\angle}=\frac{R_{rq}}4 .
+\end{equation}
+The corresponding angular coefficients suffice because the representation was isolated before evaluating at the point. In particular the $q$ coordinate is a device for performing a real rational calculation with azimuthal derivatives.
+
+\begin{lemma}[Ricci projector]\label{projection}
+For an arbitrary RW daughter the linearized Ricci tensor obeys $\mathcal P R^{(1)}=L_9\Psi_2$, where
+\begin{align}
+ \mathcal P R={}&
+ \frac{r(r-2)(2+3r)}{30(1+3r)^2}R_{tt}
+ -\frac{(r-2)^3}{10(1+3r)^2}R_{rr}
+ +\frac{4(r-2)^2}{3r(1+3r)} R_{r\angle}\notag\\
+ &-\frac{(r-2)(5+16r+24r^2)}{15(1+3r)^2}P_R
+ -\frac{2(r-2)}{r^2}N_R+
+ \frac{r(r-2)^2}{15(1+3r)}\pd_rP_R .\label{project}
+\end{align}
+\end{lemma}
+\begin{proof}
+Here is a finite coefficient proof, including the elimination used to find the multipliers. With $g_0^{-1}=B_0$ and $H=h^{(1)}$, $K'=h^{(2)}$ as matrices in this paragraph only, use
+\begin{equation}
+ [g^{-1}]_1=-B_0HB_0,\qquad
+ [g^{-1}]_2=B_0HB_0HB_0-B_0K'B_0 .
+\end{equation}
+For $C_{hij}=(g_{hi,j}+g_{hj,i}-g_{ij,h})/2$, form
+\begin{align}
+ \Gamma^k_{ij}&=g^{kh}C_{hij},\qquad
+ \Gamma^k_{ij,b}=g^{kh}\big(C_{hij,b}-g_{hw,b}\Gamma^w_{ij}\big),\\
+ R_{ij}&=\Gamma^k_{ij,k}-\Gamma^k_{ik,j}
+       +\Gamma^k_{kl}\Gamma^l_{ij}-\Gamma^k_{jl}\Gamma^l_{ik} .\label{ric}
+\end{align}
+For clarity, the complete angular rule for a nonzero component of order $p$ is to multiply its equatorial coefficient by $(2p)^b$ for $b$ derivatives in $q$, and by $1,0,-2(p+\delta)$ for zero, one or two $z$ derivatives, respectively. Here $\delta=-1,+1,0$ for the $zz$, $qq$ and remaining components. This follows by differentiating $(1-z^2)^{p+\delta}e^{2pq}$. Further radial differentiation commutes with the evaluation.
+
+Keep the terms linear in $(A,B,C,D)$ in Eq.~\eqref{ric}. In each of the six columns of Eq.~\eqref{project} before multiplication, replace $\pd_t^a\pd_r^b F$ by a formal variable indexed by $(F,a,b)$. Append the column from $f\pd_r(f\pd_r\Psi_2)-\pd_t^2\Psi_2-V_9\Psi_2$. Taking the union of the keys gives 15 rows. Over $\mathbb Q(r)$, normalize the first available pivot in each of columns one through six and subtract that column's multiples from all other rows. The last column of the reduced array is the six entries in Eq.~\eqref{project} followed by nine zeros. The operation is implemented by \texttt{calc} in \texttt{src/derive.py}. It also checks that no daughter key survives subtraction. The identity follows for arbitrary values of the off-shell derivatives.
+\end{proof}
+
+Write $R^{(2)}[h,h]$ for the coefficient of $\alpha^2$ obtained by omitting $h^{(2)}$ altogether. Vacuum at second order reads $R^{(1)}[h^{(2)}]=-R^{(2)}[h^{(1)},h^{(1)}]$. It follows that
+\begin{equation}\label{raw}
+ S=-\mathcal P R^{(2)}[h^{(1)},h^{(1)}] .
+\end{equation}
+This fixes the sign in the inhomogeneous equation. Applying the operator to Eq.~\eqref{master} and subtracting the projected \emph{full} second-order Ricci coefficient gives the same answer and tests the disappearance of all daughter derivatives at once.
+
+\subsection{Independent characteristic data}
+Introduce the algebra of polynomials in the pure jets over $\mathbb Q(r)$. Denote the two total derivatives by $D_u,D_v$. On the coefficient field and on the parent they act by
+\begin{align}
+ D_u r&=-f/2,\qquad D_v r=f/2,\qquad D_u\psi=U_1,\qquad D_v\psi=W_1,\\
+ D_u U_j&=U_{j+1},\qquad D_v W_j=W_{j+1},\notag\\
+ D_v U_j&=-D_u^{j-1}(V_2\psi/4),\qquad
+ D_u W_j=-D_v^{j-1}(V_2\psi/4).\label{rec}
+\end{align}
+The last line uses only the linear wave equation. Commutation holds on $r,\psi$ and follows directly on higher jets by induction. The time and radial derivatives in Eq.~\eqref{ric} become $D_u+D_v$ and $f^{-1}(D_v-D_u)$.
+
+The independence has a simple characteristic interpretation. Specify two smooth functions on the intersecting rays through an exterior point, with the same value at the intersection. Their Taylor coefficients there determine the two pure families. Integrating $\psi_{uv}=-V_2\psi/4$ on a small rectangle determines all mixed coefficients. In particular no relation between $U_1$ and $W_1$ is needed for a pointwise calculation. The surface will impose a relation on its own trace later.
+
+Collecting products after substitution gives the set $\mathcal M$ of unordered pairs represented by the monomials
+\begin{equation}\label{basis}
+\begin{aligned}
+ &\psi^2,\quad \psi U_a,\ \psi W_a\quad (1\le a\le3),\\
+ &U_1^2,\ U_1U_2,\ U_1U_3,\ U_2^2,\qquad
+ W_1^2,\ W_1W_2,\ W_1W_3,\ W_2^2,\\
+ &U_aW_b\quad(1\le a,b\le3).
+\end{aligned}
+\end{equation}
+There are $7+8+9=24$ products. In particular the potentially higher derivatives coming from $\pd_rP_R$ cancel. The tables store the coefficient of each product once, with the multiplicity already included for unequal indices. The second implementation first constructs a covariant connection difference and projects in ordinary radial and temporal derivatives. Conversion to the null basis comes last in that calculation. Cross multiplication of the independent tables gives agreement on all 24 raw coefficients.
+
+\section{Factorization and finite completion}\label{factor}
+\subsection{The crossing symbol}
+For the mixed rows write $S_{ab}=p_{ab}/d+c_{ab}+O(d)$ in the $U_a W_b$ convention. The two matrices obtained from Eq.~\eqref{raw}, with outgoing index increasing downwards, are
+\begin{equation}\label{matrices}
+ (p_{ab})=\frac1{105}
+ \begin{pmatrix}-58&240&-32\\-240&996&-144\\-32&144&-64\end{pmatrix},
+ \qquad
+ (c_{ab})=\frac1{1470}
+ \begin{pmatrix}-990&-3447&476\\3447&10732&-2352\\476&2352&-1856\end{pmatrix}.
+\end{equation}
+For each rational row $s(r)$ these entries are $[ds]_{r=2}$ and $[\pd_r(ds)]_{r=2}$ after cancellation. Both tests give zero on the other 15 products. For instance the $U_3W_3$ coefficient is $-2r^5/[15(r-2)(3r+1)]$ by direct reduction of its row. Its residue is $-64/105$. In changing the expansion variable one must keep track of $1/d=y/(2f)$. In particular the $1/f$ residue is half the $1/d$ residue, and the change also shifts the constant term.
+
+Multiplying $p_{ab}$ by $X^aY^b$ and summing gives Eq.~\eqref{residue}. Here $X,Y$ are formal labels for raising the two derivative orders. At leading pole order the derivative of an outgoing jet by $D_v$ is suppressed by $f$, and likewise for $D_u$ on an incoming jet. In fact all fixed-order tortoise derivatives of $V_2$ are $O(f)$. On a radial pole one instead has
+\begin{equation}
+ D_u d^{-1}=\frac{d^{-1}}{2r},\qquad D_v d^{-1}=-\frac{d^{-1}}{2r}.
+\end{equation}
+Consequently the principal map on the pole polynomial of a mixed redefinition is multiplication by $-4(X+1/4)(Y-1/4)$. Polynomial division gives the unique mixed residue in this simple-pole ansatz,
+\begin{equation}\label{quotient}
+ Q_{-1}(X,Y)=\frac{8}{105}XY(2XY-4X+4Y-29).
+\end{equation}
+The two shifts are essential. Using $-4XY$ would amount to ignoring radial differentiation of the singular coefficient. As a sensitivity test, adding $U_1W_1/d$ to $Q$ would change the residual symbol by $4(X+1/4)(Y-1/4)XY$, which is nonzero.
+
+\subsection{An explicit representative}
+For the boundary and strain calculations I choose the representative
+\begin{equation}\label{Q}
+\begin{aligned}
+ Q={}&\frac{11\psi^2}{12r}-\frac{43\psi}{105r}(U_1-W_1)
+       +\left(\frac1{21r}-\frac r{30}\right)\psi(U_2+W_2)\\
+    &+\frac{2r}{45}(U_1^2+W_1^2)
+      +\left(\frac{r^2}{90}-\frac r{270}\right)(U_1U_2-W_1W_2)\\
+    &-\left(\frac{2869}{735r}+\frac{232}{105d}\right)U_1W_1\\
+    &+\left(\frac{208}{315r}+\frac{r^2}{45}+\frac{32}{105d}\right)(U_1W_2-U_2W_1)\\
+    &+\left(\frac{200}{441r}+\frac{r^3}{90}+\frac{16}{105d}\right)U_2W_2 .
+\end{aligned}
+\end{equation}
+Expanding the paired terms gives 13 products. One way to find this solution is to pair the pure products $U_aU_b+(-1)^{a+b}W_aW_b$ for $0\le a\le b\le3$, $a+b\le4$, taking $U_0=W_0=\psi$ and counting $\psi^2$ once. Allow radial powers $r^{-1}$ through $r^3$. For the three mixed pairs $1\le a\le b\le2$ use $U_aW_b+(-1)^{a+b}U_bW_a$ for $a<b$ and a single product on the diagonal. Allow powers $r^{-1}$ through $r^4$ and the simple pole.
+
+Apply $L_9$ and equate the unwanted endpoint powers with those of $S$. At $r=2$ remove all powers below $d^1$. At infinity require $O(r^{-2})$ for each pure coefficient, including those with a factor $\psi$. Allow growth through $r^{b-1}$ for $U_aW_b$ in view of the incoming scaling in Eq.~\eqref{scaled}. The linear system has 128 conditions on 61 unknowns and rank 42. A choice of the free coefficients gives Eq.~\eqref{Q}. Thus fixing the mixed pole by division leaves considerable freedom. The direct substitution below is independent of the method of finding that representative.
+
+\subsection{The finite coefficient}
+For one term $q(r)AB$ define $q_x=fq'$ and $q_{xx}=f(fq')'$. With subscripts on the jet factors denoting total derivatives, the operation to be applied thirteen times is
+\begin{align}
+ L_9(qAB)={}&(q_{xx}-V_9q)AB
+   +2q_x(A_vB+AB_v-A_uB-AB_u)\notag\\
+   &-4q(A_{uv}B+A_uB_v+A_vB_u+AB_{uv}).\label{product}
+\end{align}
+For example, writing $P=V_2/4$, one obtains
+\begin{align}
+ D_vU_2&=-P U_1+\tfrac12 P_x\psi,&
+ D_uW_2&=-P W_1-\tfrac12 P_x\psi,\\
+ D_uD_v U_2&=-P U_2+P_x U_1-\tfrac14P_{xx}\psi,&
+ D_uD_v W_2&=-P W_2-P_x W_1-\tfrac14P_{xx}\psi .
+\end{align}
+These terms are $O(f)$ at bounded jets but survive at order $d^0$ upon multiplication by $q\sim d^{-1}$. The term $-V_9q$ also contributes at that order. Only the divergent part of $L_9Q$ comes entirely from the mixed derivative.
+
+As a check on the highest mixed row, the only way to produce $U_3W_3$ is the product of the two raised jets from $U_2W_2$. Thus
+\begin{equation}
+ (L_9Q)_{33}=-4\left(\frac{200}{441r}+\frac{r^3}{90}+\frac{16}{105d}\right)
+   =-\frac{64}{105d}-\frac{928}{735}+O(d).
+\end{equation}
+This reproduces both entries in the lower right of Eq.~\eqref{matrices}. For a pure example, the coefficient of $W_3W_1$ in the subtraction satisfies
+\begin{equation}\label{pure}
+ \frac{-2r^3+3r^2+2r}{5(3r+1)^2}
+ -2\frac{-6r^2+13r-2}{270r}
+ =-\frac{r-2}{135r(3r+1)^2}.
+\end{equation}
+In this case the two terms separately vanish at the horizon.
+
+For the full finite calculation, let $s_{ij},l_{ij}$ denote the coefficients from Eqs.~\eqref{raw} and \eqref{product}. Reduce each rational difference to $n_{ij}(r)/b_{ij}(r)$ by polynomial greatest common divisor. For all 24 rows $n_{ij}(2)=0$ and $b_{ij}(2)\ne0$. Independently, the time and tortoise derivations applied twice to the stored $Q$ give the same 24 entries of $l_{ij}$, and the two matrices in Eq.~\eqref{matrices} agree before subtraction. Section~\ref{bern} gives the full set of first surviving coefficients. Appendix~\ref{dictionary} gives the full regular source in compressed form. The exact integer arrays, a second construction of $S,Q,S-L_9Q$, and individual cleared identities accompany the paper. No frequency relation was imposed in these steps.
+
+\section{A rational bound on the compact radial interval}\label{bern}
+\subsection{Scaling at the two ends}
+At fixed $u$, $\pd_v=-y^2(1-y)\pd_y/4$. Acting on a smooth outgoing radial profile it costs $y^2$ the first time and at least one further power of $y$ at each subsequent step. This explains the choice of $\tW_k$. It does not impose an outgoing condition at $y=1$. If $\nu(i)=1-i$ for $i<0$ and zero otherwise, put
+\begin{equation}\label{trans}
+ \tc_{ij}(y)=\frac{y^{\nu(i)+\nu(j)}}{(1-y)y^2}
+                   (s_{ij}-l_{ij})(2/y).
+\end{equation}
+For each row this transformation gives a fraction $A/B$ with integer power coefficients, $\deg A\le18$, $\deg B\le8$. After choice of sign all denominator coefficients are nonnegative and $B(0)>0$. More precisely $B$ divides $(4+3y)^6(6+y)^2$ over the rationals. These are polynomial checks on the reduced fractions. They ensure regularity through both endpoints and will also be used off the real interval. Table~\ref{rows} lists the limit of $(s_{ij}-l_{ij})/f$ at the horizon, equal to $\tc_{ij}(1)$, together with the row bounds.
+
+\begin{table}[htbp]
+\caption{\label{rows}The 24 surviving coefficients. Degrees refer to the reduced numerator and denominator in $y$. The last column rounds the rational control maximum up to seven decimals. The sum in Eq.~\eqref{exactsum} uses the unrounded fractions.}
+\centering
+\small\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrr@{\qquad}lrrr@{}}
+\toprule
+Product & Degrees & $\tc(1)$ & Bound & Product & Degrees & $\tc(1)$ & Bound\\
+\midrule
+$W_1W_3$ & $6,2$ & $-1/6615$ & 0.0001512 & $\psi W_1$ & $17,7$ & $10847/47040$ & 0.2464501 \\
+$\psi W_3$ & $8,4$ & $101/2940$ & 0.0343538 & $U_1W_1$ & $14,6$ & $-18701/20580$ & 1.1049690 \\
+$U_1W_3$ & $8,4$ & $388/1029$ & 0.3770652 & $U_2W_1$ & $11,5$ & $6646/1715$ & 3.8752187 \\
+$U_2W_3$ & $7,3$ & $-25048/15435$ & 1.6228054 & $U_3W_1$ & $6,4$ & $388/1029$ & 0.3770652 \\
+$U_3W_3$ & $3,1$ & $-27872/15435$ & 1.8057662 & $\psi^2$ & $18,8$ & $-13201/94080$ & 0.1403168 \\
+$W_2^2$ & $6,2$ & $-1/6615$ & 0.0001512 & $\psi U_1$ & $15,7$ & $-10847/47040$ & 0.3192109 \\
+$W_1W_2$ & $9,4$ & $527/8820$ & 0.0597506 & $\psi U_2$ & $12,6$ & $449/1470$ & 0.4450397 \\
+$\psi W_2$ & $15,6$ & $449/1470$ & 0.3054422 & $\psi U_3$ & $4,4$ & $-101/2940$ & 0.0585318 \\
+$U_1W_2$ & $12,5$ & $-6646/1715$ & 3.8752187 & $U_1^2$ & $7,5$ & $59/294$ & 0.2964286 \\
+$U_2W_2$ & $9,4$ & $158318/15435$ & 10.2570781 & $U_1U_2$ & $4,4$ & $-527/8820$ & 0.1338404 \\
+$U_3W_2$ & $6,3$ & $25048/15435$ & 1.6228054 & $U_1U_3$ & $0,2$ & $-1/6615$ & 0.0002058 \\
+$W_1^2$ & $11,5$ & $59/294$ & 0.2006803 & $U_2^2$ & $0,2$ & $-1/6615$ & 0.0002058 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Control ratios}
+Let $n=\max(\deg A,\deg B)$ for one row. Express both polynomials in the Bernstein basis $\mathcal B_i^n(y)=\binom ni y^i(1-y)^{n-i}$. For a polynomial with ascending power coefficients $a_j$ the controls are
+\begin{equation}
+ \alpha_i=\sum_{j=0}^i a_j\frac{\binom ij}{\binom nj}.
+\end{equation}
+Indeed, expanding $y^j(y+1-y)^{n-j}$ gives precisely these multipliers. Restrict to either half of the unit interval by repeatedly replacing adjacent controls by their arithmetic means. The successive left endpoints and reversed right endpoints give the new controls. Apply the same restriction to both arrays six times. On each of the 64 cells, with local coordinate $t$ and denominator controls $\beta_i>0$,
+\begin{equation}
+ \frac{A}{B}=\sum_i \frac{\alpha_i}{\beta_i}
+       \frac{\beta_i\mathcal B_i^n(t)}{\sum_j\beta_j\mathcal B_j^n(t)} .
+\end{equation}
+The weights form a probability vector, including at the endpoints. Hence the largest absolute ratio on the control arrays bounds the absolute quotient throughout the cell. Summing the rowwise maxima, taken over all cells and all controls, gives a rational number $C_{\rm B}$ with
+\begin{equation}\label{exactsum}
+ 27.1587499757416<C_{\rm B}<27.1587499757417<27.15875 .
+\end{equation}
+The exact fraction is recorded in \texttt{logs/bernstein.txt}. Recomputing each control quotient and the maxima using Arb at 256 and 512 bits gives $27.158749975742$ rounded at twelve decimal places in both cases. This upper bound allows the maximizing cell to differ from one product to the next.
+
+\begin{figure}[htbp]
+\centering
+\input{radial.tex}
+\begin{tikzpicture}
+\begin{scope}[x=6.1cm,y=.122cm]
+\foreach \k in {0,10,20,30}{\draw[guide](0,\k)--(1,\k);\node[left] at (0,\k){$\k$};}
+\foreach \k in {0,0.25,0.5,0.75,1}{\draw[axis](\k,0)--++(0,-.52) node[below]{$\k$};}
+\draw[axis](0,30)--(0,0)--(1,0);
+\draw[axis,dashed](0,27.15875)--(1,27.15875);
+\node[below right,slate] at (0,27.1){$C_{\rm B}$};
+\curveA
+\node[above,physnavy] at (.5,31){(a) $A(y)=\sum_{ij}|\tc_{ij}(y)|$};
+\node at (.5,-6.8){$y=2/r$};
+\end{scope}
+\begin{scope}[shift={(7.8,0)},x=6.1cm,y=1.22cm]
+\foreach \k in {0,1,2,3}{\draw[guide](0,\k)--(1,\k);\node[left] at (0,\k){$\k$};}
+\foreach \k in {0,0.25,0.5,0.75,1}{\draw[axis](\k,0)--++(0,-.052) node[below]{$\k$};}
+\draw[axis](0,3)--(0,0)--(1,0);
+\draw[axis,densely dotted](.66667,0)--(.66667,3);
+\node[anchor=east,slate] at (.65,.65){$r=3$};
+\curveB
+\node[above,rust] at (.5,3.10){(b) $y^2(1-y)A(y)$};
+\node at (.5,-.68){$y=2/r$};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{figrad}The absolute coefficient sum and the local source bound for unit scaled jets. The horizon is on the right. The cavity occupies $2/3\le y<1$. Curves join evaluations at spacing $0.01$. The dashed bound follows from exact subdivision over the entire interval, independently of the plot.}
+\end{figure}
+
+A second check uses interval Horner evaluation directly on 512 and 4096 equal cells. Summing the outward upper endpoints of the row maxima gives approximately $27.234626602518$ and $27.168194764022$, respectively, at both working precisions. I keep $27.235$ in the energy inequality so that either method suffices. Figure~\ref{figrad} shows why a large scaled coefficient near the horizon is compatible with a vanishing forcing there.
+
+For jets bounded in the original basis the cost of Eq.~\eqref{trans} can be read from Eq.~\eqref{basis}. The maximum total weight $\nu(i)+\nu(j)$ is six, attained for $W_1W_3$ and $W_2^2$. Since $2/3\le y\le1$ in the cavity, an unscaled uniform bound in place of $J_*$ costs at most an additional factor $(3/2)^6$ on the right of Eq.~\eqref{bound}. That replacement would be unjustified on the entire exterior.
+
+\section{Energy of a single passage}\label{estimate}
+\subsection{Flux with a boundary that stores energy}
+For brevity set $\eta=\chi_{\cav}$ and denote its restricted source by $F$. The equation is $\eta_{tt}-\eta_{xx}+V_9\eta=-F$. Multiplication by $\overline{\eta_t}$ and taking the real part gives
+\begin{equation}\label{localenergy}
+ \pd_t e+\pd_x j=-\Re(\overline{\eta_t}F),\quad
+ e=\tfrac12(|\eta_t|^2+|\eta_x|^2+V_9|\eta|^2),\quad
+ j=-\Re(\overline{\eta_t}\eta_x).
+\end{equation}
+Since $\eta_t=\eta_u+\eta_v$ and $\eta_x=-\eta_u+\eta_v$, the flux at the left endpoint is $j(x_0)=|\eta_u|^2-|\eta_v|^2$. This sign is fixed by the orientation of the exterior. For $\eta_u=\RR\eta_v$ it gives $(|\RR|^2-1)|\eta_v|^2$. At the other end one can first use a finite outgoing characteristic boundary and then pass to the exterior limit. The radiation term has favorable sign.
+
+Integrating Eq.~\eqref{localenergy} and using Eq.~\eqref{pass} gives, with zero initial data,
+\begin{equation}\label{integralE}
+ E(T)+\mathcal S(T)+\mathcal F_{\rm out}(T)
+ \le \int_{t_i}^T\sqrt{2E(t)}\,\norm{F(t)}_2\dd t=:A(T).
+\end{equation}
+Here $\mathcal F_{\rm out}\ge0$ denotes any outward flux retained in the integration region. One can simply set it to zero for the energy estimate on constant-$t$ slices extending to infinity. Positivity uses $V_9\ge0$. Boundary storage can be returned during the experiment, so $\dot E$ by itself need not obey the differential inequality suggested by dropping the boundary at each instant.
+
+The function $A$ is absolutely continuous on finite intervals when $F\in L^1_tL^2_x$ and the solution has bounded local-in-time energy. For $\delta>0$ one has almost everywhere
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dT}\sqrt{A(T)+\delta}
+ \le \frac{\sqrt{2A(T)}}{2\sqrt{A(T)+\delta}}\norm{F(T)}_2
+ \le 2^{-1/2}\norm{F(T)}_2.
+\end{equation}
+Integration, $A(t_i)=0$, and the limit $\delta\downarrow0$ yield
+\begin{equation}\label{sqrtE}
+ \sqrt{E(T)}\le \sqrt{A(T)}\le
+ \frac1{\sqrt2}\int_{t_i}^T\norm{F(t)}_2\dd t.
+\end{equation}
+This proof works through zeros of the energy. It explains both the factor $1/\sqrt2$ and the need for the finite-time form of passivity.
+
+\subsection{The maximum on a moving strip}
+\begin{lemma}\label{moving}
+Let $g\ge0$ be increasing on $[a,b]$. Let $m(t)$ be the supremum of $g$ on the intersection of that interval with $[t-w,t]$, set to zero for an empty intersection. Then
+\begin{equation}
+ \int_{\mathbb R}m(t)\dd t=\int_a^b g(x)\dd x+w g(b).
+\end{equation}
+The same formula holds for the time-reversed strip and any time translation.
+\end{lemma}
+\begin{proof}
+For $a\le t\le b$ the rightmost point is $t$. From $b$ through $b+w$ it is $b$. These account for the entire integral up to endpoints of measure zero. Reversal and translation preserve Lebesgue measure.
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\fill[physnavy!10] (0,0)--(4.1,3.55)--(4.1,4.35)--(0,.8)--cycle;
+\fill[rust!12] (4.1,0)--(0,3.55)--(0,4.35)--(4.1,.8)--cycle;
+\draw[axis,->] (-.15,0)--(4.85,0) node[right]{$x$};
+\draw[axis,->] (0,-.08)--(0,4.96) node[above]{$t$};
+\draw[axis,dashed] (4.1,0)--(4.1,4.67);
+\draw[ink,->](0,.4)--(4.1,3.95);
+\draw[warm,->](4.1,.4)--(0,3.95);
+\draw[axis,<->](1.15,1.8)--(2.08,1.8) node[midway,below]{$w$};
+\node[below] at (0,0){$x_0$};
+\node[below] at (4.1,0){$x_b$};
+\node[physnavy,above] at (2.84,3.32){$u\in I_u$};
+\node[rust,above] at (1.15,3.32){$v\in I_v$};
+\node[anchor=west] at (.3,4.91){(a) Characteristic support};
+\end{scope}
+\begin{scope}[shift={(7.05,0)}]
+\node[anchor=west] at (0,4.91){(b) Maximum on one strip};
+\draw[axis,->] (0,0)--(6.72,0) node[right]{$t$};
+\draw[axis,->] (0,0)--(0,4.25) node[above]{$m$};
+\fill[physnavy!10] (.45,0)--(.45,.22) .. controls (2,.38) and (3.15,1.14) .. (4.24,3.4)--(4.24,0)--cycle;
+\fill[rust!12](4.24,0) rectangle (5.8,3.4);
+\draw[guide,dashed] (0,3.4) node[left,slate]{$g(b)$}--(4.24,3.4);
+\draw[ink](.45,0)--(.45,.22) .. controls (2,.38) and (3.15,1.14) .. (4.24,3.4);
+\draw[warm](4.24,3.4)--(5.8,3.4)--(5.8,0);
+\draw[axis,dashed](4.24,0)--(4.24,3.4);
+\draw[axis,<->](4.24,3.86)--(5.8,3.86) node[midway,above]{$w$};
+\node[physnavy] at (3.15,.59){$\int_a^b g\,\mathrm dx$};
+\node[rust] at (5.02,1.65){$wg(b)$};
+\foreach \p/\l in {.45/a,4.24/b,5.8/{b+w}}{\node[below] at (\p,0){$\l$};}
+\end{scope}
+\end{tikzpicture}
+\caption{\label{figstrip}Two independent strips, drawn with arbitrary time offsets, and the geometric cost of a single strip. In (b) time has been translated so the leading edge is at $x=t$. The sketch uses an increasing weight. The horizontal segment accounts for the time the strip continues to meet the outer endpoint.}
+\end{figure}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+At fixed time the intersection of one strip with the cavity has spatial measure at most $w$. Equation~\eqref{mainid} gives $|F|\le27.235\,J_*^2 f$ there. Count both strips using the triangle inequality, assigning any overlap to one strip or overestimating it twice. With $m_u,m_v$ the moving maxima of $f$, it follows that
+\begin{equation}
+ \norm{F(t)}_2\le 27.235\,J_*^2\sqrt w\,(m_u(t)+m_v(t)).
+\end{equation}
+The monotonicity needed in Lemma~\ref{moving} follows from $f_x=2f/r^2$. Since $f(3)=1/3$, Eq.~\eqref{lengths} bounds the time integral of either maximum by $1-2\ep+w/3$. Substitution into Eq.~\eqref{sqrtE} proves Eq.~\eqref{bound}. Dividing by $|\ln\ep|$ and sending $\ep$ to zero gives zero. This also excludes any asymptotic term $c|\ln\ep|+o(|\ln\ep|)$ with $c\ne0$ in this amplitude.
+\end{proof}
+
+The proof permits the strips to overlap. It never uses a small overlap measure or an assumption of random relative phase. The gain comes from the coefficient identity before the estimate. Replacing $f$ by unity in Lemma~\ref{moving} would instead give $L+w$. The use of $r=3$ simply fixes the spatial extent of the forcing under study. At another fixed outer radius $r_b>r_0$ the expression in parentheses becomes $r_b-r_0+w f(r_b)$.
+
+\subsection{Tails, traces and normalization}
+A fixed-width theorem for solutions with exactly compact jet support could be difficult to apply in a scattering potential. The formulation in terms of a restricted forcing also yields a useful envelope criterion. Suppose pointwise in the cavity
+\begin{equation}\label{envelope}
+ |F(t,x)|\le f(x)\sum_j b_j\,\mathbf 1_{\mathcal D_j}(t,x),\qquad
+ \sum_j b_j\sqrt{w_j}(1+w_j/3)<\infty ,
+\end{equation}
+where $b_j\ge0$ and each $\mathcal D_j$ is a \emph{single} strip in either direction of width $w_j$. The same finite bound, uniform in $\ep$ if the sum is uniform, follows by the triangle inequality and monotone convergence for the majorant. In Eq.~\eqref{sqrtE} the cost is at most $1/\sqrt2$ times the sum in Eq.~\eqref{envelope}. This is a sufficient condition on the actual source, including all products of any tails. Merely knowing that each coefficient is $O(f)$ leaves the time integral unconstrained.
+
+There is also a route from energy to a peak for smooth data. For a time-independent instantaneous linear reflection law, differentiate the equation in $t$. If the differentiated data are compatible and have uniformly bounded energy, the differentiated boundary has the same sign. If the bound on the jets extends through one more derivative, the product rule bounds $\pd_t\src$ with the same radial factor. The restriction of the source must also permit this differentiation. Sharp time cutoffs would introduce additional distributions. Smooth windows with uniformly bounded derivatives and fixed support widths suffice.
+
+For a solution with the usual outgoing radiation limit, integration up to an outgoing flux surface gives the $L^2(\mathrm du)$ bound for the limiting news $N=\pd_u\eta|_{\scri}$ from Eq.~\eqref{integralE}. The same argument for $\eta_t$ controls $N'$. For decaying news,
+\begin{equation}
+ \norm N_\infty^2\le2\norm N_2\norm{N'}_2
+\end{equation}
+by integrating the derivative of $|N|^2$. The full strain includes parent terms as well. Controlling them, and bounding $\max|\dot h_{22}|$ away from zero, are additional requirements for a uniform peak ratio. Long trains, persistent resonant driving and arbitrary tails are outside the two-strip assertion. A uniform amplitude bound by itself also places no small bound on a derivative with respect to the wall position.
+
+\section{What the wall reflects}\label{surface}
+\subsection{Transporting the boundary}
+Let $B_{\RR}=\pd_u-\RR\pd_v$ at a fixed surface. The condition $B_{\RR}\eta=0$ gives $\eta_x=0$ for $\RR=+1$ and $\eta_t=0$ for $\RR=-1$. The latter gives homogeneous Dirichlet data when the constant value is fixed to zero. Both saturate the flux inequality. For $|\RR|<1$ the lost flux is $(1-|\RR|^2)|\eta_v|^2$. In contrast, if the same homogeneous condition is imposed on the raw daughter one obtains exactly
+\begin{equation}\label{transport}
+ B_{\RR}\Psi_2=0\quad\Longrightarrow\quad B_{\RR}\chi=-B_{\RR}Q .
+\end{equation}
+The right-hand side is a quadratic boundary input. Its energy cannot be discarded using Eq.~\eqref{pass}. For raw Dirichlet data the value is simply $\chi(x_0)=-Q(x_0)$. At $d_0=2\ep$ the leading contact term in that value is
+\begin{equation}
+ -\frac{8}{105d_0}\left(2U_2W_2-4U_2W_1+4U_1W_2-29U_1W_1\right)_{x_0}.
+\end{equation}
+For a Neumann parent, $U_1=W_1$ and time differentiation gives $U_2=W_2$. The numerator of $Q_{-1}$ then reduces to $(-232W_1^2+16W_2^2)/105$. The amplitude of a value term alone gives no formula for the emitted Neumann flux. A normal derivative also acts on the radial pole and on both families of jets.
+
+The same issue appears at the initial surface. Prescribing vanishing $\Psi_2$ and $\pd_t\Psi_2$ makes the initial conditions for $\chi$ equal to $-Q$ and $-\pd_t Q$. A Green function derivation must keep these terms. For two sufficiently regular test fields $G,Q$ the exact identity
+\begin{equation}\label{green}
+ G L_9 Q-Q L_9 G =
+ \pd_x(GQ_x-QG_x)-\pd_t(GQ_t-QG_t)
+\end{equation}
+exhibits both time and space endpoints. If the Green function solves the adjoint problem with a delta source, the second term on the left also gives the local field at observation. The identity explains why subtracting $L_9 Q$ in the bulk and failing to carry the boundary data and extraction map along would change the physical model.
+
+\subsection{A passive nonlinear counterexample}
+A law can conserve the full flux without controlling the coefficient of a particular perturbative order. Take two real, flux-normalized incident channels $(A,B)$ and set
+\begin{equation}\label{rotationlaw}
+ \binom{A'}{B'}=
+ \begin{pmatrix}
+ \cos(\lambda A)&-\sin(\lambda A)\\
+ \sin(\lambda A)& \cos(\lambda A)
+ \end{pmatrix}\binom A B .
+\end{equation}
+The transformation is instantaneous and $A'^2+B'^2=A^2+B^2$ pointwise. It fixes zero and has identity linearization there. For $A=\alpha a$, $B=\alpha^2 b$,
+\begin{equation}
+ B'=\alpha^2(b+\lambda a^2)+O_\lambda(\alpha^4),\qquad
+ A'=\alpha a-\alpha^3(\lambda ab+\lambda^2 a^3/2)+O_\lambda(\alpha^5).
+\end{equation}
+The cubic change in the first channel balances the power transferred to the second. A real $m=2$ pattern has a nonzero $m=4$ component in its square. Thus even a norm-preserving law allows a quadratic term in the harmonic of interest. Taking $\lambda=|\ln\ep|$ gives unbounded second variation in a family of passive surfaces. The expansion is taken at fixed $\ep$, and need not be uniform in a finite incident amplitude as $\ep\to0$.
+
+This example isolates the extra constitutive information needed for a material conclusion. It does not derive a junction condition from a stress tensor. A uniform bound on the second variation, together with control of the incident traces, would constrain this mechanism. An active surface could radiate even with vanishing incident daughter. A moving surface would also change the normal derivative and the work term in the energy balance.
+
+\subsection{Domain of dependence}
+\begin{proposition}[Prompt equality]\label{domain}
+Suppose two smooth developments have matched exterior data in a common hyperbolic gauge, no incoming difference from infinity, and the same equations in the common region. In the future domain determined entirely by the matched data their extracted waveforms agree, provided the Bondi frame and integration constants agree. For differentiable amplitude families with these properties through second order, the two perturbative coefficients agree there as well.
+\end{proposition}
+\begin{proof}
+Apply uniqueness in the common domain to the parent difference. The quadratic source difference then vanishes, and the second-order difference obeys the homogeneous equation with zero data. Its solution vanishes by the same domain argument. Equivalently one can differentiate the equality of the developments. The common frame fixes the retarded-time comparison and the common constants fix the primitives in extraction.
+\end{proof}
+There is a distinction between this domain statement and a nominal time window obtained by drawing a ray from a chosen peak. Initial data with a tail arbitrarily close to the surface permit an earlier return than that ray. A numerical failure of equality in such a window is reported in Sec.~\ref{controls}.
+
+\section{Bondi extraction for an even square}\label{bondi}
+\subsection{The mass and determinant terms}
+The master field at large radius differs from the strain by a quadratic correction. It is convenient to derive it in two steps. First evaluate the linear daughter functional on the second-order metric in Bondi gauge. Then include the quadratic terms generated in reaching that gauge from RW gauge. The two steps keep the mass-loss convention separate from the local subtraction.
+
+Use retarded coordinates $(u,r)$ with orbit metric $-f\mathrm du^2-2\mathrm du\mathrm dr$. Let $R^a=\nabla^a r=(-1,f)$, $D=R^a\pd_a$ and $\Lambda=18+6/r$. Write $\mathcal Z=\mathcal Y^2$ and let $\mathcal Z_{AB}$ be its trace-free Hessian on the unit sphere. Denote the daughter angular and mixed metric components by
+\begin{equation}
+ h_{AB}=r^2(K\Omega_{AB}\mathcal Z+G\mathcal Z_{AB}),\qquad h_{aA}=j_a D_A\mathcal Z .
+\end{equation}
+Here $D_A$ denotes the sphere covariant derivative. Introduce $e_a=j_a-r^2\pd_aG/2$ and $e_R=R^ae_a$. The invariant combinations entering the master functional are $\widetilde K=K+10G-2e_R/r$ and $\widetilde h_{ab}=h_{ab}-2\nabla_{(a}e_{b)}$. In the combination $\widetilde h_{RR}-rD\widetilde K$ both derivatives of $e_R$ cancel since $\nabla_R R=(f'/2)R$. The result, including the $\widetilde K$ term, is
+\begin{equation}\label{functional}
+ \mathcal L_4[h]=\frac r{10}
+ \left[K+10G+\frac2\Lambda\left(h_{RR}-rDK-\frac{20}r j_R\right)\right].
+\end{equation}
+It reduces to Eq.~\eqref{master} in RW gauge. The index here labels the angular harmonic, and $\mathcal L_4$ is an extraction functional.
+
+In Bondi gauge write $G=C/r+O(r^{-2})$, $K=K_2/r^2+O(r^{-3})$, $h_{RR}=2m/r+O(r^{-2})$ and $j_u=-18 C/4+o(1)$, $j_r=0$. Reserve $\psi$ in the rest of this section for its limiting parent value. The determinant constraint at quadratic order fixes the trace of the angular metric coefficient at order $r^0$ to half the square of the first-order shear. The unnormalized parent trace-free Hessian obeys $\mathcal Y_{AB}\mathcal Y^{AB}=2\mathcal Z$. Consequently $2K_2=\psi^2$.
+
+In the convention of M\"adler and Winicour~\cite{1609.01731}, Eqs.~(42) and (58), the news tensor is half the shear derivative. In terms of the shear $C_{AB}$ their vacuum equation reads
+\begin{equation}
+ \dot m=\tfrac14 D_A D_B\dot C^{AB}
+                    -\tfrac18\dot C_{AB}\dot C^{AB},
+\end{equation}
+with the appropriate harmonic projection understood. Twice taking the divergence of $\mathcal Z_{AB}$ gives $20(20-2)\mathcal Z/2=180\mathcal Z$. Projecting the flux uses the bilinear square, since complex conjugation would put the result in the wrong azimuthal sector. With a fixed reference for the mass primitive,
+\begin{equation}
+ I(u)=\int^u \dot\psi(\tau)^2\dd\tau,\qquad
+ m=45C-I/4 .
+\end{equation}
+Inserting these quantities into Eq.~\eqref{functional}, the leading $90C$ from $2m$ cancels $20j_u$. What remains is
+\begin{equation}\label{offset}
+ \mathcal L_4[h^{(2)}_{\rm Bondi}]_{\scri}
+ =C+\frac{\pd_u(\psi^2)-I}{180}.
+\end{equation}
+The integration constant must be held fixed between developments. In particular a mode calculation at zero sum frequency cannot recover it by division.
+
+\subsection{Cancellation of the growing powers}
+Under a first-order gauge transformation generated by $\xi$, the coefficient of $\alpha^2$ acquires
+\begin{equation}
+ \Delta h=\mathcal L_\xi h^{(1)}+\tfrac12\mathcal L_\xi^2g^{(0)}
+\end{equation}
+up to a pure second-order gauge transformation annihilated by $\mathcal L_4$. For an outgoing mode with time dependence $e^{au}$, expand its radial part as $g_a=\sum_{j\ge0}g_{a,j}r^{-j}$ with $g_{a,0}=1$. The recurrence follows by setting
+\begin{equation}
+ f g_a''+(f'-2a)g_a'-(V_2/f)g_a=0 .
+\end{equation}
+At $r^{-j-1}$ the new coefficient enters with multiplier $2aj$. In retarded coordinates use $\xi^u=X\mathcal Y$, $\xi^r=Z\mathcal Y$, $\xi^A=b D^A\mathcal Y$. The radial gauge equations and angular trace give
+\begin{equation}
+ X'=\tfrac12 h_{rr}^{(1)},\qquad b'=X/r^2,\qquad Z=\tfrac r2(6b-K).
+\end{equation}
+Amplitudes have their angular factors removed. Fix the residual constant in $X$ by cancellation of the constant term of $h_{ur}^{(1)}-f X'-Z'-aX$ and take $b$ with zero constant. These relations determine the needed Laurent coefficients.
+
+For two independent exponents $a,b$ (now using $b$ for a frequency), polarize $\Delta h$ with weights $1/2$ for the two mixed first Lie derivatives and $1/4$ for the two iterated derivatives of the background. Set $\sigma=a+b$ and $\pi_2=ab$. The positive powers in $\mathcal L_4[\Delta h]$ are
+\begin{equation}
+ -\frac{\pi_2\sigma}{180}r^2+\frac{\pi_2(\sigma-42)}{540}r .
+\end{equation}
+The two growing terms from Eq.~\eqref{Q} have exactly opposite coefficients. The constant in their sum is
+\begin{equation}
+ \big[\mathcal L_4[\Delta h]+Q\big]_{r^0}
+ =\frac{-2\pi_2\sigma-72\sigma^2+3\pi_2+315\sigma}{3240}.
+\end{equation}
+The comparison code generates the expansion through $g_{a,8}$ and performs the angular Lie derivatives before projection. The calculation in \texttt{src/bondi\_check.py} works over $\mathbb Q(a,b)$, so equality of the coefficients does not depend on sampling quasinormal frequencies. Subtracting $(\sigma-\pi_2/\sigma)/180$ from Eq.~\eqref{offset} gives the bilinear correction
+\begin{equation}\label{map}
+ m(a,b)=\frac{11\sigma}{120}+\frac{\pi_2}{1080}-\frac{\sigma^2}{45}
+         -\frac{\pi_2\sigma}{1620}+\frac{\pi_2}{180\sigma}.
+\end{equation}
+Here $m(a,b)$ denotes a strain multiplier, distinct from the mass aspect. The pole at $\sigma=0$ prescribes a primitive in time. For a general waveform the corresponding formula uses
+\begin{equation}\label{timemap}
+ C=\chi_\infty+\frac{11}{120}\pd_u(\psi^2)+\frac{\dot\psi^2}{1080}
+   -\frac{\pd_u^2(\psi^2)}{45}-\frac{\pd_u(\dot\psi^2)}{1620}+\frac{I}{180}.
+\end{equation}
+All differentiated quantities in this equation are taken at $\scri$. Memory remains in strain even though the equation for $\chi$ is local.
+
+\subsection{Identical-parent normalization}
+Normalize the outgoing linear strain so that $h_{22}=\psi$ in the rescaled units of the ratio. Then $h_{44}=\cN C$ with
+\begin{equation}\label{norm}
+ \cN=\frac{\sqrt{360}}{12}\frac{15/(32\pi)}{(3/16)\sqrt{35/(2\pi)}}
+       \simeq0.5331090465573078 .
+\end{equation}
+The spherical factors are the square of the $22$ scalar normalization and the inverse $44$ normalization. The spin conversion uses $\sqrt{(\ell+2)!/(\ell-2)!}/2$ for each linear extraction factor. The square of the parent factor is six. With $s=-\ii\ww$ and unit outgoing parent amplitude, the driven ratio is
+\begin{equation}\label{strain}
+ R=\cN\,[\chi_\infty+m(s,s)] .
+\end{equation}
+There is no extra factor of two for an identical pair. Two distinct parents in the expansion of a sum contribute both orderings. Independent homogeneous $44$ radiation has to be specified separately.
+
+\section{The driven black-hole boundary-value problem}\label{ode}
+\subsection{Separation and the outgoing branch}
+To compare with the usual pure coupling, remove the wall. Solve for a parent at its simple pole with ingoing future horizon and outgoing infinity. Drive the daughter at twice this frequency, with no freely injected wave at either end. The frequency is complex and the spatial eigenfunctions need not be bounded on the real constant-time slice. The finite-energy estimate of Sec.~\ref{estimate} is independent of this construction.
+
+For a mode $e^{su}G(y)$ put
+\begin{equation}
+ p=\tfrac14 y^2(1-y),\qquad
+ \widehat V_n=\frac{V_n}{4p}
+ =\frac{8n^2(n+1)+12n^2y+18ny^2+9y^3}{4(2n+3y)^2}.
+\end{equation}
+At fixed $u$, $\pd_x=-2p\pd_y$. Dividing the separated equation by $4p$ gives
+\begin{equation}\label{separated}
+ (pG')'+sG'-\widehat V_nG=F .
+\end{equation}
+For $n=2$ take $F=0$, $G(0)=1$. For the daughter use $n=9$, replace $s$ by $2s$ in the operator, and use $F=\sum\tc_{ij}\tJ_i\tJ_j$ evaluated on the parent with the time factor removed. The radial actions on a parent profile are $-p\pd_y$ for $\pd_v$ and $s+p\pd_y$ for $\pd_u$. Their sum is multiplication by $s$.
+
+It is important to choose how outgoing data continue away from the real frequency axis. Use the ray
+\begin{equation}\label{ray}
+ y=b t,\qquad b=0.34(1-\ii),\qquad 0\le t\le1
+\end{equation}
+with the logarithm in $x$ continued from the exterior. The parameter $t$ in this section denotes position on the ray. The outgoing branch is the regular solution on it, continued from $\Re s>0$ with $\Re(s/b)>0$. The unwanted homogeneous exponential $e^{2sx}$ grows as $t\downarrow0$ on this ray. No potential singularity lies on the deformation. At $y=b$ the solution meets a convergent expansion from the black-hole end, as in Fig.~\ref{figmatch}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}[x=6.9cm,y=6.9cm]
+\draw[axis,->] (-.06,0)--(1.17,0) node[right]{$\Re y$};
+\draw[axis,->] (0,-.55)--(0,.22) node[above]{$\Im y$};
+\foreach \x in {.2,.4,.6,.8,1}{\draw[axis] (\x,.009)--(\x,-.009);}
+\draw[guide,dashed] (.34,0)--(.34,-.34)--(0,-.34);
+\draw[slate,dashed,line width=.8pt] (.08,0) arc[start angle=180,end angle=218,radius=.92];
+\draw[slate,densely dotted,line width=.95pt] (.13,0) arc[start angle=180,end angle=218,radius=.87];
+\draw[ink,->](0,0)--(.328,-.328);
+\draw[warm,->](1,0)--(.356,-.332);
+\fill[physnavy](0,0) circle(1.75pt);
+\fill[rust](1,0) circle(1.75pt);
+\fill[slate](.34,-.34) circle(1.9pt);
+\node[anchor=west,physnavy] at (.018,.105){$0$ \, outgoing};
+\node[anchor=east,rust] at (1.01,.105){ingoing \, $1$};
+\node[physnavy,anchor=west] at (.232,-.146){$bt$};
+\node[anchor=west,rust] at (.69,-.249){$z=1-y$};
+\node[anchor=west] at (.37,-.392){$b=0.34-0.34\ii$};
+\node[left,slate] at (0,-.34){$-0.34$};
+\end{scope}
+\begin{scope}[shift={(9.55,-2.85)}]
+\draw[slate,dashed,line width=.8pt](0,3.54)--(.72,3.54) node[right]{parent $\rho=.92$};
+\draw[slate,densely dotted,line width=.95pt](0,2.95)--(.72,2.95) node[right]{daughter $\rho=.87$};
+\draw[ink](0,2.03)--(.72,2.03) node[right]{degree $293$};
+\draw[warm](0,1.44)--(.72,1.44) node[right]{$850$ terms of $g'$};
+\node[anchor=west] at (0,.52){$|1-b|\simeq0.742$};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{figmatch}Complex matching geometry in $y=2/r$. The outer polynomial runs from infinity to $b$. The horizon series is evaluated at the same point after removing the ingoing power. Arcs indicate parts of the circles on which the absolute coefficient norms are bounded. The match lies inside both disks.}
+\end{figure}
+
+\subsection{A continuous inverse on the ray}\label{inverse}
+The linear solve supplies a candidate polynomial. To turn its defect into a bound for the continuous solution, define $X=G_x=-2pG'$. Equation~\eqref{separated} becomes
+\begin{equation}
+ X_x-2sX=4p(\widehat V_n G+F).
+\end{equation}
+For $0<v<t$ the integrating factor kernel is $K(t,v)=\exp[2s(x(t)-x(v))]$. Direct differentiation of $x$ yields
+\begin{equation}\label{kernel}
+ |K(t,v)|\le \exp\big[-c(1/v-1/t)\big],\qquad c=0.15 ,
+\end{equation}
+because $\Re[4s/(b(1-bt))]\ge c$. To verify the last inequality, multiply the real part by $|1-bt|^2\le1$. The numerator is affine in $t$, and both endpoints exceed $c$ over the frequency boxes used below, including the larger disk for the derivative estimate. Doubling $s$ preserves the bound.
+
+A second integration gives the kernel $(K(t,v)-1)/(2s)$ for the field, of modulus at most $1/|s|$. Since $|4p\dd x|=2|b|\dd t$, this defines a Volterra equation on a finite parameter interval. Iterates of its integral part have the factorial bound $(kV_*)^j/j!$ with $k=2|b|/|s|$ and $V_*\ge\sup|\widehat V_n|$. One can take the absolute numerator majorant at $|b|$ divided by the constant term of the denominator. This proves existence and uniqueness on the regular branch and locally uniform holomorphic dependence on $s$ for analytic data.
+
+Let $B_0$ bound the normalization defect of a polynomial approximation and let $\eta$ bound its differential residual, including any error in the prescribed forcing. Subtract the Volterra equations for the true and proposed solutions. Gronwall's inequality for the field and the single integral for $X$ give
+\begin{equation}\label{outerbound}
+ E_G\le(B_0+k\eta)e^{kV_*},\qquad
+ E_X\le2|b|(V_*E_G+\eta).
+\end{equation}
+The $E$'s here bound uniform absolute errors along the ray. They are unrelated to the exterior energy $E(t)$. In particular no condition number of a discrete matrix enters Eq.~\eqref{outerbound}.
+
+\subsection{Polynomial residual between the nodes}
+The proposal uses degree $N=293$ on $y=b(1+\xi)/2$, $-1\le\xi\le1$, with Chebyshev--Lobatto nodes. The normalization replaces the endpoint equation at $y=0$. A midpoint solve approximates the other equations, and the constant coefficient is adjusted to enforce the prescribed endpoint. All subsequent estimates treat this polynomial as given. Approximation error in the linear algebra is allowed to enter the differential residual.
+
+Clear the homogeneous residual by $(1+3y/4)^2$ for the parent and by $(1+y/6)^2$ for the daughter. In the forced daughter use the common factor
+\begin{equation}
+ D(y)=(1+3y/4)^6(1+y/6)^2 .
+\end{equation}
+All these factors have modulus at least one on the ray. For a degree-$N$ parent, $(-p\pd_y)^j G_N$ is divisible by $y^{j+1}$ for $j>0$ and has degree at most $N+2j$. Thus the third scaled incoming jet has degree at most $N+2$ and the third outgoing jet at most $N+6$. Allowing the numerator degree 18 and eight more degrees from clearing is conservative. Sampling the resulting polynomials at orders $N+12$ for homogeneous residuals and $2N+48$ for the forced residual is sufficient.
+
+For a cleared polynomial $P(\xi)=\sum p_k T_k(\xi)$, a ball discrete cosine transform at any such sufficient order gives enclosures of all $p_k$. The bound $\sup_{[-1,1]}|P|\le\sum|p_k|$ then controls the entire segment. This degree argument is why a finite set of samples can bound a continuum residual in this particular calculation. It would fail for a generic rational residual sampled before clearing or for a source constructed from an unknown exact parent. The latter requires a separate derivative estimate.
+
+\subsection{Propagation of parent uncertainty}
+Let $e=G-G_N$ and write $r_N$ for the signed residual on the right of the error equation. For $k=0,1,2$ differentiation gives
+\begin{equation}\label{derr}
+ \big[p\pd_y+s+(k+1)p'\big]e^{(k+1)}
+ =(\widehat V_2e)^{(k)}+r_N^{(k)}
+   -\sum_{j=2}^{k+1}\binom{k+1}{j}p^{(j)}e^{(k+2-j)} .
+\end{equation}
+This ordering puts only previously bounded derivatives on the right. The first-order inverse uses $K(t,v)$ times the ratio $[p(bv)/p(bt)]^k$ and a factor $b/p(bt)$. On the ray, $|1-bt|\ge0.65$, $|p(bt)|\ge0.03t^2$, and the ratio to power $k$ is bounded by $0.65^{-k}$. As $1/v-1/t\ge(t-v)/t^2$,
+\begin{equation}
+ \int_0^t e^{-c(1/v-1/t)}\dd v\le t^2/c,\qquad
+ \norm{\mathcal K_k}_\infty\le\frac{|b|\,0.65^{-k}}{0.03\cdot0.15}.
+\end{equation}
+The potentially singular factor $t^{-2}$ thus cancels. The lower endpoint selects the bounded derivative solution. This follows by integrating the differentiated equations from a positive cutoff and taking the regular limit, or by integrating by parts in the exponentially decaying kernel.
+
+Let $d_j$ bound $|e^{(j)}|$ and put $d_0=E_G$. For $k\le2$, direct estimates using $|y|\le0.481$, $\Re y\ge0$ give $|\widehat V_2^{(k)}|\le100$, and $|p''|,|p'''|\le2$. Markov's polynomial inequality after rescaling the interval and differentiating the reciprocal clearing factor bounds $|r_N^{(k)}|$ by
+\begin{equation}
+ \eta_N\left(4(N+12)^2/|b|+100\right)^k ,
+\end{equation}
+where $\eta_N$ bounds the cleared homogeneous residual. The additive constant 100 covers the first two derivatives of the reciprocal, whose denominator has modulus at least one. With $H=4(N+12)^2/|b|+100$, a reproducible recursion is therefore
+\begin{equation}
+ d_{k+1}=\frac{|b|\,0.65^{-k}}{0.03\cdot0.15}
+ \left(\eta_N H^k+100\sum_{j=0}^k\binom kj d_{k-j}
+       +2\sum_{j=2}^{k+1}\binom{k+1}j d_{k+2-j}\right).
+\end{equation}
+
+The apparent divisions by $y$ in the scaled jets have already canceled. For example, with $p'=y(2-3y)/4$,
+\begin{align}
+ \tW_1&=-\tfrac14(1-y)G',\\
+ \tW_2&=\tfrac{1-y}{16}\big[(2-3y)G'+y(1-y)G''\big],\\
+ \tW_3&=-\frac p{y^4}\left([(p')^2+pp'']G'+3pp'G''+p^2G'''\right).
+\end{align}
+The bracket in the last expression contains $y^2$. Expanding $(s+p\pd_y)^j$ for the outgoing jets gives a common error bound $\delta J=8\sum_{j=0}^3d_j$ for $|s|<0.4$ on this ray. A corresponding $J_N$ follows by summing the absolute Chebyshev coefficients of the approximate derivatives, with the same factor eight. If $C_{\rm ray}$ bounds the sum of absolute scaled coefficients there, the additional forcing error is at most
+\begin{equation}\label{forcederr}
+ \eta_{\rm par}= C_{\rm ray}\,\delta J(2J_N+\delta J).
+\end{equation}
+Use the absolute numerator sums at $|b|$ divided by the denominator constants, justified by the factorizations of Sec.~\ref{bern}. The recorded values are $\delta J<2.506\times10^{-25}$, $J_N<569.26$, $C_{\rm ray}<41.751$. The uncertainty in Eq.~\eqref{forcederr} dominates the direct cleared residual of the proposed forced daughter. Neglecting it would substantially overstate the precision.
+
+\subsection{Horizon recurrence and tails}\label{horizonode}
+Set $z=1-y$ and write $G=z^{4s}g(z)$. Since $x=2\ln z+O(1)$ at the horizon, $e^{su}z^{4s}$ has the ingoing dependence up to a regular factor. Use the same complex logarithm continued to the match. With derivatives now in $z$, Eq.~\eqref{separated} becomes
+\begin{align}
+ zg''+(1+4s)g'&=A g'+B g+H,\label{inner}\\
+ A&=4s(y^{-2}-1)+2z/y,\qquad
+ B=\frac4{y^2}\left[2sy+4s^2(1+y)+\widehat V_n\right],\qquad H=4F_{\rm in}/y^2 .
+\end{align}
+Here $F_{\rm in}$ has the common ingoing power removed. For the quadratic source the two parent powers multiply to $z^{8s}$, precisely the power of the daughter with parameter $2s$. The differentiated jets have the same property. In fact after removing $z^{4s}$ the incoming derivative acts by $y^2(z\pd_z+4s)/4$ and the outgoing derivative by its complement in $s$.
+
+Expand $g'=\sum_{k\ge0}d_k z^k$ and $g=g_0+\sum_{k\ge0}d_k z^{k+1}/(k+1)$, reusing $d_k$ locally for coefficients. Since $A(0)=0$, matching coefficients gives the triangular recurrence
+\begin{equation}\label{recH}
+ (k+1+4s)d_k
+ =\sum_{j=0}^{k-1} A_{k-j}d_j+\sum_{j=0}^k B_{k-j}g_j+H_k .
+\end{equation}
+The denominators stay nonzero in the frequency boxes. A unit homogeneous solution has $g_0=1$, and the particular solution with zero free amplitude has $g_0=0$.
+
+For an analytic series $a$, set $\norm a_\rho=\sum_j|a_j|\rho^j$. This norm is submultiplicative by convolution. Compute $L_h=850$ terms of $g'$. Denote the norms of the known prefixes of $g'$ and $g$ by $H_d,H_g$. The missing derivative norm $T$ contributes at most $\rho T/851$ to the function norm. Summing Eq.~\eqref{recH} from $k=850$ upwards, with $A_*,B_*,H_*$ upper bounds on the respective full norms, gives
+\begin{equation}\label{tail}
+ \left(851-4|s|-A_*-\frac{B_*\rho}{851}\right)T
+       \le A_*H_d+B_*H_g+H_* .
+\end{equation}
+This estimate applies first to all finite truncations, since the right side of the recurrence uses only earlier coefficients. A positive left factor then gives a uniform bound and the monotone limit establishes convergence. At $z_b=1-b$ the derivative remainder is at most $T(|z_b|/\rho)^{850}$. The function remainder gains another $\rho/851$.
+
+For the parent use $\rho=0.92$, for the daughter $0.87$. For example
+\begin{equation}
+ A_*=4|s|\big[(1-\rho)^{-2}-1\big]+2\rho/(1-\rho)
+\end{equation}
+suffices. For $B$ one uses the positive numerator majorants and the geometric-series norms of $(1-z)^{-1}$ and $(2n+3-3z)^{-1}$. The margins in Eq.~\eqref{tail} are about $582.153$ and $651.855$ for parent and daughter, respectively.
+
+The parent forcing calculation requires whole series norms, including all derivatives, before evaluating at $z_b$. A derivative between nested radii $\rho_1>\rho_2$ costs at most $(\rho_1-\rho_2)^{-1}$, since $k t^{k-1}\le(1-t)^{-1}$ for $0\le t<1$. Use the successive radii $.92,.91,.90,.89$. The factors of $y=1-z$, the multiplication by $s$, and differentiation in the jet recursion cost at most 200 per step including that derivative bound. For the scaled coefficients expand the reciprocals of $7-3z$ and $7-z$. Their absolute series norms on $.87$ are bounded by their values at positive $.87$. The conservative result $H_*<1.314\times10^{21}$ is sufficient because of the ratio $|z_b|/.87$ raised to the 850th power. The computed inner forced derivative tail at the match is below $5.88\times10^{-41}$.
+
+\section{Root isolation and the driven strain ratio}\label{root}
+\subsection{The parent determinant}
+Let $U,H$ now denote column vectors $(G,X)^{\mathsf T}$ at $y=b$ for the unit outgoing and unit ingoing homogeneous parent solutions. Set $W(s)=\det(U,H)$. The horizon expression for the second entry is $z^{4s}y^2(4sg+zg')/2$. Evaluating both columns in the same derivative convention is necessary for the normalization of the forced problem even though a common change of basis preserves the zero set of $W$.
+
+The candidate center, specified here to make the tiny root disk unambiguous, is
+\begin{equation}
+\begin{aligned}
+ \Re s_0&=-0.08896231568893569828046092718452257819698422370016343609,\\
+ \Im s_0&=-0.37367168441804183579349200297704827018538804710033778545 .
+\end{aligned}
+\end{equation}
+The analytic solutions constructed above make $W$ holomorphic on the closed disk of radius $R_0=10^{-6}$ and a neighborhood. Interval evaluation over an enclosing box gives $|W|<98$. The outer polynomial can be held fixed while its residual is tested over the box. In particular analytic dependence of a floating-point solver's output is unnecessary.
+
+With $h=10^{-26}$, define $d_h=[W(s_0+h)-W(s_0)]/h$. Cauchy's estimate bounds $|d_h-W'(s_0)|$ by $98h/[R_0(R_0-h)]$. On $|s-s_0|=\delta=10^{-45}$ the nonlinear Taylor remainder divided by $\delta$ is bounded by $98\delta/[R_0(R_0-\delta)]$. The computed inequalities are
+\begin{align}
+ |W(s_0)|&<1.056\times10^{-48},\qquad d_h\simeq284.19464+195.27272\ii,\\
+ \frac{|W(s_0)|}{\delta}+\frac{98h}{R_0(R_0-h)}
+       +\frac{98\delta}{R_0(R_0-\delta)}&< |d_h| .
+\end{align}
+The last two terms on the left sum to less than $9.73\times10^{-13}$. Rouch\'e's theorem applied to $d_h(s-s_0)$ gives exactly one zero counted with multiplicity. It is simple. Identifying this root as $220$ uses its known spectral location. This local argument provides no global enumeration of overtones.
+
+\subsection{Matching the forced columns}
+At the root write $U=cH$ where $c=U_G/H_G$. The second component provides a consistency test. The complex scale is approximately $0.1469711189543921+0.6060516968786616\ii$. Define $U_4,H_4$ as the daughter homogeneous columns and $P_o,P_h$ as the particular columns with zero free amplitude at their respective endpoints. The latter use unit local parents, so the horizon particular column must be multiplied by $c^2$. The system
+\begin{equation}
+ \chi_\infty U_4+P_o=\chi_h H_4+c^2 P_h
+\end{equation}
+has a unique solution throughout the required determinant test because
+\begin{equation}
+ W_4=\det(U_4,H_4)\simeq1471.58376055-419.47653067\ii
+\end{equation}
+excludes zero on the root box. Taking a determinant with $H_4$ gives
+\begin{equation}\label{forcedmatch}
+ \chi_\infty=\frac{\det(c^2 P_h-P_o,H_4)}{\det(U_4,H_4)}
+       \simeq0.2922415776397243+0.0558555948057629\ii .
+\end{equation}
+This forced solution is regular on the continued outgoing ray and has the prescribed ingoing behavior. The freedom to add a free daughter signal to an initial-value evolution does not enter Eq.~\eqref{forcedmatch}.
+
+\begin{table}[htbp]
+\caption{\label{budget}Continuous error estimates at the match. Entries are conservative upper bounds from the degree-293 outer and 850-term inner calculations. Outer residuals in column two precede the addition of parent uncertainty. Inner tails refer to $g'$ before restoring the ingoing power.}
+\centering
+\begin{tabular}{@{}l@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+Solution & Cleared residual & $E_G$ & $E_X$ & Inner tail\\
+\midrule
+Parent & $1.581\,10^{-41}$ & $6.010\,10^{-39}$ & $1.162\,10^{-38}$ & $1.829\,10^{-78}$\\
+Free daughter & $1.382\,10^{-40}$ & $1.474\,10^{-37}$ & $7.641\,10^{-37}$ & $6.719\,10^{-54}$\\
+Forced daughter & $1.000\,10^{-37}$ & $1.271\,10^{-17}$ & $6.586\,10^{-17}$ & $5.880\,10^{-41}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Precision and rounding}
+Using Eq.~\eqref{strain} with the same enclosing box, complex ball arithmetic at 256 and 512 bits gives a radius of approximately $8.12018\times10^{-18}$, strictly below $8.121\times10^{-18}$. For display, widen the two component intervals to
+\begin{align}
+ \Re R&\in[0.15312262696374357,\ 0.15312262696374361],\\
+ \Im R&\in[-0.01044391100306928,\ -0.01044391100306923].
+\end{align}
+Thus the result rounded componentwise to twelve decimal places and the corresponding polar values are
+\begin{align}
+ R_{\rm rounded}&=0.153122626964-0.010443911003\ii,\label{bhnum}\\
+ |R|&\simeq0.15347838338123648,\qquad
+ \arg R\simeq-0.06810071735960536\ {\rm rad}.
+\end{align}
+A disk of radius $4\times10^{-13}$ centered on Eq.~\eqref{bhnum} contains the computed ball. The much smaller error radius belongs to the unrounded calculation. The terminating decimal itself lies outside that ball. Table~\ref{budget} identifies the main contribution to the uncertainty.
+
+The separate spherical Hertz-reconstruction calculation gives $0.153122626963743588428062-0.0104439110030692544518735\ii$ at fixed spectral truncation. Agreement at higher arithmetic precision checks the comparison but does not enclose its truncation error. The precision claim rests on the two-domain inverse estimates. It is conditional on the outgoing continuation, spectral identification and strain map. The public comparison at eight decimals is Chen and Xie's Table S1~\cite{2610.27048}, as discussed in Sec.~\ref{prior}.
+
+\section{What a pole predicts about a return}\label{wallpole}
+\subsection{Continuation from the wall side}
+The pure black-hole coefficient can enter a scattering problem in a particular limit. Consider the homogeneous parent normalized to unit outgoing amplitude at infinity and decompose its constant-time radial profile near the horizon as
+\begin{equation}
+ \phi_s(x)=a_{\rm in}(s)e^{sx}(1+O(f))
+                   +a_{\rm out}(s)e^{-sx}(1+O(f)).
+\end{equation}
+The second amplitude is proportional to the Wronskian with the ingoing solution wherever the Frobenius basis is nonsingular. It vanishes at the simple parent zero. An exterior solution driven from the left with its transmitted amplitude divided out has this same unit normalization. To compare daughters one must divide by the square of the transmitted parent and set the free daughter injection to zero.
+
+For $x\to-\infty$ the regularized source has the extra factor $f=O(e^{x/2})$ for each of the three branch products. To select a daughter outgoing coefficient, the ingoing Green function column contributes $e^{2sx}$ at the lower end. The worst product, from two ingoing parents for negative $\Re s$, is bounded by a constant times
+\begin{equation}\label{integrable}
+ \exp[(1/2+4\Re s)x],\qquad 1/2+4\Re s\simeq0.14415>0 .
+\end{equation}
+The columns and the local expansion coefficients are bounded after their respective powers are extracted on a sufficiently small compact frequency neighborhood. This gives a locally integrable majorant for the end of the Green integral and permits taking the parent pole limit there. At the pole the surviving parent is ingoing and the daughter solution with those endpoints is unique by $W_4\ne0$.
+
+This argument controls a local endpoint. A validated continuation around a finite contour would have to enclose the off-pole radial solutions along the whole contour, control the quadrature error and keep track of the normalization and Green function zeros. That validation remains open. In a floating-point calculation, fitting the lower-end exponentials at $-38\le x\le-14$ gives agreement with Eq.~\eqref{bhnum} to about $2.5\times10^{-10}$. At a real carrier $\omega=\Re\ww$ the wall-side transmission ratio is instead about $0.2346612+0.0897780\ii$. Comparing these two frequencies as if both were the pole would be a significant error.
+
+\begin{table}[htbp]
+\caption{\label{cut}Real-frequency cutoff diagnostic at $\omega=0.3736716844$. Here $C(x_0)$ is the outgoing particular amplitude after the homogeneous adjustment at the lower endpoint, before adding the strain correction. $C_{\rm far}$ uses $x=-60$. All entries are floating-point comparisons.}
+\centering
+\begin{tabular}{@{}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+$\ep$ & $x_0$ & $|C(x_0)/C_{\rm far}-1|$ & Difference divided by $\ep$\\
+\midrule
+$10^{-2}$&$-7.19$&$1.192\times10^{-2}$&1.192\\
+$10^{-3}$&$-11.81$&$1.202\times10^{-3}$&1.202\\
+$10^{-4}$&$-16.42$&$1.067\times10^{-4}$&1.067\\
+$10^{-6}$&$-25.63$&$6.140\times10^{-7}$&0.614\\
+$10^{-8}$&$-34.84$&$4.011\times10^{-9}$&0.401\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The real-frequency comparison in Table~\ref{cut} gives a useful scale for truncating a source. The factor near $1.2$ at $\ep=10^{-3}$ varies with the cutoff. Oscillatory phases, finite reference depth and numerical errors all affect such a quotient. At the complex frequency, Eq.~\eqref{integrable} involves a different power of $\ep$ even in the absolute majorant.
+
+\subsection{Highest powers of delayed time}
+There is a second, conditional sense in which a black-hole number may reappear. Suppose a transfer expansion separates the $k$th return and gives a parent pole of order $k+1$ at $s=s_*$ with leading coefficient $a_k\phi_{s_*}$, $a_k\ne0$. Let $\tau$ denote time after its delay. Inverting the pole gives a highest term $a_k\phi_{s_*}\tau^ke^{s_*\tau}/k!$. Suppose all lower returns have degree at most $k-1$ after time translation, and that the daughter Green operator is analytic at $2s_*$. These are assumptions on the transfer decomposition, beyond linear passivity of the wall.
+
+The square of this term has degree $2k$. A cross product with a lower return has degree at most $2k-1$, and the transported daughter generated at an earlier order has degree at most $2(k-1)$ if its transport adds no pole. Derivatives of a polynomial times an exponential act at top degree by multiplication by the exponent. The primitive in Eq.~\eqref{timemap} likewise divides the leading coefficient by $2s_*$ for $s_*\ne0$. Consequently the top daughter coefficient divided by the square of the top parent coefficient equals $R$ \emph{if} the leading spatial parent and forced daughter problems coincide with the black-hole ones.
+
+That last condition can fail at a finite wall. The wall cuts off the volume integral and can prescribe independent homogeneous data. Even a nonzero analytic reflectivity cannot ensure a nonzero excitation or exclude a coincident pole. A peak in a finite interval also contains all lower powers of $\tau$ and nonresonant pieces. Fitting a highest polynomial coefficient in such a window can be ill-conditioned. The degree argument therefore supplies no universal first-return value.
+
+\section{Measuring the first return}\label{numeric}
+\subsection{Data and observable}
+Use a common retarded coordinate at $\scri$ and define
+\begin{equation}\label{peak}
+ D=-2x_0=-4(1+\ep+\ln\ep),\qquad
+ \Rhat_1=\frac{|\ww|\,\max_{u\in\mathcal W_1}|\dot h_{44}(u)|}
+                    {2\big(\max_{u\in\mathcal W_1}|\dot h_{22}(u)|\big)^2}.
+\end{equation}
+Both maxima are taken separately. The direct-field runs use $D-8<u<D+54$ with sampling to the last complete step of the evolution. The reference point for $D$ is $x=0$, so $D$ differs from $2L$ by a constant. For a single decaying exponential and its pure square, taking the maxima over the same window reduces this statistic to $|R|$. In a wave packet the two peak times can separate, and the statistic discards phase.
+
+The common initial profile on $u=0$ is a smooth taper of an ingoing-factor representation of the $220$ solution,
+\begin{equation}\label{data}
+ \psi(0,x)=T(x)f^{-4\ii\ww}\sum_{j=0}^{45}c_j T_j(2y-1),\qquad
+ T(x)=\tfrac12[1+\tanh(x/1.5)] .
+\end{equation}
+Here $T_j$ is a Chebyshev polynomial. The stored complex coefficients specify the data, including their finite precision. The fit uses the regular radial function from a degree-60 solution. The direct computation uses $T=1/(1+e^{-4x/3})$ for the tail. The comparison scheme initializes the radial derivative of Eq.~\eqref{data} and fixes the integration value at the wall to zero. This removes a very small initial value there. Both set the initial regular daughter to zero. The initial-value computations include forcing throughout the exterior, prompt radiation and tails. Their statistic is therefore distinct from the isolated support estimate of Theorem~\ref{main}.
+
+\subsection{Direct evolution on outgoing slices}
+Use $\mathcal D_x=\pd_x|_u=2\pd_v$ for radial differentiation on a slice, and a dot at fixed radius for time evolution. Then
+\begin{align}
+ W_1&=\tfrac12\mathcal D_x\psi,\quad
+ W_{j+1}=\tfrac12\mathcal D_x W_j,\qquad
+ \dot\psi=U_1+W_1,\\
+ \mathcal D_x U_1&=-\tfrac12 V_2\psi,\qquad
+ \mathcal D_x U_2=-\tfrac12(V_2U_1-V_{2,x}\psi/2),\\
+ \mathcal D_x U_3&=-\tfrac12(V_2U_2-V_{2,x}U_1+V_{2,xx}\psi/4),\\
+ \mathcal D_x\chi_u&=-\tfrac12(V_9\chi+\src),\qquad
+ \dot\chi=\chi_u+\tfrac12\mathcal D_x\chi .
+\end{align}
+At the inner endpoint the Neumann conditions give $U_1=W_1$, $U_2=W_2$, $U_3=W_3-V_{2,x}\psi/4$. For example, differentiating $U_2=W_2$ in $t$ and using Eq.~\eqref{rec} supplies the potential gradient in the third relation. These conditions fix the constants in the three radial integrations.
+
+Inner elements cover $x_0\le x\le x(5)$ uniformly in $x$. To retain small positive $f$ one may invert the tortoise relation using $z e^z=e^{x/2-1}$, $f=z/(1+z)$. Forming $1-2/r_0$ in binary64 after adding $10^{-40}$ to one would give zero. The outer elements use successive $y$ endpoints $.4,.22,.11,.05,.02,0$. There $\tW_{j+1}=-(1-y)[(j+1)\tW_j+y\pd_y\tW_j]/4$ removes the vanishing radial weights before evaluation.
+
+At each stage of the classical fourth-order Runge--Kutta method, a cosine transform integrates the interpolating polynomial including the top mode. Adjacent elements share the inflow value from the exterior for radial derivatives. For direct extraction let $p=\psi|_{\scri}$, $p_j=\pd_u^jp$. Differentiating Eq.~\eqref{timemap} analytically gives the quantity evaluated in the code,
+\begin{align}
+ \cN^{-1}\dot h_{44}={}&\dot\chi_\infty+\frac{11}{60}(p_1^2+p p_2)
+ +\frac{p_1p_2}{540}-\frac{2}{45}(3p_1p_2+p p_3)\notag\\
+ &-\frac{p_2^2+p_1p_3}{810}+\frac{p_1^2}{180}.\label{news}
+\end{align}
+This procedure avoids differentiating a numerically accumulated memory integral at the peak.
+
+\subsection{Precision, resolution and the apparent plateau}\label{plateau}
+The base direct grid uses degree 14, inner spacing at most 3.5, five outer elements and $\Delta u=1/16$. These three grids have 300, 495 and 885 nodes counting shared endpoints in both elements. The C++ evolution uses Arb/Acb operations at 256 and 512 bits but projects back to dyadic midpoints. Five samples of the squared modulus determine a quartic interpolant near each maximum. Its search uses binary64 arithmetic over the two adjacent subintervals. Thus neither the precision labels nor their agreement provides an interval enclosure for the time evolution.
+
+\begin{table}[htbp]
+\caption{\label{direct}First return of the tapered profile with a Neumann law on both fields. The peaks are $\max|\dot h_{22}|$ and $\max|\dot h_{44}|$ in Eq.~\eqref{peak}. The middle block supplies the three quoted refined values. The last block is an additional resolution test.}
+\centering
+\begin{tabular}{@{}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+$-\log_{10}\ep$ & $D$ & Degree & Nodes & Peak $22$ & Peak $44$ & $\Rhat_1$\\
+\midrule
+10 & 88.1034 &14&300&.138373646&.015453003&.155002291440\\
+20 &180.2068 &14&495&.138402768&.015443664&.154843434660\\
+40 &364.4136 &14&885&.138386594&.015443409&.154877067640\\
+\midrule
+10 & 88.1034 &18&418&.138378521&.015453055&.154991893583\\
+20 &180.2068 &18&703&.138415958&.015444559&.154822890817\\
+40 &364.4136 &18&1292&.138415996&.015444557&.154822783181\\
+\midrule
+10 & 88.1034 &20&525&.138378505&.015453057&.154991943828\\
+20 &180.2068 &20&924&.138415918&.015444562&.154823010164\\
+40 &364.4136 &20&1701&.138415915&.015444563&.154823024066\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The order-18 direct refinement uses inner spacing at most 3, the same five outer elements, $\Delta u=1/32$, complex128 arithmetic and a cubic spline of the complex news. A bounded search maximizes its magnitude over one sample spacing on either side of the largest sample. In order of increasing delay the rounded results are
+\begin{equation}\label{triple}
+ \Rhat_1^{(18)}(10^{-10})=0.1549919,\quad
+ \Rhat_1^{(18)}(10^{-20})=0.1548229,\quad
+ \Rhat_1^{(18)}(10^{-40})=0.1548228 .
+\end{equation}
+To test the peak search itself, take the nine consecutive complex samples centered on each largest sampled modulus. Form the unique degree-at-most-eight interpolant of the squared magnitudes, taking the real and imaginary parts of the stored samples as exact dyadic numbers. If $v_j$ is that complex sample and $t$ is measured in sample spacings from the center, the polynomial is
+\begin{equation}
+ P(t)=\sum_{j=-4}^4 |v_j|^2
+             \prod_{\substack{-4\le k\le4\\ k\ne j}}\frac{t-k}{j-k}.
+\end{equation}
+For each of the six peaks, interval evaluation gives $P''<0$ on $[-1,0]$ and $[0,1]$, with $P'(-1)>0>P'(1)$. Bisection then isolates the unique local maximum in this neighborhood. Repeating at 256 and 512 bits yields the same interpolated ratios to the digits shown,
+\begin{equation}
+ 0.154991893610,\qquad 0.154822891001,\qquad 0.154822783172 .
+\end{equation}
+These enclosures refer to the polynomial on the adjacent intervals. Neither a larger peak between more distant samples nor error in the dyadic samples is tested by this calculation.
+
+The same Python method on the base grid reproduces the C++ ratios to within $4\times10^{-9}$. The largest change from the base to the order-18 grid is about $5.43\times10^{-5}$. That difference is much larger than the change on repeating the same algorithm with higher arithmetic precision.
+
+A further complex128 calculation at order 20 uses inner spacing at most 2.5 and $\Delta u=1/48$ with the cubic peak procedure. It moves the three order-18 values by at most $2.41\times10^{-7}$. In particular the last two are now in increasing order. The order-18 secants per unit $|\ln\ep|$,
+\begin{equation}
+ -7.33970\times10^{-6},\qquad -2.33728\times10^{-9},
+\end{equation}
+show the scale of the effect. The spread over the three samples is about $0.11\%$, well below one percent. The last secant changes sign on further refinement. No validated supremum of a continuum slope follows, including a proposed threshold of $10^{-3}$. Such a result would need bounds for spatial discretization, time stepping, extraction and peak location, together with control between sampled radii.
+
+\subsection{A second evolution and controls}\label{controls}
+The comparison evolution advances radial derivatives on null slices, integrates back to field values, and computes the primitive in Eq.~\eqref{timemap} from a cubic spline of $\dot\psi^2$. The base inner and outer degrees are 16 and 20, with $\Delta u=.04$, inner element width at most 4 and outer endpoints $0,.02,.05,.1,.2,.4$ listed in ascending order. The refined calculation uses $\Delta u=.02$, width at most 2.5 and endpoints $0,.02,.05,.1,.17,.27,.4$. This algorithm integrates by replacing a differentiation-matrix row with the endpoint value. Its numerical errors differ from those of the direct scheme.
+
+Use quintic splines of the strain samples and evaluate derivatives on 6000 evenly spaced points starting at $D-8$ and ending at $2D-8$, limited by the available duration and by a window of 100 units for $D>100$. The refined derivative scheme and the order-18 direct scheme agree to within $10^{-6}$ on the three tapered Neumann ratios. Their different integration and peak procedures provide a resolution comparison with shared initial profile.
+
+\begin{table}[htbp]
+\caption{\label{controlsT}Derivative evolution with peak definition \eqref{peak}. N and D denote Neumann and zero-value Dirichlet, with the parent sign first. Only the second row uses the refined derivative grid. The last row replaces the volume source while keeping the extraction prescription.}
+\centering
+\begin{tabular}{@{}l@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+Data and law & $10^{-10}$ & $10^{-20}$ & $10^{-40}$\\
+\midrule
+Taper, NN &.154988131&.154821126&.154810195\\
+Taper, NN refined &.154992789&.154823069&.154823100\\
+Taper, DD &.119359172&.119486560&.119486897\\
+Taper, ND &.119685643&.119486480&.119486897\\
+Gaussian, NN &.476792871&.476901899&.476902473\\
+Unsuppressed, NN &2.64026255&5.44458852&11.04973820\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}[x=.174cm,y=7.15cm]
+\foreach \k in {0,0.1,0.2,0.3,0.4,0.5}{\draw[guide](7,\k)--(43,\k);\node[left] at (7,\k){$\k$};}
+\draw[axis](7,.535)--(7,0)--(43,0);
+\foreach \k in {10,20,30,40}{\draw[axis](\k,0)--++(0,-.009) node[below]{$\k$};}
+\draw[ink] (10,.15499189)--(20,.15482289)--(40,.15482278);
+\draw[warm,dashed](10,.11935917)--(20,.11948656)--(40,.11948690);
+\draw[axis,dash dot](10,.47679287)--(20,.47690190)--(40,.47690247);
+\foreach \x/\n/\d/\g in {10/.15499189/.11935917/.47679287,20/.15482289/.11948656/.47690190,40/.15482278/.11948690/.47690247}{
+\fill[physnavy](\x,\n) circle(2pt);
+\draw[warm,fill=white] (\x-.36,\d-.009) rectangle (\x+.36,\d+.009);
+\draw[axis,fill=white](\x,\g) circle(2pt);}
+\node[above,physnavy] at (26,.163){Taper, NN};
+\node[below,rust] at (26,.113){Taper, DD};
+\node[below,slate] at (26,.466){Gaussian, NN};
+\node at (25,-.115){$-\log_{10}\ep$};
+\node at (25,.59){(a) Gravitational source};
+\node[rotate=90] at (0.9,.26){$\Rhat_1$};
+\end{scope}
+\begin{scope}[shift={(8,0)},x=.174cm,y=.298cm]
+\foreach \k in {0,3,6,9,12}{\draw[guide](7,\k)--(43,\k);\node[left] at (7,\k){$\k$};}
+\draw[axis](7,12.84)--(7,0)--(43,0);
+\foreach \k in {10,20,30,40}{\draw[axis](\k,0)--++(0,-.22) node[below]{$\k$};}
+\draw[warm](10,2.64026)--(20,5.44459)--(40,11.04974);
+\foreach \x/\v in {10/2.64026,20/5.44459,40/11.04974}{\fill[rust](\x,\v) circle(2pt);}
+\node[anchor=west,rust] at (25,3.8){$y^2W_1^2$};
+\node at (25,-2.76){$-\log_{10}\ep$};
+\node at (25,14.16){(b) Unsuppressed control};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{figpeaks}Separate vertical scales for the first-return peak statistic. Panel (a) uses the order-18 direct result for the tapered Neumann pair and the base comparison evolution for the other two curves. Panel (b) uses the same base comparison method with the artificial source. Segments connect measured points and carry no interpolation guarantee.}
+\end{figure}
+
+The Gaussian experiment sets the initial $\mathcal D_x\psi$ to
+\begin{equation}
+ \exp[-(x-12)^2/18]\exp[-0.37\ii(x-12)] .
+\end{equation}
+At $10^{-40}$ it gives $0.4769025$, whereas switching both wall signs for the taper gives $0.1194869$. Keeping the parent Neumann and varying the daughter coefficient through $+1,-1,\ii,0$ gives $.15499,.11969,.06032,.11060$ at $10^{-10}$. The phase experiments act on complex harmonics. A real field requires the conjugate prescription on the opposite azimuthal sector.
+
+For the unsuppressed control set $\src=y^2W_1^2$. Along the ingoing packet this source can remain of order one close to the horizon. The ratios $2.64\to5.44\to11.05$ give consecutive slopes $.0608952$ and $.0608571$ per unit $|x_0|$ (Fig.~\ref{figpeaks}). This is a positive control for sensitivity to a length term. It is an artificial modification of the equation. It cannot determine the coefficient of an unmodeled surface response.
+
+\subsection{A failed prompt-window check}
+At $\ep=10^{-20}$ compare absorption and unit reflection on the same derivative grid. The samples have spacing $0.2$. In the arm64 calculation the first 408 parent samples and the first 348 daughter samples agree bitwise. In a separate x86-64 run the corresponding counts are 409 and 347. These counts depend on the arithmetic environment. Through the nominal cutoff $D-8$, both runs give maximum absolute differences of $2.109055\times10^{-3}$ and $4.26760\times10^{-7}$, respectively. The proposed bitwise equality over that window fails. The taper in Eq.~\eqref{data} has infinite tails. Moreover the discrete spectral integrations on a null slice do not realize an exact continuum domain of dependence. Proposition~\ref{domain} requires a genuine support gap to infer a finite interval free of boundary influence.
+
+The prompt peak statistic for the taper and zero initial daughter is $0.05090$. A prompt exponential fit measures still another quantity. In 40-unit windows starting at $8,12,\ldots,28$ for the $10^{-10}$ data, a fixed-frequency basis gives fractional differences from the driven ratio of about $8.17$--$16.61\%$. Including additional mirror and tail terms reduces them to $.0166$--$.1642\%$. The basis and starting times are specified in \texttt{src/promptfit.py}. This sensitivity explains why the pole comparison in Sec.~\ref{root} uses a separated solution.
+
+\section{A separate prescribed-return experiment}\label{thermal}
+\subsection{Flux, amplitude and phase}
+Oshita, Wang and Afshordi~\cite{1905.00464} give a Boltzmann factor for \emph{flux} in their Eq.~(2.16). Wang, Oshita and Afshordi~\cite{1905.00446} discuss its application to echoes. For flux-normalized amplitudes at real frequency the square root gives
+\begin{equation}\label{thermalamp}
+ |\RR_m(\omega)|^2=e^{-|\omega-m\Omega_H|/T_H},\qquad
+ |\RR_m(\omega)|=e^{-\pi|\omega-m\Omega_H|/\kappa},
+ \qquad T_H=\frac{\kappa}{2\pi}.
+\end{equation}
+At exactly doubled frequency $|\RR_4(2\omega)|=|\RR_2(\omega)|^2$. For a convolution of two frequencies this identity requires the two co-rotating frequencies to have the same sign or one to vanish. Otherwise the triangle inequality is strict. A frequency-dependent phase would also enter that convolution.
+
+For Schwarzschild $\kappa=1/4$. Choosing \emph{zero phase} gives the inverse Fourier transform
+\begin{equation}
+ K_\beta(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}
+       e^{-\beta|\omega|-\ii\omega t}\dd\omega
+      =\frac{\beta}{\pi(\beta^2+t^2)},\qquad \beta=4\pi.
+\end{equation}
+This kernel is two-sided. Its whole-line $L^2$ contraction follows from Parseval. A packet supported at positive times can have a filtered output at negative times, which precludes interpreting that contraction as Eq.~\eqref{pass} with storage initially at rest. The zero phase is an extra prescription here. The flux formula leaves phase information to a microscopic or phenomenological law.
+
+\subsection{Shared incident histories}
+Record the incident $22$ and $44$ derivatives in an absorbing evolution at $10^{-40}$. Remove its flight time and reuse the same 13\,111-sample pair for all three radii. For each experiment, apply the chosen filter, prescribe the returning derivatives at the wall of an initially empty exterior, and absorb subsequent arrivals. This removes prompt interference and feedback. It also removes any variation of the incident packet with the wall location.
+
+The prescribed outgoing derivative $U_1(t)$ fixes the higher derivatives through
+\begin{equation}
+ U_2=\dot U_1+\frac{V_2\psi}{4},\qquad
+ U_3=\ddot U_1+\frac{V_2(\psi_t+U_1)}4-\frac{V_{2,x}\psi}{8}.
+\end{equation}
+These equations follow by differentiating at the fixed surface, which acts by $D_u+D_v$. The numerical prescription resamples at spacing $.04$, applies linear convolution with the analytic kernel, and uses a smooth startup of duration 15. The peak window is $[-8,75]$ relative to flight time. The sign experiments use the same procedure with the identity or its negative in place of convolution.
+
+\begin{table}[htbp]
+\caption{\label{returntable}Isolated returns with common incident histories. Ratios in the last three columns use Eq.~\eqref{peak} with the prescribed-return window. The peak columns show representative absolute magnitudes.}
+\centering
+\begin{tabular}{@{}l@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+Prescription & Peak $22$ & Peak $44$ & $10^{-10}$ & $10^{-20}$ & $10^{-40}$\\
+\midrule
+Positive sign &.13842149&.01544453&.15481018&.15481018&.15481018\\
+Negative sign &.13842149&.01192052&.11948689&.11948689&.11948689\\
+Thermal, zero phase &.000565987&$5.264\,10^{-7}$&.31558702&.31558702&.31558702\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The thermal value $0.3155870$ in Table~\ref{returntable} accompanies a much smaller absolute daughter. Its larger normalized statistic reflects the squared parent in the denominator. Moving the thermal startup from $-100$ to $-150$ changes the ratio by about $1.15\times10^{-7}$, more than the displayed variation with radius. This is a prescribed-return experiment with shared inputs, a two-sided filter and a small denominator. It supplies neither an independent causal wall evolution nor a complex-frequency extension of Eq.~\eqref{thermalamp}.
+
+\section{Rotation and the local angular equation}\label{kerr}
+\subsection{A co-rotating near-horizon limit}
+For a fixed subextremal Kerr spin $|a|<1$, use
+\begin{align}
+ r_\pm&=1\pm\sqrt{1-a^2},\qquad P=r^2+a^2,\qquad
+ \Delta=(r-r_+)(r-r_-),\qquad \Sigma=P-a^2\sin^2\theta,\\
+ \frac{\mathrm dx}{\mathrm dr}&=\frac P\Delta,\qquad
+ \Omega_H=\frac{a}{2r_+},\qquad \kappa=\frac{r_+-r_-}{4r_+}.
+\end{align}
+Place the surface at $r_0=r_+(1+\ep)$. Holding $r_0=2(1+\ep)$ at nonzero spin would keep the surface a finite radial distance from the horizon as $\ep\to0$. Expanding in $a$ at that radius can produce spurious $a^2/\ep$ terms. With the surface tied to $r_+$, partial fractions give
+\begin{align}
+ x(r)&=r+\frac{2r_+}{r_+-r_-}\ln(r-r_+)
+          -\frac{2r_-}{r_+-r_-}\ln(r-r_-)+\mathrm{const},\\
+ x(r_++1)-x(r_0)&=\frac{|\ln\ep|}{2\kappa}+O_a(1),\qquad
+ \int_{x(r_0)}^{x(r_++1)}\frac{\Delta}{P}\dd x=1-r_+\ep .
+\end{align}
+The second integral would be useful for a source with that factor. Geometry alone does not establish such a factor in a reconstructed wave equation.
+
+In \emph{Boyer--Lindquist} coordinates the $t,\phi$ block multiplied by $\Sigma$ is
+\begin{equation}
+ -\Delta(\mathrm dt-a\sin^2\theta\dd\phi)^2
+    +\sin^2\theta(P\dd\phi-a\dd t)^2 .
+\end{equation}
+First substitute $\mathrm d\phi=\mathrm d\phi_{\rm co}+\Omega_H\mathrm dt$ at fixed spin. Only then take the time component at fixed co-rotating azimuth. With $S=\sin^2\theta$ one obtains
+\begin{align}
+ \Sigma g^{\rm co}_{tt}&=-\Delta(1-aS\Omega_H)^2+S(P\Omega_H-a)^2,\\
+ \Sigma g^{\rm co}_{t\phi_{\rm co}}&=\Delta aS(1-aS\Omega_H)+SP(P\Omega_H-a),\\
+ g_{xx}&=\Sigma\Delta/P^2 .
+\end{align}
+Since $P_+=2r_+$, $P\Omega_H-a=O(\Delta)$ and $1-aS\Omega_H=\Sigma/P+O(\Delta)$ at fixed subextremal spin. It follows that $g^{\rm co}_{tt}+g_{xx}=O(\Delta^2)$ and $g^{\rm co}_{tA}=O(\Delta)$. The cancellation of the order-$\Delta$ time and radial terms depends on using the horizon generator.
+
+\subsection{A conditional shear cancellation}
+Assume that a local double-null description has $g_{uv}=-F$ with $F\asymp\Delta$, $g_{uu},g_{vv}=O(F^2)$, $g_{uA},g_{vA}=O(F)$ and a nonsingular transverse metric $\gamma$. Require the same orders after the derivatives used below and in the perturbation expansion. Suppose the leading parent is $h(u)+k(v)$ in the angular metric about a stationary cross section, with both shears symmetric and trace-free. These are gauge and regularity hypotheses on the perturbations in addition to the background results.
+
+At a point choose an orthonormal dyad and write $X=\gamma_u$, $Y=\gamma_v$, $Z=\gamma_{uv}$, using matrix notation for the transverse indices. The singular inverse component is $g^{uv}=-1/F+O(1)$. The singular angular connections are $\Gamma^u_{AB}=Y_{AB}/(2F)+O(1)$ and $\Gamma^v_{AB}=X_{AB}/(2F)+O(1)$. In the derivative part of the Ricci tensor they give $Z/F-(F_uY+F_vX)/(2F^2)$. The terms with $F_u,F_v$ cancel against the normal connection traces. The angular traces give the two single-trace products below. In the remaining contraction each singular angular connection pairs with $\Gamma^A_{uB}=X^A{}_B/2+O(F)$ or its $v$ counterpart. Under the assumed orders, derivatives of shifts in these products affect only the $O(1)$ part of $R_{AB}$. This yields
+\begin{equation}\label{angular}
+ F R_{AB}=Z-\tfrac12(XY+YX)+\tfrac14(\tr X\,Y+\tr Y\,X)+O(F).
+\end{equation}
+
+For $X=\left(\begin{smallmatrix}a&b\\b&-a\end{smallmatrix}\right)$ and
+$Y=\left(\begin{smallmatrix}c&d\\d&-c\end{smallmatrix}\right)$, multiplication gives
+\begin{equation}
+ XY+YX=2(ac+bd)\mathbf1=\tr(XY)\mathbf1 .
+\end{equation}
+Thus the explicit quadratic product of the two shears has zero trace-free projection in Eq.~\eqref{angular}, including its part linear in spin under these assumptions. Its trace generally survives. For example $X_{11}=2$, $X_{12}=3$, $Y_{11}=-4$, $Y_{12}=1$ with opposite diagonal entries gives a pure trace. Adding one to $X_{22}$ makes the off-diagonal entry of the displayed product combination $-1/4$. Trace freedom is essential.
+
+The identity places no constraint on an independent second-order $Z$, on the solution of the trace constraints or on the existence of the assumed gauge for wall data. It supplies no estimate for constrained reconstruction or global propagation to infinity. In particular a full second-order Kerr Teukolsky source factorization, the corresponding wall problem and any bound uniform in $\kappa\to0$ remain open.
+
+\subsection{Black-hole benchmarks at nonzero spin}
+A separate fixed-limb computation using Hertz reconstruction gives the spherical black-hole totals in Table~\ref{spin}. Spherical and spheroidal outputs must be distinguished away from zero spin. The calculation uses a truncated angular expansion and radial collocation. Agreement between 256- and 512-bit arithmetic at fixed order tests arithmetic sensitivity. Only the Schwarzschild fundamental in Sec.~\ref{root} has the continuous error estimate of this paper.
+
+\begin{table}[htbp]
+\caption{\label{spin}Spherical strain coefficients for the driven black-hole problem. The mass has been restored in the column labels. These rows impose an ingoing horizon.}
+\centering
+\begin{tabular}{@{}r@{\hspace{11pt}}r@{\hspace{11pt}}r@{}}
+\toprule
+$a/M$ & $M\ww$ & $R$\\
+\midrule
+0&$0.373672-0.088962\ii$&$0.153122627-0.010443911\ii$\\
+.10&$0.387018-0.088706\ii$&$0.152682157-0.009280611\ii$\\
+.20&$0.402145-0.088311\ii$&$0.151856571-0.008091327\ii$\\
+.69&$0.528221-0.081162\ii$&$0.139706904-0.002749942\ii$\\
+.70&$0.532600-0.080793\ii$&$0.139247027-0.002675496\ii$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $a=.69$, $2\Omega_H\simeq.40027628$ and $\kappa\simeq.20994473$. The carrier in Table~\ref{spin} is above the superradiant range. For two $m=2$ parents the co-rotating daughter frequency satisfies $(\omega_1+\omega_2)-4\Omega_H=(\omega_1-2\Omega_H)+(\omega_2-2\Omega_H)$. This is kinematic. A real-frequency transmission computation at $.5282$ and twice that frequency gives energy fractions $.4745953$ and $.0512606$. A scan gives a sampled $22$ gain of $.0023501$ near $.3598$. No continuous maximum has been enclosed. In an ergoregion the positive Schwarzschild Killing-energy argument fails in general. Absorption, instability and spin-dependent transfer require their own analysis~\cite{1807.08840,1907.03091}.
+
+Several comparisons help delimit this extension. Ma and Yang~\cite{2401.15516} use reconstruction and complex-contour shooting. Zhu et al.~\cite{2401.00805} study scattering initial data, and Khera, Ma and Yang~\cite{2410.14529} classify rotating couplings. Keeble et al.~\cite{2609.25522} send a finite wave train from outside. Khera and Yang treat Kerr nonlinear modes with an ingoing future horizon and also analyze cubic modes~\cite{2612.13626,2610.20547}. The throat dynamics of Iuliano et al.~\cite{2412.02821} and the resonances considered by Zhang~\cite{2612.07949} involve different limits from a reflecting surface approaching a fixed subextremal horizon.
+
+\section{Verification and reproducibility}\label{formal}
+\subsection{What the formal proofs establish}
+The four Lean files contain 68 checked theorem declarations in Lean 4.37.1, commit \texttt{6be762c4573d467cf3159beda61a8e74cc269a36}. The axiom reports for all 68 list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. There are zero \texttt{sorry} proofs and no added axioms. Table~\ref{lean} separates the different tasks. A declaration counted here is one of the checked theorem statements with a printed axiom report. Definitions and auxiliary structures are excluded from the count.
+
+\begin{table}[htbp]
+\caption{\label{lean}Separate formal results and the seven false statements rejected in an independent negative test. Changes in each row were made in separate trials.}
+\centering
+\begin{tabular}{@{}l@{\hspace{10pt}}r@{\hspace{12pt}}p{5.05cm}@{\hspace{12pt}}p{5.45cm}@{}}
+\toprule
+File & Count & Content & Negative variants\\
+\midrule
+\texttt{Bondi} &3&\raggedright Gauge elimination, mass offset and strain algebra&\raggedright Reverse the mass-loss contribution\tabularnewline[3pt]
+\texttt{Coefficients} &25&\raggedright One product collection and 24 scalar identities&\raggedright Reverse the potential sign in the operator. Add one to the first scalar identity\tabularnewline[3pt]
+\texttt{Radial} &28&\raggedright Two radial derivative lemmas for each of 13 coefficients and $V_2$&\raggedright Change the leading derivative numerator from $-6$ to $-7$\tabularnewline[3pt]
+\texttt{Horizon} &12&\raggedright Residue, path, flux, transport, degree and angular identities&\raggedright Change $-64$ to $-63$, a dyad multiplier from 2 to 3, or the transported wall sign\tabularnewline
+\midrule
+Total &68& &Seven rejected variants\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The algebraic interface is small enough to describe explicitly. A jet in \texttt{Coefficients.lean} stores $(A,A_u,A_v,A_{uv})$. The fourth component of its product with a second jet is $A_{uv}B+A_uB_v+A_vB_u+AB_{uv}$. Give the radial jet the entries $(q,-q_x/2,q_x/2,-q_{xx}/4)$ and take the fourth component of the triple product. Multiplication by $-4$ and addition of the potential term reproduce Eq.~\eqref{product}. The collection theorem uses formal inputs for the thirteen triples $(q,q_x,q_{xx})$ and for $V_2,V_{2,x},V_{2,xx},V_9$. The independent derivative theorems use $r>2$ and check ordinary $r$ derivatives, with the conversion $q'=q_x/f$.
+
+A generator substitutes the rational radial expressions into the collected form and compares the resulting coefficients with the separate operator table. Each scalar theorem then proves its raw-minus-operator identity after denominators are cleared on $r>2$. This gives exact checks on both sides of the substitution. The substitution link itself and the identification of the variables with the geometric jets remain external. Likewise the extraction lemmas check algebra after the gauge and asymptotic inputs have been supplied. They do not derive the Bondi field equations.
+
+The seven new negative trials in Table~\ref{lean} failed with unsolved polynomial goals or failed linear arithmetic after successful imports. The archive distinguishes these trials from an earlier five-case transcript and includes a driver for the seven variants. A missing dependency or a compiler crash would provide no negative mathematical test. The derivation of the metric projector, the PDE estimate, the numerical work and the physical choice of wall are all outside the Lean kernel.
+
+\subsection{Reproducing the coefficient and error checks}
+The companion data file \texttt{data/coeff.json} has arrays named \texttt{raw}, \texttt{Q}, \texttt{LQ}, \texttt{regular} and \texttt{scaled}. A row $[i,j,A,B]$ specifies a single unordered product with coefficient
+\begin{equation}
+ \frac{\sum_{k=0}^{\deg A}A_k\,t^k}{\sum_{k=0}^{\deg B}B_k\,t^k}.
+\end{equation}
+Use $t=r$ and $J_iJ_j$ for the first four arrays, $t=y$ and $\tJ_i\tJ_j$ for the fifth. There are $24,13,24,24,24$ rows, respectively. In particular negative indices indicate the incoming family. A misplaced scaling power changes the large-radius source even when the horizon test still passes.
+
+The direct metric program uses reduced fractions of FLINT integer polynomials and a sparse dictionary of products. The comparison chain computes the Ricci tensor, angular projection, master equation, null reduction and finite completion in separate steps. The additional derivation in \texttt{src/identities.py} starts with the stored $Q$ and differentiates using time and tortoise generators. Its commuting-derivative test and all 24 scaled substitutions are exact. The six-subdivision control test and the interval Horner test can be run separately. The figure of radial profiles uses the same integer arrays.
+
+For the black-hole problem the main record is the continuous calculation, including the component comparisons at both precisions. For the first returns the records distinguish the arithmetic of each stage, the spatial degree and the method used to interpolate the peaks. The public verification program authenticates the inventory against a pinned index and checks consistency of the saved records. Recomputing a solution or compiling a proof is a separate operation. Instructions for those operations start from a second working copy so the archived evidence can be checked independently.
+
+\section{Implications and limitations}\label{limits}
+\subsection{Surface physics and observation}
+Nonlinear compact-object responses have been studied in several settings. Siemonsen~\cite{2404.14536} treats a boson-star mimicker, and Melis et al.~\cite{2412.14259} study radial nonlinear echoes in Einstein--Maxwell--scalar theory. Siemonsen and East~\cite{2512.10526} follow nonlinear ergoregion instability. Dima, Melis and Pani~\cite{2612.13853} include five-dimensional topological stars. Hu, Lan and Guo~\cite{2610.03798} show how moving shells can enhance signals with linearized matching. These examples illustrate physical effects that a fixed, homogeneous boundary deliberately removes.
+
+Backreaction places a separate constraint on taking a small-gap limit at fixed incident energy~\cite{1902.08180,1905.08734,2205.10921,2611.41157}. For example, a static spherical radius comparison at fixed surface position would require $2(M+\delta M)<2M(1+\ep)$, or $\delta M/M<\ep$. That inequality is only a comparison of radii. It supplies no dynamical collapse criterion for nonspherical matter. Theorem~\ref{main} assumes a prescribed exterior and does not guarantee that the surface survives the incident packet.
+
+Abedi, Dykaar and Afshordi~\cite{1612.00266} reported a tentative template search. Analyses of GW250114 address ordinary and nonlinear ringdown and amplitude coupling~\cite{2601.05734,2510.16903,2609.28953}. Prasad, Sarkar and Sarkar~\cite{2610.12429} report a 90\% credible limit of 0.06 for their reflectivity template. It imposes no universal bound on a quadratic emission law. A horizon test would require a model of excitation, survival and phase coherence, treatment of ordinary $44$ radiation, noise and selection effects, and comparison of hypotheses with the same extraction convention. Prompt equality alone cannot determine what lies inside the causally inaccessible region.
+
+\subsection{Conclusion}
+The most restrictive test in the calculation is to leave both horizon jet families free. Their mixed Laurent polynomial factors by the shifted characteristic derivatives. After a finite completion, the first nonzero source coefficient carries the redshift weight on every row. The length in the energy estimate is then the finite radial difference $3-r_0$ plus an endpoint cost set by the packet width. This is the mechanism excluding an unbounded one-pass bulk logarithm in the even Schwarzschild $\ch$ channel.
+
+The same subtraction transports wall and initial conditions and changes the strain formula. Losing any one of these terms can trade a suppressed volume source for an uncontrolled input. The passive rotation in Eq.~\eqref{rotationlaw} shows why a general nonlinear material theorem would require new hypotheses. Active nonlinear surfaces, a validated off-pole contour, rigorous continuum plateau slopes, global second-order Kerr evolution with a wall, and observational horizon discrimination all remain open. Within the specified model, the bounded bulk contribution coexists with a first-return height that depends on the data.
+
+\section*{Data and code availability}
+The accompanying code and certificate archive contains the exact coefficient tables, Lean sources and axiom reports, reproducible comparison programs, initial profile, spectral grid and numerical records. Its README specifies the dependencies, verification sequence and distinction between stored evidence and fresh computation.
+
+For a clean extraction the SHA-256 digest of the code archive's internal \texttt{SHA256SUMS} file is
+\begin{center}
+\small\texttt{4f469bc04577596b6eb5b387ebb3ed12eafa00bb7c7f7c67e1ba6b48df90ee9e}.
+\end{center}
+Check this value before validating the individual members and running the included verifier.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\appendix
+\section{Complete radial coefficients by time reversal}\label{dictionary}
+For use without the numerical programs, Table~\ref{polys} specifies the full regular equation by fourteen rational functions. In this appendix use signed jet indices as in Eq.~\eqref{scaled}. Write $A=4+3y$ and $B=6+y$. If the row indexed by $(i,j)$ has entries $D$ and $(a_0,\ldots,a_m)$, its contribution to $\src$ is
+\begin{equation}
+ f y^2\,\frac{a_0+a_1y+\cdots+a_m y^m}{D}\,\tJ_i\tJ_j.
+\end{equation}
+Include each printed row once. For every row with $i+j>0$ include also $(-j,-i)$ with coefficient
+\begin{equation}\label{symtime}
+ \tc_{-j,-i}(y)=(-1)^{i+j}
+ y^{\nu(-i)+\nu(-j)-\nu(i)-\nu(j)}\,\tc_{ij}(y),
+ \qquad \nu(i)=\begin{cases}1-i&i<0,\\0&i\ge0.\end{cases}
+\end{equation}
+There are ten such partners. The three equal-order mixed rows and $\psi^2$ are fixed points. Time reversal sends $(u,v)$ to $(-v,-u)$, hence $J_i$ to $(-1)^{|i|}J_{-i}$ at the reversed point. The raw projection and Eq.~\eqref{Q} respect this symmetry. For example $H_1$ changes sign, as required for the component with a single temporal index, and the projected equation is even. Rescaling the incoming factors gives exactly the power of $y$ in Eq.~\eqref{symtime}. This relation can also be checked by cross multiplication of the 24 stored rows.
+
+
+
+For example, the $(1,3)$ coefficient is $-1/(135B^2)$. Its $(-3,-1)$ partner acquires $y^6$. Undoing the incoming scaling and multiplying by $fy^2$ gives $-(r-2)/[135r(3r+1)^2]$ in the original basis, as in Eq.~\eqref{pure}. Conversely, for $(-1,2)$ the partner $(-2,1)$ has multiplier $-y$. Omitting that sign would already fail at $y=1$. The table together with Eqs.~\eqref{Q} and \eqref{product} determines the raw source as well, by adding $L_9Q$ back to the regular equation.
+
+\clearpage
+\begin{table}[!ht]
+\caption{\label{polys}Independent rows of the scaled source. Integers in the last column run from the constant term upwards. Here $A=4+3y$ and $B=6+y$. No additional symmetry factor is applied.}
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r@{\hspace{13pt}}l@{\hspace{13pt}}p{10.25cm}@{}}
+\toprule
+$(i,j)$ & $D$ & Numerator coefficients\\
+\midrule
+$(0,0)$ & $188160A^6B^2$ & \raggedright $0$, $-15953559552$, $-4943511552$, $23096508416$, $4526931968$, $-46066461696$, $-69660541440$, $-43665971520$, $-2937418944$, $6159376224$, $1174859634$, $-1871951595$, $-1899674067$, $-626083542$, $179374338$, $209419047$, $66628575$, $9313704$, $486000$\tabularnewline[3pt]
+$(0,1)$ & $141120A^5B^2$ & \raggedright $736985088$, $6314950656$, $-10865774592$, $-37117152256$, $-27160301952$, $-1601557600$, $14496380816$, $19002033624$, $10248540870$, $1154049660$, $-1220175675$, $-621742716$, $-141435288$, $-21293847$, $-2298051$, $-121500$\tabularnewline[3pt]
+$(0,2)$ & $35280A^4B^2$ & \raggedright $144700416$, $278691840$, $214193280$, $64551616$, $197490008$, $147516936$, $182864115$, $133996905$, $-8892681$, $-56090916$, $-26302293$, $-4650102$, $-283500$\tabularnewline[3pt]
+$(0,3)$ & $1260A^2B^2$ & \raggedright $-42480$, $-38848$, $-18602$, $-3750$, $-249$\tabularnewline[3pt]
+$(1,1)$ & $5040A^3B^2$ & \raggedright $3442176$, $5510016$, $5402688$, $2490544$, $245696$, $-71856$, $-18933$, $-1251$\tabularnewline[3pt]
+$(1,2)$ & $1260A^2B^2$ & \raggedright $-97136$, $-59568$, $-20520$, $-3330$, $-207$\tabularnewline[3pt]
+$(1,3)$ & $135B^2$ & \raggedright $-1$\tabularnewline[3pt]
+$(2,2)$ & $135B^2$ & \raggedright $-1$\tabularnewline[3pt]
+$(-1,1)$ & $11760A^4B^2$ & \raggedright $0$, $183042048$, $976998400$, $1678587392$, $372532224$, $-1680024960$, $-1688957152$, $-674603704$, $-248616570$, $-125771001$, $-41920191$, $-7631820$, $-799128$, $-62991$, $-3375$\tabularnewline[3pt]
+$(-1,2)$ & $8820A^3B^2$ & \raggedright $45609984$, $117288192$, $170563520$, $175787264$, $97022472$, $59668$, $-13855505$, $-8300409$, $-6505398$, $-2700954$, $-484803$, $-30375$\tabularnewline[3pt]
+$(-1,3)$ & $315A^2B^2$ & \raggedright $3360$, $17728$, $71664$, $112290$, $65474$, $13728$, $936$\tabularnewline[3pt]
+$(-2,2)$ & $2205A^2B^2$ & \raggedright $4290048$, $17094336$, $21314704$, $9580528$, $418344$, $654140$, $742910$, $170936$, $34878$, $2250$\tabularnewline[3pt]
+$(-2,3)$ & $2205AB^2$ & \raggedright $202272$, $596624$, $478268$, $41456$, $-69768$, $-20000$, $-1500$\tabularnewline[3pt]
+$(-3,3)$ & $2205B$ & \raggedright $-3920$, $-8624$, $-13328$, $-2000$\tabularnewline[3pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Exact control sum.}
+To recover Eq.~\eqref{exactsum}, generate the ten partners before degree elevation. For example, $(1,3)$ has degrees $(0,2)$ and its partner has degrees $(6,2)$. The common degrees for numerator and denominator are therefore 2 and 6 in the respective rows. Six midpoint subdivisions give $C_{\rm B}=P_{\rm B}/Q_{\rm B}$ with $10^5 P_{\rm B}<2715875 Q_{\rm B}$, where
+\begin{center}
+\small
+$P_{\rm B}={}$\texttt{235603775204538996115324019767582666320630965677276789477947742368672459641}\\[3pt]
+$Q_{\rm B}={}$\texttt{8675059618538476990275955976885581601316765127714923720400304610685747200}.
+\end{center}
+\clearpage
+\renewcommand{\bibsection}{\section*{References}}
+\input{references.tex}
+\end{document}

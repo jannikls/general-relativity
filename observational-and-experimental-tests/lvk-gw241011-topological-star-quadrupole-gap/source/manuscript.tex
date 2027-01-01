@@ -1,0 +1,1249 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor,tikz}
+\definecolor{physnavy}{RGB}{20,48,92}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={GW241011 and the quadrupole gap of the twisted Bianchi-Dibitetto-Morales-Ruiperez topological stars}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Kep}{\mathrm{Kep}}
+\newcommand{\cm}{\mathrm{cm}}
+\newcommand{\app}{\mathrm{app}}
+\newcommand{\adm}{\mathrm{ADM}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\mt}{M_{\mathrm{tot}}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\xm}{x_{\min}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\tw}{\mathrm{tw}}
+\newcommand{\figfile}[1]{\centering\input{#1.tikz}\par}
+\newcommand{\arlink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\raggedbottom
+\title{GW241011 and the quadrupole gap of the twisted rotating topological stars\texorpdfstring{\\}{ }of Bianchi, Dibitetto, Morales and Ruipérez\texorpdfstring{\\[3pt]\large}{ } Multipole signs, tidal heating and the limits of a binary test}
+\author{Jannik Schilling}
+\email{janniklschilling@gmail.com}
+\affiliation{Independent researcher}
+\date{January 1, 2027}
+\begin{abstract}
+A positive mass quadrupole has a distinctive implication for a spinning binary when the Kerr quadrupole coefficient is normalized to one. For the twisted rotating family of Bianchi, Dibitetto, Morales and Ruipérez we use the reduced, mass-centred moments of Bianchi, Lochet and Panella with positive mass and nonzero angular momentum. The formal slow-spin map at fixed positive gap is
+$D=\kappa_Q-1=-(1+3x)/(4x^3)$ for $0<x=r_S/r_B<1$.
+Its image is $(-\infty,-1)$ and the unattained infimum of $|D|$ is one. Fixed compactification and rational twist constrain its physical realization.
+We count samples in the released precessing, four-dimensional Kerr-parameterized fit to the high-spin event GW241011. Of 6,827 rows with two free coefficients, 212 have $D_1<-1$. Every one has $D_2\ge 42.74958081$. No row has both coefficients in the required region, and none of 13,344 shared-coefficient rows enters it. These finite counts depend on the waveform and flat $[-500,500]$ prior, which misses $0<x<0.0856574714876\ldots$ in the formal inverse. Published aligned-spin intervals overlap the region. We compare three overlapping catalog analyses separately and quantify sensitivity to smoothing and prior measure. An off-resonance cap argument, an explicit two-centre translation and 51 local detector designs delimit what absorption or additional moments could establish. Neither the counts nor the gap give a calibrated exclusion of the rotating family.
+\end{abstract}
+\maketitle
+
+\section{What the binary can test}\label{sec:intro}
+
+A mass quadrupole enters the phase of a spinning binary even when the static tidal response vanishes. The distinction matters for smooth solutions in which a compact circle closes in the interior. An imposed static field probes a derivative of a moment with respect to the field. Rotation can already support a moment at zero applied field. A third experiment measures the component of a time-dependent response out of phase with the forcing. These three measurements can have quite different outcomes for the same object.
+
+Consider the following direct question about GW241011. If the primary carries the sign of the quadrupole of a particular twisted topological star, which values of the secondary quadrupole occur alongside it in the released posterior? The secondary is poorly measured in isolation. Yet restricting the primary selects a part of the secondary distribution far from its Kerr value. The joint support seen in a finite array gives a more informative answer to this question than either one-dimensional interval alone.
+
+The theoretical question requires a family name. Bah and Heidmann constructed static topological stars in five dimensions \cite{bah,weyl}. Bianchi, Dibitetto, Morales and Ruipérez subsequently found a rotating construction with twisted identifications \cite{twist}. We use the asymptotic moments of Bianchi, Lochet and Panella \cite{mom} in their specified four-dimensional reduction. We call this combination of geometry and moment prescription the \emph{twisted family} throughout. We take $M>0$, $J\ne0$ and $\alpha^2>0$ whenever a stationary spin ratio is used. There is also an asymptotically flat rotating construction due to Heidmann, Pani and Santos \cite{flat}. It admits the opposite sign in a controlled regime. This difference is essential to deciding which hypotheses an observational cut can test.
+
+The observational starting point is the spin-induced quadrupole test of Krishnendu, Arun and Mishra \cite{kam}. For each member of a binary the convention is
+\begin{equation}
+ \chi_i=\frac{J_i}{m_i^2},\qquad
+ M_{2i}=-\kappa_i\chi_i^2m_i^3,\qquad
+ D_i=\kappa_i-1 .
+ \label{eq:convention}
+\end{equation}
+In geometric units $G_4=c=1$, $M_{2i}$ has dimensions of length cubed. An oblate Kerr mass moment corresponds to $\kappa_i=1$. At positive mass and nonzero spin, $M_{2i}>0$ requires $\kappa_i<0$, equivalently $D_i<-1$. A sample with $D_i=-0.9$ still has an oblate mass quadrupole. Throughout we apply the strict inequality before rounding.
+
+Three steps connect Eq.~\eqref{eq:convention} to the data. First we identify asymptotic moments and the order in which the spin and geometric limits are taken. Second we calculate the direction in parameter space that a change in those moments excites in an aligned inspiral. Third we ask how much weight a released, more elaborate waveform analysis assigns to the selected region. The first step has an exact algebraic part. The last two retain the assumptions of four-dimensional waveform physics. In particular a coefficient in an asymptotic metric need not be the only new parameter entering the two-body action.
+
+\subsection{Evidence and scope}
+
+The measured inputs are the LIGO Scientific, Virgo and KAGRA Collaborations' (LVK) public parameter samples and summary products for GWTC-3, GWTC-4.0 II and GW241011 \cite{catthree,catfour,gw}. No detector strain was refitted here. The catalog analyses select systems with informative effective spin. They impose equality within each binary and in one combination across events. GW241011, outside those combinations, permits a separate test with two free coefficients. We preserve these distinctions even where the same letter $D$ appears in the fit.
+
+Previous work includes population inference by Saleem and collaborators \cite{saleem}, explicit multipolar phase modifications by Sänger, Buonanno, Mehta and Steinhoff \cite{sanger}, and an application of spin-dependent exotic-object models to GW241011 by Krishnendu and collaborators \cite{krish}. Das and collaborators \cite{das} let the current octupole vary, and Danielsson and Giri \cite{shell} studied a black-shell interpretation and future observations. Our calculation derives consequences of specified moment and response inputs, reanalyzes the released arrays and checks the numerical projections. The metric, moment sequence, static Love inputs and use of spin or absorption to diagnose compact objects have earlier origins.
+
+Sections~\ref{sec:geometry} and \ref{sec:map} give the rotating hypotheses and the inverse map. Section~\ref{sec:two} tracks the choice of origin in a different supersymmetric example. Sections~\ref{sec:phase} and \ref{sec:heat} separate conservative structure from absorption. The event calculation in Sec.~\ref{sec:event} precedes the catalog and prior comparisons in Secs.~\ref{sec:catalog} and \ref{sec:prior}. Sections~\ref{sec:image} and \ref{sec:fisher} examine the effect of a mass calibration and of fitting nuisance parameters. The appendices give the numerical designs, event register and verification boundaries.
+
+\section{Reduced moments of the twisted family}\label{sec:geometry}
+\subsection{Static normalization and rotating input}
+
+Write $b=r_B$, $s=r_S$ and $x=s/b$. The static metric in coordinates adapted to the two circles is \cite{bah,weyl,static}
+\begin{equation}
+ \dd s_5^2=-f_S\dd t^2+f_B\dd y^2+
+ \frac{\dd r^2}{f_Sf_B}+r^2\dd\Omega_2^2,\qquad
+ f_S=1-\frac{s}{r},\qquad f_B=1-\frac{b}{r}.
+ \label{eq:metric}
+\end{equation}
+Here and below $\dd s_5^2$ denotes the line element, while $s$ without a differential denotes the length $r_S$. The solitonic ordering is $0<s<b$, and $r\ge b$. In the static Einstein frame the time component is $-f_S\sqrt{f_B}$. Its $1/r$ coefficient equals $s+b/2$, so the mass in this convention is $M_0=(2s+b)/4$. The time component of the five-dimensional metric alone would give a different inference. Section~\ref{sec:image} uses that difference explicitly.
+
+We take the solitonic continuation and rotation constraint in Ref.~\cite{mom}, Eqs.~(1.13) and (1.19)--(1.23). The real hyperbolic parametrization of its Eq.~(1.12) at positive auxiliary mass would give the other ordering. We therefore specify the algebraic domain separately. The relevant relations, with boost parameter $\xi$ in the adapted frame, are
+\begin{align}
+ s a_b^2&=b a_s^2,\qquad \alpha^2=a_b^2-a_s^2,\qquad |\xi|<1,\label{eq:spins}\\
+ M&=\frac{2s+b-\xi^2(s+2b)}{4(1-\xi^2)},&
+ J&=\frac{s a_s-b a_b\xi}{2\sqrt{1-\xi^2}} .
+ \label{eq:charges}
+\end{align}
+The minus sign in the mass numerator follows footnote 7 of Ref.~\cite{mom}. We take the reduced asymptotic time and compact coordinate after the boost and use the asymptotically Cartesian, mass-centred spatial coordinates of their Eq.~(1.21),
+\begin{equation}
+ \widetilde r\sin\widetilde\theta=\sqrt{r^2-\alpha^2}\sin\theta,\qquad
+ \widetilde r\cos\widetilde\theta=r\cos\theta .
+\end{equation}
+Equatorial symmetry fixes the dipole in this prescription. In these coordinates the published sequence reads
+\begin{equation}
+ M_{2n}=\alpha^{2n}M,\qquad S_{2n+1}=\alpha^{2n}J ,
+ \qquad n=0,1,\ldots .
+ \label{eq:moments}
+\end{equation}
+Odd mass and even current moments vanish. No expansion in small spin enters this input.
+
+\begin{proposition}[Stationary sign and current moment]\label{prop:sign}
+For the twisted rotating family with the reduced moments \eqref{eq:moments}, $M>0$, $J\ne0$ and $\alpha^2>0$, the normalized quadrupole and octupole are equal and strictly negative.
+\end{proposition}
+\begin{proof}
+Define $S_3=-\lambda\chi^3 M^4$ and $\chi=J/M^2$. Direct substitution gives
+\begin{equation}
+ \kappa_Q=-\frac{M_2 M}{J^2}
+ =-\frac{\alpha^2 M^2}{J^2}
+ =-\frac{S_3 M^2}{J^3}=\lambda<0 .
+ \label{eq:diagonal}
+\end{equation}
+The current moment and $J^3$ change sign together under reversal. The ratios are undefined at $J=0$.
+\end{proof}
+
+Define an octupole displacement $D_\lambda=\lambda-1$. The physical test suggested by Eq.~\eqref{eq:diagonal} follows the diagonal $D_\lambda=D$. A likelihood with $D_\lambda=0$ intersects this diagonal only at the reference point. Marginalization over $D_\lambda$ integrates through it. Even an accurately measured marginal can conceal little likelihood on the diagonal. Conversely a narrow ridge following the diagonal can have little integrated weight. This elementary distinction becomes important when comparing fits with different multipole content.
+
+\subsection{Identification lattice}
+
+The compactification in Ref.~\cite{twist}, Eqs.~(3.35)--(3.39), mixes the azimuth with a compact shift. In units of a full turn write the twist as $h_1/h_2$ with coprime integers and $h_2>0$. A generator then acts by a shift of the compact coordinate and an azimuthal rotation through $2\pi h_1/h_2$, up to orientation. Iterating $h_2$ times closes the azimuth. The radius of the covering circle thus carries the denominator of the twist. Imposing the untwisted integer identification in that construction gives no real rotating solution in the regime discussed there.
+
+The identification has an immediate implication even for a neutral probe. A mode with zero momentum along the adapted compact direction must be single valued under the residual azimuthal action. For nonzero twist its integer azimuthal number must satisfy $m_\phi h_1/h_2\in\mathbb Z$, hence $m_\phi\in h_2\mathbb Z$ \cite{mom}. This illustrates the difference between specifying local coefficients and constructing a global mode expansion. The waveform comparisons below assume the usual four-dimensional mode content. We have no matching result that restores it for every choice of lattice and matter coupling.
+
+\subsection{Why the other rotating construction matters}
+
+Heidmann, Pani and Santos \cite{flat} discuss the mass quadrupole in Sec.~2.6, Eqs.~(2.38)--(2.40). Their asymptotically flat solution can have positive $M_2$. In the near-vacuum regime of their Sec.~4, Eq.~(4.2), it has \emph{negative} $M_2$. With the boosted Kerr comparison matched as in that section, the leading term of Eq.~(4.11) is
+\begin{equation}
+ \frac{M_2^{\rm star}}{M_2^{\rm boosted\ Kerr}}
+ \ \sim\ \frac{(1+q+q^2)^2}{(1+q)^2(1+q^2)}
+ =1+\frac{q^2}{(1+q)^2(1+q^2)} .
+ \label{eq:neighbor}
+\end{equation}
+For an admissible rotating comparison with $M_2^{\rm boosted\ Kerr}<0$ the ratio preserves that sign. Equation~\eqref{eq:convention} therefore gives positive $\kappa_Q$. The denominator in Eq.~\eqref{eq:neighbor} refers to the boosted solution. It cannot be replaced by $-J^2/M$ without a further matching calculation. The parameter $q$ belongs to that construction and has no assigned value of our $x$.
+
+The sign and its gravitational-wave implications were already discussed there. Running Kerr--Taub bolts studied by Bena and Lochet \cite{bl} and Bobev--Ruef solitons studied by Lochet \cite{loc} also illustrate the range of multipolar behaviour. None supplies the slow-spin law assumed below. Smooth closure of an extra dimension by itself fixes neither the spin normalization nor the sign.
+
+
+\section{The formal slow-spin map and its domain}\label{sec:map}
+
+\subsection{Slow rotation with the gap held open}
+
+Fix $b>s>0$. Assume the slow family has $\xi=O(\alpha^2)$, where the implicit dimensional coefficient can depend on $b$ and $s$. This is an inherited choice of path through the charge relations. A different scaling that contributes to $J$ at first order would enter the coefficient itself. From Eq.~\eqref{eq:spins},
+\begin{equation}
+ a_s^2=\frac{s\alpha^2}{b-s},\qquad a_b^2=\frac{b\alpha^2}{b-s}.
+\end{equation}
+Since $a_b\xi=O(\alpha^3)$, the leading term in $2J$ is $s a_s$. Thus
+\begin{equation}
+ M\longrightarrow M_0=\frac{b+2s}{4},\qquad
+ \frac{J^2}{\alpha^2}=\frac{s^3}{4(b-s)}+O(\alpha^2)\equiv j_2+O(\alpha^2).
+ \label{eq:j2}
+\end{equation}
+Here $j_2>0$ has dimensions of length squared. Ratios in the following limit are evaluated only for nonzero spin. The coefficient obtained by taking the limit in Eq.~\eqref{eq:diagonal} is
+\begin{equation}
+ K(x)=-\frac{M_0^2}{j_2}
+ =-\frac{(b+2s)^2(b-s)}{4s^3}
+ =-\frac{(1-x)(1+2x)^2}{4x^3}.
+ \label{eq:kx}
+\end{equation}
+We reserve the unsubscripted function \(K(x)\) for this limit. In particular $K(x)$ is dimensionless and independent of the overall scale.
+
+\begin{theorem}[Twisted family at fixed positive gap]\label{thm:map}
+Under Eqs.~\eqref{eq:spins}--\eqref{eq:moments} and \eqref{eq:j2}, the formal spin-induced displacement in the specified reduced frame is
+\begin{equation}
+ D(x)=K(x)-1=-\frac{1+3x}{4x^3}.
+ \label{eq:map}
+\end{equation}
+It increases bijectively from $(0,1)$ onto $(-\infty,-1)$. The infimum of $|D|$ is one, approached only as $x\to1^-$.
+\end{theorem}
+\begin{proof}
+Expand $(1-x)(1+2x)^2=1+3x-4x^3$ and subtract the Kerr coefficient. Each factor in the numerator of $-K$ is positive in the open interval. Differentiating gives
+\begin{equation}
+ D'(x)=\frac{3(1+2x)}{4x^4}>0 .
+ \label{eq:deriv}
+\end{equation}
+For an order proof without differentiation, set $F(u)=(u^3+3u^2)/4$. Then $D(x)=-F(1/x)$ and
+\begin{equation}
+ 4[F(v)-F(u)]=(v-u)\{v^2+uv+u^2+3(v+u)\}.
+\end{equation}
+The right side is positive when $v>u>0$. The continuous extension at one gives $D(1)=-1$. For any $T>1$, evaluation at $x=1/(4T)$ gives $D(x)<-T$. Continuity and strict order give a unique preimage of $-T$. Since $|D|=-D$ on this interval, the limit at one gives the asserted infimum and strictness excludes attainment.
+\end{proof}
+
+The signed quantity $D$ is unbounded below. This observation fixes which bound survives as a parameter-independent statement. At the other end, putting $\epsilon=1-x$ in Eq.~\eqref{eq:kx} yields
+\begin{equation}
+ K(1-\epsilon)=-\frac94\epsilon-\frac{15}{4}\epsilon^2+O(\epsilon^3).
+\end{equation}
+This series concerns a function obtained \emph{after} taking the slow limit. In the charge relations the factors $a_s/\alpha$ and $a_b/\alpha$ grow like $(1-x)^{-1/2}$. The expansion supplies no uniform finite-spin error bound through this endpoint. For example, keeping $\alpha/b$ small and fixed while shrinking $1-x$ eventually makes $a_b/b$ large. Reversing the two limits would require additional analysis.
+
+\subsection{A real inverse and the prior edge}
+
+\begin{corollary}\label{cor:inverse}
+For $T>1$ define
+\begin{equation}
+ r(T)=\left[2\cosh\!\left(\frac{\arcosh(2T-1)}{3}\right)-1\right]^{-1}.
+ \label{eq:inverse}
+\end{equation}
+Then $D(x)<-T$ if and only if $x<r(T)$ on the formal domain.
+\end{corollary}
+\begin{proof}
+The equation $4Tx^3=1+3x$ becomes $z^3-3z=4T-2$ under $z=1+1/x$. The required root has $z>2$. Writing $z=2\cosh u$, $u>0$, gives $2\cosh(3u)=4T-2$. Inversion yields Eq.~\eqref{eq:inverse}, and strict increase gives the inequality.
+\end{proof}
+
+The threshold can also be evaluated with integer arithmetic when $x$ and $T$ are rational. Clearing the positive denominator gives $4Tx^3<1+3x$ on the selected side. This form avoids the subtraction of nearly equal floating-point numbers in $K-1$ near the boundary. Table~\ref{tab:values} records points used throughout the paper.
+
+\begin{table}[htbp]
+\caption{\label{tab:values}Formal slow-spin values for the twisted family with the reduced moments of Ref.~\cite{mom}, $M>0$ and the nonzero-spin limit of Eq.~\eqref{eq:j2}. The final row is a one-sided limit. The prior row gives a threshold in a four-dimensional coefficient fit.}
+\centering
+\begin{tabular}{@{}crrl@{}}
+\toprule
+$x$ & $K$ & $D$ & Use in the comparison\\
+\midrule
+$r(500)$ & $-499$ & $-500$ & Left edge in coefficient space\\
+$1/4$ & $-27$ & $-28$ & Large formal displacement\\
+$1/2$ & $-4$ & $-5$ & Maximum static mass at fixed period\\
+$2/3$ & $-49/32$ & $-81/32$ & Joining point of the null barriers\\
+$1^-$ & $0^-$ & $-1^-$ & Open endpoint\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The flat interval used for the symmetric-prior analyses is $[-500,500]$. Its intersection with the image in Theorem~\ref{thm:map} corresponds to
+\begin{equation}
+ [\xm,1),\qquad
+ \xm=r(500)=0.08565747148761221326084510866659\ldots .
+ \label{eq:priorcut}
+\end{equation}
+Thus a likelihood inferred from those samples has no support information for $0<x<\xm$. On conditioning a uniform $D$ distribution on $[-500,-1)$, the change of measure is
+\begin{equation}
+ \pi_D(x)=\frac{D'(x)}{499}=\frac{3(1+2x)}{1996x^4},
+ \qquad
+ \pi_x(D)=\frac{1}{(1-\xm)D'(r(-D))}.
+ \label{eq:measures}
+\end{equation}
+The second expression instead starts with uniform $x$ on the same retained domain. The subscripts indicate \emph{which variable was flat}. Integration of the first over $x$ gives $(D(1)-D(\xm))/499=1$. Both assign zero point mass to the excluded endpoint. Their relative weighting near that endpoint differs substantially.
+
+\subsection{A primitive static circle}
+
+Let $y$ have period $2\pi R_y$ in Eq.~\eqref{eq:metric}. Near the tip, set $r-b=(1-x)\rho^2/(4b)$. To leading order the radial and compact part is
+\begin{equation}
+ \dd\rho^2+\rho^2\frac{1-x}{4b^2}\dd y^2 .
+\end{equation}
+The primitive angle is $\sqrt{1-x}\,y/(2b)$. A regular plane with one winding and no quotient fixes $R_y=2b/\sqrt{1-x}$, in agreement with the cap coordinates of Heidmann, Speeney, Berti and Bah \cite{static}. This argument uses a static untwisted tip. The radius in a covering description of the rotating quotient must be treated separately.
+
+\begin{proposition}[Common period]\label{prop:circle}
+With the primitive static period and positive leading mass,
+\begin{equation}
+ \frac{64 M_0^2}{R_y^2}=(1+2x)^2(1-x)=2-(1+x)(2x-1)^2 .
+ \label{eq:circle}
+\end{equation}
+The maximum is $M_0=R_y/(4\sqrt2)$ at $x=1/2$. For two members with this same period, equal formal coefficients imply equal leading masses.
+\end{proposition}
+\begin{proof}
+Eliminating $b$ gives the first equality. Expanding the polynomial gives the second. The term subtracted from two is nonnegative and vanishes only at the stated point. Equal formal coefficients imply equal $x$ by Theorem~\ref{thm:map}. Equation~\eqref{eq:circle} and positivity then fix the same mass.
+\end{proof}
+
+The converse fails on the full interval. In fact the shape function $S(x)=1+3x-4x^3$ has derivative $3-12x^2$. It rises from one to two and then falls to zero. A level strictly between one and two has preimages on both sides of the maximum. Equivalently, two distinct ratios $x,y$ give equal shapes exactly when $x^2+xy+y^2=3/4$. The pair need not have equal quadrupoles. The limit $x\to1^-$ at fixed $R_y$ sends $M_0$ to zero. Holding $M_0$ fixed would send $R_y$ to infinity.
+
+Consequently, a common coefficient across an unequal-mass sample is a proxy for a restricted phase direction. A binary constructed at fixed period would instead have to obey both mass relations. One can display the restriction by eliminating the common period,
+\begin{equation}
+ \frac{M_{01}^2}{M_{02}^2}
+ =\frac{S(r(-D_1))}{S(r(-D_2))}.
+ \label{eq:pairconstraint}
+\end{equation}
+This curve in coefficient space depends on the mass ratio. Its intersection with $D_1=D_2$ is empty for unequal positive leading masses. The component sign cut is a weaker necessary condition and remains meaningful when equality fails. The curve itself is a static leading-order statement and cannot safely be imposed on a high-spin fit.
+
+For comparison we also use the window $s<b<2s$ discussed for static stars in Ref.~\cite{static}. Its image is $-5<D<-1$. The more restrictive geometric condition $x>2/3$ gives $-81/32<D<-1$. We use both as sensitivity cuts. Neither supplies a demonstration of stability for a rapidly rotating star in a binary. Spectroscopy, nonradial stability and nonlinear evolutions probe different questions, as the studies of Dima, Melis and Pani show \cite{spec,nonrad,nonlin}.
+
+\section{A two-centre experiment with a specified source}\label{sec:two}
+
+The distinction between an applied tide and an isolated mass moment can be checked without any detector model. Consider an earlier supersymmetric two-pole example, whose charges, background and external deformation we retain here. We use the multicentre integrability framework of Denef and of Bena and Warner \cite{denef,bw}. Multipole ratios in this setting have been developed by Bena and Mayerson \cite{bm,bmext} and by Bianchi and collaborators \cite{multi,multiext}. In particular the zero-dipole requirement of Ganchev and Mayerson \cite{gm}, Eqs.~(2.20)--(2.22), must be applied at the actual asymptotic moduli. Fransen and Mayerson \cite{fm} discuss the observational role of broken equatorial symmetry. A pair with unequal pole weights provides a simple reason to keep the odd moments under control.
+
+\subsection{The imposed midpoint quadrupole}
+
+Let $\mathbf H=(V,K_{\rm h},L,U)=h+\Gamma_1/\varrho_1+\Gamma_2/\varrho_2$ in a flat base, with $\varrho_i$ the distances to the poles. The second harmonic $K_{\rm h}$ is unrelated to Eq.~\eqref{eq:kx}. The pairing and data are
+\begin{align}
+ [a,c]&=a_Vc_U-a_Uc_V+\tfrac32(a_Kc_L-a_Lc_K),\\
+ \Gamma_1&=(1,1,-1,1/2),\qquad \Gamma_2=(-1,1,1,1/2),\nonumber\\
+ h&=(1,t,1/3,-t/2-t^3),\qquad t>1 .
+ \label{eq:poles}
+\end{align}
+Here $t$ is a modulus. The products are $[\Gamma_1,\Gamma_2]=4$ and $[\Gamma_1,h]=t-t^3=-[\Gamma_2,h]$. Vanishing of $[\Gamma_1,h]+[\Gamma_1,\Gamma_2]/d$ gives
+\begin{equation}
+ d=\frac{4}{t(t^2-1)},\qquad z_1=d/2,\qquad z_2=-d/2 .
+\end{equation}
+The companion condition gives the same separation. The origin is the geometric midpoint.
+
+The external harmonic in the inherited experiment is introduced by replacing the background by $h[1+E r^2P_2(\cos\theta)]$. This perturbs the graviphoton together with the metric. Both poles see the same multiplier $1+E d(E)^2/4$. Thus the separation on the branch through $E=0$ satisfies
+\begin{equation}
+ d(E)+\tfrac14 E d(E)^3=d,\qquad d'(0)=-d^3/4 .
+ \label{eq:bubble}
+\end{equation}
+The derivative with respect to the unknown separation on the left is one at $E=0$, which justifies the local implicit differentiation. With the isolated pole weights held fixed, the raw quadrupole is $\widetilde M_2=M d^2/4$. Its separation-induced derivative is $-Md^4/8$. Normalizing by $2M^5$ gives
+\begin{equation}
+ k_{2,\mathrm{mid}}=-\frac{w^4}{16}
+ =-\left(\frac{\widetilde M_2}{M^3}\right)^2,\qquad
+ w=\frac{d}{M}=\frac{4(3t^2+1)}{9t^2(t^2-1)} .
+ \label{eq:mid}
+\end{equation}
+The expression for $M$ follows below. In these units $E$ has dimension inverse length squared, so the derivative and its normalizer both have dimension length to the fifth power. At $t=2$, $w=13/27$ and $k_{2,\mathrm{mid}}=-28561/8503056$.
+
+A different observation concerns a scalar independent of time and the Gibbons--Hawking circle. For the supplied supersymmetric reduction its equation on the base is the flat Laplace equation. A bounded solution near each puncture extends harmonically across it. Subtracting a prescribed growing harmonic and requiring the remainder to decay eliminates a regular decaying remainder by uniqueness. This scalar property is compatible with Eq.~\eqref{eq:mid}, in which the source changes the equilibrium separation of the poles.
+
+\subsection{Extracting the isolated pole weights}
+
+Use the equal-charge harmonic convention
+\begin{align}
+ I(\mathbf H)&=V(L+K_{\rm h}^2/V)^3-
+ V^2\left(U+\frac{3K_{\rm h}L}{2V}+\frac{K_{\rm h}^3}{V^2}\right)^2,\label{eq:quartic}\\
+ I_\infty&=I(h)=(3t^2+1)^3/27,\nonumber\\
+ \dd s_4^2&=-I^{-1/2}(\dd t_{\rm coord}+\omega)^2+I^{1/2}\dd\mathbf r^2 .
+\end{align}
+The apparent negative powers of $V$ in the polynomial cancel. Its expanded form is
+\begin{equation}
+ I=VL^3+\tfrac34 K_{\rm h}^2 L^2-3K_{\rm h}LUV-2K_{\rm h}^3U-U^2V^2.
+\end{equation}
+Normalize the time component at infinity and expand $-[I(h+y\Gamma_i)/I_\infty]^{-1/2}$ at $y=0$. Half its linear coefficient gives the weight $m_i$ in base length units. This prescription also selects the leading harmonic at every order needed here. Indeed the pole expansion contains $z_i^\ell P_\ell(\cos\theta)/r^{\ell+1}$. A product of $k$ terms contributing at order $r^{-\ell-1}$ has total angular degree at most $\ell+1-k$. For $k\ge2$ that is too low to supply $P_\ell$.
+
+Performing the two directional differentiations yields
+\begin{align}
+ m_i&=\frac{\partial_{\Gamma_i}I(h)}{4 I_\infty},\qquad
+ M=m_1+m_2=\frac{9t}{3t^2+1},\\
+ m_1&=\frac{-3t^2+9t-4}{2(3t^2+1)},\qquad
+ m_2=\frac{3t^2+9t+4}{2(3t^2+1)} .
+ \label{eq:weights}
+\end{align}
+These are coefficients in the expansion of a single isolated geometry. Neither is required to equal an independently observable body mass. In particular $m_1$ can vanish or change sign while $M$ remains positive.
+
+\subsection{Translation and angular momentum}
+
+Put $\varepsilon=(m_1-m_2)/M=-(3t^2+4)/(9t)$. The mass dipole is $M\varepsilon d/2$. Translation by $z_{\cm}=\varepsilon d/2$ sets it to zero. Expanding the translated second moment gives
+\begin{equation}
+ M_2^{\cm}=\sum_i m_i(z_i-z_{\cm})^2=
+ \frac{m_1m_2}{M}d^2=\frac{Md^2}{4}(1-\varepsilon^2).
+ \label{eq:translate}
+\end{equation}
+At $t=2$ the weights are $1/13$ and $17/13$, so only $17/81$ of the midpoint moment remains. In an asymptotically normalized radial coordinate all lengths acquire a factor $I_\infty^{1/4}$. It cancels in $w$ but multiplies the product $M M_2^{\cm}$ by $I_\infty$.
+
+For the additional stationary ansatz $\star_3\dd\omega=[\mathbf H,\dd\mathbf H]$ the monopole term cancels by integrability. The leading dipole is the derivative of $\sum_i[h,\Gamma_i]z_i\cos\theta/r^2$. The leading mutual term vanishes by antisymmetry of the pairing of the total charge with itself. Matching to $\omega_\phi\sim 2J\sin^2\theta/r$ up to orientation gives
+\begin{equation}
+ 2|J|=\left|\sum_i[\Gamma_i,h]z_i\right|=4.
+\end{equation}
+The asymptotic rescalings of time and radius cancel in this coefficient. We therefore obtain
+\begin{align}
+ \chi^2&=\frac{4(3t^2+1)}{243t^4},\\
+ K_{\app}&=-\frac{I_\infty M M_2^{\cm}}{J^2}
+ =\frac{(3t^2+1)(3t^2-9t+4)(3t^2+9t+4)}{27t^2(t^2-1)^2}.
+ \label{eq:app}
+\end{align}
+At $t=2$ these give $13/972$ and $-221/243$. The only zero of $K_{\app}$ above one is $t_0=(9+\sqrt{33})/6$. At three the ratio is positive. Figure~\ref{fig:geometry} contrasts this change with the fixed-gap map.
+
+\begin{figure}[htbp]
+\figfile{geometry}
+\caption{\label{fig:geometry}Two distinct normalizations. (a) Formal $|D|$ on a logarithmic scale for the twisted rotating family \cite{twist} with the reduced moments \cite{mom}, positive mass and the slow limit from $J\ne0$. The circle at one is open. (b) The isolated two-centre moment after translation, as a fraction of the raw moment (dashed), and its spin normalization (solid). Their common zero occurs when the first pole weight vanishes. The response to the imposed midpoint source remains negative.}
+\end{figure}
+
+Translation of the isolated geometry does not recreate the applied tide. In cylindrical coordinates the polynomial is $z^2-\varpi^2/2$. Replacing $z$ by $z'+z_{\cm}$ adds $2z_{\cm}z'+z_{\cm}^2$ to the pure quadrupole in the new coordinates. Dropping these lower harmonics would change the field at the two poles by different amounts. The two equations used in \eqref{eq:bubble} would then cease to coincide. Squaring the centred moment in place of the raw one in Eq.~\eqref{eq:mid} has no response interpretation from this derivation. Neither regularity at every modulus nor a pure gravitational Love number of the pair follows from the sign change.
+
+
+\section{How the coefficient enters a binary phase}\label{sec:phase}
+
+\subsection{The aligned reduction}
+
+Let $\mt=m_1+m_2$, $X_i=m_i/\mt$, $\eta=X_1X_2$ and $v=(\pi\mt f)^{1/3}$ for positive gravitational-wave frequency $f$. Write $c_i$ for the signed spin projections in an aligned, circular system. Define $c_s=(c_1+c_2)/2$, $c_a=(c_1-c_2)/2$ and
+\begin{equation}
+ D_s=(D_1+D_2)/2,\qquad D_a=(D_1-D_2)/2,\qquad
+ W_i=X_i^2c_i^2 .
+\end{equation}
+Use a positive Newtonian Fourier phase $3/(128\eta v^5)$. All phase differences below subtract the reference Kerr phase in that convention. In the 2PN term of Sänger and collaborators \cite{sanger}, Eq.~(15), the coefficient multiplying $v^4$ inside the Newtonian factor changes by $P_sD_s+P_aD_a$, where, with $\delta=X_1-X_2$,
+\begin{align}
+ P_s&=50(2\eta-1)(c_s^2+c_a^2)-100\delta c_sc_a,\\
+ P_a&=100(2\eta-1)c_sc_a-50\delta(c_s^2+c_a^2).
+\end{align}
+Since $1-2\eta=X_1^2+X_2^2$ and $\delta=X_1^2-X_2^2$, the coefficients reduce to $-50(W_1+W_2)$ and $-50(W_1-W_2)$, respectively. Multiplication by the phase prefactor then yields
+\begin{equation}
+ \Delta\Psi_Q(f)=-\frac{75}{64\eta v}\big(W_1D_1+W_2D_2\big).
+ \label{eq:phase}
+\end{equation}
+This expression is invariant under exchange of the bodies and reversal of either aligned spin. Both checks are useful because a sign error in the antisymmetric part can be invisible in an equal-mass, equal-spin test. A further check in our numerical experiment changes both quadrupoles by one unit in the TaylorF2 aligned phasing and compares the $v^{-1}$ coefficient directly.
+
+\begin{corollary}[Fixed-parameter phase inequality]
+If the two spinning members satisfy the twisted-family sign hypothesis of Proposition~\ref{prop:sign} with the moment matching \eqref{eq:convention}, and $W_1+W_2>0$, then at this order
+\begin{equation}
+ \Delta\Psi_Q(f)>\frac{75}{64\eta v}(W_1+W_2).
+ \label{eq:floor}
+\end{equation}
+It suffices that $D_i<-1$ on every component of positive weight.
+\end{corollary}
+\begin{proof}
+Multiply each strict inequality by its positive weight, omit zero-weight terms, add and multiply by the negative prefactor in Eq.~\eqref{eq:phase}.
+\end{proof}
+
+A zero-weight component needs no assignment of an intrinsic ratio at zero angular momentum. For a single twisted-family member the companion term can also be dropped if the companion is Kerr. An arbitrary extra quadrupole of the companion can change the inequality. The lower bound concerns fixed masses, spins and frequency before a fit. The quantity on the right can be made arbitrarily small at fixed $x$ by decreasing the spins, and at zero spin the entire quadrupole column vanishes. There is no positive universal phase floor in the space of sources.
+
+\subsection{What equality in a waveform measures}
+
+At 2PN order a two-component signal and a common-coefficient signal have the same shift when the latter uses
+\begin{equation}
+ D_{\eff}=\frac{W_1D_1+W_2D_2}{W_1+W_2}
+ =D_s+\frac{W_1-W_2}{W_1+W_2}D_a .
+ \label{eq:effective}
+\end{equation}
+The expression is defined only for positive total weight. With $W_2>0$, the line of constant phase has slope $\dd D_2/\dd D_1=-W_1/W_2$. For a $2:1$ binary with $c_1=0.2$ and $c_2=0.1$ the weight ratio is 16. A primary displacement of $-2$ is cancelled at this order by a secondary displacement of $+32$. If both bodies satisfy $D_i<-1$, the weighted mean is strictly below $-1$ and such a cancellation is impossible at fixed parameters. If just the primary satisfies it, even a Kerr secondary can pull the weighted mean across the threshold.
+
+The example explains why it is worth looking for a correlation in component samples. It does not predict the slope in a precessing fit. The tilt angles, intrinsic parameters and phase reference can vary across that posterior. Higher multipoles, higher orders in spin and additional harmonics change the tangent directions. Lyu and collaborators \cite{lyu} and Divyajyoti and collaborators \cite{higher} analyze precession and harmonic content. Chia, Edwards, George and collaborators \cite{reduced} study reduced quadrupole waveforms. The distinct search by Chia, Edwards, Wadekar, Zimmerman and collaborators \cite{love} targets large tidal deformability.
+
+One can see the effect of parameter fitting without invoking a probability model. Endow a discretized waveform space with its noise-weighted inner product and let $\mathcal N$ be the span of nuisance derivatives. For a phase perturbation with whitened vector $p$ the residual satisfies
+\begin{equation}
+ \min_{n\in\mathcal N}\|p-n\|^2
+ =\|p\|^2-\|\Pi_{\mathcal N}p\|^2 .
+ \label{eq:projection}
+\end{equation}
+A pointwise lower bound on $p$ gives no lower bound on its angle to $\mathcal N$. If a nuisance vector has the same frequency dependence the residual can vanish exactly. The detector calculation below quantifies this issue for an explicit set of approximately degenerate directions.
+
+\section{Static tides, cap flux and the binary heating model}\label{sec:heat}
+
+\subsection{Three boundary-value questions}
+
+We take as prior theoretical inputs the static electric and magnetic Love zeros at integer $\ell\ge2$ in the regular single-cap minimal-supergravity calculation at its specified coupling. The underlying tensor reductions and their matching are inherited. No all-degree tensor cancellation is derived here. The static statement fixes a response coefficient at $\omega=0$ in that problem. It leaves the coefficient of $\ii\omega$, the location of resonances and the coupling to a moving companion open. For example, two analytic local response functions with the same zero at the origin can differ by $\ii C\omega$ for any real $C$ consistent with the chosen flux conditions.
+
+There is complementary work on several perturbation problems. Bianchi, Di Russo, Grillo, Morales and Sudano \cite{scalar}, Sec.~5.4, discuss vanishing static scalar Love response, dynamics and linear dissipation. Di Russo, Fucito and Morales \cite{res} treat resonances. Cao, Di Russo and Yuan \cite{cao} analyze rotating scalar perturbations and trapped modes. The scalar propagation studied in Ref.~\cite{mom} likewise concerns a particular probe. A coupled gravitational calculation has to specify the other fields sourced at the same time. Melis, Brito and Pani \cite{mbp} study emission and resonant excitation by inspirals, and Cardoso, Gualtieri and Moore \cite{kk} discuss Kaluza--Klein modes in tidal physics. Nonlinear radial evolutions can open still other channels \cite{nonlin}.
+
+\begin{lemma}[Conservative cap away from poles]\label{lem:cap}
+At a real forcing frequency suppose the zero compact-momentum inner problem admits a real representation, with real forcing and real regular boundary data. Assume a unique solution, smooth fields at the closing circle and a real linear prescription for extracting the response. Then the extracted inner response is real. For a bounded regular flux current the net inward flux at the cap vanishes.
+\end{lemma}
+\begin{proof}
+Complex conjugation leaves the equation and its boundary data unchanged. The conjugate of the solution is consequently a second solution for the same source. Uniqueness identifies them, and a real linear extraction preserves reality. Surround the tip by a tube of proper radius $\rho$. The area per unit nonsingular transverse volume is proportional to $\rho$ by the local polar metric. The integral of the normal component of a bounded current is then $O(\rho)$, which tends to zero.
+\end{proof}
+
+A pole can invalidate uniqueness. Outgoing conditions in a radiating exterior need not be invariant under conjugation. A mode can store energy during a passage through resonance and release it back to infinity later. The lemma gives no estimate of the resulting phase or of loss to a field omitted from the inner system. It also requires a real representation at the chosen frequency, which one must check again if changing spin sector, matter content or boundary conditions.
+
+\subsection{The dissipative normalization}
+
+Use $e^{-\ii\omega t}$, let $\EE_{ij}$ be the real electric tidal field and write
+\begin{equation}
+ \KK(\omega)=2M^5 k_2(\omega),\qquad
+ Q_{ij}(\omega)=-\tfrac13\KK(\omega)\EE_{ij}(\omega).
+\end{equation}
+For a monochromatic field with complex amplitude $E_{ij}$, cycle averaging gives
+\begin{equation}
+ \frac12\left\langle Q_{ij}\dot{\EE}^{ij}\right\rangle
+ =\frac{\omega}{12}\operatorname{Im}\KK\, E_{ij}E^{ij*}
+ =\frac{\operatorname{Im}\KK}{6\omega}
+   \left\langle\dot{\EE}_{ij}\dot{\EE}^{ij}\right\rangle.
+ \label{eq:power}
+\end{equation}
+The first factor of one half is the work convention, and the other comes from averaging two real sinusoids. For the Schwarzschild comparison in this convention the low-frequency slope is $\operatorname{Im} k_2=(16/15)M\omega+o(M\omega)$. Dividing the coefficient of the last average by $M^6$ gives
+\begin{equation}
+ \lim_{\omega\to0}\frac{\operatorname{Im}\KK}{6M^6\omega}
+ =\frac{2(16/15)}{6}=\frac{16}{45}.
+ \label{eq:poisson}
+\end{equation}
+This recovers the electric heating normalization of Poisson \cite{poisson}, Eq.~(1.11). A finite dissipative slope is compatible with a zero static value. In a rotating reference solution the horizon energy flux may even reverse sign. A ratio with zero numerator is zero only where the reference flux is nonzero. We leave the ratio undefined at its zeros.
+
+\subsection{An additional absorption prescription}
+
+We now choose phenomenological horizon fractions $H_i$. Set $H_i=1$ for the reference Kerr term and $H_i=0$ to remove that term for a completely nonabsorbing member. Setting both to zero is a binary waveform hypothesis in addition to Lemma~\ref{lem:cap}. This choice would require independent justification if the object had significant tidal damping, radiative leakage, mode conversion, superradiant exchange or other sources of secular phase change.
+
+We follow the horizon-parameter framework of Datta, Phukon and Bose \cite{dpb} and Mukherjee and collaborators \cite{muk}, Eqs.~(3)--(7). Isoyama and Nakano \cite{iso} treat horizon fluxes and secular evolution in inspiral templates. Related work extends the flux description and studies merger heating \cite{mukflux,mukmerge}. For signed aligned spins with $|c_i|\le1$ define
+\begin{align}
+ A&=\sum_i H_iX_i^3c_i(1+3c_i^2),\nonumber\\
+ B&=4\pi A+\sum_iH_iX_i^4(1+3c_i^2)(1+\sqrt{1-c_i^2}),\nonumber\\
+ S_{\rm SO}&=\tfrac13\sum_{i\ne j}c_iX_i(73X_i+45X_j).
+ \label{eq:heatparams}
+\end{align}
+In the same Fourier sign convention the full absorption contribution considered here is
+\begin{align}
+ T(H_1,H_2)=\frac{3}{128\eta}\bigg[&
+ -\frac{10}{9}A(3\ln v+1)-\frac{5}{168}v^2 A(952\eta+995)\nonumber\\
+ &+\frac59v^3(3\ln v-1)(-4B+AS_{\rm SO})\bigg].
+ \label{eq:heatphase}
+\end{align}
+The terms enter at 2.5PN, 3.5PN and 4PN relative to the Newtonian phase. The no-absorption displacement is $-T(1,1)$. For a common $H$, linearity of $A$ and $B$ gives $T(H,H)=H T(1,1)$. In particular the derivative of this phase with respect to the common fraction is its Kerr value.
+
+Fitting coalescence phase and time removes two directions, a constant and a term proportional to $f$. Since $v^3=\pi\mt f$, the reduced phase $T_{\rm r}$ is specified by
+\begin{equation}
+ T-T_{\rm r}=\frac{3}{128\eta}
+ \left[-\frac{10}{9}A-\frac59v^3(-4B+AS_{\rm SO})\right].
+ \label{eq:clocks}
+\end{equation}
+This subtraction also changes intrinsic derivatives only along the two fitted directions when frequency limits are held fixed. In a fit with externally fixed phase or time the subtraction would require reconsideration.
+
+There are two useful limiting checks. Equal masses and opposite equal spins give $A=0$ for equal fractions, while the even part of $B$ remains. For $c_1=c_2=0$ one has $A=S_{\rm SO}=0$, and the Kerr result reduces to
+\begin{equation}
+ T(1,1)=\frac{3}{128\eta}\frac{40}{9}
+ (X_1^4+X_2^4)v^3(1-3\ln v).
+ \label{eq:staticheat}
+\end{equation}
+The $v^3\ln v$ part survives coalescence-time fitting even when the quadrupole column is exactly zero. In the low-spin comparison of Chia, Zhou and Ivanov \cite{heat}, the linear coefficient agrees through $(25/4)(-8/45)=-10/9$. The spin-independent combination is $\HH_0=(16/45)\sum_i X_i^4$ for Kerr, giving $(25/2)\HH_0=(40/9)\sum_i X_i^4$. This comparison of coefficients does not identify their more general dissipative parameters with a single common $H$.
+
+\subsection{What the O1--O3 bounds resolve}
+
+Table~\ref{tab:heating} gives the external population results. For an equal-mass Kerr pair $\HH_0=(16/45)\,2(1/2)^4=2/45$. The value zero from removing the horizon terms and this Kerr reference both lie well within the reported interval. The comparison is insensitive to their difference at the displayed precision. Section~4.1 of Ref.~\cite{heat} also quotes $(-6,13)$ for a separate joint determination of $\HH_0$. We keep that result distinct from the Table~1 population summary.
+
+\begin{table}[htbp]
+\caption{\label{tab:heating}Published O1--O3 binary black hole population ranges from Chia, Zhou and Ivanov \cite{heat}, Table~1. These are external 90\% bounds in their conventions. Only the first row is used to compare zero with equal-mass Kerr. The event selections and nuisance fits differ from the spin-quadrupole tests.}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Range & Quantity\\
+\midrule
+$\HH_0$ & $(-13,20)$ & Spin-independent dissipation\\
+$\HH_1$ & $(-18,11)$ & Linear spin combination\\
+$\overline{\HH}_1$ & $(-18,16)$ & Second linear spin combination\\
+$\Delta E_H/\Delta E_\infty$ & $(-0.0026,0.0025)$ & Integrated energy ratio\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exotic-object analysis in Ref.~\cite{heat} uses an inspiral restriction without pooling the events in this way. We do not substitute the binary black hole population bounds for an exotic-object likelihood. Nor can one multiply these bounds by a quadrupole marginal from the same observations. Even with independent detector noise between distinct events, the two analyses of any shared event use the same noise realization and correlate through masses and spins. A simultaneous likelihood would have to retain those correlations.
+
+
+\section{GW241011 with one and two free coefficients}\label{sec:event}
+
+\subsection{Which posterior is being counted?}
+
+GW241011 is an asymmetric O4b system with a rapidly spinning primary. LVK \cite{gw} quote a primary spin magnitude $0.78^{+0.09}_{-0.09}$. We use the GW241011 portion of the joint GW241011 and GW241110 data release. We select this event for its spin leverage and for the availability of both fits. There is no additional cut on individual spin draws. No samples from GW241110 enter the counts.
+
+The target is a necessary sign condition suggested by Proposition~\ref{prop:sign}. The precessing IMRPhenomXPHM analysis varies the spin-induced quadrupole coefficients within a four-dimensional Kerr-parameterized waveform. The stellar metric has not been used to construct the merger or to reweight the other moments. The two-parameter version varies both $D_i$. The one-parameter version imposes $D_1=D_2=D_s$. Each fitted coefficient has an archived analytic uniform prior on $[-500,500]$. We check both component columns against the common column in the one-parameter file. Equality is exact there. The two files represent different fits, so conditioning the two-parameter sample on a thin tube around the diagonal would be a different procedure.
+
+\begin{table}[htbp]
+\caption{\label{tab:published}Published GW241011 90\% summaries from LVK \cite{gw}, Sec.~5.1 and Appendix F.1. The precessing and aligned alternatives are distinct four-dimensional waveform analyses of the same high-spin system. The sign region for the twisted family with Eq.~\eqref{eq:diagonal} is $D_i<-1$. The last column concerns overlap of the quoted interval only.}
+\centering
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Waveform & Parameter & Published value & Endpoints & Overlap\\
+\midrule
+Precessing & Primary & $0.10^{+0.82}_{-0.82}$ & $[-0.72,0.92]$ & No\\
+Precessing & Shared & $0.10^{+0.09}_{-0.11}$ & $[-0.01,0.19]$ & No\\
+Aligned EOB & Primary & $-0.44^{+1.66}_{-2.01}$ & $[-2.45,1.22]$ & Yes\\
+Aligned EOB & Shared & $-0.45^{+0.39}_{-1.01}$ & $[-1.46,-0.06]$ & Yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The published comparison is given first in Table~\ref{tab:published} to keep rounding and estimator choices separate from the following computation. Both aligned effective-one-body (EOB) intervals overlap the region. The authors favour the precessing description for this event. Even within that description, a one-dimensional credible interval does not specify the weight of the intersection of two component cuts.
+
+\subsection{Exact arithmetic on stored weights}
+
+For each original row $j$ let $w_j$ be the stored weight and $I_j(A)$ the indicator of a measurable set $A$. Reject nonfinite or negative weights and a nonpositive total. Write the binary floating-point representation as $w_j=n_j/2^{k_j}$, choose $k=\max_j k_j$, and define $u_j=n_j2^{k-k_j}$. The finite estimate and the weight diagnostic are
+\begin{equation}
+ \widehat p(A)=\frac{\sum_j u_j I_j(A)}{\sum_j u_j},\qquad
+ N_{\rm Kish}=\frac{(\sum_j w_j)^2}{\sum_j w_j^2}.
+ \label{eq:empirical}
+\end{equation}
+The first ratio can be reduced exactly for the arrays at hand. Exact summation eliminates a source of numerical ambiguity, leaving posterior sampling error and the prior assumptions intact. The second quantity is insensitive to an overall rescaling of the weights. It describes weight concentration among the available rows and cannot diagnose modes absent from the sample.
+
+\begin{table}[htbp]
+\caption{\label{tab:counts}GW241011 finite samples from the LVK precessing four-dimensional Kerr-parameterized fits \cite{gw}, Zenodo 17343574. This high-spin event is used without a further spin cut. Flat $[-500,500]$ priors on the free deviations omit $0<x<r(500)=0.0856574714876\ldots$ in the formal twisted-family inverse. Counts are unweighted, the middle fraction uses original weights, and resamples are related to the originals. A zero is an observed count.}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Selection & Original rows & $\widehat p$ & Resampled rows\\
+\midrule
+Shared $D_s<-1$ & $0/13\,344$ & $0$ & $0/7\,342$\\
+Free $D_1<-1$ & $212/6\,827$ & $0.03051282$ & $116/4\,116$\\
+Free $D_2<-1$ & $3\,423/6\,827$ & $0.50137015$ & $2\,063/4\,116$\\
+Both $D_i<-1$ & $0/6\,827$ & $0$ & $0/4\,116$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the precessing two-component array $N_{\rm Kish}=6729.34$ for 6,827 rows. For the shared run it is $13158.38$ for 13,344 rows. In the high-spin event selected above, with no row spin cut, the finite precessing four-dimensional fit under the flat $[-500,500]$ prior gives
+\begin{equation}
+ \widehat p(D_1<-1)
+ =\frac{1825131662450324731}{59815238059793526003}
+ =0.03051282117486276\ldots .
+ \label{eq:fraction}
+\end{equation}
+That is approximately $3.051\%$ inside and $96.95\%$ of the empirical posterior weight outside the region. The prior omits $0<x<r(500)=0.0856574714876\ldots$ under the formal slow-spin map. These percentages summarize weighted samples under a Kerr-parameterized waveform. They carry no calibrated exclusion confidence. Table~\ref{tab:counts} shows how the counts change under resampling.
+
+\subsection{The secondary conditional on the primary}
+
+Define $\mathcal I=\{j:D_{1j}<-1\}$. Among the 212 selected rows the minimum secondary displacement is $42.74958081290799$ and the maximum is $499.48524973357996$. Thus every one has $\kappa_2>0$. A useful way to check the empty intersection without first thresholding either column is to form the smallest common upper envelope over the entire array,
+\begin{equation}
+ m_{\vee}=\min_j\max(D_{1j},D_{2j})=-0.15382686988141359 .
+ \label{eq:margin}
+\end{equation}
+There exists a row with both $D_i<d$ exactly when $d>m_{\vee}$. In particular the empty region at $d=-1$ is insensitive to last-digit rounding. A change of roughly $0.846$ in the common threshold would be needed before the observed boundary is reached. This is a geometric statement about the finite set of points. It gives no posterior density contour.
+
+\begin{figure}[htbp]
+\figfile{occupancy}
+\caption{\label{fig:occupancy}GW241011 precessing two-parameter samples \cite{gw}. Dots mark occupied $0.05\times10$ bins before weighting. Radius grows with count up to a cap. Rust marks primary $D_1<-1$, and shading indicates the joint sign condition for two twisted-family members with the reduced moments of Ref.~\cite{mom}, $M>0$ and $J\ne0$. The horizontal cut lies inside a bin. All threshold tests use unbinned columns. The finite four-dimensional fit uses flat $[-500,500]$ priors and the full high-spin event sample. The formal inverse misses $0<x<r(500)$.}
+\end{figure}
+
+Figure~\ref{fig:occupancy} explains the difference between the secondary marginal and the joint cut. Integrating over the primary leaves a broad secondary distribution with approximately half of its weight below $-1$. The subset on the left of the vertical line lies entirely at large positive secondary displacement. Multiplying the marginal fractions would assign positive weight to the empty part of the array and discard precisely the dependence of interest. The leading aligned calculation in Eq.~\eqref{eq:effective} suggests a mechanism for this trend. It cannot determine how much of the observed trend comes from the phase, precession or the conditional distribution of the nuisance variables.
+
+A second question would set $D_2=0$ exactly. No primary-tail row lies close to that value. A point constraint on a continuous parameter has zero prior measure under the two-parameter density. Restricting to a finite-width band requires an explicit bandwidth, a conditional prior and adequate sampling near the line. We do not infer evidence against a point Kerr companion from the absent rows.
+
+\subsection{Quantiles and spin scale}
+
+For empirical quantiles we sort the chosen column and select the first row at which the normalized cumulative weight reaches the target probability. The original primary array has weighted fifth, fiftieth and ninety-fifth percentiles
+\begin{equation}
+ (-0.76841,\ 0.09547,\ 0.95809).
+\end{equation}
+The empirical interval $[-0.76841,0.95809]$ follows directly from the original weights. Resampling gives $[-0.72454,0.92004]$, close to the published endpoints of Table~\ref{tab:published}. The original shared array gives $[-0.01614,0.18906]$. The resampled arrays are useful checks of sensitivity to weight handling. We do not add their effective sizes to the originals or model the empty cells as independent Bernoulli trials.
+
+The primary spin magnitudes on $\mathcal I$ range from $0.6415921460496714$ to $0.876082359035029$, or $0.641592146$ to $0.876082359$ at nine decimal places. In particular the minimum is strictly greater than $0.6415$. Applying Eq.~\eqref{eq:inverse} formally to the selected primary quantiles gives
+\begin{equation}
+ (x_{1,0.05},x_{1,0.50},x_{1,0.95})
+ =(0.732869,\ 0.887231,\ 0.988072).
+\end{equation}
+The transformation increases with $D_1$ on this domain. These numbers describe a relabelling of a high-spin parameter sample under a flat deviation prior. The spin range prevents a controlled interpretation as geometric radii from the slow expansion. At these spins the exact stationary relation \eqref{eq:diagonal} continues to motivate a sign test, subject to waveform matching.
+
+Das and collaborators \cite{das}, Table~I, report $[-4.5,1.03]$ for the shared displacement in a symmetric-prior inspiral fit with a free octupole. It intersects the sign region. It also integrates over a direction along which the twisted-family moments are locked. A test of the diagonal would require that joint likelihood with its nuisance parameters. GW250114 offers other precision probes, including spectroscopy \cite{ring}, area-law and Kerr tests \cite{area}, and a tidal Love analysis \cite{lovelimit}. A quadrupolar ringdown mode, an area change and an induced tide each probe different quantities from Eq.~\eqref{eq:convention}. None supplies the missing two-moment inspiral likelihood here.
+
+
+\section{Three overlapping catalog analyses}\label{sec:catalog}
+\subsection{Selection, event columns and hierarchy}
+
+Suppose a single shift is imposed within each binary and then across all events in one catalog. How much support does this proxy have below $-1$? The answer depends on the spin selection and on how the common density is reconstructed. It also depends on whether one is actually drawing a common value or drawing from a population. We keep the three analyses in Table~\ref{tab:selection} separate.
+
+\begin{table}[htbp]
+\caption{\label{tab:selection}Spin-induced multipole analyses of LVK \cite{catthree,catfour}. The SNR is the inspiral signal-to-noise ratio. Each row uses a symmetric flat $[-500,500]$ event prior in a four-dimensional Kerr-parameterized waveform with $D_a=0$. All spin cuts refer to effective spin.}
+\centering
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Release & Waveform & Events & Selection\\
+\midrule
+GWTC-3 & Pv2, Pv3HM & 13 & SNR $\ge6$, zero outside 68\% interval\\
+GWTC-4.0 & Phenom & 15 & SNR $\ge6$, positive at 90\%\\
+GWTC-4.0 & EOB, FTI & 6 & SNR $\ge10$, zero outside 90\% interval\\
+ & & & At least five inspiral cycles\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For GWTC-3 \cite{catthree}, Sec.~V B, we take the unweighted \code{dQuadMonS} series, with IMRPhenomPv3HM for GW190412 and IMRPhenomPv2 for the other twelve. The release includes an alternative for GW190412. Choosing only the former reproduces all 13 sorted series in the corresponding LIGO Document Control Center (DCC) figure product. For GWTC-4.0 \cite{catfour}, Sec.~2.3, the Phenom analysis uses IMRPhenomXPHM with multiple-scale precession. It contains eight earlier events and seven from O4a. The EOB set uses the flexible theory-independent (FTI) analysis with SEOBNRv5HM ROM on six O4a events. All six recur in the Phenom set.
+
+We use the original sample weights when present in the two later releases. The individual event fractions from Eq.~\eqref{eq:empirical} range over $0.3310$--$0.9878$, $0.6167$--$0.9892$ and $0.6882$--$0.9968$ in the order of Table~\ref{tab:selection}. These are extrema across selected events. The variation within the first set is especially informative. For example, the entry corresponding to GW190828 in that analysis has less than half its weight below the cut, while GW190728 has almost all. Even events appearing in both catalogs need not have the same weight under both waveform prescriptions. Appendix~\ref{app:events} records each analysis separately.
+
+
+A hierarchical model permits different intrinsic coefficients across systems. If $\theta$ denotes a hyperparameter, $\mu(\theta)$ the population mean and $g(D\mid\theta)$ the fitted distribution, the two probabilities represented by the population files have the forms
+\begin{align}
+ p_{\rm draw}&=\int p(\theta\mid\mathcal Y)
+     \left[\int_{-\infty}^{-1}g(D\mid\theta)\dd D\right]\dd\theta,\nonumber\\
+ p_{\rm mean}&=\int p(\theta\mid\mathcal Y)\,{\bf1}\{\mu(\theta)<-1\}\dd\theta .
+ \label{eq:hier}
+\end{align}
+Here $\mathcal Y$ denotes the catalog data under that analysis. The second expression thresholds the centre of each fitted population. The first retains its spread. They agree for a point population but need not otherwise. We count the supplied draws of each type directly.
+
+\begin{table}[htbp]
+\caption{\label{tab:population}Published population intervals and finite hierarchical sample counts below $-1$ \cite{catthree,catfour}. These four-dimensional Kerr-parameterized analyses use the flat event prior $[-500,500]$, omitting $0<x<r(500)=0.0856574714876\ldots$ for the formal twisted-family map. Spin selection excludes zero at 68\% for GWTC-3, requires positive effective spin at 90\% for Phenom and excludes zero at 90\% for EOB, with the inspiral cuts of Table~\ref{tab:selection}.}
+\centering
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Analysis & Published 90\% & Population & Fraction & Hypermean\\
+\midrule
+GWTC-3 & $-26.3^{+45.8}_{-52.9}$ & $3\,437/4\,000$ & $85.925\%$ & $3\,787/4\,000$\\
+Phenom & $-19^{+28}_{-34}$ & $1\,730/2\,000$ & $86.50\%$ & $1\,870/2\,000$\\
+EOB & $-49^{+95}_{-176}$ & $1\,706/2\,000$ & $85.30\%$ & $1\,883/2\,000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seven EOB population draws lie below $-500$. They arise from the tails of the fitted population distribution. Their presence does not extend an event likelihood beyond its prior. More generally, neither probability in Eq.~\eqref{eq:hier} is the fraction of binaries made of a particular type of star. Such an inference would require at least a mixture model, event selection probabilities under each hypothesis and the relevant spin and mass distributions. Saleem and collaborators \cite{saleem}, Secs.~V C and VI, discuss related inference and biases with GWTC-2.
+
+\subsection{Constructing a common density}
+
+For independent events conditional on a common $D$, let $q_e(D)$ be the marginalized event posterior under prior $\pi_e(D)$. With compatible conditional nuisance priors the common-value density is
+\begin{equation}
+ q(D)=\frac{1}{\mathcal Z}\pi_{\rm com}(D)\prod_e
+ \frac{q_e(D)}{\pi_e(D)} .
+ \label{eq:kde}
+\end{equation}
+All fixed flat densities cancel on their common support after normalization. An event selection correction depending on $D$ would enter this expression. We introduce no additional correction and interpret the result conditional on the releases. Multiplying the three products would reuse observations. Even a single product here represents a more restrictive hypothesis than allowing a different coefficient for each component.
+
+Our first estimate follows the numerical choices of the release analyses. For GWTC-3 we form Gaussian kernel density estimates (KDEs) with Scott bandwidths on 1,000 equally spaced points from $-100$ to $100$. For the two GWTC-4.0 analyses the product grid runs from $-200$ to $100$ with the same point count. In the latter two cases an initial weighted Gaussian KDE $g$ supplies the reflected values
+\begin{equation}
+ g_{\rm refl}(d)=g(d)+g(-1000-d)+g(1000-d)
+\end{equation}
+at 1,001 equally spaced points between the sample extrema. The normalized cumulative sum defines an interpolated inverse distribution for resampling. We draw 100,000 values per event, in sorted member order with a single random stream initialized at 2863. A second Scott KDE on the resampled values enters the product. For exact implementation details, including the interpolation end values, see \code{catalog.py}.
+
+We integrate the product by cumulative trapezoids and interpolate linearly for the reported cut and quantiles. The estimated density is zero outside the product grid. There are consequently two different endpoints to keep track of. The scientific prior extends to $\pm500$, but the numerical integration makes an additional approximation in the tails. Extending the numerical grid without changing the prior is a useful check, and is part of the second calculation below.
+
+\begin{table}[htbp]
+\caption{\label{tab:common}Published shared values \cite{catthree,catfour} and finite release-style Scott KDE products in four-dimensional Kerr-parameterized waveforms. The flat prior $[-500,500]$ omits $0<x<r(500)=0.0856574714876\ldots$ in the formal inverse. The effective-spin selections are, respectively, zero excluded at 68\%, positive at 90\%, and zero excluded at 90\%, with the SNR and cycle cuts of Table~\ref{tab:selection}. The mapped endpoints use the rounded publications. The last columns compare a point Kerr coefficient to two continuous proxies on the retained branch.}
+\centering
+\begin{tabular}{@{}lccrrr@{}}
+\toprule
+Analysis & Published $D_s$ (90\%) & Mapped $x$ & $\widehat p(D_s<-1)$ & $B_{K/A_D}$ & $B_{K/A_x}$\\
+\midrule
+GWTC-3 & $-16.0^{+13.6}_{-16.7}$ & $0.2354$--$0.6821$ & $96.59\%$ & 3.93 & 0.461\\
+Phenom & $-14^{+12}_{-14}$ & $0.2500$--$0.7378$ & $96.22\%$ & 4.89 & 0.467\\
+EOB & $-32^{+29}_{-53}$ & $0.1637$--$0.6200$ & $96.31\%$ & 2.44 & 0.590\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest difference from the finer DCC quantile targets is $0.29470$ in the EOB lower endpoint. For example, the reconstructed EOB triple $(-84.8053,-31.9880,-3.2080)$ may be compared with $(-85.1,-31.9,-3.1)$ at the DCC precision. The approximation recovers the broad scale and location. The public arrays do not specify a unique smooth likelihood, especially near a threshold where an interpolated density enters an evidence calculation.
+
+\subsection{Changing the smoothing rule}
+
+As a second estimate, linearly distribute each weighted sample between the two adjacent points on a uniform grid covering $[-500,500]$. Double endpoint weights before even reflection to account for the two sides. Convolve with a Gaussian truncated at ten bandwidths by fast Fourier transformation. For each event use the weighted Scott standard deviation of the kernel multiplied by $1/2$, 1 or 2. The nominal result is also evaluated at spacing $0.05$ as a check on the finer spacing $0.025$. Normalizing each convolved curve by its maximum before taking the product changes only the overall normalization.
+
+\begin{figure}[htbp]
+\figfile{catalog}
+\caption{\label{fig:catalog}Separate finite LVK analyses \cite{catthree,catfour} with the spin cuts in Table~\ref{tab:selection}, four-dimensional Kerr-parameterized waveforms and flat $[-500,500]$ event priors. The cut $D<-1$ tests the reduced twisted-family sign at positive mass and nonzero spin. Its formal inverse omits $0<x<r(500)$. Top, the 34 empirical event fractions, displaced vertically within each row to separate neighbours. Bottom, a magnified scale for the common-value products. The open points span the half, nominal and double bandwidths at spacing $0.025$. Near-coincident estimates can overlap.}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{\label{tab:smooth}Bandwidth dependence of the finite common-value reconstruction. All entries use the same four-dimensional Kerr-parameterized event fits \cite{catthree,catfour} and flat $[-500,500]$ prior, missing $0<x<0.0856574714876\ldots$ in the formal map. Effective spin excludes zero at 68\% for GWTC-3 and 90\% for EOB, and is positive at 90\% for Phenom. The deterministic Phenom range is $91.34\%$--$94.79\%$ at spacing $0.025$. No catalogs are pooled.}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Analysis & Half & Nominal & Double & Nominal, spacing $0.05$\\
+\midrule
+GWTC-3 & 0.973344 & 0.965930 & 0.954574 & 0.965930\\
+Phenom & 0.913407 & 0.944283 & 0.947909 & 0.944283\\
+EOB & 0.969157 & 0.964121 & 0.954806 & 0.964120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At nominal bandwidth the two deterministic meshes differ by less than $10^{-4}$ in each tail fraction. The Phenom bandwidth dependence in Table~\ref{tab:smooth} is far larger than this numerical discrepancy. All three of its deterministic estimates lie below $0.95$, whereas the release-style result is above that threshold. The two-step estimator uses the size of the resample in the second bandwidth, whereas the direct estimator uses the original weight information. Refining the grid cannot make these choices equivalent. For this reason we treat the numbers in Table~\ref{tab:common} as properties of a specified estimator. Figure~\ref{fig:catalog} shows both their proximity on the full event scale and their differences on the scale of the common fit.
+
+
+\section{Which odds change under a prior transformation?}\label{sec:prior}
+
+\subsection{Region odds and point evidence}
+
+Let $q$ denote a normalized posterior density on $[-500,500]$ under a flat deviation prior and write $p=\int_{-500}^{-1}q(d)\dd d$. In this section the subscript $K$ on an evidence ratio denotes the point $D=0$. Define $A_D$ to be uniform in $D$ on $[-500,-1)$ and $A_x$ to be uniform in $x$ on $[\xm,1)$, with the formal map \eqref{eq:map}. The comparison changes only the spin-induced coefficient. It leaves the rest of the waveform and the conditional prior on nuisance parameters unchanged.
+
+Suppose $L(d)$ is the likelihood after integrating those nuisance parameters. On the prior support, $q(d)=L(d)/\int_{-500}^{500}L(u)\dd u$. The evidences of $A_D$ and its complement under the respective conditional priors are averages over widths 499 and 501. Division yields
+\begin{align}
+ B_{A_D/\overline A_D}&=\frac{501p}{499(1-p)},&
+ B_{K/{\rm full}}&=1000q(0),\nonumber\\
+ B_{K/A_D}&=\frac{499q(0)}{p},&
+ B_{K/A_x}&=\frac{(1-\xm)q(0)}{\displaystyle\int_{\xm}^1 q(D(x))\dd x}.
+ \label{eq:bf}
+\end{align}
+Here the point comparison assumes the same nuisance measure at zero as in the continuous model and a density continuous there. In the last integral the integration variable itself is uniform. Inserting a further factor $D'(x)$ would revert to a flat-$D$ measure after normalization.
+
+For GWTC-3 the first two ratios in Eq.~\eqref{eq:bf} are about $28.45$ and $7.61$. Both can be above unity. The first compares two continuous averages across large intervals. The second compares the density at zero with the average over the full prior. A narrow neighbourhood of zero can have substantial density even when most of the integrated weight lies to its left. The published broad-prior $\log_{10} B=0.9$ \cite{catthree} is numerically close to $\log_{10}(7.61)$. Such agreement alone cannot establish that the estimators coincide.
+
+The last two columns of Table~\ref{tab:common} change which hypothesis has larger evidence when the prior coordinate changes. For Phenom the point-to-flat-$D$ ratio also varies from $4.280$ to $16.829$ across the deterministic bandwidths. A point density is sensitive to smoothing even when the integrated mass changes little. These are proxy estimates for a specified likelihood and prior. No quadrupole-only reweighting introduces the required octupole, charge constraints, common compactification or absorption history.
+
+\subsection{Conditional intervals on the retained domain}
+
+The interval obtained by mapping the published endpoints in Table~\ref{tab:common} retains their original probability labels in $D$. A conditional interval instead discards the complement and normalizes again. For $\xm\le u<1$ the two conditional distribution functions are
+\begin{equation}
+ F_D(u)=\frac{\int_{-500}^{D(u)}q(d)\dd d}{p},\qquad
+ F_x(u)=\frac{\int_{\xm}^{u}q(D(y))\dd y}
+                    {\int_{\xm}^{1}q(D(y))\dd y}.
+ \label{eq:conditional}
+\end{equation}
+The linear interpolant of the density is evaluated on 200,001 equally spaced $x$ points for the flat-$x$ integral. Table~\ref{tab:conditional} reports the resulting quantiles as well as two examples of conditioning on a still smaller interval. These examples use 100,001 points for each slice. The prior effect is especially evident in the upper quantile, near the endpoint where a small range of deviations corresponds to a substantial range of $x$.
+
+\begin{table}[htbp]
+\caption{\label{tab:conditional}Finite release-grid transformations under the spin selections of Table~\ref{tab:selection} and four-dimensional Kerr-parameterized waveforms \cite{catthree,catfour}. Both conditional 90\% intervals use the part of the formal twisted-family map inside the flat $[-500,500]$ prior, missing $0<x<0.0856574714876\ldots$. The last columns give unconditional mass in the two slices under the original flat deviation prior.}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Analysis & Flat $D$ & Flat $x$ & $-5<D<-1$ & $-81/32<D<-1$\\
+\midrule
+GWTC-3 & $[0.235,0.526]$ & $[0.269,0.924]$ & 0.05973 & 0.01757\\
+Phenom & $[0.252,0.563]$ & $[0.286,0.927]$ & 0.07960 & 0.02294\\
+EOB & $[0.163,0.423]$ & $[0.211,0.932]$ & 0.02612 & 0.00877\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the Phenom mass in $(-5,-1)$ is $0.07960$ against a prior mass of $0.004$. If $x$ is instead uniform on $(1/2,1)$, the Kerr-to-slice ratio is approximately $0.556$. This restricts both prior and likelihood to a particular proxy. It does not show that the source has a radius in the proposed window. The common-coefficient approximation is particularly restrictive precisely where the fixed-period condition gives a one-to-one mass map on the descending side of Eq.~\eqref{eq:circle}.
+
+\subsection{Why the single-event comparison can reverse}
+
+For an arbitrary interval $I$ in the primary prior of the GW241011 two-parameter fit, let $a$ be its prior mass and $p_I$ the empirical weight in it, leaving the secondary free. Posterior odds divided by prior odds give the estimate
+\begin{equation}
+ \widehat B_{I/I^c}=\frac{p_I}{1-p_I}\frac{1-a}{a}.
+ \label{eq:sliceodds}
+\end{equation}
+For $I=[-500,-1)$, $a=499/1000$ and Eq.~\eqref{eq:fraction} gives $0.0315993$. For $(-5,-1)$ the prior mass is $4/1000$ and all 212 rows remain, giving $7.83682$. For $(-81/32,-1)$ the prior mass is $49/32000$ and 210 rows remain, with weight $0.0301796$ and ratio $20.2913$. Each of $0.0316$, $7.84$ and $20.29$ is relative to that interval's own complement in the full prior. In particular the narrow interval and its complement have no direct interpretation as a point Kerr test.
+
+This calculation makes the scale dependence explicit. The original primary sample extends only to $D_1=-2.68486$ at its lower end. Much of the broad branch therefore contributes prior width but no observed weight. Shortening it to a range accommodating the same points substantially increases the average likelihood estimate per unit prior width. Selecting a narrow interval after seeing the data would itself require a selection model for a discovery claim. Here the two thresholds come from the static geometry and are used to diagnose sensitivity. For cells with zero observed weight we refrain from reporting a limiting evidence factor.
+
+\section{A conditional image-size comparison for Sagittarius A*}\label{sec:image}
+
+\subsection{A critical impact parameter}
+
+An independent way to see the role of the mass convention is to examine neutral null rays in the static geometry \eqref{eq:metric}. Set the momentum along $y$ to zero and choose an equatorial plane. With conserved energy $E$ and angular momentum $L$ the radial equation for an affine parameter reads
+\begin{equation}
+ \dot r^2=f_B\left(E^2-L^2\,\frac{f_S}{r^2}\right).
+\end{equation}
+The zero of $f_B$ at the tip reflects the radial coordinate degeneracy. In a regular proper distance the tip is stationary for any smooth function of $r$. To locate the largest barrier accessible from infinity we maximize $f_S/r^2$ on the actual domain $r\ge b$. Its derivative is $(3s-2r)/r^4$. Thus \cite{static}
+\begin{equation}
+ r_p=\max(b,3s/2),\qquad u_c=\frac{r_p}{\sqrt{1-s/r_p}},
+ \label{eq:impact}
+\end{equation}
+where $u_c$ is the limiting value of $L/E$. The two prescriptions join at $x=2/3$. An unstable null orbit controls the strong bending scale. Whether the image has a dark central region also depends on what happens to rays that reach the interior and return.
+
+\subsection{Two mass calibrations}
+
+Normalize the critical size by the Schwarzschild value at the mass used in a hypothetical dynamical calibration. With the four-dimensional Einstein-frame ADM mass of Sec.~\ref{sec:geometry} this gives
+\begin{equation}
+ {\cal R}_{\adm}=\frac{u_c}{3\sqrt3 M_0}
+ =\begin{cases}
+ \displaystyle\frac{4}{3\sqrt3(1+2x)\sqrt{1-x}}, &0<x\le2/3,\\[5pt]
+ \displaystyle\frac{2x}{1+2x}, &2/3\le x<1 .
+ \end{cases}
+ \label{eq:image}
+\end{equation}
+Both branches give $4/7$ at the join. For the first case $(1+2x)^2(1-x)-1=x(3-4x^2)>0$. For the second, $2x/(1+2x)$ increases to $2/3$ from below. Hence the fractional offset $\delta_{\adm}={\cal R}_{\adm}-1$ obeys
+\begin{equation}
+ \delta_{\adm}<\frac{4}{3\sqrt3}-1,\qquad
+ \delta_{\adm}<-\frac13\quad\text{if }x>1/2 .
+ \label{eq:offset}
+\end{equation}
+For the stronger inequality on $(1/2,2/3]$, the first branch increases from its minimum at $1/2$ to $4/7<2/3$. The full-domain upper limit is approached on the small-$x$ side.
+
+Now suppose the measured mass is instead inferred from slow orbits of neutral probes following the five-dimensional metric with zero compact momentum. The static geodesic balance for circular motion gives $\Omega^2=f_S'(r)/(2r)=s/(2r^3)$. Therefore $M_{\Kep}=s/2$. In the outer-orbit regime $x\ge2/3$, Eq.~\eqref{eq:impact} gives
+\begin{equation}
+ u_c=3\sqrt3\,s/2,\qquad
+ {\cal R}_{\Kep}=\frac{u_c}{3\sqrt3 M_{\Kep}}=1 .
+\end{equation}
+The equality holds identically on this outer branch. On the tip branch the corresponding ratio is $2/[3\sqrt3 x\sqrt{1-x}]$, which joins it at $2/3$. The critical ray has not moved when changing the mass normalization. The interpretation of the supplied angular mass has changed.
+
+The Event Horizon Telescope Collaboration's Sagittarius A* paper VI \cite{eht}, Table~2 and Sec.~3.5, gives fiducial 68\% fractional size offsets $-0.08^{+0.09}_{-0.09}$ for the VLT(I) mass prior and $-0.04^{+0.09}_{-0.10}$ for Keck, with the indicated imaging and general relativistic magnetohydrodynamical calibration. They use the same source image. Both intervals miss the ADM proxy and include zero. The Keplerian example shows why an apparent discrepancy can disappear before changing the emission prescription. A comparison to the measured ring also requires a matter frame, plasma emission and transfer calculation, including returning rays. Equations~\eqref{eq:image} and \eqref{eq:offset} give a conditional size comparison only. The Sagittarius A* calibration has no role as a likelihood factor for GW241011.
+
+
+\section{Local detector designs for a joint displacement}\label{sec:fisher}
+
+\subsection{The choice of experiment}
+
+Joint forecasts already exist. Shterenberg and Zhou \cite{sz}, Sec.~3 and Tables~1--2, study the symmetric spin-induced coefficient, mass-weighted spin-independent dissipation number and tidal deformability together for Cosmic Explorer plus Einstein Telescope (CE+ET) and the Laser Interferometer Space Antenna (LISA). Their $14.2+7.5\,M_\odot$ example with spins $(0.8,0.8)$ gives a 90\% quadrupole half-width of $0.06$ at SNR 1443. The last row of their LISA table gives $0.031$ for the high-spin $900\,000+100\,000\,M_\odot$ system at SNR 14168. Neither width can be transferred to the experiment below, which fits a different dissipation direction and uses individual ground curves.
+
+Relevant precedents include Krishnendu, Mishra and Arun \cite{third} for third-generation spin multipoles, Saini and Krishnendu \cite{oct} for the octupole, Naqvi, Paul and Mishra \cite{ecc} for eccentric binaries and Piarulli and collaborators \cite{piar} for parametrized tests of massive black hole inspirals with LISA. Our purpose is to calculate the distance of one specified displacement from the Kerr tangent plane after fitting ordinary binary parameters, and to verify the finite linear algebra in three ill-conditioned cases.
+
+Take a common $H_1=H_2=H$ in Eq.~\eqref{eq:heatparams}. The reference has $(D,H)=(0,1)$, and the formal nonabsorbing alternative has displacement $(D(x),-1)$ from it. We vary both coordinates freely to define the local information matrix. The following calculations impose neither a physical prior on the fitted spins nor an inequality constraint on $H$. Even $D$ represents an unequal-mass proxy here, as Proposition~\ref{prop:circle} makes clear. We do not set up a population of globally identified stellar binaries.
+
+\begin{table}[htbp]
+\caption{\label{tab:sources}Source and frequency choices for the local finite designs. Masses are detector-frame masses in solar units. SNRs use unit projection and the baseline frequency window. LISA uses the effective response of Ref.~\cite{noise}. ET and CE are separate P1600143 curves \cite{ground}.}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Curve & $(m_1,m_2)/M_\odot$ & $D_L$ (Mpc) & $f_{\rm low}$ (Hz) & $f_{\rm high}$ (Hz) & $\rho$\\
+\midrule
+LISA & $(800\,000,400\,000)$ & 10\,000 & $3.8603\,10^{-5}$ & 0.0036643 & 1723.24\\
+ET & $(20,10)$ & 500 & 3 & 146.57 & 664.24\\
+CE & $(20,10)$ & 500 & 5 & 146.57 & 2015.43\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $\mc=\eta^{3/5}\mt$ in seconds. In the adopted normalization the Newtonian amplitude and the frequency four years before formal coalescence are
+\begin{equation}
+ |\widetilde h(f)|=\sqrt{\frac{5}{24}}\,
+ \frac{\pi^{-2/3}\mc^{5/6} f^{-7/6}}{D_L/c},\qquad
+ f_4=\frac{1}{\pi}\left(\frac{5}{256\,T_4}\right)^{3/8}\mc^{-5/8},
+ \qquad T_4=4(31557600)\ {\rm s}.
+ \label{eq:amp}
+\end{equation}
+A free overall amplitude absorbs the mass dependence of this prefactor. Its real derivative is orthogonal to the imaginary phase derivatives in the real noise inner product. The lower limit is the larger of $f_4$ and the low-frequency floor, respectively $10^{-5}$, 3 and 5 Hz. The upper limit is $v_{\max}^3/(\pi\mt)$, with $v_{\max}=1/\sqrt6$ in the baseline. Both limits are held fixed in differentiation. They specify the experiment and are not estimates of stellar contact or plunge.
+
+\subsection{Noise and sampling}
+
+The ground functions in LALSimulation are \code{SimNoisePSDEinsteinTelescopeP1600143} and \code{SimNoisePSDCosmicExplorerP1600143}. The curves come from the design study \cite{ground} and \href{https://dcc.ligo.org/P1600143/public}{LIGO DCC P1600143}. We evaluate the routines on 100,001 points with $0.01$ Hz spacing starting at zero, with the low-frequency argument set to 1 Hz, and linearly interpolate on each integration grid. Both return codes and positivity of the interpolated noise are checked. The calculations represent single effective curves. No geographic network or time-dependent antenna pattern is included.
+
+For LISA we use Robson, Cornish and Liu \cite{noise}, Eqs.~(10)--(14) and Table~1. With $L=2.5\times10^9$ m, $z=2\pi fL/c$ and $f$ in Hz, the instrumental and Galactic terms in the one-sided strain noise are
+\begin{align}
+ P_{\rm met}&=(1.5\times10^{-11})^2[1+(0.002/f)^4],\nonumber\\
+ P_{\rm acc}&=(3\times10^{-15})^2[1+(0.0004/f)^2][1+(f/0.008)^4],\nonumber\\
+ S_{\rm inst}&=\frac{10(1+0.6z^2)}{3L^2}
+ \left[P_{\rm met}+\frac{2(1+\cos^2 z)P_{\rm acc}}{(2\pi f)^4}\right],\nonumber\\
+ S_{\rm gal}&=9\times10^{-45} f^{-7/3}
+ \exp[-f^{0.138}-221f\sin(521f)]\nonumber\\
+ &\hspace{22mm}\times[1+\tanh(1680(0.00113-f))].
+ \label{eq:lisa}
+\end{align}
+The metrology and acceleration spectra use SI units. The sum $S_n=S_{\rm inst}+S_{\rm gal}$ includes the two-channel response and four-year confusion prescription. We retain the full Michelson acceleration factor and apply no further multiplicity.
+
+A geometric grid has $N+1$ points with $N=16\,384$ intervals. Write $\Delta=\ln(f_{\rm high}/f_{\rm low})/N$ and $w_k=f_k\Delta$ with half weight at the endpoints. This includes the Jacobian of the log-frequency integration. The whitened design $\mathsf A$ and squared SNR are
+\begin{equation}
+ \mathsf A_{ki}=2|\widetilde h(f_k)|\sqrt{\frac{w_k}{S_n(f_k)}}\,\partial_i\Psi(f_k),
+ \qquad
+ \rho^2=4\sum_k\frac{w_k|\widetilde h(f_k)|^2}{S_n(f_k)}.
+ \label{eq:design}
+\end{equation}
+The common factor does not depend on the spins at this order, explaining the equal SNRs across baseline spin choices for each curve.
+
+\subsection{Tangents and nuisance fitting}
+
+The point phase uses LALSimulation's aligned TaylorF2 coefficients through 3.5PN and the reduced Kerr term of Eq.~\eqref{eq:clocks}. The nuisance columns before whitening are
+\begin{equation}
+ 1,\quad 2\pi f,\quad
+ \partial_{\ln m_1}\Psi,\quad\partial_{\ln m_2}\Psi,\quad
+ \partial_{c_1}\Psi,\quad\partial_{c_2}\Psi .
+\end{equation}
+The intrinsic derivatives include the reference absorption. We use the centred approximation
+\begin{equation}
+ \partial_u\Psi\simeq
+ \frac{\Psi(u-2h)-8\Psi(u-h)+8\Psi(u+h)-\Psi(u+2h)}{12h},
+ \qquad h=0.0003,
+ \label{eq:stencil}
+\end{equation}
+multiplying a mass by $e^{\pm h}$ or $e^{\pm2h}$ for a logarithmic displacement. The last two columns before whitening are the common derivative from Eq.~\eqref{eq:phase} and $T_{\rm r}(1,1)$. A variant uses the difference of the aligned TaylorF2 phases at common $D=1$ and zero to include the 3PN quadrupole contribution. This tests the sensitivity to the frequency dependence of that column. It supplies no bound on omitted higher moments or merger dynamics.
+
+Partition $\mathsf A=[N_{\rm u}\ P]$ into fitted nuisance and displacement columns. For full column rank, eliminating nuisance parameters from $\Gamma=\mathsf A^\top\mathsf A$ gives
+\begin{equation}
+ J_F=P^\top\left[I-N_{\rm u}(N_{\rm u}^\top N_{\rm u})^{-1}N_{\rm u}^\top\right]P
+ =\begin{pmatrix}a&b_F\\ b_F&c_F\end{pmatrix}.
+ \label{eq:schur}
+\end{equation}
+The subscript distinguishes this precision matrix and its entries from the stellar charges. This is the Schur complement of the nuisance block. To derive it, minimize $\|N_{\rm u}\delta u+P\delta p\|^2$ for fixed $\delta p$. The normal equation gives $\delta u=-(N_{\rm u}^\top N_{\rm u})^{-1}N_{\rm u}^\top P\delta p$. Substitution gives Eq.~\eqref{eq:schur}. Projection removes precisely the directions that can be fitted at linear order.
+
+With $\Delta_F=ac_F-b_F^2>0$ the two marginalized variances and their correlation are
+\begin{equation}
+ \sigma_D^2=c_F/\Delta_F,\qquad
+ \sigma_H^2=a/\Delta_F,\qquad
+ {\rm corr}(D,H)=-b_F/\sqrt{ac_F}.
+ \label{eq:variance}
+\end{equation}
+Both displacements are free in each variance. When both spins vanish the $D$ column is identically zero. We remove that column to calculate the residual heating uncertainty, reporting the quadrupole as unidentifiable. A pseudoinverse assigning zero variance to a discarded direction would have the wrong physical interpretation.
+
+\subsection{An infimum on the open branch}
+
+\begin{proposition}[Local displacement]\label{prop:dist}
+Suppose $J_F$ in Eq.~\eqref{eq:schur} is positive definite. For the common-coefficient, zero-absorption proxy associated with the formal twisted-family map in Theorem~\ref{thm:map}, define the squared distance after nuisance fitting by
+\begin{equation}
+ Z^2(D)=aD^2-2b_FD+c_F
+ =a\left(D-\frac{b_F}{a}\right)^2+c_F-\frac{b_F^2}{a}.
+ \label{eq:square}
+\end{equation}
+Then $Z_{\inf}=Z(D_*)$ with $D_*=\min(-1,b_F/a)$. If $D_*=-1$ this expression is a limit. The squared endpoint distance is $a+2b_F+c_F$.
+\end{proposition}
+\begin{proof}
+Apply the quadratic form to $(D,-1)$ and complete the square. Positivity gives $a>0$ and $c_F-b_F^2/a>0$. The domain is $D<-1$, so the vertex is admissible exactly for $b_F/a<-1$. Otherwise the closest point of the closure is the right endpoint. Continuity gives the value of the infimum.
+\end{proof}
+
+There is an instructive check on this minimization. At an interior vertex Eq.~\eqref{eq:variance} gives $Z_{\inf}=1/\sigma_H$. The freedom to choose $D$ then absorbs precisely the correlated part of the unit heating displacement. If the vertex lies outside the domain, the cost of the sign constraint is the extra term $a(-1-b_F/a)^2$ in the squared distance. The ET example illustrates the latter case.
+
+\begin{table}[htbp]
+\caption{\label{tab:schur}Three exact rational Schur reductions, shown rounded for the low-spin baseline $(0.2,0.1)$. The entries printed under $10^5 J_F$ are scaled by $10^5$. Exact numerators, denominators and binary64 design digests are given in \code{rational\_fisher.tsv}. The minimization uses the formal twisted-family displacement and $H=0$ in a local finite design.}
+\centering
+\begin{tabular}{@{}lrrrcrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$10^5 J_F$} & & &\\
+\cmidrule(lr){2-4}
+Curve & $a$ & $b_F$ & $c_F$ & $b_F/a$ & $D_*$ & $Z_{\inf}$\\
+\midrule
+LISA & 2.938672 & $-3.775996$ & 6.488652 & $-1.28493$ & $-1.28493$ & 0.00404568\\
+ET & 10.567678 & $-8.261780$ & 7.174558 & $-0.78180$ & $-1$ (limit) & 0.00349095\\
+CE & 0.583834 & $-1.253546$ & 4.339269 & $-2.14709$ & $-2.14709$ & 0.00405930\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At fixed shape a change in amplitude scales $\rho$ and $Z$ linearly. For a chosen distance of three the required SNRs for the branch infimum, the marginalized endpoint quadrupole and the unit heating change are respectively
+\begin{equation}
+ \rho_{3,\rm joint}=\frac{3\rho}{Z_{\inf}},\qquad
+ \rho_{3,D}=3\rho\sigma_D,\qquad \rho_{3,H}=3\rho\sigma_H.
+ \label{eq:threshold}
+\end{equation}
+For $3\sigma_D>1$ the formal condition $|D|/\sigma_D>3$ holds at $x<r(3\sigma_D)$. For $3\sigma_D\le1$ it holds everywhere on the open domain. In the low-spin baseline the radii are $0.06471$, $0.06885$ and $0.05236$ for LISA, ET and CE. Each lies below the prior edge in Eq.~\eqref{eq:priorcut}. Large extrapolations in the linear model would be needed to reach those points. A two-dimensional distance of three also has different coverage from a scalar Gaussian three-standard-deviation interval. We assign no probability to the distance threshold.
+
+\subsection{What limits the forecast}
+
+\begin{figure}[htbp]
+\figfile{design}
+\caption{\label{fig:design}Local finite TaylorF2 designs at spins $(0.2,0.1)$ with the curves of Refs.~\cite{noise,ground}. On both logarithmic axes, filled circles allow all intrinsic parameters to vary, squares hold the spins fixed, and open circles fix both masses and spins. The segments join fits of the same source. A physical forecast would also have to account for waveform and detector uncertainties.}
+\end{figure}
+
+Figure~\ref{fig:design} shows the change in scale when information about the intrinsic parameters is supplied. Allowing all four to vary gives low-spin $\sigma_D$ of about 367, 308 and 672. Holding only the spins fixed reduces these to 7.65, 2.40 and 4.23. With both masses and spins fixed they become 0.292, 0.424 and 0.368, and the corresponding $\sigma_H$ are 9.03, 11.81 and 9.73. The dramatic change in the first coordinate follows from projecting away phase derivatives with similar frequency dependence. These cases are limiting experiments with exact external information. They do not predict how accurately an independent observation can determine the nuisance parameters.
+
+At spins $(0.6,0.3)$ the baseline $\sigma_D$ falls to about 43.9, 35.9 and 83.0. In CE the fitted correlation changes sign. At zero spin the heating errors are about 372, 363 and 453. Appendix~\ref{app:design} gives every row, including the shortened frequency window and the quadrupole extension. Removing the upper part of the band can be costly even when the loss of SNR is modest. For instance, the CE low-spin SNR falls only from 2015 to 1915, but $\sigma_H$ increases from 246 to 3514. Frequencies that contribute little to the total power can be important for distinguishing phase shapes.
+
+The local geometry does not resolve the question of detectability at large displacement. Linear minimization can move a spin outside its physical interval, while a large formal deviation can move the waveform outside its linear regime. We omit sky motion, calibration errors, precession, merger, extra radiation channels and any systematic error in matching the material object to a four-dimensional template. Those effects would have to be included in an injection and recovery calculation.
+
+Long extreme mass-ratio inspirals offer a different experiment. Datta, Brito, Bose, Pani and Hughes \cite{emri}, Eq.~(25), estimate a squared reflectivity scale of order $5\times10^{-5}$ by a mismatch criterion at SNR 20 for a rapidly rotating primary. Xia and collaborators \cite{xia} report sensitivity of order $10^{-3}$--$10^{-4}$ in two-year SNR-50 injection studies at fast spin. Translating $1-|{\cal R}|^2$ into $H$ requires a scattering and flux model, including the exterior geometry and all other channels. These numbers cannot directly bound the radius ratio of the twisted family.
+
+
+\section{Conclusions}\label{sec:conclusions}
+
+The most informative feature of the GW241011 component fit is the conditional secondary. Its marginal spans almost the full prior. Yet in the 212 original rows with $D_1<-1$ the secondary always lies above $42.74$. The empirical joint cut and the common-coefficient run are both empty. The aligned-spin alternatives show why an empty cell in the precessing sample cannot be assigned a model-independent probability. A useful next analysis would evaluate the joint quadrupole and current-octupole likelihood along Eq.~\eqref{eq:diagonal}, keeping both bodies free and retaining precession.
+
+On the geometric side, the twisted rotating family with the reduced moments of Bianchi, Lochet and Panella gives a strict stationary sign at positive mass, nonzero angular momentum and positive $\alpha^2$. The bijection and the unit infimum of the absolute displacement concern its fixed-gap slow limit. Equal leading coefficients constrain the masses at a common primitive period. The rational twist raises a further existence question. The other rotating construction in Eq.~\eqref{eq:neighbor} shows concretely why the family label cannot be discarded.
+
+The catalog reconstructions reveal appreciable prior and bandwidth dependence. A probability for a common coefficient, a population draw and a hypermean answer different questions. Their interpretation as a population of stars would require matching the mass, spin and compactification constraints to the likelihood and recomputing selection. A parallel requirement applies to dissipation. Zero inward flux in a conservative inner problem leaves the retarded, radiating binary problem open. Present population heating bounds accommodate both zero and the equal-mass Kerr value.
+
+The two-centre example and the image-size comparison identify two further choices that can change an inference, the source origin and the mass used to calibrate a dimensionless observable. The detector calculations isolate a third, the information supplied about ordinary binary parameters. These examples give explicit conditions under which a sign test is useful and identify the physical calculations still required to turn it into a test of a complete stellar solution.
+
+\begin{acknowledgments}
+The author acknowledges the LIGO Scientific Collaboration, the Virgo Collaboration and the KAGRA Collaboration for the public posteriors, and Zenodo and the LIGO Document Control Center for access to the data products. The original measurements and waveform analyses are due to the collaborations. The accompanying archive preserves the release acknowledgments, including support for the LIGO Laboratory, Advanced LIGO, GEO600, Virgo and KAGRA.
+
+This research has made use of data, software and/or web tools obtained from the Gravitational Wave Open Science Center (\url{https://www.gw-openscience.org/}), a service of the LIGO Laboratory, the LIGO Scientific Collaboration and the Virgo Collaboration. LIGO is funded by the U.S. National Science Foundation. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale della Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain.
+
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Event register and sample definitions}\label{app:events}
+
+Table~\ref{tab:events} lists the analyses in Fig.~\ref{fig:catalog}. We preserve GWTC-3 member suffixes and use UTC trigger times in GWTC-4.0. Two Phenom entries fall on 18 November 2023. Only the later trigger recurs in EOB. Each analysis and member pair is unique in \code{events.tsv}.
+
+For GWTC-3 the HDF5 column is \code{dQuadMonS} in the unique group with posterior samples for that file. For the Phenom set we take the same column in \code{siqm\_analysis\_xphm}. For EOB we take \code{dchi\_kappaS} in \code{fti\_dkappaS}. Each selected data set must be finite and inside the analytic event prior. Optional resampled windows are reported independently. The population files use \code{pop} and \code{mu} for the draws in Eq.~\eqref{eq:hier}. We read the supplied series directly without executing downloaded analysis code.
+
+\begin{table}[!htbp]
+\caption{\label{tab:events}Finite event-level summaries of the spin-selected, four-dimensional Kerr-parameterized analyses of Refs.~\cite{catthree,catfour}. $N$ counts original rows. The last column uses the strict sign cut for the twisted family in the reduced frame with $M>0$, $J\ne0$. All rows have the flat $[-500,500]$ prior, missing $0<x<r(500)$ in the formal inverse. The spin and inspiral criteria are in Table~\ref{tab:selection}. Medians are empirical weighted order statistics.}
+\centering\footnotesize\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Analysis & Member label & $N$ & $N_{\rm Kish}$ & Median $D_s$ & $\widehat p(D_s<-1)$\\
+\midrule
+GWTC-3 & S151226 & 42955 & 42955 & $-90.63$ & 0.90001\\
+GWTC-3 & S170608 & 51946 & 51946 & $3.31$ & 0.48360\\
+GWTC-3 & S190412m & 25720 & 25720 & $5.84$ & 0.36349\\
+GWTC-3 & S190707q & 39133 & 39133 & $-4.38$ & 0.51685\\
+GWTC-3 & S190720a & 40318 & 40318 & $-188.33$ & 0.95337\\
+GWTC-3 & S190728q & 23641 & 23641 & $-166.07$ & 0.98782\\
+GWTC-3 & S190828j & 44309 & 44309 & $25.44$ & 0.33099\\
+GWTC-3 & S191129u & 50793 & 50793 & $-156.27$ & 0.96236\\
+GWTC-3 & S191204r & 38990 & 38990 & $-46.32$ & 0.90672\\
+GWTC-3 & S191216ap & 38340 & 38340 & $-36.43$ & 0.70618\\
+GWTC-3 & S200129m & 43757 & 43757 & $-37.56$ & 0.81544\\
+GWTC-3 & S200225q & 114569 & 114569 & $-133.04$ & 0.92331\\
+GWTC-3 & S200316bj & 28047 & 28047 & $-89.72$ & 0.90452\\
+\midrule
+Phenom & GW151226\,033853 & 18067 & 17227 & $-47.83$ & 0.95580\\
+Phenom & GW190412\,053044 & 20138 & 11038 & $-6.01$ & 0.65100\\
+Phenom & GW190720\,000836 & 16950 & 15815 & $-51.89$ & 0.81739\\
+Phenom & GW190728\,064510 & 16478 & 15519 & $-55.46$ & 0.81165\\
+Phenom & GW190828\,063405 & 16139 & 4031 & $-16.65$ & 0.61674\\
+Phenom & GW191204\,171526 & 17825 & 13761 & $-4.57$ & 0.63847\\
+Phenom & GW191216\,213338 & 16461 & 15825 & $-60.88$ & 0.87080\\
+Phenom & GW200316\,215756 & 21213 & 18928 & $-138.35$ & 0.94379\\
+Phenom & GW230919\,215712 & 15110 & 12306 & $-105.67$ & 0.95554\\
+Phenom & GW231020\,142947 & 13722 & 13594 & $-116.11$ & 0.92873\\
+Phenom & GW231104\,133418 & 18601 & 17867 & $-134.58$ & 0.98918\\
+Phenom & GW231110\,040320 & 16359 & 15602 & $-79.98$ & 0.92193\\
+Phenom & GW231113\,200417 & 14253 & 14086 & $-36.71$ & 0.75988\\
+Phenom & GW231118\,005626 & 39514 & 36388 & $-13.33$ & 0.81934\\
+Phenom & GW231118\,090602 & 13867 & 13738 & $-99.23$ & 0.89127\\
+\midrule
+EOB & GW230919\,215712 & 9652 & 7991 & $-98.50$ & 0.92971\\
+EOB & GW231020\,142947 & 11740 & 11613 & $-152.31$ & 0.95733\\
+EOB & GW231104\,133418 & 9854 & 9529 & $-136.85$ & 0.96655\\
+EOB & GW231110\,040320 & 9866 & 9489 & $-130.43$ & 0.99682\\
+EOB & GW231113\,200417 & 11625 & 11498 & $-28.44$ & 0.68819\\
+EOB & GW231118\,090602 & 10132 & 10046 & $-126.10$ & 0.92587\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The complete set of finite detector designs}\label{app:design}
+
+Each curve has seventeen designs. For each of the two nonzero spin pairs we use the baseline and six variants. A half mesh uses 8,192 intervals and the same derivative step. A half step uses the full grid and $h=0.00015$ in Eq.~\eqref{eq:stencil}. Fixed spins leave both logarithmic mass derivatives free. Fixed intrinsic parameters leave only the two coalescence directions as nuisances. The short window ends at $v=0.32$ and changes the SNR. The 3PN variant extends only the quadrupole displacement. For zero spin we retain the baseline and the two numerical resolution tests.
+
+Tables~\ref{tab:lowdesign} and \ref{tab:highdesign} give the errors, correlation and distances. We display enough digits to distinguish the scales of the experiments. The complete rows in \code{fisher.tsv} include grid points, condition numbers, endpoint distances, the value at $x=1/2$ and all the SNR thresholds of Eq.~\eqref{eq:threshold}. A repeated rounded entry in a numerical variant indicates close agreement at table precision.
+
+For the three low-spin reference designs the rational reduction proceeds before evaluating any floating-point dot product for the exact check. In column $j$ write each binary64 entry as $n_{kj}/2^{e_{kj}}$ and choose $e_j=\max_k e_{kj}$. With $B_{kj}=2^{e_j-e_{kj}} n_{kj}$ the exact Gram entry is
+\begin{equation}
+ G_{ij}=\frac{\sum_k B_{ki}B_{kj}}{2^{e_i+e_j}} .
+\end{equation}
+The leading principal minors are positive. Exact inversion gives $C=G^{-1}$ and $GC=I$ is checked over the rationals. The inverse of the last $2\times2$ covariance block gives $J_F$. A second implementation places every entry on the common lattice $2^{-160}\mathbb Z$, checks round trips and successively eliminates each nuisance coordinate by
+\begin{equation}
+ G^{\rm next}_{ij}=G_{ij}-G_{i1}G_{1j}/G_{11},\qquad i,j>1 .
+\end{equation}
+All pivots are positive. The resulting three independent entries per design match the stored fractions exactly. The lattice is specific to these arrays.
+
+The real-valued evaluation uses singular values after normalizing the columns. The largest baseline condition number is approximately $1.58\times10^7$. Taking normal equations in floating point without such checks would square the condition number. The relative variance discrepancies between the singular-value and exact calculations are below $6\times10^{-12}$ for the three checked arrays. Independent QR factorization and triangular solves agree across the 51 designs to relative tolerance $2\times10^{-8}$ with absolute floor $10^{-14}$. The largest monitored relative changes under a half mesh and a half step are $3.1088\times10^{-6}$ and $1.1271\times10^{-7}$. These diagnostics do not bound the continuum integral or numerical differentiation error.
+
+
+\begin{table}[!htbp]
+\caption{\label{tab:lowdesign}Local finite designs with spins $(0.2,0.1)$ and, where marked, zero on the individual curves \cite{noise,ground}. The displacement uses the formal twisted-family $D<-1$ of Theorem~\ref{thm:map} with a separate zero-absorption assumption. A displayed $D_*=-1$ is a limit. At zero spin only the heating column survives.}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Curve & Variant & $\rho$ & $\sigma_D$ & $\sigma_H$ & Corr. & $D_*$ & $Z_{\inf}$\\
+\midrule
+LISA & Baseline & 1723.2 & 367.29 & 247.18 & $0.86473$ & $-1.2849$ & $0.0040457$ \\
+LISA & Half mesh & 1723.2 & 367.29 & 247.18 & $0.86473$ & $-1.2849$ & $0.0040457$ \\
+LISA & Half step & 1723.2 & 367.29 & 247.18 & $0.86473$ & $-1.2849$ & $0.0040457$ \\
+LISA & Spins fixed & 1723.2 & 7.6522 & 27.085 & $-0.90984$ & $-1$ & $0.39761$ \\
+LISA & Intrinsic fixed & 1723.2 & 0.29225 & 9.0334 & $0.98545$ & $-1$ & $19.491$ \\
+LISA & Short window & 455.4 & 1921.4 & 4159.2 & $0.97382$ & $-1$ & $0.0012823$ \\
+LISA & Through 3PN & 1723.2 & 433.58 & 1028.9 & $0.99269$ & $-1$ & $0.011161$ \\
+\addlinespace[2pt]
+LISA & Zero, Baseline & 1723.2 & $\infty$ & 372.21 & --- & --- & --- \\
+LISA & Zero, Half mesh & 1723.2 & $\infty$ & 372.21 & --- & --- & --- \\
+LISA & Zero, Half step & 1723.2 & $\infty$ & 372.21 & --- & --- & --- \\
+\midrule
+ET & Baseline & 664.2 & 308.03 & 373.84 & $0.94883$ & $-1$ & $0.003491$ \\
+ET & Half mesh & 664.2 & 308.03 & 373.84 & $0.94883$ & $-1$ & $0.003491$ \\
+ET & Half step & 664.2 & 308.03 & 373.84 & $0.94883$ & $-1$ & $0.003491$ \\
+ET & Spins fixed & 664.2 & 2.3985 & 30.744 & $-0.30101$ & $-1$ & $0.44865$ \\
+ET & Intrinsic fixed & 664.2 & 0.42393 & 11.808 & $0.9989$ & $-1$ & $48.529$ \\
+ET & Short window & 615.2 & 1196.3 & 2895.7 & $0.98243$ & $-1$ & $0.0026834$ \\
+ET & Through 3PN & 664.2 & 402.36 & 1149.8 & $0.99471$ & $-1$ & $0.015804$ \\
+\addlinespace[2pt]
+ET & Zero, Baseline & 664.2 & $\infty$ & 363.26 & --- & --- & --- \\
+ET & Zero, Half mesh & 664.2 & $\infty$ & 363.26 & --- & --- & --- \\
+ET & Zero, Half step & 664.2 & $\infty$ & 363.26 & --- & --- & --- \\
+\midrule
+CE & Baseline & 2015.4 & 671.6 & 246.35 & $0.78757$ & $-2.1471$ & $0.0040593$ \\
+CE & Half mesh & 2015.4 & 671.6 & 246.35 & $0.78757$ & $-2.1471$ & $0.0040593$ \\
+CE & Half step & 2015.4 & 671.6 & 246.35 & $0.78757$ & $-2.1471$ & $0.0040593$ \\
+CE & Spins fixed & 2015.4 & 4.2293 & 23.717 & $-0.87286$ & $-1$ & $0.56155$ \\
+CE & Intrinsic fixed & 2015.4 & 0.36767 & 9.7262 & $0.99942$ & $-1$ & $76.875$ \\
+CE & Short window & 1914.7 & 3106.2 & 3513.7 & $0.97139$ & $-1$ & $0.00034304$ \\
+CE & Through 3PN & 2015.4 & 722.38 & 1570.4 & $0.99532$ & $-1$ & $0.0077903$ \\
+\addlinespace[2pt]
+CE & Zero, Baseline & 2015.4 & $\infty$ & 453.14 & --- & --- & --- \\
+CE & Zero, Half mesh & 2015.4 & $\infty$ & 453.14 & --- & --- & --- \\
+CE & Zero, Half step & 2015.4 & $\infty$ & 453.14 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{\label{tab:highdesign}Local finite designs with spins $(0.6,0.3)$ on the individual curves \cite{noise,ground}. The displacement uses the formal twisted-family $D<-1$ of Theorem~\ref{thm:map} with a separate zero-absorption assumption. A displayed $D_*=-1$ is a limit. The high spins test waveform sensitivity only.}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Curve & Variant & $\rho$ & $\sigma_D$ & $\sigma_H$ & Corr. & $D_*$ & $Z_{\inf}$\\
+\midrule
+LISA & Baseline & 1723.2 & 43.867 & 42.297 & $0.40526$ & $-1$ & $0.027711$ \\
+LISA & Half mesh & 1723.2 & 43.867 & 42.297 & $0.40526$ & $-1$ & $0.027711$ \\
+LISA & Half step & 1723.2 & 43.867 & 42.297 & $0.40526$ & $-1$ & $0.027711$ \\
+LISA & Spins fixed & 1723.2 & 0.30764 & 9.141 & $0.99852$ & $-1$ & $57.79$ \\
+LISA & Intrinsic fixed & 1723.2 & 0.098968 & 3.1232 & $0.99844$ & $-1$ & $175.46$ \\
+LISA & Short window & 455.4 & 217.76 & 984.45 & $0.95713$ & $-1$ & $0.012538$ \\
+LISA & Through 3PN & 1723.2 & 59.715 & 268.15 & $0.98955$ & $-1$ & $0.090615$ \\
+\midrule
+ET & Baseline & 664.2 & 35.938 & 75.057 & $0.87859$ & $-1$ & $0.036288$ \\
+ET & Half mesh & 664.2 & 35.938 & 75.057 & $0.87859$ & $-1$ & $0.036288$ \\
+ET & Half step & 664.2 & 35.938 & 75.057 & $0.87859$ & $-1$ & $0.036288$ \\
+ET & Spins fixed & 664.2 & 0.1356 & 4.2485 & $0.99902$ & $-1$ & $161.09$ \\
+ET & Intrinsic fixed & 664.2 & 0.023086 & 0.88481 & $0.99542$ & $-1$ & $441.24$ \\
+ET & Short window & 615.2 & 135.18 & 696.27 & $0.97252$ & $-1$ & $0.025814$ \\
+ET & Through 3PN & 664.2 & 55.209 & 306.86 & $0.99315$ & $-1$ & $0.1274$ \\
+\midrule
+CE & Baseline & 2015.4 & 82.981 & 59.651 & $-0.61081$ & $-1$ & $0.032766$ \\
+CE & Half mesh & 2015.4 & 82.981 & 59.651 & $-0.61081$ & $-1$ & $0.032766$ \\
+CE & Half step & 2015.4 & 82.981 & 59.651 & $-0.61081$ & $-1$ & $0.032766$ \\
+CE & Spins fixed & 2015.4 & 0.22641 & 6.6731 & $0.99978$ & $-1$ & $204.3$ \\
+CE & Intrinsic fixed & 2015.4 & 0.021773 & 0.74629 & $0.99796$ & $-1$ & $698.1$ \\
+CE & Short window & 1914.7 & 364.13 & 635.99 & $0.91587$ & $-1$ & $0.0036135$ \\
+CE & Through 3PN & 2015.4 & 100.44 & 403.37 & $0.99312$ & $-1$ & $0.064051$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification and proof boundaries}\label{app:proof}
+
+\subsection{Formal statements}
+
+Lean 4.37.1 checked all 79 distinct theorems in \code{Gap.lean} using Mathlib. The version, library revision and axiom reports are recorded in \code{lean-isolated.log}. For each theorem the complete dependency list is \code{propext}, \code{Classical.choice} and \code{Quot.sound}. There are zero \code{sorry} terms, admissions or extra axioms in the proof source. Table~\ref{tab:formal} groups the statements in source order. The count concerns checked declarations, many of which are short algebraic identities.
+
+\begin{table}[!htbp]
+\caption{\label{tab:formal}Formal coverage by source order. The twisted-family claims assume the reduced moments, positive mass, nonzero angular momentum and, where needed, the slow-family scaling. Geometry, boundary conditions and statistical models enter as inputs.}
+\centering\small
+\begin{tabular}{@{}crll@{}}
+\toprule
+Positions & Count & Example name & Mathematical content\\
+\midrule
+1--30 & 30 & \code{covers} & Normalization, order, range, circle and cuts\\
+31--40 & 10 & \code{bw\_normalize} & Imposed midpoint response algebra\\
+41--51 & 11 & \code{phase\_floor} & Aligned 2PN combinations and sign\\
+52--64 & 13 & \code{clocks} & Flux ratios, heating coefficients and time shift\\
+65--69 & 5 & \code{joint\_distance} & Prior odds and quadratic form\\
+70--79 & 10 & \code{central\_quad} & Octupole, translation, signs and shape bounds\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The range argument uses the order of the reciprocal cubic and an intermediate value theorem. The strict lower bound on $|D|$ and the endpoint limit together imply its infimum. The hyperbolic expression for the inverse uses the analytic derivation in Corollary~\ref{cor:inverse}. No field equation or global identification is a consequence of that cubic. The formal mass implication takes the two circle identities as hypotheses. Likewise the flux arithmetic assumes the relevant flux vanishes, and the formal shift calculation starts from the differentiated separation condition. The derivation of the weights from the quartic, the angular momentum matching and the rotating geometric input are outside the formal proof.
+
+Twenty false ground statements test the same definitions. They concern signs and ranges (six), mass and spin normalization (three), two-centre algebra (three), quadrupole phasing (four) and absorption (four). A positive compilation first supplies a fresh object. The checks then require all 20 failures at their own declaration lines in a collective run, and 20 of 20 failures in isolation, each importing the fresh object. Each diagnostic must leave the goal \code{False}. A syntax error, timeout or failed import does not count. This tests that those changed statements are rejected. It does not measure a failure rate for arbitrary modifications of a physical theory.
+
+\subsection{Algebra, enclosures and empirical files}
+
+The symbolic calculation checks rational functions and their series coefficients, then tests 1,023 rational abscissae and brackets selected inverse roots by 120 bisections. An independent calculation uses the real hyperbolic formula and checks rational brackets of width $10^{-75}$. The finite Arb experiment at each of 256 and 512 bits evaluates $j/257$ for $j=1,\ldots,256$, together with $2^{-70}$ and $1-2^{-70}$. It also checks 19 inverse targets. The total is 8,036 checks at each precision, including signs, interval overlaps and relative accuracy conditions. Overlap checks consistency of two evaluations. The equalities on a continuum rely on the algebra and order arguments.
+
+The numerical reader checks archive bytes, group names, columns, analytic priors where applicable, finiteness, ranges and retained weights. A second reader forms exact dyadic sums independently, rebuilds the two-component histogram, and compares all 34 event summaries, six hierarchy rows, 15 common fits and 30 slice calculations. Reconstructing the common products with log densities and an independent reflection implementation checks the numerical procedure under the same seed and bandwidth conventions. It cannot remove the selection or waveform assumptions.
+
+The verification scripts use explicit failures that remain active under interpreter optimization. In particular the ET and CE noise routines are called before testing their status. The tests cover the ordinary interpreter and both optimization levels. They reject 84 of 84 alterations of formulas, evidence and regenerated files, with 18 of 18 clean controls, and a further 18 of 18 targeted input faults. Many alterations fail a byte comparison before numerical evaluation. Checking the external distribution digest is therefore important. The tests provide evidence for these cases and environment, without authenticating arbitrary replacements of the complete distribution. Formal proofs do not cover the sample readers, numerical libraries, detector designs, template accuracy or probabilistic interpretation.
+
+\section{Data provenance and immutable inputs}\label{app:data}
+
+The source for the GWTC-3 symmetric spin-induced multipole analysis \cite{catthree}, version 3 of the paper, is the LVK \href{https://doi.org/10.5281/zenodo.7007370}{Zenodo release 10.5281/zenodo.7007370} and the figure data in \href{https://dcc.ligo.org/LIGO-P2100456/public}{LIGO-P2100456-v2}. The analysis of GWTC-4.0 II \cite{catfour}, version 2, uses the Phenom and EOB files from \href{https://doi.org/10.5281/zenodo.21403342}{10.5281/zenodo.21403342} and \href{https://dcc.ligo.org/LIGO-P2600129/public}{LIGO-P2600129-v2}. The two GW241011 posterior members are in the spin-induced quadrupole directory of \href{https://doi.org/10.5281/zenodo.17343574}{10.5281/zenodo.17343574} for Ref.~\cite{gw}, version 1. No unrelated cluster data or alternative event analysis from that release enters the calculation.
+
+The records credit the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration. The LVK data and the two DCC releases carry \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0} terms subject to their stated exceptions. Third-party works retain their own licenses. The public companion gives the provider notices and exact download URLs. The changes here consist of selecting and verifying columns, summing weights, forming bins and densities, calculating ratios, transforming parameters, tabulating results and drawing new figures. Original multi-gigabyte archives and paper PDFs remain with their providers.
+
+\begin{table}[!htbp]
+\caption{\label{tab:digests}SHA-256 inventory. The first six rows identify scientific archives, the next nineteen identify the paper PDFs used in the verification inventory, and the last three are \emph{historical snapshots of mutable Zenodo API JSON}. Only the first 25 are immutable byte pins. The accompanying \code{sources.tsv} maps each short file name to its public URL, size and applicable record checksum.}
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Ledger name & SHA-256 digest\\
+\midrule
+\code{sim3.zip} & \code{1473547e63bec8a845312ddcf907f0817603b96242f1da097ee60d4d58efe97c}\\
+\code{Phenom.zip} & \code{6086a01279c595b859f4da3659b2a22431317a53dd9ed8ac913b960b5a2c4eb2}\\
+\code{EOB.zip} & \code{7b0ddcd4cf2f8e4a5555c352ffec3106387cc2580e4872d1a7388176fb0d64d4}\\
+\code{spin.tar.gz} & \code{fc6eda52fb75c53e733cd0341c2ce533d0b69d1de7c52cdfafa2446995b368fe}\\
+\code{SIM3.tar.gz} & \code{975d993562e36d2e6fc921cc4b15d70d784868e326d3aea790a7502f321f58e7}\\
+\code{SIM4.tar.gz} & \code{9664317794d593ee253edb17f432443b2654bd48277d08ea4b591167ff4e5781}\\
+\midrule
+\code{1701.06318.pdf} & \code{fbb327eabea8cb84aa83609d22fac785258b502e15678b53217af44f6bd7fab1}\\
+\code{1803.01944.pdf} & \code{7d7c2f6da4b1ae713035887f9f8627e399880349be5f21280708e89ab73dddc0}\\
+\code{1910.07841.pdf} & \code{416b3db535a6a111365148653ffa03e476ea3d5879a2d598b8a33023ed31a524}\\
+\code{2111.04135.pdf} & \code{e46851bd8280ca419260a369aa05d802a46b4deb3e4cff6dc6a66c9d25c45d6f}\\
+\code{2112.06861.pdf} & \code{10451d67f3cefd425d52e12f78269891f6b1b9a2c25ef83dbca519d2f8b9c1c2}\\
+\code{2202.08661.pdf} & \code{8e8db7db37dc9c7aa1617f8a706488d1830d667b1a34a4a3f64fd6e5d9539f1c}\\
+\code{2211.13143.pdf} & \code{042f1118ecafa92a7503c281d8dba537530ce50266791ec8e1ebe95886388f76}\\
+\code{2305.14412.pdf} & \code{c93e59cf0e0367ff24797db7698dc3e6d661f21019de10afacbc3f7fcdf708b8}\\
+\code{2311.09484.pdf} & \code{12a674dc2cdb233021cebbbd91d5e4eaeb865c433eee871581fa0dbaa5e7b83d}\\
+\code{2404.14641.pdf} & \code{fe08b96e67bef67d52cb212eca8cf50ced06726153d42e0d5d86026a32de87f9}\\
+\code{2509.08099.pdf} & \code{dc2a63ecad49f0ae2cd68689ea4785c766ae08bd08b1263d0e797865c05d63d3}\\
+\code{2510.05217.pdf} & \code{68c183a619b95b2ba85a47eeed7287f89c6858d129515f73114533860cb112d1}\\
+\code{2510.26931.pdf} & \code{6828eb92230ebdfb71da0fec6efc08435f2c8eb678e608a89263c062c2e683e9}\\
+\code{2511.17341.pdf} & \code{2eb1d5b3ab62b27058afaa3cbbe67562d08fb4c9848d2f558760ef0686a68f4c}\\
+\code{2602.11039.pdf} & \code{ff3a42a90bb8c4df106946c3fe502ba2b6b49bf66193924fd1dd1bb694a263e9}\\
+\code{2603.19020.pdf} & \code{bc34e9c28cdacfc917bd1dc78dbfb90d047d0b5981b3229d4defb19297c3ba8c}\\
+\code{2604.09828.pdf} & \code{01949ac5a69fa7464f5d18e434b65ca783174419ccba7325b8493f95123ebf95}\\
+\code{2608.07237.pdf} & \code{8e066ac4f4ba025530eba95114f3d8d05df2030da37d84f9c7f631eea954dc47}\\
+\code{2611.39975.pdf} & \code{7ef4ff0df8124eb87dbca002219d9eaa47888a136cc8d46e10cb259da297a72d}\\
+\midrule
+\code{z3.json} & \code{ea3d3ad2ee4be4fbce715bc6cef67ea509c7cb44a4724450b76619ac730ddd33}\\
+\code{z4.json} & \code{6a71bb8bddfd2fe825bf104bd915087519703fdfa3b451c3e840605513b2b4df}\\
+\code{zspin.json} & \code{e681b1d70a1856c72574b69d5196883326aeac0ee588d5840ca94d5c7e3a2109}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three historical JSON digests differ from current responses. The original snapshots are unavailable. We verify record IDs, file links, sizes and MD5 values against the payloads and pin each payload by SHA-256. The two HDF5 member hashes are in \code{highspin.log}.
+
+\clearpage
+\bibliographystyle{physics}
+\bibliography{references}
+\end{document}

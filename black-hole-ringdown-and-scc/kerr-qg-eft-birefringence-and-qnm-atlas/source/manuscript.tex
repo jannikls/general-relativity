@@ -1,0 +1,1337 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\definecolor{physnavy}{RGB}{20,48,92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Graviton birefringence in Kerr spacetime and a five-operator atlas of quasinormal modes}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ac}{\alpha_{\rm c}}
+\newcommand{\tc}{\widetilde\alpha_3}
+\newcommand{\odd}{C^2{}^\star C}
+\newcommand{\stc}{{}^\star C}
+\newcommand{\Zc}{\mathcal Z}
+\newcommand{\bz}{\bar z}
+\newcommand{\imp}{\mathfrak b}
+\newcommand{\pol}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\newcommand{\fshift}{\delta f/f}
+\newcommand{\tshift}{\delta\tau/\tau}
+\newcommand{\smed}{S_{\rm med}}
+\newcommand{\tabline}{\addlinespace[2pt]}
+\newcommand{\plate}[1]{\includegraphics[width=\linewidth]{figures/#1.pdf}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{radical}{221A}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\fi
+\raggedbottom
+\begin{document}
+\title{Graviton birefringence in Kerr spacetime and a five-operator\texorpdfstring{\\}{ }atlas of quasinormal modes}
+\author{Jannik Schilling}
+\email{janniklschilling@gmail.com}
+\affiliation{Independent researcher}
+\date{January 1, 2027}
+\begin{abstract}
+At what spin do the two polarizations of a gravitational wave in Kerr spacetime acquire the same oscillation frequency? The answer depends on the angular momentum of the wave and differs from the spin at which one state is least sensitive to an interaction. I study cubic and quartic Weyl interactions in four-dimensional vacuum gravity. For the leading equatorial eikonal splitting at first order in the cubic couplings, parallel transport gives the polynomial $7\rho^2-30\rho+31$ in the light-ring radius. Its two interior prograde zeros map to spins $0.36154$ and $0.83153$. Two-leg scattering retains a logarithmic phase in the near-extremal limit. The Kerr quartic screen matrix gives the same closed cone as the leading flat forward test after a relative normalization of the mixed term is fixed. A separate calculation at fixed mass and angular momentum gives 366 fundamental mode samples. Direct brackets refine sign changes present in earlier public data. For the 220 mode the real cubic half-difference crosses near $0.26297$ and $0.85322$, with finite imaginary parts. The local minimum near $0.85263$ in a weighted reflection-even response is specific to the source, operator and error model. Algebraic proofs and finite interval calculations are separated from the numerical shifts. All twelve nonpositive-azimuthal rows at spin $0.99$ have low precision. The horizon results are conditional and local.
+\end{abstract}
+\maketitle
+
+\section{Which frequency shift vanishes?}\label{intro}
+
+A pair of gravitational resonances with the same oscillation frequency can have distinct lifetimes. Even when the complex poles are well separated at first order, one member can respond very weakly to a change in a coupling. In a rotating spacetime there is a further distinction. The sign of a local change in propagation speed is read in a frame at a point, whereas the sign of a frequency shift involves the time measured at infinity. The three distinctions become quantitative in Kerr spacetime.
+
+Let $w=M\omega$ and let $d_\pm$ be the first derivatives of its two branches along a specified direction in coupling space. Two useful coordinates on this pair are
+\begin{equation}
+  d_{\rm av}=\tfrac12(d_++d_-),\qquad h=\tfrac12(d_+-d_-).
+  \label{pair}
+\end{equation}
+A zero of $\Re h$ equates the two oscillation frequencies to this order. A zero of $\Re d_+$ involves cancellation against $\Re d_{\rm av}$. A vanishing complex splitting requires two real conditions. There is no reason for a one-parameter scan over spin to satisfy both. Moreover, a perturbation with a prescribed reflection symmetry can select a particular linear combination of modes. A frequency derivative without an excitation prescription then answers only part of the observational question.
+
+This paper follows one example from the action to these three tests. The analytic calculation uses the high-frequency Wentzel--Kramers--Brillouin (WKB) expansion for a parallel-transported pair on a vacuum ray. A second calculation retains the finite angular momenta $\ell=2,3,4$, the stationary response of the black hole and the outgoing boundary condition. The analytic calculation predicts two exact zeros of one leading coefficient. Comparing them with the finite-mode brackets measures how much information would be lost by identifying a quadrupole with a photon orbit.
+
+\subsection{Relation to earlier calculations}
+
+The propagation argument for the pure quartics goes back to Gruzinov and Kleban~\cite{gk}. Bellazzini, Cheung and Remmen studied amplitude positivity~\cite{bcr}. Endlich, Gorbenko, Huang and Senatore already varied a mixed interaction on Ricci-flat backgrounds and imposed a mixed bound~\cite{eghs}. The general quartic polarization equation of Cano and David~\cite{iso} contains the local quadratic form. Here the Kerr screen fixes its geometric multiplier, and an independent four-wave calculation keeps track of the mixed normalization. I compare with the explicit amplitude conventions of Refs.~\cite{ch,xu} in Sec.~\ref{flat}.
+
+The near-horizon separation problem, the energy of the equatorial ray and enhancement near the boundary between damped and zero-damped modes have been studied in Refs.~\cite{near,eik,amp}. For example, the odd-cubic entries $\pm 360\ell^2$ and $\pm 675\ell^2/(64\sqrt2)$ in Table~3 of Cano and David~\cite{near} are extremal angular separation shifts. The equal-quartic light-ring frequency shift appears in Ref.~\cite{eik}. The enhancement in Ref.~\cite{amp} concerns a mode transition, distinct from the impact-parameter logarithm computed here. Bah, Berti, De Luca, Ganchev and Pere\~niguez~\cite{bah} explain both the utility of plane-wave duality and the difficulty of resolving the cubic condition in that limit. The cubic calculation below differentiates the tidal tensor in the transverse directions and corrects for transport. A second route expands the unreduced mixed action about the equatorial saddle.
+
+Higher-curvature gravitational ringing has a substantial history, from spherical holes~\cite{card} through slow rotation, the universal Teukolsky equations and rotating spectra~\cite{slow,universal,rotating}. The parametrization of Cano, Capuano, Franchini, Maenaut and V\"olkel~\cite{param}, including its 2026 erratum, is distinct from their spectral calculation~\cite{spectra}. The latter treats convergence of spin expansions and supplies numerical results, including the even cubic shifts in Fig.~4. Reaching a given spin in one multipole does not establish convergence there for another.
+
+Of particular relevance, Boyce and Santos~\cite{boyce} compute the five-sector 220 fundamental at fixed charges out to $\chi\simeq0.998686$. Their two public even-cubic tables have 96 rows each and already contain the sign changes studied here. They explicitly mention a change of sign of the imaginary plus correction immediately after their Eq.~(6). The present finite-mode contribution is an independent derivation, direct bracketing and refinement, together with a grid across azimuthal indices and tests of the response assigned to a symmetric source. Section~\ref{cross} compares interpolants on the two grids. No external frequencies or stationary metric coefficients are inputs to this calculation.
+
+\subsection{Reading the results}
+
+\begin{table}[htbp]
+\caption{Quantities held fixed in the different comparisons. The middle column identifies the object whose sign or size is tested. A derivative with respect to a coupling is evaluated at zero coupling.}\label{objects}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Quantity & Fixed data\\
+\midrule
+Circular ray & signed part of $\delta\omega/m$ & $L=m$, equator, prograde family\\
+Scattering & coefficient of $-\log D$ & two legs, resolved turning point\\
+Screen & quartic root eigenvalues & local null direction and energy\\
+Resonance & $h$ or $d_+$ in \eqref{pair} & ADM $M,J$ and mode labels\\
+Outgoing wave & fractional response & reflection of input, handedness\\
+Sensitivity & norm of two fractions & weights and spin measure\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The order of operations in Table~\ref{objects} matters. Diagonalizing a real local form and summing its eigenvalues along a ray generally loses the phase of a transported polarization. Taking a modulus before subtraction loses the sign of a crossing. Combining separately diagonalized odd and even shifts can lose their relative eigendirections. I retain a signed coefficient on the equator, an integrated complex quantity for general transport and a pair of complex entries for the finite-mode test.
+
+Sections~\ref{conv}--\ref{saddle} derive the splitting and test its normalization. Sections~\ref{quartic}--\ref{horizon} treat the quartic cone, the flat comparison, scattering and the local horizon question. Sections~\ref{qnm}--\ref{quality} give the mode calculation and the numerical evidence. Sections~\ref{toy} and~\ref{formal} delimit the observational and formal statements. The appendices give implementation details for independent calculations.
+
+\section{Conventions and perturbative order}\label{conv}
+
+Use signature $-+++$, $G=c=1$, and $M=1$ in dimensionless calculations. The Kerr length is $a_{\rm K}=J/M$, and $\chi=a_{\rm K}/M$. In the reduced equations I use $\chi$ for the Kerr length in mass units, reserving $a,b,c$ for the quartic coefficients. With $x=\cos\theta$ take $\epsilon^{tr x\phi}=1/\Sigma$ in Boyer--Lindquist coordinates. My curvature and dual are
+\begin{align}
+ R^\mu{}_{\nu\rho\sigma}
+ &=\partial_\rho\Gamma^\mu_{\sigma\nu}-\partial_\sigma\Gamma^\mu_{\rho\nu}
+   +\Gamma^\mu_{\rho\lambda}\Gamma^\lambda_{\sigma\nu}
+   -\Gamma^\mu_{\sigma\lambda}\Gamma^\lambda_{\rho\nu},\\
+ (\stc)_{ab cd}&=\tfrac12\epsilon_{ab}{}^{ef} C_{ef cd},&
+ A&= C_{abcd}C^{abcd},\qquad B=C_{abcd}(\stc)^{abcd}.
+\end{align}
+Write $C^3=C_{ab}{}^{cd} C_{cd}{}^{ef} C_{ef}{}^{ab}$, and replace the last curvature by its half-dual for $\odd$. The action used to define all the unit responses is
+\begin{equation}
+ I=\frac1{16\pi G}\int \dd^4x\sqrt{-g}
+ \left[R+\alpha_3 C^3+\tc\,\odd +aA^2+bB^2+cAB\right].
+ \label{action}
+\end{equation}
+No factorials are implicit. Put $\ac=\alpha_3+\ii\tc$. Reversing the orientation conjugates the chiral convention. In a bracket written with $2tAB$ one has $c=2t$ if the common prefactor is unchanged. Differentiating with respect to $t$ gives twice the derivative with respect to $c$.
+
+\begin{table}[htbp]
+\caption{Coupling coordinates in the order used throughout. The reflection column refers to the interaction. A reflection-odd insertion connects the two sectors of the unperturbed doublet.}\label{basis}
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Invariant & Dimensionless coordinate $g_i$ & Reflection & Catalog stem\\
+\midrule
+$C^3$ & $\alpha_3/M^4$ & even & \code{C3}\\
+$\odd$ & $\tc/M^4$ & odd & \code{C2dual}\\
+$A^2$ & $a/M^6$ & even & \code{AA}\\
+$B^2$ & $b/M^6$ & even & \code{BB}\\
+$AB$ & $c/M^6$ & odd & \code{AB}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I use $\exp(-\ii\omega t+\ii m\phi)$. A decaying mode has $\Im\omega<0$ and damping time $-1/\Im\omega$. For a single coordinate $g_i$ the expansion at fixed charges is
+\begin{equation}
+ M\omega_\pm=w_0(\chi,\ell,m)+g_i\,d_{\pm,i}(\chi,\ell,m)+O(g_i^2).
+ \label{expansion}
+\end{equation}
+For a general direction the linear perturbation is a matrix on a degenerate space. Its eigenvalues can depend on the direction of approach to the origin. Table~\ref{basis} therefore specifies five one-dimensional experiments. A sign choice for an unordered pair cannot turn the five results into two joint gradients.
+
+\subsection{Two expansions}
+
+In the effective field theory (EFT) expansion I hold the wave scale fixed and retain one insertion of the interaction. Order reduction uses the vacuum Einstein equations for the leading background and linear waves. Roots that diverge as the coupling tends to zero are outside this prescription. In the optical calculation one next retains the leading polarization-dependent power at large $m$ with $\ell=m$ on the prograde branch. For the cubic interactions this gives an order-$m$ correction to $\omega$. The leading quartic correction grows as $m^3$. For example, at fixed dimensionless radius of order unity one requires $|\ac|/M^4\ll1$ for a cubic insertion and $|g_{\rm quartic}|m^2\ll1$ for a quartic insertion, with the appropriate local coefficients included. Local blueshifts and the validity scale of the action must be checked separately. A formal large-$m$ coefficient gives no permission to take the physical frequency above the cutoff.
+
+The perturbed stationary metric contributes a common change to geometric optics. This is especially important for an even cubic since it enters at the same frequency order as the splitting. At finite $\ell$ even the half-difference can depend on the stationary solution. In Sec.~\ref{charges} a zero-spin example quantifies this dependence. Throughout, the background used in an already first-order optical correction is Kerr. Inserting a first-order deformation into that correction would be second order.
+
+\section{The surviving cubic variation}\label{cubic}
+
+\subsection{Pairing and helicity}
+
+Let $k$ be a null ray tangent with affine parameter $\lambda_{\rm a}$. A polarization lives on the quotient $k^\perp/\langle k\rangle$. Write $m^a$ for a complex screen vector in this section only, with
+\begin{equation}
+ m^2=0,\qquad k\cdot m=0,\qquad m\cdot\bar m=1.
+\end{equation}
+A real orthonormal pair $e_1,e_2$ gives $m=(e_1+\ii e_2)/\sqrt2$. Parallel transport fixes the relative phases at different points. In the equal-chirality bilinear take the two leading transverse traceless (TT) waves $h,j$ proportional to $m_a m_b$ with opposite rapid phases. The conjugate polarization supplies the other chiral entry. A phase rotation of the screen affects the complex entry with weight four. This accounts for the need to transport the screen before combining contributions.
+
+There are six ordered placements of two first variations in a cyclic trace with three slots. With $D=C$ or $\stc$ the four-wave-derivative part of the mixed density integrates to
+\begin{equation}
+ 6\int \sqrt{-g}\,D^{abcd}R'_{abef}(h)R'_{cd}{}^{ef}(j)\dd^4x .
+ \label{mixed}
+\end{equation}
+The left and right duals agree on a vacuum curvature. At this order the dual can be placed on the background. Metric variations of the dual enter the lower-derivative bookkeeping. For a null TT wave the leading curvature has the form $(k\wedge m)\otimes(k\wedge m)/2$. Its contracted pair with the other collinear curvature vanishes. The principal four-derivative term alone therefore misses the cubic splitting.
+
+\begin{lemma}[Algebraic terms in the chiral projection]\label{spinor}
+For the null dyad above, a fully contracted term made from two Weyl factors, two ray legs and four identical screen legs vanishes. Either Weyl factor may be dualized.
+\end{lemma}
+\begin{proof}
+Complexify the tangent space and write $k=\lambda\bar\lambda$, $m=\lambda\bar\mu$ in spinor notation. Six identical undotted spinors require six partners since their pairwise antisymmetric contractions vanish. A mixed pair of Weyl spinors offers four such slots, and two dotted factors offer none. Two undotted Weyl factors leave all six dotted legs to be paired among themselves. Four of these legs are identical $\bar\mu$'s and only two are $\bar\lambda$'s. At least one contraction again vanishes. Dualization multiplies each chiral block by a phase and preserves the count.
+\end{proof}
+
+This count applies to commutators and to the two-derivative terms from raising indices, varying the volume, moving the dual and varying the curvature twice. It uses the equal screen legs. A trace calculation on opposite chiralities would have different index counts. In particular Lemma~\ref{spinor} says nothing about the common frequency shift.
+
+\subsection{Moving the contracted derivatives}
+
+Under the antisymmetric contractions of \eqref{mixed}, one can use
+\begin{align}
+ R'_{abef}(h)&\ \longrightarrow\ -2\nabla_e\nabla_a h_{bf},\\
+ R'_{cd}{}^{ef}(j)&\ \longrightarrow\
+ -\nabla^e\nabla_c j_d{}^f+\nabla^f\nabla_c j_d{}^e .
+\end{align}
+These replacements keep the terms that survive the projection at the requested order. The first integration by parts moves $\nabla_e$ from $h$. When it hits the second curvature, linearized vacuum Bianchi reduces the divergence to terms of type $C\nabla j$ and $(\nabla C)j$. The first class falls under Lemma~\ref{spinor} at order two. The second has only one wave derivative left in the product. The term in which the derivative hits the background is, before multiplication by six,
+\begin{equation}
+ 2(\nabla_e D^{abcd})(\nabla_a h_{bf})
+ (-\nabla^e\nabla_c j_d{}^f+\nabla^f\nabla_c j_d{}^e).
+ \label{once}
+\end{equation}
+Average the first product in \eqref{once} with the expression with $h,j$ interchanged. Pair symmetry makes the two terms a derivative of a product. Moving it onto $D$ gives a box on $D$ multiplying two first derivatives with an $m_fm^f$ contraction. For the remaining product move $\nabla^f$ off $j$. Its action on $\nabla_a h_{bf}$ gives zero by transversality up to the commutators already counted. The opposite rapid phases give $(\ii k_a)(-\ii k_c)=k_a k_c$. Thus the coefficient for the even cubic is $-12Z$ with
+\begin{equation}
+ Z=m^e m^f k^a m^b k^c m^d \nabla_f\nabla_e C_{abcd}.
+ \label{hessian}
+\end{equation}
+The odd entry differs by $\pm\ii$. Dividing by the Einstein TT coefficient $-1/2$ gives the splitting scale $24|\ac Z|$ in the null symbol for a constant transported entry. More generally the first-order evolution integrates the complex entry with its ray measure. The magnitude is taken after this operation.
+
+There are two boundary assumptions in this derivation. The action pairing must admit the integrations by parts, for instance by localization or a suitable resonance prescription. Also, a replacement of the integrated transport kernel by another differing by a total derivative requires a convention for endpoint polarizations. Neither assumption is automatic for a finite open segment. Keeping them separate will allow the equatorial result to be checked without invoking the most reduced off-ring formula.
+
+\section{Parallel transport and the transverse Hessian}\label{transport}
+
+\subsection{Carter coordinates}
+
+For the reduction use $y=\chi x$, $\dd\tau=\dd t-\chi\dd\phi$, $\dd\sigma=\dd\phi/\chi$ and the forms
+\begin{align}
+ T&=\dd\tau+y^2\dd\sigma,& U&=\dd\tau-r^2\dd\sigma,\\
+ z&=r-\ii y,& \Sigma&=z\bz,\qquad
+ \Delta=r^2-2r+\chi^2,\qquad Y=\chi^2-y^2 .
+\end{align}
+The metric and one complex two-form are
+\begin{align}
+ g&=\frac{-\Delta T^2+Y U^2}{\Sigma}
+       +\Sigma\left(\frac{\dd r^2}{\Delta}+\frac{\dd y^2}{Y}\right),\\
+ H&=z(-T\wedge\dd r+\ii U\wedge\dd y),\qquad J_H=\bar H .
+\end{align}
+This chart assumes $\chi\ne0$ and $\Delta Y\Sigma\ne0$. At zero spin the results in the original coordinates are obtained by a limit. Denominator cancellation inside this chart alone cannot justify crossing an axis or a horizon.
+
+Use the separation of Kerr geodesics~\cite{carter}. The constants are $E=-k_t$, $L=k_\phi$ and the full angular Carter expression
+\begin{equation}
+ K=(1-x^2)k_x^2+\frac{[L-\chi E(1-x^2)]^2}{1-x^2}.
+ \label{carterK}
+\end{equation}
+In particular $K$ includes $(L-\chi E)^2$ on the equator. In a convention subtracting this square the equatorial constant vanishes, and inserting that constant in the screen normalization would give a spurious singularity. For $K>0$ define
+\begin{equation}
+ N^a=g^{ab}(J_H)_{bc} k^c,\qquad m_0=N/\sqrt{2K},
+ \qquad V=z\dot z,\quad W=E(r^2+2\chi^2-y^2)-2\chi L .
+\end{equation}
+Dots here denote affine differentiation. The tensor identity used to differentiate the tidal scalar is
+\begin{align}
+ C_{abcd}&=\mathcal C(H,z)_{abcd}+\mathcal C(J_H,\bz)_{abcd},\\
+ \mathcal C(H,z)_{abcd}
+ &=-\frac{3}{2z^5}\left(H_{ab}H_{cd}-H_{[ab}H_{cd]}\right)
+   -\frac{g_{ac}g_{bd}-g_{ad}g_{bc}}{2z^3}.
+ \label{typeD}
+\end{align}
+The four-index antisymmetrization subtracts the part which violates the first Bianchi identity. Each of the 21 entries of the symmetric matrix on increasing index pairs can be compared directly with the curvature constructed from the metric. The resulting 16 Ricci contractions vanish.
+
+\subsection{Transport identities}
+
+For either two-form the difference between $\nabla_c H_{ab}$ and $-g_{ca}\xi_b+g_{cb}\xi_a$, with $\xi=\partial_\tau$, is totally antisymmetric. Contraction with two copies of $k$ therefore gives $\nabla_k N=E k$. Further contractions yield
+\begin{align}
+ N\cdot k=N^2&=0,\qquad N\cdot\bar N=2K,\qquad H(k,N)=-2K,\\
+ zN(z)&=W,\qquad E_N=\bar V,\qquad K_N=-\bz^2K .
+ \label{screen}
+\end{align}
+Here $E_p,K_p$ mean the linear and quadratic expressions evaluated on a vector $p$ using its metric dual, with complex linear extension. For null $p$ the scalar Hessian satisfies
+\begin{equation}
+ p^ap^b\nabla_a\nabla_b(z^2/2)=E_p^2-K_p/\bz^3 .
+ \label{nullhess}
+\end{equation}
+An efficient way to verify \eqref{nullhess} for all null vectors is to form the symmetric tensor on the difference of the two sides. For this difference tensor $D_{ab}$ form $D_{ab}-g_{ab}D_{rr}/g_{rr}$. Every component of the remainder vanishes as a rational function. The trace term then drops for null $p$. The same procedure gives the velocity product below. On the original geodesic one obtains
+\begin{align}
+ V\bar V&=EW-K(1-z^{-1}-\bz^{-1}),\\
+ \dot V&=E^2-K/\bz^3,\qquad \dot W=E(V+\bar V).
+ \label{raymotion}
+\end{align}
+These identities are useful even when there is a radial or polar turning point. They avoid dividing by a velocity that goes through zero.
+
+To differentiate transverse to the ray, use a geodesic with initial tangent $N$ and parallel extensions of $k,N$ along it. Only the two-jet of this construction is needed. The derivative of either two-form on the pair $(k,N)$ vanishes along this curve by the antisymmetry just used and $k\cdot N=N^2=0$. Thus the numerator of the nonzero term in \eqref{typeD} is constant in this differentiation. In terms of the normalized transverse direction the resulting entries are
+\begin{align}
+ F &= C(k,m_0,k,m_0)=-3K/z^5,\\
+ F_1&=(\nabla_{m_0}C)(k,m_0,k,m_0)
+       =\frac{15KW}{\sqrt{2K}\,z^7},\\
+ Z_0&=-\frac{15}{2z^7}\left(7\frac{W^2}{z^2}-\bar V^2-\frac{K}{\bz}\right).
+ \label{untransported}
+\end{align}
+For example, the first derivative of $z^2/2$ along $N$ is $W$ and the second is $\bar V^2+K/\bz$ by \eqref{nullhess}. Differentiating $z^{-5}$ twice gives the coefficient 7 in \eqref{untransported}. This construction differentiates the tensor with parallel slots. Differentiating a family of arbitrarily renormalized screens across adjacent rays would include extra frame derivatives.
+
+\subsection{The transport term and the endpoint}
+
+The vector $m_0$ is parallel in the quotient. A parallel representative in spacetime is $m=m_0-f k$, with $\dot f=c_0=E/\sqrt{2K}$. The change does not affect the four curvature slots in $F$. It does affect the two derivative slots of \eqref{hessian}. To the projected order the change from $Z_0$ is
+\begin{equation}
+ -2f(\dot F_1-c_0\dot F)+f^2\ddot F
+ =2c_0F_1+\frac{\dd}{\dd\lambda_{\rm a}}\left(f^2\dot F-2fF_1\right).
+ \label{endpoint}
+\end{equation}
+The equality follows by the product rule. In a pairing which discards the displayed boundary term the transported expression is therefore
+\begin{equation}
+ -\frac{2Z}{15}\simeq
+ \frac{1}{z^7}\left(7\frac{W^2}{z^2}-2EW-\bar V^2-\frac{K}{\bz}\right).
+ \label{transported}
+\end{equation}
+In particular $-2EW$ is present even on a circular orbit. Omitting it changes the polynomial whose roots will be sought.
+
+For $E\ne0$, one further integration by parts exposes the overall Carter factor. Put
+\begin{equation}
+ \Zc=\frac1{z^7}\left[\frac{W}{E z^2}
+ \left(7-\frac8z-\frac7{\bz}\right)-1+\frac1z\right].
+\end{equation}
+The right side of \eqref{transported} equals
+\begin{equation}
+ K\Zc+\frac{\dd}{\dd\lambda_{\rm a}}
+       \left(-\frac{\bar V W}{Ez^7}\right).
+ \label{reduction}
+\end{equation}
+Indeed, multiplying the derivative by $Ez^7$ gives
+$7V\bar V W/z^2-(E^2-K/z^3)W-E(V\bar V+\bar V^2)$. Substitution of \eqref{raymotion} proves the assertion. This last change of representative vanishes on the equatorial circular solution where $V\equiv0$.
+
+\begin{remark}
+The symbol $\simeq$ indicates equality under the specified pairing. For fixed endpoints the difference in \eqref{endpoint} and the endpoint of \eqref{reduction} must be included with their respective factors. On a closed orbit one must match the transported frame across the identification. For an open path the phase of a chiral amplitude is meaningful only relative to the endpoint frames. In particular one cannot integrate $|\Zc|$ in place of a coherent integral merely because the direction-dependent eigenvalues are real. The $W/E$ formula excludes zero-energy rays, and $K=0$ requires a nonsingular limiting screen.
+\end{remark}
+
+\section{The equatorial prograde coefficient}\label{ring}
+
+\subsection{Orbit and signed shift}
+
+Write $\rho=r_{\rm ph}/M$, $s=\sqrt\rho$ and $\imp=L/(ME)$, using $\imp$ to distinguish the impact parameter from both $B$ and the quartic coefficient $b$. In mass units the equatorial radial potential is
+\begin{equation}
+ \RR/E^2=(r^2+\chi^2-\chi\imp)^2-\Delta(\imp-\chi)^2.
+ \label{potential}
+\end{equation}
+The parametrization $\chi=s(3-s^2)/2$, $\imp=s(3+s^2)/2$ gives the exact factorization
+\begin{equation}
+ \RR/E^2=r(r-\rho)^2(r+2\rho).
+ \label{factored}
+\end{equation}
+This both imposes the circular conditions and determines the instability exponent in Mino time. With $\dd\lambda_{\rm a}=\Sigma\dd\lambda_{\rm M}$ the radial equation is $(\dd r/\dd\lambda_{\rm M})^2=\RR$. For $E>0$ the linear radial growth rate is $\sqrt3 E\rho$. The prograde interval is $1<\rho<3$ and $\Omega_{\rm ph} M=1/\imp$.
+
+\begin{proposition}[Cubic light-ring half-splitting]\label{prop}
+At first EFT order on the equatorial prograde eikonal orbit, under the vacuum reduction and pairing conditions of Secs.~\ref{cubic} and~\ref{transport}, the leading signed polarization-dependent part is
+\begin{equation}
+ \left(\frac{\delta\omega_\pm}{m}\right)_{\rm split}
+ =\mp\frac{180|\ac|(\rho-1)(7\rho^2-30\rho+31)}
+ {M^5\rho^{11/2}(\rho+3)^2}.
+ \label{main}
+\end{equation}
+The labels are continued through each sign change. The even-cubic common shift is separate. The absolute frequency separation due to \eqref{main} is twice $|m|$ times the magnitude of the displayed half-splitting.
+\end{proposition}
+\begin{proof}
+On the orbit one has $K=E^2\rho^3$, $W=E\rho^2(\rho-2)$, $z=\rho$ and $V=0$. The bracket in \eqref{transported} becomes
+\begin{equation}
+ E^2\rho^2[7(\rho-2)^2-2(\rho-2)-1]=E^2\rho^2\pol(\rho),\qquad
+ \pol(\rho)=7\rho^2-30\rho+31.
+\end{equation}
+Thus $Z=-15E^2\pol/(2\rho^5)$. The same result follows from $\Zc=\pol/\rho^8$ in \eqref{reduction}. For the time conversion use the free symbol at vanishing radial momentum,
+\begin{equation}
+ \mathcal H_0=\frac1{r^2}\left[(L-\chi E)^2-
+        \frac{((r^2+\chi^2)E-\chi L)^2}{\Delta}\right].
+\end{equation}
+Differentiate at fixed $L$ before using the circular identities. This gives
+\begin{equation}
+ \left.\partial_E\mathcal H_0\right|_{\rm ph}
+ =-\frac{2E(\rho+3)}{\rho-1}.
+ \label{timefactor}
+\end{equation}
+The linear displacement of the radius multiplies $\partial_r\mathcal H_0=0$ by \eqref{factored}. The two signed roots of the perturbed null symbol have opposite contributions of scale $24|\ac|Z$ with the sign of $Z$ retained. Dividing by \eqref{timefactor} and by $m=E\imp$ in mass units gives the two signs in \eqref{main}. Restoring $1/M$ for frequency and $M^{-4}$ in the cubic coordinate gives $M^{-5}$.
+\end{proof}
+
+Define $F_3$ by the right side of \eqref{main} with the overall sign and $|\ac|/M^5$ removed. The choice of positive square root in a diagonalization at each point would replace $F_3$ by $|F_3|$. The resulting cusp has a different interpretation from the smooth zero of a labeled entry. The optical sign label need not agree with an arbitrarily ordered pair from a complex square root in the finite spectrum.
+
+\begin{figure}[htbp]
+\centering\plate{ring}
+\caption{Leading signed cubic coefficients. Panel (a) shows both signs of the dimensionless light-ring coefficient over the full prograde radius interval. Circles sample the positive-sign expression directly from exact mixed-action ratios. Panel (b) uses the increasing spin coordinate and enlarges the small-amplitude region. The guide lines mark the two interior zeros. The limiting suppression at $\rho=1$ has a different origin.}\label{figring}
+\end{figure}
+
+\newpage
+\subsection{The two interior zeros}
+
+\begin{theorem}\label{rootthm}
+For $|\ac|>0$ the coefficient in \eqref{main} has precisely two interior prograde zeros. Their radii and squared spins are paired as
+\begin{equation}
+ \rho=\frac{15\pm2\sqrt2}{7},\qquad
+ \chi^2=\frac{141\mp68\sqrt2}{343}.
+ \label{radicals}
+\end{equation}
+The corresponding positive spins, rounded to 17 places in increasing order, are $0.36153816906766218$ and $0.83153327456544689$.
+\end{theorem}
+\begin{proof}
+The prefactor of $\pol$ is nonvanishing in the open interval. The discriminant of $\pol$ is 32 and both simple roots lie in $(1,3)$. For $X(\rho)=\rho(3-\rho)^2/4$,
+\begin{equation}
+ X'=\frac{(3-\rho)(3-3\rho)}4<0,\qquad
+ X=\frac{651-238\rho}{343}+\frac{(7\rho-12)\pol(\rho)}{196}.
+\end{equation}
+Reduction modulo $\pol$ gives the paired signs in \eqref{radicals}. Strict monotonicity fixes the ordering. Equivalently the two squared spins have sum $282/343$ and product $31/343$, giving $343X^2-282X+31=0$. Neither squaring nor choosing the positive spin introduces another solution on the stated branch.
+\end{proof}
+
+The interval between the two spin zeros has $\pol<0$ (Fig.~\ref{figring}). Large radius on the retrograde continuation has $\pol>0$. At the endpoint $\rho=1$ one has $\pol(1)=8$. The extra zero there comes from the time conversion in \eqref{timefactor}. A phase accumulated during a long whirl tests the radial instability rate instead. This difference leads to a finite logarithmic coefficient in Sec.~\ref{scatter}.
+
+\section{Direct expansion of the mixed action}\label{saddle}
+
+The signed result can be tested without implementing the integrations by parts in \eqref{once}. A localized solution near the saddle has width of order $m^{-1/2}$ in the transverse coordinates. Gradients of the amplitude can then contribute at the same order as apparently subleading terms of the differential operator. A consistent direct test must carry the measure, reconstruction and saddle moments together.
+
+\subsection{A finite weighted algebra}
+
+Put $e=1/m$ and give $r-s^2,x$ weight one and $e$ weight two. In this section $w_*=\omega/m$ and $\mathcal A$ is the angular separation constant divided by $m^2$. Let $p=e\,\partial_r\log R$, $h_x=e\,\partial_x\log S$ for the separated spin $-2$ potentials. Set $u=1-x^2$ and $\mathcal K=(r^2+\chi^2)w_*-\chi$. The two Riccati residuals used in the expansion are
+\begin{align}
+ 0={}&\Delta(p^2+e\,\partial_r p)-2e(r-1)p+
+ \frac{\mathcal K^2+4\ii e(r-1)\mathcal K}{\Delta}
+ -8\ii e w_*r-\mathcal A-(\chi w_*)^2+2\chi w_*,\\
+ 0={}&u(h_x^2+e\,\partial_x h_x)-2exh_x+
+ (\chi w_*x)^2+4\chi w_*xe+\mathcal A-2e^2
+ -\frac{(1-2xe)^2}{u}.
+ \label{riccati}
+\end{align}
+The equations follow from the separated system~\cite{teuk}. At weight zero take $w_*=(\chi+s^3)^{-1}$ and $\mathcal A=1$. The first slopes are
+\begin{equation}
+ p_1=\frac{\ii\sqrt3\,s^2w_*}{\Delta(s^2)}(r-s^2),\qquad
+ h_{x,1}=-\sqrt3\,s^2w_*x .
+\end{equation}
+Their signs select the outgoing radial and decaying angular solutions. At each successive weight a term of positive transverse degree fixes the preceding degree of the logarithmic derivative. At degree zero regularity fixes a separation or frequency correction. This triangular structure gives a direct residual test at each step. The recursions run through weight five, followed by reconstruction and multiplication through weight four. A scaled derivative $e\,\partial$ raises weight by one on the polynomial coefficients.
+
+For rational $s$ the calculation takes place in
+\begin{equation}
+ \mathbb Q[\eta]/(\eta^4-4\eta^2+16),\qquad
+ \eta=\sqrt3+\ii,\qquad \ii=\eta^3/8.
+\end{equation}
+The relations recover both $\ii$ and $\sqrt3$, so the extension has degree four. These identities also provide a test of the field arithmetic before solving either recursion. Inverting a nonzero element requires a constant greatest common divisor with the defining polynomial. The $x$ of a printed polynomial in the certificate stands for $\eta$ and is independent of the angular variable.
+
+\subsection{Moment reduction and channels}
+
+After removal of the scalar potentials, Hertz reconstruction gives two metric jets. Each linear Ricci jet must vanish through the retained order. If $f$ is the sum of the scaled logarithmic derivatives of the two potentials in one direction, the saddle functional obeys
+\begin{equation}
+ \langle 1\rangle=1,\qquad
+ \langle e\,P'+fP\rangle=0 .
+ \label{moments}
+\end{equation}
+For $f=\gamma y$ in a centered coordinate this gives $\langle y^2\rangle=-e/\gamma$ and $\langle y^4\rangle=3e^2/\gamma^2$. Retaining higher terms of $f$ in the same recurrence generates the anharmonic contributions, including odd moments. Treating every odd moment as zero by Gaussian symmetry would discard these terms. The radial contour supplies the continuation of the decaying Gaussian prescription.
+
+Denote the normalization in the reflected row by $\mathcal N$. The two rows of the local test are the original and the reflected wave paired against the same reversed test wave. Writing
+\begin{equation}
+ F_4=\frac{4608(\rho-1)}{\rho^{11/2}(\rho+3)^4},
+\end{equation}
+the signed ratios of the retained entries are as follows. The frequency shift carries the additional sign from solving the resonance equation.
+\begin{table}[htbp]
+\caption{Mixed density coefficients divided by $\mathcal N$, with the appropriate powers of $m$ removed. The imaginary sign follows the chosen handedness. The normalization column is the frequency derivative of the Einstein pairing.}\label{beamtab}
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Wave & Einstein & $C^3$ & $\odd$ & $A^2$ & $B^2$ & $AB$\\
+\midrule
+Direct & $0$ & $F_3$ & $-\ii F_3$ & $F_4/2$ & $-F_4/2$ & $-\ii F_4/2$\\
+Reflected & $1$ & $0$ & $0$ & $F_4/2$ & $F_4/2$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two higher cubic orders $m^4,m^3$ vanish in the calculation. At $s=6/5$ one obtains $F_3=155439453125/124167292416$ exactly. The comparison uses all 60 rational parameters $s=j/60$ for $61\le j\le120$. This includes negative spin and the retrograde endpoint. The signed odd and mixed entries in Table~\ref{beamtab} were also checked by parsing the field coefficients, since a squared relation would miss a sign reversal.
+
+These are finite checks of a different construction of the equatorial answer. A finite list of zeros of a residual with no degree bound gives no interpolation proof. Conversely, the symbolic proof of the reduced formula depends on the optical pairing. The two routes have different potential failures, especially in the handling of total derivatives and in the normalization of reconstructed waves.
+
+A third calculation uses complex transverse geodesics at 65 rational samples away from the circular saddle. It constructs curvature from coordinate derivatives and propagates both slots before extracting the second derivative. It checks the raw transverse contraction, the correction in \eqref{endpoint}, the total derivative in \eqref{reduction} and the quartic products on two real polarizations. These off-ring calculations begin with the analytically reduced action. Extending the full saddle expansion to arbitrary inclination would require a separate treatment of polar motion and its turning points.
+
+\section{Quartic propagation and its sign cone}\label{quartic}
+
+\subsection{The geometric factor}
+
+Let $S_{ab}=C_{acbd}k^ck^d$ and let $\widetilde S$ use the dual curvature. Restrict both tensors to the two-dimensional screen. Vacuum trace freedom and the null contractions make $S$ a real symmetric trace-free matrix there. In a real frame its entries may be written $(p,q;q,-p)$, in row order, so $S_{mm}=p+\ii q$. Dualization rotates $(p,q)$ by a right angle up to the orientation sign. Consequently
+\begin{equation}
+ S:\widetilde S=0,\qquad
+ S:S=\widetilde S:\widetilde S=2|S_{mm}|^2
+       =\frac{18 M^2K^2}{\Sigma^5}.
+ \label{tidal}
+\end{equation}
+In the last expression $z=r-\ii a_{\rm K}x$ and $\Sigma=z\bz$ have dimensions restored, and $S_{mm}=-3MK/z^5$. The curvature fixes the axes up to signs wherever $K>0$. In particular no further average over polarization is appropriate in a test requiring a sign for every input.
+
+The highest-derivative parts of $\delta A,\delta B$ are $4S:e,4\widetilde S:e$ for a TT amplitude $e$ in the chosen convention. Products of two parallel null-wave curvatures contract to zero, including with a dual. At principal order only products of first variations remain. The Hessian of $aA^2+bB^2+cAB$ in $(A,B)$ has diagonal entries $2a,2b$ and off-diagonal entry $c$. The factor from the two gradients is $4^2$ and the Einstein normalization contributes another factor two. In the orthonormal basis obtained from \eqref{tidal} the root matrix is therefore
+\begin{equation}
+ \mathsf X=\frac{1152M^2K^2}{\Sigma^5}
+ \begin{pmatrix}a&c/2\\c/2&b\end{pmatrix}
+ \equiv X\mathsf Q,\qquad
+ \lambda_\pm=\frac{a+b\pm\sqrt{(a-b)^2+c^2}}2 .
+ \label{qmatrix}
+\end{equation}
+Here $\lambda_\pm$ denote the eigenvalues of $\mathsf Q$ alone. The normalization $1152=18\cdot16\cdot2\cdot2$ includes both differentiations of a square. The factor $1/2$ on the mixed entry is fixed before computing any helicity amplitude.
+
+\begin{theorem}[Local quartic test]\label{cone}
+At a nonprincipal null direction the two principal quartic roots have nonnegative corrections to $k^2$ for every polarization precisely when
+\begin{equation}
+ a\ge0,\qquad b\ge0,\qquad c^2\le4ab .
+ \label{psd}
+\end{equation}
+In the signature used here these are the weak signs for a phase speed no greater than the background light speed at this order.
+\end{theorem}
+\begin{proof}
+The scalar $X$ is positive. Testing the two axes of $\mathsf Q$ forces the diagonal inequalities. For $a>0$ the identity
+\begin{equation}
+ 4a(a u^2+cuv+bv^2)=(2au+cv)^2+(4ab-c^2)v^2
+\end{equation}
+gives sufficiency and, by choosing $2au=-cv$, necessity. At $a=0$ varying $u$ at fixed $v\ne0$ forces $c=0$. The other singular face is obtained by exchanging the axes. Equivalently $\lambda_-\ge0$ requires $a+b\ge0$ before squaring and $4ab-c^2\ge0$ afterwards. These conditions imply $a,b\ge0$. Finally in an orthonormal frame $k^2=|\bm k|^2-\omega_{\rm loc}^2$, which fixes the phase-speed convention.
+\end{proof}
+
+A principal direction has $X=0$ and gives no constraint. A rank-one matrix has one zero eigenvalue for every nonprincipal direction. Equal diagonal entries with $c=0$ give a scalar matrix, so a nonzero common change coexists with zero splitting. These cases distinguish three different issues, namely the sign, the rank and the trace-free part of the correction.
+
+\subsection{Transport and the circular limit}
+
+Let $\vartheta$ be the angle of the tidal axes in a transported real polarization basis. In a weighted integral of the rotated matrices the trace part is proportional to $(a+b)\int X$, whereas the anisotropic part has norm proportional to
+\begin{equation}
+ \sqrt{(a-b)^2+c^2}\left|\int X e^{2\ii\vartheta}\dd\lambda_{\rm a}\right|
+ \le \sqrt{(a-b)^2+c^2}\int X\dd\lambda_{\rm a}.
+ \label{coherence}
+\end{equation}
+The angle here is in the two-dimensional space of polarization tensors. A rotation of the underlying vector screen by $\varphi$ induces $2\varphi$ in this space. Equality in \eqref{coherence} requires constant phase on the positive-weight support unless the prefactor vanishes. Equatorial transport retains the full sign test since $z$ is real and the tidal axes are fixed modulo the null direction. Strict loss of coherence on every other path would require an additional geometric argument.
+
+At $M=1$ the equatorial principal eigenvalue is $1152\lambda E^4/\rho^4$. Applying \eqref{timefactor} and dividing by $m^3$ gives
+\begin{equation}
+ \frac{M\delta\omega}{m^3}
+ =-\frac{\lambda}{M^6}\,
+ \frac{4608(\rho-1)}{\rho^{11/2}(\rho+3)^4}.
+ \label{quarticring}
+\end{equation}
+For $a=b$ and $c=0$ this agrees with the negative sign of the large-angular-momentum result of Cano, David and van der Velde~\cite{eik}, Eqs.~(3.22) and (5.8). The positive kernel in the saddle ratios and the negative frequency change are consistent. The Schwarzschild potentials and polarization choices of Cano and David~\cite{iso}, Eqs.~(8)--(12), and their general screen calculation in Eqs.~(18)--(19) provide independent points of comparison. A radial potential coefficient has to be converted through the eigenvalue equation before its sign can be compared with \eqref{quarticring}.
+
+\section{Four-wave contacts and a normalization check}\label{flat}
+
+\subsection{A comparison independent of the Kerr geometry}
+
+Let $U,V$ now denote the two chiral squares on vacuum external states. Choose the orientation $A=U+V$, $B=\ii(U-V)$. Then
+\begin{equation}
+ aA^2+bB^2+cAB
+ =(a-b+\ii c)U^2+2(a+b)UV+(a-b-\ii c)V^2.
+ \label{chiral}
+\end{equation}
+For the opposite orientation the imaginary terms change sign. Thus the relative coefficients of the three quartic contacts for all-equal helicities are $(1,-1,\mp\ii)$, and those for paired helicities are $(1,1,0)$. The factor of two in the $UV$ coefficient is common to the two pure interactions. It cannot change the relative weight of the mixed term on four identical helicities.
+
+To check the combinatorics directly, put $q=(1-t_s^2)/(1+t_s^2)$ and $p=2t_s/(1+t_s^2)$ for a rational stereographic parameter $t_s$. Use four incoming momenta with $(E,X,Z)$ equal to
+\begin{equation}
+ (1,0,1),\quad(1,0,-1),\quad(-1,p,q),\quad(-1,-p,-q).
+\end{equation}
+The suppressed spatial component is zero. For $k=(E,X,0,Z)$ choose $m=(0,Z,\ii\epsilon E,-X)$ with $\epsilon=\pm1$. This convention keeps a common unnormalized external wave. One has $m^2=k^2=k\cdot m=0$. Form $F=k\wedge m$ with lowered indices, take $F\otimes F/2$ for each linear curvature and sum the $4!$ assignments to the four factors. The direct computation gives the reference amplitudes
+\begin{equation}
+ \mathcal V_{\rm eq}=2048\left[1+\left(\frac{1+q}{2}\right)^4+
+                  \left(\frac{1-q}{2}\right)^4\right],
+ \qquad \mathcal V_{\rm pair}=2048.
+\end{equation}
+The absolute scale is tied to these external vectors. Ratios within a helicity configuration are invariant under their common rescaling.
+
+\begin{table}[htbp]
+\caption{Exact angles used in the contact test. The middle column is the cosine of the scattering angle in the chosen parametrization. The entries on the right divide by the $A^2$ amplitude in the indicated helicity sector.}\label{vertices}
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$t_s$ & $q$ & Equal helicities & Paired helicities\\
+\midrule
+$1/4$ & $15/17$ & $(1,-1,-\ii)$ & $(1,1,0)$\\
+$1/2$ & $3/5$ & $(1,-1,-\ii)$ & $(1,1,0)$\\
+$2/3$ & $5/13$ & $(1,-1,-\ii)$ & $(1,1,0)$\\
+$3/5$ & $8/17$ & $(1,-1,-\ii)$ & $(1,1,0)$\\
+$7/8$ & $15/113$ & $(1,-1,-\ii)$ & $(1,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $t_s=1/4$ the two reference values are $305270784/83521$ and $2048$. The five evaluations in Table~\ref{vertices} check the sign as well as the square of the imaginary entry. The chiral decomposition in \eqref{chiral} supplies the angle-independent argument.
+
+\subsection{Which mixed coefficient occurs in the printed map?}
+
+Consider specifically the two editions of Caron-Huot, Li, Parra-Martinez and Simmons-Duffin~\cite{ch}. In their quartic bracket put $t=\widetilde\alpha_4$ and identify $A,B$ with the corresponding Riemann contractions on the external vacuum legs. Both editions have a common factor $1/4$ outside the bracket and use the half-dual. The equation numbers move by one between the editions.
+
+\begin{table}[htbp]
+\caption{Printed conversion in Ref.~\cite{ch}, PDF page 8 in each edition. The mixed column gives the term inside the quartic bracket. The last column is the printed $\widehat g_4/(8\pi G)$ in their orientation.}\label{prints}
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Edition & Action, dual, map & Mixed & Printed combination\\
+\midrule
+\href{https://arxiv.org/pdf/2201.06602v1\#page=8}{arXiv:2201.06602v1} & (2.9)--(2.11) & $2tAB$ & $\alpha_4-\alpha'_4+\ii t$\\
+\href{https://inspirehep.net/files/bc149496578f67f9408638bef6c5bc40\#page=8}{JHEP 05 (2023) 122} & (2.8)--(2.10) & $2tAB$ & $\alpha_4-\alpha'_4+\ii t$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inserting the printed action into \eqref{chiral} in their all-plus orientation gives
+\begin{equation}
+ \widehat g_4=8\pi G(\alpha_4-\alpha'_4+2\ii\widetilde\alpha_4),
+ \qquad g_4=8\pi G(\alpha_4+\alpha'_4).
+ \label{correct}
+\end{equation}
+The coefficient of $\ii t$ differs by a factor of two from the last column of Table~\ref{prints}. A bracket containing $tAB$ would yield that column. Conjugation can reverse the imaginary sign, and an overall factor can rescale all terms. Neither operation removes a relative factor of two.
+
+There is a simple discriminating example. Take $\alpha_4=\alpha'_4=1$ and $t=3/2$. The printed map gives $|\widehat g_4|/(8\pi G)=3/2\le2$. The actual form has $c=3$ in bracket units and takes the value $1+1-3=-1$ on $(1,-1)$. The discrepancy concerns only the printed conversion equations. I make no inference about the authors' calculations in amplitude variables or their views. No author was contacted.
+
+The leading forward inequality $|\widehat g_4|\le g_4$ in Eq.~(2.38) of the preprint, with \eqref{correct}, gives $\alpha_4+\alpha'_4\ge0$ and $t^2\le\alpha_4\alpha'_4$. Equivalently, after restoring a single coefficient of $AB$ and the same positive common normalization, the closed region is \eqref{psd}. Xu, Hong, Wang and Zhou~\cite{xu} already give an undoubled mixed coefficient and the corresponding imaginary amplitude contribution in Eqs.~(4.2), (4.4) and (5.24) of v2. Their Fig.~12 treats mixed bounds. This is a useful independent precedent for the relative normalization.
+
+\subsection{Earlier mixed tests and infrared qualifications}
+
+The propagation expressions in Eqs.~(2.22)--(2.23) of Endlich, Gorbenko, Huang and Senatore, JHEP 09 (2017) 122~\cite{eghs}, include the mixed term. Their footnote 6 defines a dual without the half. If $B'=2B$, a coefficient of $(B')^2$ is multiplied by four and a coefficient of $AB'$ by two on translation to \eqref{action}. Both changes must be made. Equation (2.24) there prints a factor 2 on the right in their notation. Completing the square of the displayed quadratic in (2.22) yields the determinant test with 4 for a singly counted cross term. I use the explicit quadratic throughout. The earlier mixed calculation and bound preclude treating mixed propagation as a new effect.
+
+The comparison uses a tree contact at first insertion, together with the assumptions needed to isolate a leading forward inequality in gravity. The graviton pole and the high-energy conditions of the dispersion argument matter~\cite{bkz,hz,ch}. Loops and running can affect the separation into local and nonlocal pieces~\cite{loop,running}. Equality of the two algebraic cones here neither describes the full dispersive region nor constrains all higher coefficients. In particular it does not fix a high-frequency front speed by extrapolating the effective action.
+
+\section{The two-leg near-extremal phase}\label{scatter}
+
+\subsection{Resolved capture scaling}
+
+Set $M=1$ temporarily and consider an exterior equatorial scattering ray with $E>0$. Write
+\begin{equation}
+ r=1+u,\qquad \imp=2+\delta,\qquad \chi=1-\epsilon,\qquad
+ D=\delta^2-6\epsilon .
+\end{equation}
+Count $u,\delta$ with weight one and $\epsilon$ with weight two. Expanding \eqref{potential} at the degenerate orbit gives
+\begin{align}
+ \Delta&=u^2-2\epsilon+\epsilon^2,\\
+ r^2+\chi^2-\chi\imp&=2u+u^2-\delta+\epsilon\delta+\epsilon^2,\\
+ \RR/E^2&=3u^2-4u\delta+\delta^2+2\epsilon+O_{\rm wt}(3)
+ =\frac{(3u-2\delta)^2-D}{3}+O_{\rm wt}(3).
+ \label{normal}
+\end{align}
+The outer turning point of the quadratic is $u_+=(2\delta+\sqrt D)/3$. Use the scattering branch with $\delta>0$ and $D>0$, resolving the root separation relative to discarded terms. For instance $\delta=\beta\sqrt\epsilon$ at fixed $\beta>\sqrt6$ keeps $D$ of weight two with a positive coefficient. Tuning $\beta$ toward $\sqrt6$ can invalidate this hierarchy.
+
+For a matching point $u_c$ with $\sqrt\epsilon,\delta\ll u_c\ll1$, the singular part of one leg in Mino time is
+\begin{equation}
+ \int_{u_+}^{u_c}\frac{\sqrt3\dd u}{E\sqrt{(3u-2\delta)^2-D}}
+ =\frac{1}{\sqrt3 E}\operatorname{arcosh}
+ \left(\frac{3u_c-2\delta}{\sqrt D}\right)
+ =\frac{-\log D}{2\sqrt3 E}+O(1).
+ \label{leg}
+\end{equation}
+The constant can depend on the matching point. The coefficient is insensitive to it. In the overlap region the integrand of the free time is $1/(\sqrt3 E u)$ to leading order. A numerator correction proportional to $u$ thus integrates to a bounded contribution. Terms of order $\delta$ in a smooth numerator give $O(\delta|\log D|)$ for fixed $\beta$. In the turning region, rescaling $u=\sqrt\epsilon\,v$ keeps the exterior root simple at fixed $\beta$. Factoring that root, or using the square root of the distance from it, leaves a regular integral on a fixed rescaled segment. This explains why replacing the numerator by its limiting value is sufficient for the coefficient, while replacing it over the whole ray would give a poor finite phase.
+
+\subsection{Mino numerators}
+
+For a root perturbation the ray Hamiltonian contains a half of the null symbol. Multiplication by $\Sigma$ converts affine to Mino time. In the transported equatorial representative the cubic numerator, with coupling stripped and sign chosen positive at the extremal orbit, is $90 K\Sigma\Zc$. The quartic counterpart is $576 K^2/\Sigma^4$ per eigenvalue. On a circular orbit these reduce to
+\begin{equation}
+ N_3=90 E^2\frac{\pol(\rho)}{\rho^3},\qquad
+ N_4=576 E^4\frac1{\rho^2}.
+\end{equation}
+Division by the Mino instability exponent gives $30\sqrt3 E\pol(\rho)/\rho^4$ and $192\sqrt3 E^3/\rho^3$ respectively. At $\rho=1$ the numerators are $720E^2$ and $576E^4$. There are two legs in \eqref{leg}. The phase coefficients multiplying $-\log(\delta^2-6\epsilon)$ are consequently
+\begin{equation}
+ \mathcal L_3=\frac{240\sqrt3\,|\ac| E}{M^3},
+ \qquad \mathcal L_4=\frac{192\sqrt3\,\lambda E^3}{M^3}.
+ \label{logs}
+\end{equation}
+The first is the cubic half-splitting scale, with opposite signs in the two branches. The second refers to a quartic eigenvalue of \eqref{qmatrix}. Both are dimensionless since $E$ has dimension inverse length. At fixed $\beta$, $-\log D=-\log\epsilon-\log(\beta^2-6)$. A coefficient quoted against the logarithm of the root separation $\sqrt D$ would be twice as large.
+
+The endpoint of \eqref{main} and the residue in \eqref{logs} use different denominators. A clock at infinity weights the whirl by $\dot t$, which diverges in the circular limit. The phase per radial logarithm weights it by an instability rate with a finite limit. There is no contradiction between the vanishing coordinate-frequency factor and the enhancement of the scattering phase.
+
+\subsection{Quadrature of the full radial problem}
+
+In the numerical comparison set $M=E=1$. The three nonzero turning roots satisfy
+\begin{equation}
+ r_j^3-3p r_j+2K=0,\qquad
+ p=(\imp^2-\chi^2)/3,\qquad K=(\imp-\chi)^2.
+\end{equation}
+The root ordering $r_0>r_{\rm in}>r_+>0>r_{\rm neg}$ is checked at each input. Change variable to $t=\sqrt{1-r_0/r}$ and put $v=(1-t^2)/r_0$. With the real and imaginary parts used simply to store two integrals, the two-leg quantity is
+\begin{align}
+ I_3+\ii I_4&=4\int_0^1
+ \frac{90Kv^5 Z_s(v)+\ii\,576 K^2v^8}
+ {\sqrt{r_0-r_{\rm in}+r_{\rm in}t^2}\sqrt{r_0-r_{\rm neg}+r_{\rm neg}t^2}}\dd t,\\
+ Z_s(v)&=[1+2\chi(\chi-\imp)v^2](7-15v)-(1-v).
+ \label{quad}
+\end{align}
+This substitution removes the outer square-root singularity exactly. Subdivision starts on the scale $\sqrt{r_0-r_{\rm in}}$ and doubles toward the upper endpoint. The factor four includes both the Jacobian factor two and the return leg. Retaining only a single exterior leg would spoil both limits by the same factor.
+
+\begin{figure}[htbp]
+\centering\plate{phases}
+\caption{Full scattering integrals at $\epsilon=10^{-n}$ and $\delta=\beta\sqrt\epsilon$. Filled and open marks denote $\beta=3$ and 5. The left panel uses the actual discriminant on the horizontal axis. The right panel shows the absolute difference of successive secant slopes from \eqref{logs} for unit couplings and $E=M=1$. The vertical scale on the right is logarithmic. Lines join evaluated points.}\label{figphases}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Slopes from the full potential. For a fixed $\beta$ each difference of integrals is divided by $(n_2-n_1)\log 10$. The last two columns give absolute finite-step residuals relative to $240\sqrt3$ and $192\sqrt3$.}\label{slopes}
+\centering\small
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$\beta$ & $(n_1,n_2)$ & Cubic & Quartic & $|\Delta_3|$ & $|\Delta_4|$\\
+\midrule
+3 & $12,16$ & 415.7049308181 & 332.5589021062 & $1.27\times10^{-2}$ & $5.15\times10^{-3}$\\
+3 & $16,24$ & 415.6922833248 & 332.5537911204 & $8.95\times10^{-5}$ & $3.61\times10^{-5}$\\
+3 & $24,28$ & 415.6921938441 & 332.5537550643 & $2.76\times10^{-8}$ & $1.11\times10^{-8}$\\
+\tabline
+5 & $12,16$ & 415.7118561302 & 332.5617405201 & $1.97\times10^{-2}$ & $7.99\times10^{-3}$\\
+5 & $16,24$ & 415.6923350893 & 332.5538121709 & $1.41\times10^{-4}$ & $5.71\times10^{-5}$\\
+5 & $24,28$ & 415.6921938609 & 332.5537550711 & $4.44\times10^{-8}$ & $1.79\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 256- and 512-bit Arb calculations enclose each of the eight paired evaluations per precision. For example, at $\beta=5$ the last cubic secant has reported radii $9.25\times10^{-45}$ and $5.09\times10^{-51}$ respectively in the stored decimal balls. Its drift from the limit is $4.44\times10^{-8}$. For $\beta=3$ the drift is $2.76\times10^{-8}$. Table~\ref{slopes} and Fig.~\ref{figphases} measure approach to the asymptote. Quadrature precision cannot remove the finite-step drift. The analytic extraction of the logarithm is needed even with arbitrarily accurate finite integrals.
+
+There are two further restrictions on this limit. A shift in the capture threshold of the size of the resolved discriminant requires a new expansion about the shifted roots. Also a finite observed delay requires a packet and a comparison prescription, with energy dependence of the trajectory and endpoint data held consistently. A relative phase with respect to a Kerr calculation does not by itself establish an asymptotic signal advance.
+
+
+\section{A local horizon statement}\label{horizon}
+
+\subsection{The conormal derivative}
+
+Use ingoing Kerr coordinates and let $q=k_r$ there. Put $P=(r^2+\chi^2)E-\chi L$ in mass units. A useful reduced Hamiltonian in a neighborhood of the horizon has
+\begin{equation}
+ 2\Sigma H=\Delta q^2-2Pq+K(1-v)
+ \label{horham}
+\end{equation}
+with $K$ the angular expression \eqref{carterK}. The sign in the cross term follows by transforming the radial covector from Boyer--Lindquist form, $k_r^{\rm BL}=q-P/\Delta$, in $\Delta(k_r^{\rm BL})^2-P^2/\Delta$. Hold the position and the remaining covector components fixed when taking a derivative in $q$. In particular $K$ is independent of $q$ in \eqref{horham}. The function $v$ represents a correction on a specified physical branch.
+
+\begin{proposition}[Reduced radial sign]\label{radial}
+On $\Delta=0$, assume $H=0$, $\Sigma>0$, $q>0$ and $K\ge0$. If $v<1$, then $P\ge0$ with equality precisely at $K=0$. If $v$ is differentiable in $q$, the radial Hamilton velocity satisfies
+\begin{equation}
+ 2\Sigma q\dot r=-K(1-v+q\partial_q v).
+ \label{conormal}
+\end{equation}
+In particular $|v|+|q\partial_q v|<1$ suffices for $\dot r\le0$, strictly for $K>0$.
+\end{proposition}
+\begin{proof}
+The equation $2Pq=K(1-v)$ gives the first conclusion. Hamilton's equation gives $2\Sigma\dot r=-2P-K\partial_q v$ at $\Delta=0$. Multiply by $q$ and eliminate $2Pq$. The estimate $1-v+q\partial_q v\ge1-|v|-|q\partial_q v|$ finishes the proof.
+\end{proof}
+
+For the quartic representative with angular $K$, the displayed correction at fixed other momenta has no $q$ dependence and the velocity is $-P/\Sigma$. For a dispersive relation it would be incorrect to substitute the shell equation first and then differentiate a constant. For example, take the following data for a value and first derivative at a single point,
+\begin{equation}
+ q=K=1,\qquad P=\tfrac12,\qquad v=0,\qquad \partial_qv=-2 .
+\end{equation}
+The shell equation and $|v|<1$ hold. The bracket in \eqref{conormal} equals $-1$ and $\dot r=1/(2\Sigma)>0$. This counterexample refutes an inference from a value bound alone. It constructs no escaping Kerr trajectory. The sign of a coordinate momentum also needs a geometric branch interpretation before it can stand for a future condition.
+
+\subsection{Conditional tangency}
+
+At a bifurcation surface a regular invariant tensor component of positive boost weight must equal its value multiplied by a nonunit boost factor. Hence it vanishes. To extend this statement along the horizon, transport the component toward the bifurcation surface in a smooth frame. The forbidden scaling would make a nonzero component unbounded there. For a degenerate horizon the corresponding argument assumes bounded near-horizon pullbacks under $(v_{\rm in},r_{\rm loc})\maps(v_{\rm in}/\lambda,\lambda r_{\rm loc})$ in Gaussian null coordinates, including the derivatives needed at the EFT order considered. Such bounds require justification, particularly in view of the extremal tidal problem~\cite{hkrs}.
+
+In a regular physical screen projection the tangential screen legs have weight zero and generator insertions carry positive weight. Under the preceding smoothness and invariance hypotheses this gives a local vanishing statement for the relevant normal insertions, consistent with tangency. One must first remove gauge and constraint degeneracies. A singular change of frame or a singular limiting projector could invalidate the weight argument. In the cubic calculation a further obstacle is the freedom to add the derivative in \eqref{reduction} to an integrated representative.
+
+Even an exact tangent on one branch leaves several questions open. A supporting conormal must have the required sign on \emph{every} future propagation direction of the physical causal cone. One also needs a well-posed order-reduced evolution and regularity for comparison near the surface. For example, an interior estimate $\dot r\le C|r-r_H|$ would imply $\dot d\ge-Cd$ for $d=r_H-r$ and thus $d(\lambda)\ge d(0)e^{-C\lambda}$ while it applies. The estimate is an additional hypothesis. Identifying an event horizon requires the global spacetime and the causal relation to the appropriate asymptotic region. I withhold any unrestricted global all-orders no-escape theorem.
+
+Shore's photon calculation~\cite{shore} is a horizon precedent. The gravitational EFT application by de Rham, Francfort and Zhang is arXiv:2005.13923~\cite{dfz}. Reall~\cite{reall} studies second-order characteristics. The rigidity result of Hollands, Ishibashi and Reall~\cite{hir} addresses axisymmetry. Hollands and Urbiks~\cite{urb} impose hypotheses including a parity-symmetric scalar--tensor class through four derivatives, analytic families and a nondegenerate starting horizon. These results have different hypotheses from \eqref{horham}.
+
+The distinction between characteristic, phase, packet and asymptotic tests also matters away from a horizon. Three-point causality constraints~\cite{cemz}, cutoff and propagation arguments~\cite{gh,hs,dt}, and gravitational time-delay tests~\cite{dtz} concern different comparisons. Quasinormal-mode stability and resolvability enter Refs.~\cite{mel,jt}. The asymptotic prompt-curve problem and the four-dimensional infrared obstruction are treated by Bucciotti et al.~\cite{buc}. Neither the sign of a local root nor the coefficient in \eqref{logs} settles those questions.
+
+\section{From the action to the finite-mode pairing}\label{qnm}
+
+The frequency calculation now changes the boundary problem. Fix the ADM mass and angular momentum of a subextremal solution. For each $(\ell,m)$ take the $n=0$ branch continued from Schwarzschild. I denote $(\ell,m,n)=(2,2,0)$ by 220 and use the same convention for 330 and 440. The unperturbed quasinormal modes (QNMs) are those of general relativity (GR). The calculation pairs a reconstructed vacuum metric wave with a test solution carrying reversed time and azimuthal dependence. Analogous bilinear perturbation and contour methods were developed in Refs.~\cite{zimm,mark,green}. The role of parity in a degenerate perturbation calculation is discussed in Ref.~\cite{parity}.
+
+\subsection{The mixed density}
+
+For two waves $h,j$ introduce commuting tags $u,v$ with $u^2=v^2=0$. The coefficient of $uv$ in the action at $g+uh+vj$ is the mixed derivative. There is no further factor of $1/2$. For $Q=g^{-1}$ and $D_g=\sqrt{-g}$ the coefficients are
+\begin{align}
+ Q_u&=-QhQ,\qquad Q_v=-QjQ,\\
+ Q_{uv}&=QhQjQ+QjQhQ,\\
+ (D_g)_{uv}/D_g&=\tfrac14\tr(Qh)\tr(Qj)-\tfrac12\tr(QhQj).
+ \label{mixedvolume}
+\end{align}
+For instance the two terms in $Q_{uv}$ come from differentiating the inverse on either side of $h$. Dropping one would violate symmetry under exchange of the two waves. Using only linear curvature variations would also miss the mixed connection product.
+
+On the six increasing antisymmetric pairs let $R_{\rm low}$ be the matrix of all-lowered Riemann components. Form $\mathsf U=(Q\wedge Q)R_{\rm low}$ and $\mathsf V=[\epsilon]R_{\rm low}/D_g$, where the wedge denotes two-by-two minors and the brackets denote the alternating symbol. The quadratic Riemann contractions are $4\tr\mathsf U^2$ and $4\tr(\mathsf U\mathsf V)$. The cubic ones are $8\tr\mathsf U^3$ and $8\tr(\mathsf U^2\mathsf V)$. Each contracted antisymmetric pair contributes two relative to a sum over increasing pairs. The factor $D_g$ outside the invariants must still be varied. This representation permits all five insertions to share the same local curvature calculation.
+
+\subsection{The Weyl subtraction}
+
+On a Ricci-flat background the two chiral blocks of the Weyl endomorphism are diagonal blocks, whereas traceless Ricci is off diagonal. The scalar curvature part of the Riemann endomorphism is $(R/12)\mathbf 1_6$. The term linear in scalar curvature in the first cubic is
+\begin{equation}
+ 8\cdot3\frac{R}{12}\tr\mathsf U_C^2=\frac{R A}{2}.
+\end{equation}
+The dual cubic gives $RB/2$ by the same trace. Linear traceless Ricci drops out of both traces. Terms quadratic in Ricci make no contribution to the mixed derivative when both first Ricci variations vanish on a vacuum background. Thus in this particular pairing one subtracts $RA/2$ and $RB/2$ from the Riemann cubics before taking the mixed coefficient. The quadratic invariants have no analogous linear Ricci contribution.
+
+Although $R=R_u=R_v=0$ here, $R_{uv}$ need not vanish. This observation explains why substituting the background equalities into the action before differentiation would be unsafe. A field redefinition can redistribute terms between the direct kernel, the stationary solution and the definition of charges. The calculation uses a consistent Weyl representative for the first two and completes the charges explicitly. It does not establish off-shell equivalence by separately repeating an entire Riemann-basis calculation. Recent Schwarzschild studies by Feng and Peng~\cite{fp} and Peng and Feng~\cite{pf,pfo}, including Sec.~VII A of Ref.~\cite{pf}, address response, reconstruction and parity mixing relevant to this distinction.
+
+\subsection{Solvability on the doublet}
+
+Let $h_0$ be a reconstructed wave and $h_1$ its equatorial reflection, transforming indices as well as coordinates. Let $j$ be the reversed test wave. With $\langle\,\cdot\,\rangle$ denoting the radial and angular pairing after cancellation of the Fourier phases, define
+\begin{align}
+ N_i&=-\left\langle \sqrt{-g}\,j^{ab}\partial_w G'_{ab}(h_i)\right\rangle,\\
+ T_i&=\left\langle[\sqrt{-g}\,\mathcal L]_{uv}(h_i,j)
+           +\mathcal G^{ab}_{uv}(h_i,j)\,\gamma_{ab}\right\rangle,\qquad i=0,1 .
+ \label{TN}
+\end{align}
+Here $\mathcal L$ is a unit insertion, $\gamma$ its stationary metric perturbation, and $\mathcal G_{uv}$ is the mixed Einstein density from variation with respect to the covariant metric, $-[\sqrt{-g}\,G^{ab}]_{uv}$. The wave and test tensors are held fixed in the frequency derivative of the differential operator. Terms from varying the eigenfunction are eliminated by the left null equation and the boundary prescription. That step is the solvability assumption of this perturbative calculation.
+
+With the reflected test as second row, the Einstein matrix is symmetric with diagonal $N_0$ and off-diagonal $N_1$. For an even insertion the analogous matrix has entries $T_0,T_1$. For an odd one the reflected row has both signs reversed. In the reflection basis the two cases give, before charge conversion,
+\begin{align}
+ d_\pm^{\rm even,raw}&=-\frac{T_0\pm T_1}{N_0\pm N_1},\label{even}\\
+ \{d^{\rm odd}\}&=\left\{\pm\sqrt{\frac{T_0^2-T_1^2}{N_0^2-N_1^2}}\right\}.
+ \label{odd}
+\end{align}
+In particular, writing $b_{-+}=-(T_0+T_1)/(N_0-N_1)$ and $b_{+-}=-(T_0-T_1)/(N_0+N_1)$, the odd eigenvalues square to $b_{-+}b_{+-}$. Computing the outgoing response of an initially even state needs $b_{-+}$ itself. The square root alone loses this information. The calculation assumes nonzero Einstein normalizations and an isolated unperturbed doublet. A collision with another resonance or a defective eigenvalue would call for a different perturbation analysis.
+
+For clarity, along a direction combining even and odd insertions let $p_\pm$ be the respective sums of the even diagonal terms and $q_{+-},q_{-+}$ the sums of the odd off-diagonal terms including couplings. The two corrections are
+\begin{equation}
+ \frac{p_++p_-}{2}\ \pm\
+ \sqrt{\left(\frac{p_+-p_-}{2}\right)^2+q_{+-}q_{-+}} .
+ \label{joint}
+\end{equation}
+This shows why the individual unit eigenvalues should not be added across columns of the catalog. A local continuation of a square root and reconstruction of its underlying matrix are different operations.
+
+\section{Stationary response and fixed charges}\label{charges}
+
+\subsection{Weyl-projected source on Kerr}
+
+The background problem has precedents in the rotating solutions of Cano and Ruip\'erez~\cite{background}, including their 2020 erratum, the numerical subextremal construction of Fernandes~\cite{fern}, and the analytic even-cubic metric of Hu, Li and Yunes~\cite{hly}. Here the stationary equations are solved together with the choice of contour used in the pairing. The continuation of a fitted function will enter the error discussion.
+
+For $p=(r-\ii\chi x)^{-3}$, $q=(r+\ii\chi x)^{-3}$ write $p_R=(p+q)/2$, $p_I=(p-q)/(2\ii)$. The subscript $I$ denotes the continuation of the imaginary part on real $r$. Complex conjugating the continued radial coordinate would spoil analyticity. With $A=24(p^2+q^2)$ and $B=24\ii(p^2-q^2)$ the Weyl-projected curvature derivative on type D reduces to $F C+H\stc$ with coefficients in Table~\ref{source}. The reduction uses the minimal polynomial of the chiral curvature matrix with its trace removed.
+
+\begin{table}[htbp]
+\caption{Stationary source coefficients in mass units. The scalar $\mathcal L$ is evaluated before taking its metric variation by the curvature derivative prescription in the text. The last column gives the degree in curvature.}\label{source}
+\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Insertion & Value of $\mathcal L$ & $F$ & $H$ & $n$\\
+\midrule
+$C^3$ & $48(p^3+q^3)$ & $6p_R$ & $6p_I$ & 3\\
+$\odd$ & $48\ii(p^3-q^3)$ & $-6p_I$ & $6p_R$ & 3\\
+$A^2$ & $A^2$ & $4A$ & 0 & 4\\
+$B^2$ & $B^2$ & 0 & $4B$ & 4\\
+$AB$ & $AB$ & $2B$ & $2A$ & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two curvature factors are divergence free on Kerr. Using the index order $acbd$, the contribution to the field equation takes the form
+\begin{equation}
+ \mathcal E_{ab}=\left(\frac n4-\frac12\right)g_{ab}\mathcal L
+ +2C_{acbd}\nabla^c\nabla^d F
+ +2(\stc)_{acbd}\nabla^c\nabla^d H .
+ \label{sourceeq}
+\end{equation}
+The trace of the algebraic curvature contraction is $n\mathcal L$ by homogeneity, and the density supplies $-g_{ab}\mathcal L/2$. The scalar Hessians include the connection terms. In particular analytic differentiation of $p,q$ at fixed $x$ is insufficient for the time and azimuthal components. The metric equation is $G'(\gamma)=-\mathcal E$. At zero spin the two odd stationary responses and the $B^2$ source vanish. This statement concerns the background. The mixed wave kernel for $B^2$ can still contain a product of first variations.
+
+\subsection{Stationary fit}
+
+Four functions perturb the two principal time--azimuth squares, the common radial--angular factor and the dragging term. The equations use six contractions in the principal frame. The radial variable $u$ and the Chebyshev argument $y$ are related by
+\begin{equation}
+ r=r_++b_c(1/u-1),\qquad b_c=1.38e^{\ii\theta_c},
+ \qquad y=2u/u_{\rm end}-1 .
+\end{equation}
+Here $u_{\rm end}^{-1}=1-\min(0.052,0.23(r_+-1))/|b_c|$ so that the horizon at $u=1$ lies within the fitted range. The angular basis has definite parity in $x$. Eliminate one radial coefficient per angular degree. For the first three functions subtract the basis value at infinity, and for the last subtract the value at the horizon to fix angular velocity. Add the axis regularity equations to the fit.
+
+For $n_r$ radial and $n_x$ angular coefficients there are $4(n_r-1)n_x$ unknowns per insertion and $6(n_r+4)(n_x+3)+n_r$ rows. The collocation system uses column scaling and complex least squares with separate even and odd right-hand sides. The residual is the norm of the unused transformed right-hand side divided by the input norm. A horizon check measures the angular variation of the fractional surface-gravity shift. A small residual on the collocation set by itself controls neither an analytic continuation nor the cancellations in \eqref{TN}.
+
+
+\subsection{Gibbs conversion}
+
+The raw stationary solution has fixed horizon angular velocity and a computed fractional temperature variation $\vartheta_T$. The physical derivatives in \eqref{expansion} require fixed $M,J$. To convert, use the on-shell thermodynamic prescription of Reall and Santos~\cite{thermo}. To first order, stationarity of the unperturbed action permits evaluation of the new density on Kerr. At unit mass define
+\begin{equation}
+ G_1=-\frac18\int_{r_+}^{\infty}\dd r\int_{-1}^{1}\dd x\ \Sigma\mathcal L .
+ \label{gibbs}
+\end{equation}
+The parity-odd integrals vanish. For a coupling of length dimension $p=4$ or 6 the correction before multiplication by the coupling scales as $M^{1-p}$. Since $T,\Omega$ scale inversely with $M$, Euler's relation gives $(T\partial_T+\Omega\partial_\Omega)G_1=(p-1)G_1$. Thus
+\begin{equation}
+ \delta M_{T,\Omega}=(2-p)G_1,\qquad
+ \delta J_{T,\Omega}=-(\partial_\Omega G_1)_T .
+ \label{gcharges}
+\end{equation}
+For an explicit derivative put $\kappa_*=\sqrt{1-\chi^2}$, $\Omega_*=\chi/[2(1+\kappa_*)]$ and $T_*=\kappa_*/[4\pi(1+\kappa_*)]$. These are the dimensionless horizon potentials. With a prime denoting differentiation in $\chi$ and $L_T=T_*'/T_*$, keeping $T=T_*/M$ fixed gives $\dd\log M=L_T\dd\chi$. In mass units,
+\begin{equation}
+ \delta J_{T,\Omega}=
+ -\frac{G_1'+(1-p)L_T G_1}{\Omega_*'-L_T\Omega_*},\qquad
+ L_T=-\frac{\chi}{\kappa_*^2(1+\kappa_*)}.
+\end{equation}
+The numerical integral uses a $64$ by $64$ Gauss rule in $r_+/r$ and $x$, with a centered fourth-order derivative of step $0.0007(1-\chi)$ for the spin variation.
+
+Allowing the raw fractional temperature change at fixed $\Omega$ adds the ordinary Kerr variations
+\begin{equation}
+ \delta M=\delta M_{T,\Omega}-\kappa_*\vartheta_T,\qquad
+ \delta J=\delta J_{T,\Omega}-\chi\kappa_*(2+\kappa_*)\vartheta_T .
+\end{equation}
+One can obtain these terms by solving $\delta\log T=\vartheta_T$, $\delta\Omega=0$ in $(M,\chi)$ and using $J=M^2\chi$. The correction from removing this charge drift follows by differentiating $w_0(J/M^2)/M$. For the even states it gives
+\begin{equation}
+ d_\pm=d_\pm^{\rm even,raw}
+ +\delta M(w_0+2\chi w_0')-\delta J\,w_0'.
+ \label{completed}
+\end{equation}
+In unit-mass frequency notation the added term is $\delta M(\omega+2\chi\omega_\chi)-\delta J\omega_\chi$. Both states receive the same term. Its cancellation from $h$ is a useful diagnostic but places no restriction on the stationary insertion in \eqref{TN}.
+
+At $\chi=0$, $\mathcal L=96/r^9$ for the even cubic. Integrating \eqref{gibbs} from $2$ gives $G_1=-1/16$, so the fixed-potential mass correction is $1/8$ before the raw-temperature adjustment. A separate 220 calculation at this spin illustrates the size of the stationary insertion.
+\begin{table}[htbp]
+\caption{Even cubic half-difference at zero spin per unit $\alpha_3/M^4$. The last row uses the projected stationary solution and fixed charges. The charge term alone cancels in this observable.}\label{schw}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Treatment & $\Re h$ & $\Im h$\\
+\midrule
+Bare projected Weyl kernel & $-0.18049398$ & $+0.14944043$\\
+Completed calculation & $-0.19507593$ & $+0.14685208$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Finding and pairing the fundamental modes}\label{solver}
+
+\subsection{Angular and radial continuation}
+
+Use the spin $-2$ separated equation and the continued-fraction construction~\cite{teuk,leav}. In the orthonormal spin-weighted spherical basis beginning at $j_0=\max(2,|m|)$, multiplication by $x$ is tridiagonal. Its diagonal and the entry connecting $j$ to $j-1$ are
+\begin{equation}
+ X_{jj}=\frac{2m}{j(j+1)},\qquad
+ X_{j,j-1}=\frac1j\sqrt{\frac{(j^2-4)(j^2-m^2)}{4j^2-1}} .
+ \label{angular}
+\end{equation}
+The angular matrix is $\operatorname{diag}(j(j+1)-2)-4\chi w X-(\chi w)^2 X^2$. The numerical mode solver uses 24 basis functions and chooses index $\ell-j_0$ ordered by real part of the angular eigenvalue. The angular factors have endpoint powers $(1-x)^{|m-2|/2}(1+x)^{|m+2|/2}$ multiplying Jacobi polynomials.
+
+At zero spin the starting frequency is
+\begin{equation}
+ w_{\rm seed}=\frac{\ell+1/2-1.3/(\ell+1/2)-\ii/2}{\sqrt{27}} .
+\end{equation}
+At positive spin the preceding seed comes from stepping back by $\min(0.035,0.22(1-\chi))$, stopping at zero. The radial fraction descends through 1200 terms during the search and is re-evaluated with 3600 terms for the profile and residual. The implementation rejects a final residual of $2\times10^{-8}$ or more or a frequency outside $-0.14<\Im w<0$. These conditions help select the continued branch. Ordering by damping can change in near-extremal spectra~\cite{yang}. I do not claim a proof that this procedure follows the least damped root throughout a continuum of spins.
+
+\subsection{Complex contour and norm}
+
+Ordinary outgoing solutions of complex frequency grow along the real radial asymptote. For the bilinear pairing use a contour with both ends in a decaying sector. In terms of real $t$ set
+\begin{align}
+ r&=r_++h_c e^{\ii\theta_c}(s+\ii)^2,\quad
+ s=\sinh(t)/0.58,\quad h_c=\min(0.034,0.18\kappa_*),\\
+ \log(r-r_+)&=\log h_c+\ii\theta_c+2\log(s+\ii).
+ \label{contour}
+\end{align}
+This prescription tracks the phase around the horizon. Taking a fresh principal logarithm of $r-r_+$ at each node could introduce a discontinuity. The ends have $|s|=\sqrt{47/[2h_c\Im(w e^{\ii\theta_c})]}$, assuming the imaginary part is positive. The quadrature is midpoint in $t$, with the complex Jacobian, and Gauss--Legendre in $x$.
+
+Reconstruct the metric by the ingoing-radiation-gauge Hertz operator~\cite{chrz}. Taylor recursion in the separated equations supplies derivatives at a node before applying the curvature variation. The reflected field is obtained by $x\maps-x$, including one sign per $x$ index and one per $x$ derivative. The test wave reverses $t,\phi$ and the associated tensor slots without complex conjugating the damped solution. This gives a bilinear resonance pairing. A Hermitian norm would introduce the conjugate frequency and change the left equation.
+
+At fixed profiles the Fourier-transformed linearized Einstein operator is quadratic in $w$. Thus $\partial_w G'=[G'(w+1)-G'(w-1)]/2$ is exact algebraically, even with a unit step. The calculation independently perturbs the Kerr length and mass. At $M=1$, the length variation should give $w_0'$ on both parity channels, and the mass variation at fixed Kerr length should give $-w_0-\chi w_0'$. Their discrepancies set the calibration statistic. The primary co-rotating survey uses fourth-order centered parameter stencils of step $10^{-4}$. Analytic parameter derivatives provide a cross-check and improve the calibration close to extremality.
+
+\subsection{What the finite interval calculation encloses}\label{arb}
+
+For each of 15 spins and $\ell=m=2,3,4$ the two complex unknowns are the frequency and angular eigenvalue. A Schur complement of the angular band matrix and the backward radial fraction give a residual $F$ with analytic Jacobian $J$. At each precision $p=256,512$ bits the two truncation pairs $(n,N)=(360,18),(720,26)$ give 90 finite problems. Here $n$ counts radial terms and $N$ counts angular basis functions. The angular Schur construction projects $x^2$ including its return through the first excluded basis vector on the last diagonal. The floating-point search uses the square of a finite matrix. Agreement is tested numerically.
+
+Represent a complex pair by its four real components. At a settled center $x_0$ let $B_0$ be a point preconditioner enclosed by the inverse of the midpoint Jacobian and take a real box $X=x_0+[-r_b,r_b]^4$. For each complex row $i$ define
+\begin{equation}
+ c_i=\sum_j\bigl(|\Re(\mathbf 1-B_0J(X))_{ij}|
+                     +|\Im(\mathbf 1-B_0J(X))_{ij}|\bigr).
+\end{equation}
+The test requires the following strict inequality for \emph{each} row $i$ and step entry $k$,
+\begin{equation}
+ c_i+\frac{|(B_0F(x_0))_k|}{r_b}<1.
+ \label{inclusion}
+\end{equation}
+The row sum bounds both associated real rows. The complex modulus bounds each coordinate of the displacement. Thus $x\maps x-B_0 F(x)$ maps the box into itself and is a contraction. Nonsingularity of the preconditioner yields a unique finite-system zero there. This check also requires the divisions in the residual and Jacobian to be defined throughout the box. Comparing every row and step avoids relying on the ordering of overlapping balls.
+
+\begin{table}[htbp]
+\caption{Finite GR inclusion checks. The right column reports maximum upper ratios in a separate calculation at 800 bits around the serialized centers with enlarged boxes. Each row includes 45 problems at each of two sizes.}\label{arbtab}
+\centering
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Input bits $p$ & Inclusions & Original radius & Enlarged test ratio\\
+\midrule
+256 & $90/90$ & $2^{-136}$ & $0.089043$\\
+512 & $90/90$ & $2^{-392}$ & $0.103538$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original radius is $2^{120-p}$. The second test uses $2^{126-p}$ and checks that the image also fits the real and imaginary widths of the serialized intervals separately. All 180 inclusions passed. The two precisions agree in 433 real ball overlaps, comprising spectral coordinates, ring quantities, radicals and phase entries. The largest difference of a floating-point GR center from the fine result is about $1.78\times10^{-15}$. The largest sampled change of truncation is $7.80\times10^{-18}$. Both are finite comparisons. No estimate here controls the infinite tail, global branch identity, stationary continuation, contour error or first-order EFT frequencies.
+
+\section{A five-operator atlas}\label{atlas}
+
+\subsection{Coverage and selection}
+
+The catalog has 366 distinct $(\chi,\ell,m)$ tuples. At each spin in
+\begin{equation}
+ \begin{split}
+ \{&0,\ 0.263,\ 0.5,\ 0.68,\ 0.7,\ 0.835,\ 0.836,\ 0.84,\\
+   &0.845,\ 0.85,\ 0.853,\ 0.854,\ 0.86,\ 0.95,\ 0.99\}
+ \end{split}
+\end{equation}
+there are $5+7+9=21$ fundamental modes, covering every $-\ell\le m\le\ell$ for $\ell=2,3,4$. The remaining 51 samples consist of 43 further 220 points and four each for 330 and 440. The 21 outgoing-response calculations are a separate set of probes with some common keys. They are not appended to the mode count.
+
+\begin{table}[htbp]
+\caption{Selection of numerical records for \code{modes.csv}. A later row of the table supersedes an earlier one on a common key. Counts are after this selection. Ancillary runs remain available for comparison.}\label{select}
+\centering\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Source & Rows & Role\\
+\midrule
+\code{allm} & 252 & Modes with $m<\ell$ on the main spin set\\
+\code{grid} & 84 & Co-rotating modes and additional brackets\\
+\code{analytic} & 9 & Analytic Kerr variations at selected spins\\
+\code{final99} & 17 & Enlarged stationary basis at $0.99$\\
+\code{tight} & 4 & Additional high-spin resolution tests\\
+\midrule
+Total & 366 & One GR frequency and 15 complex derivatives per key\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary co-rotating run starts at radial order 32 with 9 to 15 angular coefficients depending on spin, contour angle $0.87$ and $168\times36$ quadrature. Its repeat uses radial order 38, two extra angular coefficients, angle $0.96$ and $204\times44$ quadrature. Both increase resolution at high spin. The outgoing response uses its own stationary fit. An additional contour with angle $0.91$, basis $36\times12$ or $36\times15$, and $190\times42$ quadrature checks zero spin and all eight endpoints of the four principal 220 brackets.
+
+For each key the catalog gives $w_0$ and real and imaginary parts of $h,d_+,d_-$ in the order of Table~\ref{basis}. Even plus is the reflection-even state. At $\chi=0$ reflection parity is related to spherical parity with a mode-dependent sign, so signed half-differences at different $m$ need not be identical even with identical unordered spectra. Odd plus uses a principal square root at each sample. When comparing odd spectra between nearby spins choose the sign giving the smaller distance to the preceding root. A discontinuity forced by the square-root cut has no intrinsic spectral meaning.
+
+\subsection{An example row}
+
+\begin{table}[htbp]
+\caption{Complex first derivatives in the selected 220 row at $\chi=0.853$. Here $w_0=0.62515426-0.07108142\ii$. Values are rounded for comparison. Odd plus is the stored root convention.}\label{onerow}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Insertion & $h$ & $d_+$ & $d_-$\\
+\midrule
+$C^3$ & $0.000445-0.201896\ii$ & $-0.034776-0.003708\ii$ & $-0.035666+0.400084\ii$\\
+$\odd$ & $0.013919+0.239357\ii$ & $0.013919+0.239357\ii$ & $-0.013919-0.239357\ii$\\
+$A^2$ & $-0.947284+1.446153\ii$ & $-6.105570+0.377656\ii$ & $-4.211002-2.514650\ii$\\
+$B^2$ & $-1.016121+1.362286\ii$ & $-6.219279+0.559253\ii$ & $-4.187037-2.165320\ii$\\
+$AB$ & $0.043800+0.047245\ii$ & $0.043800+0.047245\ii$ & $-0.043800-0.047245\ii$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row of Table~\ref{onerow} illustrates the distinction in \eqref{pair}. The two real shifts agree to within about $9\times10^{-4}$ but their imaginary parts differ by about $0.404$. The imaginary part of the even state nearly cancels between $d_{\rm av}$ and $h$. The odd cubic half-difference has a different phase. Neither quartic square is small in these units. All numbers are derivatives at the origin. In particular a large coefficient times a unit coupling should not be read as a perturbatively reliable finite change.
+
+
+\section{Direct sign brackets and the literature comparison}\label{cross}
+
+\subsection{Interpolation with the other component retained}
+
+Let $d_0,d_1$ be two complex values at spins $\chi_0,\chi_1$, sign-aligned for an odd pair. Write $f$ for the component being tested, either real or imaginary. Require $f(d_0)f(d_1)<0$ before forming
+\begin{equation}
+ t_*=\frac{f(d_0)}{f(d_0)-f(d_1)},\qquad
+ \chi_*=\chi_0+t_*(\chi_1-\chi_0),\qquad
+ d_*=d_0+t_*(d_1-d_0).
+ \label{secant}
+\end{equation}
+Keeping the entire interpolated $d_*$ makes a real crossing distinguishable from a vanishing splitting. The bracket endpoints in Table~\ref{brackets} are evaluated spins, and the endpoint values retain their signs. The secant is specified to help reproduce the interpolation. It has no certified continuum accuracy at the last digit.
+
+\begin{table}[htbp]
+\caption{Direct cubic brackets for 220 at fixed $M,J$. The two endpoint columns give the crossing component multiplied by $10^4$. The last column gives the unscaled surviving component. The $d_+$ rows concern the local high-spin region.}\label{brackets}
+\centering\small
+\begin{tabular}{@{}lcrrcl@{}}
+\toprule
+Test & $[\chi_0,\chi_1]$ & Left & Right & $\chi_*$ & Remaining\\
+\midrule
+$\Re h$ & $[0.2629,0.2631]$ & $-0.629001$ & $+1.275845$ & 0.262966 & $\Im h=+0.193223$\\
+$\Re h$ & $[0.8531,0.8533]$ & $+2.427046$ & $-1.613849$ & 0.853220 & $\Im h=-0.201414$\\
+$\Re d_+$ & $[0.8353,0.8355]$ & $+1.029305$ & $-2.786676$ & 0.835354 & $\Im d_+=-0.071903$\\
+$\Im d_+$ & $[0.8538,0.8541]$ & $-3.466439$ & $+9.196614$ & 0.853882 & $\Re d_+=-0.036576$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent angle-$0.91$ calculation gives the four secants $0.26296604$, $0.85322012$, $0.83535395$ and $0.85388212$. The largest even-cubic discrepancy across its nine completed samples relative to the primary grid is below $7\times10^{-10}$, and the maximum over operators is below $4\times10^{-8}$. The sampled minimum of $|h|$ on the primary 220 grid is $0.1261693$. Neither real crossing is a complex degeneracy. A small or vanishing real difference need not produce either an exceptional point or an isospectral pair. Symmetry and boundary conditions impose further requirements~\cite{weller,hu}.
+
+\begin{table}[htbp]
+\caption{Other real half-difference brackets. The first four entries use $C^3$ on 330 and 440. The remaining four use the additional 220 probe set, with locally aligned odd signs. Endpoint values are in units of $10^{-4}$.}\label{morecross}
+\centering\small
+\begin{tabular}{@{}llcrrrr@{}}
+\toprule
+Mode & Insertion & $[\chi_0,\chi_1]$ & Left & Right & $\chi_*$ & $\Im h_*$\\
+\midrule
+330 & $C^3$ & $[0.3280,0.3283]$ & $-1.6983$ & $+2.2903$ & 0.328128 & $+0.181581$\\
+330 & $C^3$ & $[0.8688,0.8691]$ & $+9.1132$ & $-7.8002$ & 0.868962 & $-0.249558$\\
+440 & $C^3$ & $[0.3502,0.3506]$ & $-3.1771$ & $+3.7424$ & 0.350384 & $+0.172608$\\
+440 & $C^3$ & $[0.8700,0.8704]$ & $+15.6560$ & $-22.1594$ & 0.870166 & $-0.306458$\\
+\tabline
+220 & $\odd$ & $[0.2601,0.2605]$ & $+1.9821$ & $-1.9278$ & 0.260303 & $-0.198977$\\
+220 & $\odd$ & $[0.8465,0.8471]$ & $+6.6374$ & $-6.5605$ & 0.846802 & $-0.253970$\\
+220 & $B^2$ & $[0.7205,0.7210]$ & $+11.1631$ & $-10.6154$ & 0.720756 & $+0.444477$\\
+220 & $AB$ & $[0.8341,0.8346]$ & $+6.4013$ & $-5.7476$ & 0.834363 & $-0.096453$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lower co-rotating sequence in Tables~\ref{brackets} and~\ref{morecross} moves toward $0.36154$ over these three multipoles. The upper sequence moves from $0.85322$ to about $0.87017$, away from $0.83153$. Three values cannot establish the trend at large $\ell$. Subleading terms can compete with a suppressed leading term, and the limit in which a root is followed need not be uniform in spin. No $A^2$ real half crossing was identified on the sampled 220 grid. No count of all possible roots between nodes is implied.
+
+\subsection{What was already in the public data}
+
+Pairing the two even-cubic files of Boyce and Santos~\cite{boyce} at revision \code{3a6bac1} gives the comparison in Table~\ref{prior}. Each file covers the same 96 spins. The interpolation uses adjacent tabulated opposite signs for a secant and a cubic spline on their grid for the second estimate. These columns are calculations from their public values. I do not attribute the printed root estimates to the original authors.
+
+\begin{table}[htbp]
+\caption{Earlier 220 data and direct refinement. The earlier intervals are rounded. The final column repeats the direct estimates of Table~\ref{brackets} to distinguish the two data sources.}\label{prior}
+\centering\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Component & Earlier interval & Earlier secant & Earlier spline & Direct secant\\
+\midrule
+$\Re h$ & $[0.25568,0.27462]$ & 0.262944 & 0.262968 & 0.262966\\
+$\Re h$ & $[0.85262,0.86044]$ & 0.853207 & 0.853220 & 0.853220\\
+$\Re d_+$ & $[0.82754,0.83617]$ & 0.835342 & 0.835354 & 0.835354\\
+$\Im d_+$ & $[0.85262,0.86044]$ & 0.853848 & 0.853882 & 0.853882\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier data also show real plus changes near $0.181$ and $0.977$ and an imaginary plus change near $0.451$. This is why the last two rows are described as local high-spin zeros. The discussion after Eq.~(6) of Ref.~\cite{boyce} already draws attention to a changing imaginary plus sign. Oscillations in a grand-canonical near-extremal calculation are a separate question because the held thermodynamic variables differ. Even an accurate interpolation of the older data would not test the independent derivation of the stationary insertion and pole normalization performed here.
+
+\section{Reflection, outgoing waves and a sensitivity minimum}\label{response}
+
+\subsection{Symmetric input}
+
+For an equatorially reflection-even perturbation, evolution in a reflection-preserving theory has no projection onto the odd sector. Consequently the selected shift of an even operator is $d_+$. An odd insertion mixes the sectors even when the initial state is symmetric. Let $z_{\rm out}$ be the ratio of the two reconstructed outgoing Weyl-scalar amplitudes in the direct and reflected basis, with reflected amplitude in the numerator. The ratio of the odd output functional to the even one is $(1-z_{\rm out})/(1+z_{\rm out})$. In a fixed handedness the first-order projected derivative is
+\begin{equation}
+ d_{\rm out}^{\rm odd}
+ =-\frac{T_0+T_1}{N_0-N_1}\,
+   \frac{1-z_{\rm out}}{1+z_{\rm out}}.
+ \label{out}
+\end{equation}
+To see the origin of the first factor, let the initial vector in the reflection basis be $(1,0)$. The term linear in the perturbation of its time evolution is proportional to the first column of the shift matrix. For an odd insertion only its lower entry $b_{-+}$ survives. Applying the output functional and dividing by its unperturbed even value gives \eqref{out}. This argument assumes a nonzero leading even output. Reversing handedness changes the odd response sign.
+
+The numerical test evaluates the conversion factor at offsets $115e^{0.81\ii}$ and $265e^{0.81\ii}$ from $r_+$ with $x=\pm0.23,\pm0.57$. The largest deviation from its eight-point mean is $6.78\times10^{-8}$ over the 21 spin samples. This tests the extraction of one particular curvature amplitude. The excitation problem has been studied by Silva and collaborators~\cite{sil,silb} and, for the inhomogeneous equations, Tambalo and collaborators~\cite{silc}. Metric reconstruction, tensor polarization and a detector response involve additional steps~\cite{wagle}. A scalar probe such as that of van der Steen et al.~\cite{steen} through spin $0.99$ does not replace the two gravitational sectors. Equation~\eqref{out} describes a symmetric input prescription, with no simulation of a merger.
+
+\subsection{Two fractional observables}
+
+For a selected complex derivative $d$ define
+\begin{equation}
+ u=\frac{\Re d}{\Re w_0},\qquad v=-\frac{\Im d}{\Im w_0},\qquad
+ S(\chi)=\sqrt{\left(\frac{u}{0.02}\right)^2+
+                   \left(\frac{v}{0.10}\right)^2}.
+ \label{sdef}
+\end{equation}
+Here $u,v$ are the derivatives of the fractional frequency and damping time. The minus sign follows by differentiating $-1/\Im\omega$. I use independent fractional error weights $(0.02,0.10)$ solely to define this norm. For the even cubic interpolate $u,v$ separately with a cubic spline through the 58 primary 220 samples. Minimize the resulting norm locally over $[0.835,0.854]$. For normalization evaluate the same interpolant on 1981 uniformly spaced spins on $[0,0.99]$ and take the median. Using the median of the input nodes would give extra weight to the densely sampled crossing intervals.
+
+\begin{figure}[htbp]
+\centering\plate{doublet}
+\caption{Two different tests of the even cubic interaction in the 220 mode. Panel (a) connects samples of the real and imaginary half-difference. The vertical guides locate the real crossings. Panel (b) shows the weighted fractional norm for the reflection-even state. The dashed lines mark the real and imaginary zeros of $d_+$, respectively. The filled marker is the minimum of the norm under the indicated weights.}\label{figdip}
+\end{figure}
+
+The result is $\chi_{\min}\simeq0.85262951$, $S_{\min}\simeq2.821046$ and $\smed\simeq25.548523$. Thus $S_{\min}/\smed=0.110419$ to six places, or \textbf{11.04\% for weights $(0.02,0.10)$}. A shape-preserving cubic interpolant gives $0.11041646$ at $0.8526257$. At $0.835$ the relative response is $0.39309$, and at $0.853$ it is $0.11077$. The bottom of the dip cannot be assigned to the whole interval between component zeros.
+
+For a local explanation approximate the two fractional derivatives by $u=p(\chi-\chi_f)$ and $v=q(\chi-\chi_\tau)$. With $U=p^2/\sigma_f^2$ and $V=q^2/\sigma_\tau^2$, completion of a square gives
+\begin{align}
+ \chi_{\rm lin}&=\frac{U\chi_f+V\chi_\tau}{U+V},\\
+ S_{\rm lin,min}^2&=\frac{UV}{U+V}(\chi_f-\chi_\tau)^2 .
+\end{align}
+The minimum moves toward whichever zero has larger weighted slope. For positive finite weights and two nonzero slopes, separation of the two zeros forces a nonzero linearized minimum. This local calculation explains the behavior in Fig.~\ref{figdip}. The quoted numerical result uses the interpolated functions, including curvature.
+
+\begin{table}[htbp]
+\caption{All five fractional responses at $\chi=0.853$ for the symmetric input, per unit dimensionless coupling. Odd entries use \eqref{out}. These are the responses in the outgoing calculation, which has its own resolution.}\label{allresponse}
+\centering
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Interaction & $\fshift$ & $\tshift$ & Selection\\
+\midrule
+$C^3$ & $-0.05563$ & $-0.05216$ & even state\\
+$\odd$ & $-0.28101$ & $+1.82932$ & outgoing projection\\
+$A^2$ & $-9.76650$ & $+5.31300$ & even state\\
+$B^2$ & $-9.94839$ & $+7.86779$ & even state\\
+$AB$ & $+0.02271$ & $-0.80171$ & outgoing projection\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular the odd cubic, both quartic squares and the mixed term all have nonzero responses at this spin. There is no five-operator null in Table~\ref{allresponse} and no universal spin gap follows. At zero spin, by contrast, the even-state $B^2$ response is consistent with zero. These observations concern single-operator derivatives. In a linear response fit to two real observables the $2\times5$ response matrix has rank at most two, leaving at least three unconstrained directions. Poor identification of simultaneous couplings is possible even at spins with large individual derivatives.
+
+\section{Numerical quality and adverse high-spin evidence}\label{quality}
+
+The largest selected calibration discrepancy is $4.81\times10^{-9}$. The maximum normalized first-Ricci residual is $6.96\times10^{-13}$ and the largest continued-fraction residual is $5.33\times10^{-13}$. The Ricci normalization uses a local maximum of metric jet components. These diagnostics check specific steps in a calculation with large cancellations. They do not measure error in the stationary correction at every point of the contour.
+
+For the repeated co-rotating samples below $0.9$, the maximum change in a cubic entry is below $2.3\times10^{-9}$ and the quartic change is below $9.0\times10^{-8}$. Recomputing the eight cubic secants for 220, 330, 440 and the even response changes them by less than $10^{-9}$. This agreement tests two discretizations at the same endpoints. Their common finite interpolation range remains a source of error.
+
+\begin{figure}[htbp]
+\centering\plate{diagnostics}
+\caption{Left, the five symmetric-input derivatives of Table~\ref{allresponse} on a common signed scale. Right, maximum absolute cross-run changes by interaction at $\chi=0.99$ for \code{sharp} versus \code{final99}. Filled marks restrict the maximum to positive $m$, open marks include every $m$. The connecting segments show how the maximum changes on enlarging the set of modes.}\label{figquality}
+\end{figure}
+
+At $\chi=0.99$ the stationary fit can have a relative residual of $2.29\times10^{-5}$. Switching from the finite Kerr parameter stencil to analytic derivatives changes one quartic by $2.65\times10^{-5}$. A separate background and contour stress test moves the $(4,-4)$ mixed quartic by $0.0539441$ despite good GR calibration. The hierarchy in Fig.~\ref{figquality} motivates retaining the failed comparisons as well as the selected numbers.
+
+\begin{table}[htbp]
+\caption{Comparisons at $\chi=0.99$. The maximum includes all available operator and branch entries with odd pairs aligned. The bases in parentheses are radial and angular orders. The last two comparisons cover $(4,-4),(2,-2),(3,0),(4,3)$.}\label{trials}
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Run & Comparison & Modes & Largest change\\
+\midrule
+\code{stress} $(39,17)$ & \code{allm} & 4 & $0.0539441$\\
+\code{sharp} $(44,19)$ & \code{final99} $(47,20)$ & 21 & $0.00429662$\\
+\code{check} $(43,18)$ & \code{final99} $(47,20)$ & 21 & $0.00245584$\\
+\code{verify99} $(49,20)$ & \code{final99} $(47,20)$ & 4 & $0.00461153$\\
+\code{tight} $(47,21)$ & \code{tighter} $(48,21)$ & 4 & $0.00054114$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For positive $m$ the \code{sharp} to \code{final99} discrepancy is at most $6.35\times10^{-7}$. In the two tight calculations the contour angles are $0.72$ and $0.76$. The $(4,-4)$ values of the $A^2$ half-difference are $-0.07834838-0.13394372\ii$ and $-0.07837871-0.13383801\ii$. Repeating either calculation at its own settings can reproduce its numbers while leaving a substantial difference between settings. There is no established monotone convergence rate. The present evidence does not separate truncation of the stationary solution from cancellation in the contour integral.
+
+\begin{table}[htbp]
+\caption{All twelve low-precision rows at $\chi=0.99$. Entries are the selected \code{repeat\_max\_abs} spreads, rounded to three significant figures. An axisymmetric row remains flagged even when its selected difference is small. A dash lies outside the multipole.}\label{twelve}
+\centering
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$\ell$ & $m=-4$ & $m=-3$ & $m=-2$ & $m=-1$ & $m=0$\\
+\midrule
+2 & --- & --- & $1.71\times10^{-5}$ & $1.25\times10^{-5}$ & $1.22\times10^{-6}$\\
+3 & --- & $6.55\times10^{-4}$ & $2.28\times10^{-4}$ & $2.64\times10^{-5}$ & $1.64\times10^{-6}$\\
+4 & $5.69\times10^{-3}$ & $1.26\times10^{-3}$ & $2.10\times10^{-4}$ & $5.44\times10^{-5}$ & $9.58\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Low-precision warning.} Treat all 12 rows with $\chi=0.99$ and $m\le0$ as low precision, including $m=0$. Table~\ref{twelve} gives selected spreads, not confidence intervals. For a key selected from \code{tight} the comparison includes \code{final99}, \code{tighter} and \code{verify99}. This explains why the largest displayed spread can exceed either of the last two pairwise comparisons in Table~\ref{trials}. A blank repeat field elsewhere indicates the absence of a designated repeat. The entire double-precision catalog carries no rigorous continuum error bars.
+
+
+\section{Illustrative toy translations only}\label{toy}
+
+\subsection{An example using published summaries}
+
+The LVK event and tests papers~\cite{gw,tests} supply the motivation for the following \emph{illustrative toy translation} for GW250114. The source-frame remnant mass is quoted as $62.7^{+1.0}_{-1.1}M_\odot$ and the spin as $0.68\pm0.01$. The joint fit gives fractional 220 frequency and damping-time changes $0.02^{+0.02}_{-0.02}$ and $-0.01^{+0.10}_{-0.09}$. For this exercise hold the two remnant parameters at their central values. There is no strain analysis. The marginal summaries do not encode the detector likelihood or its covariance.
+
+For one operator at a time let $g$ be its signed dimensionless coefficient, distributed uniformly on $[-1,1]$ before weighting. Take $u,v$ from the outgoing calculation at $\chi=0.68$ and use independent two-piece Gaussian weights. Define
+\begin{align}
+ r_f(g)&=ug-0.02,\qquad r_\tau(g)=vg+0.01,\\
+ s_\tau(g)&=\begin{cases}0.10&r_\tau(g)>0,\\0.09&r_\tau(g)\le0,\end{cases}\\
+ W(g)&=\exp\left[-\frac{1.64485363^2}{2}\left(
+   \frac{r_f(g)^2}{0.02^2}+\frac{r_\tau(g)^2}{s_\tau(g)^2}\right)\right].
+\end{align}
+The multiplier interprets the quoted widths as two-sided 90 percent widths of a Gaussian. With $p=4$ or 6 as in Sec.~\ref{charges}, solve
+\begin{equation}
+ \int_{-g_{90}}^{g_{90}} W(g)\dd g=0.9\int_{-1}^{1}W(g)\dd g,\qquad
+ L_{90}=(62.7)(1.476625\,{\rm km})\,g_{90}^{1/p}.
+ \label{toyquantile}
+\end{equation}
+Completing the square on either side of $r_\tau=0$ gives a second evaluation by differences of normal distribution functions. For the even cubic the two procedures give $g_{90}\simeq0.03371069$. A uniform length prior would give a different quantile even with the same weights.
+
+\begin{table}[htbp]
+\caption{Illustrative toy translations for GW250114 at fixed $62.7M_\odot$ and spin $0.68$, one operator at a time. No strain analysis. The final column is a length associated with the assigned weight function only.}\label{toytable}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Operator & $u$ & $v$ & $g_{90}$ & Toy $L_{90}$ (km)\\
+\midrule
+$C^3$ & $+0.41661$ & $-3.18019$ & 0.03371069 & 39.67\\
+$\odd$ & $-0.55706$ & $-1.19042$ & 0.05478551 & 44.79\\
+$A^2$ & $-3.35953$ & $+3.58242$ & 0.01029742 & 43.18\\
+$B^2$ & $-2.59094$ & $-1.73996$ & 0.01344140 & 45.15\\
+$AB$ & $+0.52022$ & $+2.84867$ & 0.03582390 & 53.16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The weight function omits remnant correlations, waveform generation, amplitude uncertainties and selection effects. The prior interval is a mathematical integration choice and does not certify perturbative control throughout its support. Ringdown constraints in higher-curvature theories were investigated by Silva, Ghosh and Buonanno~\cite{sgb} and by Maenaut et al.~\cite{mae} for rotating EFT spectra. For actual event analyses see Grimaldi et al.~\cite{grim}, V\"olkel and Franchini~\cite{vf}, and Chen, Wu and Guo~\cite{chen}. The inspiral analysis of Tao Zhu~\cite{zhu} distinguishes two cubic parameters and a quartic parameter. Direct comparison of numerical lengths requires an action, parameter and prior map. No ranking of observational bounds follows from Table~\ref{toytable}.
+
+\subsection{A hypothetical mass scaling}
+
+For an \emph{illustrative toy translation} for LISA only, assign a fractional 220 frequency precision of 1 percent at $10^6 M_\odot$ and keep the same spin. Equating the size of the even cubic frequency effect to the assigned precision gives
+\begin{equation}
+ (10^6)(1.476625\,{\rm km})
+ \left(\frac{0.01}{0.41660628}\right)^{1/4}
+ \simeq 581{,}218\,{\rm km}.
+\end{equation}
+This is a frequency-only scaling with no strain analysis, population model or LISA likelihood. Toubiana et al.~\cite{tou} study simulated space-based measurements under source and instrument assumptions. Bhagwat et al.~\cite{bha} address third-generation ground detectors. The assigned precision here is hypothetical and carries no detection forecast.
+
+\section{Verification and scope of the statements}\label{formal}
+
+\subsection{Formal algebra}
+
+Lean 4.37.1 accepts 142 distinct named theorems with zero \code{sorry} declarations. The axiom report has 141 entries depending on exactly \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The single remaining theorem, \code{enhancementQuartic}, depends only on \code{propext}. The companion proof contains the real-polynomial reductions, radical branch tests, equivalence of the two algebraic cones, coefficient identities and conditional inequalities for the conormal derivative.
+
+Some short proposition names describe a motivation. Their mathematical content is fixed by their types. For example, \code{noEscape} concludes $0\le P$ from $q>0$, $K\ge0$, $v<1$ and the reduced shell relation. The derivative condition is treated separately by \code{velocityBound} and \code{velocitySmall}. The theorem \code{dispersionCaveat} checks the numerical counterexample. Likewise \code{noJointNull} requires a supplied component inequality. No formal step proves that a measured QNM derivative satisfies such an inequality over an interval.
+
+The negative tests change 79 single-line algebraic statements and ten further propositions, including the radical branches, relative normalization, horizon sign and phase coefficients. The proof bodies are held fixed. All 89 renamed unchanged controls pass. All 89 changed statements are rejected in a collective run, and all 89 are rejected again with one separate invocation per declaration. The tests require diagnostic positions inside the changed declarations. A failed proof after a change shows sensitivity of that proof to the statement. Tactic failure alone does not establish falsity of the changed statement.
+
+\begin{table}[htbp]
+\caption{Evidence by calculation. The inclusion count multiplies 45 co-rotating GR problems by two truncations and two working precisions. The last row has no rigorous continuum enclosure.}\label{evidence}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Calculation & Count & Scope\\
+\midrule
+Formal statements & 142 & Algebra with stated hypotheses\\
+Changed propositions & $89+89$ & Collective and individual rejections\\
+Metric identities & 308 in 15 groups & Rational functions in a coordinate patch\\
+Direct action & 60 & Exact weighted equatorial expansions\\
+Transport and vertices & $65+5$ & Two-jets and on-shell contacts\\
+Ball quadrature & $8$ per precision & Specified pairs of scattering integrals\\
+GR boxes & $180/180$ & Truncated equations only\\
+Mode atlas & 366 & Numerical first derivatives at fixed charges\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent checks and their limits}
+
+The 308 component cancellations use $y=\ii v$ to rationalize the Carter computation over $\mathbb Q(r,v,\chi)$. The change of variable is invertible over the complexified field. Clearing denominators establishes identities where those denominators are nonzero. The interpretation of the resulting tensors, the integration by parts on vacuum waves, the WKB ordering and the boundary conditions remain analytic arguments outside Lean. The finite saddle checks, the off-equatorial samples and the interval arithmetic in Table~\ref{evidence} also run outside the proof kernel.
+
+For the catalog a second reader matches each unique spin and angular key to its selected numerical record. It compares all 15 complex entries, the unperturbed frequency, the odd pairing and the repeat and quality fields. The numerical products were rebuilt from fresh calculations with ordinary and optimized execution. In a separate regression test, 91 specified alterations of inputs, code, arguments or file inventory were rejected in each of three interpreter modes. These counts describe the tested cases. The package checks certificate digests before regenerating the compact products and compares them afterward. This protects the comparison against a removed conditional check or a partial file presented as a completed run. Neither a digest nor a second reading of the same records can discover a shared physical modeling error.
+
+\section{Conclusions}
+
+The transport contribution $-2EW$ changes the sign pattern of the equatorial cubic correction. With that term included, the two interior prograde cancellations follow from a quadratic in the radius. The additional endpoint suppression comes from conversion to time at infinity. The two-leg scattering calculation instead retains the extremal Mino numerators and gives the logarithmic residues in \eqref{logs}. The quartic calculation tests a real two-dimensional form. Its local determinant condition agrees with leading forward positivity once the singly and doubly counted mixed coefficients are distinguished.
+
+At finite angular momentum the complex data resolve the meaning of the crossings. In the 220 example, equating the two real frequencies leaves a sizable damping difference. Suppressing both fractional derivatives of the reflection-even state is a different test, with a weight-dependent minimum and substantial responses in other operators. The largest unresolved numerical question is how to control the stationary continuation for the nonpositive-$m$ modes near extremality. Connecting pole shifts to a specific physical signal also requires an excitation calculation. Neither improvement can be supplied by increasing the precision of the unperturbed GR root alone.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{Radial recurrence and the residual}\label{appfrac}
+
+The radial variable and exponents used in the continued fraction are specified here to fix the sign of the outgoing solution. Write $b_*=\sqrt{1-\chi^2}$, $r_\pm=1\pm b_*$, $\xi=(r-r_+)/(r-r_-)$ and $\sigma=(wr_+-\chi m/2)/b_*$. With $a_0=1$, the radial function up to a constant is
+\begin{equation}
+ R=e^{\ii w(r-r_+)}(r-r_-)^{1+2\ii w+\ii\sigma}
+ (r-r_+)^{2-\ii\sigma}\sum_{k\ge0}a_k\xi^k .
+\end{equation}
+In this appendix $A_s$ denotes the angular eigenvalue from \eqref{angular}. Put $d=(2w-\chi m)/b_*$. Substitution gives $\alpha_k a_{k+1}+\beta_k a_k+\gamma_k a_{k-1}=0$ with $a_{-1}=0$ and
+\begin{align}
+ \alpha_k&=(k+1)\big[k+3-\ii(2w+d)\big],\\
+ \beta_k&=-2k^2+\big[-2+4\ii((2+b_*)w+d/2)\big]k
+ +(16+8b_*-\chi^2)w^2-2\chi m w \notag\\
+ &\hspace{12mm} +1+2\ii w(2+b_*)-A_s+(4w+\ii)d,\\
+ \gamma_k&=(k-1)(k-1-6\ii w-\ii d)-1-8w^2+2\ii w-(4w+\ii)d .
+\end{align}
+For a truncation of length $n$, put $f_{n-1}=0$ and descend by
+\begin{equation}
+ f_{k-1}=-\frac{\gamma_k}{\beta_k+\alpha_k f_k},\qquad
+ F_r=\beta_0+\alpha_0 f_0 .
+\end{equation}
+The ratios $f_k=a_{k+1}/a_k$ recover the coefficients by products. Differentiating the backward recursion in $(w,A_s)$ alongside the angular elimination gives the two rows of $J$ in \eqref{inclusion}. A triple $(u,u_w,u_A)$ needs only ordinary product and quotient differentiation. For instance, if $z=u/v$, the derivative component is $(u_w-zv_w)/v$. The analytic recursion avoids differencing two nearly equal complex residuals in interval arithmetic.
+
+\section{Reconstruction at a quadrature point}\label{apphertz}
+
+For reproducibility the following formulas give the scaled Hertz map used in the numerical pairing. Set $s_\theta=\sqrt{1-x^2}$, $D_r=r^2+\chi^2$, $K_r=D_r w-\chi m$ and $\Psi=RS$. Define differential operators and scalar coefficients
+\begin{align}
+ \mathcal D&=\partial_r-\ii K_r/\Delta,&
+ \mathcal X&=(\chi w s_\theta-m/s_\theta-s_\theta\partial_x)/\bz,\\
+ \beta_*&=x/(2s_\theta\bz),&
+ \pi_*&=-\ii\chi s_\theta/\bz^2,\qquad \tau_*=-\ii\chi s_\theta/\Sigma .
+\end{align}
+In $(t,r,x,\phi)$ order use the covectors
+\begin{align}
+ l_a&=(-1,\Sigma/\Delta,0,\chi s_\theta^2),\\
+ m'_a&=(-\ii\chi s_\theta/\bz,0,-z/s_\theta,\ii D_r s_\theta/\bz).
+\end{align}
+The prime denotes a scaled tetrad leg. Write $U=(\mathcal X+4\beta_*+3\tau_*)\Psi$ and $V=(\mathcal D-3/z)\Psi$. The coefficients of $l_a l_b$, $m'_a m'_b$ and $l_a m'_b+m'_a l_b$ respectively are
+\begin{align}
+ h_{ll}&=-(\mathcal X+2\beta_*+\pi_*-\tau_*)U,\\
+ h_{mm}&=-(\mathcal D+1/z)V,\\
+ 2h_{lm}&=(\mathcal D+1/z-1/\bz)U+
+   (\mathcal X+4\beta_*-2\pi_*-\tau_*)V .
+\end{align}
+These expressions fix a common scale of the wave which cancels from the ratios in \eqref{even} and \eqref{odd}. To obtain the metric two-jet, expand the scalar factors through fourth degree at the quadrature point. For an equation $P f''+Q f'+H f=0$, the Taylor coefficient of degree $k+2$ follows by dividing the negative degree-$k$ residual with that coefficient omitted by $(k+1)(k+2)P_0$. This uses function and first derivative from the spectral representation. The curvature step takes actual second derivatives, hence twice the pure quadratic Taylor coefficients. A mixed $rx$ coefficient takes no such factor.
+
+The Einstein pairing, the direct density and the insertion of the stationary metric use identical contour nodes and Jacobians. This common quadrature makes channel comparisons meaningful. It also permits correlated errors, which is why the repeat calculations vary contour angle, stationary resolution and quadrature together.
+
+\raggedright
+\bibliographystyle{links}
+\bibliography{references}
+\end{document}

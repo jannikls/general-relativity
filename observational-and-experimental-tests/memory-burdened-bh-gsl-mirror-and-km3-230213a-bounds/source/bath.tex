@@ -1,0 +1,33 @@
+\figstyle
+\begin{tikzpicture}[x=5.1cm,y=4.5cm]
+\foreach \x in {0.5,0.75,1,1.25,1.5}{
+ \draw[guide] (\x,-.48)--(\x,.54);
+ \node[below] at (\x,-.48){$\x$};}
+\foreach \y in {-.4,-.2,0,.2,.4}{\draw[guide] (.4,\y)--(1.6,\y);\node[left] at (.4,\y){$\y$};}
+\draw[axis] (.4,.54)--(.4,-.48)--(1.6,-.48);
+\draw[axis] (.4,0)--(1.6,0);
+\draw[nav] (.4,-.05)--(1.6,.55);
+\draw[wine,dashed] (.4,-.4)--(1.6,-.1);
+\draw[axis,densely dotted,line width=1.15pt] (.4,-.45)--(1.6,.45);
+\node[text=physnavy] at (.78,.24){$J_1$};
+\node[text=rust] at (1.32,-.28){$J_2$};
+\node[text=slate,fill=white,inner sep=1pt] at (1.39,.17){$J_1+J_2$};
+\node at (1,.64){(a) Currents at $n_1=n_2=n$};
+\node at (1,-.66){Common occupation $n$};
+\end{tikzpicture}\hspace{.36cm}
+\begin{tikzpicture}[x=5.1cm,y=20cm]
+\foreach \x in {0.5,0.75,1,1.25,1.5}{\draw[guide](\x,-.04)--(\x,.19);\node[below] at (\x,-.04){$\x$};}
+\foreach \y in {0,.05,.10,.15}{\draw[guide](.4,\y)--(1.6,\y);\node[left] at (.4,\y){$\y$};}
+\draw[axis] (.4,.19)--(.4,-.04)--(1.6,-.04);
+\draw[axis] (.4,0)--(1.6,0);
+\begin{scope}
+\clip (.4,-.04) rectangle (1.6,.19);
+\draw[nav,domain=.4:1.6,samples=90] plot (\x,{.75*(\x-1)*ln(2*\x/(1+\x))});
+\draw[wine,dashed,domain=.4:1.6,samples=90] plot (\x,{(.5*\x-.25)*ln(2*\x/(1+\x))});
+\end{scope}
+\fill[rust] (.75,-.0192688) circle (1.85pt);
+\node[text=physnavy] at (.91,.116){$n_2=n_1$};
+\node[text=rust] at (1.15,.151){$n_2=1$};
+\node at (1,.212){(b) Total production $F$};
+\node at (1,-.081){First occupation $n_1$};
+\end{tikzpicture}

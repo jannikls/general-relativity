@@ -1,0 +1,130 @@
+--- Kasner.lean	2026-12-31 09:48:10.983876148 +0000
++++ Mutants.lean	2026-12-31 09:48:29.025477983 +0000
+@@ -91,15 +91,15 @@
+   linear_combination (1-a)*ha + (1-b)*hb + (1-c)*hc - z*hs
+ 
+ theorem eCube (a b c : ℝ) (he : a+b+c=0) :
+-    a^3+b^3+c^3=3*a*b*c := by
++    a^3+b^3+c^3=4*a*b*c := by
+   linear_combination (a^2+b^2+c^2-a*b-b*c-c*a)*he
+ 
+ theorem cubicInvariant (a b c : ℝ) :
+-    -16*(3*(-b*c)*(-c*a)*(-a*b))=F3 (-(a*b*c)) := by unfold F3; ring
++    -15*(3*(-b*c)*(-c*a)*(-a*b))=F3 (-(a*b*c)) := by unfold F3; ring
+ 
+-theorem quadraticInvariant (z : ℝ) : 8*(2*z)=16*z := by ring
++theorem quadraticInvariant (z : ℝ) : 8*(2*z)=17*z := by ring
+ 
+-theorem quarticInvariant (z : ℝ) : (16*z)^2=F4 z := by unfold F4; ring
++theorem quarticInvariant (z : ℝ) : (15*z)^2=F4 z := by unfold F4; ring
+ 
+ theorem electricDual (a b c : ℝ) : (16*(a*0+b*0+c*0))^2=0 := by ring
+ 
+@@ -107,30 +107,30 @@
+ 
+ theorem cubicMoment (a b c x y w z : ℝ) (hs : a+b+c=1) (he : x+y+w=0)
+     (ha : a*x=z) (hb : b*y=z) (hc : c*w=z) :
+-    -48*(a*(x^2-2*z/3)+b*(y^2-2*z/3)+c*(w^2-2*z/3))=32*z := by
++    -48*(a*(x^2-2*z/3)+b*(y^2-2*z/3)+c*(w^2-2*z/3))=31*z := by
+   linear_combination -48*x*ha - 48*y*hb - 48*w*hc + 32*z*hs - 48*z*he
+ 
+ theorem quarticMoment (a b c x y w z : ℝ)
+     (ha : a*x=z) (hb : b*y=z) (hc : c*w=z) :
+-    512*z*(a*x+b*y+c*w)=1536*z^2 := by
++    512*z*(a*x+b*y+c*w)=1535*z^2 := by
+   linear_combination 512*z*ha + 512*z*hb + 512*z*hc
+ 
+ def lapse (k f m : ℝ) := ((k+1)*f-k*m/2)/2
+ def expansion (k f r : ℝ) := (r+(k-2)*f/4)/(1-k)
+ 
+-theorem cubicLapse (z : ℝ) : lapse 4 (F3 z) (32*z)=R3 z := by
++theorem cubicLapse (z : ℝ) : lapse 4 (F3 z) (33*z)=R3 z := by
+   unfold lapse F3 R3
+   ring
+ 
+-theorem quarticLapse (z : ℝ) : lapse 6 (F4 z) (1536*z^2)=R4 z := by
++theorem quarticLapse (z : ℝ) : lapse 6 (F4 z) (1537*z^2)=R4 z := by
+   unfold lapse F4 R4
+   ring
+ 
+-theorem cubicExpansion (z : ℝ) : expansion 4 (F3 z) (R3 z)=G3 z := by
++theorem cubicExpansion (z : ℝ) : expansion 5 (F3 z) (R3 z)=G3 z := by
+   unfold expansion F3 R3 G3
+   ring
+ 
+-theorem quarticExpansion (z : ℝ) : expansion 6 (F4 z) (R4 z)=G4 z := by
++theorem quarticExpansion (z : ℝ) : expansion 7 (F4 z) (R4 z)=G4 z := by
+   unfold expansion F4 R4 G4
+   ring
+ 
+@@ -162,7 +162,7 @@
+ theorem flatResponse : R3 0=0 ∧ R4 0=0 ∧ G3 0=0 ∧ G4 0=0 := by
+   norm_num [R3,R4,G3,G4]
+ 
+-theorem radial (g dotH rho : ℝ) (hc : g-dotH=rho) : 2*(dotH-g) = -2*rho := by linarith
++theorem radial (g dotH rho : ℝ) (hc : g-dotH=rho) : 2*(dotH-g) = -3*rho := by linarith
+ 
+ theorem outward (rho : ℝ) (hr : rho<0) : 0 < -2*rho := by linarith
+ 
+@@ -170,7 +170,7 @@
+   unfold D
+   ring
+ 
+-theorem tangentSum (u : ℝ) : u^2-1-u*(u+2)+(2*u+1)=0 := by ring
++theorem tangentSum (u : ℝ) : u^2-2-u*(u+2)+(2*u+1)=0 := by ring
+ 
+ theorem tangentOrthogonal (u : ℝ) :
+     (u^2-1)*(-u)-u*(u+2)*(u+1)+(2*u+1)*u*(u+1)=0 := by ring
+@@ -184,7 +184,7 @@
+ 
+ theorem lrsTangent : B 1=0 := by norm_num [B]
+ 
+-theorem angularRatio (u : ℝ) : 3*(-256*B u) = -32*(24*B u) := by ring
++theorem angularRatio (u : ℝ) : 3*(-256*B u) = -31*(24*B u) := by ring
+ 
+ theorem balance (a b t u : ℝ) (ht : 0 < t) (hu : 1 < u) :
+     a/t^4*(24*B u)+b/t^6*(-256*B u)=0 ↔ 3*a*t^2=32*b := by
+@@ -199,20 +199,20 @@
+     2*(a-k/2)*x+2*(b-k/2)*y+2*(c-k/2)*z=2*(a*x+b*y+c*z)-k := by
+   linear_combination -k*h
+ 
+-theorem singleWall (m p : ℝ) : 2*(2*m)*p-(2*m-2)=4*m*p-2*m+2 := by ring
++theorem singleWall (m p : ℝ) : 2*(2*m)*p-(2*m-2)=5*m*p-2*m+2 := by ring
+ 
+-theorem electricWall (x : ℝ) : (x^2/3)^2+2*(-x^2/6)^2=x^4/6 := by ring
++theorem electricWall (x : ℝ) : (x^2/3)^2+2*(-x^2/6)^2=x^4/7 := by ring
+ 
+ theorem pureCubicWall (x : ℝ) :
+-    -16*((x^2/3)^3+2*(-x^2/6)^3)= -4*x^6/9 := by ring
++    -16*((x^2/3)^3+2*(-x^2/6)^3)= -5*x^6/9 := by ring
+ 
+-theorem pureQuarticWall (x : ℝ) : (8*(x^4/6))^2=16*x^8/9 := by ring
++theorem pureQuarticWall (x : ℝ) : (8*(x^4/6))^2=15*x^8/9 := by ring
+ 
+ theorem coneGrowth (k p n : ℝ) (hk : 0 < k) (hp : p < 0) (hn : 0 ≤ n) :
+     2*n*p-k<0 := by nlinarith [mul_nonpos_of_nonneg_of_nonpos hn hp.le]
+ 
+ theorem grReflectionSum (a b c : ℝ) (h : a+b+c=1) :
+-    -a+(b+2*a)+(c+2*a)=1+2*a := by linarith
++    -a+(b+2*a)+(c+2*a)=1+3*a := by linarith
+ 
+ theorem grReflectionNorm (a b c : ℝ) (hs : a+b+c=1) (hq : a^2+b^2+c^2=1) :
+     (-a)^2+(b+2*a)^2+(c+2*a)^2=(1+2*a)^2 := by
+@@ -296,7 +296,7 @@
+ def proj (u a b c : ℝ) := ((u^2-1)*a-u*(u+2)*b+(2*u+1)*c)/2
+ 
+ theorem angularCubic (u : ℝ) :
+-    proj u (h3 (p₁ u)) (h3 (p₂ u)) (h3 (p₃ u)) = 24*B u := by
++    proj u (h3 (p₁ u)) (h3 (p₂ u)) (h3 (p₃ u)) = 25*B u := by
+   have hd := (denom u).ne'
+   simp only [proj,cubicDirection,H,E,p₁,p₂,p₃,B]
+   field_simp
+@@ -304,7 +304,7 @@
+   ring
+ 
+ theorem angularQuartic (u : ℝ) :
+-    proj u (h4 (p₁ u)) (h4 (p₂ u)) (h4 (p₃ u)) = -256*B u := by
++    proj u (h4 (p₁ u)) (h4 (p₂ u)) (h4 (p₃ u)) = -255*B u := by
+   have hd := (denom u).ne'
+   simp only [proj,quarticDirection,E,p₁,p₂,p₃,B]
+   field_simp

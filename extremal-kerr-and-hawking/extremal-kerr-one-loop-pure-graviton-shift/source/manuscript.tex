@@ -1,0 +1,2315 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor,tikz}
+\definecolor{physnavy}{RGB}{20,48,92}
+\definecolor{wine}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={The finite in-out one-loop mass shift of extremal Kerr in four dimensions: a conditional pure-graviton evaluation}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\kk}{\kappa_2}
+\newcommand{\jcl}{\kappa_2^{(J)}}
+\newcommand{\jqu}{\kappa_2^{(j)}}
+\newcommand{\mi}{L_{\mathrm{mix}}}
+\newcommand{\me}{\mathcal M}
+\newcommand{\pa}{\partial}
+\newcommand{\bt}{\bar z}
+\newcommand{\zetaH}{\zeta}
+\newcommand{\tight}{\setlength{\tabcolsep}{5pt}\small}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\rnum}[2]{#1\,10^{#2}}
+\tikzset{axisline/.style={slate,line width=.65pt},guide/.style={slate!23,line width=.42pt},
+bluecurve/.style={physnavy,line width=1.05pt},redcurve/.style={wine,line width=1.05pt}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\title{The finite in--out one-loop mass shift of extremal Kerr in four dimensions\texorpdfstring{\\}{ }
+A conditional numerical and algebraic evaluation for a massless pure graviton}
+\author{Jannik Schilling}
+\affiliation{Independent researcher, \href{mailto:janniklschilling@gmail.com}{janniklschilling@gmail.com}}
+\date{January 1, 2027}
+\begin{abstract}
+We evaluate the finite complex coefficient of $\hbar/(GM)$ in the in--out extremal mass
+of an asymptotically flat Kerr black hole. We keep only a massless graviton with its gauge
+subtraction. The state is specified by vacuum scattering boundary conditions and a
+superradiant change of branch. In $G=c=M=1$ units, $a=1$ and $\Omega_H=1/2$.
+Conditional on the covariant interpretation of a co-rotating finite part and a positive
+low-mode phase, we find $\Re\jcl=-0.4240(4)$ at fixed classical spin.
+Writing $J=\hbar(j+1/2)$ adds $1/4$ once, giving $\Re\jqu=-0.1740(4)$
+at fixed quantum number. Both conventions give $\Im\kk\simeq-0.0404490$.
+The parenthesis is an empirical systematic estimate. Two of 27 fits with a free
+quadratic divergence lie outside that band. A massive-copy subtraction tests the
+real part at three cutoffs. For its specified local spin-two density we prove the
+offset $41/96$ by integration by parts and enclose it in two coordinates.
+A holomorphic normalization invisible to zero counts, a possible finite
+Green-function trace and nonuniform limits remain open. We obtain no certified
+continuum energy interval, unconditional sign theorem or proof of the rotating
+Weak Gravity Conjecture.
+\end{abstract}
+\maketitle
+
+\section{An energy defined by a vacuum amplitude}\label{sec:quantity}
+
+A mode can change the vacuum persistence probability without moving the real
+threshold by the same amount. Kerr supplies a particularly sharp example.
+The positive frequency at infinity and the frequency along a horizon generator
+have opposite signs on a finite interval. On this interval a logarithm of a
+scattering amplitude contributes its modulus to the imaginary energy and its
+phase to the real energy. A branch error of one turn can therefore leave a
+decay calculation unchanged and spoil a mass calculation.
+
+Let $M_0(J)=\sqrt{J/G}$ for $J>0$ with $c=1$. We use the long-time phase
+$\exp(-\ii E\mathcal T/\hbar)$ and extract the coefficient linear in the
+asymptotic time $\mathcal T$ from the relative in--out logarithm. The convention
+at fixed classical angular momentum is
+\begin{equation}
+ E_{\rm ext}^{\rm io}(J)=M_0(J)+\frac{\hbar}{GM_0(J)}\jcl+
+ O\left(\frac{\hbar^2}{G^2M_0(J)^3}\right).
+ \label{eq:mass}
+\end{equation}
+The expansion specifies the order under consideration. It assumes that such
+a term can be isolated. Subsequent dimensionless frequencies are in units of
+$(GM_0)^{-1}$. In the numerical formulas $G=c=M_0=1$, the outer horizon is
+at $r=1$, the Kerr parameter is $a=1$ and $k=\omega-m\Omega_H=\omega-m/2$.
+
+\subsection{State, reference and finite part}
+
+The in state has empty incident scattering channels, with positive frequency
+defined by $\omega$ at infinity and by $k$ at the horizon. The out state is
+the corresponding outgoing vacuum. More precisely, we implement this choice
+by an imaginary-axis logarithm of the incident coefficient for horizon-ingoing
+data, and the change to the outgoing coefficient across $0<\omega<m/2$
+for $m>0$. Flux factors and phase lifts are specified below.
+This operational definition avoids assuming a thermal equilibrium state on the
+rotating exterior. A stationary prescription for the degenerate horizon is an
+input to the comparison. Establishing its equivalence to a specified limiting
+state from the subextremal problem would require a separate argument.
+
+The reference in the separated calculation consists of the channel factors
+removed from the Jost coefficients, the angular finite parts of the tabulated
+logarithms, and a local subtraction. We take the constant term of a co-rotating
+Gaussian split, with the tabulated local coefficients restored. A second
+prescription cancels five mass moments, subtracts a large-mass contribution
+and restores the mass-independent local term. We compare their real parts.
+We take the imaginary part directly from the massless band. Only two
+radiative polarizations of the graviton enter the target. Scalar rows are used
+to improve subtraction, and matter rows test the implementation.
+
+With the positive lift of the exceptional phase and the spin conversion in
+Sec.~\ref{sec:quarter}, the conditional numerical conclusions are
+\begin{equation}
+ \Re\jcl=-0.4240(4),\qquad \Re\jqu=-0.1740(4),\qquad
+ \Im\jcl=\Im\jqu\simeq-0.0404490 .
+ \label{eq:headline}
+\end{equation}
+The last equality between conventions holds through this order.
+The quoted systematic scale $0.0004$ describes sensitivity within the proposed
+prescription. It gives no allowance for an omitted finite functional.
+Table~\ref{tab:summary} separates the evidence behind the digits.
+
+\begin{table}[htbp]
+\caption{\label{tab:summary}Conditional in--out coefficients of $\hbar/(GM)$ for the
+pure graviton. Real entries use the co-rotating convention or its proposed
+massive-copy match. Each $j$ entry includes the one real quarter.
+The last row is a finite massless sum common to both spin labels.}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Construction & Fixed $J$ & Fixed $j$\\
+\midrule
+Decimal, free quadratic, median & $-0.42404648$ & $-0.17404648$\\
+Decimal, prescribed quadratic, median & $-0.42400001$ & $-0.17400001$\\
+Binary, free quadratic, median & $-0.42406497$ & $-0.17406497$\\
+Massive copies, $q_{\min}=12$ & $-0.42434763$ & $-0.17434763$\\
+Massive copies, $q_{\min}=17$ & $-0.42413792$ & $-0.17413792$\\
+Massive copies, $q_{\min}=24$ & $-0.42407689$ & $-0.17407689$\\
+\midrule
+Imaginary, 48 azimuthal rows & \multicolumn{2}{c}{$-0.04044897294288635$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How to read the calculation}
+
+There are four logically different results. A Laurent identity gives the
+value of a local integral for every reader who accepts elementary integration
+by parts. Interval quadrature bounds that same integral without using the
+identity. A numerical calculation evaluates sums and regressions on stored
+mode tables. The proposed identification of their constant term with
+Eq.~\eqref{eq:mass} requires analytic hypotheses. Even an arbitrarily sharp
+bound at the second step would leave the last two steps open.
+
+A useful way to track the ambiguity is to write a candidate physical
+coefficient as
+\begin{equation}
+ \jcl=\kk^{\rm sep}+\delta_{\rm norm}+\delta_{\rm trace}
+     +\delta_{\rm ends}+\delta_{\rm lim}.
+\end{equation}
+This is bookkeeping for possible changes in a calculation, without a claim
+that the four terms admit independent invariant definitions. The tests below
+compare representations of $\kk^{\rm sep}$. For example, a multiplicative
+normalization common to both boundary conditions could disappear from the
+band and survive in the axis term. Agreement in the last row of
+Table~\ref{tab:summary} would then say little about the real shift.
+
+\section{Which part of a Kerr determinant is being measured?}
+
+\subsection{A finite energy and two kinds of logarithms}
+
+For a Euclidean comparison suppose, provisionally, that a partition function
+at fixed spin has an expansion
+\begin{equation}
+ \log Z=-\beta(E_0+\delta E)+S_0+\alpha\log(A_H/G\hbar)
+           +\gamma\log(T/T_q)+o(1).
+ \label{eq:thermal}
+\end{equation}
+The coefficient of $\beta$ can vary while both logarithmic coefficients stay
+fixed. Even extracting it from a well-defined thermal answer would leave
+the continuation to the vacuum amplitude to be specified. This distinction
+is particularly important for the power of temperature in a graviton
+partition function.
+
+Arnaudo, Bonelli and Tanzini~\cite{abt} compute Kerr mode determinants and
+obtain a near-extremal graviton factor of the form $T_H^{3/2}Z_{\rm EK}$.
+Their Eqs.~(13), (27)--(30), (43)--(44) and (68) give a direct point of
+comparison. One would have to extract the extensive time dependence in
+the extremal factor, match the reference and the treatment of the low
+harmonics, and continue the superradiant channels to compare with
+Eq.~\eqref{eq:mass}. Their scalar examples in Kerr--de Sitter and
+Schwarzschild--(anti-)de Sitter~\cite{abt1} and their work on near-extremal
+Kerr--(anti-)de Sitter limits~\cite{abt2} involve other boundary problems.
+Mukherjee~\cite{muk} treats scalar and vector determinants and leaves a
+graviton extension open. Kapec, Law and Toldo~\cite{klt} calculate in BTZ
+and discuss how a Kerr extension might work.
+
+In the quasinormal-mode product of Denef, Hartnoll and Sachdev~\cite{dhs}
+the holomorphic factor and its large-parameter matching matter precisely
+when one seeks a finite answer. Arnold, Szepietowski and Vaman~\cite{asv}
+develop the fixed-momentum heat-kernel regularization. A fixed-$m$ matching
+argument here faces an extra limit. At large frequency the significant
+range of $m$ grows as the cutoff grows. A small remainder at every fixed
+$m$ can give an order-one energy after summation.
+
+\subsection{Low modes and ensemble dependence}
+
+Kapec, Sheta, Strominger and Toldo~\cite{ksst} and Rakic, Rangamani and
+Turiaci~\cite{rrt} find the low-temperature logarithm with coefficient
+$3/2$. The rotational modes entering the $154/180$ area logarithm in the
+latter convention illustrate the role of mode counting. The discussion
+following their Eq.~(3.37) leaves room for a shift of the ground energy.
+Banerjee, Guha and Saha~\cite{bgs} revisit the pole and normalizability
+issue. These questions recur when a perturbation that is pure gauge
+locally changes boundary data.
+
+Kolanowski, Marolf, Rakic, Rangamani and Turiaci~\cite{kmrrt} exhibit a
+separate extremal energy term in their BTZ example, Eq.~(2.15). Their
+full-geometry tests help distinguish effects of the throat from the
+conditions imposed outside it. In the charged static problem and its
+small-spin extension one can similarly distinguish the threshold in a
+density of states from an additional mass renormalization~\cite{it}.
+The universality analysis of Pando Zayas and Zhang~\cite{pz}, mode lifting
+by Cheng and Liu~\cite{liu}, throat projection by Cabo-Bizet, Dimitrov,
+Martelli and Ruggeri~\cite{cabo} and the generalized Schwarzian
+description of C\'ardenas, Cuevas-Tapia and Trespalacios~\cite{cct} give
+ways of isolating low-energy degrees of freedom. Matching to the exterior
+is essential for the finite scattering observable here. The question of
+dynamical access to extremality studied by Turiaci and Wu~\cite{tw} adds a
+state-preparation issue to such a comparison.
+
+\subsection{Scattering data and the meaning of the imaginary part}
+
+We use the separated equations of Teukolsky~\cite{teuk,teuk2} and the
+scattering interpretation of Teukolsky and Press~\cite{tp}. The distinction
+between incident and outgoing vacua in Kerr is central to the quantum
+problem~\cite{unruh}. For the time dependence chosen above, the squared
+amplitude includes
+\begin{equation}
+ \exp(2\mathcal T\,\Im E/\hbar).
+\end{equation}
+A negative imaginary part has the sign of vacuum decay. A number spectrum
+instead weights the occupation of each final channel. For example, a
+bosonic channel with mean pair number $n$ and a geometric distribution has
+vacuum probability $(1+n)^{-1}$. Its contribution to minus the logarithm
+of persistence is $\log(1+n)$, whereas its contribution to the mean
+particle number is $n$. An energy flux would include a frequency weight too.
+
+Page's nonrotating and rotating emission calculations~\cite{page,page2}
+and the review of superradiance by Brito, Cardoso and Pani~\cite{bcp}
+provide useful benchmarks for scattering conventions. Peak amplification
+and a sum of logarithms over a frequency band have different measures.
+Recent work on near-extremal Kerr--Newman emission~\cite{mmp}, rotating
+evaporation and absorption~\cite{luo} and greybody factors with Schwarzian
+corrections~\cite{bpt} sharpens the need to specify the ensemble and
+asymptotic states. We infer no outgoing helicity flux from the vacuum
+amplitude.
+
+
+\section{From Lorenz gauge to two radiative factors}\label{sec:quot}
+
+\subsection{Maps on the vacuum solution space}
+
+Write $K$ for the gauge map and $D$ for trace-reversed divergence. In the
+curvature convention used for the numerical test,
+\begin{align}
+ (K\xi)_{ab}&=\nabla_a\xi_b+\nabla_b\xi_a,&
+ (Dh)_b&=\nabla^a(h_{ab}-g_{ab}h^c{}_c/2),\\
+ (\Delta_L h)_{ab}&=\Box h_{ab}+2R_{acbd}h^{cd},&
+ B&=\Box_1 .
+\end{align}
+On a Ricci-flat background the differential identities are
+\begin{equation}
+ \Delta_L K=KB,\qquad D\Delta_L=BD,\qquad DK=B.
+ \label{eq:maps}
+\end{equation}
+For instance the trace part in $DK$ cancels the gradient of
+$\nabla\cdot\xi$ after commuting derivatives, leaving a Ricci contraction
+which vanishes. The operator $\mathcal E=\Delta_L-KD$ then obeys
+$\mathcal E K=0$ and $D\mathcal E=0$. These are local implications. Even
+$D$ acting on a smooth solution can change the leading order of a radial
+boundary expansion.
+
+At a generic separated frequency the proposed filtration of homogeneous
+metric solutions $\mathcal H$ is
+\begin{equation}
+ 0\ \subset\ K\ker B\ \subset\ \mathcal H\cap\ker D\ \subset\ \mathcal H .
+ \label{eq:filtration}
+\end{equation}
+For a boundary connection matrix one needs a filtration on each space
+of asymptotic data as well. If the induced maps on the extreme quotients
+are both the vector connection, their determinants cancel the two
+Faddeev--Popov factors in the doubled logarithm. The doubled convention
+means that a real boson contributes $\log\det$ before the common half is
+restored.
+
+\begin{proposition}\label{prop:tri}
+Consider finite bases adapted to \eqref{eq:filtration} at two ends. Suppose
+the connection preserves the filtration and its diagonal blocks, in these
+bases, are $V$, $T$ and $V$. If $V$ is invertible, the quotient of the
+connection determinant by $(\det V)^2$ is $\det T$.
+\end{proposition}
+\begin{proof}
+Expand along the columns of the smallest subspace. By the zero lower
+blocks every nonzero permutation sends those columns to the corresponding
+rows. Expansion on the remaining quotient gives the product
+$\det V\det T\det V$. Division is allowed under the stated hypothesis.
+\end{proof}
+
+To put $T=T_+\oplus T_-$ requires two independent radiative data maps
+after complexification. They need inverses on the quotient and compatible
+normalizations at the two ends. Even for a finite connection, rescaling
+the basis at only one end changes the determinant. This is why the
+statement specifies bases.
+
+\subsection{Reconstruction and completion}
+
+Wald's 1973 analysis of the kernel for well-behaved Kerr perturbations
+\cite{wald} and his 1978 adjoint construction~\cite{wald2} have different
+uses here. The kernel enters injectivity after parameter variations are
+removed. The adjoint identity builds solutions. In the notation of
+Green, Hollands and Zimmerman~\cite{ghz}, $OT=S\mathcal E$ leads formally to
+$\mathcal E^\dagger S^\dagger=T^\dagger O^\dagger$. Applying the resulting
+construction to boundary spaces requires evaluating the boundary pairing
+discarded by formal adjunction. Hollands and Toomani~\cite{ht}, in particular
+Theorem~4 and Appendix~K, make explicit the role of decay, zero modes, gauge
+and source terms.
+
+Dolan, Kavanagh and Wardell~\cite{dkw} construct vacuum solutions in
+Lorenz gauge, including gauge sectors and completion pieces. Their
+zero-frequency qualification matters for this application.
+Dolan, Durkan, Kavanagh and Wardell~\cite{ddkw} treat circular equatorial
+orbits. Wardell, Kavanagh and Dolan~\cite{wkd} address sourced metric
+perturbations. A vacuum pure gauge characterization cannot simply be
+applied across a source. The determinant comparison requires control of
+the solution spaces for complex frequency, including what happens as
+their asymptotic exponents coalesce.
+
+\subsection{Boundary normalizations and exceptional frequencies}
+
+Let $\kappa_H$ denote surface gravity, reserving $\kk$ for the energy
+coefficient. Define
+\begin{equation}
+ f_n=-\ii k+n\kappa_H,\qquad
+ (u,v,w,x)=(f_{-1},f_0,f_1,f_2).
+\end{equation}
+For the assigned horizon diagonals, multiplication gives
+\begin{equation}
+ (vw^2x)(vu)^2=(uv^2w)(xwvu)=u^2v^3w^2x .
+ \label{eq:horizon}
+\end{equation}
+The last factor $xwvu$ in the middle expression is the one-way
+Starobinsky normalization. Its infinity analogue is a fourth power.
+The polynomial form of \eqref{eq:horizon} survives a zero of a diagonal
+entry. A ratio inferred by division need not extend there.
+
+For the low azimuthal sectors the proposed continuous factors are
+$f_2f_1/(f_0f_{-1})$ at $|m|=1$ and $(f_2/f_{-1})^2$ at $m=0$.
+Both tend to one at fixed nonzero $k$ as $\kappa_H\to0$. On a path
+$k=\lambda\kappa_H$ the former becomes
+\begin{equation}
+ \frac{(2-\ii\lambda)(1-\ii\lambda)}
+ {(-\ii\lambda)(-1-\ii\lambda)}.
+ \label{eq:boundarylayer}
+\end{equation}
+The limiting value now depends on $\lambda$. This elementary example
+does not determine the contribution of the narrow region to the energy.
+It locates a place where a pointwise proof would be inadequate.
+
+A change between outgoing and incoming components at infinity carries
+a further orientation sign. In the proposed counting it is
+$(-1)^{N_0-N_2}$ with $N_s$ the number of angular levels starting at
+$\max(s,|m|)$ and ending at a common cutoff. The difference is two at
+$m=0$, one at $|m|=1$ and zero beyond. The sign thus distinguishes the
+middle case even when all the continuous ratios have become unity. Its
+logarithm needs a branch.
+
+\section{The choice of spin label}\label{sec:quarter}
+
+\subsection{A sign leaves an integer ambiguity}
+
+For $m=1$ the band has length $1/2$. Lifting a minus sign to a phase
+$(2n+1)\pi$ gives the following real contribution under the band measure,
+\begin{equation}
+ \int_0^{1/2}\frac{(2n+1)\pi}{2\pi}\dd\omega=\frac{2n+1}{4}.
+ \label{eq:odd}
+\end{equation}
+The lifts $n=0,-1$ differ by a half. Numerically resolving the sign of a
+determinant ratio to many digits does nothing to separate these lifts.
+
+We choose the positive lift appropriate to the adopted rest-energy and
+spin convention. In units of $\hbar$ the lowering mode at the top of a
+spin multiplet has squared norm $2j$, by the angular momentum commutator.
+Its cost in $E-\Omega J$ is $+\Omega$ at fixed energy. Counting the two
+centre-of-mass costs with their continued signs gives
+\begin{equation}
+ \frac12\left[\Omega+(\ell_{\rm box}^{-1}+\Omega)
+                     +(\ell_{\rm box}^{-1}-\Omega)\right]
+       =\frac{\Omega}{2}+\ell_{\rm box}^{-1}.
+\end{equation}
+As the box is removed this leaves $+1/4$ at $\Omega=\Omega_H$.
+The signed continuation through a zero of a box frequency is a premise.
+Taking an absolute value there changes the answer. We do not construct
+a complete rotating box boundary problem here.
+
+\subsection{Expansion at fixed quantum number}
+
+There is an independent way to see the arithmetic. For $x>0$ the sum of
+weights near the top of a large multiplet satisfies
+\begin{equation}
+ \sum_{n=0}^{2j}\ee^{x(j-n)}
+ =\frac{\ee^{x(j+1/2)}}{2\sinh(x/2)}
+      (1-\ee^{-x(2j+1)}).
+\end{equation}
+Assigning the denominator to an oscillator places $j+1/2$ in the classical
+exponent. With $J=\hbar(j+1/2)$ and $M_j=\sqrt{\hbar j/G}$, expansion at
+large $j$ gives
+\begin{align}
+ M_0(\hbar j+\hbar/2)&=M_j+\frac{\hbar}{4GM_j}
+                    +O\left(\frac{\hbar^2}{G^2M_j^3}\right),\\
+ \jqu&=\jcl+\tfrac14 .
+ \label{eq:quarter}
+\end{align}
+Changing the mass in the denominator of the one-loop term affects the
+next order. The quarter is real. Equation~\eqref{eq:odd} with $n=0$ and
+Eq.~\eqref{eq:quarter} describe the same assignment of the exceptional
+sector. Counting both would add a spurious second quarter. At fixed
+classical $J$ we leave it out.
+
+\section{Local heat traces and a proposed spin-two density}\label{sec:local}
+
+\subsection{The operator matters}
+
+Araneda's work on conformal geometry and the Teukolsky connection
+\cite{ar,ar2} and the Euclidean results of Biquard and Ozuch~\cite{bo}
+and Andersson, Araneda and Dahl~\cite{aad} motivate comparisons using
+complex structures. The signature and the domain matter for such
+comparisons. In particular, Green, Krasnov and Shaw~\cite{gks} already
+identify the spin-two potential mismatch, in Eq.~(67) and the discussion
+after Eq.~(121). The curvature multiplier is $1$ in the construction
+they analyze and $3/2$ in the desired Teukolsky operator. Agreement of
+derivative terms leaves this discrepancy.
+
+In the translation used here write the operator as $-(\nabla_{\cal A}^2+E)$.
+The candidate outer lines of a $z^4$-twisted self-dual Weyl operator have
+$E/\Psi_2=-10$. Adding $+6\Psi_2$ to the operator gives $E/\Psi_2=-16$,
+as required by the proposed $-4s^2\Psi_2$ at spin two. The sign follows
+from the overall minus. We take this translation as an input. An
+identification of connections along the entire conformal path, their
+measures and the endpoint terms would be stronger.
+
+\subsection{Three normalizations of a local trace}
+
+We strip the common factor $(4\pi)^{-2}$ from the heat coefficient.
+Write $\mathcal R^2=R_{abcd}R^{abcd}$ and $\mathcal F$ for the curvature
+of the bundle connection. With the convention of
+Vassilevich~\cite{vas}, Eq.~(4.28), the nonderivative Ricci-flat terms are
+\begin{equation}
+ a_4=\tr\left(\frac{I}{180}\mathcal R^2+
+       \frac1{12}\mathcal F_{ab}\mathcal F^{ab}+\frac12 E^2\right).
+ \label{eq:heat}
+\end{equation}
+A local total derivative in a weighted integral need not integrate to
+zero. Equation~\eqref{eq:heat} is used here for its bulk curvature
+coefficient only. The arbitrary-spin and quantized gravity calculations
+of Christensen and Duff~\cite{cd,cd2} are part of the heat-coefficient
+background to this comparison.
+
+For the raw paired helicity polynomial one finds
+\begin{equation}
+ H(s)=2-30s^2+60s^4,\qquad H(2)=2-120+960=842 .
+\end{equation}
+The proposed Lorenz combination in the same integer units is
+\begin{equation}
+ H(2)-7\cdot90=842-630=212 .
+ \label{eq:lorenz}
+\end{equation}
+A way to check the second number without invoking a helicity assignment
+uses the real symmetric tensor bundle. Its rank is ten and two vector
+ghosts remove eight. For a skew matrix $W$ acting on a four-dimensional
+vector space, put $U=W\otimes I+I\otimes W$. Inserting the symmetrizer
+$(I+\mathrm{swap})/2$ into $\tr U^2$ gives $6\tr W^2$. The full tensor
+trace is $8\tr W^2$ and the swap contributes $4\tr W^2$ before division
+by two. Thus the vector and symmetric connection traces in units of
+$\mathcal R^2$ are $-1$ and $-6$.
+
+For the endomorphism $h_{ab}\mapsto 2R_{acbd}h^{cd}$ the squared trace
+on symmetric tensors is $3\mathcal R^2$. One can check it by contracting
+with the same symmetrizer. The direct contraction gives $2\mathcal R^2$
+and the exchanged contraction gives $\mathcal R^2$ by the cyclic identity.
+The integer calculation in \file{traces.py} tests the ten basis tensors
+from the two trace-free symmetric Hodge blocks, the rank of their Gram
+matrix and all 100 ordered pairings. A second construction obtains the
+Ricci kernel from the full curvature space and checks 55 unordered
+polarizations. The resulting coefficient is
+\begin{equation}
+ \frac{a_4^{\rm grav}}{\mathcal R^2}
+ =\frac{10-8}{180}+\frac{-6+2}{12}+\frac32
+ =\frac{53}{45}=\frac{212}{180}.
+ \label{eq:a4}
+\end{equation}
+
+The photon changes that last numerator by $-13$. In particular,
+Bhattacharyya, Panda and Sen~\cite{bps}, Charles and Larsen~\cite{cl} and
+Karan and Panda~\cite{kp} concern the Einstein--Maxwell sector in this
+comparison. The Ricci-flat $199/180$ of Eq.~(3.32) in Ref.~\cite{kp}
+includes both fields. Sen's rotating extremal result~\cite{sen} has a
+nonzero-mode coefficient $424/90$ multiplying the logarithm of a length,
+then a metric zero-mode subtraction of four. Dividing the difference by
+two gives $64/180$ multiplying the logarithm of area. The nonextremal
+analysis~\cite{sen2} has different ensemble and zero-mode conditions.
+None of these conversions determines a finite energy of order $1/M$.
+
+\subsection{Specification of the integral}
+
+Use $u=\cos\theta$ and the exterior strip
+$\mathcal S=\{r\geq1,\ -1\leq u\leq1\}$. In the local calculation only,
+write
+\begin{equation}
+ z=r-\ii u,\quad \bt=r+\ii u,\quad
+ w=z^{-1},\quad v=\bt^{-1},\quad \Sigma=z\bt,\qquad
+ \int_{\mathcal S} f=\int_1^\infty\!\dd r\int_{-1}^1\! f\dd u .
+\end{equation}
+The logarithm is principal. Reflection in $u$ conjugates the integrand.
+The proposed correction from the massive reference to the radiative
+pair is the following specific functional,
+\begin{align}
+ \me_2&=\frac{1}{16\pi}\int_{\mathcal S}\Sigma\log z\,\cD_2 ,
+  \label{eq:functional}\\
+ 3\cD_2&=-112w^4+240w^5+328w^4v+104w^2v^3 \notag\\
+ &\quad +1584w^6-240w^5v-320w^4v^2-208w^3v^3
+        -96w^2v^4+48v^6+416w^4v^3 .
+ \label{eq:density}
+\end{align}
+Grouping by total degree will permit a radial integration before any
+numerical quadrature. The least degree is four, so the weighted
+integrand is $O(r^{-2}\log r)$ uniformly at large $r$. There is no
+singularity of this Laurent polynomial at the horizon or the poles.
+This elementary regularity of the displayed formula says nothing about
+individual terms prior to a reduction of a gauge-field trace.
+
+
+\section{An exact evaluation by two divergences}\label{sec:proof}
+
+\subsection{Logarithmic moments on the exterior strip}
+
+Define
+\begin{equation}
+ L=\int_{\mathcal S}\Sigma z^{-6}\log z,\qquad
+ \mi=\int_{\mathcal S}\Sigma\bt^{-6}\log z,\qquad
+ I_0=\int_{\mathcal S}\Sigma z^{-4}(1-w-v)^2.
+ \label{eq:moments}
+\end{equation}
+The placement of the bar in $\mi$ is significant. Conjugating both
+the power and the logarithm would reproduce $L$.
+
+\begin{lemma}\label{lem:mom}
+The three moments in Eq.~\eqref{eq:moments} are $\pi/48,-\pi/96,\pi/8$,
+respectively.
+\end{lemma}
+\begin{proof}
+Integration at fixed $u$ uses $\bt=z+2\ii u$. Define
+\begin{align}
+ F(n)&=\int_{-1}^1(1-\ii u)^{-n}\dd u
+   =2^{1+(1-n)/2}\frac{\sin((n-1)\pi/4)}{n-1},\\
+ J(p)&=\int_{\mathcal S}\bt z^{-p}
+   =\left(\frac1{p-2}-\frac2{p-1}\right)F(p-2)
+                    +\frac2{p-1}F(p-1).
+ \label{eq:J}
+\end{align}
+The value at $n=1$ is the continuous extension. In the radial primitive
+the term with $2\ii u$ contributes $2[F(p-1)-F(p-2)]/(p-1)$,
+which fixes the relative sign in \eqref{eq:J}. Evaluating gives
+$J(3)=1$, $J(4)=1/6$ and $J(5)=0$. In a half-unit neighborhood of
+$p=5$ the differentiated integrand is bounded by a constant times
+$r^{-7/2}(1+\log r)$. We can differentiate and obtain $L=-J'(5)=\pi/48$.
+
+Introduce $z=\rho\ee^{-\ii\alpha}$ with $|\alpha|\le\pi/4$. The radius
+runs from $\sec\alpha$ to $1/|\sin\alpha|$, with the upper limit
+interpreted at zero by continuity of the integral. The Jacobian is
+$\rho$ and
+\begin{equation}
+ \int_{\sec\alpha}^{1/|\sin\alpha|}\rho^{-3}\dd\rho
+  =\tfrac12\cos(2\alpha).
+\end{equation}
+Conjugate $\mi$, which is real by reflection. The difference of the
+logarithms is $-2\ii\alpha$. Taking the even part yields
+\begin{equation}
+ L-\mi=2\int_0^{\pi/4}\alpha\cos(2\alpha)\sin(6\alpha)\dd\alpha
+ =\int_0^{\pi/4}\alpha[\sin(8\alpha)+\sin(4\alpha)]\dd\alpha
+ =\frac{\pi}{32}.
+\end{equation}
+Finally, expansion of $I_0$ gives
+\begin{equation}
+ I_0=J(3)-2J(4)+J(5)-F(2)+\tfrac23 F(3)
+      +\int_{\mathcal S}z^{-3}\bt^{-1}.
+\end{equation}
+The five elementary terms cancel. In the same polar coordinates the
+remaining angular integral is $\int_0^{\pi/4}\cos^2(2\alpha)\dd\alpha
+=\pi/8$.
+\end{proof}
+
+\subsection{A finite Laurent certificate}
+
+\begin{proposition}\label{prop:local}
+For the density of Eq.~\eqref{eq:density}, $\me_2=41/96$. Assigning
+$464w^6+16v^6$ to curvature gives $228/384$ from curvature and $-1/6$
+from the remaining gradient terms.
+\end{proposition}
+
+\begin{table}[htbp]
+\caption{\label{tab:witness}Integer coefficients for the two divergences.
+In row $(P,d)$ the entry in column $i$ multiplies $w^i v^{d-i}$ in $P$.
+Omitted rows and columns vanish. There are 58 nonzero entries.}
+\centering
+\begin{tabular}{ccrrrrrrr}
+\toprule
+$P$ & $d$ & $i=-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$\\
+\midrule
+A & 1 & 32 & -44 & 0 & -44 & 168 & 0 & 0\\
+A & 2 & 96 & -128 & 32 & 0 & -336 & 0 & 0\\
+A & 3 & 0 & -192 & 64 & 0 & 160 & 0 & -240\\
+A & 4 & 0 & 0 & 384 & 0 & 0 & 0 & 0\\\addlinespace
+B & 1 & 0 & 32 & -44 & 56 & -44 & 112 & 0\\
+B & 2 & 0 & 64 & -64 & -104 & -8 & -344 & 120\\
+B & 3 & 0 & -192 & -64 & 48 & 208 & 448 & -240\\
+B & 4 & 0 & 0 & 0 & 0 & 0 & -416 & 480\\\addlinespace
+C & 1 & 0 & -8 & 0 & -10 & -94 & 0 & 0\\
+C & 2 & 0 & 0 & 0 & 0 & 188 & -20 & 0\\
+C & 3 & 0 & 0 & 64 & 0 & -80 & 20 & 60\\
+D & 1 & 0 & -16 & 36 & -68 & -54 & -10 & 0\\
+D & 2 & 0 & -32 & 64 & -32 & 158 & 40 & -30\\
+D & 3 & 0 & 0 & 64 & -32 & 0 & -20 & 60\\
+D & 4 & 0 & 0 & 0 & -128 & 0 & 0 & -120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Take $A,B,C,D$ from Table~\ref{tab:witness} and use
+$\partial_z=(\partial_r+\ii\partial_u)/2$,
+$\partial_{\bt}=(\partial_r-\ii\partial_u)/2$.
+The two coefficient identities are
+\begin{align}
+ 3\Sigma\cD_2&=624w^5v^{-1}-720w^{-1}v^5+\partial_z A+\partial_{\bt} B,
+ \label{eq:div1}\\
+ wA&=\partial_z C+\partial_{\bt}D .
+ \label{eq:div2}
+\end{align}
+For explicit verification let $P_{ij}$ denote the coefficient of $w^iv^j$.
+The divergence of $(A,B)$ has entry
+$-(i-1)A_{i-1,j}-(j-1)B_{i,j-1}$.
+For example at $(5,-1)$ this gives $-4(-240)+2(0)=960$,
+which with 624 gives 1584. At $(-1,5)$ it gives
+$2(0)-4(-192)=768$, leaving 48. Applying the same rule to the other
+entries gives, after multiplication of \eqref{eq:div1} by $wv$,
+the eleven terms of \eqref{eq:density}. For $(C,D)$ the rule gives
+$A_{i-1,j}$. Thus no differentiation of numerically tabulated quantities
+is involved.
+
+The required flux conditions are
+\begin{align}
+ (A+B)|_{r=1}=(C+D)|_{r=1}&=0,\\
+ (A-B)|_{u=\pm1}=(C-D)|_{u=\pm1}&=0 .
+ \label{eq:edge}
+\end{align}
+Here is a short finite check of the table on the edges. Multiply each
+sum or difference by $(z\bt)^6$ and substitute $\bt=2-z$ for a sum
+or $\bt=z+2\ii$ for a difference. A row of total degree $d$ becomes
+a polynomial of degree at most $12-d\le11$. In either case set $b$
+equal to the substituted value of $\bt$ and form
+\begin{equation}
+ S_P(t,b)=\sum_{d,i}P_{i,d-i}\,t^{6-i} b^{6-d+i}.
+\end{equation}
+For $t=3,\dots,14$, the pairs $(S_A,S_B)$ and $(S_C,S_D)$ have
+opposite entries at $b=2-t$ and equal entries at $b=t+2\ii$.
+These twelve evaluations per polynomial suffice. They can be performed
+by starting each monomial at $(P_{i,d-i}t^{6-i},0)$ and iterating
+$(a,b')\mapsto(ta-2b',2a+tb')$ exactly $6-d+i$ times on the axis.
+The other axis follows by conjugation. This gives
+Eq.~\eqref{eq:edge} and is the integer test in \file{check_density.py}.
+
+For any pair $P,Q$, twice its divergence is
+$\partial_r(P+Q)+\ii\partial_u(P-Q)$. At infinity each monomial in
+the table is $O(r^{-1})$ or smaller, even the flux multiplied by
+$\log z$ tends to zero. Apply integration by parts on a finite strip
+and take its outer boundary to infinity. Since
+$\partial_z\log z=w$ and $\partial_{\bt}\log z=0$, the integral
+of the divergence in \eqref{eq:div1} weighted by $\log z$ is
+$-\int_{\mathcal S}wA$. The second divergence makes this last integral
+zero. Lemma~\ref{lem:mom} now gives
+\begin{equation}
+ \me_2=\frac{624L-720\mi}{48\pi}
+      =\frac{13+15/2}{48}=\frac{41}{96}.
+ \label{eq:4196}
+\end{equation}
+For the specified curvature part one gets
+$(464L+16\mi)/(16\pi)=228/384$. Subtracting gives $-64/384=-1/6$.
+\end{proof}
+
+The second divergence is essential. Discarding a local divergence
+before inserting the logarithm would in general give the wrong
+functional. In this example the exceptional cancellation is demonstrated
+by the second pair of polynomials. The proof does not authorize dropping
+a surface term in the underlying determinant variation.
+
+\section{Two interval calculations for the specified integral}
+
+\subsection{A radial primitive shared by the two charts}
+
+For a monomial $z^{-p}\bt^{-q}$ in $\cD_2$, set
+$t=u/r$ on the positive half-strip, $h=-\log t$, $y=\log r$,
+$a_t=1-\ii t$, $b_t=1+\ii t$ and $k'=p+q-4$. The range is
+$0\le y\le h$ and the measure $\dd r\dd u$ contributes $\ee^{2y}\dd y\dd t$.
+Multiplication by $\Sigma$ supplies two more powers of $\ee^y$.
+The radial factor after removing $a_t^{1-p}b_t^{1-q}$ is
+\begin{align}
+ R_{k'}(t)&=\int_0^h\ee^{-k'y}(y+\log a_t)\dd y\\
+ &=\begin{cases}
+ h(h/2+\log a_t),& k'=0,\\[2pt]
+ \big[(1-t^{k'})(\log a_t+1/k')-ht^{k'}\big]/k',& k'>0 .
+ \end{cases}
+ \label{eq:radialprim}
+\end{align}
+The sign of the last term can be checked by differentiation with
+respect to the upper limit at fixed $a_t$. For moments without the
+logarithm the corresponding primitive is $h$ or $(1-t^{k'})/k'$.
+All powers occurring here have $k'\ge0$.
+
+\subsection{Compact chart}
+
+Set $t=x^{16}$ and integrate from $x=2^{-N}$ to one, including
+$16x^{15}$. Group the terms of $3\cD_2$ by $k'=0,1,2,3$ before
+integrating. Reflection and the coefficient three make the required
+normalization $\Re/(24\pi)$. Complex evaluation boxes are subdivided
+when $x$ or either $1\pm\ii t$ cannot be confined to the open right
+half-plane. This provides a single analytic branch for the logarithms.
+
+On the real omitted segment $|a_t^{1-p} b_t^{1-q}|\le1$ and
+$|\log a_t|\le2$. The sum of absolute coefficients in $3\cD_2$ is
+3696. With $T=16N\log2$ the error after normalization is bounded by
+\begin{align}
+ B_{\rm c}
+ &\le\frac{3696}{24\pi}\int_T^\infty\ee^{-h}(h^2/2+2h)\dd h\\
+ &=\frac{3696}{48\pi}\ee^{-T}(T^2+6T+6).
+ \label{eq:compacttail}
+\end{align}
+This bound makes no use of phase cancellation in the small-$x$ region.
+The compact calculation uses absolute and relative tolerances
+$2^{-(b_{\rm work}-30)}$ at $b_{\rm work}$ bits. It enlarges the real
+ball by the upper endpoint of \eqref{eq:compacttail}.
+
+\subsection{Semi-infinite chart}
+
+In the second calculation integrate directly in $h$ with $t=\ee^{-h}$
+and Jacobian $t$. This time enclose the monomial moments separately
+and apply the density coefficients afterwards. For each moment before
+division by $\pi$ a two-sided tail bound is
+\begin{equation}
+ B_{\log}=\ee^{-T}(T^2+6T+6).
+\end{equation}
+The cutoffs are $T=145,235$ at 256 and 512 bits, respectively, and the
+corresponding integration tolerances are $10^{-53},10^{-88}$. Separate
+balls are also formed for the unweighted moments in $I_0$, the curvature
+piece and its complement. The two programs share \eqref{eq:radialprim}
+and the arithmetic library. Their changes of variable, elimination of the
+tail and order of linear combination provide checks on implementation.
+
+\begin{table}[htbp]
+\caption{\label{tab:balls}Upper bounds rounded outwards for the local functional
+\eqref{eq:functional}. The compact tail is already included in the radius.
+All four finite balls satisfy $0\in96\me_2-41$.
+Radii are read before printing the midpoint to a shorter decimal string.}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Chart & Bits & Cutoff & Compact tail & Radius below\\
+\midrule
+Compact &256&$N=16$&$\rnum{6.892}{-72}$&$\rnum{1.887}{-70}$\\
+Compact &512&$N=32$&$\rnum{2.342}{-148}$&$\rnum{2.531}{-147}$\\
+Logarithmic &256&$T=145$& --- &$\rnum{1.065}{-52}$\\
+Logarithmic &512&$T=235$& --- &$\rnum{1.170}{-91}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Acb quadratures with Arb tail enlargement in Table~\ref{tab:balls}
+satisfy the compact radius tests $<3.12\,10^{-66}$ and $<7.26\,10^{-143}$
+and the log-coordinate tests $<5.18\,10^{-47}$ and $<7.99\,10^{-83}$.
+These are acceptance thresholds for the tightened integrations.
+Containment alone would permit infinitely many other exact answers.
+Proposition~\ref{prop:local} supplies equality. Conversely, an identity
+for an integral cannot show that this integral is the entire finite
+change in a covariant trace.
+
+\section{Local offsets and the direction of conversion}\label{sec:offset}
+
+\subsection{Low-spin check and polynomial transfer}
+
+Put $i_0=I_0/\pi$, $l=L/\pi$, $b'=\mi/\pi$. Two chiral expressions
+for the pair correction before statistics are
+\begin{equation}
+ h=\frac{-l+b'-i_0/12}{16}=-\frac1{384},\qquad
+ v_1=\frac{20l+4b'-4i_0/3}{16}=\frac5{384}.
+\end{equation}
+They agree with the proposed path expression
+\begin{equation}
+ -\frac18\left[A i_0+24G'(l+b')-16s^4 l+
+                         s^2(i_0/3+8l)\right]
+\end{equation}
+at $(s,A,G')=(1/2,-1/24,-1/48)$ and $(1,1/3,-1/12)$.
+Here $G'$ is a path coefficient. If the integrated scalar part vanishes
+and the remainder is quadratic in $s^2$ with zero intercept, interpolation
+sets the value at two to $20v_1-64h=41/96$.
+Equation~\eqref{eq:4196} removes this interpolation assumption for
+the displayed density.
+
+One motivation for the polynomial hypothesis is the combination of
+a connection linear in spin, a potential quadratic in spin and a
+helicity pair even under $s\mapsto-s$. A fourth heat coefficient then
+allows terms through $s^4$ in this counting. Even an exact character
+identity only tests that counting at the algebraic level. For example,
+a finite addition proportional to $s^2(s^2-1/4)(s^2-1)$ is invisible
+at the scalar and both calibrating spins. Its exclusion from a
+nonlocal remainder would require more than the two calibrations.
+
+\subsection{The pole finite part}
+
+On the positive lattice of the chosen spin consider $m\min(m,s)$.
+For integer spin start at one, and for half-integer spin at $1/2$.
+Split at $m=s$ and assign Hurwitz finite parts. The term below $s$
+is a sum of squares. Its formula holds on both lattices since the
+difference under $s\mapsto s+1$ is $s^2$ and both starting values vanish.
+This gives
+\begin{align}
+ \FP\sum_{m>0}m\min(m,s)
+ &=\frac{(s-1)s(2s-1)}6+s\zetaH(-1,s)\\
+ &=\frac{s-2s^3}{12},
+\end{align}
+where $\zetaH(-1,s)=-(s^2-s+1/6)/2$. Assigning the horizon factor $s/4$
+and defining the hidden contribution by the negative sum produces
+\begin{equation}
+ \me_s=\frac{12s^4-7s^2}{384},\quad
+ O_s=\frac{s^2(1-2s^2)}{48},\quad
+ H_s^{\rm hid}=-\me_s-O_s=\frac{s^2(4s^2-1)}{384}.
+ \label{eq:offsets}
+\end{equation}
+The pair polynomial is used at the three spins in Table~\ref{tab:offset}.
+We have established the finite-part arithmetic for the stated lattice.
+The identification of its pole trace with a determinant phase for complex
+spheroidal parameters and the value of the horizon prefactor are inputs.
+
+\begin{table}[htbp]
+\caption{\label{tab:offset}Exact local arithmetic under the assigned pair and
+horizon definitions, before the statistics sign. The hidden column is
+a residual defined by Eq.~\eqref{eq:offsets}.}
+\centering
+\begin{tabular}{crrr}
+\toprule
+$s$ & Pair minus copy $\me_s$ & Stationary minus co-rotating $O_s$
+ & $H_s^{\rm hid}$\\
+\midrule
+$1/2$&$-1/384$&$+1/384$&$0$\\
+$1$&$+5/384$&$-1/48$&$1/128$\\
+$2$&$+41/96$&$-7/12$&$5/32$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The orientation of the subtraction fixes its application. For an
+otherwise matched \emph{stationary} spin-two split, use
+\begin{equation}
+ \Re\kk^{\rm co}=\Re\kk^{\rm stat}+7/12.
+ \label{eq:shift}
+\end{equation}
+Never apply $+7/12$ to a co-rotating result. In particular every fit
+reported below uses $\omega-m/2$ already. Nor is the hidden column
+another additive correction. The only conversion from fixed $J$ to
+fixed $j$ is Eq.~\eqref{eq:quarter}.
+
+
+\section{Reconstructing the separated logarithm}\label{sec:split}
+
+\subsection{Channel factors and quadrature measures}
+
+Let $Q_{mi}$ denote the angularly summed incident logarithm on the
+positive imaginary axis and $X_{mi}$ the change of logarithm on the
+positive real band. They include the angular finite-part prescription
+of the stored tables. At the single-mode level denote the two connection
+coefficients by $C_-$ and $C_+$ and put $K=m-2\omega=-2k$.
+The normalizations used in the independent mode comparison are
+\begin{align}
+ Q_{\ell m}&=\log C_-+(1/2-s)\log(-\omega/K),\\
+ X_{\ell m}&=\log(\ii C_+/C_-)+\tfrac12\log \mathcal S_s
+                                      -2s\log(2K).
+ \label{eq:Xdef}
+\end{align}
+Here $\mathcal S_s$ denotes the flux polynomial in the angular separation
+parameter, specified in Sec.~\ref{sec:shoot}. Logarithms in the numerical
+tables must be lifted continuously. A principal logarithm suffices for
+a single comparison modulo $2\pi\ii$.
+
+Define the dimensionless co-rotating split by
+\begin{equation}
+ z_\Lambda=\frac{(\omega-m/2)^2}{\Lambda^2},\qquad
+ W(\omega,m)=\left(1+4z_\Lambda+\frac43z_\Lambda^2\right)
+           \exp(z_\Lambda-bm^2/\Lambda^2).
+ \label{eq:weight}
+\end{equation}
+For $s=0,1/2,1,2$ the multiplicities are $d_s=1,2,2,2$ and the
+statistics signs $\epsilon_s=+,-,+,+$. Before applying statistics,
+the two tabulated sums are
+\begin{align}
+ A_s(\Lambda,b)&=\frac{d_s}{\pi}\sum_{m\ge0}'\sum_i
+      \Delta\xi_{mi}\Re[W(\ii\xi_{mi},m)Q_{mi}],\\
+ B_s(\Lambda,b)&=\frac{d_s}{2\pi\ii}\sum_{m>0}\sum_i
+      \Delta\omega_{mi}W(\omega_{mi},m)X_{mi}.
+ \label{eq:band}
+\end{align}
+The prime halves the $m=0$ term if present. The half-integer lattice
+starts at $1/2$. The weights $\Delta\xi,\Delta\omega$ denote quadrature
+weights, with no equal-spacing assumption. On the imaginary axis
+$| \exp(z_\Lambda-bm^2/\Lambda^2)|=
+\exp[-(\xi^2+(b-1/4)m^2)/\Lambda^2]$. All three $b$ values used in the
+fits suppress both large variables there.
+
+The real part samples $\Re Q$ and $\Im Q$ because the axis weight
+is complex. On the real band $W$ is real, so $\Re B_s$ samples the
+lifted phase. Adding $2\pi\ii n$ to one band logarithm changes the
+real answer by $d_s n\,\Delta\omega_{mi}W$ before statistics. This
+gives a direct scale for the consequence of a missed turn.
+
+\subsection{The massless imaginary sum}
+
+The same addition leaves $\Im B_s$ invariant. With no regulator on the
+finite band data the sign follows from $1/\ii=-\ii$,
+\begin{equation}
+ I_m=-\frac{\epsilon_s d_s}{2\pi}
+          \sum_i\Delta\omega_{mi}\Re X_{mi},\qquad
+ \Im\kappa_s^{\rm grid}=\sum_{m>0} I_m .
+ \label{eq:imag}
+\end{equation}
+For spin two the 48 stored rows sum to $-0.04044897294288635$.
+This number uses the full graviton, including any scalar restoration
+if one starts from a difference. Regressing the imaginary part of a
+regulated difference would answer a different numerical question.
+
+\input{fig-band.tex}
+
+The $m=1$ contribution is only $-3.10487\,10^{-7}$. At $m=2$ it
+changes to $-0.02968142$, about $73.38\%$ of the total magnitude.
+The exceptional orientation sign of Sec.~\ref{sec:quarter} therefore
+acts in a channel with very little weight in the modulus sum. There is
+no contradiction. The orientation sign is pure phase.
+Figure~\ref{fig:band} and Table~\ref{tab:im} show how concentrated
+the stored imaginary part is.
+
+\begin{table}[htbp]
+\caption{\label{tab:im}Selected graviton band contributions to
+Eq.~\eqref{eq:imag}. The final column sums only later rows present in
+the tables. Its zero at 48 is definitional.}
+\centering
+\begin{tabular}{rrr}
+\toprule
+$m$ & $-I_m$ & $-\sum_{m<n\le48} I_n$\\
+\midrule
+1&$\rnum{3.10487}{-7}$&$\rnum{4.04487}{-2}$\\
+2&$\rnum{2.96814}{-2}$&$\rnum{1.07672}{-2}$\\
+3&$\rnum{7.77052}{-3}$&$\rnum{2.99672}{-3}$\\
+4&$\rnum{2.08835}{-3}$&$\rnum{9.08365}{-4}$\\
+8&$\rnum{2.28839}{-5}$&$\rnum{1.33050}{-5}$\\
+12&$\rnum{4.52443}{-7}$&$\rnum{2.93781}{-7}$\\
+16&$\rnum{1.12338}{-8}$&$\rnum{7.69148}{-9}$\\
+24&$\rnum{9.21035}{-12}$&$\rnum{6.61501}{-12}$\\
+32&$\rnum{8.92040}{-15}$&$\rnum{6.53862}{-15}$\\
+40&$\rnum{9.31351}{-18}$&$\rnum{6.89153}{-18}$\\
+48&$\rnum{1.01236}{-20}$&$0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Branch continuation and small frequencies}
+
+Across the four fields there are 195 axis tables with 11\,472 nodes and
+192 band tables with 15\,360 nodes. Each band table has 80 samples.
+Integer-spin fields have 49 axis rows including zero and the Weyl
+field has 48. A mode table contains both a complex sum and phases of
+individual harmonics. We use the latter to choose the number of turns
+to add to the sum.
+
+On the axis reverse the finite angular phase list at fixed frequency,
+anchoring the highest available level. For raw value $\phi_j$ choose
+the lift
+\begin{equation}
+ \widetilde\phi_j=\phi_j+2\pi\,\mathrm{nint}
+        [(\widehat\phi_j-\phi_j)/(2\pi)] .
+\end{equation}
+The predictor starts with the anchor plus $\operatorname{atan2}(m,2\xi)$.
+With two previous values we extrapolate linearly, and with three use
+$\widetilde\phi_{j-3}+3(\widetilde\phi_{j-1}-\widetilde\phi_{j-2})$.
+The cumulative signed integer at that frequency is the sum of the
+individual turn choices. For the graviton the sum of absolute values
+of these cumulative integers over the axis is $318625601426376$.
+It is quite possible for lifting after conversion to binary64 to lose a
+significant fraction of a radian in one entry.
+
+For the band put $n=\ell+1/2$. Before continuing in increasing frequency
+subtract the leading phase, using the residual
+\begin{equation}
+ Y_{\ell m}-\pi n-4\omega\log(2K/n)
+                         +\frac{15\pi\omega^2}{4n}.
+\end{equation}
+We split the input sequence at gaps above $0.3m$ and sort each piece.
+The predictor starts at zero, then uses the previous lifted residual
+and then a two-point extrapolation with step ratio capped at 1000.
+Near the upper endpoint, the stored high and low parts of $\omega$
+are used separately in $K=(m-2\omega_a)-2\omega_b$.
+These continuity rules can miss a turn if the sampled phase changes
+too rapidly.
+
+The axis quality flag is also part of the estimator. Let $q_j$ denote
+column $j$ of the stored diagnostic array, numbered from zero, and
+$W_i^{\rm ax}$ the unregulated quadrature weight. Flag a row if
+$q_7>0$, $q_3>-20$, or
+\begin{equation}
+ W_i^{\rm ax}\ee^{-\xi_i^2/64}(1+\xi_i^4/3000)
+          2^{\min(q_5,60)}>10^{-10}.
+\end{equation}
+All 114 flags occur below $\xi=10^{-5}$. There are 34 scalar, 2 Weyl,
+37 photon and 41 graviton cases. With $a,b$ now denoting the next two
+good indices in increasing frequency, replace the lifted value by
+\begin{equation}
+ Q_i=Q_a+(Q_b-Q_a)\frac{\log(\xi_i/\xi_a)}{\log(\xi_b/\xi_a)}.
+\end{equation}
+This extrapolates outside the two good points. The resulting uncertainty
+depends on local curvature in $\log\xi$ and cannot be read from the
+working precision.
+
+\subsection{Four stale strings}
+
+In the decimal calculation the real and imaginary strings in \file{xs}
+are converted before the large turns are applied. On the band a
+consistency check rounds both components to binary64 and compares them
+to the stored complex \file{x}. Four locations disagree, all marked
+in \file{rep}. The repair changed the complex sample and associated
+phase data while retaining an earlier decimal record. Using that record
+would undo the repair. We keep the original arrays, use \file{x} at
+the four marked locations and reject an unmarked disagreement.
+
+\begin{table}[htbp]
+\caption{\label{tab:stale}All mismatched decimal band records. The node is
+zero-based. Real parts are shown. Both components are tested and the
+entire repaired complex value is used.}
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$s$&$m$& Node & Decimal real part & Used real part\\
+\midrule
+$1/2$&26.5&45&$0.4283800038$&$-\rnum{2.68581}{-16}$\\
+$1/2$&41.5&49&$-\rnum{8.436103954001545}{-20}$&$-\rnum{8.436103953999858}{-20}$\\
+$1$&39&38&$1.653567701$&$\rnum{2.89469}{-42}$\\
+$1$&42&36&$1.900393804$&$\rnum{9.13519}{-56}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The imaginary component in the second row also differs at rounding
+precision. In the first row the stale imaginary component is about
+$-1.67\,10^7$ and the repaired one about $3494$. The policy matters
+even for fields used only as checks. There is no graviton or scalar
+mismatch in Table~\ref{tab:stale}. The difference between the two
+graviton input medians is therefore a representation sensitivity,
+separate from these repairs.
+
+\section{Co-rotating real finite parts}\label{sec:fits}
+
+\subsection{Fitting a difference and restoring the scalar}
+
+Define $F_s=A_s+\Re B_s$ and $D_s=F_s-2F_0$ for the gauge fields.
+The large common contribution motivates the difference. At $b=1.5$
+and $\Lambda=2$, for example, the axis part of $D_2$ is
+$-4.69234172584834$ and the band part is $-0.03053812703567$.
+By $\Lambda=8$ their signs differ. A constant is to be extracted
+from two changing quantities even after the scalar subtraction.
+
+\begin{table}[htbp]
+\caption{\label{tab:parts}Regulated spin-two minus two-scalar inputs
+at $b=1.5$, before subtraction of the divergent terms and restoration
+of local constants. The final column is included to distinguish a
+regulated difference from Eq.~\eqref{eq:imag}.}
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$\Lambda$ & $A_2-2A_0$ & $\Re(B_2-2B_0)$ & $\Im(B_2-2B_0)$\\
+\midrule
+2 &$-4.692341726$&$-0.030538127$&$-0.007175276$\\
+4 &$-19.244759488$&$1.185930207$&$-0.024384609$\\
+6 &$-43.543433888$&$3.261950562$&$-0.031711199$\\
+8 &$-77.542912960$&$6.144893258$&$-0.034999653$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $d_b,e_b$ be entries one and three after $b$ in
+\file{J2own.txt}, and $J_{0b},J_{2b}$ the scalar and graviton
+entries after $(b,1/2)$ in \file{Jown.txt}. These are external
+local data for the regression. Define
+\begin{align}
+ g_b&=\frac{(1-1/(4b))^{-2}-1}{6\sqrt b},&
+ c_{4b}&=\frac{5(32b^2-1)}{256 b^{3/2}(b-1/4)},\\
+ c_{0b}&=-e_b-g_b/12,& c_{2b}&=-4(d_b-g_b).
+ \label{eq:c2}
+\end{align}
+The notation $c_{0b}$ refers to the scalar quadratic term.
+For clarity, the inputs entering these formulas are printed in
+Table~\ref{tab:localdata}. Their supplied decimal precision is a
+limit on the calculation even when the subsequent arithmetic uses
+hundreds of bits.
+
+\begin{table}[htbp]
+\caption{\label{tab:localdata}Local decimal inputs to the co-rotating
+scalar and graviton fits. $J_{2b}$ is added to the fitted difference.}
+\centering
+\tight
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & $d_b$ & $e_b$ & $J_{0b}$ & $J_{2b}$\\
+\midrule
+1.25&0.39263226078&$-0.03621321201$&$-0.00054744129535$&$-0.16746632061$\\
+1.50&0.33774274317&$-0.03064007976$&$-0.00055692089357$&$-0.17260536852$\\
+2.00&0.27281513073&$-0.02423779770$&$-0.00056611000718$&$-0.17891145098$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Use $\Lambda=i/5$ for $i=8,\dots,40$. For $t=\Lambda/8$ define the
+least-squares basis
+\begin{equation}
+ \mathcal B_p=\{1\}\cup
+ \{t^{-2k},t^{-2k}\log t\}_{k=1}^{p}.
+\end{equation}
+All fits are unweighted on a retained suffix. Let $[Y]_{p;E}$ denote
+the fitted constant when $\mathcal B_p$ is augmented by columns $E$.
+For the scalar add-back at the same $b$ and lower cutoff set
+\begin{equation}
+ S_b=[F_0-c_{0b}\Lambda^2-c_{4b}\Lambda^4\log\Lambda]_{4;\{t^4\}}
+       +J_{0b}.
+\end{equation}
+The two real estimates at fixed classical spin are
+\begin{align}
+ R_{\rm free}&=[D_2]_{p;\{t^2\}}+J_{2b}+2S_b,\\
+ R_{\rm prescribed}&=[D_2-c_{2b}\Lambda^2]_{p;\varnothing}
+                          +J_{2b}+2S_b .
+ \label{eq:regression}
+\end{align}
+Both include the scalar restoration only once. Shifting $\log t$ by a
+constant mixes each inverse-power partner with a column already in the
+basis. The change to unscaled powers therefore gives a useful test of
+linear algebra while preserving the regression space.
+
+\subsection{Every fit in the two families}
+
+Each family has three values of $b$, three lower limits $1.6,2,2.4$
+and three inverse orders $p=4,5,6$. The upper limit is always 8.
+A 512-bit solution of the normal equations is compared to a separate
+reconstruction using 320-bit sums and 70-decimal-digit QR on unscaled
+powers. The latter rebuilds the lifts from the mode files. All 54
+results agree when converted to the stored binary64 precision.
+This comparison tests evaluation of Eq.~\eqref{eq:regression}. It
+does not test the completeness of $\mathcal B_p$.
+
+\begin{table}[htbp]
+\caption{\label{tab:fits}All 54 conditional graviton real coefficients of
+$\hbar/(GM)$ from decimal co-rotating data at fixed $J$. Each line
+specifies the same retained observations for the two choices of quadratic
+term. Digits beyond the systematic scale identify the individual fits.}
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Index & $b$ & $\Lambda_{\min}$ & $p$ & Free & Prescribed\\
+\midrule
+1&1.25&1.6&4&$-0.4242323757$&$-0.4240536965$\\
+2&1.25&1.6&5&$-0.4240428720$&$-0.4239917647$\\
+3&1.25&1.6&6&$-0.4240274123$&$-0.4239734186$\\
+4&1.25&2.0&4&$-0.4241245165$&$-0.4240187165$\\
+5&1.25&2.0&5&$-0.4240311603$&$-0.4239818259$\\
+6&1.25&2.0&6&$-0.4240290982$&$-0.4239629879$\\
+7&1.25&2.4&4&$-0.4240745329$&$-0.4240000141$\\
+8&1.25&2.4&5&$-0.4240277047$&$-0.4239725143$\\
+9&1.25&2.4&6&$-0.4240290656$&$-0.4239512492$\\
+10&1.50&1.6&4&$-0.4243717637$&$-0.4240974668$\\
+11&1.50&1.6&5&$-0.4240631713$&$-0.4240028667$\\
+12&1.50&1.6&6&$-0.4240239566$&$-0.4239835132$\\
+13&1.50&2.0&4&$-0.4242037483$&$-0.4240466751$\\
+14&1.50&2.0&5&$-0.4240389807$&$-0.4239942318$\\
+15&1.50&2.0&6&$-0.4240279005$&$-0.4239783616$\\
+16&1.50&2.4&4&$-0.4241198403$&$-0.4240199130$\\
+17&1.50&2.4&5&$-0.4240302551$&$-0.4239861260$\\
+18&1.50&2.4&6&$-0.4240283693$&$-0.4239695220$\\
+19&2.00&1.6&4&$-0.4248056861$&$-0.4242571789$\\
+20&2.00&1.6&5&$-0.4241962199$&$-0.4240675509$\\
+21&2.00&1.6&6&$-0.4240654777$&$-0.4240315077$\\
+22&2.00&2.0&4&$-0.4244338462$&$-0.4241153367$\\
+23&2.00&2.0&5&$-0.4240742197$&$-0.4240090556$\\
+24&2.00&2.0&6&$-0.4240224448$&$-0.4239897224$\\
+25&2.00&2.4&4&$-0.4242643287$&$-0.4240658909$\\
+26&2.00&2.4&5&$-0.4240464795$&$-0.4240019402$\\
+27&2.00&2.4&6&$-0.4240260944$&$-0.4239875135$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{fig-fits.tex}
+
+The free family spans $-0.4248056861$ to $-0.4240224448$, with
+median $-0.4240464795$. The prescribed family spans $-0.4242571789$
+to $-0.4239512492$, with median $-0.4240000141$.
+To six decimal places the ranges are $[-0.424806,-0.424022]$ and
+$[-0.424257,-0.423951]$. For the empirical window
+$-0.4240\pm0.0004$ the numbers outside are $2/27$ and $0/27$.
+Both misses have $b=2$ and $p=4$. Increasing the lower cutoff from
+1.6 to 2 reduces the displacement in this pair but still leaves the
+second result outside. Fixing the quadratic term moves both inside.
+
+\subsection{What the spread measures}
+
+The binary-input free median is $-0.4240649704$, or $-0.424065$
+to six places. The shift to the decimal free median is about
+$1.85\,10^{-5}$. The change from a free to a prescribed term in
+the decimal medians is about $4.65\,10^{-5}$. Neither comparison
+varies the production angular tails. They share the same local constants,
+the same rule at small $\xi$ and most of the same observations.
+Figure~\ref{fig:fits} also shows why the medians alone conceal some
+sensitivity to low inverse order.
+
+There is a simple linear explanation for this sensitivity.
+Let $X$ contain the prescribed design, including the intercept,
+and let $u$ be the column $\Lambda^2$. If the true quadratic
+coefficient differs from the prescribed one by $\delta$, the
+intercept changes, at fixed observations apart from this term, by
+\begin{equation}
+ \delta\, e_1^{\mathsf T}(X^{\mathsf T}X)^{-1}X^{\mathsf T}u .
+\end{equation}
+The factor multiplying $\delta$ depends on the retained suffix and on
+$p$. A free quadratic coefficient eliminates this particular bias in
+the specified model but permits larger responses to other residuals.
+It would be inappropriate to divide the fit spread by $\sqrt{27}$.
+
+For fixed quantum spin the two decimal medians become
+$-0.1740464795$ and $-0.1740000141$. The translation preserves every
+deviation from the corresponding rounded centre. There is no second
+statistical sample at fixed $j$.
+
+
+\section{A regulator built from massive copies}\label{sec:massive}
+
+The second computation changes the subtraction before the outer mode sums.
+It tests sensitivity to ultraviolet modeling and to the fitted powers of
+$\Lambda$. The underlying separated field and several local assumptions
+are common to both calculations. A massive copy here means a regulator
+of a radiative channel with a shift of the separation term. We assign no
+additional longitudinal particles to the physical spectrum.
+
+\subsection{Five cancellations}
+
+Write $q=\mu^2$ for the squared mass. Use $q=0$ and the suffix starting
+at 12, 17 or 24 of the list
+\begin{equation}
+ 12,\ 17,\ 24,\ 34,\ 48,\ 68,\ 96 .
+\end{equation}
+Keep $c_0=1$, set unused coefficients to zero and require
+\begin{equation}
+ \sum_q c_q f(q)=0,\qquad
+ f\in\{1,q,q^2,q\log(q/50),q^2\log(q/50)\}.
+ \label{eq:masses}
+\end{equation}
+Take the continuous limits of the log terms at zero. Changing the
+reference 50 adds linear combinations of rows already present. If
+$H$ is the five-row matrix on the positive masses, full row rank
+gives the minimum Euclidean norm choice
+\begin{equation}
+ c_{\rm heavy}=-H^{\mathsf T}(HH^{\mathsf T})^{-1}e_1.
+\end{equation}
+Indeed this solves the constraints, and any homogeneous change lies
+in $\ker H$, perpendicular to the indicated solution. For the last
+cutoff there are just five heavy masses. There is then no freedom left
+to reduce the weight norm. Figure~\ref{fig:weights} shows the increase
+in the individual coefficients.
+
+\input{fig-weights.tex}
+
+Suppose the computed response at a given $q$ is displaced by $\eta_q$.
+Even a uniform bound $\eta$ on all $|\eta_q|$ would only give the
+general estimate $\eta\sum|c_q|$ on a combined row. At $q_{\min}=24$
+the single positive weight at 34 is about $112.59$ and the negative
+weight at 48 is about $-101.02$. Smooth correlated errors in the five
+canceled directions are suppressed, while errors with alternating
+signs can be amplified. Increasing the masses thus makes a different
+compromise from increasing working precision.
+
+\subsection{Angular and frequency tails}
+
+There are 60 pre-summation files, 15 for each field. At fixed frequency
+use the indicated number of low angular levels directly. For the
+remaining levels put $x=\ell+1/2$ and let $a_0$ be the start of the
+tail. Fit inverse powers with exponents $5,7,9,11$ and logarithmic
+partners for 5 and 7. The exact sums for a single basis column are
+\begin{align}
+ \sum_{j=0}^\infty\left(\frac{a_0+j}{a_0}\right)^{-p}
+     &=a_0^p\zetaH(p,a_0),\\
+ \sum_{j=0}^\infty\left(\frac{a_0+j}{a_0}\right)^{-p}
+               \log\left(\frac{a_0+j}{a_0}\right)
+     &=-a_0^p[\zetaH'(p,a_0)+\log(a_0)\zetaH(p,a_0)] .
+\end{align}
+In the program one solves directly for a linear functional with these
+moments. The fitted columns are scaled by $(x/a_0)^2$ and the weights
+acting on observations are multiplied by the same factor. This is a
+choice of weighting for data outside the model space. On the band the
+frequency integral is taken before the angular sum, using its own
+angular-level array.
+
+For the imaginary-axis tail, $E_\xi$ is the sum of the quadrature
+weights and agrees with 62 to within $10^{-8}$. Fit $\xi^4 Q(\xi)$
+in $1,(E_\xi/\xi)^2,(E_\xi/\xi)^4$ using $\xi>0.4\xi_{\rm last}$.
+The corresponding integral weights are
+\begin{equation}
+ \int_{E_\xi}^\infty \xi^{-4}(E_\xi/\xi)^{2j}\dd\xi
+       =\frac{E_\xi^{-3}}{3+2j},\qquad j=0,1,2.
+\end{equation}
+The start of the omitted interval is the endpoint of the rule.
+For example, starting a pure inverse-fourth tail at 44.344 when the
+quadrature extends to 45 overweights that tail by $(45/44.344)^3$.
+A four-percent difference in a tail can matter when the final answer
+subtracts terms of opposite sign. The present computation uses the
+endpoint even when the last quadrature node lies strictly inside it.
+
+\subsection{The large-azimuthal tail}
+
+For the integer-spin lattice take $m_0=15$. The leading term uses a
+$22\times20$ Legendre rule in inverse radius and polar angle on a
+hemisphere. To specify the normalization, let $(x,u_x),(y,u_y)$ be
+nodes and weights on $[-1,1]$ in the two rules. Put
+\begin{align}
+ r&=2/(1+x),\quad \theta=(1+y)\pi/4,\quad \Sigma=r^2+\cos^2\theta,\\
+ g&=(r^2+1+2r\sin^2\theta/\Sigma)\sin^2\theta,\qquad
+ t=qg/\Sigma,\qquad
+ J_{xy}=-\frac{u_xu_y r^2\sin\theta\,\Sigma}{12g^2}.
+\end{align}
+At each node the leading series being summed is
+\begin{equation}
+ J_{xy}\sum_{m=m_0}^{\infty}m^3
+ \left[(1+t/m^2)^{3/2}-1-\frac{3t}{2m^2}-\frac{3t^2}{8m^4}\right].
+ \label{eq:lead}
+\end{equation}
+Direct summation through $m=35$ precedes a binomial expansion through
+degree 33. At the subsequent start the numerical rule checks
+$t/36^2<0.31$. The term of degree $k$ uses
+$\binom{3/2}{k}t^k\zetaH(2k-3,36)$. The cancellation of the first
+three columns is consistent with Eq.~\eqref{eq:masses}.
+
+For the residual after this leading approximation, form the same mass
+combination at each of twelve additional $m$ nodes. Fit $m^5$ times the
+residual to a polynomial of degree nine in $(15/m)^2$. If its
+coefficients are $b_k$, the modeled tail is
+\begin{equation}
+ \sum_{k=0}^9 b_k\,15^{2k}\zetaH(5+2k,15).
+\end{equation}
+The infinite sum is explicit once the polynomial has been chosen.
+The degree-ten change is recorded in Table~\ref{tab:mass}. Both
+polynomials can have a common bias from an unmodeled power or logarithm.
+
+\subsection{Heavy subtraction and the positive integration ray}
+
+Let $h_1,\ldots,h_6$ be the six supplied large-mass coefficients for
+a field. Define $b_k=h_{k+2}/(2k+1)!$ for $0\le k\le4$. Write the
+$[2/2]$ Pad\'e approximation as
+\begin{equation}
+ R(y)=\frac{b_0+(b_1+d_1b_0)y+(b_2+d_1b_1+d_2b_0)y^2}
+                   {1+d_1y+d_2y^2},\qquad
+ \begin{pmatrix}b_2&b_1\\b_3&b_2\end{pmatrix}
+ \binom{d_1}{d_2}=-\binom{b_3}{b_4}.
+\end{equation}
+For $q>0$ the heavy prescription is
+\begin{equation}
+ h(q)=\frac{h_1}q+\frac1{q^2}\int_0^\infty
+                t\ee^{-t} R(t^2/q)\dd t .
+ \label{eq:borel}
+\end{equation}
+Termwise re-expansion through the supplied order works because
+$\int_0^\infty t^{2k+1}\ee^{-t}\dd t=(2k+1)!$. It gives no control
+of the analytic continuation beyond that order.
+
+\begin{table}[htbp]
+\caption{\label{tab:poles}Denominator roots in $y=t^2/q$ for the prescribed
+$[2/2]$ Borel--Pad\'e subtraction. A positive root occurs on the integration
+ray for every positive $q$.}
+\centering
+\begin{tabular}{lrrc}
+\toprule
+Field & Root one & Root two & Positive ray pole\\
+\midrule
+Scalar &$-11.827719$&$+6.949712$& yes\\
+Weyl &$-9.924056$&$+10.599721$& yes\\
+Photon &$-7.089596-5.105684\ii$&$-7.089596+5.105684\ii$& no\\
+Graviton &$-1.869034-6.112862\ii$&$-1.869034+6.112862\ii$& no\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scalar and Weyl poles in Table~\ref{tab:poles} make a contour choice
+necessary. A 60-point Laguerre rule can miss a pole completely. Comparing
+that rule with a real Cauchy principal value obtained by partial fractions
+changes the $q_{\min}=12$ totals by about $+4.30\,10^{-7}$ and
+$-2.59\,10^{-7}$ respectively. The two integer-spin gauge-field
+approximants have no pole on the positive real ray. For the graviton the
+quadrature and the partial-fraction evaluation agree within $10^{-12}$.
+This tests the rational function chosen for \eqref{eq:borel}. It does
+not prove Borel summability of the full heavy expansion.
+
+\subsection{Restoration and an independent contraction}
+
+Use $\mathsf G$ for Catalan's constant to avoid confusion with Newton's
+constant. The local input to the massive prescription is
+\begin{equation}
+ K_0=-\frac{48+5\pi+32\mathsf G}{46080\pi},\qquad
+ K_T(s)=2K_0+\frac{s^2(24+\pi+16\mathsf G)}{384\pi}-\frac{s^4}{96}.
+ \label{eq:KT}
+\end{equation}
+We take this form of $K_0$ and the six heavy coefficients as supplied
+inputs. Proposition~\ref{prop:local} does not derive them.
+Denote by $S$ the sum of the 15 mass-combined rows, by $U$ the
+large-$m$ tail and by $H=\sum_{q>0}c_q h(q)$ the heavy subtraction.
+For spin two the full real prescription is
+\begin{equation}
+ R_{\rm mass}=\Re S+U-H+K_T(2)+41/96,
+ \qquad K_T(2)\simeq -0.029364149634 .
+ \label{eq:massassembly}
+\end{equation}
+The $41/96$ has a positive sign because we pass from the copy reference
+to the pair. It is not to be added to Eq.~\eqref{eq:regression}.
+
+\begin{table}[htbp]
+\caption{\label{tab:mass}Massive-copy evaluation of the conditional
+fixed-$J$ coefficient. The last column changes only the residual degree
+from nine to ten. The row sum is rounded to show the size of the
+cancellations.}
+\centering
+\tight
+\begin{tabular}{rrrrrr}
+\toprule
+$q_{\min}$&$\Re S$&$U$&$H$&$R_{\rm mass}$&Degree change\\
+\midrule
+12&0.36298924&$-1.015193256$&0.169862800&$-0.424347631$&$-\rnum{7.25}{-7}$\\
+17&0.75358796&$-1.436457836$&0.138987221&$-0.424137917$&$-\rnum{1.90}{-6}$\\
+24&1.35472173&$-2.062023289$&0.114494512&$-0.424076886$&$-\rnum{3.83}{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A separate contraction starts from cached null-space rows. It solves the
+mass constraints by QR, retains the unit massless weight also in the node
+fit, sums through $m=49$, then expands through degree 45 from 50 and
+integrates the graviton rational approximation directly. In ascending
+cutoff order it gives
+\begin{equation}
+ -0.424347630259,\qquad -0.424137920165,\qquad -0.424076892425 .
+\end{equation}
+The differences from the pre-summation route are below
+$3.1\,10^{-10},3.6\,10^{-9},6.6\,10^{-9}$. The comparison of individual
+weighted graviton rows with the cache has maximum discrepancy below
+$4.61\,10^{-10}$. Contraction with the large alternating weights in
+Fig.~\ref{fig:weights} makes the order of summation consequential.
+
+Rounding the primary results gives $-0.424348,-0.424138,-0.424077$.
+The shift between cutoffs 12 and 17 is bigger than that between 17
+and 24. Three points cannot distinguish convergence to the co-rotating
+median from a common finite bias. In particular we use no extrapolation
+of those three numbers to define the quoted centre.
+
+
+\section{Selected mode and connection tests}\label{sec:shoot}
+
+The sums so far would reproduce a systematic error shared by all
+stored mode files. Two narrower tests go back to differential equations.
+One computes individual extremal channels without the production
+angular or radial solver. The other evaluates the proposed gauge quotient
+using coupled metric and vector routines. Each test has a finite set of
+frequencies and angular cutoffs.
+
+\subsection{Separation and the radial inversion}
+
+In a spin-weighted spherical basis the tridiagonal matrix $X$ for
+$\cos\theta$ has entries
+\begin{equation}
+ X_{\ell\ell}=-\frac{ms}{\ell(\ell+1)},\qquad
+ X_{\ell-1,\ell}=X_{\ell,\ell-1}=
+ \frac1\ell\sqrt{\frac{(\ell^2-m^2)(\ell^2-s^2)}{4\ell^2-1}} .
+\end{equation}
+We use nonzero $m$ in this test. Pad by one level before squaring
+$X$, then restrict the matrix
+\begin{equation}
+ \operatorname{diag}\{\ell(\ell+1)\}+2\omega s X-\omega^2 X^2
+\end{equation}
+to 21 or 29 levels. The extra level supplies the path from the highest
+retained harmonic to its neighbor and back. A bordered linear solve
+fixes one component of an eigenvector to one while updating the
+eigenvalue. Denote the latter plus $\omega^2-2m\omega$ by $\lambda$.
+A small finite residual tests this eigenproblem. For complex $\omega$ it
+does not by itself control sensitivity to perturbations or to truncation.
+
+With $x=r-1$, $\eta_1=2\omega+\ii s$, $\eta_2=-2\omega+\ii s$,
+$K=m-2\omega$ and $c_0=4\omega^2-2\omega K-\lambda$, the radial
+equation in the test is
+\begin{equation}
+ y''+\left(\omega^2+\frac{2\omega\eta_1}x+
+      \frac{c_0}{x^2}+\frac{2K\eta_2}{x^3}+\frac{K^2}{x^4}\right)y=0 .
+ \label{eq:ode}
+\end{equation}
+A copy shifts $c_0$ to $c_0-q$. The substitution $y=xv(1/x)$ gives
+$y''=x^{-3}v''(1/x)$ and reverses the five coefficients. Thus both
+irregular ends can be initialized with one recurrence.
+
+At either end denote the leading frequency by $\nu$ and the coefficient
+of the inverse first power by $2\nu\eta$. With $h=\pm\ii$ put
+$u=1/(\nu x)$ and factor $\exp[h(\nu x+\eta\log x)]$. If $c,d,e$
+are the final three coefficients in that orientation, the residual
+function satisfies
+\begin{align}
+ u^2 F''+(b_0+b_1u)F'+(a_0+a_1u+a_2u^2)F&=0,\\
+ b_0=-2h,\quad b_1=2-2h\eta,\qquad
+ (a_0,a_1,a_2)&=(c-h\eta-\eta^2,d\nu,e\nu^2).
+\end{align}
+Writing the asymptotic series as $\sum f_nu^n$, with $f_0=1$
+and negative indices zero, gives
+\begin{equation}
+ f_{n+1}=-\frac{[n(n-1+b_1)+a_0]f_n+a_1f_{n-1}+a_2f_{n-2}}
+                     {b_0(n+1)}.
+\end{equation}
+Use $(1/u_{\rm start},\text{order})=(96,86)$ and $(132,113)$.
+After initialization, Taylor continuation in $u$ reaches the matching
+point $x=1$. Midpoints replace balls at intermediate steps. The
+asymptotic series has no validated initial error estimate in this test.
+
+If the infinity data at one are $(y,p)$ and the inverted data are
+$(v,t)$, the latter become $(v,v-t)$ in the original coordinate.
+The two Wronskians $(pv-y(v-t))/(2\ii\omega)$ with the two signs at
+the inverted end give $C_\pm$. For $g=4\omega(m-\omega)$, the
+polynomials in Eq.~\eqref{eq:Xdef} are
+\begin{align}
+ \mathcal S_0&=1,\quad \mathcal S_{1/2}=\lambda+1/4,\quad
+ \mathcal S_1=\lambda^2+g,\\
+ \mathcal S_2&=(\lambda^2+g)[(\lambda-2)^2+9g]
+                         +48(2\lambda-1)\omega(2\omega-m).
+\end{align}
+There is no use of Eq.~\eqref{eq:ode} at $\nu=0$. In particular the
+test avoids both ends of the band.
+
+\begin{table}[htbp]
+\caption{\label{tab:shoot}Selected 512-bit shooting comparisons with the
+production tables. Signed phase differences are in radians, modulo
+$2\pi$. The mass column compares the lowest-level real log difference
+at $q=17$, averaged over the two spin signs where present.}
+\centering
+\begin{tabular}{ccrrr}
+\toprule
+$s$&$m$& Band node 43 & Axis node 27 & Copy node 20\\
+\midrule
+$0$&$1$&$-\rnum{2.911}{-7}$&$-\rnum{3.041}{-7}$&$-\rnum{2.558}{-13}$\\
+$1/2$&$1/2$&$-\rnum{2.635}{-7}$&$-\rnum{2.335}{-7}$&$-\rnum{1.901}{-13}$\\
+$1$&$1$&$-\rnum{4.344}{-7}$&$\rnum{7.061}{-9}$&$-\rnum{8.882}{-15}$\\
+$2$&$2$&$-\rnum{1.835}{-7}$&$-\rnum{3.685}{-7}$&$\rnum{6.157}{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The node indices in Table~\ref{tab:shoot} start at zero. At both
+precisions the real band sum of the five lowest harmonics gives zero
+difference after conversion to binary64. The largest phase deviation
+is below $4.345\,10^{-7}$ radians, consistent with the resolution of
+the phase data. The copy error is below $6.16\,10^{-12}$. A comparison
+modulo $2\pi$ could not detect the integer ambiguity discussed in
+Sec.~\ref{sec:split}.
+
+\subsection{Schwarzschild and rotating Jost ratios}
+
+The Schwarzschild comparison at $r=4$ uses the defect
+\begin{equation}
+ \left|\frac{D_g}{D_v^2 D_+ D_-}-1\right|
+\end{equation}
+with the appropriate helicity normalization. Here $g$ denotes the
+metric and $v$ a single vector. Table~\ref{tab:schw} shows the change
+when the curvature term is multiplied by 1.01. This deliberate
+perturbation of the operator matters more than the change of working
+precision. The routines share radial infrastructure and retain at
+most 68 decimal digits in a coefficient conversion.
+
+\begin{table}[htbp]
+\caption{\label{tab:schw}Schwarzschild midpoint defects. The last row
+perturbs the curvature coupling at fixed frequency.}
+\centering
+\begin{tabular}{cccrr}
+\toprule
+$\ell$ & $\omega$ & Multiplier & 256 bits & 512 bits\\
+\midrule
+2&0.37&1&$\rnum{8.880}{-21}$&$\rnum{6.412}{-27}$\\
+3&0.52&1&$\rnum{8.641}{-21}$&$\rnum{1.561}{-27}$\\
+4&0.71&1&$\rnum{2.395}{-21}$&$\rnum{1.657}{-27}$\\
+2&0.37&1.01&0.059389&0.059389\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the rotating calculation let $F,R$ denote the quotient logarithms
+with the two choices of waves at infinity for fixed horizon data.
+The test is
+$|\exp(F-R)-(-1)^{[m=1]}|$ at positive $m$. It eliminates a common
+factor in both boundary prescriptions. Thus a test of the relative
+orientation sign can succeed even if each absolute normalization
+is incorrect.
+
+\begin{table}[htbp]
+\caption{\label{tab:rotate}Rotating boundary-condition defects in the
+coupled binary64 calculation. $L$ is the upper angular level. The
+reference for $m=1$ includes the minus sign.}
+\centering
+\begin{tabular}{cccrrr}
+\toprule
+$a$&$m$&$\omega$&$L=4$&$L=6$&$L=8$\\
+\midrule
+0.7&2&0.32&0.000272&0.003795&0.002962\\
+1&2&0.60&0.045080&0.022364&0.020029\\
+0.7&1&0.15&0.000201&0.000937&0.000695\\
+1&1&0.35&0.110952&0.002930&0.007095\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In particular the extremal $m=1$ residual grows between $L=6$ and 8.
+A binary64 log-determinant evaluation in the original calculation gave
+floating-point warnings. Final reported ratios were finite. The repeat
+differs in the errors by at most $1.01\,10^{-12}$. Agreement on those
+numbers leaves the nonmonotone sequence in Table~\ref{tab:rotate}
+unchanged.
+
+\section{Zero counts, failed grids and the change of frame}\label{sec:counts}
+
+\subsection{A separate discretization of the radial problem}
+
+The spectral test retains weak angular matrices for the metric and vector.
+It replaces radial matching by collocation at
+$x_j=(1-\cos((j+1/2)\pi/N))/2$, $0\le j<N$. Barycentric differentiation
+with respect to $x$ is followed by the chain rule for
+\begin{equation}
+ r=r_++c_1\frac{x}{1-x}+(c_0-c_1)x,\qquad r_+=1+\sqrt{1-a^2}.
+ \label{eq:tilt}
+\end{equation}
+The real compactification uses $c_0=c_1=r_+$. At extremality the tilted
+choice uses $c_0=0.40\ee^{-1.04\ii}$, $c_1=1.6\ee^{0.55\ii}$.
+The derivative at the horizon is $c_0$ and the divergent part at
+infinity has coefficient $c_1$, permitting opposite rotations.
+This changes which exponential is small near each endpoint for a
+damped trial frequency. We factor the outgoing behavior
+$\ee^{2\ii\omega r}r^{4\ii\omega-1}$ in the metric calculation and
+construct frequency pencils, with an angular padding level for the
+helicity equations. Shared angular matrices limit independence from
+the coupled Jost test.
+
+At vertices $\omega_j=\omega_*+\rho\exp(2\pi\ii j/P)$ write the four
+determinant phases as $\phi_g,\phi_v,\phi_+,\phi_-$. For each sequence
+use the estimator
+\begin{equation}
+ n(\phi)=\frac1{2\pi}\sum_{j=0}^{P-1}
+ \operatorname{Arg}\exp[\ii(\phi_{j+1}-\phi_j)],\qquad \phi_P=\phi_0 .
+ \label{eq:winding}
+\end{equation}
+The fifth sequence is $\phi_g-2\phi_v-\phi_+-\phi_-$ formed at each
+vertex \emph{before} differencing and wrapping. The sum of the wrapped
+increments of a product may differ by full turns from the sum of
+the individually wrapped increments. The failed real grids below
+exhibit exactly this effect.
+
+\begin{table}[htbp]
+\caption{\label{tab:wind}Sampled windings of finite matrices. The order
+is metric, single ghost, positive and negative helicities, then the
+quotient. The two real extremal grids and the coarse tilted grid fail
+the target cancellation. $P$ counts distinct angular samples on the
+frequency circle.}
+\centering
+\tight
+\begin{tabular}{llrcc}
+\toprule
+Target & $(L,N)$ & $P$ & $(n_g,n_v,n_+,n_-,n_{\rm quot})$ & Outcome\\
+\midrule
+$a=0$, $m=\ell=2,3,4$ & $(\ell,22)$&20&$(2,0,1,1,0)$& match\\
+$a=0.7$, $m=2$, spin two &$(4,20),(5,26)$&20&$(2,0,1,1,0)$&match\\
+$a=0.7$, spin one and scalar &$(6,26)$&64&$(4,2,0,0,0)$&match\\
+\midrule
+$a=1$, real &$(5,20)$&20&$(1,0,1,0,1)$&fail\\
+$a=1$, real &$(6,26)$&20&$(-2,0,1,0,1)$&fail\\
+$a=1$, tilted &$(5,22)$&48&$(1,0,1,1,-1)$&fail\\
+$a=1$, tilted &$(6,28)$&48&$(2,0,1,1,0)$&match\\
+$a=1$, tilted &$(6,32)$&64&$(2,0,1,1,0)$&match\\
+$a=1$, tilted &$(7,30)$&64&$(2,0,1,1,0)$&match\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Schwarzschild centres are $0.373672-0.088962\ii$,
+$0.599443-0.092703\ii$ and $0.809178-0.094164\ii$, each at radius
+0.009. At $a=0.7$ the spin-two centre is $0.532600-0.080793\ii$
+and the two gauge tests use $0.623767-0.085133\ii$ and
+$0.656099-0.087649\ii$ with $m=2$. Their respective radii are
+0.005, 0.005 and 0.006. At $a=1$ all tests use $m=1$ and
+$\omega_*=0.581433-0.038255\ii$. The real-contour radius is 0.010
+and the tilted radius is 0.004.
+
+\input{fig-turns.tex}
+
+An adjacent increment reaches 3.114 radians on the real contour. For
+the final three tilted grids the largest quotient increments are
+0.06764, 0.05042 and 0.01711 radians to the displayed precision.
+Figure~\ref{fig:turns} shows the accumulated quotient angle rather than
+just its rounded endpoint. The two $L=6$ curves have almost identical
+excursions. The $L=7$ curve is smaller over much of the circle. A
+sampled winding of zero leaves open a pole and a zero within the same
+circle. Also, a sufficiently sharp phase variation between vertices
+could escape the samples altogether.
+
+\subsection{Directional slopes on an annulus}
+
+For a second frame, project the metric and vector blocks to even and
+odd parity and define $f(\omega)=\log|\det D(\omega)|$. With $\rho=0.004$
+the directional statistic is
+\begin{equation}
+ s_{\rm dir}=\frac{f(\omega_*+\rho)+f(\omega_*-\rho)
+             -f(\omega_*+\rho/2)-f(\omega_*-\rho/2)}{2\log 2}.
+ \label{eq:dir}
+\end{equation}
+If $\det D=(\omega-\omega_*)^n\ee^{g(\omega)}$ in a neighborhood,
+then $s_{\rm dir}=n+3\rho^2\Re g''(\omega_*)/(8\log2)+O(\rho^4)$.
+Thus even a holomorphic nonvanishing factor can move this slope away
+from an integer. The number of digits carried by a factorization
+does not remove the directional correction.
+
+\begin{table}[htbp]
+\caption{\label{tab:annulus}Failed coarse annulus tests and a refinement
+of the helicities alone. The residual weights in column order are
+$1,1,-2,-2,-1,-1$. A dash means no corresponding block was recomputed.}
+\centering
+\tight
+\begin{tabular}{lrrrrrrr}
+\toprule
+$a$, grid & $g_e$ & $g_o$ & $v_e$ & $v_o$ & $+2$ & $-2$ & Residual\\
+\midrule
+$0.7,\ 4/20$&0.99604&0.99726&$-0.00227$&$-0.00142$&0.60807&1.00012&$+0.392493$\\
+$1,\ 5/24$&0.90125&$-0.10310$&$-0.04040$&$-0.03250$&0.99064&0.98918&$-1.035871$\\
+\midrule
+$0.7,\ N=36$&---&---&---&---&0.99980&0.99991&---\\
+$0.7,\ N=48$&---&---&---&---&0.99965&0.99976&---\\
+$1,\ N=36$&---&---&---&---&0.98418&0.98021&---\\
+$1,\ N=48$&---&---&---&---&0.97831&0.97442&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both coarse residuals in Table~\ref{tab:annulus} persist at 256 and
+512 bits. The positive helicity at $a=0.7$ changes substantially when
+the grid is enlarged. At extremality both helicity slopes at $N=48$
+are farther from unity than at 36. The separate tests cannot be
+combined into a refined quotient by retaining old metric and ghost
+entries.
+
+\subsection{Unbalanced and balanced metric circles}
+
+The directional test was repeated for the extremal metric on three
+grids, followed by full circles at the same two radii. In the initial
+frame the weak coefficients are converted to binary64 before
+large-radius cancellations. Table~\ref{tab:unbalanced} gives two
+evaluations of that procedure. The odd $5/24$ block misses the proposed
+zero entirely. At larger sizes individual counts become negative.
+In the repeat the even $6/32$ block has a phase step of 3.14131
+radians. Such sensitivity disqualifies this sequence as evidence of
+convergence.
+
+\begin{table}[htbp]
+\caption{\label{tab:unbalanced}Unbalanced extremal metric tests. The
+directional columns are the two finite evaluations at the same settings.
+Count pairs refer to the outer and inner circles, in that order.}
+\centering
+\begin{tabular}{ccrrrr}
+\toprule
+$(L,N)$&Parity&Direction A&Direction B&Counts A&Counts B\\
+\midrule
+$(5,24)$&even&0.93486&1.02098&$1,1$&$1,1$\\
+&odd&$-0.11753$&$-0.07330$&$0,0$&$0,0$\\
+$(6,32)$&even&1.29281&0.21446&$-3,-3$&$-3,3$\\
+&odd&$-0.29072$&0.36801&$-1,1$&$-3,2$\\
+$(7,36)$&even&1.55450&$-0.03134$&$-1,-1$&$-5,-1$\\
+&odd&0.79377&1.90168&$0,0$&$2,1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the balanced calculation an extra $\Sigma$ scaling is accompanied
+by an increase of two in column powers. To describe the cancellation
+let $P,B,C$ multiply the second derivative, first derivative and value
+of a component and let $e_j$ denote the adjusted powers. For column
+$k$ put $\nu_k=4\ii\omega-1+e_k$, $z_k=2\ii\omega+\nu_k/r$.
+The transformed entries in row $j$ are proportional to
+\begin{equation}
+ r^{e_k-e_j-4}\left(P_{jk},\
+ B_{jk}+2z_kP_{jk},\
+ C_{jk}+z_k B_{jk}+(z_k^2-\nu_k/r^2)P_{jk}\right).
+\end{equation}
+The cancellations and row normalization are performed at 256 bits
+before conversion to binary64 for LU. Several changes enter together.
+The data do not isolate which adjustment has the largest effect.
+
+For a mean $\overline f_\rho$ over 64 equally spaced angles use
+$s_{\rm circ}=(\overline f_\rho-\overline f_{\rho/2})/\log2$.
+In the continuous mean, if the only zeros are inside the inner
+circle and there are no poles, each such zero contributes one by
+the mean-value identity for $\log|z-a|$. Any regular harmonic part
+cancels. A zero in the annulus contributes a fraction depending on its
+radius. These facts explain the usefulness of measuring both means
+and windings.
+
+\begin{table}[htbp]
+\caption{\label{tab:balanced}Balanced extremal metric blocks. Each pair
+of windings uses two 64-point circles. Step columns are maximum absolute
+phase increments in radians. The final column is the signed departure
+of the circle-mean slope from one.}
+\centering
+\tight
+\begin{tabular}{ccrrrrr}
+\toprule
+$(L,N)$&Parity&$s_{\rm dir}$&Outer step&Inner step&Windings&$s_{\rm circ}-1$\\
+\midrule
+$(5,24)$&even&0.95849&0.782608&0.476164&$1,1$&$-\rnum{4.465}{-10}$\\
+&odd&1.55894&0.609441&0.325341&$1,1$&$-\rnum{4.527}{-8}$\\
+$(6,32)$&even&0.86923&1.044020&0.574720&$1,1$&$-\rnum{4.305}{-11}$\\
+&odd&0.87983&0.968712&0.538718&$1,1$&$\rnum{6.497}{-10}$\\
+$(7,36)$&even&0.83697&1.314701&0.710927&$1,1$&$\rnum{3.493}{-10}$\\
+&odd&0.85700&1.147224&0.626887&$1,1$&$\rnum{4.290}{-9}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 12 circles in Table~\ref{tab:balanced} give winding one.
+The largest step is $1.314701268\ldots$ radians, or $1.3147$ to four
+decimals, with an outward bound of $1.3147013$. Each of the six
+mean slopes differs from unity by less than $4.53\,10^{-8}$.
+The odd block on the smallest grid illustrates the distinction between
+statistics particularly well. Its directional value is about 1.56 while
+the mean is within five parts in $10^8$ of one. No validated exclusion
+of an unsampled crossing follows from these finite circles.
+
+
+\section{What would identify the covariant finite part?}\label{sec:open}
+
+\subsection{Regulating the gauge complex}
+
+There are two different operations in the comparison. One can add a
+constant mass to a proposed covariant pair of operators, or one can
+shift the potential in a separated radial equation. Their agreement
+after taking a finite part needs proof. For a common constant $\mu^2$,
+Eq.~\eqref{eq:maps} implies
+\begin{equation}
+ (\Delta_L+\mu^2)K=K(B+\mu^2),\qquad
+ D(\Delta_L+\mu^2)=(B+\mu^2)D .
+\end{equation}
+But $DK=B$ is unchanged. For example, on data for which the displayed
+inverses exist one has
+\begin{equation}
+ D[I-K(B+\mu^2)^{-1}D]=\mu^2(B+\mu^2)^{-1}D .
+\end{equation}
+The putative projector no longer maps into the constraint kernel.
+An argument with a shifted inverse must account for this residual,
+as well as for the unshifted kernel. The local commutation identities
+alone do not fix the regulated measure.
+
+At a fixed frequency a candidate radiative finite part for the
+spin difference has the form
+\begin{equation}
+ Y=\lim_{L\to\infty}\left\{
+ \sum_{\ell\le L}[\log D_{+s,\ell}+\log D_{-s,\ell}-2\log D_{0,\ell}]
+                       +2s^2\log(L+1)\right\},
+ \label{eq:Y}
+\end{equation}
+where each sum starts at its allowed angular level. The ordinary
+large-$\ell$ subtraction, treatment of exceptional multipoles and the
+radial normalizations must be kept synchronized. In particular a
+different treatment of one missing harmonic is a finite change of
+\eqref{eq:Y}. A covariant short-time expansion in the open exterior
+does not specify this choice at a degenerate end.
+
+\subsection{A finite trace and an invisible normalization}
+
+For a smooth family of invertible finite matrices $P_\lambda$ the
+logarithmic derivative is $\Tr(P_\lambda^{-1}\dot P_\lambda)$.
+The corresponding relative determinant calculation would involve a
+regularized expression schematically of the form
+\begin{equation}
+ \frac{\dd}{\dd\lambda}\log\det_{\rm rel} P_\lambda
+  =\FP\Tr(G_\lambda\dot P_\lambda)+\mathcal L_\lambda
+                          +\mathcal B_\lambda .
+ \label{eq:green}
+\end{equation}
+Here $G_\lambda$ denotes the Green operator, $\mathcal L_\lambda$
+the local subtraction terms and $\mathcal B_\lambda$ the change of
+boundary data. Equation~\eqref{eq:green} identifies terms to control,
+without postulating a trace class for the Kerr problem. A parametrix
+near coincidence can specify the singular subtraction while leaving
+the regular part of $G_\lambda$ dependent on the full geometry.
+To reduce the answer to \eqref{eq:functional} one needs a cancellation
+of that finite trace or an explicit evaluation of it.
+
+Another view of the same limitation is spectral. A local divisor fixes
+a determinant only up to multiplication by $\ee^{g(\omega,m)}$ with
+$g$ holomorphic on the comparison domain. The winding of that
+multiplier is zero on a contractible circle. Its contribution to the
+continuous mean slope also vanishes. The following example makes the
+size of the ambiguity concrete.
+
+\begin{proposition}\label{prop:ambiguity}
+On a domain containing the closed upper half-plane and the sampled
+frequency disks but excluding $-\ii$, the winding and relative
+boundary tests allow a nonzero finite change of the axis integral
+unless an additional normalization condition is imposed.
+\end{proposition}
+\begin{proof}
+Multiply both boundary determinants of a single incident channel at
+$m=0$ by $\exp[g]$ with $g=\varepsilon/(1-\ii\omega)^2$ and real
+$\varepsilon$. The ratio of boundary amplitudes is unchanged.
+The multiplier has no zeros on the domain and $g$ is single valued.
+On the imaginary axis it adds $\varepsilon/(1+\xi)^2$ to the real
+logarithm. At $m=0$ the Gaussian polynomial weight is uniformly bounded
+and tends to one. Dominated convergence therefore gives an additive
+term per unit multiplicity
+\begin{equation}
+ \frac{\varepsilon}{2\pi}\int_0^\infty
+      \frac{\dd\xi}{(1+\xi)^2}=\frac{\varepsilon}{2\pi}.
+\end{equation}
+The endpoint half weight has been included. There is no $m=0$ band.
+\end{proof}
+
+This example tests the information content of the diagnostics. It
+does not establish that the multiplier is admissible for a globally
+normalized Kerr determinant. Its pole in $g$ outside the chosen domain
+illustrates precisely the kind of freedom a global growth or analyticity
+theorem might rule out. A relative Fredholm construction would need
+a reference operator, appropriate trace or Schatten bounds, the
+domain of continuation and a normalization fixed beyond the divisor.
+
+\subsection{A conditional cancellation on the shifted contour}
+
+Consider the following hypothesis for the remainder after local
+matching at fixed $m$,
+\begin{equation}
+ p_0(m)+p_1(m)\omega+p_2\omega^2+
+       c_\infty\log(-\ii\omega)+c_H\log(-\ii k).
+ \label{eq:ansatz}
+\end{equation}
+The proposed values $p_1=p_2=c_\infty=0$ and $c_H=-s^2$
+are empirical inputs at this stage of subtraction. Locality of an
+interior symbol does not bound the functions that could be supplied
+by the two ends. In particular exclusion of the infinity logarithm
+requires a separate argument.
+
+Assume a justified shift to $k=\ii\Lambda t$ and the symmetric
+continuation of the real integral with the correct zero-mode weight.
+The remaining polynomial is $P(t)=1-4t^2+4t^4/3$. With the Gaussian
+average $\langle f\rangle=\pi^{-1/2}\int_{\mathbb R}
+\ee^{-t^2}f(t)\dd t$,
+\begin{align}
+ \langle P\rangle&=1-4/2+(4/3)(3/4)=0,\\
+ \langle t^2P\rangle&=1/2-4(3/4)+(4/3)(15/8)=0 .
+\end{align}
+Odd terms vanish by symmetry. Thus the polynomial terms disappear on
+that full line if the shift introduces no other contribution.
+The explicit $\log\Lambda$ multiplying the horizon logarithm also
+drops out. Its remaining modulus moment can be computed without
+fitting. For $\Re u>-1$ the gamma recurrence gives
+\begin{equation}
+ \langle |t|^u P(t)\rangle
+  =\frac{\Gamma((u+1)/2)}{\sqrt\pi}\,\frac{u(u-2)}3,\qquad
+ \langle P\log|t|\rangle=-\frac23.
+\end{equation}
+Differentiation near zero is justified by an integrable logarithm at
+the origin and Gaussian decay at infinity. The frequency integral
+therefore scales as $\Lambda$ for an $m$-independent horizon coefficient.
+
+For integer $m$ the symmetric Gaussian sum is
+\begin{equation}
+ \sum_{m\in\mathbb Z}\ee^{-bm^2/\Lambda^2}
+   =\Lambda\sqrt{\pi/b}\sum_{n\in\mathbb Z}
+                         \ee^{-\pi^2 n^2\Lambda^2/b}.
+\end{equation}
+This supplies another power up to exponentially small terms. Hence
+this particular log moment gives a power divergence and no constant.
+The horizon switch from the split frequency to $m\Omega_H$ has zero
+length at co-rotation. An infinity logarithm, in contrast, is centered
+at a different frequency. Neither this moment calculation nor a
+separate test of an integer phase removes that possibility.
+
+\subsection{Uniformity of the limiting operation}
+
+Even if the remainder at each fixed $m$ tends to zero, its sum
+can have a nonzero limit. For example
+$\Lambda^{-1}\exp(-m^2/\Lambda^2)$ tends to zero pointwise while its
+sum tends to $\sqrt\pi$. This example has the very scaling of one
+of the weights in the proposed prescription. A similar issue arises
+at fixed $k$ in Eq.~\eqref{eq:boundarylayer}. A decreasing frequency
+interval can still contain finite spectral weight.
+
+A promotion of the numerical result to an unconditional statement
+would require the following steps.
+\begin{enumerate}
+\item Identify the covariant regulator and its local terms, including
+the measure, the connection and potential, gauge completion and
+boundary fluxes. Establish the matching to the separated and massive
+subtractions with the same definition of the in--out state.
+\item Prove absence of an extra finite nonlocal Green-function trace
+in \eqref{eq:green}, or calculate and include it.
+\item Derive the remainder class \eqref{eq:ansatz}, fix its coefficients
+and justify the contour shift with control of the horizon and infinity
+branches, arcs and exceptional frequencies.
+\item Construct the global relative or regularized Fredholm determinant,
+justify its factorization on the physical quotient and fix its
+holomorphic normalization. Treat zero frequency, $k=0$, gauge kernels,
+algebraically special points and the low-mode lift.
+\item Prove estimates allowing interchange of angular cutoff, azimuthal
+sum, frequency integral, regulator mass and extremal limit. Bound
+the numerical production, continuation, quadrature and extrapolation
+remainders for a quantitative interval.
+\end{enumerate}
+The last step separates a proof of identification from a proof of
+accuracy to a stated number of decimal places.
+
+\section{A printed contraction and the choice of current}\label{sec:current}
+
+This section checks a curvature normalization that can enter discussions
+of chiral traces. The in--out energy estimate uses no anomaly-induced
+flux law. The local contraction, the normalization of a photon current
+and the construction of a graviton complex are distinct questions.
+
+\subsection{Scope of the single contraction change}
+
+We confine the comparison to printed Eqs.~(D15), (D16) and (83)--(85)
+of del Rio, Olmedo and Torres Manso~\cite{dom},
+arXiv:2507.22588v2. The journal locator is Phys.\ Rev.\ D
+\textbf{112}, 085023 (2025). No author was contacted. The comparison
+makes no inference about private calculations or another edition.
+Fix orientation and write
+\begin{equation}
+ X=\epsilon_{abcd}R^{abij}R^{cd}{}_{ij},\quad
+ Y=\epsilon_{abcd}R^{jbia}R^{cd}{}_{ij},\quad
+ P=R\star R=X/2 .
+\end{equation}
+In an orthonormal frame any signature weights on the contracted
+pair can be placed in the second factor, preserving its skew symmetry.
+By the pair symmetries and the first Bianchi identity,
+\begin{equation}
+ R^{jbia}-R^{ibja}=R^{abij}.
+\end{equation}
+Contracting with the second factor and interchanging $i,j$ in the
+second term proves $2Y=X$. The Ricci and scalar terms in (D15)
+vanish by cyclicity. The surviving bracket is $6X+2Y=7X$.
+With its printed factor the trace is $-7\ii X/8$, whereas (D16)
+and (83) use $-5\ii X/8$. Reversing the orientation changes both
+$X$ and $Y$ together.
+
+As a finite check, the algebraic curvature space in four dimensions
+has dimension 20. The program checks $20\cdot21/2=210$ quadratic
+polarizations for each of the Euclidean and Lorentzian signatures,
+including nonzero contractions. A separate integer basis gives the
+example $(X,Y)=(16,8)$ in each signature. Thus the distinction
+survives beyond a formally vanishing invariant.
+
+In (84) keep the connection trace $+\ii X$ and its multiplier
+$1/12$, with one half multiplying the potential-square trace.
+The change is from $-11\ii P/24$ to $-17\ii P/24$. Applying the
+printed prefactor of (85) gives
+\begin{equation}
+ 48(5/16-1/12)=11\quad\longrightarrow\quad
+ 48(7/16-1/12)=17
+\end{equation}
+in units of $-\hbar P/(768\pi^2)$. This is the entire single-change
+conclusion. A proposed change of connection, trace normalization or
+field content would require its own derivation.
+
+\subsection{Axial and duality conventions}
+
+For the comparison set $\hbar=1$ temporarily and use
+$-P/(768\pi^2)$ as the unit. Prokhorov, Teryaev and
+Zakharov~\cite{ptz}, arXiv:2202.02168v1, Eq.~(1.4), quote an
+axial-current spin law which in these units is
+\begin{equation}
+ -16(s-2s^3)=
+ \begin{cases}
+ -4 & s=1/2,\\
+ 16 & s=1,\\
+ 84 & s=3/2,\\
+ 224 & s=2 .
+ \end{cases}
+\end{equation}
+This is their background formula. Their interacting spin-$3/2$ and
+spin-$1/2$ calculation is a separate issue. The index and supergravity
+context is discussed by Duff~\cite{duff}. The photonic chiral current
+also has its own literature~\cite{dol}.
+
+For the electromagnetic duality current we use Agullo, del Rio and
+Navarro-Salas~\cite{ag}, arXiv:1810.08085v1, Eq.~(5.12), restoring
+$\hbar$,
+\begin{equation}
+ \langle\nabla_a j_D^a\rangle=-\frac{\hbar}{96\pi^2}P.
+\end{equation}
+This magnitude is eight in the same units. The later normalization
+revises the factor in their earlier letter~\cite{ag1}. We take the
+orientation and helicity sign in the displayed convention. The factor
+of two between 16 and 8 matters even before a graviton is introduced.
+
+\subsection{Additional premises behind 112}
+
+Transferring the spin-two to spin-one axial ratio $224/16$ to the
+duality photon gives $8(224/16)=112$. Such a transfer assumes the
+physical currents form the same family with the same relative
+normalization. In the proposed chiral accounting let
+\begin{align}
+ p(a)&=a(a+1)(2a+1)
+     \left[-\frac23+\frac25(2a-1)(2a+3)\right],\\
+ \mathcal P(a,b)&=(2b+1)p(a)-(2a+1)p(b).
+\end{align}
+The field-strength and ghost assignment gives
+$\mathcal P(3/2,1/2)-2\mathcal P(1,0)=128-2\cdot8=112$.
+The curvature-block combination gives $232+8-128=112$.
+Both require an identification of the potential and field-strength
+representations, both vector-index actions, ghost charges and grading,
+and normalization on the physical quotient.
+
+An index comparison requires comparable care. The four-dimensional
+self-duality framework of Atiyah, Hitchin and Singer~\cite{ahs} calls
+for specifying the complex and orientation. For the proposed twisted
+spin complex the character to degree four is $4+10x^2$ with the
+assignment $x^2=(3\tau+2\chi)/4$ after integration. The indicated
+$\widehat A$ correction gives $10(3\tau+2\chi)/4-4(3\tau/24)
+=5\chi+7\tau$. A conversion factor of 16 on the signature coefficient
+again gives 112. One would still need the index-to-current conversion,
+an applicable spin structure, trace domains and boundary terms for
+Lorentzian Kerr. Finite trace cyclicity does not settle a singular
+frame limit. The current can also have homogeneous pieces fixed by
+boundary conditions, as the principal-current examples of
+Frolov, Koek, Pinedo Soto and Zelnikov~\cite{frolov} illustrate.
+We claim neither a universal anomaly coefficient nor a Hawking
+helicity flux.
+
+
+\section{Formal statements and reproducible checks}
+
+\subsection{The boundary of the formal argument}
+
+The companion \file{CT1.lean} contains 151 proved theorems and 19
+explicit definitions. Lean 4.37.1 accepts the clean source with zero
+\file{sorry} and zero \file{admit}. The axiom report for 149 theorems
+lists \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+The two exceptions, \file{odd_sign} and \file{even_sign}, list
+\file{propext} and \file{Quot.sound}. No other axioms occur in those
+reports. These counts distinguish mathematical assertions from the
+definitions that introduce their notation.
+
+For a statement-sensitivity test, change the right-hand side of each
+of 80 eligible equalities by adding one. In a combined compilation
+the compiler reports 80 unsolved goals on the 80 changed lines.
+In separate compilations the unchanged source with one replacement
+at a time gives 80 rejections out of 80, each at the intended
+statement. The latter test rules out an explanation of the batch
+count by a cascade of errors from an earlier declaration. It covers
+80 statements of the 151.
+
+\begin{table}[htbp]
+\caption{\label{tab:scope}Selected formal results and the additional
+steps needed for a physical use. The general finite contraction allows
+an arbitrary skew test matrix on a finite index type.}
+\centering
+\small
+\begin{tabular}{@{}p{.225\linewidth}p{.325\linewidth}p{.37\linewidth}@{}}
+\toprule
+Theorem & Checked implication & Outside this implication\\
+\midrule
+\file{angular_product} & \raggedright Determinant of a finite rational matrix
+with the triangular blocks & Preservation of domains and an infinite determinant\\
+\addlinespace
+\file{massive_gauge} & \raggedright Shifted intertwining given the massless identity
+& Gauge projection and zero modes\\
+\addlinespace
+\file{horizon_ratio} & \raggedright Algebraic cancellation with nonzero denominators
+& Extension at a threshold\\
+\addlinespace
+\file{fourth_contraction} & \raggedright Twice the skew contraction equals the direct one
+& Choice of fields and physical current\\
+\addlinespace
+\file{signed_range} & \raggedright Consequences of assumed rational endpoints
+& Whether an energy falls in the interval\\
+\addlinespace
+\file{im_restore} & \raggedright Arithmetic of rounded inputs
+& Generation of the 48 band rows\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two-divergence proof in Sec.~\ref{sec:proof} is a paper argument
+with an integer verifier outside Lean. The local interval arithmetic,
+shooting, fitting, phase continuation, collocation and choice of
+subtraction are also outside Lean. In particular a theorem that
+takes $-4244/10000\le x\le-4236/10000$ as hypotheses cannot be
+invoked to supply those hypotheses. The two outlying fits give a
+concrete reason to keep this distinction visible.
+
+\subsection{Which data are checked?}
+
+The accompanying archive separates three operations. A digest check
+binds the public files, including 466 inputs and five shared operator
+modules. A consistency calculation then reads the saved results,
+checks the two sets of local enclosures and the formal receipts,
+recomputes medians, sums the band rows and reconstructs the five
+windings on each sampled spectral circle. This check can succeed
+without generating a single eigenvalue. The replay programs
+perform the finite numerical calculations, including the independent
+QR fits, the two massive contractions and selected fresh modes.
+The original production of every angularly summed table is outside
+this replay. In particular its angular finite-part convention and
+the local data in Table~\ref{tab:localdata} enter as inputs.
+
+The comparison retains both versions of the unstable metric tests
+in Table~\ref{tab:unbalanced}. For those tests changing numerical
+environment can cause order-one differences. An exact record match
+in a given environment is useful for detecting a transcription error.
+It supplies no convergence theorem. Likewise a checksum identifies a
+file relative to a trusted distribution, without attesting to the
+physics that generated it.
+
+\section{Extremality and interpretation}
+
+The sign in Eq.~\eqref{eq:headline} invites comparison with weak gravity
+arguments~\cite{wgc}. Local effective interactions already change
+extremal Kerr thermodynamics. Reall and Santos~\cite{rs}, in
+Eqs.~(1.5a)--(1.5c), give fixed-$J$ shifts for six- and eight-derivative
+terms. The integrated Lagrangian argument of Arkani-Hamed, Huang,
+Liu and Remmen~\cite{ahlr} and the rotating and charged comparison of
+Aalsma and Shiu~\cite{as} clarify how the sign can depend on the
+interaction. In four-dimensional vacuum gravity the topological
+four-derivative contribution and the nonlocal massless loop have
+different roles. A Wilson coefficient cannot simply be substituted
+for the finite scattering functional computed here.
+
+The charged entropy argument of Cheung, Liu and Remmen~\cite{clr}
+does not by itself extend to the neutral rotating endpoint. In the
+dyonic rotating analysis~\cite{clr2} the positivity range in Eq.~(29)
+is $\nu<1/\sqrt3$, excluding extremal neutral Kerr.
+The entropy--extremality relation of Goon and Penco~\cite{gp}
+requires a limiting derivative at fixed conserved quantities. A
+logarithmic entropy term alone does not give that derivative.
+The extremal amplification and near-extremal breakdown studied by
+Horowitz, Kolanowski, Remmen and Santos~\cite{hkrs,hkrs2} provide
+further reasons to examine uniformity. Fernandes~\cite{fer} gives
+all-spin subextremal metric corrections in effective field theory.
+These comparisons involve real stationary solutions, while the
+quantity in Eq.~\eqref{eq:mass} has a vacuum decay component. Relating
+it to a bound on stable states would require an argument identifying
+the relevant threshold and conserved spin for an unstable object.
+
+\subsection{Conclusions}
+
+For a massless pure graviton on asymptotically flat four-dimensional
+extremal Kerr, take the in--out scattering prescription and co-rotating
+finite part in units of $\hbar/(GM)$, with $G=c=M=1$, $a=1$ and
+$\Omega_H=1/2$ in the calculation. Conditional on the matching and
+limit hypotheses of Sec.~\ref{sec:open}, the estimated real coefficient
+is $-0.4240(4)$ at fixed classical $J$. The positive spin assignment
+$J=\hbar(j+1/2)$ adds $1/4$ once, giving $-0.1740(4)$ at fixed $j$.
+The common massless band gives $\Im\kk\simeq-0.0404490$.
+The parenthetical $0.0004$ is empirical. It encloses neither all
+free fits nor a certified continuum energy. There is no unconditional
+sign theorem or proof of the rotating Weak Gravity Conjecture.
+
+The local density has a firmer conclusion. Its curvature and gradient
+terms combine to $41/96$ exactly. The mass-regulated calculation
+uses that value, while the co-rotating calculation tests the finite
+part through a different subtraction. Their agreement leaves the
+absolute normalization of a covariant determinant as a central open
+question. A surviving finite trace could change the real answer
+without spoiling the zero counts. Changing the low-mode lift would
+change the assignment to a spin convention even if the band modulus
+were known exactly.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{kerr}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\small,line cap=round]
+\begin{scope}[x=6cm,y=27cm]
+\draw[axis] (0,.156)--(0,0)--(1.03,0) node[right] {$u$};
+\draw[physnavy,line width=2.1pt] (.4811,0)--(.8593,0);
+\foreach \x in {.2,.4,.6,.8,1}
+\draw[axis] (\x,0)--++(0,-.004) node[below] {$\x$};
+\foreach \y in {.05,.10,.15}
+\draw[axis] (0,\y)--(-.017,\y) node[left] {$\y$};
+\draw[guide] (.69231,0)--(.69231,.13452)--(0,.13452);
+\draw[alt] (0,.10)--(1,.10);
+\draw[main,domain=0:1,samples=90] plot (\x,{\x^2.25*(1-\x)});
+\foreach \x in {.4811,.8593}{\draw[guide] (\x,0)--(\x,.1);\fill[oxide] (\x,.10) circle (2pt);}
+\fill[physnavy] (.69231,.13452) circle (2pt);
+\node[physnavy,above] at (.69231,.13452) {$9/13$};
+\node[oxide,above] at (.19,.1) {$K/\kappa$};
+\node[physnavy,anchor=west] at (-.08,.175) {\textbf{(a)}\quad $\Phi(u)=u^{9/4}(1-u)$};
+\end{scope}
+\begin{scope}[shift={(8.20,0)},x=2.95cm,y=.49cm]
+\draw[axis] (0,8.6)--(0,0)--(2.07,0) node[right] {$\kappa$};
+\foreach \x in {.5,1,1.5,2}\draw[axis] (\x,0)--++(0,-.2) node[below] {$\x$};
+\foreach \y in {2,4,6,8}\draw[axis] (0,\y)--(-.034,\y) node[left] {$\y$};
+\draw[main,domain=.01:2,samples=90] plot (\x,{5.282643*\x^.57142857});
+\foreach \x/\y in {.1/1.428785,.25/2.40407,.3/2.66632,.5/3.56367,1/5.28264,2/7.83083}
+\draw[alt,fill=white] (\x,\y) circle (2pt);
+\draw[guide] (.1,0)--(.1,1.4288);
+\node[oxide,anchor=west] at (.2,1.18) {$1.4288$};
+\node[oxide,anchor=south east] at (1.03,5.48) {$5.2826$};
+\node[physnavy,anchor=west] at (-.08,9.64) {\textbf{(b)}\quad $Q_*(\kappa)/10^{12}$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[x=3.45cm,y=3.45cm]
+\draw[axis] (-1.02,0)--(1.02,0) node[right] {$z$};
+\draw[guide] (0,-.96)--(0,.96) node[above right] {$\rho$};
+\foreach \h/\col in {.46/physnavy,.56/physnavy,.69230769/oxide,.84/physnavy,.955/physnavy}{
+\foreach \sx in {-1,1}{\foreach \sy in {-1,1}{
+\draw[\col,line width=.9pt,domain=0:90,samples=60,variable=\a]
+plot ({\sx*.5*sin(\a)*(cos(\a)^2+sqrt(cos(\a)^4+4*\h*\h*sin(\a)^2))/(2*\h)},
+{\sy*.5*cos(\a)*sqrt(max(0,((cos(\a)^2+sqrt(cos(\a)^4+4*\h*\h*sin(\a)^2))/(2*\h))^2-1))});
+}}}
+\draw[alt,line width=1.6pt] (0,-.5207)--(0,.5207);
+\foreach \x/\q in {-.5/{-Q},.5/{+Q}}{
+\fill[physnavy] (\x,0) circle (2.6pt);
+\node[fill=white,inner sep=1pt] at (1.39*\x,0) {$\q$};}
+\node[oxide,fill=white,inner sep=1pt] at (.76,.61) {$h=9/13$};
+\draw[alt] (.58,.565)--(.366,.279);
+\node[anchor=west,physnavy] at (-1.05,1.08) {\textbf{(a)}\quad Connecting flux};
+\end{scope}
+\begin{scope}[shift={(5.35,-2.62)},x=7.1cm,y=2.7cm]
+\draw[axis] (0,2.1)--(0,0)--(.87,0) node[right] {$v$};
+\foreach \v in {.2,.4,.6,.8}
+\draw[axis] (\v,0)--++(0,-.055) node[below] {$\v$};
+\foreach \y/\q in {0/1,1/10,2/100}{
+\draw[axis] (0,\y)--(-.018,\y) node[left] {$\q$};
+\ifnum\y>0\draw[slate!30,line width=.8pt] (0,\y)--(.82,\y);\fi}
+\draw[guide,domain=0:.82,samples=60] plot (\x,{ln((1+\x^2)/(1-\x^2)^2)/ln(10)});
+\draw[guide,domain=0:.82,samples=60] plot (\x,{ln(sqrt(1+3*\x^2)/(1-\x^2)^3)/ln(10)});
+\def\pv{((1-\x^2+sqrt((1-\x^2)^2+4*(9/13)^2*\x^2))/2)}
+\draw[alt,domain=0:.82,samples=60] plot (\x,{(.5*ln(1+4*\pv*\x^2/(1-\x^2)^2)-1.5*ln(\pv)-ln(1-\x^2))/ln(10)});
+\node[slate] at (.68,1.8) {$B_+$};
+\node[slate] at (.87,1.12) {$B_-$};
+\node[anchor=west,physnavy] at (-.08,2.35) {\textbf{(b)}\quad Field ratio $b_*/(4h^3)$};
+\end{scope}
+\end{tikzpicture}

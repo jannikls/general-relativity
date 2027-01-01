@@ -1,0 +1,90 @@
+Wed Dec 30 20:50:54 UTC 2026
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+43827a008e21212307f71d31a491345e30c382c49b19713a65925981e0b77b11  Mirror.lean
+'Audit.commonBath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.dilute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.oneZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fluence' depends on axioms: [propext, Classical.choice, Quot.sound]
+base_success
+testing balance
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:50:57.971572368 +0000
+@@ -9 +9 @@
+-    (∀ z : ℝ, 0 < z → z < 1 → 0 ≤ (A*z-E)*(log z-log r)) ↔ E = A*r := by
++    (∀ z : ℝ, 0 < z → z < 1 → 0 ≤ (A*z-E)*(log z-log r)) ↔ E = A*r+1 := by
+Mut.lean:25:6: error: Type mismatch
+  h
+has type
+  E = A * r
+rejected
+testing mirror
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:51:00.974502304 +0000
+@@ -68 +68 @@
+-    A = s*A₀ ∧ A-e*E = s*(A₀-e*E₀) := by
++    A = A₀ ∧ A-e*E = s*(A₀-e*E₀) := by
+Mut.lean:71:9: error: Application type mismatch: The argument
+  a
+has type
+  A = s * A₀
+rejected
+testing dilute
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:51:04.035430891 +0000
+@@ -73 +73 @@
+-theorem dilute : (46:ℝ) < log (10^20-1) ∧ log (10^20-1) < 47 := by
++theorem dilute : (47:ℝ) < log (10^20-1) ∧ log (10^20-1) < 47 := by
+@@ -167 +167 @@
+-  · have hh : (46:ℝ) + x < log (10^20-1) := lt_of_le_of_lt (by gcongr) h
++  · have hh : (47:ℝ) + x < log (10^20-1) := lt_of_le_of_lt (by gcongr) h
+Mut.lean:80:18: error: linarith failed to find a contradiction
+case left
+l :
+  rexp 46 ≤
+rejected
+testing oneZero
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:51:07.165357873 +0000
+@@ -88 +88 @@
+-    a * exp (-(a+b)) ≤ a/(a+b)*exp (-1) := by
++    a * exp (-(a+b)) ≤ a/(a+b)*exp (-2) := by
+Mut.lean:88:43: error: unsolved goals
+case calc.step
+a b : ℝ
+h : 0 ≤ a
+rejected
+testing photon
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:51:10.622277231 +0000
+@@ -111 +111 @@
+-    (f*s*G)/(f*s*N*L) = G/(N*L) := by field_simp
++    (f*s*G)/(f*s*N*L) = s*G/(N*L) := by field_simp
+Mut.lean:111:37: error: unsolved goals
+f s G N L : ℝ
+hf : 0 < f
+hs : 0 < s
+rejected
+testing fluence
+--- Mirror.lean	2026-12-30 20:50:54.878644536 +0000
++++ Mut.lean	2026-12-30 20:51:13.618207348 +0000
+@@ -118 +118 @@
+-theorem fluence (s R P : ℝ) (hs : 0 < s) (hp : 0 < P) : (s*R)/(s*P) = R/P := by field_simp
++theorem fluence (s R P : ℝ) (hs : 0 < s) (hp : 0 < P) : (s*R)/(s*P) = s*R/P := by field_simp
+Mut.lean:118:79: error: unsolved goals
+s R P : ℝ
+hs : 0 < s
+hp : 0 < P
+rejected
+removed temporary directory

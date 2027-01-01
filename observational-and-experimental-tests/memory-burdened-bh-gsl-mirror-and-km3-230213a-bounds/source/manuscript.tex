@@ -1,0 +1,2195 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\usepackage{tikz}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Memory-burdened black holes in four dimensions: the GSL mirror absorption theorem and multi-messenger bounds from KM3-230213A}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\epsilon}
+\renewcommand{\TH}{T_{\rm H}}
+\newcommand{\MP}{M_{\rm P}}
+\newcommand{\Mq}{M_q}
+\newcommand{\Mi}{M_0}
+\newcommand{\g}{\,\mathrm{g}}
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\PeV}{\,\mathrm{PeV}}
+\newcommand{\EeV}{\,\mathrm{EeV}}
+\newcommand{\fluxunit}{\mathrm{GeV\,cm^{-2}\,s^{-1}\,sr^{-1}}}
+\newcommand{\dual}{\mathsf T}
+\newcommand{\parthead}[2]{\par\bigskip\begin{center}\large\scshape\color{physnavy}Part #1\enspace$\cdot$\enspace #2\end{center}}
+\newcommand{\tbl}{\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\figstyle}{\tikzset{every node/.style={font=\small},axis/.style={draw=slate,line width=.8pt},guide/.style={draw=slate!26,line width=.5pt},nav/.style={draw=physnavy,line width=1.1pt},wine/.style={draw=rust,line width=1.05pt}}}
+\begin{document}
+\title{Memory-burdened black holes in four dimensions\texorpdfstring{\\}{ }The GSL mirror absorption theorem and multi-messenger bounds from KM3-230213A}
+\author{Jannik Schilling}
+\noaffiliation
+\date{January 2, 2027}
+\begin{abstract}
+Can a black hole suppress Hawking emission while retaining its usual absorption rate?
+For a thermal mode in linear exchange with a Schwarzschild hole, the generalized second
+law forces detailed balance if the mode can be tested independently on both sides of
+equilibrium and the area change and mode entropy exhaust the entropy budget.
+At fixed temperature a suppression of spontaneous emission then multiplies gross and
+net absorption by the same factor. Two degenerate bosons show why a common
+temperature is insufficient. A separate dilute fermion gives $-46.0516$ nats per
+net quantum with unsuppressed net absorption.
+For a steady population of primordial black holes, a common rate factor cancels
+when photons are normalized to one expected neutrino across KM3NeT, IceCube and
+Auger. For 44 Hawking and shower templates and 28 integral photon comparisons,
+a rational primal and dual certificate gives a minimum worst ratio of $2.55053$.
+Removing only the first KASCADE-Grande shower-size comparison lowers it to
+$0.61024$. We distinguish exact one-count inference from a chi-square reference,
+a stationary burst population from one transient, and sampled dark-matter screens
+from confidence regions. The results constrain specified rates and spectra without
+establishing a memory-burdened phase or excluding a single event.
+\end{abstract}
+\maketitle
+
+\section{Two tests of a suppressed Hawking rate}\label{sec:intro}
+
+A dim black hole and a cool black hole need not absorb the same incident radiation.
+In Hawking's calculation the temperature fixes a relative population, while the
+transmission probabilities determine how strongly the exterior couples to it
+\cite{hawking,page}. Slowing exchange at fixed temperature preserves the zero of the
+energy current. Slowing only the outward current generally moves that zero.
+A thermal probe between the two zeros can then drive heat against the temperature
+difference. This observation suggests a thought experiment with a sharp conclusion
+about each accessible channel.
+
+There is a related ambiguity in the interpretation of a very energetic neutrino.
+A long-lived source can be dim at every instant and still be numerous enough to
+contribute to a diffuse intensity. Raising the number of sources restores the predicted
+neutrino count. It also restores a photon counterpart if both rates carry the same
+suppression. The decisive quantity in such a comparison is a ratio of two response
+integrals. Changing the shower spectrum or a photon selection can move this ratio
+across unity while leaving the microscopic balance law intact.
+
+These questions meet in models of memory burden. Dvali proposed that retaining
+information can become costly as a system evolves \cite{dvali}. Dvali, Eisemann,
+Michel and Zell developed the application to black holes \cite{demz}.
+Alexandre, Dvali and Koutsangelas considered long-lived primordial black holes
+(PBHs) after losing roughly half their initial mass \cite{adk}. Dvali, Valbuena-Bermúdez and Zantedeschi
+studied the mechanism and its timescales \cite{dvz}. A characteristic lifetime
+of order $R S_{\rm initial}^{1+k}$ is compatible with several differential rate
+laws. It specifies neither the argument of the entropy during subsequent evolution
+nor the response to an incident particle. There are also challenges to the
+microscopic mechanism \cite{banks}. We use a suppression law as a hypothesis that
+can be tested without settling that question.
+
+\subsection{Antecedents and the question of necessity}
+
+Bekenstein and Meisels related absorption, spontaneous radiation and stimulated
+transitions in black-hole physics \cite{bm}. Akpinar et al.\ treat local detailed
+balance in an amplitude description \cite{akpinar}. Especially close to the issue
+here, Ong allows a common kinetic factor at fixed forward to reverse ratio
+\cite{ong}, Eqs.~(75)--(78), and discusses history dependence in
+Eqs.~(117)--(119). The possibility of matched suppression has direct precedent.
+We ask which preparations \emph{force} it under a local entropy inequality, and
+construct preparations for which a weaker test fails to resolve individual currents.
+
+The generalized second law (GSL) concerns the entropy outside a horizon together
+with the gravitational contribution. In a fine-grained statement its application
+to horizon cuts is considerably more general than the entropy balance of one
+marginal \cite{wall}. We state the reduction to that marginal explicitly. In
+particular, making a mode thermal does not by itself remove information stored in
+its correlations. A negative answer to the reduced test would challenge the joint
+assumptions of that reduction and the rates.
+
+\subsection{The astronomical question}
+
+The event KM3-230213A \cite{nature} has already prompted comparisons to both
+steady and rapidly evolving populations. Boccia and Iocco compute Galactic
+neutrino yields from burdened holes \cite{boccia}. Klipfel and Kaiser consider nearby
+explosions \cite{klipfel}. Dvali, Zantedeschi and Zell explicitly compare the event
+to a transition spectrum in their Fig.~1, with the spectrum discussed around their
+Eq.~(30) \cite{dzz}. Airoldi et al.\ and Perez-Gonzalez examine accompanying
+radiation \cite{airoldi,forecast}. Proposals involving a decaying superheavy
+particle, such as that of Kohri, Paul and Sahu \cite{kps}, have different primary
+states. We make no claim of priority for an event interpretation, for a counterpart
+test or for the optimization method.
+
+Our quantitative question is whether redistribution among a specified set of
+spectra can bring \emph{every} integral photon comparison below its published
+limit. It requires the complete vector of photon predictions from each mass.
+Keeping only the strongest limit on each row loses information, since a mixture
+can exchange pressure on a PeV cut for pressure on an EeV cut. The proof in
+Sec.~\ref{sec:game} identifies the two comparisons that suffice for a lower bound,
+then tests a candidate mixture against all the others. This is a finite statement
+about the released numbers.
+
+\begin{table}[tb]
+\caption{\label{tab:map}What is held fixed in each inference. A count in the second
+and third rows means a combined expected count in the adopted band.}
+\centering\tbl
+\begin{tabular}{@{}p{.225\linewidth}p{.355\linewidth}p{.34\linewidth}@{}}
+\toprule
+Test & Fixed input & Inferred quantity\\
+\midrule
+Thermal probe & Mass, mode, flux convention and entropy derivative & Ratio of gain and loss rates\\
+Detector split & One total observation, common shape and exposure & Conditional probability of its detector label\\
+Photon comparison & One expected count and a finite cone of yields & Minimum of the largest limit ratio\\
+Complete burst & Two mass endpoints and common rate factor & Emitted fluence along the path\\
+All dark matter & Formation grid, onset, present fraction and external cuts & Surviving sampled masses\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The logical separation in Table~\ref{tab:map} matters. A matched factor may depend
+on the mode. In that case the first test can succeed while the cancellation used
+in the third fails. Conversely, the cancellation is algebraically valid for two
+emission rates with a common factor even if nothing is assumed about absorption.
+We keep these implications separate throughout.
+
+\newpage\parthead{I}{The local entropy test}
+
+\section{A thermal mode at fixed mass}\label{sec:thermal}
+
+We use $c=\hbar=k_{\rm B}=1$ except where conversion factors are displayed.
+Entropies use the natural logarithm. In four spacetime dimensions the Schwarzschild
+radius, entropy and temperature are
+\begin{equation}
+ R=2GM,\qquad S=\frac{4\pi R^2}{4G}=4\pi GM^2,\qquad
+ \TH=\frac{1}{8\pi GM},\qquad \frac{\dd S}{\dd M}=\frac{1}{\TH}.
+ \label{eq:area}
+\end{equation}
+An instantaneous test uses rates evaluated at mass $M$. The hole still receives
+the energy current when its entropy is differentiated. Freezing the entropy as
+well as the coefficients would remove the very term we wish to test.
+
+Let $\omega>0$ be the Killing energy of a normalized incident mode. Define
+\begin{equation}
+ x=\omega/\TH,\qquad r=\ee^{-x},\qquad
+ \eps=\begin{cases}+1&\text{for bosons},\\-1&\text{for fermions}.\end{cases}
+\end{equation}
+For an interior mean occupation $n$, put
+\begin{equation}
+ n>0,\quad 1+\eps n>0,\qquad
+ z=\frac{n}{1+\eps n},\qquad n=\frac{z}{1-\eps z}.
+ \label{eq:change}
+\end{equation}
+A positive-temperature preparation at $T_b$ has $z=\exp(-\omega/T_b)$.
+It spans $0<z<1$ for either statistic, containing $r$ in its interior.
+An inverted fermionic population is admissible in Eq.~\eqref{eq:change} even though
+it lies beyond this preparation range. The equilibrium mean is
+\begin{equation}
+ n_*=\frac{r}{1-\eps r}=\frac{1}{\ee^x-\eps}.
+ \label{eq:nstar}
+\end{equation}
+
+\subsection{Closure of the marginal}
+
+The bosonic probability of occupation $j$ is $(1-z)z^j$ for $j\geq0$. The fermionic
+probabilities are $(1-n,n)$. Substitution in $-\sum_j p_j\log p_j$ gives
+\begin{align}
+ h_\eps(n)&=\eps(1+\eps n)\log(1+\eps n)-n\log n,\label{eq:h}\\
+ h_\eps'(n)&=\log\frac{1+\eps n}{n},\qquad
+ h_\eps''(n)=-\frac{1}{n(1+\eps n)}.
+\end{align}
+For bosons the sum uses $\sum j p_j=z/(1-z)$, and for fermions the first term
+is $-(1-n)\log(1-n)$. These are marginal entropies with no additional degeneracy
+factor. We count degeneracies as distinct channels.
+
+Take time-local incoherent loss and gain with nonnegative coefficients $A$ and $E$.
+One realization has jump operators $\sqrt A\,a$ and $\sqrt E\,a^\dagger$.
+For a diagonal bosonic state the master equation reads
+\begin{equation}
+ \dot p_j=A[(j+1)p_{j+1}-jp_j]+E[jp_{j-1}-(j+1)p_j],
+ \qquad p_{-1}=0 .
+ \label{eq:master}
+\end{equation}
+Dividing by $p_j$ for the geometric family gives a constant term $Az-E$
+and a coefficient $A(z-1)+E(z^{-1}-1)$ multiplying $j$. These coincide with
+the two terms of $-\dot z/(1-z)+j\dot z/z$ for
+$\dot z=(1-z)(E-Az)$. The family therefore closes. For a fermion the two
+allowed states exchange probability according to $\dot p_1=Ep_0-Ap_1$.
+Both realizations give the same current convention,
+\begin{equation}
+ J=-\dot n=An-E(1+\eps n)=\gamma n-E,\qquad
+ \gamma=A-\eps E,\qquad \dot M=\omega J .
+ \label{eq:J}
+\end{equation}
+Positive $J$ denotes net absorption. The gross incident loss is $An$, whereas
+$\gamma$ is the slope of the net flux in the incident occupation. In a bosonic
+channel stimulated radiation reduces that slope. In a fermionic channel the
+blocking of spontaneous radiation increases it. Specifying a cross section
+without saying which current is measured obscures the difference.
+
+\subsection{The entropy budget}
+
+For the test we require that the only entropy variations be those of
+Eq.~\eqref{eq:area} and the mode. The production per unit time is then
+\begin{align}
+ F &= xJ-h_\eps'(n)J=J\,\mathcal X(n),&
+ \mathcal X(n)&=x+\log z,\label{eq:force}\\
+ F &=(1+\eps n)(Az-E)(\log z-\log r),&
+ \mathcal X'(n)&=\frac{1}{n(1+\eps n)}>0 .
+ \label{eq:factor}
+\end{align}
+The force $\mathcal X$ has a simple zero at $n_*$. At the point itself the entropy
+inequality is saturated for every current. Stationarity of the marginal there
+would be an additional equation. The following test does not impose stationarity.
+
+\begin{definition}[Independent thermal tests]\label{def:test}
+Hold $M$, $\omega$, $A$ and $E$ fixed. The admissible preparations include
+occupations with $z$ approaching $r$ from each side. In each preparation all
+other contributions to the entropy rate vanish or have been separately accounted
+for so that the required inequality is $F\geq0$ for this mode.
+\end{definition}
+
+The definition rules out a compensation from an uncontrolled bath. In particular,
+if $B$ denotes the remaining exterior degrees of freedom, then
+$S_{\rm out}=h_\eps(n)+S_B-I({\rm mode}:B)$ for a tensor product description
+with finite entropies. The quantity $\dot S_B-\dot I$ would enter the test
+unless it vanished. A preparation that holds the temperature of $B$ fixed need
+not hold this quantity fixed. Such an entropy flow can mask a linear change
+of sign in Eq.~\eqref{eq:factor}.
+
+\section{The GSL mirror absorption theorem}\label{sec:mirror}
+
+\begin{theorem}[Local mirror absorption]\label{th:balance}
+Assume Eqs.~\eqref{eq:area}--\eqref{eq:J}, the thermal entropy closure and
+Definition~\ref{def:test}, with $x>0$. Nonnegative production for the independent
+tests is equivalent to
+\begin{equation}
+ E=A\ee^{-x}.
+ \label{eq:balance}
+\end{equation}
+This equality suffices for nonnegative production at every interior occupation.
+For a reference channel obeying $E_0=A_0\ee^{-x}$ at the same $x$ and with the
+same flux normalization, a prescribed vacuum emission $E=sE_0$ implies
+\begin{equation}
+ A=sA_0,\qquad A-\eps E=s(A_0-\eps E_0).
+ \label{eq:mirror}
+\end{equation}
+The statement includes $s=0$ and zero reference coupling.
+\end{theorem}
+
+\begin{proof}
+For $z<r$ the logarithmic difference is negative, so $Az-E\leq0$.
+Taking the limit from below gives $Ar-E\leq0$. From above one gets $Ar-E\geq0$.
+The rates are unchanged between preparations, hence both constraints act on the
+same real number. This proves Eq.~\eqref{eq:balance} without dividing by $A$.
+Conversely the production becomes
+\begin{equation}
+ F=A(1+\eps n)(z-r)(\log z-\log r)\geq0
+ \label{eq:balancedF}
+\end{equation}
+by monotonicity of the logarithm on the entire positive axis. This also handles
+$z\geq1$ for fermions. Finally $Ar=E=sA_0r$ and $r>0$ permit cancellation of
+$r$. Substitution in the definition of $\gamma$ proves the second equality.
+\end{proof}
+
+The term \emph{mirror} will refer only to the equality of suppression factors in
+Eq.~\eqref{eq:mirror}. A smaller probability of absorption in an inclusive
+experiment leaves the outgoing phase, direction and channel decomposition
+undetermined. In particular the theorem provides no law of specular reflection.
+
+\begin{corollary}[Relaxation]\label{cor:relax}
+In a balanced channel
+\begin{equation}
+ \gamma=A(1-\eps r)\geq0,\qquad E=\gamma n_*,\qquad
+ J=\gamma(n-n_*).
+ \label{eq:relax}
+\end{equation}
+For fixed coefficients the departure from equilibrium decays as
+$n(t)-n_*=[n(0)-n_*]\ee^{-\gamma t}$. If $\gamma>0$, the only interior zero of
+the production is $n_*$.
+\end{corollary}
+\begin{proof}
+Use Eq.~\eqref{eq:nstar} to eliminate $r$ from $E=Ar$, solve the resulting
+linear equation, and use strict monotonicity in Eq.~\eqref{eq:balancedF}.
+\end{proof}
+
+\subsection{A free-energy interpretation}
+
+Write $p(n)$ for the thermal probabilities at mean $n$. On the fixed background
+the relative entropy to the equilibrium marginal is
+\begin{equation}
+ D(p(n)\Vert p(n_*))=x(n-n_*)-h_\eps(n)+h_\eps(n_*).
+ \label{eq:relative}
+\end{equation}
+Indeed, $-\log p_j(n_*)$ is affine in $j$, with slope $x$ for both statistics.
+Its expectation at $n$ differs from its equilibrium expectation by $x(n-n_*)$.
+Equation~\eqref{eq:force} therefore says $F=-\dot D$. A false zero of the
+current makes a state arbitrarily close to equilibrium move farther from this
+reference distribution. The theorem detects this at first order. With
+$\delta=n-n_*$ one finds
+\begin{align}
+ F&=\frac{J(n_*)}{n_*(1+\eps n_*)}\,\delta+O(\delta^2),\label{eq:linear}\\
+ F_{\rm bal}&=\frac{\gamma}{n_*(1+\eps n_*)}\,\delta^2+O(\delta^3).
+\end{align}
+Thus the equality of factors fixes a relaxation time while leaving the
+equilibrium susceptibility unchanged. The fixed background in Eq.~\eqref{eq:relative}
+is essential. Differentiating a reference distribution whose temperature changes
+with the preparation would introduce extra terms.
+
+\begin{proposition}[Finite resolution]\label{prop:bracket}
+Suppose only two independent tests at $z_-<r<z_+$ are available. Let
+$F(z_\pm)\geq-\eta_\pm$, with $\eta_\pm\geq0$, and set
+$b_\pm=(1+\eps n_\pm)|\log(z_\pm/r)|$. Then
+\begin{equation}
+ Az_- -\eta_-/b_-\ \leq E\leq\ Az_+ +\eta_+/b_+ .
+ \label{eq:bracket}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Divide each inequality by the positive $b_\pm$ and retain the sign of the force.
+\end{proof}
+For fixed nonzero error allowances, pushing both preparations toward equilibrium
+drives the denominators to zero. Exact balance is an implication of an exact sign
+assumption. Even an ideal experiment at a single bath temperature can miss the
+relevant direction in occupation space.
+
+\section{Two ways an entropy test can fail}\label{sec:counter}
+
+\subsection{Degeneracy hides a current}
+
+Take two bosons of the same frequency with reference net rates $(s,1)$, where
+$0<s<1$ in a common rate unit. Their balanced vacuum emissions are $(s,1)n_*$.
+Suppress each by $s$ and redistribute the net rates as follows,
+\begin{equation}
+ (\gamma_1,\gamma_2)=(s,s^2),\qquad (E_1,E_2)=(s^2,s)n_*,
+ \qquad A_i=\gamma_i+E_i .
+ \label{eq:bath}
+\end{equation}
+The first net absorption coefficient is unchanged. For any common temperature,
+$n_1=n_2=n$, the total production is
+\begin{equation}
+ F_{\rm common}=(s+s^2)(n-n_*)\log(z/r)\geq0 .
+\end{equation}
+The inequality holds at every bath temperature, including arbitrarily close
+to $\TH$. At $\TH$ the individual currents are opposite and generally nonzero.
+A demand for equilibrium in every channel would therefore detect the problem.
+
+Set $x=\log2$, $n_*=1$ and $s=1/2$. Then $\gamma=(1/2,1/4)$,
+$E=(1/4,1/2)$ and $A=(3/4,3/4)$. At the common equilibrium the separate
+currents are $+1/4$ and $-1/4$. Instead prepare $(n_1,n_2)=(3/4,1)$.
+Only the first mode has nonzero force. Its current is $1/8$ and its fugacity
+is $3/7$. Hence
+\begin{equation}
+ F_{\rm independent}=\frac18\log\frac67<0.
+ \label{eq:counter}
+\end{equation}
+Figure~\ref{fig:bath} contrasts the two paths through the same preparation space.
+
+\begin{figure}[tb]
+\centering
+\input{bath.tex}
+\caption{\label{fig:bath}Two degenerate bosons at $x=\log2$. Currents are positive
+into the hole. The sum vanishes at $n=1$ along the common path (left). Holding
+$n_2=1$ instead exposes negative entropy production on $1/2<n_1<1$ (right).
+The marked point is Eq.~\eqref{eq:counter}. The normalization is the reference
+rate of the second mode.}
+\end{figure}
+
+More generally, at fixed $\omega$ a shared bosonic bath can only constrain
+$\sum_i E_i=n_*\sum_i\gamma_i$ if the total slope is nonnegative.
+All redistributions preserving these two sums are indistinguishable by this
+experiment. For $d$ degenerate channels, the vectors of equilibrium currents
+with zero sum form a subspace of dimension $d-1$. Varying one occupation at a
+time makes the other forces vanish and resolves every component. This is the
+role of independence in Definition~\ref{def:test}.
+
+\subsection{A separate dilute fermion}\label{sec:dilute}
+
+Now use a single fermionic mode, with no companion current. Take the reference net
+rate as unity, keep $\gamma=1$, and reduce the spontaneous term to $E=sn_*$.
+Then $A=1-sn_*$ and
+\begin{equation}
+ F_{\rm fixed}=(n-sn_*)\left[x-\log\frac{1-n}{n}\right].
+ \label{eq:ferm}
+\end{equation}
+For $sn_*<n<n_*$ the hole gains energy while the entropy falls. With the matched
+choice $\gamma=s$ the first factor becomes $s(n-n_*)$, reversing the sign.
+The test probes a range of occupations, so no numerical coincidence at a single
+point is necessary for the violation.
+
+For a concrete scale use $M=10^9\g$, $\MP=2.176434\times10^{-5}\g$,
+$\MP c^2=1.220890\times10^{19}\GeV$, $\omega=0.93827208816\GeV$ and
+$n=10^{-20}$. With the unreduced Planck mass and $k=1$,
+\begin{align}
+ x&=\frac{8\pi M}{\MP}\frac{\omega}{\MP c^2}
+       \simeq8.8745557\times10^{-5},&
+ s&=[4\pi(M/\MP)^2]^{-1}\simeq3.769477\times10^{-29},\\
+ sn_*&=1.88465505\times10^{-29},&
+ J&=10^{-20}-sn_*>0 .
+\end{align}
+The energy is illustrative of a low-momentum limit. A gas density alone does
+not determine the occupation of a given incident mode. Table~\ref{tab:ferm}
+makes explicit two divisors that differ even though both currents are small.
+
+\begin{table}[tb]
+\caption{\label{tab:ferm}Single-fermion witness. The first two entries are nats
+per indicated quantum. The last two are entropy rates in the chosen time unit.
+For the matched rates the small net current is outward.}
+\centering\tbl
+\begin{tabular}{@{}llr@{}}
+\toprule
+Quantity & Expression & Value\\
+\midrule
+Fixed slope, net & $F/J=x-\log(10^{20}-1)$ & $-46.0516131143$\\
+Fixed slope, gross & $F/(An)=(F/J)(n-sn_*)/[(1-sn_*)n]$ & $-46.0516130275$\\
+Fixed slope & $(n-sn_*)\mathcal X$ & $-4.605161303\times10^{-19}$\\
+Matched slope & $s(n-n_*)\mathcal X$ & $+8.679140523\times10^{-28}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two quotients are differential statements. They measure neither the entropy
+of one recorded capture nor an observed entropy deficit. In particular the
+large magnitude of $F/J$ is a logarithm of dilution. It coexists with a small
+absolute rate. A prescription which instead keeps $A=A_0$ has
+$J=(1-n_*)n-sn_*(1-n)$ in the same units. It gives the same sign at these
+parameters, but a different gross and net current. This distinction matters
+when testing a proposed accretion law.
+
+\subsection{What can restore consistency?}
+
+Suppose transfer into the hole also increments a coordinate $N$ by one, adding
+an entropy affinity $L$ per net quantum. The force becomes $x+L+\log z$.
+If its zero is testable on both sides, the proof now gives $E/A=\exp(-x-L)$.
+Keeping the gross coefficient fixed requires $L=\log(1/s)$. In contrast,
+holding the net slope fixed requires
+\begin{equation}
+ L=\log\frac{1+\eps s n_*}{s(1+\eps n_*)}.
+ \label{eq:affinity}
+\end{equation}
+This follows from $A=\gamma(1+\eps s n_*)$ and $E=\gamma s n_*$.
+A single frequency-independent chemical contribution generally cannot implement
+Eq.~\eqref{eq:affinity} for all modes.
+
+There is an integrability test even for the gross prescription. Suppose a twice
+continuously differentiable entropy $\mathcal S(M,N)$ has
+$\mathcal S_M=1/\TH(M)$ and $\mathcal S_N=k\log S(M)$ throughout an open set.
+The mixed derivatives would be $0$ and $2k/M$, respectively. For $k>0$ the two
+requirements are incompatible. Entropies with a modified mass derivative, an
+additional reservoir or nonlocal history dependence escape this test.
+
+If $L$ is frozen at onset and the mean energy is $a\TH$, the number emitted
+between area entropies $S_i$ and $S$ is $(S_i-S)/a$. Deducting $L$ per emitted
+quantum exhausts an initial area budget when $S=L(S_i-S)/a$. The fractional mass
+loss at exhaustion is
+\begin{equation}
+ 1-\frac{M}{M_i}=1-\sqrt{\frac{L}{a+L}} .
+\end{equation}
+For $a=4.192532$ and $L=\log(2.6528877\times10^{28})$ or
+$2\log(2.6528877\times10^{20})$ this gives $3.05684\%$ or $2.15693\%$.
+This calculation tracks an assumed entropy budget. A remnant would require a
+dynamical prescription for what happens at exhaustion.
+
+\section{From mode coefficients to energy flux}\label{sec:cross}
+
+\subsection{Transmission and inclusive absorption}
+
+Write $\Gamma_{0\ell}$ for the reference net transmission in unit incident
+flux normalization. The mode detailed-balance relation is then
+$E_{0\ell}=\Gamma_{0\ell} n_*$. At fixed spin and frequency the partial-wave sum
+for a massless incident state is
+\begin{equation}
+ \sigma_{\rm net}(\omega)=\frac{\pi}{\omega^2}
+       \sum_\ell g_\ell\,s_\ell(\omega)\Gamma_{0\ell}(\omega).
+ \label{eq:cross}
+\end{equation}
+Here $g_\ell$ counts angular states in the adopted helicity convention.
+A common $s$ scales this entire cross section. A suppression of total luminosity
+alone supplies only one weighted integral of the unknown $s_\ell$ and cannot
+be inverted to obtain Eq.~\eqref{eq:mirror} at a chosen energy.
+
+For example, write $w=R\omega$. The lowest partial waves at small $w$ have
+the leading terms in Table~\ref{tab:low}. Multiplying by the degeneracy of the
+lowest scalar or spinor mode gives $\sigma_{0}=16\pi G^2M^2$ and
+$\sigma_{1/2}=2\pi G^2M^2$ per helicity in the reference problem.
+The short-wavelength null orbit instead gives $b_c=3\sqrt3 GM$ and
+$\sigma=27\pi G^2M^2$. For a slowly moving massive geodesic, the marginally
+bound orbit has specific angular momentum $4GM$, so $b_c\simeq4GM/v$.
+Extending a common factor to either geodesic estimate assumes the rate law in
+the corresponding modes and kinematic limit.
+
+\begin{table}[tb]
+\caption{\label{tab:low}Lowest massless transmission. The coefficient is estimated
+at the first node of the 500-point quadrature after division by the displayed
+power of $w$. The last column is the integrated power per state in units $R^{-2}$.}
+\centering\tbl
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Spin & Multiplicity of lowest mode & Leading term & Numerical coefficient & $R^2P$\\
+\midrule
+$0$ & 1 & $4w^2$ & 4.000305 & $2.97547\times10^{-4}$\\
+$1/2$ & 2 & $w^2/4$ & .250019 & $1.63666\times10^{-4}$\\
+$1$ & 3 & $4w^4/9$ & .444478 & $6.72771\times10^{-5}$\\
+$2$ & 5 & $4w^6/225$ & .017779 & $7.67348\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A bath crossing at low temperature}
+
+There is a useful diagnostic even when only a common bath is available.
+If all net slopes stay classical while all spontaneous rates are suppressed,
+the heat current and entropy production are
+\begin{align}
+ \dot Q&=\sum_\ell\int_0^\infty\frac{\dd\omega}{2\pi}\,
+  \omega g_\ell\Gamma_{0\ell}\,[n_b(\omega)-s n_*(\omega)],\\
+ F_{\rm bath}&=(\TH^{-1}-T_b^{-1})\dot Q .
+\end{align}
+For positive coupling, the absorbed power is strictly increasing with $T_b$.
+It crosses the suppressed vacuum power below $\TH$ for $0<s<1$.
+Between the crossing and $\TH$ the sign fails. This special model has made
+all channels err in the same direction. Equation~\eqref{eq:bath} shows why
+the converse inference from a successful common test would fail.
+
+For small $s$, the leading bath absorption is $C(RT_b)^4/R^2$ for a massless
+inventory containing scalars or fermions. The $w^2$ terms give the per-state
+coefficients $C_0=4\pi^4/(30\pi)$ and
+$C_f=(1/2)(7/8)\pi^4/(30\pi)$. Write the reference vacuum power as $4\mu/R^2$.
+Balancing the two powers gives
+\begin{equation}
+ \frac{T_{\rm eq}}{\TH}\simeq4\pi(4\mu/C)^{1/4}s^{1/4}.
+\end{equation}
+With $\mu\simeq0.00438753423$ the factors multiplying $s^{1/4}$ are
+$3.56382$ for six fermionic states, $3.13656$ for ten, and $1.66291$ for
+90 fermionic plus four scalar states. For illustration, ten states at
+$10^9\g$, $k=1$, give about $2.60$ MeV. At this accuracy the calculation
+neglects mass thresholds and differences between decoupled bath temperatures.
+
+\subsection{Limits of the thermal argument}
+
+In equilibrium a Kubo--Martin--Schwinger relation
+$G_<(\omega)=\exp(-x)G_>(\omega)$ supplies the balance ratio directly.
+The graded response is proportional to $G_>-\eps G_<$. The local argument
+shows what is sufficient when such a relation has not been postulated.
+An evaporating state with no incoming thermal flux need not be a global
+equilibrium state. Arguments based on a Hartle--Hawking bath cannot silently
+be transferred to the Unruh state.
+
+Rotation changes the first law. At fixed horizon potentials the relevant
+frequency is $\omega-m\Omega_H-e_{\rm p}\Phi_H$ for a mode of charge
+$e_{\rm p}$. A bosonic superradiant channel has no interior positive-temperature
+equilibrium of the form used here. The proof therefore stops before predicting
+a gain coefficient. A model of echoes or an ergoregion instability would need
+a boundary phase, a propagation time and a spin history, as in the problems
+studied by Maggio et al.\ \cite{maggio}. Nor does linear population exchange
+exhaust the possibilities for nonthermal dynamics. Pure dephasing, correlated
+jumps and external work all require separate bookkeeping.
+
+There is a further distinction between vacuum entropy and the response to a
+probe. Concavity and $h_\eps(0)=0$ imply $h_\eps(sn)\geq s h_\eps(n)$ for
+$0\leq s\leq1$. A suppressed flux can carry more entropy per unit radiated
+energy even as its total number rate falls. This is compatible with the
+positive production in Eq.~\eqref{eq:balancedF}. It does not by itself
+determine when a change of evaporation law takes place.
+
+\newpage\parthead{II}{KM3-230213A and primordial black holes}
+
+\section{From one track to an exposure integral}\label{sec:exposure}
+
+Hereafter $E$ denotes particle energy. On 13 February 2023 at 01:16:47 UTC
+KM3NeT/ARCA recorded a near-horizontal track at right ascension $94.3^\circ$,
+declination $-7.8^\circ$ \cite{nature}. The muon estimate was
+$120^{+110}_{-60}\PeV$. For an incident $E^{-2}$ prior the inferred neutrino
+energy had median $220\PeV$, with $68\%$ interval $110$--$790\PeV$ and
+$90\%$ interval $72$--$2600\PeV$. The energy of the parent neutrino is latent.
+A muon entering a detector carries only part of its parent's energy and has
+already lost energy along its path.
+
+We adopt the true-energy band
+\begin{equation}
+ B=[7.2\times10^7,\,2.6\times10^9]\GeV .
+ \label{eq:band}
+\end{equation}
+This replacement of an interval from a posterior by a step selection is a
+substantive approximation. In particular a spectrum with a rapidly falling tail
+at $72\PeV$ will respond strongly to the lower edge. The global comparison
+\cite{globalfit} and cosmogenic interpretation \cite{cosmo} are separate
+KM3NeT studies. The global study gives per-flavour $E^2\Phi$ normalizations of
+$5.8^{+10.1}_{-3.7}\times10^{-8}$ for KM3NeT alone and
+$7.5^{+13.1}_{-4.7}\times10^{-10}$ in the joint analysis, in $\fluxunit$.
+These fitted power-law amplitudes do not specify the flux at the maximum of
+an arbitrary PBH spectrum.
+
+\subsection{Area and exposure conventions}
+
+For equal flavour intensities, let $A_i(E)$ be a sky-averaged effective area
+summed over the three flavours and averaged over particle and antiparticle.
+For a steady isotropic intensity $\Phi_{\nu,1f}$ per flavour, including both
+charges, the expectation is
+\begin{equation}
+ X_i(E)=4\pi T_i A_i(E),\qquad
+ N_i=\int_B X_i(E)\Phi_{\nu,1f}(E)\dd E .
+ \label{eq:expo}
+\end{equation}
+We use seconds, square centimetres and GeV. A source yield summed over all
+flavours must be divided by three once before using this formula. Multiplying
+a flavour-summed area by an all-flavour intensity would overpredict counts
+threefold and reduce each inferred photon counterpart by the same factor.
+
+The KM3NeT release provides the bright-track area in numerical form
+\cite{kmdata}. We take $335$ days for the combined 19- and 21-line study.
+The $287.4$ days of the 21-line configuration describe a different sample.
+Figure~4 of Ref.~\cite{globalfit} provides a second area curve and the earlier
+IceCube and Auger areas. The earlier IceCube selection has $3142.5$ days
+\cite{oldic}. We assign 18 Julian years to Auger. These exposures represent
+different time intervals. A single time-dependent intensity could not generally
+be integrated by multiplying one common spectrum by all three livetimes.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:areas}Response checks against $5.8\times10^{-8}E^{-2}$ in
+Eq.~\eqref{eq:band}, with $E$ numerical in GeV. The three rows marked by a star
+enter the area comparison. The other rows test a reconstruction or an earlier
+sample and are never added to it.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Source & Days & $A_i(220\PeV)$ in $\mathrm{cm}^2$ & $N_i$\\
+\midrule
+KM3NeT release$^\star$ &335&$4.01224\times10^6$&1.004569\\
+KM3NeT, global Fig.~4 &335&$4.01243\times10^6$&1.004492\\
+IceCube, global Fig.~4 &3142.5&$1.66365\times10^7$&45.9133\\
+IceCube, EHE Fig.~7$^\star$ &4605&$1.84723\times10^7$&72.583361\\
+Auger, global Fig.~4$^\star$ &6574.5&$4.38431\times10^6$&30.743860\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Response reconstruction and access limit}
+
+The newer IceCube extremely high energy (EHE) response is the black path of
+Fig.~7 in Ref.~\cite{ehe}. It has 98 segments, gives areas in $\mathrm{m}^2$ and
+precedes the IceTop veto. We convert to $\mathrm{cm}^2$ and use 4605 days.
+The DataCite record for the Harvard Dataverse release \cite{icdata} supports
+the units and flavour convention. Attempts to obtain the native response
+returned HTTP 429 and, on a separate check, HTTP 403. We could not compare
+the plotted curve to those native files. In particular a small integrated loss
+from a veto need not be small at the energy maximizing a detector share.
+
+The three paths in the global figure have 53, 60 and 30 segments for KM3NeT,
+older IceCube and Auger, respectively. Their logarithmic axes determine the
+conversion from printed coordinates to physical knots. After this conversion
+we interpolate linearly in $E$ and area. Table~\ref{tab:areas} shows that the
+KM3NeT numerical and graphical integrals agree to about $8\times10^{-5}$
+relative. This is a useful check on one path. It leaves the veto, event
+reconstruction, direction and time selection for other instruments uncertain.
+
+For $A(E)=u+m(E-a)$ on a segment $[a,b]$ the relevant integral is elementary,
+\begin{equation}
+ \int_a^b A(E)E^{-2}\dd E
+   =m\log(b/a)+(u-ma)(1/a-1/b).
+ \label{eq:affine}
+\end{equation}
+Inserting the band edges as additional knots and summing this expression
+reproduces the three starred counts. Their sum is about $104.33$. Therefore a
+shape proportional to $E^{-2}$ giving one expected count in the combined
+sample has normalization about $5.56\times10^{-10}\,\fluxunit$ with these
+inputs. Its difference from the published joint fit illustrates the effect of
+changing the samples and responses.
+
+\subsection{A second exposure prescription}
+
+A differential upper limit sometimes serves as an approximate exposure.
+Take an intensity with $E^2\Phi=L(E)$ constant in a logarithmic interval and
+assume a signal bound of 2.44 counts per decade. Replacing the integrand in
+$\dd\log E$ by its central value gives the proxy
+\begin{equation}
+ X_{\rm lim}(E)=\frac{2.44}{\log10}\frac{E}{L(E)}.
+ \label{eq:inverse}
+\end{equation}
+This assumes both a confidence construction and a shape within the interval.
+An integral limit does not give a new function $X_i(E)$ by itself. For instance
+Auger's single-flavour $90\%$ power-law limit is
+$4.4\times10^{-9}\,\fluxunit$ \cite{augNu}. Telescope Array (TA) gives
+$1.85\times10^{-6}\,\fluxunit$ above $1\EeV$ \cite{taNu}. Neither number
+adds an independent response curve to Table~\ref{tab:areas}.
+
+Using the two differential limit tables from the KM3NeT release, the unscaled
+IceCube and Auger counts at the chosen normalization are $31.212094$ and
+$27.356668$. Matching the roughly 70 IceCube events in Ref.~\cite{ehe} requires
+a factor about $2.24$. For a reproducible calibrated comparison we take the
+multipliers 2.243 and 1.310, respectively. The second follows approximately
+from rescaling the earlier combined inverse exposures using the ratio of
+the two global-study fits. We treat both as fixed proxy parameters. We never
+multiply the measured area curves by these factors.
+
+\section{The detector label of one event}\label{sec:count}
+
+\subsection{Three probabilities}
+
+In the simplest common-signal model the KM3NeT count $K$ and the remaining
+count $O$ are independent Poisson variables of means $a$ and $b$. The common
+amplitude varies at fixed shape, so that $\lambda=a+b$ varies but
+$w=a/(a+b)$ stays fixed. The observation is $(K,O)=(1,0)$.
+For $\lambda>0$ its cell probability satisfies
+\begin{equation}
+ P_{10}=a\ee^{-(a+b)}=w\lambda\ee^{-\lambda}\leq w/\ee .
+ \label{eq:cell}
+\end{equation}
+The maximum is attained at $\lambda=1$ since the derivative of
+$\lambda\ee^{-\lambda}$ has the sign of $1-\lambda$. This explains the
+one-count normalization used for the photon calculation. The maximum cell
+probability does not sum any outcomes considered more extreme.
+
+For a prespecified excess in KM3NeT condition on the total. The conditional
+sample space has just two elements,
+\begin{equation}
+ \Pr(K=1\mid K+O=1)=
+ \frac{a\ee^{-(a+b)}}{(a+b)\ee^{-(a+b)}}=w,\qquad
+ Z_{\rm cond}=\Phi_{\rm N}^{-1}(1-w),
+ \label{eq:cond}
+\end{equation}
+where $\Phi_{\rm N}$ denotes the standard normal cumulative distribution.
+The first equality supplies the exact one-sided Bernoulli tail under these
+assumptions. Conditioning has eliminated a nuisance amplitude and also discarded
+any information in the total rate.
+
+A third calculation allows $a,b$ to vary separately in the denominator of a
+likelihood ratio. The saturated fit is $(1,0)$ with likelihood $\ee^{-1}$.
+The statistic and the tail obtained by assigning a $\chi^2_1$ reference are
+\begin{equation}
+ D=-2\log w,\qquad p_{\chi}=\operatorname{erfc}\sqrt{-\log w},
+ \qquad Z_{\chi}=\Phi_{\rm N}^{-1}(1-p_\chi).
+ \label{eq:PG}
+\end{equation}
+The likelihood ratio is exact for this model. Its chi-square calibration is
+an extra assumption, particularly delicate with one event and a boundary
+maximum. In the conditional sample space the likelihood statistic can take
+only $-2\log w$ and $-2\log(1-w)$. For $w<1/2$ the larger occurs with probability
+$w$, which explains why a continuous reference need not return the same tail.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:count}One-event probabilities and one-sided normal equivalents.
+The two rightmost columns use Eqs.~\eqref{eq:cond} and \eqref{eq:PG} on the same
+detector share. A favourable energy maximizes the KM3NeT share in $B$.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Exposure and shape & $w$ & $w/\ee$ & $Z_{\rm cond}$ & $Z_{\chi}$\\
+\midrule
+Calibrated limits at $72\PeV$ & .02478745 & .00911879 & 1.964 & 2.482\\
+Three areas, favourable energy & .01695375 & .00623694 & 2.121 & 2.628\\
+Three areas, $E^{-2}$ & .00962860 & .00354216 & 2.341 & 2.833\\
+KM3NeT and IceCube, favourable energy & .01822854 & .00670591 & 2.092 & 2.601\\
+KM3NeT and IceCube, $E^{-2}$ & .01365128 & .00502202 & 2.207 & 2.708\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Shape optimization}
+
+\begin{lemma}[Exposure averaging]\label{lem:share}
+Let $X_K,X_O\geq0$ be fixed on $B$ and let $\phi$ be a nonnegative spectral
+measure with finite, nonzero total exposure integral. Then
+\begin{equation}
+ \frac{\int X_K\dd\phi}{\int(X_K+X_O)\dd\phi}
+ \leq\sup_{E\in B,\ X_K+X_O>0}\frac{X_K(E)}{X_K(E)+X_O(E)} .
+\end{equation}
+If both responses are piecewise affine and the total is strictly positive,
+the supremum is attained at a knot of their common subdivision or a band edge.
+\end{lemma}
+\begin{proof}
+Normalize $(X_K+X_O)\dd\phi$ to unit mass. The left side is the expectation
+of the pointwise share under that measure. On each common segment the
+derivative of $(c+dE)/(f+gE)$ is $(df-cg)/(f+gE)^2$, of constant sign
+or identically zero. This proves the knot criterion.
+\end{proof}
+
+With unrestricted measures a monochromatic line attains a maximizing point.
+For smooth fluxes a sequence concentrating at the boundary can approach it.
+A thermal spectrum convolved with a shower need not come close. In particular
+the optimization is deliberately more permissive than a fit of a PBH mass.
+
+\begin{figure}[tb]
+\centering
+\input{share.tex}
+\caption{\label{fig:share}Pointwise probability of a KM3NeT label given one
+count from a monochromatic signal. Both reconstructions favour the lower
+band boundary, but they separate there. The horizontal level is the share
+integrated for a power law with the three direct areas. It is an exposure-weighted
+mean, rather than a mean uniform in the plotted logarithmic coordinate.}
+\end{figure}
+
+For the area curves the maximum is at $72\PeV$ both with and without Auger.
+For the proxy the ratio contains inverses of two affine limit functions.
+Each $E/L(E)$ is monotone on its own segment, because its derivative is the
+intercept of $L$ divided by $L^2$. Subdivide the first common interval into
+1000 parts and each later interval into 100. On each part bound the KM3NeT
+numerator from above and the two other exposures from below by their endpoint
+extrema. The resulting enclosure and the lower-edge evaluation give
+\begin{equation}
+ .02478744660<\sup_B w_{\rm proxy}<.02478796871,
+ \qquad Z_\chi>2.48151 .
+\end{equation}
+This explains the $2.48\sigma$ scale within this prescription.
+Figure~\ref{fig:share} and Table~\ref{tab:count} show why it cannot be used as
+a universal significance threshold.
+
+\subsection{Comparisons with published tests}
+
+KM3NeT reports a parameter goodness-of-fit probability near .006 or
+$2.5\sigma$ in the global study \cite{globalfit}. IceCube reports a split near
+$(.01,.68,.30)$, a cell probability around $.35\%$ and goodness of fit around
+$.4\%$ or $2.9\sigma$ \cite{ehe}. The rounded means sum to $.99$, giving
+$.01\exp(-.99)\simeq.003716$ for the cell directly. Li et al.\ find $3.5\sigma$
+for a diffuse power law, $3.1$--$3.6\sigma$ for cosmogenic cases and different
+steady and transient comparisons \cite{li}. These studies make different
+choices about shape, sample and statistic.
+
+The 640-day ARCA upgoing selection removes the event by construction
+\cite{arca}. A 15-year IceCube search in the event direction reports no
+significant counterpart \cite{direction}. Appending either result as an
+independent zero would require a demonstration of disjoint selections and
+consistent direction and time conditioning. Even Eq.~\eqref{eq:cond} presumes
+the excess direction in detector space, the common shape and the band. The
+band here came from the event itself. An analysis which selects it on each
+realization must repeat that step in its calibration.
+
+\section{Building the radiation templates}\label{sec:source}
+
+\subsection{The massless primary calculation}
+
+We first compute what would leave a hole of emitting mass $M$ in the absence
+of burden. The radiation is evaluated outside the curvature barrier. Per
+particle state the primary number spectrum is
+\begin{equation}
+ Y_i(E,M)=\frac{\dd^2N_i}{\dd t\dd E}=
+ \frac{1}{2\pi\hbar}\frac{\sum_\ell g_{i\ell}\Gamma_{i\ell}(RE)}
+ {\exp(E/\TH)-\eps_i},\qquad
+ \TH\simeq\frac{1.0572609\times10^{13}}{M/{\rm g}}\GeV .
+ \label{eq:primary}
+\end{equation}
+The argument $RE$ uses natural units. The factor $\hbar=6.582119569\times
+10^{-25}\GeV\,{\rm s}$ converts to rates per second per GeV.
+The physical basis is the Hawking spectrum and partial-wave calculation
+\cite{hawking,page}. MacGibbon and Webber developed the jet contribution
+to PBH radiation \cite{mw}. The BlackHawk manual by Arbey and Auffinger
+and its update \cite{black,blacktwo} give the corresponding conventions,
+in particular Eqs.~(34) and (36) of the revised manual. We compute the
+transmissions separately and use HDMSpectra for the shower.
+
+In units $R=1$ write $\rho$ for the Schwarzschild radial coordinate,
+$f_\rho=1-1/\rho$, and $\dd\rho_*=\dd\rho/f_\rho$. For integer spin $j$
+the potential used in the radial equation is
+\begin{equation}
+ \frac{\dd^2\psi}{\dd\rho_*^2}+(w^2-V)\psi=0,\qquad
+ V=f_\rho\left[\frac{\ell(\ell+1)}{\rho^2}
+               +\frac{1-j^2}{\rho^3}\right].
+ \label{eq:rw}
+\end{equation}
+For a massless spinor take $W=(\ell+1)\sqrt{f_\rho}/\rho$ and
+$V=W^2+\dd W/\dd\rho_*$. The integer index starts at zero in this
+spinor convention and the angular multiplicity is $2\ell+2$. For the
+integer-spin potentials $\ell\geq j$ and the multiplicity is $2\ell+1$.
+One parity or helicity representative suffices for the per-state rate.
+
+We evolve the pair $(\psi,\partial_{\rho_*}\psi)$ in
+$u=\log(\rho-1)$, for which $\dd\rho_*/\dd u=\rho$. Starting at $u=-80$
+with data $(1,-\mathrm i w)$ specifies an ingoing wave up to an irrelevant
+phase. The outer matching radius is
+$\max(60,22(\ell+1)/w)$. There the outgoing solution is represented as
+$\exp(\mathrm i w\rho_*)\sum_{m=0}^{24}a_m\rho^{-m}$ with $a_0=1$.
+If its Wronskian with the numerical solution is $\mathcal W$, the incoming
+coefficient has modulus $|\mathcal W|/(2w)$. The transmission is therefore
+$4w^2/|\mathcal W|^2$. The recurrence and the explicit integration steps are
+included in the release. The horizon offset is evaluated as $\exp u$, which
+keeps it positive even when adding it to unity would round away the offset.
+
+The independent step check compares 148 transmission values with reference
+values at the same nodes. Reducing the step parameter from .26 to .13 to .075
+reduces the largest relative deviation from about $7.93\times10^{-11}$ to
+$2.59\times10^{-13}$ to about $1.4\times10^{-13}$.
+A separate evaluation at the last step gave $1.33\times10^{-13}$.
+A 500-point Gauss--Legendre rule on $0<w<4.2$ includes waves up to
+$\ell=17$ with $\ell\leq 4+3.45w$. These checks estimate numerical stability
+at specified arguments. A rigorous scattering enclosure would also require
+bounds on the initial and final asymptotic series, integration error and
+omitted partial waves.
+
+\subsection{State counting and entropy}
+
+Four scalar, ninety fermionic and twenty-four transverse vector states enter
+the visible shower. This counts conjugate states. Two graviton states contribute
+to total mass loss. This effectively massless inventory is an approximation
+whose validity depends on temperature. Write
+$\nu_{i\ell}=\Gamma_{i\ell}/[\exp(4\pi w)-\eps_i]$ and let $d_i$ count states.
+In addition to power we compute the number and coarse thermal entropy rates,
+\begin{align}
+ R^2P&=\sum_{i,\ell}d_i g_{i\ell}\int\frac{\dd w}{2\pi}\,w\nu_{i\ell},
+ &R\dot N&=\sum_{i,\ell}d_i g_{i\ell}\int\frac{\dd w}{2\pi}\,\nu_{i\ell},\\
+ R\dot S_{\rm rad}&=\sum_{i,\ell}d_i g_{i\ell}
+       \int\frac{\dd w}{2\pi}\,h_{\eps_i}(\nu_{i\ell}).
+\end{align}
+The entropy is evaluated before summing modes because $h_\eps$ is nonlinear.
+The three dimensionless sums are approximately $.01755013693$, $.05260341522$
+and $.36184061489$, respectively. Thus $R^2P=4\mu$,
+$\langle E\rangle/\TH=4\pi RP/\dot N=4.192532$, and the entropy emitted per
+unit area entropy lost is
+\begin{equation}
+ \beta=\frac{\TH\dot S_{\rm rad}}{P}\simeq1.64069154.
+ \label{eq:beta}
+\end{equation}
+Replacing $\nu$ by $s\nu$ and $P$ by $sP$ gives ratios about $17.2514$ and
+$24.0746$ for the two suppressions used in the frozen-affinity estimates.
+No entanglement calculation is implicit in this entropy sum.
+
+\subsection{Fragmentation and the line contribution}\label{sec:frag}
+
+Let $E'$ be the primary energy, $y=E/E'$ and
+$D_{ia}(y,Q)=y\,\dd N_{ia}/\dd y$ the continuum fragmentation function for
+stable product $a$. Denote the endpoint line multiplicity by $L_{ia}(Q)$.
+With state weights understood, the convolution is
+\begin{align}
+ Y_a^{\rm sh}(E,M)
+ &=\sum_i\left[\int_E^\infty \frac{\dd E'}{E'}\,Y_i(E',M)
+    \frac{D_{ia}(E/E',Q)}{E/E'}+L_{ia}(Q)Y_i(E,M)\right]\notag\\
+ &=\sum_i\left[\int_0^1\frac{\dd y}{y^2}\,Y_i(E/y,M)D_{ia}(y,Q)
+      +L_{ia}(Q)Y_i(E,M)\right].
+ \label{eq:shower}
+\end{align}
+One inverse power of $y$ comes from the convention for $D$, the other from
+the change of integration variable. A delta function at unit energy fraction
+has already been integrated in the last term. Adding a bare primary spectrum
+again would count the surviving line twice.
+
+We use the tables of Bauer, Rodd and Webber \cite{hdm,shower}, combine
+initial states by spin and group the stable outputs into photons, all neutrino
+charges and flavours, and a charged group for energy checks. The reduced tables
+retain the individual fraction and scale grids. We interpolate in $\log_{10}Q$,
+freeze at the scale boundaries, and use $Q=5\TH$. A single characteristic
+scale for the primary distribution avoids an additional scale interpolation
+inside each integral. It is a model choice. The continuum quadrature uses
+$y\geq10^{-6}$ and the union of the tabulated knots with a logarithmic mesh
+of 440 points for a steady source. The primary table vanishes outside its
+range, whose upper end is approximately $52.8\TH$.
+
+For a parent of fixed energy the outgoing energy fraction carried by the
+tabulated states is $\sum_a(\int D_{ia}\dd y+L_{ia})$. At $Q=5\times10^8\GeV$
+the spin averages are $.986$, $.945$ and $.940$ in scalar, fermion and vector
+order. We do not restore the missing fraction by rescaling photons and
+neutrinos. The deficit gives a check on the coverage of the tabulation,
+without determining a correction to either spectrum.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:shower}Changing the shower treatment at $10^5\g$.
+These tests share a simplified angular factor .70 for KASCADE-Grande and
+the direct neutrino areas. They isolate spectral changes from the directional
+integration used later.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Treatment & Largest KASCADE-Grande ratio\\
+\midrule
+Nominal $5\TH$ & 3.1931\\
+Scale $2\TH$ & 3.1945\\
+Transfer continuum energy above $y=.9$ to the line & 3.1951\\
+Refined logarithmic mesh, 940 points & 3.1934\\
+Direct neutrino and photon primaries alone & .0493\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The small differences among the first four rows of Table~\ref{tab:shower}
+contrast with the effect of deleting the shower. The stable area under a
+discretized integral is evidence about quadrature. It cannot supply an error
+bar for the fragmentation model. The photons in the most consequential bin
+can be daughters of much harder primaries.
+
+\section{Propagation and the integral photon data}\label{sec:transfer}
+
+\subsection{Two different lines of sight}
+
+Adopt a stationary Navarro--Frenk--White profile,
+\begin{equation}
+ \rho(r)=\frac{\rho_s}{(r/r_s)(1+r/r_s)^2},\qquad
+ r_s=20\,{\rm kpc},\quad R_\odot=8.2\,{\rm kpc},\quad
+ \rho(R_\odot)=.4\GeV\,{\rm cm}^{-3}.
+\end{equation}
+For distance $l$ and angle $\psi$ from the Galactic centre,
+$r^2=R_\odot^2+l^2-2lR_\odot\cos\psi$. The column is linear in $\rho$
+because each PBH contributes independently. Averaging at fixed $l$ gives
+\begin{equation}
+ \frac12\int_{-1}^1\rho(r)\dd\cos\psi=
+ \frac{\rho_s r_s^2}{2lR_\odot}
+ \left[\frac{1}{1+|R_\odot-l|/r_s}
+       -\frac{1}{1+(R_\odot+l)/r_s}\right].
+ \label{eq:column}
+\end{equation}
+The change of variable $\dd\cos\psi=-r\dd r/(lR_\odot)$ cancels the central
+$1/r$. Splitting the distance integral at $R_\odot$ and integrating to
+$250\,{\rm kpc}$ yields $D=2.1507437\times10^{22}\GeV\,{\rm cm}^{-2}$.
+The equivalent column length $D/\rho(R_\odot)$ is $17.4252\,{\rm kpc}$.
+
+Let $f$ be today's fraction in holes of emitting mass $M$, expressed in GeV
+in the following denominator. We use $1\g=5.6095886\times10^{23}\GeV$
+in mass-energy units. With the superscript on the shower yields suppressed,
+the intensities are
+\begin{align}
+ \Phi_{\nu,1f}(E)&=\frac{fs}{12\pi M}\left[
+    D Y_\nu(E)+c\bar\rho_{\rm DM}\int_0^{20}
+       \frac{Y_\nu((1+z)E)}{H(z)}\dd z\right],\label{eq:fluxnu}\\
+ \Phi_{\gamma,j}(E)&=\frac{fs}{4\pi M}\,D_j(E)Y_\gamma(E),\\
+ D_j(E)&=\left\langle\int_0^{250\,{\rm kpc}}
+   \rho(r)\ee^{-l/\lambda_\gamma(E)}\dd l\right\rangle_j .
+ \label{eq:fluxg}
+\end{align}
+Here $z$ is cosmological redshift. For a time-independent comoving number
+density and differential number yield, the stretching of the energy bin
+cancels the time dilation. The neutrino term takes
+$H(z)=H_0[\Omega_m(1+z)^3+1-\Omega_m]^{1/2}$ with
+$H_0=67.36\,{\rm km\,s^{-1}\,Mpc^{-1}}$, $\Omega_m=.3153$ and
+$\bar\rho_{\rm DM}=1.2606\times10^{-6}\GeV\,{\rm cm}^{-3}$, consistent with
+the Planck cosmology \cite{planck}. We truncate at $z=20$ and neglect source
+evolution. The emission law for holes undergoing appreciable mass change over
+this time would have to remain inside the integral.
+
+\subsection{Pair production and geometric weighting}
+
+For the photon mean free path we retain pair production on a $2.7255$ K
+blackbody. To specify the normalization, let $t$ be the squared centre-of-mass
+energy in units of $4m_e^2$ and $b=\sqrt{1-1/t}$. The Breit--Wheeler cross
+section and the angle-integrated inverse length in natural units are
+\begin{align}
+ \sigma(t)&=\frac{\pi r_e^2}{2t}
+  \left[(3-b^4)\log\frac{1+b}{1-b}-2b(2-b^2)\right],\\
+ \lambda_\gamma^{-1}(E)&=\frac{2m_e^4 T}{\pi^2 E^2}
+  \int_1^\infty t\,\sigma(t)\left[-\log(1-\ee^{-t m_e^2/(ET)})\right]\dd t .
+ \label{eq:mfp}
+\end{align}
+With the classical radius $r_e$ in cm we divide the prefactor in the second
+line by $(\hbar c)^3$ for an inverse length in $\mathrm{cm}^{-1}$.
+The lengths at $1,10,50,200,1000\PeV$ are about
+$8.95,11.37,31.92,91.55,341.63$ kpc. The energy dependence changes the
+relative exposure to the centre and anticentre. Other photon backgrounds,
+regenerated cascades and extragalactic photons are omitted from this direct
+comparison.
+
+For detector latitude $\varphi$, declination $\delta$ and hour angle $h$,
+write $\cos\theta=a+b\cos h$ with $a=\sin\varphi\sin\delta$ and
+$b=\cos\varphi\cos\delta$. A projected flat area accepted out to zenith
+$\theta_m$ has daily weight proportional to
+\begin{equation}
+ W(\delta)=a h_m+b\sin h_m,\qquad
+ h_m=\arccos\!\left[\operatorname{clip}
+   \left(\frac{\cos\theta_m-a}{b},-1,1\right)\right].
+\end{equation}
+This integrates the projected area on the accepted hour-angle arc.
+At the poles the constant-altitude limit applies. We average around each
+ring of constant $\cos\psi$ with 1024 azimuths and integrate over the rings
+with 480 interior nodes. The Galactic centre declination is $-28.936^\circ$.
+We divide the weighted column by the integrated weight. At $13.8\PeV$
+the Grande column is .70356 times the attenuated sky mean. For Auger at
+$3\EeV$ the high-energy ratio is 1.20027. Neither multiplier encodes a
+shower classifier.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:geom}Geometric inputs and angular convergence.
+The final two columns give $D_j(3\EeV)$ relative to the attenuated full-sky
+column for two angular quadratures. The zenith cuts model a projected area.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Selection & Latitude & $\theta_m$ & 160 nodes & 480 nodes\\
+\midrule
+KASCADE-Grande & $49.1^\circ$ & $40^\circ$ & .693329 & .693330\\
+KASCADE & $49.1^\circ$ & $20^\circ$ & .669523 & .669554\\
+Auger, low & $-35.2^\circ$ & $52^\circ$ & 1.221743 & 1.221779\\
+Auger, middle and high & $-35.2^\circ$ & $60^\circ$ & 1.200235 & 1.200271\\
+TA & $39.3^\circ$ & $55^\circ$ & .761980 & .761989\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{All 28 comparisons}\label{sec:limits}
+
+Table~\ref{tab:limits} lists the integral photon inputs in the order used
+in the numerical certificate. KASCADE and KASCADE-Grande (KG) give median
+and mean photon energies, respectively \cite{kg}. For each number $E_j$
+we use the intensity above $E_j$ as the numerator. Applying the same
+integration convention across the table facilitates a comparison but
+does not reconstruct a common true-energy response.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:limits}Integral photon limits in source order. The first
+two groups are in $\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}$.
+Subsequent groups are in $\mathrm{km}^{-2}\,\mathrm{yr}^{-1}\,\mathrm{sr}^{-1}$.
+Within each row the energy and limit lists correspond term by term. Indices
+start at zero.}
+\begin{tabular}{@{}llp{.256\linewidth}p{.36\linewidth}@{}}
+\toprule
+Indices & Selection & Energy & Upper limit\\
+\midrule
+0--4 & KG, $90\%$ \cite{kg} & \raggedright 13.8, 32.9, 83, 198, 292 PeV &
+$(1.19,8.51,8.64,8.32,3.89)$ $\times10^{-17}$\\
+5--10 & KASCADE, $90\%$ \cite{kg} & \raggedright .248, .605, 1.502, 3.673, 8.603, 18.61 PeV &
+\raggedright $4.02\times10^{-13},\allowbreak 2.67\times10^{-14},\allowbreak 1.46\times10^{-15},\allowbreak 1.73\times10^{-16},\allowbreak 8.77\times10^{-17},\allowbreak 4.47\times10^{-17}$\tabularnewline
+11--14 & Auger, $95\%$ \cite{auglo} & 50, 80, 120, 200 PeV & 13.8, 13.5, 13.3, 13.6\\
+15--18 & Auger, $95\%$ \cite{augmid} & 200, 300, 500, 1000 PeV & 2.72, 2.50, 2.74, 3.55\\
+19--23 & Auger, $95\%$ \cite{aughi} & 1, 2, 3, 5, 10 EeV & .0403, .01113, .0035, .0023, .0021\\
+24--27 & TA, $95\%$ \cite{ta} & \raggedright 18.5, 19, 19.5, 20 in $\log_{10}(E/{\rm eV})$ & .0032, .0023, .00082, .00030\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The first size selection.}
+KG Table~2 \cite{kg} associates the mean $13.8\PeV$ with
+$\log_{10}(N_{\rm ch})>6.5$. It reports $N_{90}=358$ and efficiency .71.
+The intensity $1.19\times10^{-17}$ becomes $3.7553544$ after multiplying
+by $3.15576\times10^{17}$ for the area and Julian-year conversion. A mean
+energy, an integrated efficiency and a count ceiling do not specify the
+probability of passing the cut at fixed true energy and direction. In
+Sec.~\ref{sec:sens} we remove just this comparison, holding all 27 others
+fixed.
+
+\paragraph{The Auger entry at 2 EeV.}
+The abstract and conclusion of Ref.~\cite{aughi} give .01113. Table~III
+gives .0113, consistent with the quotient $9.53/840\simeq.011345$.
+We retain the former in the certified matrix and separately test the latter.
+The low-energy Auger group uses Table~5 of Ref.~\cite{auglo} including
+systematics, and the middle group uses Table~2 of Ref.~\cite{augmid}.
+Repeated energies need not give identical limits or identical directional
+responses.
+
+\paragraph{Diffuse Galactic measurements.}
+LHAASO-KM2A gives an outer-plane differential intensity near
+$0.44\times10^{-14}(E/50\,{\rm TeV})^{-2.99}$ per TeV, $\mathrm{cm}^2$,
+second and steradian over 10 TeV to 1 PeV \cite{km2a}. The WCDA analysis
+covers lower energies \cite{wcda}. Their masks and source subtraction matter.
+A preliminary spectrum comparison uses 1.29 times the fitted outer-plane
+intensity as an illustrative envelope. We exclude that column and any maximum
+incorporating it from the 28-limit optimization. Different coverages, spectral
+weightings and shared events already prevent assigning the maximum of the
+listed ratios a joint confidence level.
+
+\section{Normalizing photons to neutrino counts}\label{sec:normal}
+
+For a fixed template let $N_i$ denote the total neutrino expectation summed
+over the three detectors, with the common factor $fs$ removed. From now on
+$i$ labels the template. Let $G_{ij}$ be the corresponding photon intensity
+integrated above the energy associated with selection $j$, with the same factor
+removed. Write $L_j$ for its reported upper limit in matching units. Then
+\begin{equation}
+ R_{ij}=\frac{fsG_{ij}}{(fsN_i)L_j}=\frac{G_{ij}}{N_iL_j},
+ \qquad R_i=\max_j R_{ij},\qquad fs>0,\quad N_i>0 .
+ \label{eq:ratio}
+\end{equation}
+In words, $R_i$ is the largest photon ratio when the template predicts
+\emph{one count across the three instruments combined}. Normalizing to a
+single expected KM3NeT count alone would divide these photon ratios by the
+KM3NeT share, a large change. Neither normalization is a measurement of the
+source luminosity.
+
+The assumption of a common factor deserves emphasis. Theorem~\ref{th:balance}
+acts at fixed mode. Energy-dependent suppression, as considered by
+Chaudhuri \cite{energy}, can change the relative weight of parent energies
+inside Eq.~\eqref{eq:shower}. Even an identical functional suppression for
+all particle species need not multiply the final photon and neutrino
+integrals by the same number. Equation~\eqref{eq:ratio} only cancels a
+scalar amplitude. A vanishing band expectation cannot be used to normalize
+a template, including a numerically cold row truncated to zero.
+
+\subsection{Single masses and the off-grid comparison}
+
+For tabulated spectra we first intersect the energy partitions of the
+spectrum and the three effective areas. On each interval the product of
+two affine functions with endpoint values $f_0,f_1$ and $g_0,g_1$ has
+integral
+\begin{equation}
+ \frac{\Delta E}{6}\big[(2f_0+f_1)g_0+(f_0+2f_1)g_1\big].
+ \label{eq:prod}
+\end{equation}
+This follows by integrating the products of the two linear interpolation
+basis functions. The photon integral uses trapezoids in energy with a
+partial first interval at each threshold. This prescription permits
+direct interval evaluation on eight spectra, including the burst in
+Sec.~\ref{sec:burst}.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:single}Affine integration of the individual spectra.
+$Y_\gamma/Y_\nu$ denotes the emitted in-band number ratio before transport,
+$w$ the KM3NeT share after transport and response, and $w/R$ its maximum
+mean under the idealized ceilings. The last row uses a stationary halo
+population of identical integrated bursts.}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ in g & $Y_\gamma/Y_\nu$ & $w$ & $R$ & $R$ without KG & $w/R$\\
+\midrule
+$22\,000$ &.677908&.009741&2.734848&1.984114&.003562\\
+$30\,000$ &.646301&.009678&2.853233&1.344285&.003392\\
+$70\,000$ &.471667&.010239&3.136499&.637154&.003265\\
+$100\,000$ &.372956&.010769&3.170300&.703143&.003397\\
+$200\,000$ &.217637&.012285&3.148237&.876803&.003902\\
+$500\,000$ &.159952&.014351&3.881851&1.526112&.003697\\
+$1\,000\,000$ &.349192&.015569&19.050711&9.237235&.000817\\
+Integrated bursts &.262802&.012490&9.812034&6.829354&.001273\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consider a proposed lower envelope of 2.8 for all masses. An instructive
+counterexample uses a separate prescription with a $32\TH$ primary cutoff,
+endpoint energy above shower fraction .9 assigned to the line, 500 energy
+nodes, and the inverted exposures with factors $70/31.21$ and
+$1.005(5.8/.075-1)/(31.21+27.36)$. The angular multipliers here are
+.70 for KASCADE and KG and 1.50, 1.52, 1.51 for the three Auger samples.
+Inserting $22\,000\g$ between the more widely spaced trial masses gives
+\begin{equation}
+ N=5.55698598599\times10^{42},\qquad
+ \max_j(G_j/L_j)=1.50831379472\times10^{43},\qquad
+ R=2.71426596815 .
+ \label{eq:offgrid}
+\end{equation}
+The strongest entry is KG at $13.8\PeV$. This prescription uses a subset
+of the integral comparisons. The direct calculation with all 28 entries
+in Table~\ref{tab:single} independently gives $2.734848$ at the same mass.
+Both values refute a universal $2.8$ lower envelope. The first rounds to $2.71427$ but must not be inserted as a row in the
+independently computed matrix.
+
+For that matrix we use a logarithmic energy mesh with 1050 base points
+from $10^4$ to $3\times10^{12}\GeV$, augmented by the response knots,
+band edges and photon thresholds. Integrals use trapezoids on $\log E$
+with the appropriate Jacobian. The individual spectra in
+Table~\ref{tab:single} instead use 950 points up to $2\times10^{11}\GeV$
+and Eq.~\eqref{eq:prod}. The $22\,000\g$ matrix maximum is $2.735001$.
+The small difference from $2.734848$ illustrates the precision at which
+the chosen numerical prescription becomes visible.
+
+\subsection{Amplitude constraints}
+
+For a given $k$, the abundance that produces one count at fixed mass is
+$f_{\rm fit}=S^k/N_i$. Photon ceilings then require $f\leq f_{\rm fit}/R_i$.
+The area fold at $10^5\g$ and $k=2$ would require $f_{\rm fit}=1.64583$,
+already more than the available dark matter. The photon ceiling there is
+$f\simeq.519$. The largest exponent giving one mean count at unit abundance
+is $\log N_i/\log S\simeq1.9894$. This is an amplitude diagnostic, separate
+from the observation of a count drawn from a small mean. In particular a
+large best-fit abundance need not preclude the observation of one event.
+
+\section{An exact finite mixture theorem}\label{sec:game}
+
+\subsection{The admissible cone}
+
+The 44 emitting masses in the released matrix are the union, in units of
+$10^3\g$, of
+\begin{gather}
+ \{4,6,10\}\ \cup\ \{15,16,\ldots,40\}\ \cup\
+ \{50,70,85,100,120,150,200,250,\notag\\
+ 300,400,500,700,1000,1500,2000\}.
+ \label{eq:grid}
+\end{gather}
+Each row uses the same direct responses, shower prescription and transfer.
+Assign arbitrary coefficients $a_i\geq0$ with $\sum_i a_iN_i>0$.
+These coefficients can include distinct abundances and scalar suppressions.
+Dividing by the combined expectation defines
+\begin{equation}
+ u_i=\frac{a_iN_i}{\sum_h a_hN_h},\qquad
+ \frac{\sum_i a_iG_{ij}}{L_j\sum_i a_iN_i}=\sum_i u_i R_{ij}.
+ \label{eq:weights}
+\end{equation}
+The $u_i$ are fractions of expected neutrino counts. In general they are
+neither mass fractions nor number fractions. Every simplex vector occurs
+in this unconstrained cone, since one can choose $a_i=u_i/N_i$.
+An abundance budget could reduce the set of feasible points.
+
+Let $\Delta_d$ denote the nonnegative simplex with $d$ components. Write
+$R$ for the matrix of ratios, now distinguished from the radius by context.
+The minimization and its dual are
+\begin{equation}
+ V=\min_{u\in\Delta_{44}}\max_j(u^\dual R)_j,\qquad
+ V_{\rm d}=\max_{v\in\Delta_{28}}\min_i(Rv)_i .
+ \label{eq:game}
+\end{equation}
+Equivalently one minimizes $t$ subject to $R^\dual u\leq t\mathbf1$ on the
+simplex. The dual assigns weights to comparisons. These weights have no
+interpretation as experimental probabilities or quality scores.
+
+\begin{theorem}[Printed template cone]\label{th:game}
+For the decimal entries of the released $44\times28$ matrix, interpreted as
+rational numbers, the minimization in Eq.~\eqref{eq:game} has value
+\begin{equation}
+ \boxed{V=\frac{36115973728514780429644747802329}
+                   {14160164010571891000000000000000}}
+       =2.550533574438\ldots .
+ \label{eq:V}
+\end{equation}
+Its unique optimal count allocation uses $4\,000\g$ and $30\,000\g$.
+The binding comparisons are KG at $13.8\PeV$ and Auger at $3\EeV$.
+\end{theorem}
+
+\begin{proof}
+For any simplex pair $(u,v)$, averaging first over columns and then over
+rows gives
+\begin{equation}
+ \max_j(u^\dual R)_j\ \geq\ u^\dual Rv\ \geq\ \min_i(Rv)_i .
+ \label{eq:dual}
+\end{equation}
+Select the two rows in the theorem in increasing mass order and columns
+0 and 21 in Table~\ref{tab:limits}. The block of printed numbers is
+\begin{equation}
+ B=\begin{pmatrix}p&q\\r&t\end{pmatrix}
+  =\begin{pmatrix}
+ 1.785165766050499&7.872459282313947\\
+ 2.853397517934283&0.4445926278545964
+ \end{pmatrix}.
+ \label{eq:block}
+\end{equation}
+Set $d=q-p+r-t$. Equalizing the two columns in the primal and the two
+rows in the dual gives first components
+\begin{align}
+ u_*&=(r-t)/d=12044024450398433/42480492031715673,\\
+ v_*&=(q-t)/d=12379777757432251/14160164010571891.
+ \label{eq:vdual}
+\end{align}
+Both lie strictly between zero and one. Complete each with its complement
+on the second support point and zeros elsewhere. The common value on
+the block is $(qr-pt)/d$, the fraction in Eq.~\eqref{eq:V}.
+
+For completeness the remaining comparisons use the following exact
+residuals. With $a,b$ the active mass indices define
+\begin{align}
+ c_j&=V-u_* R_{aj}-(1-u_*)R_{bj},\\
+ d_i&=v_* R_{i0}+(1-v_*)R_{i,21}-V.
+\end{align}
+Clearing positive denominators for each comparison gives 26 strictly
+positive $c_j$ and 42 strictly positive $d_i$ outside the support.
+The smallest of each is
+\begin{align}
+ c_{20}&=\frac{11255881206564975806950186709237}
+               {42480492031715673000000000000000},\\
+ d_{29\,000\,{\rm g}}&=\frac{576648891187117334361133597}
+                            {14160164010571891000000000000000}.
+ \label{eq:slack}
+\end{align}
+The subscripts on the second line identify the row by mass. The rational
+verification iterates over all columns and all rows, with no tolerance.
+Equation~\eqref{eq:dual} is saturated. Any other optimal primal solution
+must give zero weight to every row with positive $d_i$. Since both dual
+components are positive, the two selected column values must be equal.
+Their difference has nonzero slope $-d$ in the first component. Its unique
+zero is $u_*$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{saddle.tex}
+\caption{\label{fig:game}Projection onto the binding columns. Each dot is
+one mass in the printed matrix. Six rows lie to the right of the displayed
+range. The straight segment is the optimal supporting edge, and the dashed
+diagonal is equality of the two ratios. The circle at their intersection is
+the mixture. The two-dimensional picture proves a lower bound only after
+testing every row. To attain it one must check the other 26 columns as well.}
+\end{figure}
+
+The optimal low-mass contribution is about $28.35\%$ of the expected count.
+It has a small KG ratio but a large Auger ratio. The $30\,000\g$ row
+has the opposite ordering. The dual weight on KG is about $.87427$.
+Figure~\ref{fig:game} explains how two comparatively poor individual choices
+can together improve on the best single row, $2.704093769$ at $20\,000\g$.
+The closest inactive row is only $4.07\times10^{-5}$ above the dual
+lower bound. Uniqueness for printed decimals does not imply stability of
+the optimizing mass under changes in the radiation calculation.
+
+\subsection{Sensitivity to a single shower-size cut}\label{sec:sens}
+
+\textbf{Deleting just the KG comparison at $13.8\PeV$ changes the result
+qualitatively.} The single-template minimum drops to $0.63720$ at
+$70\,000\g$. The nonnegative-mixture minimum drops to $0.61024$.
+Deleting all five KG columns gives exactly the same two optima. In
+particular, loss of a lower bound above unity does not require discarding
+the experiment as a whole.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:games}Reoptimization with fixed printed spectra.
+In the multiplier rows only the first KG ceiling is increased. The wide
+selection changes the denominator for every row. Values are decimal
+representations of rational solves.}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Comparison & Best single & Best mixture & Binding indices\\
+\midrule
+All entries &2.704094&2.55053357&0, 21\\
+First ceiling $\times1.2$ &2.270491&2.17093737&0, 21\\
+First ceiling $\times2$ &1.419530&1.39122975&0, 19, 20, 21\\
+First ceiling $\times3$ &1.019765&.96487259&0, 19, 20, 21\\
+Omit first only &.637195&.61023726&9, 19, 20, 21\\
+Omit all KG &.637195&.61023726&9, 19, 20, 21\\
+Auger Table III, all &2.704094&2.55053357&0, 21\\
+Auger Table III, omit KG &.637195&.61023460&9, 19, 20, 21\\
+Wide count, all &1.220019&1.19938700&0, 21\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To check the reduced problem take masses $(22,23,85,100)$ in thousands
+of grams and comparisons $9,19,20,21$. The latter correspond to
+KASCADE at $8.603\PeV$ and Auger at $1,2,3\EeV$. For the resulting square
+block solve
+\begin{equation}
+ Bv'=\mathbf1,\qquad B^\dual u'=\mathbf1,\qquad
+ v=\frac{v'}{\mathbf1^\dual v'},\qquad
+ u=\frac{u'}{\mathbf1^\dual u'} .
+ \label{eq:active}
+\end{equation}
+The normalizing sums agree by transposition. The count and comparison
+weights are approximately
+\begin{align}
+ u&=(.102094,.239283,.252374,.406249),\\
+ v&=(.898502,.100690,.000285,.000523).
+\end{align}
+All components are positive. Exact
+elimination and the inequalities in Eq.~\eqref{eq:dual} verify feasibility
+for both sets of retained columns. Multiplying column 20 by $1113/1130$
+implements the alternative Auger number. It reduces an already slack
+column in the full problem, leaving the full certificate intact. In the
+reduced problem it changes a binding column and moves the optimum slightly.
+
+Table~\ref{tab:games} also tests weaker first ceilings. At a factor of three
+a mixture succeeds even though every individual row remains above unity.
+The active masses for factors two and three are $6,31,32,200$ in thousands
+of grams. The multipliers are stress tests. No distribution of KG energy
+migration is inferred from them.
+
+Another test replaces $B$ by $[20\PeV,50\EeV]$ for counting, setting
+exposures to zero outside their tabulated support. If $W_i$ is the ratio
+of wide to band counts, each row becomes $R_{ij}/W_i$ and the $u_i$ now
+refer to wide counts. The optimum $1.199387$ uses $4\,000\g$ and
+$10^6\g$. The approximate dual $(.983,.017)$ on the same pair of columns
+already gives a floor $1.19927848$. This difference is small compared
+with the change from counting additional true energies.
+
+\subsection{From an optimum to a count bound}
+
+If each limit is imposed as a hard ceiling, a shape with worst ratio
+$R(u)$ permits $\lambda R(u)\leq1$. Consequently
+\begin{equation}
+ \lambda\leq V^{-1}=.3920748231\ldots,\qquad
+ \Pr(N\geq1)\leq1-\exp(-1/V)=.32434644\ldots .
+ \label{eq:hard}
+\end{equation}
+The rounded caps are $.3921$ and $.3243$, respectively. The second is
+well above $.05$. Thus even the hard-ceiling calculation does not give
+a $95\%$ exclusion on the basis of one total event. The detector label
+provides different information, as in Eq.~\eqref{eq:cond}. Multiplying
+a conditional tail, an optimized cell probability and published photon
+confidence levels would have no such calibration.
+
+The exact bound is global only on the printed nonnegative template cone.
+Adding rows can only decrease the optimum. In a separate calculation with
+2061 energy points, 880 shower mesh points, 120 log-redshift nodes and
+Gaussian integration of products, the optimum was $2.55056418$ with
+the same active pair, and $.61027526$ without KG. The largest relative
+change of a row maximum was $.139\%$. This checks discretization under
+shared emission and transport physics. It supplies no bound on unsampled
+masses or on an alternative population history.
+
+\section{Integrated evaporation and individual transients}\label{sec:burst}
+
+\subsection{Which part of a yield lies in the band?}
+
+In a model with a low characteristic temperature, most detected neutrinos
+can lie below the interval used for KM3-230213A. For a Galactic yield alone
+let
+\begin{equation}
+ \mathcal T(E_c;M)=
+ \frac{\int_{E_c}^{2600\,{\rm PeV}} A_K(E)Y_\nu(E,M)\dd E}
+      {\int_{0.1\,{\rm PeV}}^{2600\,{\rm PeV}} A_K(E)Y_\nu(E,M)\dd E}.
+\end{equation}
+The normalization and the factor of three cancel. This tests where the
+response puts the weight of the yield. The computation conditions on
+detection under an idealized band selection. A reconstructed energy and its
+uncertainty would require an additional conditional density.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:tails}Calculated Galactic tail fractions at the four mass
+benchmarks of Boccia and Iocco, Table~I \cite{boccia}, using the corresponding
+emitting masses here. The fractions are results of the present spectral fold.
+The last zero reflects finite table support.}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$M$ in $10^6\g$ & $\mathcal T(72\PeV)$ & $\mathcal T(110\PeV)$\\
+\midrule
+2 & $2.07\times10^{-4}$ & $3.67\times10^{-7}$\\
+4 & $2.14\times10^{-9}$ & $3.08\times10^{-15}$\\
+5 & $5.06\times10^{-12}$ & $1.16\times10^{-19}$\\
+6.3 & $1.59\times10^{-15}$ & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $2\times10^6\g$ the Hawking temperature is about $5.29\PeV$.
+The lower band edge is already at $13.6\TH$. A secondary neutrino at that
+energy typically requires a still more energetic primary. The decline in
+Table~\ref{tab:tails} follows even though the area grows with energy.
+Truncating the primary at $32\TH$ instead of $52.8\TH$ can change a small
+nonzero entry into zero. Optimizing an integrated event yield at a low
+threshold and explaining a track with high inferred energy are different
+objectives.
+
+\subsection{A cancellation along the mass path}
+
+Consider monotone loss $\dot M=-s(M)P(M)$ and instantaneous yield
+$s(M)Y_a(E,M)$ for every species. Here $P$ is the total unsuppressed power
+in consistent mass units. Between fixed masses $M_{\rm hi}>M_{\rm lo}$, with
+$s>0$ on the path, the yield per energy is
+\begin{equation}
+ \mathcal Y_a(E)=\int_{t_{\rm hi}}^{t_{\rm lo}}s(M)Y_a(E,M)\dd t
+       =\int_{M_{\rm lo}}^{M_{\rm hi}}\frac{Y_a(E,M)}{P(M)}\dd M .
+ \label{eq:path}
+\end{equation}
+This cancellation needs the same factor on the total power as on the
+particular channel. A hidden channel with independent loss could spoil it.
+Even for a common factor, specifying an observation time interval in place of
+the mass interval introduces an $s$ dependence through the two endpoints.
+
+With $P\propto M^{-2}$ let $t_e(M)=M/[3P(M)]$. We integrate
+$3t_eY_a\dd\log M$ from $3\times10^3$ to $3\times10^9\g$ as a model for the
+ultrahigh-energy part of the final evaporation. In an ideal massless limit
+$Y_a(E,M)=y_a(ME)$, substitution of $\xi=ME$ gives
+\begin{equation}
+ \mathcal Y_a(E)\ \propto\ E^{-3}
+  \int_{M_{\rm lo}E}^{M_{\rm hi}E}\xi^2 y_a(\xi)\dd\xi .
+\end{equation}
+The power law applies when the limits do not truncate the appreciable part
+of the integral. Fragmentation scale evolution breaks this exact scaling,
+as do particle thresholds. We retain the calculated yields in the fold.
+
+The in-band photon to all-flavour neutrino number ratio changes from
+$.262828$ at 60 logarithmic mass quadrature nodes to $.262802$ at 120.
+In the latter integration the yields in $B$ are $6.04123\times10^{19}$
+photons and $2.29878\times10^{20}$ neutrinos. The differential ratio at
+$220\PeV$ is $.26291850$. These are source quantities before losses,
+detector weighting or a cut on arrival time. Neither ratio is the probability
+that a photon would have been seen with the track.
+
+\subsection{A stationary ensemble}
+
+Suppose many such passages occur at a constant rate with spatial distribution
+proportional to the Galactic halo. A stationary intensity is obtained by
+multiplying the integrated yield by a rate density and integrating over lines
+of sight. There is no cosmological term in this test. Normalize the resulting
+intensity to one combined band count. The KG ratio is then $9.812034$, and
+the KASCADE comparison at $3.673\PeV$ gives $6.829354$. The largest Auger
+and TA ratios are only $.460$ and $.242$, respectively. The strongest tension
+for these bursts occurs below the neutrino band.
+
+A second diagnostic uses the IceCube track intensity \cite{track}. The fit at
+$100\,{\rm TeV}$ has per-flavour amplitude $1.44\times10^{-18}$ per GeV,
+$\mathrm{cm}^2$, second and steradian with index 2.37. The point $1\PeV$
+lies inside its $15\,{\rm TeV}$--$5\PeV$ fit range. Thus
+\begin{align}
+ (E^2\Phi_{\nu,1f})_{\rm tracks}(1\PeV)
+     &=10^{12}(1.44\times10^{-18})10^{-2.37}\,\fluxunit,\\
+ (E^2\Phi_{\nu,1f})_{\rm ensemble}(1\PeV)
+     &=1.46353\times10^{-7}\,\fluxunit,\\
+ \frac{\Phi_{\rm ensemble}}{\Phi_{\rm tracks}}(1\PeV)&=23.8253 .
+ \label{eq:track}
+\end{align}
+The comparison uses a fitted central intensity. It is not a one-bin upper
+limit. Even if the KG energy assignment were changed, the low-energy
+continuation of this steady model would still require attention. As a
+separate illustration, varying the first KG energy by $20\%$ in either
+direction yields burst ratios of about 7.09 and 14.57, with the larger ratio
+at the lower threshold.
+
+\subsection{One nearby burst}
+
+\textbf{The stationary burst ensemble cannot be imposed on one transient as
+simultaneous observations.} If a burst illuminates the Earth once, the
+expectation in detector $i$ has the form
+\begin{equation}
+ \lambda_i=\int_{\rm live}\dd t\int\dd E\,
+       A_i(E,\hat{\boldsymbol n},t)
+       \frac{\dd^3 N_{\nu,1f}}{\dd E\dd t\dd\mathcal A} .
+ \label{eq:transient}
+\end{equation}
+Here $\mathcal A$ is area at the observer. There is no multiplication by the
+full survey livetime for an already integrated burst. Airoldi et al.\
+report HAWC downtime \cite{airoldi}. A prediction of visibility
+\cite{forecast} must be combined with actual coverage before a missing
+photon counterpart can be interpreted.
+
+For an isotropic point emitter and a representative sky-averaged KM3NeT
+area, define $d_1$ by one expected count from the entire fluence,
+\begin{equation}
+ 4\pi d_1^2=\int_B A_K(E)\mathcal Y_\nu(E)\frac{\dd E}{3}.
+\end{equation}
+This gives $d_1=1.30672\times10^{-6}\,{\rm pc}$ in $B$, rising to about
+$1.00\times10^{-5}\,{\rm pc}$ for $1\PeV$--$1\EeV$. Klipfel and Kaiser
+\cite{klipfel} use $4.02\times10^{20}$ neutrinos above $60\PeV$, a geometric
+$(50\,{\rm km})^2$ area and $1890\,{\rm AU}$, with an estimate .076 over
+roughly fourteen years. Our integrated yield above that threshold is
+$3.32\times10^{20}$. The geometric area is about $6.2\times10^6$ times
+the KM3NeT effective area at $220\PeV$. Geometric interception alone gives
+no efficiency for a selected neutrino track.
+
+For a smooth local burst rate density $\dot n_b$ and duration $T$, the expected
+number of sources inside $d_1$ is $4\pi\dot n_b T d_1^3/3$. The count summed
+over a halo following the same profile is
+$4\pi\dot n_b T d_1^2 D/\rho(R_\odot)$. Their ratio is about
+$2.50\times10^{-11}$. The numerator counts bursts, the denominator counts
+detected neutrinos, so this ratio is not a source posterior. One nearby
+burst in 335 days would require about $1.2\times10^{17}\,{\rm pc}^{-3}
+\,{\rm yr}^{-1}$ in this smooth model. HAWC gives $3400\,{\rm pc}^{-3}
+\,{\rm yr}^{-1}$ at $99\%$ for a specific ten-second search \cite{hawc}.
+Changing the light curve requires a new efficiency calculation.
+
+\section{The evaporation clock and the onset mass}\label{sec:clock}
+
+\subsection{Tracking and frozen rates}
+
+Distinguish formation mass $\Mi$, onset mass $\Mq=q\Mi$, and instantaneous
+emitting mass $M$. Use $S(M)=4\pi(M/\MP)^2$, $t_{\rm P}=5.391247\times
+10^{-44}\,{\rm s}$ and $\mu\simeq.004387534232696$. Under massless
+Schwarzschild evolution before onset,
+\begin{equation}
+ t_e(M)=\frac{t_{\rm P}}{3\mu}(M/\MP)^3,\qquad
+ t_q=(1-q^3)t_e(\Mi).
+ \label{eq:te}
+\end{equation}
+After an abrupt onset let $s=S(M)^{-k}$ track the decreasing mass. The
+instantaneous mass-loss time and remaining lifetime are then
+\begin{equation}
+ \tau_{\rm eff}(M)=\frac{M}{|\dot M|}=3t_e(M)S(M)^k,\qquad
+ \tau_{\rm rem}(M)=\frac{\tau_{\rm eff}(M)}{3+2k}.
+ \label{eq:tau}
+\end{equation}
+Indeed, $\dot M=-C M^{-2-2k}$ for a constant $C>0$, so that
+\begin{equation}
+ \frac{M(t)}{\Mq}=\left[1-\frac{t-t_q}{\tau_{\rm rem}(\Mq)}
+                 \right]^{1/(3+2k)} .
+\end{equation}
+Freezing only $S(\Mq)^{-k}$ instead gives $\tau_{\rm eff}(\Mq)/3$. Freezing
+the entire rate gives a linear mass loss with lifetime $\tau_{\rm eff}(\Mq)$.
+These differences arise even though all three laws agree at onset.
+
+For example, at $2.7\times10^5\g$ the tracking lifetimes for
+$k=0,1/2,1,2$ are about $7.82\times10^{-12}$ s, .258 s, 288 yr and
+$3.97\times10^{23}$ yr. The KM3NeT-weighted median mass along the path of
+Eq.~\eqref{eq:path} is $2.95\times10^5\g$. Setting the remaining lifetime
+there to 335 days gives $k\simeq.873$. This is a duration diagnostic. Some
+hotter, lower-mass part of the path can still be traversed over a shorter
+interval. A complete-path calculation cannot answer how much of that path
+a detector sampled.
+
+\subsection{Two distinct inversions}
+
+For a specified $\tau_{\rm eff}=t$ the mass follows directly,
+\begin{equation}
+ m(k,t)=\MP\left[\frac{\mu t}{(4\pi)^k t_{\rm P}}\right]^{1/(3+2k)}.
+ \label{eq:inverseM}
+\end{equation}
+Neglecting the time to onset compared with $t_0=4.3549\times10^{17}$ s,
+survival requires an \emph{onset} mass above $m(k,(3+2k)t_0)$. A nearly
+exhausted survivor may be lighter today. A requirement that the unsuppressed
+stage finish by an imposed time $t_*$ instead yields an upper onset mass
+\begin{equation}
+ U(q,t_*)=q\MP\left[\frac{3\mu t_*}{(1-q^3)t_{\rm P}}\right]^{1/3}.
+ \label{eq:upper}
+\end{equation}
+The two inversions carry different physical assumptions. A fixed lifetime
+target changes the lower scale with logarithmic sensitivity $1/(3+2k)$.
+A fixed pre-onset deadline changes the upper scale as $q/(1-q^3)^{1/3}$.
+
+As an illustrative alternative to half mass, consider the pure-start entropy
+crossing motivated by Page \cite{turnover}. Equate the coarse radiation
+entropy $\beta S_i(1-q^2)$ to the remaining area entropy $q^2 S_i$ under
+constant massless content. Using Eq.~\eqref{eq:beta} gives
+\begin{equation}
+ q_{\rm P}=\sqrt{\frac{\beta}{1+\beta}}=.7882330\ldots,\qquad
+ t_q/t_e(\Mi)=1-q_{\rm P}^3=.510262\ldots .
+\end{equation}
+This crossing does not derive a unitary Page curve or select a unique onset.
+At $t_*=10$ s, Eq.~\eqref{eq:upper} changes from $1.532\times10^9\g$ at
+$q=.5$ to $2.891\times10^9\g$ at $q=q_{\rm P}$. At $100$ s the corresponding
+scales are $3.301\times10^9$ and $6.228\times10^9\g$. These are timing
+examples. Replacing $q$ in a cosmological constraint requires recomputing
+the injection history and the likelihood.
+
+\section{Screening the light all-dark-matter branch}\label{sec:window}
+
+\subsection{Normalization before intersection}
+
+Take monochromatic Schwarzschild holes with $q=1/2$ and present fraction
+$f=1$. At the retained edges the post-onset loss is assumed small, so that
+$M\simeq \Mq=\Mi/2$. Neglect accretion after onset, mergers, spin and any new
+particle content. This exercise asks whether a population accounting for
+the dark matter passes a series of tests at its prescribed abundance. It
+does not adjust the abundance to fit KM3-230213A. A surviving population
+may give essentially no events in $B$.
+
+Thoss, Burkert and Kohri \cite{thoss} distinguish the formation-equivalent
+fraction $f_0$ from the fraction in the remaining mass. At fixed comoving
+number this gives
+\begin{equation}
+ f(t)=f_0\frac{M(t)}{\Mi},\qquad f_0\simeq f/q.
+\end{equation}
+Thus a present fraction of one may require a formation-equivalent value of
+two. Their Fig.~1 adopts $f_0=1$, while the released threshold curves
+\cite{thdata} carry an $f_{\rm PBH}=1$ label. We use the tabulated thresholds
+literally and examine the conversion separately. The release description
+repeats a microwave-background label in the nucleosynthesis entry. We use
+the distinct array named for nucleosynthesis.
+
+The first screen takes the maximum of seven minimum exponents at each
+formation node. Two describe the cosmic microwave background (CMB) and
+big bang nucleosynthesis (BBN). The other five are Galactic secondary
+photon constraints from INTEGRAL, COMPTEL, EGRET, Fermi-LAT and LHAASO.
+The CMB result imports an ExoCLASS calculation with temperature,
+polarization, low multipoles and lensing. We do not refit those observables.
+Following the sensitivity to early injection discussed by Chaudhuri,
+Kohri and Thoss \cite{bbn}, we restrict the domain to
+$10^3\leq\Mi/{\rm g}<10^{10}$, giving 131 nodes, and leave out the older
+unattenuated extragalactic columns. A frozen-rate approximation is most
+plausible here when little mass has been lost since onset.
+
+A supplementary check of the underlying abundance arrays at retained
+samples uses both neighbouring exponent entries for each of the seven
+tests. The smallest allowed formation-equivalent fraction there was 2.72171,
+in a Galactic secondary constraint at the $k=1.5$ screen. This accommodates
+the factor of two on those samples. It does not update a BBN likelihood
+or show that a different early injection profile gives the same answer.
+
+\subsection{Eleven lower mass edges}
+
+For $k\geq1$ the second screen uses the released arrays \cite{chdata}
+for the photon analysis by Chianese \cite{chianese} and the neutrino
+analysis by Chianese, Boccia, Iocco, Miele and Saviano \cite{cbims}.
+The latter authors use IceCube observations. Their constraint set is
+distinct from a collaboration result. The arrays for present $f=1$ are
+in \emph{formation mass} at $q=.5$. The photon table has $21\times9$
+entries for the Fermi isotropic background, two LHAASO regions, CASA-MIA,
+KASCADE, KG, two Auger selections and TA. From the $21\times4$ neutrino
+table we use the first two columns, for the high-energy starting event
+and EHE samples, excluding forecasts.
+
+Let $b_\alpha(k)$ be one of these eleven $95\%$ lower edges. For $k=1.5$
+and $2.5$ we take the geometric mean of the bracketing values separately
+in each column, then take the maximum,
+\begin{equation}
+ b(k)=\max_{\alpha}\sqrt{b_\alpha(k-.1)b_\alpha(k+.1)} .
+\end{equation}
+Taking the maximum first could combine two different experiments into
+an artificially stringent interpolant. At tabulated exponents we use the
+direct maximum. Missing lower edges impose zero floor, and an infinite
+minimum exponent in the first screen vetoes its node. There is no
+extrapolation of $b$ below $k=1$.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:edges}The strongest photon and neutrino formation-mass
+edges in grams, before rounding up to the next eligible node. The last column
+converts the larger edge to the onset mass at $q=1/2$.}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & Photon edge & Neutrino edge & $b(k)/2$\\
+\midrule
+1 & $1.56098\times10^9$ & $1.13609\times10^9$ & $7.80491\times10^8$\\
+1.5 & $7.95746\times10^6$ & $9.04490\times10^6$ & $4.52245\times10^6$\\
+2 & $2.32323\times10^5$ & $1.76764\times10^5$ & $1.16161\times10^5$\\
+2.5 & $1.39103\times10^4$ & $9.11318\times10^3$ & $6.95514\times10^3$\\
+3 & $1.50369\times10^3$ & $8.77350\times10^2$ & $7.51844\times10^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Supplementary count and photon tests}
+
+At each mass we independently tabulate the unsuppressed unit-fraction
+expectations $K,I,A$ in the three detectors and the 28 unsuppressed
+photon intensities divided by their limits, denoted $H_j$. These entries
+are absolute predictions, unlike Eq.~\eqref{eq:ratio}. Put $S_q=S(\Mi/2)$.
+The tests are
+\begin{equation}
+ \max_j H_j/S_q^k<1,\qquad (I+A)/S_q^k<\log10,\qquad K/S_q^k<3 .
+ \label{eq:dmtest}
+\end{equation}
+The middle condition is the zero-count Poisson $90\%$ ceiling. The final
+one is a sufficient screen stricter than the simple one-event $90\%$ upper
+mean near 3.89. These tests remove no additional baseline nodes. At $k=2$
+the maximum IceCube plus Auger mean is .184363 and the maximum KM3NeT
+mean is .002063. The direct photon ratio reaches .590963. The lowest
+$k=3$ sample is particularly fragile, with a ratio near .989 and a formation
+mass only slightly above the strongest photon edge.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:dm}Baseline screening at abrupt half-mass onset.
+All masses are in grams. The first numerical column is the tracking survival
+scale at onset. The next two columns count formation nodes after the first
+and final screens. The last columns refer to the surviving emitting masses
+and their largest direct photon comparison. Empty rows cover only the tested
+branch.}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & Survival & First & Final & First $\Mq$ & Last $\Mq$ & Max.\ photon ratio\\
+\midrule
+0 & $1.03107\times10^{15}$ & 0 & 0 & --- & --- & ---\\
+.5 & $9.73277\times10^{9}$ & 0 & 0 & --- & --- & ---\\
+1 & $9.28110\times10^6$ & 16 & 14 & $8.37626\times10^8$ & $4.15626\times10^9$ & $7.5651\times10^{-8}$\\
+1.5 & $8.93072\times10^4$ &55&55&$5.35883\times10^6$ & $4.15626\times10^9$ & .051034\\
+2 & $3225.74$ &88&86&$1.17546\times10^5$ & $4.15626\times10^9$ & .590963\\
+2.5 & $266.574$ &113&108&$7.81538\times10^3$ & $4.15626\times10^9$ & .216670\\
+3 & $38.2710$ &130&127&$7.52017\times10^2$ & $4.15626\times10^9$ & .988632\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nonempty sets in Table~\ref{tab:dm} are contiguous on the sampled grid.
+At $k=2$ the 86 surviving emitting nodes run from
+$1.17546\times10^5$ to $4.15626\times10^9\g$. The common upper formation
+node is $8.312515\times10^9\g$. The next node,
+$9.402517\times10^9\g$, fails BBN. The apparent precision of the common
+endpoint comes from the archive sampling. The $k=0$ survival estimate
+extends a hot, massless inventory far below particle thresholds and serves
+only as an algebraic check.
+
+\begin{figure}[tb]
+\centering
+\input{masses.tex}
+\caption{\label{fig:mass}The 131 tested formation nodes plotted at half their
+mass. Grey marks fail at least one baseline screen and navy marks pass.
+Burgundy diamonds show the strongest of the eleven lower edges divided by
+two, where available. The upper endpoint comes from the sampled BBN cut.
+No line interpolates a confidence boundary between exponents.}
+\end{figure}
+
+\subsection{Dwarf spheroidals as a sensitivity test}
+
+We extract the four alternative black combined curves from Figs.~3 and 5
+of Tan, Xia and Zhou \cite{dwarf}, on PDF pages 15 and 18. Their $f=1$
+intersections span $5.1775\times10^9$ to $10^{10}\g$ at $k=1$,
+$4.4909\times10^6$ to $6.962\times10^6\g$ at $1.5$, and
+$37\,384$ to $54\,259\g$ at 2. The upper endpoint at $10^{10}\g$ reaches
+the frame and is censored. The panels represent alternatives. Multiplying
+their likelihoods or imposing all four simultaneously would misrepresent them.
+
+Two issues prevent adopting these curves as baseline constraints. First,
+the onset and suppression in their Eqs.~(7) and (10) make the mass convention
+important, and the aperture average in Eq.~(13) needs reconciliation with
+the angular factor in Eq.~(17). Second, the temperature normalization in
+their printed Eq.~(3) gives $10^9\GeV$ at $10^{14}\g$, whereas
+$(8\pi GM)^{-1}$ gives $.105726\GeV$. This printed discrepancy does not
+establish which temperature was used in the numerical calculation.
+
+If the plotted axis is emitting mass, all four alternatives close the
+$k=1$ samples in Fig.~\ref{fig:mass}. If it is formation mass, the weakest
+leaves a first emitting node at $2.871887\times10^9\g$ and the strongest
+still closes the samples. At $k=1.5$ the strongest emitting-mass reading
+moves the first node to $7.755422\times10^6\g$. Both formation-mass
+readings leave it unchanged. At $k=2$ none of these alternatives moves the
+baseline edge. These are sensitivity tests only.
+
+\subsection{Constraints outside the baseline}
+
+The Crab comparison by Tan and Zhou \cite{crab} gives a scale near
+$2\times10^5\g$ at $k=2$. As formation mass this would fall below the
+baseline lower edge in that convention. As emitting mass it would raise
+the floor. The diffuse-neutrino analysis of Moradi Asl et al.\ \cite{moradi}
+gives formation scales of order $10^9$ and $2\times10^5\g$ at 1 and 2,
+and proton constraints can matter at $k\geq3$ \cite{proton}. The screens
+are not an exhaustive combination of these measurements.
+
+Fermi-LAT Model A \cite{fermi} gives an integrated intensity of
+$7.2\times10^{-6}\,{\rm cm^{-2}\,s^{-1}\,sr^{-1}}$ above 100 MeV, slope
+2.32 and cutoff 279 GeV. A direct high-energy photon calculation that removes
+absorbed energy cannot simply be continued down to this intensity without
+following the electromagnetic cascade. Cascade constraints enter through
+Ref.~\cite{chianese}. Charged-particle probes would require an appropriate
+transport calculation as well. In a very different mass range, Mróz et al.\
+\cite{ogle} give an OGLE bound of at most $1\%$ over roughly
+$1.4\times10^{-8}$ to $.013$ solar masses. Those lens masses lie far above
+the light branch.
+
+The largest changes may come from the time evolution. Montefalcone et al.\
+\cite{broad} show that a broad transition can close the branch. Additive and
+multiplicative crossover prescriptions lead to different BBN bounds
+\cite{crossover}. In merger models a reset of evaporation can give conditional
+exclusions below $10^{10}\g$ except at small $q$ \cite{mergers}, or a scale
+of $2.2\times10^{11}\g$ under another mapping \cite{tseng}. These are changes
+of hypothesis. A mixture in Eq.~\eqref{eq:game} cannot substitute for evolving
+an extended formation distribution through these histories. The common
+upper endpoint in Table~\ref{tab:dm} should be read strictly as a screening
+result.
+
+\section{What would decide the observational question?}\label{sec:future}
+
+The mixture result identifies a particularly valuable measurement.
+Let $\mathcal E_j(E,\Omega)$ be the time-integrated collecting area for a
+photon before a shower-size cut, and let $P_j(n\mid E,\Omega)$ be the
+probability density in reconstructed $\log_{10}N_{\rm ch}$ including
+classification. For the first KG comparison the prediction to confront
+with counts would be
+\begin{equation}
+ \mu_{\gamma,0}=\int\dd E\dd\Omega\,\Phi_\gamma(E,\Omega)
+  \mathcal E_0(E,\Omega)\int_{6.5}^\infty P_0(n\mid E,\Omega)\dd n .
+ \label{eq:migration}
+\end{equation}
+The selected true-energy distribution depends on the incident spectrum.
+Even a perfectly known mean for one incident spectrum generally changes
+when the spectrum is replaced by a PBH yield. Retaining a sharp lower
+integration limit equal to that mean makes an assumption precisely where
+the dual weight is largest.
+
+If the response in Eq.~\eqref{eq:migration} were available, linearity in
+the incident intensity would preserve the template construction. Each
+new row would use the resulting count integral in place of the step
+approximation, and one could immediately reevaluate the old dual on the
+new rows. If the two original columns no longer sufficed, new constraints
+could enter the support. Appendix~\ref{app:margin} gives a quantitative
+test of what can be learned before such a reoptimization.
+
+The neutrino analogue requires an energy and direction response for the
+observed track. For instance, let $d$ include a reconstructed energy proxy,
+direction and quality information, with response kernel $K_i(d\mid E,\Omega,t)$
+normalized on accepted events. The signal density is
+\begin{equation}
+ s_i(d)=\int\dd E\dd\Omega\dd t\,
+  K_i(d\mid E,\Omega,t) A_i(E,\Omega,t)\Phi_{\nu,1f}(E,\Omega,t).
+\end{equation}
+For an independent Poisson process with background density $b_i(d)$ the
+log likelihood, up to constants, would contain
+\begin{equation}
+ -\sum_i\int [s_i(d)+b_i(d)]\dd d+
+ \sum_i\sum_{d_\alpha\in i}\log[s_i(d_\alpha)+b_i(d_\alpha)] .
+\end{equation}
+The two terms require consistent selections. Reusing an energy posterior
+as a response kernel generally inserts its spectral prior a second time.
+Overlapping samples would have to be partitioned or jointly modelled.
+Directional exposure, live time, migration, background and nuisance
+parameters must all enter a calibrated comparison before it can support
+an observational exclusion.
+
+\section{Conclusions}
+
+A thermal marginal can detect a mismatch of gain and loss even arbitrarily
+close to equilibrium. Its force vanishes at equilibrium, which explains why
+a single temperature test is inconclusive. The two-boson construction goes
+further, showing that even a continuum of common temperatures can leave
+an entire current redistribution invisible. The separate fermion witness
+quantifies a sign failure under a fixed net slope. Neither test establishes
+the existence of the proposed phase.
+
+The strongest finite statement about steady emission is a pair of matching
+bounds. A mixture of $4\,000$ and $30\,000\g$ templates attains the largest
+photon ratio $2.55053$, and a weighted pair of photon comparisons prevents
+any mixture of the 44 rows from doing better. One unresolved size selection
+accounts for the difference between this result and $.61024$.
+For complete evaporation the same clock cancellation has a different
+consequence. The stationary population is bright at PeV energies even
+when the clock is slow, but the portion visible during a single transient
+can depend strongly on that clock.
+
+The abundance calculation fixes the population before testing its radiation.
+It therefore answers a different question from the one-count optimization.
+Its surviving nodes depend on the onset law, the distinction between
+formation and emitting masses, and the published constraints imported at
+that law. None of these choices follows from local detailed balance.
+The sharpest way to improve the interpretation is to resolve the
+shower-size response and the track likelihood while maintaining those
+distinctions.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+
+\appendix
+\section{A sharp sensitivity threshold for the first cut}\label{app:margin}
+
+Here we separate a common rescaling of a limit from a change of response
+that affects each spectrum differently. Index the KG column by zero and
+divide just this column of $R$ by $c>0$. Denote the matrix by $R(c)$,
+its optimum by $V(c)$, and a dual optimum at $c=3$ by $v^{(3)}$. Define
+$\alpha=v^{(3)}_0$ and $V_3=V(3)$. Scale the zeroth component of
+$v^{(3)}$ by $c/3$ and normalize the vector. The resulting simplex vector
+$v(c)$ satisfies
+\begin{equation}
+ R(c)v(c)=\frac{R(3)v^{(3)}}{1+(c/3-1)\alpha}.
+\end{equation}
+The denominator is positive. Consequently a necessary condition for
+$V(c)\leq1$ is
+\begin{equation}
+ c\ \geq\ c_* =3\left[1+\frac{V_3-1}{\alpha}\right]
+     =2.885377106621\ldots .
+ \label{eq:threshold}
+\end{equation}
+This inequality alone would not ensure attainability. With $c=c_*$,
+solve Eq.~\eqref{eq:active} using rows $6,31,32,200$ in thousands of grams
+and columns $0,19,20,21$. Rational substitution gives positive weights,
+all four selected values exactly one and all remaining columns strictly
+below one. The best single row still gives $1.05820242$ at $50\,000\g$.
+For larger $c$ the feasible mixture remains feasible, proving sufficiency
+by monotonicity. The exact threshold and its two vectors are in
+\texttt{results/saddles.txt}. The factor is a property of the printed
+matrix. It estimates no calibration uncertainty.
+
+For a general change $\widetilde R=R+\Delta$ on the same row and column
+sets, retain the original primal and dual pair $u,v$ and the residuals
+in the proof of Theorem~\ref{th:game}. Direct substitution gives
+\begin{equation}
+ V+\min_i[d_i+(\Delta v)_i]\ \leq\ \widetilde V\
+ \leq V+\max_j[(u^\dual\Delta)_j-c_j] .
+ \label{eq:perturb}
+\end{equation}
+In particular a uniform absolute entry error of at most $\eta$ changes the
+value by at most $\eta$. This estimate is often wasteful when the largest
+entries belong to cold rows with very small band yields. The left side
+of Eq.~\eqref{eq:perturb} needs only changes to the two binding columns.
+The right side needs only changes to the two active mass rows.
+
+\begin{proposition}[Adding one mass]\label{prop:new}
+Let $b$ be a further finite row of photon ratios on the same 28 cuts and
+$h=v_*b_0+(1-v_*)b_{21}$. The optimum of the enlarged game is strictly
+smaller than $V$ if and only if $h<V$.
+\end{proposition}
+\begin{proof}
+If $h\geq V$, the old dual remains feasible at value $V$ and the old
+primal attains it. Now take $h<V$ and assign a small count fraction
+$\delta>0$ to the new mass. With $d$ as in the proof of
+Theorem~\ref{th:game}, assign the two old support masses weights
+\begin{equation}
+ u_a=(1-\delta)u_*+\frac{\delta}{d}(b_0-b_{21}),\qquad
+ u_b=1-\delta-u_a .
+\end{equation}
+Both are positive for sufficiently small $\delta$. Subtraction shows
+that the two old binding columns remain equal. Their common value equals
+their weighted average under the old dual, namely $(1-\delta)V+\delta h$.
+It is strictly below $V$. All other columns start with strictly positive
+slack and there are only finitely many of them. By continuity they stay
+below $V$ for small enough $\delta$.
+\end{proof}
+
+This criterion reduces a search for a counterexample to two response
+integrals per new mass, in addition to the count normalization. A uniform
+lower bound on this weighted pair for every intervening mass would also
+extend the dual certificate to continuous nonnegative mixtures with finite
+positive count. The required uniform inequality has not been established.
+A numerical minimum over the printed grid cannot supply it.
+
+\section{Computational evidence and its scope}\label{app:verification}
+
+\subsection{Interval arithmetic}
+
+The release includes the numerical tables, the C++ implementation using
+FLINT/Arb \cite{arb}, the Lean source, the rational calculations and
+the verification records. The interval calculation treats the supplied
+decimal knots as the inputs. It checks the ordering of neighbouring knots,
+subdivides at band edges, uses Eq.~\eqref{eq:prod} on affine products and
+encloses elementary and special functions at 256 and 512 bits.
+A floating lookup proposes an interpolation bracket. The code then
+checks the order in ball arithmetic before accepting the interpolation.
+
+Three archived runs at two precisions give six enclosures for each row.
+For printed centre $m_{ij}$ and radius $\delta_{ij}$, the comparison is
+\begin{equation}
+ \max_{j=1,\ldots,6}(m_{ij}-\delta_{ij})\ \leq\
+ \min_{j=1,\ldots,6}(m_{ij}+\delta_{ij}).
+\end{equation}
+The parser represents every printed endpoint by a rational number and
+compares rows in order. All $610/610$ rows have simultaneous intersections.
+There are 608 distinct labels because the bath crossing is printed for
+three state inventories. Sixty intersections are points. Two additional
+independent builds at both precisions also gave $610/610$ common
+intersections when included with the six archived blocks. Compiler and
+library comparisons share the same numerical source.
+
+The underlying transmission, shower, redshift, and angular calculations
+precede the interval steps. A fresh calculation using the archived
+greybody table and the reduced shower functions agreed on nonzero entries
+of the mixture matrix to better than $1.8\times10^{-13}$ relative, and
+on the unit-abundance fold to better than $1.1\times10^{-13}$, with zeros
+unchanged. This is a reproducibility check. Neither a small numerical
+change nor high arithmetic precision encloses the physical modelling error.
+
+\subsection{Formal statements and negative controls}
+
+Lean 4.37.1 checked the 15 theorems in \texttt{Mirror.lean} with zero
+warnings and zero \texttt{sorry} declarations. Each axiom report lists
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Table~\ref{tab:lean} gives the division of labour. The formal balance
+statement tests $0<z<1$ and constructs a contradicting interior point
+if the ratio differs. The two-sided limiting formulation and the extension
+to inverted fermions were proved directly in the text.
+
+\begin{table}[tb]
+\centering\tbl
+\caption{\label{tab:lean}Scope of the 15 Lean statements. Symbols and
+hypotheses are supplied to the formal statements. In particular the
+finite mixture inequality takes the row bounds as premises.}
+\begin{tabular}{@{}p{.43\linewidth}p{.51\linewidth}@{}}
+\toprule
+Declarations & Mathematical content\\
+\midrule
+\texttt{balance}, \texttt{occupation}, \texttt{physical}, \texttt{mirror} &
+Interior sign test, occupation substitution, logarithmic identity and rate scaling\\
+\texttt{commonBath} & Compensating currents and positivity along the diagonal\\
+\texttt{dilute}, \texttt{violation}, \texttt{witness} & Logarithmic brackets, sign of a product and the shifted bound between $-47$ and $-46$\\
+\texttt{oneZero}, \texttt{conditional}, \texttt{share} & Exponential inequality, quotient identity and finite weighted share bound\\
+\texttt{photon}, \texttt{cap}, \texttt{fluence}, \texttt{mixture} &
+Scalar cancellation, mean ceiling, rate-to-power ratio and a two-column dual inequality\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Six archived negative tests changed the balance, mirror, dilute, cell,
+photon and fluence assertions. Seven fresh variants in a separate
+verification doubled a bath emission, increased the mixture floor by one,
+reduced the share bound by one, required a shifted witness below $-47$,
+changed the conditional numerator, reversed a net-emission sign and halved
+a photon cap. All six plus seven were rejected in the modified proofs.
+The public control script isolates the dilute statement, whereas its
+archived mutation changed a second line as well. A rejection demonstrates
+sensitivity of the proof to that edit. It does not prove a general
+negation of the edited assertion.
+
+The entropy closure, Hawking model, detector and burst likelihoods, empirical
+datasets, and entries of the linear program remain external to Lean.
+The exact rational calculation evaluates the finite inequalities on those
+entries. The distinction matters especially for the last row of
+Table~\ref{tab:lean}. Proving the abstract inequality without checking its
+numerical premises would give no value for Eq.~\eqref{eq:V}.
+
+\subsection{Data and code availability}
+
+The accompanying archive \texttt{zenodo-code-and-certificates.zip} includes
+the tabulated responses, the cut order in \texttt{data/limits.txt}, the
+finite matrix in \texttt{data/mix.txt} and the unsuppressed formation grid
+in \texttt{data/dmfold.txt}. Column zero is mass in grams. The next four
+entries are the KM3NeT, IceCube, Auger and wide-band counts. The remaining
+28 entries correspond to Table~\ref{tab:limits}. Only the mixture table
+divides these columns by the combined band count. The comparison at
+$22\,000\g$ has its own spectral table. The release includes offline
+verification instructions and the identities of the primary experimental
+and numerical sources used through 30 December 2026.
+
+\bibliography{}
+\end{document}

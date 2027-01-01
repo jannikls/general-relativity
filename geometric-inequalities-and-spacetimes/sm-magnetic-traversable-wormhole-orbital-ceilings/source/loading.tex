@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small,line cap=round]
+\begin{scope}[x=10cm,y=6.6cm,shift={(-.38,0)}]
+\draw[axis] (.38,.68)--(.38,0)--(1.015,0) node[right] {$u$};
+\foreach \x in {.4,.5,.6,.7,.8,.9,1}
+\draw[axis] (\x,0)--++(0,-.015) node[below] {$\x$};
+\foreach \y in {.2,.4,.6}
+\draw[axis] (.38,\y)--(.37,\y) node[left] {$\y$};
+\draw[main,domain=.38:1,samples=60] plot (\x,{1-.94*\x});
+\draw[alt,domain=.38:1,samples=80] plot (\x,{max(0,1-.94*\x-.101429512/\x^2.25)});
+\draw[guide] (.5,.48)--(.5,0);
+\fill[physnavy] (.5,.48) circle (2.1pt);
+\node[physnavy,anchor=west] at (.535,.54) {Witness $0.48$};
+\node[slate,anchor=west] at (.71,.406) {Before retest};
+\node[oxide,anchor=south] at (.62,.142) {After retest};
+\node[physnavy,anchor=west] at (.325,.748) {\textbf{(a)}\quad Allowance $16N/D$};
+\end{scope}
+\begin{scope}[shift={(7.88,0)},x=1.36cm,y=.93cm]
+\draw[axis] (1,4.8)--(1,0)--(5.58,0);
+\foreach \x in {1,2,3,4,5}
+\draw[axis] (\x,0)--++(0,-.11) node[below] {$\x$};
+\foreach \y/\q in {0/5,1/6,2/7,3/8,4/9}
+\draw[axis] (1,\y)--(.925,\y) node[left] {$\q$};
+\draw[guide] (1,4)--(5.5,4);
+\foreach \x/\y in {1/6.29722,1.25/7.00922,1.5/7.59510,1.75/8.06382,2/8.42256,2.25/8.67732,2.5/8.83314,2.75/8.89437,3/8.86482,3.25/8.74783,3.5/8.54639,3.75/8.26319,4/7.90067,4.25/7.46103,4.5/6.94631,4.75/6.35837,5/5.69896,5.25/5.56642}{
+\fill[physnavy!9] (\x,0) rectangle ({\x+.25},{\y-5});
+\draw[main] (\x,{\y-5})--({\x+.25},{\y-5});}
+\draw[alt,line width=1.45pt] (2.75,3.89437)--(3,3.89437);
+\node[oxide] at (2.875,4.39) {$8.89437$};
+\node[slate] at (3.15,.42) {$Q/10^{12}$};
+\node[physnavy,anchor=west] at (.64,5.305) {\textbf{(b)}\quad Upper estimates in $10^{12}$ bits};
+\end{scope}
+\end{tikzpicture}

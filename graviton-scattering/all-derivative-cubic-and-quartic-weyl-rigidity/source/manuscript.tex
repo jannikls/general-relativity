@@ -1,0 +1,2356 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{physnavy}{RGB}{20,48,92}
+\definecolor{wine}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Cubic and quartic Weyl rigidity under equal flat and generic formal degree four for the original metric}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\wt}{\widetilde}
+\newcommand{\la}[1]{\langle #1\rangle}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\fl}{\mathrm{flat}}
+\newcommand{\gen}{\mathrm{generic}}
+\newcommand{\pp}{\mathrm{pp}}
+\newcommand{\st}{^{\star}\!}
+\newcommand{\tp}{^{\mathsf T}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\gr}{gr}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[2]
+\newcommand{\maps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF21A6> >> BDC}\mapsto\pdfliteral direct {EMC}}}
+\newcommand{\longmaps}{\mathrel{\pdfliteral direct {/Span << /ActualText <FEFF27FC> >> BDC}\longmapsto\pdfliteral direct {EMC}}}
+\raggedbottom
+\tikzset{paper/.style={font=\small,text=physnavy,line width=.9pt,>={Latex[length=2mm]}},
+ guide/.style={draw=slate!26,line width=.45pt},data/.style={line width=1.15pt},note/.style={text=slate,font=\footnotesize}}
+\begin{document}
+\title{Cubic and quartic Weyl rigidity at every finite derivative order\texorpdfstring{\\}{ }
+under \texorpdfstring{$D_{\fl}=D_{\gen}=4$}{D(flat) = D(generic) = 4} for the original metric\texorpdfstring{\\}{ }
+on free formal vacuum jets in four-dimensional Lorentzian gravity}
+\author{Jannik Schilling}
+\email{janniklschilling@gmail.com}
+\affiliation{Independent researcher}
+\date{January 1, 2027}
+\begin{abstract}
+A higher-curvature vertex can leave the entire flat graviton equation unchanged.
+We consider a real four-dimensional Lorentzian, local, diffeomorphism-invariant,
+metric-only action of fixed finite differential order with Einstein normalization,
+flat vacuum, zero cosmological constant and a regular formal weak expansion.
+Assume $D_{\fl}=D_{\gen}=4$, where $D=\deg E_{rr}-2\deg K_z$ uses the
+density Hessian and gauge operator of the original metric on free weak formal
+vacuum jets, including gauge jets, with finite physical rank and a common good
+noncharacteristic tilt. We show that the independent flat null cubic and quartic
+Weyl coefficients vanish, including induced contacts from removing lower equation
+terms. A conserved spatial pairing bounds resonant wave growth at background
+order $n$ by $n+1$ under lower-order assumptions. A plane-fronted wave forces
+growth at least $2n$ for visible terms. Two crossing waves resolve the missing
+equal-helicity quartics. A double insertion fixes the real cubic obstruction.
+We give an action whose frozen cancellation hides a degree increase and regular
+Einstein pullbacks of unbounded jet order. The degree equality is an assumption.
+Its relation to smooth Cauchy data and exclusion at higher multiplicity remain open.
+\end{abstract}
+\maketitle
+
+\section{What a flat graviton calculation leaves undecided}\label{intro}
+Take a gravitational action containing the cube of the Weyl tensor. Two variations
+at a flat metric leave a curvature factor equal to zero. At a curved metric the
+same two variations can differentiate a perturbation four times. One might try
+to cancel that principal part with couplings containing the Ricci tensor. Such
+a cancellation is possible. In the example of Sec.~\ref{placement}, even after
+the cancellation, a single derivative of the background curvature raises the
+reduced degree from four to at least eight. Conversely there are actions containing
+arbitrarily high jets whose equations are locally related to Einstein's by
+finite differential inverses. The order of a written term by itself gives little
+information about either example.
+
+Our question concerns the part of the interaction that can be measured by
+polarizing on flat null gravitons. We allow all Ricci completions and both
+parities. We keep the original finite system to count orders, then change
+coordinates on its weak expansion to expose an obstruction. The distinction
+matters because a perturbative change can have an inverse with ever increasing
+orders. Multiplication by $1+\e\partial_x^2$ is already an example. At any
+fixed order in $\e$ one can divide by it, yet over the generic coefficient
+field it adds two to a scalar differential degree.
+
+\subsection{The conditional assertion}
+
+Write $K v=2\nabla_{(a}v_{b)}$ for the ten by four gauge operator on covectors
+and $E$ for the second variation of the action, with the density included.
+On a solution, covariance and formal adjunction give
+\begin{equation}
+ EK=0,\qquad K^\dagger E=0,\qquad E=E^\dagger .
+\end{equation}
+A subscript $z$ on $K$ selects four independent rows and $r$ on $E$ the six
+complementary rows and columns. These are chart labels. Elsewhere $r\ge0$
+counts derivative pairs. Degree is total differential order added over pivots
+in a division ring, as defined in Sec.~\ref{orders}. A timelike choice of time
+covector is called good when the relevant leading symbols in both fibers
+survive the choice. The finite list is fixed before the choice is made.
+
+\begin{definition}
+At multiplicity $m$ the independent null interaction means the restriction of
+the local $m$-linear vertex to conserved complex null momenta and transverse
+traceless polarizations after removing lower equation terms. This includes all
+local vertices generated at order $m$ by the removal. We identify expressions
+with equal restrictions. The two-derivative Einstein interaction is held fixed.
+\end{definition}
+
+\begin{theorem}[Conditional Weyl rigidity]\label{main}
+Let a real four-dimensional Lorentzian, local, diffeomorphism-invariant,
+metric-only action of fixed finite differential order have Einstein normalization,
+a flat vacuum, zero cosmological constant and a regular formal weak expansion.
+Assume finite physical rank and a common good noncharacteristic tilt, and impose
+\begin{equation}\label{hypothesis}
+ D_{\fl}=D_{\gen}=4,\qquad D=\deg E_{rr}-2\deg K_z
+\end{equation}
+for the density Hessian and gauge operator of the original metric. The generic
+fiber is taken on the free weak formal vacuum jets of Sec.~\ref{jets}, with the
+gauge jets included. Then the independent flat null classes of
+$\nabla^{2r}C^3$ and $\nabla^{2r}C^4$ vanish for every finite $r\ge0$.
+This holds for arbitrary Ricci-dependent completions with the same hypotheses.
+\end{theorem}
+
+Here $\nabla^{2r}C^m$ allows every allocation and contraction of derivatives,
+including contraction with a volume tensor. A result for the combined class
+leaves room for nonzero coefficients in an overcomplete action. We require
+Taylor coefficients at the flat jet with finite jet dependence at each step.
+There is no convergence requirement. A smooth function flat to every Taylor
+order is invisible. The original action has an order bound of its own. No
+common bound over the class of actions is assumed.
+
+\begin{figure}[tb]
+\centering
+\input{transport.tex}
+\caption{Two uses of the same original equation. The upper path keeps the finite
+presentation. The lower path computes the interaction in weak coordinates. The
+comparison of the two evolutions gives a commutator whose resonant restriction
+vanishes. The final tests use different soft kinematics.}\label{paths}
+\end{figure}
+
+\subsection{Strategy and scope}
+
+Figure~\ref{paths} separates the ingredients. Equality of degrees controls a
+specialization of modules. Self-adjointness then identifies a conserved duality,
+and the sign of the real flat transverse form selects an order lattice. A basis
+in that lattice has first-order evolution. We compare it with a basis chosen
+for calculating interactions. At background index $n$, if all positive lower
+indices have evolution order at most one, the diagonal part above order $n$
+is a flat commutator. Its vanishing on resonance gives a bound in wave
+normalization. A fixed pp-wave tests only some of the resulting identities.
+The last step uses two independently variable soft legs.
+
+The distinction between multiplicity and derivative count is especially useful
+here. Two hard variations leave $n=m-2$ background legs. The obstruction to the
+undifferentiated cubic is detected at $n=2$ through a pair of cubic insertions.
+At the same order the independent quartic is a single contact. At $m=5$ there
+is a pure curvature control with growth exactly four, the allowed value at
+$n=3$. Extending the elementary inequality to larger integers does not settle
+this case.
+
+We make no inference of \eqref{hypothesis} from an operational assertion of
+“four free data.” No boundary conditions, high-frequency stability estimate
+or smooth local well-posedness theorem are supplied. We do not select a
+low-energy branch, extend the theorem to nonzero cosmological constant or
+deduce exact Einstein equivalence for every action in the theorem. Throughout,
+the algebraic implication is a hand argument. Section~\ref{checks} identifies
+the finite computations and the separate machine-checked statements.
+
+\section{Relation to other notions of rigidity}\label{context}
+\subsection{Equations, fields and constraints}
+
+Lovelock's natural divergence-free tensors through second metric derivatives
+and his four-dimensional result constrain the form of the equations
+\cite{L71,L72}. The canonical reconstruction of Hojman, Kucha\v{r} and
+Teitelboim uses the algebra of hypersurface deformations \cite{HKT}.
+Here an arbitrarily high, fixed differential order is allowed and the input
+is a comparison between two linearizations. This puts particular weight on
+which constraints have already been divided out.
+
+Quadratic gravity supplies the classic examples of extra propagator factors
+\cite{S77,S78}. Conserved charges and energies in quadratic and more general
+higher-curvature theories are addressed in Refs.~\cite{0205318,0212292}.
+The nondegeneracy premise of the Ostrogradsky argument is essential
+\cite{1506.02210}. A degenerate higher-derivative Hessian calls for a constraint
+analysis, as in the Hamiltonian treatment of functions of the Riemann tensor
+\cite{0908.0679} and the metric theories analyzed in Ref.~\cite{1710.04531}.
+The latter analysis for densities involving at most second metric derivatives
+is particularly relevant to the distinction between degeneracy of a leading
+block and the order of the reduced operator.
+
+Field content matters just as much. A theory with two propagating modes can
+have an unbounded metric expansion \cite{0911.4903}. Chiral modifications and
+Lorentz-connection theories impose different reality or field requirements
+\cite{1510.05820,2106.05803}. Nonpolynomial form factors \cite{1110.5249}
+fall outside the finite-degree argument below. Spatial covariance admits a
+different Hamiltonian question, from the framework and analysis of Gao
+\cite{1406.0822,1409.6708} to the two-tensor conditions of Gao and Yao
+\cite{1910.13995} and the examples in Ref.~\cite{2103.15044}. Auxiliary
+scalars, spatially covariant parity violation and torsion also enlarge or
+change the problem \cite{2508.02466,2607.20317,2612.14766}. A pair of
+transverse graviton polarizations does not by itself specify the symmetry,
+variables or rank being counted.
+
+\subsection{Which background and which branch?}
+
+Einsteinian cubic gravity \cite{1607.06463} and generalized quasi-topological
+gravities motivate a more precise comparison. Field redefinitions into such
+representatives \cite{1906.00987}, their construction at all curvature orders
+\cite{1909.07983} and the classification by Bueno, Cano, Hennigar, Lu and
+Moreno \cite{2203.05589} concern, among other properties, symmetry reductions
+and special linearizations. The $n-1$ count in the latter classification
+concerns dimensions at least five. Spectra with covariant derivatives of
+curvature were studied in Ref.~\cite{2204.13567}. A term that starts cubic
+about the chosen vacuum need not register in such a spectrum.
+
+Anisotropic evolution \cite{2004.03912}, strong coupling near a special
+background \cite{2009.08197} and the black-hole principal part
+\cite{2306.07095} give concrete reasons to examine the generic fiber.
+A related distinction arises in the discussion of unsuppressed higher-curvature
+modes around black holes and the range of validity of an effective field theory
+(EFT) \cite{2305.07217,2306.02924}. An arbitrarily massive root still costs
+degree if it belongs to the exact finite presentation. Perturbative reduction
+of order \cite{1710.01562,2409.15989} is relevant to our comparison of vertices.
+The original operator remains the object in \eqref{hypothesis}.
+
+\subsection{Analytic questions}
+
+Characteristics in Lovelock gravity and causality for second-order field
+equations \cite{1406.3379,2101.11623} involve a choice of characteristic
+set and physical polarization space. Gauge choices can obstruct
+well-posedness \cite{1705.04370}. Weak-coupling modified harmonic formulations
+have been constructed for scalar-tensor EFT \cite{2003.04327} and for Lovelock
+and Horndeski theories \cite{2003.08398}. For higher-derivative EFT, adding
+regularizing terms with fiducial massive modes \cite{2407.08775}, studying
+nonlinear evolution in a regularized model \cite{2505.00082} and reducing
+order on the initial data \cite{2602.14541} give distinct meanings to the
+data problem. None of these constructions is used as a premise linking
+smooth data to \eqref{hypothesis}.
+
+Ali and Suneeta study causal structure in generalized quadratic and Einsteinian
+cubic gravity \cite{2502.16527}. The weak-hyperbolicity argument of Thaalba,
+Abalos and Bezares includes a hypothesis of characteristic velocities
+independent of metric derivatives \cite{2607.11879}. Eikonal propagation and
+isospectrality \cite{2407.12080,2509.08664} also probe high momentum. Here
+one counts the entire degree before taking a resonant large-momentum limit.
+Neither a velocity nor a time delay is the invariant being bounded.
+
+For comparison, cosmological correlations \cite{1104.2846}, critical theories
+\cite{1101.1971,1106.4657} and the role of boundary conditions in conformal
+gravity \cite{1105.5632} raise questions about different backgrounds or
+solution spaces. Our use of flat space fixes both the reference pairing and
+the polynomial momentum ideal. We make no priority claim for the implication
+or its ingredients.
+
+\section{Flat reduction and the interaction to be tested}\label{flat}
+We use signature $(-+++)$, $[\nabla_e,\nabla_a]v^j=R^j{}_{iea}v^i$,
+$\Box=\nabla^a\nabla_a$, and derivative symbols without a factor of $\ii$.
+We suppress an overall positive Einstein normalization. Define
+\begin{equation}
+ S_{ab}=R_{ab}-\tfrac14 Rg_{ab},\qquad Y=C_{abcd}C^{abcd},\qquad
+ \tr C^3=C_{ab}{}^{cd} C_{cd}{}^{ef} C_{ef}{}^{ab}.
+\end{equation}
+Each antisymmetric pair is summed in both orders. The Hodge star acts on
+one pair and squares to $-1$ on two-forms.
+
+\subsection{The flat test fixes the whole free operator}
+
+At a timelike covector take a frame with $h_{0a}=0$. The six spatial entries
+split under rotations into the trace-free five and the trace line. Each
+invariant block is scalar relative to its Einstein block. With only one
+momentum available a parity-odd bilinear vanishes. In the rest frame a
+single spatial epsilon cannot contract the four spatial indices with
+Kronecker symbols alone. Lorentz invariance, locality and the absence of a
+mass term give multipliers $f_2(\xi^2),f_0(\xi^2)$ polynomial in $\xi^2$,
+both equal to one at zero. The timelike open set determines the polynomial
+identity.
+
+The Einstein factors contribute twelve orders. In this chart the gauge rows
+have principal matrix triangular with diagonal $2\xi_0,\xi_0,\xi_0,\xi_0$.
+Consequently
+\begin{equation}\label{flatdegree}
+ D_{\fl}=12-8+2(5\deg f_2+\deg f_0).
+\end{equation}
+Both degrees must vanish. With the constant terms fixed, there is exactly
+the flat Einstein equation, including the constraints by gauge invariance.
+This counts complex roots with multiplicity. For example $1+(\xi^2)^2$
+has no real zero as a polynomial of a real argument and would still increase
+the count.
+
+\subsection{Natural jets and integrations by parts}
+
+We spell out the limited role of a curvature expansion. Use normal coordinates
+at the marked point. The symmetrized connection jets with all lower derivative
+slots symmetrized are fixed by the radial geodesic identity. Antisymmetrizing
+one derivative against a connection slot produces a curvature jet plus products
+of lower jets. Iterating and using metric compatibility expresses the remaining
+metric derivatives in symmetrized covariant curvature derivatives and lower
+products. At each Taylor degree the invariant coefficient tensors in a local
+orthonormal frame contract indices with the metric and, for an oriented density,
+the volume tensor. This construction needs regularity at zero curvature.
+Expressions with singular ratios of invariants there would require a separate
+definition of their free symbol.
+
+Modulo a divergence a scalar linear in a differentiated curvature integrates
+away, up to commutators. At fixed curvature count the cost of commuting two
+derivatives is one extra curvature. For a bilinear move the derivatives to
+one side. A derivative tied to a curvature slot can be moved onto that
+curvature and gives a divergence, for instance
+\begin{equation}
+ \nabla^aR_{abcd}=\nabla_cR_{bd}-\nabla_dR_{bc}.
+\end{equation}
+A contracted pair gives a box. Differentiating cyclic Bianchi trades a box
+on Riemann for Ricci derivatives and quadratic curvature terms. The dual
+case uses cyclic Bianchi on the dualized pair. The remaining zero-derivative
+boundary combinations are Euler and Pontryagin. Trace and contracted Bianchi
+then leave, at quadratic count, the two types
+\begin{equation}
+ R_{ab}\Box^rR^{ab},\qquad R\Box^rR .
+\end{equation}
+The first has a nonzero trace-free symbol and the second only a scalar
+symbol. Equation~\eqref{flatdegree} eliminates their combined coefficients at
+each weight. We keep every curvature product created in this process.
+For related reductions see Endlich, Gorbenko, Huang and Senatore
+\cite[Eqs.~(2.17)--(2.20)]{1704.01590} and the derivative tower of
+Ruhdorfer, Serra and Weiler \cite[Eqs.~(39)--(44)]{1908.08050}.
+
+\subsection{Three-point polynomial identities}
+
+On a free leg, the two chiral Weyls have completely symmetric spinors with
+four undotted or four dotted indices. Adding a derivative and decomposing
+into symmetric parts and epsilon traces proves by induction that the
+surviving representations at derivative level $d$ have bidegrees
+$(4+d,d)$ and $(d,4+d)$. A trace into the curvature is a divergence, and
+two contracted derivative slots produce a box or a commutator. Thus pure
+powers $\lambda^{4+d}\wt\lambda^d$ and their transposes span the required
+jets by polarization. Contractions become products of the two skew brackets
+$\la{ij}$ and $[ij]$. A null momentum is $\lambda_i\wt\lambda_i$.
+
+On three conserved legs, $\la{ij}[ij]$ vanishes because $(k_i+k_j)^2=k_l^2$.
+For unmatched pairs the same conclusion follows from
+\begin{equation}
+ 0=\la{i|\textstyle\sum_a k_a|l]}=\la{ij}[jl],
+ \qquad \{i,j,l\}=\{1,2,3\}.
+\end{equation}
+These equations are polynomial consequences of momentum conservation and
+the free identities. In position space they are integrations by parts and
+the earlier trace reductions. In particular there is no division by a
+three-point channel on either complex branch. Every derivative pair introduces
+both types of bracket, as does mixed chirality. For the zero-derivative
+pure chirality the three edge multiplicities obey
+$x+y=y+z=z+x=4$. Hence all are two. Restoring reality leaves the class
+\begin{equation}\label{cubic}
+ c\,\tr C^3+\wt c\,\tr((\st C)C^2),\qquad c,\wt c\in\R .
+\end{equation}
+The three-leg statement for $r>0$ is kinematic. It leaves open the higher
+vertices induced when these identities are implemented covariantly.
+
+\subsection{Lower equation terms have a fourth-order cost}
+
+A Ricci factor or its derivatives can be integrated against the Einstein
+equation using $R_{ab}=G_{ab}-g_{ab}G^c{}_c/2$. At cubic curvature count
+the multiplier starts at second order in the perturbation. Write $S_j$ for
+the homogeneous actions and choose the map direction
+$h_{\rm old}=h+T_2(h)+T_3(h)+\cdots$. The new terms at orders three and
+four are respectively
+\begin{align}
+ \Delta S_3&=S_2'[T_2],\\
+ \Delta S_4&=S_3'[T_2]+\tfrac12 S_2''[T_2,T_2]+S_2'[T_3].
+ \label{induced}
+\end{align}
+This follows by expanding the same map in every term, with all variations
+evaluated at $h$. In curvature notation using the full Einstein equation
+at the first step carries along its higher Taylor pieces. We choose a convenient
+representative of \eqref{cubic} and remove remaining quartic Ricci terms. A
+commutator made in the cubic reduction belongs in the resulting quartic
+contact. Dropping the middle term of \eqref{induced} would give different
+answers in two representatives of the same cubic.
+
+On a solution the chain rule for a change $\Phi$ gives
+\begin{equation}\label{congruence}
+ E_{\rm new}=(D\Phi)^\dagger E_{\rm old}(D\Phi).
+\end{equation}
+The extra term contains the old equation and vanishes. A near-identity change
+here has a formal inverse at each weak order, which suffices to compare
+evolutions. It need not be a unit of the original finite differential ring.
+We reserve \eqref{hypothesis} for the original variables throughout.
+
+\section{Free formal solutions and the coefficient field}\label{jets}
+
+All derivatives on coefficients below are total derivatives. The weak
+parameter $\e$ is constant for them. We construct a field in which a
+transport equation cannot be solved merely by adjoining a primitive.
+This restriction is essential even for a calculation involving just two
+background waves.
+
+\subsection{Polynomial gauge exactness}
+
+Let $P$ be the polynomial ring in four derivative variables over the real
+constant field. Denote the flat Einstein symbol by $E_0$ and let
+$(K_0 v)_{ab}=\xi_a v_b+\xi_b v_a$. We use the density pairing to identify
+dual spaces when writing the symbols. Over the fraction field de Donder
+gauge can be attained by dividing the divergence of the trace reversal by
+$\xi^2$. The remaining equation is a nonzero scalar times the trace reversal.
+Thus the kernel of $E_0$ is gauge over this field. If $h=K_0v$ has polynomial
+entries, on every chart $\xi_i\ne0$ we can recover
+\begin{equation}\label{charts}
+ v_i=\frac{h_{ii}}{2\xi_i},\qquad
+ v_j=\frac{h_{ij}-\xi_jv_i}{\xi_i}\quad(j\ne i)
+\end{equation}
+without summation over $i$. A common irreducible denominator would have to
+divide every $\xi_i$. Equivalently, the excluded origin has codimension greater
+than one. The gauge parameter is therefore polynomial. This proves polynomial
+exactness at the metric slot, and adjunction gives the corresponding left
+syzygies.
+
+\begin{lemma}[Saturation in a ray direction]\label{saturation}
+For every nonzero linear form $d$ in the derivative variables,
+multiplication by $d$ is injective on $\coker E_0$. This remains true over
+a field extension of the constants, in particular one containing a generic
+hard direction.
+\end{lemma}
+\begin{proof}
+Suppose $d x=E_0q$. In the three-variable polynomial ring $P/(d)$ the
+generic covector is still non-null. A nondegenerate quadratic form of rank
+four cannot have a linear factor, even after complexification. Formula
+\eqref{charts} works on the remaining nonempty charts, whose union again
+misses only the origin. Hence $q$ is gauge modulo $d$, with polynomial
+parameter. Lifting it gives $q=K_0v+d y$. We can cancel $d$ in the original
+free module to obtain $x=E_0 y$.
+\end{proof}
+
+The module in the lemma is the linear coordinate space of observables on
+metric jets satisfying the equations, before any division by gauge orbits.
+Injectivity on a free ambient module would not imply this statement on the
+quotient. Keeping gauge coordinates makes the simple recovery
+\eqref{charts} available.
+
+\subsection{Construction by derivative level and weak index}
+
+Write
+\begin{equation}
+ g=\eta+\sum_{j\ge1}\e^j h_j,\qquad
+ E_0(\partial)h_j=F_j(h_1,\ldots,h_{j-1}),\qquad F_1=0 .
+ \label{hierarchy}
+\end{equation}
+Here $E_0$ also denotes the corresponding constant-coefficient operator.
+At index $j$ the nonlinear Noether identity reduces to
+$K_0^\dagger F_j=0$, since every correction to $K_0^\dagger$ multiplies a
+lower equation. At derivative level $l$ prescribe all components of the
+$l$-th derivative of this source. The transpose of the linear system for
+the metric derivatives of level $l+2$ is the homogeneous polynomial symbol
+map at that degree. Its kernel is precisely the gauge syzygy just proved.
+Finite-dimensional duality says that the divergence relations are sufficient
+for solvability, including for $l=0$ where there is no relation.
+
+Choose a real constant splitting at every level. Keep the kernel coordinates
+free, include the zeroth and first jets, and add the particular solution
+given by the splitting. Inductively every component so obtained is polynomial
+in the free coordinates, homogeneous of weak weight $j$ when a free
+coordinate at index $i$ has weight $i$. Lower indices can occur with many
+derivatives, but each expression is finite. We denote the polynomial
+algebra of these free variables by $\cA$ and its rational field by $F$.
+The Taylor coefficients of the original action belong to the constant field.
+
+The total derivatives commute because they are induced from the full
+prolonged system. No equivariance of the chosen linear splittings under
+differentiation is required. On the newest index the linear part is exactly
+the shift on flat jets. The correction depends on earlier indices only.
+In particular a ray derivative of the top level at that index introduces
+independent new linear coordinates by Lemma~\ref{saturation}. The
+automorphism $h_j\maps 2^jh_j$ commutes with the total derivatives. It
+preserves the full family if simultaneously $\e\maps\e/2$.
+
+\subsection{Constants and rational primitives}
+
+\begin{lemma}[Ray derivative]\label{primitive}
+Let $D_v$ be a nonzero constant linear combination of the total derivatives
+with coefficients in the hard direction field. A rational jet function
+annihilated by $D_v$ belongs to the extended constant field. If $D_v f$ is
+polynomial in the free jets, so is $f$, allowing direction denominators.
+If the derivative uses only $h_1$, then $f$ uses no higher-index jets.
+\end{lemma}
+\begin{proof}
+Choose the highest index occurring in $f$ and the highest derivative level
+there. By a linear change among the next free coordinates, their independent
+contributions to $D_v f$ have as coefficients the partial derivatives with
+respect to the chosen top variables. Earlier-index terms of the splitting
+cannot change these coefficients. If the derivative is zero all these
+partials vanish. Descent first in level and then in index proves the
+constant assertion. The same descent removes indices above one for the
+last assertion.
+
+For polynomial right side write $f=a/b$ in lowest terms over the extended
+constant field. Only finitely many variables enter the divisibility test.
+The equation
+\begin{equation}
+ bD_v a-aD_v b=b^2 D_v f
+\end{equation}
+implies $b\mid D_v b$ by unique factorization. Apply the fresh-coordinate
+argument to the highest variables of $b$. Since $b$ itself is independent
+of the new variables, it divides each indicated partial of $b$. Every
+nonzero such partial has smaller degree in the differentiated variable.
+They all vanish and descent removes the jet dependence of $b$.
+\end{proof}
+
+There are no explicit coordinates or freely integrated functions in $F$.
+For a pp-wave we will also use this lemma on the smaller field of harmonic
+jets. In complex transverse coordinates the two towers are shifted by
+$\partial_z$ or $\partial_{\bar z}$, with independent longitudinal derivatives
+if the profile depends on $u$. On each tower the ray shift is multiplication
+by a nonzero linear polynomial in the active derivative variables for a
+generic direction. In the static case it is a nonzero multiple of the
+single transverse shift. The identical fresh-coordinate proof applies.
+We obtain complex identities by extending the real jet algebra.
+
+\section{Order, localization and specialization}\label{orders}
+
+A frozen symbol can omit the derivative of a coefficient. We need an index
+that retains this derivative, is additive under elimination and has a definite
+direction of change under specialization. We give the construction for either
+three spatial derivatives or all four derivatives. Matrices on the right
+present left modules of rows. The adjoint reverses products and sends a
+coordinate derivative to its negative.
+
+\subsection{Two filtrations on differential operators}
+
+Put $O=F[[\e]]$, $K_f=F((\e))$ and
+\begin{equation}
+ A_d=O\la{\partial_1,\ldots,\partial_d},\qquad
+ [\partial_i,a]=D_i a,\qquad [\partial_i,\partial_j]=0 .
+\end{equation}
+Every operator has finite differential order. The associated graded by
+order is $O[\xi_1,\ldots,\xi_d]$. The Rees ring, obtained by attaching
+$T^j$ to order at most $j$, is generated over $O[T]$ by $\partial_iT$
+with derivations $T D_i$. It is left and right Noetherian by the
+leading-coefficient argument for iterated differential polynomial extensions.
+The same reasoning applies to $A_d$. Over $K_f$ take the division ring of
+fractions $\cD_d$. Order of a fraction is numerator order minus denominator
+order, well defined by multiplication of leading symbols. Let $\cO_K$ be
+its nonpositive order ring. We suppress the index $d$ when it is understood.
+
+Call a denominator primitive when its top symbol remains nonzero modulo
+$\e$. Write $\cR$ for the ring obtained by inverting these denominators and
+$\cB$ for its part of order at most zero. Thus orders and weak valuations
+are tracked separately. Choose a derivative $\partial_z$ and put
+$t=\partial_z^{-1}$. The element $t$ is normal in $\cB$, since conjugation
+preserves order in $\cR$. It need not commute with the coefficients.
+
+\begin{lemma}\label{ore}
+Primitive denominators admit common left and right multiples as required
+for Ore localization. The ring $\cB$ is two-sided Noetherian and local, with
+\begin{equation}\label{residue}
+ \cB/t\cB=O[\nu_1,\ldots,\nu_{d-1}]_{(\e)},\qquad
+ \cB/\e\cB=\cO_0 ,
+\end{equation}
+where $\nu_i=\xi_i/\xi_z$ for the other directions and $\cO_0$ is the
+nonpositive order ring of the special division field.
+\end{lemma}
+\begin{proof}
+For primitive $s$ of order $p$ and $a$ of order $q$, consider the class
+$[a]$ in $A_d/A_ds$. Give its cyclic submodule the induced filtration.
+Finite generation of its Rees module gives a fixed shift $c$ between this
+filtration and the cyclic one. Indeed choose finitely many homogeneous
+generators and express each as an operator on $[a]$. The maximum excess
+of those operator orders over the generator degrees suffices. In the
+quotient,
+\begin{equation}
+ s^n[a]=[(\operatorname{ad}s)^na]=x[a],\qquad
+ \ord x\le q+n(p-1)+c<np\quad(n>q+c).
+\end{equation}
+Here the commutator loses at least one order. Thus $(s^n-x)a$ is a left
+multiple of $s$ and $s^n-x$ is primitive. For $p=0$ the negative piece
+is zero. Adjunction gives the right assertion. Homogenize the relation
+at $np+q$ and take successive common multiples for finitely many homogeneous
+components. This gives the homogeneous localization of the Rees ring.
+It contains the degree-one unit $\partial_zT$ and its inverse. A one-sided
+ideal of the degree-zero part is recovered by extending it and contracting
+back to degree zero. Noetherianity follows.
+
+The top order-zero symbol gives the first quotient in \eqref{residue}.
+Homogenizing direction polynomials with $\xi_z$ realizes every allowed
+fraction. This quotient is a discrete valuation ring (DVR) with uniformizer
+$\e$, by extracting the common coefficient power. For the other quotient,
+lift operators over $F$ and invert their nonvanishing leading symbols. A
+primitive fraction reducing to zero has numerator divisible by $\e$, which
+proves the kernel assertion. The resulting order valuation ring can be
+noncommutative. An element nonzero modulo $(t,\e)$ has primitive numerator
+of the same order as its denominator and therefore an inverse in $\cB$.
+This proves locality. Separation in $t$ follows from order and separation
+in $\e$ from the valuation of a fixed nonzero leading symbol.
+\end{proof}
+
+Only the symbol quotient makes the directions central. We shall also use
+\begin{equation}\label{trunc}
+ \cB=\cR\cap\cO_K,\qquad
+ \cB[1/\e]/t^p\cB[1/\e]\simeq\cO_K/t^p\cO_K\quad(p>0).
+\end{equation}
+For the latter statement lift successive homogeneous symbols, clearing
+a finite coefficient valuation at each of the $p$ steps. The kernel consists
+of elements of order at most $-p$ by division by $t^p$. There is no assertion
+of equality before truncating.
+
+\subsection{Free modules, lattices and matrix degree}
+
+Two elementary consequences will be useful. For a left ideal $I$ in $\cR$
+let $J=I\cap\cB$. Since $t$ is invertible in $\cR$,
+$J\cap t\cB=tJ$. Thus $J/tJ$ embeds as an ideal in the first DVR in
+\eqref{residue}. A lift of a generator generates $J$ by Nakayama's lemma.
+Inverting $t$ shows that $I$ is principal. The right proof is identical.
+A finite torsion-free $\cR$-module embeds in its division space. Clear
+a common right denominator in coordinates of generators to embed it in
+a finite free module. Projection onto a coordinate gives a free or zero
+ideal and splits. Induction proves freeness.
+
+For a finite $\cB$-module $M$, suppose $\e$ acts injectively and $t$ acts
+injectively on $M/\e M$. The latter module is free over $\cO_0$. To see
+this, lift a minimal residue basis and divide any proposed relation by
+the common least left valuation. A unit coefficient then contradicts residue
+independence. Lift the basis again, now over $\cB$. Nakayama gives generation,
+and every relation reduces to zero coefficientwise modulo $\e$. Divide by
+$\e$ repeatedly and use separation. Thus $M$ is free.
+
+A lattice is a finite spanning module over the nonpositive order ring in
+a finite division space. For an invertible matrix $U$ on rows let $L$ be
+the standard lattice and choose a common smaller lattice $L_*$ in $L$ and
+$LU$. Define
+\begin{equation}\label{degree}
+ \deg U=\ell(LU/L_*)-\ell(L/L_*),
+\end{equation}
+where $\ell$ denotes composition length. Both lengths are finite by
+comparison with powers of $t$. Refining $L_*$ adds equal lengths. The
+relative index telescopes and is unchanged when both lattices are transported
+by the same invertible matrix. Hence $\deg(UV)=\deg U+\deg V$.
+Transvections have degree zero by diagonal conjugation to integral
+automorphisms. Pivot reduction shows that the index is the sum of orders
+on a diagonal, and adjunction preserves it. An integral full-rank matrix
+has degree minus its colength. In particular a skew determinant need never
+be expanded as a commutative polynomial.
+
+To compare gauge charts put $B_r=[K,\iota_r]$ with $\iota_r$ the inclusion
+of the complementary entries. After permutation this has degree $\deg K_z$.
+A chart transition $B_{r'}=B_r U$ has identity gauge block and a physical
+diagonal block $U_p$. Using $EK=0$ gives
+\begin{align}
+ \deg K_{z'}&=\deg K_z+\deg U_p,\\
+ \deg E_{r'r'}&=\deg E_{rr}+2\deg U_p .
+\end{align}
+The difference in \eqref{hypothesis} is intrinsic for these charts.
+A change of the original fields must account for its own
+determinant degree.
+
+\subsection{The sign of specialization and the equality case}
+
+\begin{proposition}\label{index}
+Let a square presentation over $\cR$ have injective special fiber. Write
+$\deg_K,\deg_0$ for the indices in the generic and special division rings.
+Then $\deg_K\ge\deg_0$. In case of equality the matrix is invertible over
+$\cR$ itself.
+\end{proposition}
+\begin{proof}
+Multiply on the left by $t^N$ times the identity so that the presentation
+is integral in $\cB$. Both indices shift by the same amount. Let $C_*$ be
+the cokernel. A relation in the kernel reduces to zero modulo $\e$, so
+repeated division gives injectivity. Likewise if $\e x$ is an image, the
+preimage reduces to zero, proving $\e$-regularity of $C_*$. Take the
+$t$-torsion $T_*$ and put $Q_*=C_*/T_*$. Normality and Noetherianity imply
+a single power kills $T_*$. Both parameters act injectively on $Q_*$.
+For $\e$ this follows by applying $t^p$ to a lift with $\e$-multiple in
+$T_*$ and using $\e$-regularity on $C_*$.
+
+For modules killed by a power of $t$ use the additive difference
+\begin{equation}
+ \chi_\e(M)=\ell(\coker(\e:M\to M))-\ell(\ker(\e:M\to M)).
+\end{equation}
+On each $t$-layer this is the rank over $\cB/t\cB$. Finite $\e$-torsion
+contributes the same length twice. Summing layers shows
+$\chi_\e(T_*)=\ell(T_*[1/\e])$, with the right length computed in the
+generic truncated order ring. As $\e$ is injective on $T_*$, this is also
+$\ell(T_*/\e T_*)$.
+
+Consider $Q_*/tQ_*$. If $\e x=t y$, sending the class of $x$ to that of
+$y$ identifies the $\e$-kernel modulo $t$ with the $t$-kernel modulo $\e$.
+Both cancellations use the injectivities just proved. For the left module
+structure the latter kernel is twisted by $a\maps t^{-1}at$, which
+preserves length. The two cokernels are the common quotient by both
+parameters. The special module $Q_*/\e Q_*$ has finite length as a quotient
+of the special cokernel. Its $t$-kernel and $t$-cokernel have equal length,
+so $\chi_\e(Q_*/tQ_*)=0$. Hence this layer has rank zero and
+\begin{equation}
+ Q_*[1/\e]=tQ_*[1/\e].
+\end{equation}
+
+We now truncate. Regularity of $t$ on $Q_*$ gives
+$T_*\cap t^p C_*=t^pT_*$. For large $p$ the generic truncated cokernel is
+therefore $T_*[1/\e]$, by \eqref{trunc}. Over the generic order DVR the
+matrix has full rank by injectivity and localization, so its finite cokernel
+is recovered by a sufficiently long truncation. Writing $d_0,d_K$ for the
+two colengths, exactness modulo $\e$ gives
+\begin{equation}\label{length}
+ \deg_K-\deg_0=d_0-d_K=\ell(Q_*/\e Q_*)\ge0 .
+\end{equation}
+Equality kills $Q_*$ by Nakayama in the local ring $\cB$, before inverting
+$\e$. Inverting $t$ now kills $C_*$. This proves the claimed inverse.
+\end{proof}
+
+A scalar check of the sign is $1+\e\partial_x^2$, which specializes from
+degree two to zero. The same inequality for a reduced degree requires a
+gauge minor of constant degree. We always keep such a minor, with degree
+four. Equation~\eqref{length} will be used twice, once for its equality
+case and once simply as an inequality.
+
+\subsection{Specializing to a wave with two parameters}\label{twopar}
+
+Consider the exact plane-fronted metrics with parallel null vector
+\begin{equation}\label{ppmetric}
+ \dd s^2=2\dd u\,\dd v+H(u,X,Y_\perp)\dd u^2+\dd X^2+\dd Y_\perp^2,
+ \qquad (\partial_X^2+\partial_{Y_\perp}^2)H=0 .
+\end{equation}
+Here $Y_\perp$ denotes a coordinate and $Y=C\cdot C$ remains an invariant.
+The only independent nonzero curvature entries are $R_{uiuj}=-H_{,ij}/2$.
+There are no lower $v$ slots and the parallel null direction persists
+under covariant differentiation. Two or more curvatures have too many
+lower $u$ indices for a rank-two contraction. A single curvature contributing
+to a natural rank-two equation reduces to a trace, a divergence or a
+contracted derivative, all zero by harmonicity and Bianchi. Dualization
+preserves the null index property. This proves the required formal vacuum
+property and also the vanishing of the curvature-quadratic shifts on this
+family. See Refs.~\cite{0209024,1407.5301} for vanishing invariants and wave
+solutions. A vanishing scalar on the family can still have a nonzero Hessian.
+
+Put the amplitude of $H$ at order $\e$. In the splittings of
+Sec.~\ref{jets} substitute for each free coordinate its pp value plus
+$\delta$ times a fresh independent coordinate. Reconstruct the dependent
+jets in increasing weak index. The resulting substitution is triangular,
+and is injective on polynomials by independence of the fresh coordinates.
+Total derivatives on the new coordinates are induced by the substitution.
+At $\delta=0$ the difference between the two derivative rules vanishes
+because the pp jets solve the equations. Hence dividing that difference by
+$\delta$ in defining the fresh shifts is regular.
+
+There is a field issue here. The original matrix entries belong to weak
+series with \emph{polynomial} jet coefficients. On this subring the
+substitution maps into a two-variable series ring, coefficient by coefficient.
+For any finite elimination, pass to the fraction field of this subring,
+where the injection persists. With $F'$ containing the wave and fresh jets
+we can thus compute in
+\begin{equation}\label{delta}
+ F'((\e))((\delta)),\qquad \delta\ \text{outermost}.
+\end{equation}
+Orders in the finite pivot calculation are preserved since nonzero
+principal coefficients stay nonzero. We have no need of an interchange of
+arbitrary iterated Laurent fields. For example, replacing $Z$ by $\delta Z'$
+in $\sum_{j\ge0}\e^j Z^{-j}$ gives terms with no uniform lower
+$\delta$-valuation. Even when a rational expression can be reexpanded,
+this termwise map would be unjustified.
+
+The pp block has full rank by its flat reduction. Apply
+Proposition~\ref{index} first to the outer parameter, keeping the weak
+series, and compare the resulting wave with its flat specialization.
+With the fixed gauge minor we obtain
+\begin{equation}\label{squeeze}
+ 4=D_{\fl}\le D_{\pp}\le D_{\gen}=4.
+\end{equation}
+The same substitution works with static harmonic jets. This is how the
+degree assumption reaches the wave calculation without interpreting a
+null coordinate as a Cauchy time.
+
+\section{From the total degree to a spatial pairing}\label{spatial}
+
+The equality case of Proposition~\ref{index} supplies a uniform inverse in
+total fractions. Our goal is a much more specific statement, a spatially
+free module carrying time differentiation and a perfect pairing. We give
+the argument for a family with both degrees four. In particular it applies
+separately to the free family and to \eqref{squeeze}.
+
+\subsection{Fix the eliminations, then tilt}
+
+In the total ring the gauge minor has both degrees four, and the physical
+block has both degrees twelve. Both are invertible over $\cR_4$. Changing
+to gauge columns and their complement shows that the finite module
+\begin{equation}
+ V_A=\ker(\cdot K:A_4^{10}\to A_4^4)/\im(\cdot E:A_4^{10}\to A_4^{10})
+\end{equation}
+dies after this localization. Finiteness follows from Noetherianity.
+Choose generators $v_i$. Clearing denominators and taking a common left
+multiple gives a primitive scalar $s$ annihilating each of these generators.
+This statement concerns the chosen generators, since left multiplication
+by a scalar operator is generally not a module homomorphism.
+
+Fix also finite pivot reductions determining the degrees of the gauge
+and physical blocks in both fibers. Choose the time covector inside the
+flat timelike cone after fixing $s$ and these eliminations. Avoid the zero
+sets of the reduced leading polynomial of $s$ and all the nonzero principal
+numerators and denominators used in the reductions. A nonzero polynomial
+with field-valued coefficients cannot vanish on an open set of real
+constant directions, by interpolation. Finitely many such choices can be
+made simultaneously. Knowing the support of an annihilator ideal would
+not suffice for a preassigned plane. Multiplication of an annihilator by
+a derivative normal to that plane illustrates the problem.
+
+This ordering of choices also explains a familiar discrepancy. The equation
+with scalar operator
+\begin{equation}
+ (1+\e\partial_x^2)\partial_\tau^2-\partial_x^2
+\end{equation}
+has time degree two in $\tau$. Tilting by $\tau'=\tau+\alpha x$ gives
+a coefficient $\e\alpha^2$ of $\partial_{\tau'}^4$. Even an arbitrarily
+small generic tilt detects degree four. A count tied to the old foliation
+would miss the jump.
+
+Write $\omega$ for the new coordinate time derivative, take a spatial
+axis $z$ for $t=\partial_z^{-1}$ and let $p=\ord s$. The leading coefficient
+of $\omega^p$ is a unit of $O$. Normalize to one. In the relation on each
+generator the coefficient of $\omega^j$ has spatial order at most $p-j$.
+After spatial localization $V$ is therefore generated over $\cR_3$ by
+$\omega^j v_i$, $0\le j<p$. Moreover the $\cB_3$-span of
+\begin{equation}\label{stable}
+ t^j\omega^j v_i,\qquad 0\le j<p,
+\end{equation}
+is stable under $t\omega$. At the last power the coefficient cost is
+$-p+(p-j)+j=0$. On coefficients $[\omega,\cB_3]\subset\cB_3$ by
+differentiating a fraction. Normality of $t$ allows the required moves
+past spatial operators.
+
+\subsection{Splitting the entire gauge operator}
+
+Use the time polynomial ring
+\begin{equation}
+ H=\cR_3[\omega;\partial_\omega],\qquad
+ \partial_\omega a=[\omega,a].
+\end{equation}
+Here $\partial_\omega$ denotes a coefficient derivation. We use $H$ for
+the ring only in this section. Inverting a time-dependent gauge minor
+over total fractions does not give a splitting over $H$. A spatial
+prolongation provides one without division by time derivatives.
+
+For $h=Kv$ expand the symmetrized derivative and commute once to get
+\begin{align}
+ 2\nabla_a\nabla_b v_c
+ &=\nabla_a h_{bc}+\nabla_b h_{ac}-\nabla_c h_{ab}\notag\\
+ &\quad+[\nabla_a,\nabla_b]v_c-[\nabla_a,\nabla_c]v_b
+                 -[\nabla_b,\nabla_c]v_a .
+ \label{prolong}
+\end{align}
+Set $a=z$. The commutators are curvature multiplications. Together with
+the defining derivative of $v$ this gives
+\begin{equation}
+ (\partial_z\id-C_0)P=QK,\qquad Pv=(v,\nabla v),
+\end{equation}
+where $C_0$ has order zero and $Q$ is differential. The matrix
+$\id-tC_0$ reduces to the identity modulo the radical. Ordinary pivot
+elimination over the local ring inverts it. Project the resulting expression
+for $Pv$ onto $v$ to obtain $LK=\id$ with $L$ over $H$.
+
+Localization is exact by clearing common denominators. In particular the
+localized observable module has the projective resolution
+\begin{equation}\label{projectives}
+ 0\longrightarrow P_1\xrightarrow{\ \cdot E\ }P_0
+       \longrightarrow V\longrightarrow0,\qquad
+ P_1=H^{10}/\im(\cdot K^\dagger),\quad P_0=\ker(\cdot K).
+\end{equation}
+The two terms are summands by the splitting and its adjoint. Injectivity
+follows from rank six over total fractions and torsion-freeness of the
+summand. Over the spatial division ring, time polynomials admit right
+and left Euclidean division. There one can extend the split gauge columns
+to a time-polynomial basis. Its change matrix and inverse are polynomial
+and its time degree is zero, by elementary reduction. In this basis time
+degree of the remaining square block equals the dimension of the quotient
+over spatial fractions, by pivot reduction to scalar time polynomials.
+The chart comparison following \eqref{degree} identifies that degree with
+the gauge-subtracted time index. Each chosen pivot has time degree equal
+to total degree by the tilt. Thus $V$ has generic spatial rank four.
+
+\subsection{Why spatial torsion cannot be discarded by fiat}
+
+For a spatially free finite module $N$ with connection $\omega$ satisfying
+the Leibniz rule, the induced free $H$-resolution is
+\begin{equation}\label{inducedres}
+ 0\longrightarrow H\otimes_{\cR_3}N
+ \xrightarrow{\ d\ }H\otimes_{\cR_3}N\longrightarrow N\longrightarrow0,
+ \qquad d(h\otimes y)=h\omega\otimes y-h\otimes\omega y .
+\end{equation}
+The two terms containing $\partial_\omega a$ cancel when moving a spatial
+coefficient $a$ across the tensor sign. Highest time degree proves injectivity.
+Subtracting successive images reduces every class to its degree-zero value
+in $N$. After applying $\Hom_H(-,H)$ the same leading coefficient argument
+eliminates positive time powers and gives a unique constant representative.
+It follows naturally that
+\begin{equation}\label{dual}
+ \Ext^1_H(N,H)=\Hom_{\cR_3}(N,\cR_3)=N^*,\qquad
+ \Ext^{j}_H(N,H)=0\quad(j\ge2).
+\end{equation}
+The right time action on a spatial functional is
+\begin{equation}
+ (f\omega)(y)=f(\omega y)-[\omega,f(y)].
+\end{equation}
+Indeed right multiplication of the constant representative by $\omega$
+can be replaced with left multiplication minus the commutator, and left
+multiplication reduces by the dual differential.
+
+Let $U$ be the spatial torsion submodule of $V$. If $av=0$ for a nonzero
+spatial $a$, then $a\omega v=-[\omega,a]v$. The right side has a spatial
+annihilator by clearing a left common multiple with $a$. Thus $U$ is time
+stable. The quotient $V/U$ is spatially free by the ideal argument above.
+The long exact sequence for $U\subset V$, \eqref{projectives} and
+\eqref{dual} give $\Ext^2_H(U,H)=0$.
+
+Present $U$ spatially by $0\to F'\to F_0'\to U\to0$ with finite free terms
+of equal rank. Lift the connection on a basis of $F_0'$ and restrict to the
+kernel $F'$. The sequence is now one of $H$-modules. Apply \eqref{dual}
+to its first two terms. The vanishing just obtained implies that
+$(F_0')^*\to(F')^*$ is surjective. A section exists since the target is
+free. Dualize the section to split the spatial injection. The quotient
+$U$ is both torsion and a summand of a free module over a domain. Hence
+$U=0$. We have proved spatial freeness of $V$ before using duality on $V$
+itself.
+
+\subsection{The same dual as a boundary concomitant}\label{green}
+
+Applying $\Hom_H(-,H)$ to \eqref{projectives} swaps the two gauge
+summands after adjunction. The swapped differential is again $E$ by
+self-adjointness. Thus the adjoint of the dual cokernel is $V$.
+Equation~\eqref{dual} computed that very cokernel by a different resolution.
+Composing these identifications gives a perfect spatial pairing $J$, linear
+in its first row and adjoint-linear in the second, with
+\begin{equation}\label{conserve}
+ [\omega,J(x,y)]=J(\omega x,y)+J(x,\omega y).
+\end{equation}
+The sign in this equation uses $\omega^\dagger=-\omega$ in the right action.
+
+For an explicit comparison, lift the generators of $P_0$ to degree-zero
+tensors in \eqref{inducedres} using the splitting. For a time monomial
+$a\omega^j$ on a generator of class $y$ the relation lift is
+\begin{equation}\label{comparison}
+ B_j(a,y)=\sum_{i=0}^{j-1}a\omega^i\otimes\omega^{j-1-i}y,\qquad
+ dB_j=a\omega^j\otimes y-a\otimes\omega^j y .
+\end{equation}
+In a relation the second endpoints sum to zero. This supplies the
+degree-one comparison map, extended on free generators and restricted to
+the summands. Evaluating a dual cochain and moving the left derivatives
+by adjunction gives the time boundary expression on two test fields
+$\phi,\psi$,
+\begin{equation}
+ \sum_{i=0}^{j-1} ((-\omega)^i(a^\dagger\phi))^\dagger
+       \omega^{j-1-i}\psi .
+\end{equation}
+In this formula adjoints of evaluated fields mean the spatial pairing.
+Taking the total time derivative telescopes to the difference of the
+operator and adjoint pairings, modulo spatial divergences. This is the
+Green boundary concomitant up to overall orientation. The comparison
+identifies the conserved form being used, beyond an abstract equality
+of dimensions. The projective splittings and spatial freeness allow both
+resolutions to specialize.
+
+For a flat transverse traceless (TT) block $B(\omega^2-\Delta)$, $B$ a
+constant positive Gram matrix up to a common normalization, the resulting
+solution form is
+\begin{equation}
+ \phi\tp B\dot\psi-\dot\phi\tp B\psi,\qquad
+ \begin{pmatrix}0&B\\-B&0\end{pmatrix}.
+\end{equation}
+Row observables have the inverse form, with $B^{-1}$ in place of $B$ and
+an overall sign. A time-polynomial auxiliary block invertible over spatial
+fractions has zero cokernel. It contributes no extra boundary pair. We
+will use precisely this sign-definite spatial Gram matrix to compare
+lattices.
+
+\section{The real order lattice and its adapted bases}\label{lattice}
+
+We work first over the real jets. The calculation of a helicity matrix
+will require complexification later. Doing so here would lose the sign
+test at equal leading orders.
+
+\subsection{Integral stable lattices}
+
+In the generic spatial division space define a shifted dual by
+\begin{equation}
+ L^\#=\{x:\ord J(x,L)\le-1\}.
+\end{equation}
+The choice of $-1$ accommodates one inverse spatial derivative on each
+velocity variable of a wave equation. In a spatial basis and its pairing
+dual, the shifted dual of the standard lattice is $t$ times the dual
+coordinate lattice. Perfection and the adjoint symmetry up to the boundary
+sign give biduality. Conservation \eqref{conserve} implies stability of
+$L^\#$ under $t\omega$ when $L$ is stable. Indeed $\omega L\subset t^{-1}L$
+and the coefficient commutator does not increase order.
+
+Start with the stable span \eqref{stable} over the generic order ring,
+multiplied by a large enough power of $t$ that $L\subset L^\#$. Such
+integral stable lattices admit a maximal enlargement since all enlargements
+are contained in the original dual, a Noetherian upper bound. For a maximal
+choice we claim
+\begin{equation}\label{sandwich}
+ L\subset L^\#\subset t^{-1}L.
+\end{equation}
+Otherwise take the least $r\ge2$ for which $L^\#\subset t^{-r}L$.
+The sum $L+t^{r-1}L^\#$ is a strict stable enlargement. Old-new pairings
+have order at most $-r$. Since $J(L^\#,L^\#)$ has order at most $r-1$,
+new-new pairings cost at most $r-1-2(r-1)=1-r$. This contradicts
+maximality.
+
+\subsection{Intersections with the regular family}
+
+Write $F_0=V\cap L$ and $F_1=V\cap L^\#$ in the generic space. These
+are finite $\cB_3$-modules, by sandwiching the lattices between two powers
+of $t$ times a coordinate lattice and using Noetherianity. Each intersection
+is $\e$-saturated inside $V$ because $\e$ is a unit of order zero on
+the generic fiber. To check $t$-injectivity after reduction, if
+$tx=\e y$ in an intersection, then
+\begin{equation}
+ x/\e=t^{-1}y\in V,\qquad x/\e\in L\quad\text{or}\quad L^\#,
+\end{equation}
+as appropriate. The freeness test of Sec.~\ref{orders} applies to both
+intersections. Inverting $t$ recovers $V$.
+
+It is important that the intersection also recovers the generic lattice.
+In a fixed spatial basis let $\Lambda$ be the coordinate lattice. Increase
+$N$ so that $t^N\Lambda\subset tL$ and $L\subset t^{-N}\Lambda$.
+For $l\in L$ approximate $t^N l$ modulo $t^{2N}\Lambda$ by coefficients
+in $\cB_3[1/\e]$, using \eqref{trunc}. Divide back by $t^N$. The error
+lies in $tL$ and the approximant belongs to $L$. Clearing finitely many
+weak valuations puts a multiple in $F_0$. Thus $\cO_K F_0$ maps onto
+$L/tL$, and Nakayama over the generic order DVR gives $\cO_K F_0=L$.
+The same reasoning applies to $F_1$.
+
+Testing the dual inequality against $F_0$ now tests it against $L$.
+Since $\cR_3\cap t\cO_K=t\cB_3$, we get the exact identity
+\begin{equation}\label{exactdual}
+ F_1=\{x\in V:J(x,F_0)\subset t\cB_3\}.
+\end{equation}
+A basis of $F_0$ is a spatial basis after inverting $t$. By perfection its
+dual basis, shifted by $t$, gives $F_1$. This explicit description shows
+that the reductions $\bar F_0,\bar F_1$ are still exact shifted duals.
+Finite truncation above is what permits passage from the regular ring to
+the generic valuation ring in this argument.
+
+\subsection{The sign test and uniqueness}
+
+Use a generic real spatial direction $\xi$ and transverse projector
+$\Pi=\id-\xi\xi\tp/|\xi|^2$. The trace-free symmetric two-plane in the
+image of $\Pi$ has positive Euclidean contraction. Choose TT coordinates
+$q$ and velocities $p_t$ so that
+\begin{equation}
+ \omega q=p_t,\quad \omega p_t=\Delta q,\quad
+ J(q,p_t)=B^{-1},\qquad G_{\rm lat}=\la{q,t p_t}_{\cO_0}.
+\end{equation}
+A sign has been fixed for $J$. The degree-zero Gram matrix and its inverse
+show directly that $G_{\rm lat}$ is self-dual. For a nonzero row
+$x=\alpha q+\beta p_t$ with coefficient orders $a,b$ (maxima in each
+pair), put $\ord 0=-\infty$. One has
+\begin{equation}\label{energy}
+ \ord J(x,\omega x)=\max(2a,2b+2).
+\end{equation}
+The leading symbols are proportional to
+$(-1)^a\alpha_a B^{-1}\alpha_a\tp$ and
+$-(-1)^b|\xi|^2\beta_b B^{-1}\beta_b\tp$. At a tie $a=b+1$ they have
+the same sign. The coefficient derivatives give cross terms of order at
+most $a+b$, strictly below the maximum. The real rational jet and direction
+field is formally real, and the Gram form is the restriction of a sum
+of squares. Thus leading cancellation is impossible.
+
+For $\bar F_0$ stability and integrality bound the left side of
+\eqref{energy} by zero. For $\bar F_1$ they bound it by one using
+\eqref{sandwich}. Either bound implies $a\le0$, $b\le-1$. Both reductions
+lie in $G_{\rm lat}$. Taking shifted duals reverses inclusion, so
+\eqref{exactdual} and self-duality give equality for both. Saturation
+then shows $F_1=F_0+\e F_1$, and Nakayama gives $F_1=F_0$.
+
+\begin{proposition}[Intrinsic lattice]\label{intrinsic}
+For the fixed slicing and pairing the generic lattice is characterized by
+$\ord J(x,\omega x)\le0$. It admits bases lifting any prescribed scaled
+flat TT basis, in which evolution has spatial order at most one.
+\end{proposition}
+\begin{proof}
+Lift a scaled flat basis to $F_0$. In these coordinates the leading energy
+matrix for coefficient order zero is regular by integrality and stability.
+For a nonzero vector of leading symbols, multiply by a common Laurent
+power of $\e$ so that all are integral at $\e=0$ and at least one survives.
+The flat sign test gives a nonzero reduction of the leading energy.
+The generic energy therefore has order zero. If the maximum coefficient
+order is $d$, first multiply by $t^d$ and use $[\omega,t]=0$. The energy
+has order $2d$ and the zero-threshold condition characterizes $L$.
+Stability gives the asserted order bound on evolution.
+\end{proof}
+
+There is no preferred individual basis in this proposition. For example
+a regular rotation of the two flat polarizations preserves their Gram
+form. Even after fixing the flat basis, a weak change with order-zero
+coefficients can alter every positive-index lift. We next remove exactly
+the ambiguity needed in transport. The formal sign test supplies no
+analytic estimate uniform in frequency.
+
+\section{Normalization and resonant transport}\label{transport}
+
+\subsection{The completed symbol calculation}
+
+Use spatial left symbols, in descending integer orders, with multiplication
+\begin{equation}\label{leibniz}
+ a\mathbin{\#} b=\sum_{\alpha}
+ \frac{1}{\alpha!}(\partial_\xi^\alpha a)(D_x^\alpha b).
+\end{equation}
+At any fixed output order only finitely many terms enter for inputs bounded
+above. Nonzero scalar leading symbols invert recursively, so the ordinary
+fractions embed faithfully. Primitive denominators have weak expansions
+with coefficient orders bounded by the order of the inverse. Indeed at
+each index multiply the sum of already known terms by the inverse of
+the constant term. The order of the denominator is unchanged on reduction.
+For a general perturbative comparison we only require a finite upper
+order at each index, possibly increasing with the index. Neither completion
+alters the original presentation.
+
+We may now adjoin complex constants and the square root of the spatial
+quadratic form. Fix the two flat sign blocks and diagonalize only at
+background order zero. In column coordinates let $T$ denote perturbative
+wave coordinates with the same flat basis as a lifted lattice frame $W$.
+We construct $T$ explicitly in Sec.~\ref{waves}. Write
+\begin{align}
+ W&=O T,\qquad O=\id+\sum_{j>0}\e^j o_j,\qquad o_0=\id,\\
+ G_0&=\partial_0+\diag(\lambda_+\id_2,\lambda_-\id_2),\\
+ G_T&=G_0+\sum_{j>0}\e^j M_j,\qquad
+ G_W=G_0+\sum_{j>0}\e^j M'_j,\qquad \ord M'_j\le1 .
+\end{align}
+The roots in the evolution convention have difference of order one.
+The sign in $\partial_0+\lambda$ means the value of the time derivative
+on a wave is $-\lambda$. Intertwining gives the identity
+\begin{equation}\label{transition}
+ [G_0,o_j]=\sum_{i=1}^{j}\big(o_{j-i}M_i-M'_i o_{j-i}\big).
+\end{equation}
+In particular the operator on the left is flat. A wave potential belongs
+on the right starting at $i=1$.
+
+\subsection{A homogeneous transition without projecting a lattice}
+
+At index $j>0$ split the current coefficient $o_j$ into strictly positive
+and nonpositive homogeneous orders in \eqref{leibniz}. Replace $W$ by
+\begin{equation}
+ \big(\id-\e^j(o_j)_{\le0}\big) W .
+\end{equation}
+The change and formal inverse have order at most zero coefficientwise.
+Conjugation and differentiation of coefficients preserve the order-one
+evolution bound. Earlier indices remain unchanged. After induction every
+positive-index coefficient of the transition has only strictly positive
+orders, hence finitely many pieces. The operation takes place in the
+completed calculus. A truncated symbol need not be an exact fraction.
+
+This normalization is unique under left changes reducing to identity
+with nonpositive coefficient orders. At a first different index the
+difference would be both strictly positive in homogeneous support and
+nonpositive in order. Apply now the simultaneous dilation of
+Sec.~\ref{jets}. The family, the comparison coordinates built by graded
+operations and the intrinsic lattice are invariant. The dilated lift
+differs by just such a left change. Consequently
+\begin{equation}\label{homogeneity}
+ o_j(2^\bullet h)=2^j o_j(h),\qquad (2^\bullet h)_i=2^i h_i .
+\end{equation}
+In particular a jet-independent positive-index leading piece is zero.
+Freeness alone would not justify extracting Laurent coefficients of
+arbitrary lattice vectors. For example the ideal generated by
+$\mu+\mu^{-1}$ in a Laurent polynomial ring contains $1+\mu^{-2}$ but
+does not contain its constant coefficient $1$.
+
+\subsection{Descent through the high diagonal orders}
+
+\begin{lemma}[Transport at index $n$]\label{ceiling}
+Suppose $\ord M_i\le1$ for every $0<i<n$. Assume the terms above
+order $n$ in the diagonal sign blocks of $M_n$ have polynomial jet
+coefficients with denominators allowed in the hard direction. Then for
+each sign there is a finite sum $X$ of homogeneous symbols, polynomial
+in the jets, such that
+\begin{equation}\label{comm}
+ (M_n)_{\pm\pm}=[\partial_0+\lambda_\pm,X]+R_n,\qquad \ord R_n\le n .
+\end{equation}
+When the high source uses only $h_1$, $X$ can be taken to use only $h_1$.
+\end{lemma}
+\begin{proof}
+For $j<n$ we prove $\ord o_j\le j$ by induction. The right side of
+\eqref{transition} has order at most $j$ since $j-i+1\le j$. Suppose
+the top order of $o_j$ is $d>j$. At order $d+1$ the off-diagonal blocks
+are multiplied by the flat root gap and must vanish. Within a diagonal
+sign block the root is scalar with constant coefficients, so at order $d$
+the commutator reduces to
+\begin{equation}
+ \big(D_0+\partial_\xi\lambda_\pm\cdot D_x\big)(o_j)_{\pm\pm,d}=0 .
+\end{equation}
+Lemma~\ref{primitive} and \eqref{homogeneity} kill this term, contradicting
+the choice of $d$.
+
+At $j=n$ isolate $M_n$. Every other term on the right of
+\eqref{transition} has order at most $n$. On a diagonal block start at
+the highest remaining homogeneous order above $n$ in $o_n$. Its ray
+derivative is polynomial in the jets. The rational primitive lemma makes
+the piece polynomial there as well. Descend one order at a time. All
+extra Leibniz terms involve only derivatives of pieces already treated,
+so the same conclusion holds. Keeping the pieces above $n$ gives $X$.
+The last assertion follows at every step from the same lemma.
+\end{proof}
+
+Polarize only after the descent. On an input with spatial momentum $\xi$
+and total soft transfer $(Q_0,Q)$ the commutator acquires the factor
+\begin{equation}\label{resonance}
+ Q_0+\lambda_\pm(\xi+Q)-\lambda_\pm(\xi).
+\end{equation}
+This is the Taylor expansion of the shifted symbol in inverse hard scale.
+For two external null legs on the same evolution branch it vanishes.
+The outgoing leg here carries the physical outgoing momentum, with a sign
+change when written in all-incoming conventions. Finitely many direction
+poles must be avoided before evaluating the leading growth. We require
+neither global polynomiality in the hard momenta nor a converse identifying
+all on-shell zeros with commutators.
+
+\section{Wave normalization and the one-wave boost}\label{waves}
+
+\subsection{The four flat coordinates on a timelike tilt}
+
+Choose orthonormal coordinates adapted to the good tilt and a spatial
+symbol frame with momentum along axis 3. The gauge $h_{3i}=0$ for spatial
+$i$ and $h_{03}=0$ has a triangular flat gauge matrix. The three spatial
+parameters are fixed first. The last equation for the time parameter
+contains a time derivative of an already fixed parameter. The diagonal
+symbols are nonzero multiples of the spatial momentum. This gauge therefore
+costs only spatial denominators.
+
+Let $\kappa$ denote the spatial momentum length and $\tau$ the transverse
+trace. The $00$ equation has a nonzero $\kappa^2\tau$ coefficient, and
+the two transverse $0i$ equations fix the transverse shifts with a spatial
+square. The transverse trace equation then fixes the lapse. In the
+lapse-trace sector the elementary inverse has the form
+\begin{equation}
+ \begin{pmatrix}0&b\\b&d\end{pmatrix}^{-1}
+ =\begin{pmatrix}-d/b^2&1/b\\1/b&0\end{pmatrix},
+ \qquad b\propto\kappa^2,\quad \ord d\le2 .
+\end{equation}
+The entries are polynomial in time with total order at most $-2$.
+The remaining Bianchi rows impose no new condition. The two TT equations
+are ordinary waves, giving precisely the boundary form of Sec.~\ref{green}.
+
+At successive weak indices invert the gauge and auxiliary equations
+about these flat blocks. If $A=A_0+\sum_{j>0}\e^j A_j$, the coefficients
+of its inverse satisfy
+\begin{equation}
+ B_0=A_0^{-1},\qquad B_j=-B_0\sum_{i=1}^j A_i B_{j-i}.
+\end{equation}
+For an Einstein auxiliary block this preserves the total order $-2$
+since every $A_i$ costs at most two. The projectors are order zero.
+For an insertion of higher order there is still a finite bound at any
+fixed weak index. Right-divide remaining high powers of time by the monic
+flat wave and substitute previously determined lower equations at the
+next index. This computes the perturbative coordinates $T$. Two fields
+and velocities scaled by one inverse spatial derivative form a basis,
+since the flat basis lifts by recursion in $\e$. The Einstein contributions
+have evolution order at most one. All operations on a fixed coefficient
+are graded and involve no integration on a background ray.
+
+\subsection{The root gap costs one order}
+
+For clarity write the time polynomial as
+$a(\omega-\mu_+)(\omega-\mu_-)$, where $\mu_\pm=-\lambda_\pm$.
+For a source $f$, the outgoing component
+$q_+=(\omega-\mu_-)q/(\mu_+-\mu_-)$ obeys
+\begin{equation}
+ (\omega-\mu_+)q_+=\frac{f}{a(\mu_+-\mu_-)} .
+\end{equation}
+At a polarized insertion the denominator is evaluated at the outgoing
+spatial momentum. Both changes of polarization are invertible of order
+zero on a generic chart. Accordingly \eqref{comm} and \eqref{resonance}
+give the wave ceiling
+\begin{equation}\label{waveceiling}
+ d_{\rm wave}\le n+1
+\end{equation}
+for the same-branch high source under the hypotheses of Lemma~\ref{ceiling}.
+Here $d_{\rm wave}$ is the largest exponent of a large hard scale with
+soft momenta fixed. The commutator vanishes identically on the resonant
+path, including subleading powers of that path.
+
+In using this conclusion at second order one must first reduce the first
+insertion. Two already reduced wave terms of order two generate at most
+order two on redivision. A monic second-order division has quotient order
+at most zero in this case, and the quotient multiplies an order-two
+remainder. Equivalently a variation of an order-two symbol in its time
+argument costs one less order and the first root correction has order one.
+An unreduced first quotient can be much larger. Its product with the first
+corrected equation will be kept in Sec.~\ref{insertion}.
+
+On a pp-wave we can switch to $h_{va}=0$ where $p=\partial_v\ne0$.
+Its constraint inverses are Laurent in $p$. If $p$ contains the chosen
+time derivative, first evaluate it on each flat sign with $p_\pm\ne0$.
+Inverting each such value costs order $-1$. The inverse rule above lifts
+the change on the four scaled data. The transformation of the two flat
+polarizations on each sign is order zero, since gauge subtraction divides
+one derivative by another. These calculations compare charts over a
+timelike tilt and require no null initial-value count.
+
+\subsection{Boost weight after both null restrictions}
+
+Set $z=X+\ii Y_\perp$ on \eqref{ppmetric}, so $g_{uv}=1$ and
+$g_{z\bar z}=1/2$. In the Einstein equations the $vv$ row fixes the
+transverse trace, the $vi$ rows the longitudinal shifts, and the scalar
+constraint the remaining $uu$ component. The curvature coupling in the
+trace-free transverse equation pairs with $h^{uu}=0$ and connection
+corrections on transverse slots multiply vanishing $v$ components. The
+two surviving fields have the same scalar operator
+\begin{equation}\label{Gpp}
+ G=2p\partial_u+4\partial_z\partial_{\bar z}-p^2H.
+\end{equation}
+The use of polarized pp-waves for propagation and causality tests has
+substantial precedent \cite{0612015,1512.07245,2309.04534}. We use their
+boost weights to constrain the degree of a local restriction.
+
+Under $u'=b u,\ v'=b^{-1}v$, the profile transforms by $b^{-2}$,
+$\partial_{u'}$ by $b^{-1}$ and $p'$ by $b$. Both physical fields and
+the normalized wave equation have weight zero. At weak profile degree
+$n$ take a term with $m_u$ longitudinal derivatives on the profiles,
+$B_u$ hard $u$-derivatives and net power $p^a$ including inverse powers.
+Covariance of the elimination gives
+\begin{equation}
+ a-B_u=2n+m_u.
+\end{equation}
+Let $x,y$ denote hard symbols in the two transverse coordinates. On the
+incoming cone the hard $u$-symbol is $-2xy/p$, leaving
+$p^{2n+m_u}$ times a transverse polynomial. For total soft transfer
+$(\Omega,0,K,L)$ the outgoing condition is
+\begin{equation}\label{out}
+ 2p\Omega+4(xL+Ky+KL)=0 .
+\end{equation}
+On the patch $L\ne0$ solve for $x$, dividing by $L$ alone. The complementary
+patch uses $K$. There is still a factor $p^{2n}$ in the polynomial.
+If the resulting restriction survives, its hard degree is at least $2n$.
+
+This lower bound can be realized along a generic affine ray. In the
+static mixed case put $p=P$, $y=\alpha P+\beta$,
+$x=-K-Ky/L$. A nonzero leading form remains nonzero for generic slope.
+Varying $K/L$ and $\alpha$ varies both limiting transverse ratios and
+avoids any fixed finite pole set of the comparison. Continuation gives
+the resulting polynomial identity elsewhere. For general transfers one
+must vary the soft directions before specializing. A static substitution
+can annihilate a whole longitudinal derivative term. Zero transfer by
+itself gives no detection argument.
+
+\begin{corollary}\label{clash}
+Under the lower-order assumptions, a visible polynomial pp restriction in
+this chart must vanish for $n\ge2$, since
+\begin{equation}
+ 2n>n+1\qquad (n\ge2).
+\end{equation}
+At $n=1$ the two bounds coincide.
+\end{corollary}
+
+\begin{figure}[tb]
+\centering
+\input{growth.tex}
+\caption{Hard growth in wave normalization. Left, the boost lower bound
+applies to a nonzero one-wave restriction. Right, equal-helicity quartic
+powers on crossing waves at derivative count $2r$. At $r=2$, for example,
+the terms $\sigma_3^2$ and $\sigma_2^3$ have powers four and six. The
+dashed line is the quartic ceiling. The pure quintic control has $n=3$
+and meets its own ceiling at four.}\label{growth}
+\end{figure}
+
+\section{Null constraints and the cubic obstruction}\label{insertion}
+
+\subsection{A representative with a small first remainder}
+
+Use the algebraic representative
+\begin{equation}\label{L0}
+ L_0=\tr C^3-6C^{acbd}S_{ab}S_{cd}+\tfrac12 RY .
+\end{equation}
+Its odd partner dualizes a distinguished Weyl in each contraction. Insert
+$cC+\wt c\,\st C$ in that slot, with the remaining Weyls unchanged.
+The difference from \eqref{cubic} is in the Ricci terms. We keep the
+induced contacts \eqref{induced}. Let $H=\e(F(z)+\bar F(\bar z))$.
+For the mixed polarization treat the two profiles independently after
+complexification, with symbolic transverse momenta $k,l$.
+
+We use the half-Hessian convention
+$A(h,h')=-h\cdot G^{(1)}(h')/2$ for the flat Einstein form. At momentum
+$q=(a,p,x,y)$ take the ordered entries
+\begin{equation}
+ (h_{uu},h_{uz},h_{u\bar z},h_{z\bar z},h_{zz},h_{\bar z\bar z}).
+\end{equation}
+Let $b$ select the first four columns of $\id_6$ and $e$ the last two.
+The flat constraint inverse and lift are
+\begin{equation}\label{lift}
+ C_a=b(b\tp A b)^{-1}b\tp,\qquad
+ U=(\id-C_a A)e=
+ \begin{pmatrix}
+ 4y^2/p^2&4x^2/p^2\\
+ -2y/p&0\\0&-2x/p\\0&0\\1&0\\0&1
+ \end{pmatrix}.
+\end{equation}
+For example the trace is zero and $p h_{uz}+2y h_{zz}=0$.
+The second transverse equation exchanges $x,y$ and the scalar equation
+fixes the first row. Direct substitution yields
+\begin{equation}\label{schur}
+ b\tp AU=0,\quad U\tp AU=q^2 J_2,\quad
+ q^2=2ap+4xy,\quad J_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+Off the intermediate cone this gives $A^{-1}=C_a+UJ_2U\tp/q^2$.
+The calculation below only uses division by a removable factor.
+
+To specify the tensor contraction let $W$ denote the soft Weyl and let
+$C_i,S_i,R_{(i)}$ be the linearized Weyl, traceless Ricci and scalar of a
+hard variation. In ordered pairs the bilinear with one soft curvature is
+\begin{align}
+ B_W(1,2)={}&\tfrac32\tr\{W(C_1 C_2+C_2 C_1)\}
+   -6 W^{acbd}(S_1)_{ab}(S_2)_{cd}\notag\\
+ &+\tfrac12\{R_{(1)}(W\cdot C_2)+R_{(2)}(W\cdot C_1)\}.
+ \label{bilinear}
+\end{align}
+The coefficient $3/2$ here is the polarization of the undifferentiated
+unit cubic in the half-Hessian convention. Each linear curvature can be
+formed from
+\begin{equation}\label{christ}
+ \Gamma_{abc}=\tfrac12(q_b h_{ac}+q_c h_{ab}-q_a h_{bc}),\qquad
+ R_{abcd}^{(1)}=q_c\Gamma_{adb}-q_d\Gamma_{acb},
+\end{equation}
+by removing the Schouten traces. For a soft $k$ leg the only independent
+curvature is $W_{uzuz}=-k^2/2$ for unit profile. Take $a=-2xy/p$, attach
+$U(q)$ on the right, $J_2 U(q')\tp$ on the left and set $q'=q+(0,0,k,0)$.
+The $l$ leg uses the conjugate shift. In the chosen helicity order the two
+even unit results combine to
+\begin{equation}\label{flip}
+ V_1=-48p^2
+ \begin{pmatrix}0&k^4\\l^4&0\end{pmatrix},
+\end{equation}
+with each entry understood at its own transfer. For example the $k$
+entry uses the $zz$ output and the $\bar z\bar z$ input. One can retain
+$x,y$ free in \eqref{christ} throughout. No outgoing shell was used.
+This last feature gives a first wave remainder of order two on arbitrary
+static harmonic jets, hence the lower-order premise at $n=2$. The
+four-dimensional helicity-changing interaction is familiar from
+Camanho, Edelstein, Maldacena and Zhiboedov
+\cite[Eqs.~(3.20)--(3.21)]{1407.5597}. Their impact-parameter phase and
+\eqref{flip} use different normalizations.
+
+\subsection{The local second term}
+
+For one ordering write $q,m,o$ for incoming, intermediate and outgoing
+momenta, and $B_1,B_2$ for the corresponding insertions with the indicated
+hard arguments. Define
+\begin{equation}
+ Z=B_1(m,q)U(q),\qquad T_o=J_2 U(o)\tp B_2(o,m),\qquad
+ V_{1,m}=J_2 U(m)\tp Z .
+\end{equation}
+The \emph{first} interaction corrects the intermediate equation. To divide
+the second interaction by that equation project the incoming time of
+the second interaction to its flat root. Explicitly set
+\begin{align}
+ m_0&=(-2m_zm_{\bar z}/p,p,m_z,m_{\bar z}),\qquad o_0=m_0+(o-m),\\
+ R_2&=J_2 U(o_0)\tp B_2(o_0,m_0)U(m_0),\\
+ Q_2&=\frac{T_oU(m)-R_2}{m^2} .
+\end{align}
+Both arguments change together to keep the transfer fixed. With $p$
+inverted the numerator is a polynomial in $m_u$ vanishing at the simple
+root. Thus $Q_2$ is regular there. Substituting the auxiliary response
+$-C_a(m)Z$ and then the first physical equation yields the local term
+\begin{equation}\label{local}
+ -T_o C_a(m)Z-Q_2 V_{1,m}
+ =-\left(T_o C_a(m)+\frac{T_o U(m)-R_2}{m^2}J_2 U(m)\tp\right)Z .
+\end{equation}
+Indeed, writing a first perturbation as $QG_0^{(2)}+V$ with $G_0^{(2)}$
+the flat wave, its action on a first correction supplies $-QV$ at second
+order. Equivalently away from $m^2=0$ the right side is
+$-T_o A(m)^{-1}Z+R_2V_{1,m}/m^2$. The subtraction removes the iteration
+of the reduced physical wave. This computation does not evaluate an
+external propagator at a pole.
+
+Impose both external cones, so $xl+ky+kl=0$. Insert \eqref{bilinear}
+and \eqref{lift} in \eqref{local} for the two transfers in both orders.
+For the $k$-first path $m^2=4ky$ and for the $l$-first path $m^2=4xl$.
+After summing, putting $x=-k-ky/l$ and dividing by $p^4k^3l^3$, the even
+unit answers in $\Q(p,k,l,y)$ are
+\begin{align}
+ V_{\rm tuned}&=-576\id_2,\label{double}\\
+ V_{\rm plain}&=-576\id_2+96\diag(1+y/l,-y/l).
+ \label{plain}
+\end{align}
+The plain calculation omits the last two terms of \eqref{bilinear}.
+The additional entries are precisely contact directions since
+$1+y/l=-x/k$. The ordering of the two polarizations fixes which entry
+uses which channel.
+
+With orientation giving the two soft dual eigenvalues $-\ii,+\ii$, each
+mixed term acquires the factor $(c-\ii\wt c)(c+\ii\wt c)=c^2+\wt c^2$.
+As a separate normalization check, in real transverse coordinates the
+coefficient in unit-$\partial_u$ form is
+\begin{equation}
+ -72(c^2+\wt c^2)p^3
+ \big(H_{,Y_\perp Y_\perp Y_\perp}^2+H_{,X Y_\perp Y_\perp}^2\big).
+\end{equation}
+The parenthesis gives $4F'''\bar F'''$ at the mixed order and restoring
+the wave operator multiplies by $2p$. This recovers
+$-576(c^2+\wt c^2)p^4k^3l^3\id_2$. The double-cubic exchange contribution
+of Bern, Kosmopoulos and Zhiboedov \cite[Eq.~(3.17)]{2103.12728} contains
+an exchange pole. The local coefficient here has already had the physical
+iteration removed.
+
+\subsection{Separating derivative weights}
+
+Under simultaneous scaling of hard and soft derivatives, two six-derivative
+insertions joined by a block of order $-2$ have weight ten. Right division
+in \eqref{local} gives the same weight. A single covariantized cubic and
+its Einstein corrections have weight six. A quartic contact has weight
+$8+2r$. Scaling all momenta keeps both cones and momentum conservation
+intact. At this field order there are finitely many weights, so a vanishing
+restriction for all scalings vanishes separately in each weight. In
+particular only the $r=1$ quartic can compete with \eqref{double}.
+We now determine that competing space before drawing a conclusion about
+$c,\wt c$.
+
+\section{Quartic classes and the two wave tests}\label{four}
+
+\subsection{Polynomial span at arbitrary derivative count}
+
+The helicity organization is standard in four-graviton scattering
+\cite[Sec.~2.1]{2201.06602}. Local polynomial counting and the construction
+of on-shell gravitational operators are treated in
+Refs.~\cite{1910.14392,2305.10481}. We give the short spanning argument
+needed for our restrictions, since an analytic scattering function can
+also contain exchange poles.
+
+Use four all-incoming legs with $s=s_{12}=s_{34}$, $t=s_{13}=s_{24}$,
+$u=s_{14}=s_{23}$, where $s_{ij}$ is proportional to
+$\la{ij}[ij]$ with a common sign convention. Thus $s+t+u=0$. On the
+open set where the undotted and dotted row matrices have rank two, their
+row planes are orthogonal complements by momentum conservation. Taking
+minors gives
+\begin{equation}\label{minors}
+ [ij]=\rho\,\varepsilon_{ijkl}\la{kl},\qquad k<l
+ \quad\text{the complementary pair},\qquad \rho\ne0 .
+\end{equation}
+There is no sum in this formula. One can obtain it by solving for two
+dotted columns with a nonzero angle minor. Each product of opposite angle
+edges, times $\rho$ and a sign, is a channel.
+
+Let $b$ count square brackets before replacement. Replacing a square
+edge adds one angle index to each complementary leg. If the original
+angle and square degrees on leg $i$ were $A_i,B_i$, the new degree is
+$A_i+b-B_i=b\pm4$. The plus sign refers to the undotted Weyl, labeled
+minus helicity. With edge multiplicities $e_{ij}$ and new degrees $d_i$,
+\begin{equation}
+ 2(e_{ij}-e_{kl})=d_i+d_j-d_k-d_l .
+\end{equation}
+We can therefore extract every excess edge before pairing the remaining
+opposite edges. For two minus legs 1 and 3, $b=r+4$ and edge 13 exceeds
+24 by eight. Four of those eight angle factors can be converted back to
+$[24]^4$ with the corresponding $\rho$ power. For three minus legs,
+$b=r+2$ and the three edges of triangle 123 each exceed their opposite
+by four. For four equal legs $b=r$ and every edge is paired. Keeping
+track of the unused $\rho$ powers gives Table~\ref{sectors}.
+
+\begin{table}[tb]
+\caption{Upper spans for local quartics with $2r$ derivatives. Subscripts
+denote channel degree, with a negative degree interpreted as zero.
+The opposite helicities follow by conjugation.}\label{sectors}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minus legs & Prefactor & Polynomial space\\
+\midrule
+$1,3$ & $\la{13}^4[24]^4$ & $\C[t,su]_r$\\
+$1,2,3$ & $(\rho\la{12}\la{13}\la{23})^4$ & $\C[\sigma_2,\sigma_3]_{r-2}$\\
+$1,2,3,4$ & $X^4=\rho^{-4}$ & $\C[\sigma_2,\sigma_3]_{4+r}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bose averaging exchanges $s,u$ at fixed $t$ in the first case. Since
+$s+u=-t$, its invariant ring is generated by $t,su$. The other two cases
+permit all channel permutations. Their generators are
+\begin{equation}
+ \sigma_2=s^2+t^2+u^2,\qquad \sigma_3=stu .
+\end{equation}
+For example $X$ may be written as $\la{12}\la{34}/s$ up to sign. This
+shorthand introduces no pole into the original polynomial. Use another
+nonzero channel on a regular part of $s=0$, and the original contraction
+or polynomial continuation at further degeneracies. Rank-deficient row
+planes are limits, since one can extend each to a two-plane inside the
+orthogonal complement of the other and perturb the rows there. An upper
+span suffices for exclusion.
+
+\subsection{A mixed soft pair separates the cubic from a contact}
+
+Choose one $F$ and one $\bar F$ as legs 3 and 4. In the static null chart
+we can take $s,t,u$ proportional to $kl,ky,xl$, respectively. Both
+prefactors in the first two rows of Table~\ref{sectors} are generically
+nonzero. For the second row one may use
+$([34]\la{13}\la{23})^4$. The two soft spinors of opposite chirality
+have nonzero channel $kl$ and the hard transverse momentum varies $ky$
+independently. Thus these tests range over a dense two-channel set.
+The physical wave entry pairs a hard input with its dual output. Crossing
+that output into an incoming leg accounts for the opposite hard helicities
+in a helicity-preserving entry.
+
+At weight ten the first row leaves exactly the channel $t$. With the
+normalizations of Sec.~\ref{insertion} the contact is a multiple of
+$p^4 k^2 l^2(ky)$ in the corresponding diagonal entry. This common
+prefactor follows also by contracting the two soft Hessians
+$-k^2/2,-l^2/2$ with the two hard $v i v j$ curvatures, each proportional
+to $p^2$. The alternative labeling uses $xl$, as in \eqref{plain}.
+By Corollary~\ref{clash} the surviving weight-ten polynomial has to vanish.
+After extracting $p^4$ we obtain
+\begin{equation}\label{obstruction}
+ k^2 l^2\{\alpha ky-576(c^2+\wt c^2)kl\}=0 .
+\end{equation}
+This is an identity after the generic-direction argument. Set $k=l=1$,
+$y=1,2$ and $x=-1-y$. The two rows $(y,1)$ have determinant $-1$.
+Thus $\alpha=0$ and $c^2+\wt c^2=0$. Reality forces
+\begin{equation}
+ c=\wt c=0 .
+\end{equation}
+An independent complex chiral coupling could evade this last implication.
+The single flip alone would have given no contradiction.
+
+After this step the lower perturbation is Einstein's in the comparison
+coordinates. For a first quartic insertion the change in the auxiliary
+variables multiplies the stationary flat auxiliary equation. The high
+piece is therefore the contact Hessian on the two external flat physical
+legs. Every nonzero polynomial in either mixed sector has a nonzero
+restriction on the dense set just exhibited. The boost gives degree at
+least four while \eqref{waveceiling} permits at most three. This removes
+both mixed sectors at every finite derivative count.
+
+\subsection{Why two crossing waves are necessary}
+
+Two same-chirality soft Weyls in one pp direction share a spinor. Their
+corresponding minor vanishes and $s=s_{34}=0$. On the regular part of
+that locus every positive power of $\sigma_3$ vanishes. At $r=1$, for
+example, the only equal-helicity polynomial is $\sigma_2\sigma_3$ and
+the entire space is missed. At $r=2$ one loses $\sigma_3^2$ while
+$\sigma_2^3$ can survive. No improvement in the one-direction estimate
+recovers a restriction that is identically zero.
+
+Use instead the free solution \eqref{hierarchy}, with
+$h_1=\alpha h^{(3)}+\beta h^{(4)}$ for independent linear waves.
+Take the coefficient of $\alpha\beta$ at order $\e^2$. The actual
+quadratic correction $h_2$ is present, including its particular solution.
+After cubic removal it can enter this coefficient only through the
+order-two Einstein operator. The high insertion uses $h_1h_1$ alone.
+Lemma~\ref{ceiling} gives a primitive involving just these free first jets.
+The polarization is therefore legitimate without dividing by a soft
+resonance. We have made no claim that the sum of the two linear waves
+is an exact nonlinear solution.
+
+Fix the two soft momenta with non-null sum $S$ and $s\ne0$. Let
+$\lambda_1=z a$, $\lambda_2=z a+b/z$, $\la{a b}\ne0$ and put $P=z^2$.
+Writing $S=a A'+b B'$ in this spin basis, dotted conservation gives
+\begin{equation}
+ \wt\lambda_2=-z B',\qquad
+ \wt\lambda_1=z B'-A'/z .
+\end{equation}
+Both hard momenta grow as $P$ with opposite leading parts. Both spinors
+on each hard leg grow as $z$. In a polarization vector of the form
+$\lambda\wt\mu/[\wt\lambda\,\wt\mu]$ or
+$\mu\wt\lambda/\la{\mu\lambda}$ this leaves order zero for generic
+reference spinors. Their symmetric squares give normalized graviton
+polarizations. The hard angle minor is the nonzero constant $\la{a b}$.
+Thus $X^4$ stays finite and nonzero. Varying $a,b,S$ avoids the finite
+set of bad hard directions and permits $t=A P+O(1)$ with $A\ne0$,
+$u=-A P+O(1)$. The outgoing and incoming physical momenta have the same
+leading branch.
+
+For $2i+3j=4+r$, the leading term is
+\begin{equation}\label{growthpow}
+ X^4\sigma_2^i\sigma_3^j
+ =X^4(2A^2)^i(-s A^2)^j P^{2(i+j)}
+       +O(P^{2(i+j)-1}).
+\end{equation}
+At fixed $r$ the exponent determines $j=4+r-2(i+j)$, hence also $i$.
+The exponents are distinct and $2(i+j)\ge4>3$. First remove the
+coefficient of the largest exponent and then descend. Every coefficient
+vanishes. Different weights separate under simultaneous scaling, as before.
+This argument uses the ceiling from the free family and no boost symmetry
+of a crossing background. Figure~\ref{growth} compares the two tests.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+The flat polynomial calculation fixes the free equation and reduces the
+cubic to \eqref{cubic}. The index and pairing arguments give
+Proposition~\ref{intrinsic} on the free jets and on the specialized wave.
+The normalized transition then gives \eqref{waveceiling}. Equation~\eqref{flip}
+verifies the needed first-order premise on the static wave.
+Equation~\eqref{obstruction} eliminates the real cubic, leaving only
+Einstein terms at first order also on the free family. The mixed test
+and \eqref{growthpow} exhaust Table~\ref{sectors}, with all generated
+contacts included.
+\end{proof}
+
+\subsection{A boundary at five legs}
+
+For $m=n+2$ Weyls on one wave the $4n$ soft Weyl spinors cannot contract
+among themselves within either chirality. The two hard legs provide
+eight slots and the derivatives at most $4r$ more. A necessary condition
+for visibility is $4n\le8+4r$. The pure quintic violates it. On crossing
+waves the three tested pure quintic sectors have degree four when
+nonzero, precisely $n+1$ for $n=3$. This is a boundary control, with no
+strict clash. Multiplicities $m\ge5$ remain open, including all background
+indices $n\ge5$.
+
+Light-front consistency with higher-derivative cubic vertices
+\cite{2602.12826}, Regge growth and sum rules
+\cite{2102.03122,2202.08280,2212.08001}, and analytic bounds with positivity
+and Regge assumptions \cite{2612.07900} impose different conditions.
+Our large parameter measures the degree of a polarized local source at
+a fixed soft transfer. It is not a bound on a full scattering amplitude.
+
+\section{A vacuum box identity and its quartic channels}\label{box}
+
+A useful test of the quotient is furnished by two Weyls with boxes between
+them. The tensor reduction is given by Ruhdorfer, Serra and Weiler
+\cite[Eq.~(42)]{1908.08050} up to equation terms. Gibbons
+\cite[Eq.~(4)]{9905154} recalls the Lichnerowicz identity for the scalar
+Laplacian of curvature square. The product rule leaves twice the contracted
+box after the derivative square is subtracted. The cubic remainder denoted
+there by $K$ still requires normalization in our conventions.
+
+\subsection{Fixing the sign on the full algebraic Weyl space}
+
+In Ricci-flat geometry differentiate cyclic Bianchi and commute the two
+vanishing divergences. This gives
+\begin{align}
+ \Box C_{abcd}&=-[\nabla^e,\nabla_a]C_{becd}
+                 -[\nabla^e,\nabla_b]C_{eacd},\label{bia}\\
+ C\cdot\Box C&=-3\,\tr C^3 .\label{vac}
+\end{align}
+For an explicit verification of the second line, in an orthonormal frame
+put $s_0=-1$, $s_i=1$ for $i>0$. Use the bivectors $01,02,03,23,31,12$.
+An arbitrary lower-index Weyl and the inverse bivector metric are
+\begin{equation}
+ \mathsf C=\begin{pmatrix}E&B\\ B&-E\end{pmatrix},\qquad
+ \eta_2=\diag(-\id_3,\id_3)
+\end{equation}
+with $E,B$ real symmetric and trace-free. These ten independent components
+satisfy all algebraic identities. Write $I=(i_1,i_2,i_3,i_4)$ and $I[p:j]$
+for replacement of slot $p$ by $j$. For fixed $a$ define the contracted
+action with the outer minus in \eqref{bia} already included by
+\begin{equation}
+ B_{e,a}(I)=\sum_{p=1}^4\sum_{j=0}^3
+        s_e s_j C_{j\,i_p e a} C_{I[p:j]} .
+\end{equation}
+If $\mathsf B$ is the bivector matrix obtained by summing
+$B_{e,a}(b,e,c,d)+B_{e,b}(e,a,c,d)$ over $e$, the two contractions are
+\begin{equation}
+ 4\tr(\eta_2\mathsf C\eta_2\mathsf B),\qquad
+ 8\tr((\eta_2\mathsf C)^3).
+\end{equation}
+The factors count the two orientations of each summed pair. Expanding
+with $E_{33}=-E_{11}-E_{22}$ and likewise for $B$ gives zero for the first
+expression plus three times the second. This is a finite identity with
+$\binom{12}{3}=220$ homogeneous cubic coefficients.
+
+A second construction uses the curvature \eqref{christ} of TT waves
+travelling in each signed coordinate direction. Select ten linearly
+independent waves by rational elimination. In the 16-dimensional ordered
+pair representation a generator $T^j{}_i=R^j{}_{iea}$ acts on one
+pair by $K=T\otimes\id+\id\otimes T$. Its covariant action before
+contraction is $-K\tp C-CK$. This implementation also makes all 220
+residual coefficients zero, with 40 nonzero coefficients in the trace
+cubic in that basis. Three Kasner checks with exponents
+\begin{equation}
+ \frac{(-a,a+1,a(a+1))}{a^2+a+1},\qquad a=2,3,5,
+\end{equation}
+independently fix the sign. The measured value
+$(\Box C)\cdot(\Box C)/Y^2=3/4$ on these metrics is only a Kasner check.
+
+\subsection{Moving one box to each end}
+
+For $C\cdot\Box^r C$ with $r\ge2$ integrate one box to the left.
+At first quartic order use \eqref{bia} at both ends. In a single chirality
+the quadratic Weyl spinor is obtained by contracting two slots of each
+symmetric four-spinor and symmetrizing the remaining four. Pairing two
+such products allows zero, one or two crossed slots from a chosen pair.
+The multiplicities are $\binom{2}{j}^2=1,4,1$. Reversal of one skew bracket
+changes the middle sign. The resulting factor in the $s$ channel is
+$t^2-4tu+u^2=s^2-6tu$. Including the two pair contractions and the
+intervening $r-2$ boxes gives in a stripped spinor normalization
+\begin{equation}
+ \frac{X^4}{6}P_r,\qquad P_r=\sum_{\rm cyc}s^r(s^2-6tu).
+\end{equation}
+The $1/6$ belongs to this symmetrization convention. It need not be the
+coefficient of a Lagrangian vertex in other curvature conventions.
+For instance $P_2=\sigma_2^2/2$ and $P_3=-7\sigma_2\sigma_3/2$.
+
+For even $r$ the value at $s=0$ is $2t^{r+2}$. For odd $r\ge3$ put
+$u=-s-t$. The power sum $\sum s^{r+2}$ contributes $-(r+2)t^{r+1}$
+to the first derivative at zero, whereas $-6stu\sum s^{r-1}$
+contributes $12t^{r+1}$. Thus the derivative is $(10-r)t^{r+1}$,
+nonzero as a polynomial for every such odd $r$. This explains a blind
+one-wave sector directly in tensor reductions. A bare bilinear can already
+fail the flat test. The vacuum calculation tracks what can survive after
+completion and the induced changes of representatives.
+
+\section{Box placement and the full differential operator}\label{placement}
+
+\subsection{A frozen identity and a failed placement}
+
+Let $X_c,Y_S,Z$ denote the equal-momentum half-Hessian forms from
+$\tr C^3,C^{acbd}S_{ab}S_{cd},RY$ with one soft vacuum Weyl. Thus
+\eqref{bilinear} at equal momenta is
+\begin{equation}\label{frozen}
+ X_c-6Y_S+\tfrac12 Z=0 .
+\end{equation}
+For an explicit derivation choose unit time momentum, $h_{0a}=0$,
+write $h_{ij}=T_{ij}+d\,\delta_{ij}/3$ with $\tr T=0$, and let $E$ be
+the soft electric part. The linear hard Ricci entries from \eqref{christ}
+are $R_{00}^{(1)}=-d/2$, $R_{ij}^{(1)}=h_{ij}/2$, $R^{(1)}=d$.
+The hard electric Weyl is $-T/4$ and its magnetic part vanishes.
+The soft magnetic terms drop out since $S_{0i}^{(1)}=0$.
+Contracting the spatial Weyl using
+$C_{ijkl}=-\varepsilon_{ijm}\varepsilon_{kln}E_{mn}$ gives on a repeated
+variation
+\begin{equation}\label{electricforms}
+ X_c=-3\tr(E T^2),\quad
+ Y_S=-\tfrac12\tr(E T^2)-\tfrac{d}{3}\tr(E T),\quad
+ Z=-4d\tr(E T).
+\end{equation}
+In particular the scalar cross term in $Y_S$ includes both temporal and
+spatial traces. These expressions give \eqref{frozen} by polarization.
+Homogeneity and covariance extend it from the time axis to all timelike
+momenta, and polynomiality extends it everywhere. The soft-dual version
+follows by replacing the arbitrary soft tensor by its dual.
+
+Take the Einstein form $A$ and insert a common box power in a frozen
+correction $B$. If $d_B=\deg_z\det(A+zB)$ at generic direction, the
+relative order is $2+2r$ per insertion, giving
+\begin{equation}\label{frozendegree}
+ D_{\rm frozen}=4+(2+2r)d_B .
+\end{equation}
+For $X_c$ the pure trace variation is in its kernel so $d_B\le5$.
+For the soft Weyl of the synchronous spatial variation
+$\diag(3,-4,1)$ at unit time the ratio is
+\begin{equation}
+ \frac{\det(A+zX_c)}{\det A}
+ =\frac{(3z+2)(6z-1)(9z+2)(39z^2-1)}4 .
+\end{equation}
+Hence degree five is attained on the generic type-I locus. The matrix
+rank alone would only provide an upper bound on this polynomial degree.
+
+A common box power in the pencil requires a choice in the action.
+For $r>0$ the term $\tr(C^2\Box^r C)$ differentiates the soft Weyl
+in one of three placements. This gives no frozen principal contribution.
+Keeping the Ricci pieces in \eqref{L0} with a box on one $S$ and on $R$
+would give
+\begin{equation}
+ \tfrac23 X_c-6Y_S+\tfrac12 Z=-\tfrac13 X_c .
+\end{equation}
+The imbalance is measurable already in the frozen calculation.
+
+\subsection{Balanced representatives}
+
+Consider the specific real action $\int\sqrt{|g|}(R+\gamma L_r)\,\dd^4x$
+with $\gamma\ne0$, $L_0$ as in \eqref{L0}, and for $r\ge1$
+\begin{align}
+ L_r={}&\tfrac32\tr(C^2\Box^r C)-6C^{acbd}S_{ab}\Box^r S_{cd}
+ \notag\\
+ &+\tfrac14(\Box^r R)C^2+\tfrac12 R\,C\cdot\Box^r C .
+ \label{balanced}
+\end{align}
+In particular $C^2$ in the scalar term means $Y$. At $r=0$ all three
+placements contribute, which is why the algebraic representative is
+given separately. In the term linear in the soft harmonic curvature,
+variations of the volume or connections on three curvature factors
+would require another field. The box on the soft leg vanishes. The factor
+$3/2$ compensates the two surviving Weyl placements, the two Ricci slots
+are symmetric, and the last two terms share the scalar and Weyl hard
+slots equally. At two different hard momenta the resulting bilinear is
+\eqref{bilinear} times
+\begin{equation}\label{average}
+ \frac{(\xi_L^2)^r+(\xi_R^2)^r}{2}.
+\end{equation}
+This recovers \eqref{frozen} on the diagonal. The frozen model retains
+only the Einstein form and the indicated soft-linear highest-derivative
+pencil. It omits differentiated coefficients.
+
+\subsection{A specialization that retains the gradient}
+
+Choose a real transverse harmonic cubic profile in \eqref{ppmetric}.
+Its curvature is affine in the transverse coordinates. Rescale
+$x_{\rm old}=\delta X$, the cubic profile amplitude by $\delta^{1+2r}$
+and the equation by $\delta^2$, keeping the flat metric components
+normalized. Each profile factor now costs $\delta^{4+2r}$ including the
+cubic coordinate factor. For total derivative weight $6+2r$, a term with
+$m$ such factors has exponent
+\begin{equation}
+ 2-(6+2r)+m(4+2r)=(m-1)(4+2r).
+\end{equation}
+The Einstein background corrections disappear. The full term linear in
+the profile survives, including derivatives moved onto its curvature.
+
+Normal ordering differentiates the left hard polynomial once against the
+coefficient gradient. The undifferentiated diagonal is zero by
+\eqref{frozen}. A derivative of \eqref{average} also multiplies zero there.
+No second derivative of an affine curvature remains. The limiting
+constant-coefficient operator is consequently
+\begin{equation}
+ E_2(\xi)+\gamma(\xi^2)^r V_3(\partial C,\xi),
+\end{equation}
+where $E_2$ is Einstein's form and $V_3$ is cubic in the hard symbol.
+The skew symmetry of $V_3$ is consistent with the odd differential order
+and self-adjointness.
+
+Use wave covector $\dd x^0+\dd x^3$, absorb $\gamma$ into the real third
+derivatives $(H_{111},H_{112},H_{122},H_{222})=(a,-b,-a,b)$ and order
+the synchronous basis as
+\begin{equation}
+ (E_{11}-E_{22},E_{12},E_{13},E_{23},E_{11}+E_{22},E_{33}),
+\end{equation}
+with both off-diagonal entries of $E_{ij}$ equal to one for $i\ne j$.
+At unit time the two matrices are
+\begin{align}
+ A&=-\tfrac12\id_4\oplus\tfrac12
+       \begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+ M=\begin{pmatrix}a&-b\\-b&-a\end{pmatrix},\\
+ V&=6\begin{pmatrix}0&M\\-M&0\end{pmatrix}\oplus 0_2 .
+\end{align}
+For a direct construction insert $\partial_i C$ as the soft tensor in
+\eqref{bilinear}, replacing the left momentum square $q q\tp$ of
+\eqref{christ} by $e_i q\tp+q e_i\tp$ and sum over $i$. Equivalently
+take a centered difference at $q\pm e_i$ divided by two, exact because
+the left curvature is quadratic. The scalar block vanishes in $V$.
+As $M^2=(a^2+b^2)\id_2$, a two by two block elimination yields
+\begin{equation}\label{skew}
+ \frac{\det(A+zV)}{\det A}=
+ [1+144(a^2+b^2)z^2]^2,\qquad z=(-1)^r\omega^{1+2r}.
+\end{equation}
+For a nonzero real pair the top coefficient is $20736(a^2+b^2)^2$.
+Restoring the reduced Einstein factor gives degree $4+4(1+2r)=8+8r$
+on this line. The line witnesses a nonzero coefficient in the full
+polynomial. Scaling the gauge derivative with the coordinates leaves a
+degree-four minor. By Proposition~\ref{index} the unscaled degree is
+\emph{at least} the specialized one. This argument uses no assumption
+of degree four for the example.
+
+\begin{table}[tb]
+\centering
+\caption{Reduced degrees for the specified placements. The lower bound
+uses a nonzero real harmonic cubic profile. Additional vertices can change
+the scaling limit.}\label{placements}
+\begin{tabular}{@{}l@{\quad}rrrr@{\qquad}c@{}}
+\toprule
+Model & $r=0$ & $r=1$ & $r=2$ & $r=3$ & General $r$\\
+\midrule
+Untuned type I, frozen &14&24&34&44&$14+10r$\\
+Balanced, frozen &4&4&4&4&$4$\\
+Balanced, full operator &$\ge8$&$\ge16$&$\ge24$&$\ge32$&$\ge8+8r$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[tb]
+\centering
+\input{placement.tex}
+\caption{Degree versus box count. Only integer abscissae are actions.
+Circles give the untuned frozen degree and squares the balanced frozen
+degree. Triangles with upward arrows mark lower bounds for the full
+balanced operator. These bounds do not compare the two full theories.}
+\label{stairs}
+\end{figure}
+
+Table~\ref{placements} and Fig.~\ref{stairs} refer specifically to
+\eqref{L0} and \eqref{balanced} for the tuned rows. A different allocation
+of boxes or an additional vertex can alter the limit. The calculation
+proves neither equality for the full family nor a universal bound for
+arbitrary tuned completions.
+
+\subsection{An exact check in a different family}
+
+For $R+aY\Box^rY$ on a nonflat real vacuum pp-wave, $a\ne0$, one has
+$Y=0$ and in real transverse coordinates
+\begin{equation}
+ C\cdot\delta C=2p^2\left(H_{,X Y_\perp}h_{X Y_\perp}
+       -H_{,Y_\perp Y_\perp}\frac{h_{XX}-h_{Y_\perp Y_\perp}}2\right).
+\end{equation}
+Indeed the raised background entries select $\delta R_{vivj}=-p^2h_{ij}/2$,
+and the trace drops out. The constraints are unchanged. Set
+$J_p=(-H_{,Y_\perp Y_\perp},H_{,X Y_\perp})\tp$.
+With a nonzero normalization $b$ proportional to $a$ the physical block
+is $G\id_2+b p^4J_pG^r J_p\tp$. Eliminate the two diagonal blocks of
+\begin{equation}
+ \begin{pmatrix}G\id_2&bp^4J_pG^r\\-J_p\tp&1\end{pmatrix}
+\end{equation}
+in opposite orders. The unchanged gauge and auxiliary indices cancel as
+for Einstein gravity. Additivity gives
+\begin{equation}
+ D_{\pp}=4+\ord(1+b p^4J_p\tp G^{-1}J_pG^r)=6+2r .
+\end{equation}
+The leading scalar has order $4-2+2r$ since $J_p\tp J_p$ is generically
+nonzero on a real nonflat profile. The derivation never commutes $J_p$
+through $G$. A complex null polarization alone could lose that scalar.
+
+\section{Regular conformal pullbacks at arbitrarily high jet order}\label{conf}
+
+Takahashi, Minamitsuji and Motohashi \cite[Appendix A, Eqs.~(A1)--(A5)]{2209.02176}
+give the Weyl-square transformation, its inverse and the extension by the
+Pontryagin scalar. Tahara, Takahashi, Minamitsuji and Motohashi
+\cite[Sec.~II A, Eqs.~(4)--(8)]{2312.11899} give the general covariant-scalar
+criterion and the transformed Einstein action. Both the mechanism and the
+action have this prior art. We translate conventions and compute the
+degree on a regular branch.
+
+Their forward multiplier is $\Omega$ in $\bar g=\Omega g$, so our weight
+$w$ under $g\maps W^2g$ corresponds to exponent $-w/2$ under their
+multiplication. For their Weyl and Pontryagin invariants $\mathcal C,\mathcal P$
+the Jacobian condition contains
+$\Omega-2\mathcal C\Omega_{\mathcal C}-2\mathcal P\Omega_{\mathcal P}$.
+For one weight-$w$ invariant the corresponding factor divided by $\Omega$
+is $1-(w/2)I\Omega_I/\Omega$. In their Eq.~(8) the barred multiplier
+maps back to the Einstein metric. Relabel their barred metric as our $g$
+and their Einstein metric as $\hat g$ before setting this inverse-direction
+function to $W^2$. The kinetic coefficient is then
+$3(2Wc)^2/(2W^2)=6c^2$.
+
+\subsection{Two regularity conditions}
+
+Suppose $I[\Omega^2g]=\Omega^{-w}I[g]$ for every positive local scale
+$\Omega$, with $w>0$ and $I$ regular and vanishing at flat space. In this
+section $c$ is the parameter of the map. Define
+\begin{equation}
+ W=1+cI,\qquad \hat g=W^2g,\qquad I[\hat g]=I/W^w .
+\end{equation}
+The Einstein density pulled back to $g$ is
+\begin{equation}\label{pulled}
+ \frac{\sqrt{|\hat g|}\hat R}{\sqrt{|g|}}
+ =W^2 R-6W\Box W=W^2R+6c^2(\nabla I)^2-6\nabla_a(W\nabla^a W).
+\end{equation}
+To invert first evaluate $I$ on the target metric and invert the scalar
+function on the selected branch. Then divide the target metric by the
+recovered $W^2$. This works locally under the two conditions
+\begin{equation}\label{regular}
+ W>0,\qquad 1+(1-w)cI\ne0,\qquad
+ \frac{\dd(I/W^w)}{\dd I}=\frac{1+(1-w)cI}{W^{w+1}}.
+\end{equation}
+The second condition excludes a turning point invisible to the test
+$W>0$. No integration or boundary condition enters the inversion.
+
+The literature on derivative-dependent metric transformations includes
+Refs.~\cite{1308.4685,1702.01849,2109.00912,2111.11634,2405.13126}.
+The examples of Ref.~\cite{2208.05951} motivate checking the differential
+as well as the map. For any function $f$ differentiate covariance along
+$(1+\tau f)g$ at $\tau=0$. One gets
+\begin{equation}
+ DI_g(fg)=-\tfrac{w}{2}I f,\qquad
+ W^{-2}D\hat g=U=\id+g\ell,\quad \ell=\frac{2c}{W}DI_g .
+\end{equation}
+Here $g$ as a column means multiplication of a scalar by the metric.
+In trace-free and trace coordinates $h=h_0+fg$ the triangular map is
+\begin{equation}
+ U:(h_0,f)\longmaps(h_0,\ell h_0+\tau_I f),\qquad
+ \tau_I=1+\ell g=1-\frac{wcI}{W}.
+\end{equation}
+The derivative shear has unit determinant. The complete differential also
+has the trace multiplication and the overall scale. At $w=4$, $cI=1/5$
+one has $\tau_I=1/3$. At $cI=1/3$ the multiplier vanishes although
+$W=4/3$. At $cI=1$ the value $-1$ is regular on a different branch
+(Fig.~\ref{branches}).
+
+\begin{figure}[tb]
+\centering
+\input{conformal.tex}
+\caption{Weight four with $x=cI$. Left, the scalar image $x/(1+x)^4$
+turns at $1/3$, where the Jacobian vanishes. Right, the trace block of
+the differential after removing the scale $W^2$. The excluded point is
+marked by an open circle. A Ricci-scalar multiplier instead produces a
+differential trace block already at flat space.}\label{branches}
+\end{figure}
+
+A two-sided inverse in the operator ring is
+\begin{equation}
+ U^{-1}=\id-g(1+\ell g)^{-1}\ell .
+\end{equation}
+For left multiplication the correction is
+$g(1+\ell g)^{-1}(1+\ell g)\ell$, and for right multiplication the
+middle factors reverse order. Both cancel $g\ell$ without commuting
+a derivative through a scalar. The middle inverse is multiplication.
+The full inverse includes multiplication by $W^{-2}$ on the right.
+The adjoint is therefore invertible by a finite differential operator too.
+
+The equation is the adjoint differential applied to the Einstein equation,
+so local solution germs correspond on these branches. On solutions we
+have \eqref{congruence}, and covariance intertwines the gauge maps.
+When gauge parameters are covectors, changing the lowering metric is
+an order-zero isomorphism. The triangular map, the overall multiplication
+and the parameter change all have determinant degree zero. The chart
+calculation of Sec.~\ref{orders} therefore preserves the Einstein degree
+on both fibers. In particular the two terms in \eqref{pulled} remaining
+after the divergence is removed must be taken together.
+
+\subsection{A failed control and a polynomial sequence}
+
+Try $I=R$ with $c\ne0$. At flat space $\delta R(fg)=-3\Box f$ and
+$\delta R(Kv)=0$. The trace block becomes $1-6c\Box$. Its degree-two
+factor survives on the gauge quotient and occurs twice in the Hessian
+congruence. Thus $D_{\fl}=4+2\cdot2=8$. This illustrates the differential
+obstruction for Ricci-dependent conformal transformations addressed by
+Pereira, Lobo and Mimoso \cite{2608.13289}.
+
+For regular examples start with $I_0=Y$ and $w_0=4$. Define
+\begin{align}
+ I_{j+1}&=I_j^2 R-\frac{6}{w_j}I_j\Box I_j+
+       \frac{6(w_j-1)}{w_j^2}(\nabla I_j)^2,\label{recur}\\
+ w_{j+1}&=2w_j+2,\qquad w_j=6\cdot2^j-2 .
+\end{align}
+On $I>0$ the expression is $I^{2+2/w}R[I^{2/w}g]$.
+For related constructions of conformal curvature invariants see
+Ref.~\cite{1706.00995}. The polynomial formula avoids taking a root at
+zero. To check covariance there too, put $\Omega=e^s$ and remove the
+common scale factors. The inhomogeneous contributions come from
+\begin{align}
+ R&\longmaps R-6\Box s-6(\nabla s)^2,\\
+ \Box I&\longmaps\Box I+(2-2w)\nabla s\cdot\nabla I
+       -w I\Box s+w(w-2)I(\nabla s)^2,\\
+ (\nabla I)^2&\longmaps(\nabla I)^2-2wI\nabla s\cdot\nabla I
+                          +w^2I^2(\nabla s)^2.
+\end{align}
+In $I^2R+A I\Box I+B(\nabla I)^2$ cancellation of $\Box s$ fixes
+$A=-6/w$. Cancellation of the mixed gradient fixes $B=6(w-1)/w^2$.
+The remaining coefficient $-6+Aw(w-2)+Bw^2$ then vanishes.
+The first step uses $-3/2,9/8$ and has weight ten.
+
+If the leading metric variation of $I_j$ has order $d\ge2$, the only
+term of order $d+2$ in $DI_{j+1}$ is the variation inside the box. Its
+leading symbol is
+\begin{equation}
+ -\frac{6 I_j}{w_j}\xi^2\,\sigma_d(DI_j).
+\end{equation}
+The base Weyl square has nonzero order-two variation on generic jets.
+The multiplier at each step is nonzero as a polynomial on those jets.
+Thus the maximum metric jet order of $I_j$ is exactly $2+2j$, distinct
+from its weight $w_j$. Each map is finite order, regular near the flat
+jet and preserves $D_{\fl}=D_{\gen}=4$ on the regular branch. There is
+no uniform bound on jet order across these examples.
+
+\section{Exact calculations and formalized implications}\label{checks}
+
+The accompanying archive separates the calculations into a sequence of
+twenty symbolic jobs, exact supplements and an algebraic formalization.
+The distinction is important for interpreting zeroes. A polynomial with
+all coefficients zero gives an identity. A zero row at finitely many
+kinematic points by itself gives no upper bound on the space of
+interactions. The all-$r$ conclusion uses the spanning and transport
+arguments above.
+
+\subsection{Contractions, graph ranks and exact growth}
+
+The first ten jobs test three-leg restrictions and four-leg sectors.
+A direct implementation uses vector indices represented as spinor pairs.
+It symmetrizes contractions obtained by matching slots. Independently,
+one can enumerate signed multigraph orbits. For a distribution
+$\sum d_i=2r$ give each vertex $d_i$ slots of each color, with four
+additional slots in its Weyl chirality. Enumerate loopless multigraphs
+of both degree sequences by distributing the first remaining vertex's
+slots among its neighbors and recursing. Permutations preserving helicity
+act with a minus sign for each reversed skew edge of odd multiplicity.
+Discard zero orbit sums. At three legs the surviving graph at $r=0$
+is unique on each pure branch and none survive for $1\le r\le3$.
+
+At four legs solve momentum conservation in a nonsingular hard minor
+and check it exactly. Evaluate the signed rows and the proposed basis
+jointly on eight rational points on each locus. Integer elimination
+gives Table~\ref{ranks}. Adjoining the iterated-cubic direction in the
+first mixed derivative sector raises the one-wave rank from one to two.
+This is the finite counterpart of \eqref{obstruction}. A separate test
+of the reduced polynomials uses fifteen channel values through $r=12$.
+
+\begin{table}[tb]
+\centering
+\caption{Signed graph sums before evaluation and ranks after conservation.
+Each entry lists results in increasing order of the indicated $r$.
+Joint evaluation includes both the graph rows and the closed basis.}\label{ranks}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Sector & $r$ & Orbit sums & Crossing & One wave & Joint\\
+\midrule
+Two minus & $0,1,2$ & $1,5,22$ & $1,1,2$ & $1,1,2$ & $1,1,2$\\
+Four equal & $0,1,2,3$ & $4,9,30,65$ & $1,1,2,1$ & $1,0,1,0$ & $1,1,2,1$\\
+Three minus & $1,2,3,4$ & $0,4,20,75$ & $0,1,0,1$ & $0,1,0,1$ & $0,1,0,1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Job 11 tests the box channels through $r=12$ and an independent polynomial
+calculation checks the first nonzero soft coefficient through $r=24$.
+Jobs 12 and 13 end in two estimates based on logarithms of large-momentum
+ratios. We re-evaluate the entire draw stream exactly. On the balanced
+path each hard spinor is Laurent-linear in $z,z^{-1}$. The number of
+hard slots is even and at most $8+4r$. For $P=z^2$, put $D_*=4+2r$.
+If $f$ is the contraction, then
+\begin{equation}
+ f(P)=\sum_{j=-D_*}^{D_*}a_jP^j,\qquad
+ \deg(P^{D_*}f)\le 2D_* .
+\end{equation}
+Recover the latter polynomial by divided differences at the $2D_*+1$
+distinct nodes $P=j^2$, $1\le j\le 2D_*+1$. Evaluate it independently
+at $z=2^{40}$. A zero there is checked against every coefficient.
+The power is the last nonzero Newton coefficient index minus $D_*$.
+
+The interpolation uses the original evaluator. A second implementation
+works directly in $\Q[z,z^{-1}]$. Each index color splits into oriented
+epsilon chains ending in spinors and closed cycles. The former give
+brackets and the latter a trace of two, with orientation signs. The two
+colors must orient each matched edge consistently. Sparse polynomial
+multiplication followed by permutation summation produces all coefficients
+before evaluation. The counts in Table~\ref{draws} include the zero
+polynomials. Comparing the implementations at every interpolation node
+and the additional large point gives 6,388 equal rational values with
+zero mismatches.
+
+\begin{table}[tb]
+\centering
+\caption{Exact Laurent results for the seeded contractions. The three
+five-leg batches differ in helicity assignment. Of 428 draws, 60 give
+nonzero polynomials and 368 vanish on their respective paths.}\label{draws}
+\begin{tabular}{@{}l@{\quad}l@{\qquad}r@{\qquad}r@{\qquad}l@{}}
+\toprule
+Family & $r$ & Draws & Nonzero & Leading powers in $P$\\
+\midrule
+Two minus &0&32&8&4\\
+ &1&58&8&5\\
+ &2&43&8&5, 6\\
+Four equal &0&89&6&4\\
+ &1&32&6&4\\
+ &2&72&6&4, 6\\
+ &3&69&6&6\\
+Five legs &0&9, 10, 14&4, 4, 4&4 in each batch\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tensor checks}
+
+Job 14 interpolates frozen determinants. Independent characteristic
+polynomials of $-A^{-1}B$ give insertion degrees $5,6,1,0$ for the
+flat Weyl, traceless Ricci, scalar and Euler-type pencils, respectively.
+The untuned cubic gives five and four for the tested type-I and type-N
+data, and the tuned pencil vanishes. Jobs 15 and 16 check Kasner and
+conformal identities. The second diagonal metric calculation uses proper
+time with scale factors $1+t,(1+t)^{-1},1+t^2$ and conformal scale $2+t$.
+Omitting $9/8$ from the first recursion fails this control.
+
+Jobs 17--19 compute the transverse projection and the tuned and plain
+insertions. The independent bivector calculation checks four rational
+points and the full rational identity. The ordered-pair calculation solves
+the constraints directly and checks the soft Hodge eigenvalues. Job 20
+gives skew pencil degrees $4,4,4,4,6$ for five gradient choices, hence
+data degrees $8,8,8,8,10$ at zero box count. A nonzero degree-six
+polynomial on a separate line vanishes at its chosen null point. This
+one-dimensional test supplies no multivariate divisibility conclusion.
+The time-axis identity \eqref{skew} keeps both real amplitudes free.
+
+\subsection{Algebraic formalization and negative controls}
+
+Lean 4.37.1 checks 148 distinct named theorems with zero \texttt{sorry}
+declarations and only standard axioms. Six use no axioms, 26 use only
+\texttt{propext}, four use it with \texttt{Quot.sound}, and 112 use those
+two with \texttt{Classical.choice}. The counts in Table~\ref{formal}
+refer to the positive statements. A separate set of 42 universal
+statements is changed once each, retaining the original proof. Each
+fails in a collective run and also in its own invocation, giving 42/42
+rejections in both settings. Only a proof failure in the specified range
+is accepted. A second compilation proves 42/42 named negations by
+specialization at explicit witnesses. The latter establishes falsity of
+these changes independently of tactic failure.
+
+\begin{table}[tb]
+\centering
+\caption{Scope of the algebraic verification. Counterproofs are separate
+from the 148 positive declarations.}\label{formal}
+\begin{tabular}{@{}l@{\quad}r@{\qquad}r@{\qquad}l@{}}
+\toprule
+Group & Theorems & Alterations & Example\\
+\midrule
+Index &23&4&Commutator order threshold\\
+Energy &13&2&Integral enlargement\\
+Ray &21&5&Order induction and strict inequality\\
+Symbols &23&11&Placement and degree arithmetic\\
+Spin &25&10&Opposite edges and contact separation\\
+Box &10&5&Odd slope and low weights\\
+Conformal &16&4&Two-sided inverse identities\\
+Transport &10&0&Conditional saturation and resonance\\
+Recurrence &3&0&Polynomial covariance\\
+Gradient &4&1&Active block determinant\\
+\midrule
+Total &148&42&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the saturation lemma in the formalization assumes the
+polynomial lifting property, the induction assumes its order recurrence,
+and the determinant theorem starts from specified blocks. The construction
+of the operator rings, the free vacuum jets, the comparison of the two
+resolutions, the rational ray argument and the all-order span are proved
+in prose. Tensor reduction to the input matrices is a separate calculation.
+The machine-checked statements do not constitute a formalization of
+Theorem~\ref{main} as a whole.
+
+\section{Conclusions}
+
+For a real four-dimensional Lorentzian, local, diffeomorphism-invariant,
+metric-only action of fixed finite differential order with Einstein
+normalization, flat vacuum, zero cosmological constant and a regular formal
+weak expansion, the result assumes
+\begin{equation}
+ D_{\fl}=D_{\gen}=4,\qquad D=\deg E_{rr}-2\deg K_z .
+\end{equation}
+These are the density Hessian and gauge operator of the original metric
+on free weak formal vacuum jets, including gauge jets, with finite physical
+rank and a common good noncharacteristic tilt. Under this condition every
+independent cubic and quartic null Weyl class vanishes at every finite
+derivative count. Two facts account for the range of the result. The
+first cubic flip saturates the bound and needs a second insertion. The
+quartic one-wave locus loses a channel and needs a second wave.
+
+The explicit balanced action exhibits a gap between frozen and full
+degree. The regular pullbacks show why even an arbitrarily high metric
+jet is compatible with the assumed degree. Exact solution-germ equivalence
+was established for those regular maps only. The argument does not derive
+the degree equality from a smooth operational count of four free data.
+Local well-posedness, stability, a projected low-energy branch, nonzero
+cosmological constant and general equivalence to Einstein gravity are
+outside the conclusion. At five legs the tested crossing power equals
+the ceiling, so the question at five and higher multiplicities remains open.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{physics}
+\bibliography{references}
+\end{document}
