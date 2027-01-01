@@ -1,0 +1,2202 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Graviton propagation on four-dimensional Kundt waves for all cosmological constants}}
+\usepackage{tikz}
+\definecolor{wine}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\tikzset{axis/.style={slate,line width=.65pt},guide/.style={slate!30,line width=.38pt},
+ curve/.style={physnavy,line width=1.15pt,line join=round},
+ second/.style={wine,line width=1.05pt,dash pattern=on 4pt off 2pt,line join=round}}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\art}{\operatorname{artanh}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathbb I}
+\newcommand{\pa}{\partial}
+\newcommand{\gmet}{\mathsf g}
+\newcommand{\Lop}{\mathcal L}
+\newcommand{\Ein}{\mathcal G}
+\newcommand{\N}{\mathcal N}
+\newcommand{\matM}{\mathcal M}
+\newcommand{\shift}{\mathcal T}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\cx}{\widetilde c_3}
+\newcommand{\gh}{\widehat g}
+\newcommand{\cin}{C_{\mathrm{int}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\order}{\mathcal O}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ssec}[1]{\subsection{#1}}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title{Graviton propagation on four-dimensional Kundt waves\texorpdfstring{\\}{ }
+for all cosmological constants\texorpdfstring{\\[3pt]}{ }
+\normalsize\itshape Cubic and quartic curvature, de Sitter impulses and helicity subtraction}
+\author{Jannik Schilling}
+\noaffiliation
+\date{January 1, 2027}
+\begin{abstract}
+A type-N Einstein wave can solve a higher-curvature theory while its two graviton
+polarizations still detect the extra interactions. We compute their local evolution for
+positive, negative and vanishing cosmological constant. In a specified Ricci
+completion the two cubic couplings give a traceless transport term and a second-order
+term that factors through the mixed metric constraints. Three coefficients of the wave
+equation obstruct cancellation by a finite family of contacts and changes of variables.
+The Einstein-plus-quartic response is exact in its couplings. On the equal-source
+de Sitter impulse the rotated half-splitting per unit source strength and cubic modulus
+is $144/\rho^4-120/(\ell^2\rho^2)$ at areal distance $\rho$. We derive a conditional
+bound on the smaller quartic eigenvalue from published flat-space four-graviton
+dispersion relations. For three tree string amplitudes we evaluate both cubic moments
+by finite rational sums with analytic remainders. Exact differential-polynomial
+calculations, rational tests through level $1024$ and selected formal proofs accompany
+the derivations.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+Consider two small shear disturbances crossing the same gravitational wave. A local
+cubic Weyl interaction can move their two wavefronts in opposite directions. A
+second insertion of the interaction acts quite differently. Part of the metric is fixed
+by constraints, and the cubic interaction changes the solution of these constraints.
+Feeding that solution back into the shear equation produces a square. The two
+eigenvalues of the square need not be equal, even though there are only two real
+cubic couplings and the background has just one principal null direction.
+
+The point of computing this square is particularly clear in four dimensions.
+A quartic Weyl interaction contributes at the same power of the null derivative.
+One might try to replace the second cubic insertion by a choice of quartic
+coefficients. The square, however, probes transverse \emph{gradients} of the wave.
+We exhibit three monomials that separate it even from a family containing scalar
+wave operators on the invariants and commutators with free evolution. Conversely,
+if the gradient is small in a precise sense, an amplitude bound on the quartic matrix
+can suffice for a pointwise comparison. Cancellation as an operator identity and
+comparison on a prescribed wave are different questions.
+
+\ssec{Three settings}
+The local calculation concerns the branch of the linearized field equations
+connected perturbatively to Einstein gravity. It uses a formal inverse of the null
+derivative. The geometry is that of Ozsv\'ath, Robinson and R\'ozga~\cite{orr}
+in the modern classification of Ortaggio, Vold\v{r}ich and Barrientos~\cite{ovb}.
+Type-N universality~\cite{uni} concerns the background equations.
+A density can vanish with its first variation and still have a nonzero Hessian.
+
+A second question concerns an impulsive limit. At first order in the profile
+strength, the crossing depends on an integrated coefficient of the evolution
+equation. Here the two cubic parities select the eigenvectors, while the magnitude
+of the splitting depends on the modulus of their complex combination. Even for
+Einstein propagation the result depends on how the trajectory is compared with a
+reference ray. We give both the coordinate jump and a rotated quantity. The latter
+has a useful flat limit after a common logarithm is subtracted.
+
+The third setting is a Minkowski scattering experiment with an assumed unitary
+heavy spectrum. The elastic amplitude knows about the sum of two positive
+helicity contributions. The all-plus amplitude probes the coherence of just one of
+them. Keeping the two contributions separate determines which quartic eigenvalue
+can control a cubic exchange. This argument requires a dispersive representation.
+Neither the existence of a curved wave nor a sign change in a shock profile supplies
+that representation.
+
+\ssec{Relation to earlier calculations}
+The analysis of beams in Benakli, Chapman, Darm\'e and Oz~\cite{ben},
+\S\S\,5--6, includes higher-curvature corrections in four dimensions.
+Accettulli Huber, Brandhuber, De Angelis and Travaglini~\cite{hub},
+\S\S\,4.2--4.3, calculate eikonal phases and delays, including the quartic
+case. Ali and Suneeta~\cite{ali} study characteristics in higher-curvature
+theories, in particular on Ricci-flat type-N backgrounds. A principal symbol of
+the full higher-derivative system can retain branches removed when one solves
+perturbatively for evolution. Our choice of branch, metric variable and
+interaction density enters the statement of the result.
+
+The shock calculation uses the de Sitter geometry of Hotta and Tanaka~\cite{ht}
+and the curved-space matching and multipole analyses of
+Refs.~\cite{sf,pg,po}. We use the comparison of null coordinates developed by
+Bittermann, McLoughlin and Rosen~\cite{bmr} and McLoughlin and Rosen~\cite{mr}.
+The flat logarithm and cubic phase pair are already present in Camanho,
+Edelstein, Maldacena and Zhiboedov~\cite{cemz}. The calculation here follows the
+four-dimensional gravitational shear from the smooth wave equation to its
+linear impulse, including the angular dependence of the cubic term.
+
+For scattering, Bern, Kosmopoulos and Zhiboedov~\cite{bkz} obtained the basic
+cubic--quartic inequality and the relevant spin and interference estimates.
+The moments of Caron-Huot, Li, Parra-Martinez and Simmons-Duffin~\cite{ch}
+and the kernels in Chiang, Huang, Li, Rodina and Weng~\cite{chi} make the
+helicity projection particularly transparent. We use these inputs explicitly.
+The three tree amplitudes are also known~\cite{bkz,ch}. They allow a check in
+which the exchange term is nonzero in one model and zero in two others.
+A finite sum can appear inconsistent with either answer until its remainder
+is understood.
+
+\ssec{Organization and standards of evidence}
+Sections~\ref{geom}--\ref{factor} give the geometry, action and reduction,
+including a formula for the constraint response whose Gram matrix yields the
+cubic square. Sections~\ref{quartic} and \ref{basis} treat the quartic action and
+the obstruction. Sections~\ref{shock} and \ref{arc} give the impulsive
+calculation and its two distance prescriptions. Sections~\ref{disp}--\ref{dict}
+derive the conditional scattering result and translate it to the wave action.
+Sections~\ref{strings} and \ref{prefix} evaluate the string tests.
+Section~\ref{evidence} identifies the finite computations and the hypotheses of
+the formal lemmas.
+
+We distinguish three kinds of equality. An equality of ordered differential
+polynomials is checked coefficient by coefficient over $\Q$. An equality
+between moments uses analytic assumptions about contours and limits.
+An equality between a physical shift and a coordinate jump also uses geometric
+and normalization choices. The proofs below identify where each enters.
+
+\section{Einstein waves in a local chart}\label{geom}
+\ssec{Metric and curvature convention}
+Let $L=\Lambda/3$, let $\boldsymbol r=(x,y)$, and use the orientation and
+curvature convention
+\begin{equation}
+ \epsilon_{uvxy}=q^2s^2,\qquad
+ R^\rho{}_{\sigma\mu\nu}
+ =\pa_\mu\Gamma^\rho_{\nu\sigma}-\pa_\nu\Gamma^\rho_{\mu\sigma}
+ +\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}
+ -\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}.
+\end{equation}
+Take $s=s(x,y)>0$, $q=q(u,x,y)\ne0$ and $f=f(u,x,y)$. Write
+$\gamma=s^2(\mathrm dx^2+\mathrm dy^2)$ and use the Euclidean scalar product
+on coordinate pairs unless a metric is displayed. The line element is
+\begin{align}
+ \mathrm ds^2&=s^2(\mathrm dx^2+\mathrm dy^2)+2q^2\mathrm du\mathrm dv
+                       +\Phi\,\mathrm du^2,\label{metric}\\
+ \Phi&=q^2\kappa v^2+2qq_uv+qf,\qquad
+ \kappa=Lq^2+s^{-2}|\pa q|^2 .\label{Phi}
+\end{align}
+The inverse has $\gmet^{uv}=q^{-2}$, $\gmet^{vv}=-\Phi q^{-4}$,
+$\gmet^{ij}=s^{-2}\delta^{ij}$ and no other independent nonzero entries.
+In particular $\sqrt{|\det\gmet|}=q^2s^2$. The positive sign of the cross
+term fixes the sign of the transport equation.
+
+The background equations used throughout are
+\begin{equation}\label{back}
+ K_\gamma=L,\qquad \nabla^\gamma_i\nabla^\gamma_j q=-Lq\gamma_{ij},
+ \qquad \Delta f=-2Ls^2 f,\qquad \Delta=\pa_x^2+\pa_y^2 .
+\end{equation}
+Taking the transverse gradient of $Lq^2+|\nabla^\gamma q|_\gamma^2$
+gives $2Lq\,\mathrm d_\perp q-2Lq\,\mathrm d_\perp q=0$.
+Thus $\kappa$ may vary with $u$ but is constant across a front. The term
+linear in $v$ in \eqref{Phi} is important when the transverse integration
+data change with $u$.
+
+\ssec{Coverage of the classified metrics}
+In Eqs.~(1), (2) and (82) and Table~1 of Ref.~\cite{ovb}, specialize to
+two transverse dimensions and reverse the sign of the profile $H$ used there,
+$f=-H$. In the stereographic chart put
+\begin{align}
+ P&=1+L|\boldsymbol r|^2/4,\qquad
+ Q=\alpha(u)(1-L|\boldsymbol r|^2/4)+\boldsymbol\beta(u)\cdot\boldsymbol r,
+ \label{PQ}\\
+ s&=1/P,\qquad q=Q/P,\qquad
+ \kappa=L\alpha^2+|\boldsymbol\beta|^2 .
+\end{align}
+One can check the last equality at the stereographic origin once transverse
+constancy is established, or directly as a rational identity. For example,
+writing $t_i=\pa_i\log s$, one obtains
+\begin{align}
+ \pa_i t_j&=t_i t_j-\tfrac12\delta_{ij}(Ls^2+|t|^2),\label{ts}\\
+ q_{ij}&=t_iq_j+t_jq_i-\delta_{ij}(t\cdot\pa q+Ls^2q).\label{qs}
+\end{align}
+The trace of \eqref{ts} gives $-s^{-2}\pa_i t_i=L$. Subtracting the
+connection of $\gamma$ from \eqref{qs} gives the required Hessian. These
+calculations are pointwise in $u$ and can be differentiated in $u$.
+
+For example $Q=x$ has $\kappa=1$, and $Q=1-L|\boldsymbol r|^2/4$ has
+$\kappa=L$. For $L<0$, $\alpha=1$ and $|\boldsymbol\beta|^2=-L$ give
+the zero-$\kappa$ branch even with a changing direction of
+$\boldsymbol\beta$. For $L=0$ the condition $\kappa=0$ forces a spatially
+constant $q$. The Cartesian pp wave is represented by $q=s=1$.
+For $L>0$, $\kappa>0$ on the chart. No step divides by either $L$ or
+$\kappa$. Coverage of the local type-N Einstein--Kundt class relies on
+the classification. We prove identities on representatives and make no
+global patching assumption about shear data.
+
+A second calculation uses $t=(h,0)$ and
+\begin{equation}\label{polarjets}
+ h_x=-Ls^2,\qquad h_y=0,\qquad s_x=hs,\qquad s_y=0 .
+\end{equation}
+This chart has the same curvature but different conformal-factor derivatives.
+We retain \eqref{qs} and treat the polar specialization of $q$ separately.
+In particular, inserting a polar value into a formula that has already
+eliminated $\pa_i t_j$ by \eqref{ts} need not give a valid component formula.
+
+\ssec{The curvature carried by the profile}
+Introduce the real matrices
+\begin{equation}
+ H(z)=\begin{pmatrix}\Re z&\Im z\\\Im z&-\Re z\end{pmatrix},
+ \qquad R(z)=\begin{pmatrix}\Re z&-\Im z\\\Im z&\Re z\end{pmatrix},
+ \qquad J=R(\ii).
+ \label{HR}
+\end{equation}
+A real two-vector is identified with its first component plus $\ii$ times its
+second. Thus $H(z)$ acts on $w$ by $z\bar w$ and $R(z)$ by $zw$.
+The letter $H$ with a complex argument will always denote \eqref{HR}.
+
+The trace-free Hessian of $f$ for $\gamma$ is
+$\nabla^\gamma_i\nabla^\gamma_j f+Ls^2f\delta_{ij}=H(F)_{ij}$, where
+\begin{equation}\label{F}
+ F=-f_{yy}-t_xf_x+t_yf_y-Ls^2f
+       +\ii(f_{xy}-t_xf_y-t_yf_x).
+\end{equation}
+Here $t_x,t_y$ are components. The sign of the imaginary part fixes the
+convention for parity. This Hessian is divergence free. Indeed the divergence
+of the uncorrected Hessian is the gradient of $-2Lf$ plus the Ricci
+contraction $L\,\mathrm d_\perp f$. The trace correction supplies the
+remaining $L\,\mathrm d_\perp f$. In two conformal dimensions the connection
+terms in the divergence of a trace-free covariant symmetric tensor cancel.
+Consequently
+\begin{equation}\label{anti}
+ (\Re F)_x=-(\Im F)_y,\qquad (\Im F)_x=(\Re F)_y,
+ \qquad F_x=\ii F_y .
+\end{equation}
+In this basis $F$ is antiholomorphic in $x+\ii y$. Conjugating the
+description reverses the second shear component and the odd convention
+together.
+
+For clarity, represent $C^{ab}{}_{cd}$ on ordered pairs
+$(uv,ux,uy,vx,vy,xy)$. Evaluation of the curvature of \eqref{metric}
+using \eqref{back} gives
+\begin{equation}\label{weylblock}
+ \operatorname{Ric}=3L\gmet,\qquad
+ C^{vi}{}_{uj}=-\frac{H(F)_{ij}}{2qs^2}.
+\end{equation}
+All other ordered blocks vanish. One way to recover the block is to lower
+the upper pair after subtracting the constant-curvature tensor. The remaining
+$uiuj$ component is $-q/2$ times the corrected Hessian. Its trace vanishes
+by the profile equation. In ordered pairs the image is in the $vi$ plane
+and the map kills that plane, so $C^2=0$. This fact concerns composition
+of endomorphisms. A nonzero $C$ still pairs with a variation mapping the
+$vi$ plane back to the $ui$ plane.
+
+\section{Action and moving-frame variation}\label{act}
+\ssec{A choice of field variable}
+For a general metric let $S_{ab}=\operatorname{Ric}_{ab}-3L\gmet_{ab}$
+and $r=\mathcal R-12L$, with $\mathcal R$ the scalar curvature.
+The Hodge dual acts on the first antisymmetric pair and includes the factor
+$1/2$ on unrestricted indices. Use full contractions for dots and define
+\begin{align}
+ I_C&=C\cdot C,\quad P_C=C\cdot{\star C},\quad
+ D_0=c_3 C+\cx\,{\star C},\quad g=c_3+\ii\cx,\label{couple}\\
+ \mathcal C_3&=D_0^{ab}{}_{cd}C^{cd}{}_{ef}C^{ef}{}_{ab}
+           -6 S_{ab} S_{cd}D_0^{acbd}+\tfrac12 r\, D_0\cdot C,\label{tuning}\\
+ \mathcal C_4&=a I_C^2+b P_C^2+d I_C P_C,\qquad
+ K=\begin{pmatrix}a&d/2\\d/2&b\end{pmatrix}.\label{quart}
+\end{align}
+The action convention is
+\begin{equation}\label{action}
+ \mathcal I=\frac1{16\pi G}\int \mathrm d^4x\sqrt{|\det\gmet|}\,
+       \big(\mathcal R-2\Lambda+\mathcal C_3+\mathcal C_4\big).
+\end{equation}
+All five coefficients are real. Newton's constant is $G$.
+We use $\Ein$ for the free evolution operator, also denoted by $G$ inside
+commutators when there is no risk of confusion. The dimensions of $g$
+and $K$ in length units are four and six, respectively.
+
+The last two terms of \eqref{tuning} specify the tuned Ricci completion.
+Both are zero on an Einstein metric. They can still affect a second
+variation. In particular removing them without also keeping track of
+induced contacts changes the answer at quadratic order in $g$. Throughout
+the cubic calculation one may replace $g$ by $\varepsilon g$ and compare
+coefficients of $\varepsilon$ and $\varepsilon^2$ at $K=0$. The exact
+quartic calculation instead sets $g=0$. This distinction avoids assuming a
+result for cross terms of the two expansions.
+
+On the background both invariants vanish by \eqref{weylblock} and Hodge
+commutation. The first variation of the cubic trace contains $C^2$ up to
+cyclic permutation and fixed dualization. In the Ricci completion it
+contains $S$, $r$ or $D_0\cdot C$. The quartics have a vanishing factor
+in every first variation as well. Hence \eqref{back} solves the relevant
+background equations without a coupling-dependent profile correction.
+
+\ssec{Varying a bivector map}
+Write the metric perturbation as $h_{ab}$, put $H_0=\gmet^{-1}h$ and let
+$S_1$ denote the mixed first variation of $S^a{}_b$, with
+$r_1=\tr S_1$. Two operations on a vector endomorphism $A$ will be useful,
+\begin{align}
+ A^{[2]}(v\wedge w)&=Av\wedge w+v\wedge Aw,\\
+ (\wedge^2 A)(v\wedge w)&=Av\wedge Aw .
+\end{align}
+The former is linear and the latter is quadratic. Confusing them changes
+the order of the completion. For the curvature part the coordinate
+calculation differentiates
+\begin{align}
+ \Gamma^a_{bc}&=\tfrac12\gmet^{ad}
+      (\gmet_{db,c}+\gmet_{dc,b}-\gmet_{bc,d}),&
+ \delta\gmet^{-1}&=-H_0\gmet^{-1},\\
+ \delta R^a{}_{bcd}&=\nabla_c\delta\Gamma^a_{db}
+                      -\nabla_d\delta\Gamma^a_{cb},&
+ \delta R^{ab}{}_{cd}&=\gmet^{be}\delta R^a{}_{ecd}
+                       +\delta\gmet^{be} R^a{}_{ecd}.
+\end{align}
+The last term is needed even on an Einstein solution. The ordered
+coordinate variation of the Weyl map is
+$Y_0=\delta R^{ab}{}_{cd}-S_1^{[2]}/2+r_1\id_6/6$.
+
+Identify the perturbed frame with the original by sending vectors to
+$(\id-H_0/2)v$ at linear order. This map preserves inner products to
+that order. Pulling back the bivector endomorphism gives
+\begin{equation}\label{Y}
+ Y=Y_0+\tfrac12[H_0^{[2]},C].
+\end{equation}
+The Hodge matrix is fixed in the resulting frame. It squares to $-\id_6$,
+and $Y$ commutes with it. An alternative is to differentiate the coordinate
+star itself. In that treatment the odd trace has an extra contribution
+$\tr_6(\delta\star\, C Y_0 C)$. Indeed the terms containing $C^2$ next to
+it vanish. The two treatments supply a useful check on the orientation.
+
+\begin{lemma}\label{dens}
+The coefficient of degree two in the metric perturbation in the cubic
+density, divided by the background volume, is
+\begin{equation}\label{cubicdensity}
+ 24\tr_6(D_0Y^2)-12\tr_6(D_0\,\wedge^2 S_1)
+                +4r_1\tr_6(D_0Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each of the three contracted pairs in the cubic trace contributes two
+identical orientations on passing from ordered to unrestricted indices.
+The three ways to place a background tensor among two variations agree
+by cyclicity and Hodge commutation. Terms involving a second variation
+of one Weyl tensor have two adjacent background factors under the trace
+and vanish. This gives $8\cdot3$ in the first term. In the Ricci
+contraction, antisymmetrizing the two factors gives the minors
+$(S_1)^a{}_c(S_1)^b{}_d-(S_1)^a{}_d(S_1)^b{}_c$. Summing over ordered
+pairs leaves twice their trace pairing, hence the factor $-12$.
+Finally $\delta(D_0\cdot C)=8\tr_6(D_0Y)$. Multiplication by $r_1/2$
+gives the last term. The background and linear coefficients vanish, so
+varying the volume introduces no further terms.
+\end{proof}
+
+The distinction between an action coefficient and its Hessian will be
+important below. For instance, a quadratic density $z^\T K z$ with $z$
+linear in the fields yields twice the bilinear pairing under variation.
+We use the coefficient in \eqref{cubicdensity} as input to the Euler
+derivative and retain both differentiations of the product.
+
+\section{Constraint elimination and free evolution}\label{reduce}
+\ssec{Formal null calculus}
+Choose light-cone gauge $h_{v\mu}=0$. In the gauge variation
+$2\nabla_{(v}\xi_{\mu)}$ one solves successively for $\xi_v$, $\xi_i$
+and $\xi_u$ by integrating in $v$. With $p=\pa_v$, take $p^{-1}$ as a
+formal two-sided inverse in the operator calculation. This discards the
+homogeneous $p=0$ modes at each integration, including integration data
+for higher powers. No boundary prescription for a null initial-value
+problem is inferred. In particular a Fourier interpretation at nonzero
+null momentum does not allow one to commute $p$ through $v$.
+
+Our normal order puts coefficient functions on the left. For all
+$k\in\mathbb Z$ and integers $d_0\ge0$ the needed rule is
+\begin{equation}\label{order}
+ p^k v^{d_0}=\sum_{j=0}^{d_0}\binom{k}{j}
+       \frac{d_0!}{(d_0-j)!}\,v^{d_0-j}p^{k-j}.
+\end{equation}
+It follows by the product rule for $k\ge0$. For $k=-1$ multiplication
+on the left by $p$ telescopes the series to $v^{d_0}$. Iteration gives
+$\binom{-k}{j}=(-1)^j\binom{k+j-1}{j}$ for $k>0$.
+There are no infinite series in $v$. For example
+$p^{-1}v^2=v^2p^{-1}-2vp^{-2}+2p^{-3}$. Formal adjoints use
+$p^*=-p$ and include differentiation of coefficients. The density
+already contains the volume, so the adjoint here is for coordinate
+integration.
+
+\ssec{Four auxiliary fields}
+Write
+\begin{equation}\label{shear}
+ h_{ij}=s^2(\tau\delta_{ij}+e_{ij}),\qquad
+ e=\begin{pmatrix}\psi_1&\psi_2\\\psi_2&-\psi_1\end{pmatrix}.
+\end{equation}
+In order, our six variables are $h_{uu},h_{ux},h_{uy},\tau,\psi_1,\psi_2$.
+The first four will be called auxiliary. Put $\psi=(\psi_1,\psi_2)^\T$.
+Let $\mathsf A$ and $\mathsf B$ be the Einstein and tuned cubic Hessians
+in these variables, dropping the common prefactor of \eqref{action}.
+The Einstein gradient linearized in lower metric components is
+\begin{equation}
+ -q^2s^2\big((S_1)^a{}_c\,\gmet^{cb}-r_1\gmet^{ab}/2\big).
+\end{equation}
+Pair this with the variations of the six fields in \eqref{shear}, taking
+both off-diagonal entries. For the cubic, a monomial
+$w(\pa^\alpha h_i)(\pa^\beta h_j)$ of the quadratic action contributes
+$(-\pa)^\alpha(w\pa^\beta h_j)$ to row $i$ and
+$(-\pa)^\beta(w\pa^\alpha h_i)$ to row $j$. This rule also applies for
+$i=j$.
+
+In the auxiliary rows in their original order, solve for
+$\tau,h_{ux},h_{uy},h_{uu}$, respectively. Their successive Einstein
+pivots are
+\begin{equation}\label{piv}
+ q^{-2}p^2\, (s^2,\,-1,\,-1,\,s^2).
+\end{equation}
+For instance the $uu$ variation reads the $vv$ Ricci equation and
+depends only on the transverse trace. At zero trace the mixed equations
+give the divergence of $e$ with a conformal connection. If
+$\eta_i=q_i/q$, the free solution $U_0\psi$ has
+\begin{align}
+ \tau^{(0)}&=0,\qquad
+ h_{ui}^{(0)}=-q^2p^{-1}\big(\pa_j e_{ij}+2t_je_{ij}\big),\label{freevec}\\
+ h_{uu}^{(0)}&=\frac{q^4}{s^2p^2}\left[
+ \pa_i\pa_j e_{ij}+2(t_i+\eta_i)\pa_j e_{ij}
+ +2(\pa_i t_j+2t_i\eta_j-\eta_i\eta_j)e_{ij}\right].\label{freeuu}
+\end{align}
+Here and below repeated transverse indices in coordinate formulas are
+contracted with $\delta_{ij}$. The term $\pa_i t_j$ retains its actual
+chart derivative. In the stereographic chart its trace-free contraction
+can be replaced by $t_i t_j e_{ij}$, a simplification that fails for
+general polar data.
+
+\ssec{The free generator}
+For any transverse vector $w$ set $w\times\pa=w_x\pa_y-w_y\pa_x$
+and define $t\times\eta$ similarly. Substitution of
+\eqref{freevec}--\eqref{freeuu} into the two physical rows yields
+$2s^2p\,\Ein\psi$ with
+\begin{align}
+ \Ein&=\pa_u-\frac{\Phi}{2q^2}p
+                 +\frac{q^2}{2s^2p}\big(\mathcal D\,\id+4\mathcal A J\big),
+                 \label{free}\\
+ \mathcal D&=\Delta+2\eta\cdot\pa+2Ls^2-4|t|^2+8t\cdot\eta,\qquad
+ \mathcal A=(t-\eta)\times\pa+t\times\eta .\label{Dfree}
+\end{align}
+The normalization is left division by $2s^2p$. In particular the
+coefficient $-\Phi/(2q^2)$ sits to the left of the final $p$.
+The profile appears only as $-fp/(2q)$. With $q=s=1$ the equation
+reduces to $\pa_u-fp/2+\Delta/(2p)$ acting on each shear.
+The terms involving $J$ in the general chart account for the rotation of
+the transverse components. They must be kept in the commutator calculation.
+
+\ssec{Successive lifts and a second derivation}
+For a six-row array use the subscripts $\mathrm a$ and $\mathrm p$ for
+its auxiliary and physical projections. Write the lifted field through
+second order as $(U_0+U_1+U_2)\psi$, where $U_1,U_2$ have vanishing
+physical projection. Solve at each order with the same four pivots,
+\begin{equation}\label{lifts}
+ (\mathsf A U_0)_{\mathrm a}=0,\qquad
+ (\mathsf A U_1)_{\mathrm a}=-(\mathsf B U_0)_{\mathrm a},\qquad
+ (\mathsf A U_2)_{\mathrm a}=-(\mathsf B U_1)_{\mathrm a}.
+\end{equation}
+These equations are operator equations, so composition differentiates
+everything to its right. The two corrections before time reduction are
+\begin{equation}\label{schur}
+ P_j=(2s^2p)^{-1}
+    (\mathsf A U_j+\mathsf B U_{j-1})_{\mathrm p},\qquad j=1,2 .
+\end{equation}
+There is a shorter expression for the same rows. Since the auxiliary
+part of each sum vanishes, its physical projection equals its pullback by
+$U_0^*$. Symmetry gives $U_0^*\mathsf A U_j=0$ for $j>0$. Thus
+\begin{align}
+ 2s^2pP_1&=U_0^*\mathsf B U_0,\label{short1}\\
+ 2s^2pP_2&=U_0^*\mathsf B U_1=-U_1^*\mathsf A U_1 .\label{short2}
+\end{align}
+The last equality uses the middle equation of \eqref{lifts}, since
+$U_1^*$ sees only auxiliary rows. This explains why the sign can be
+read from the mixed block once the trace response vanishes.
+
+In a general action $P_j$ can contain $\pa_u$. To fix the perturbative
+branch, right-divide by the monic evolution equation. For a row $P$
+denote the time-free remainder by $\operatorname{rem}_{\Ein}P$,
+so $P=Q\Ein+\operatorname{rem}_{\Ein}P$. The coefficient of the
+largest time derivative determines the next term of $Q$. Continuing
+strictly decreases the time order. Our prescription is
+\begin{align}
+ V_1&=\operatorname{rem}_{\Ein}P_1,\qquad
+ V_{33}=\big[\operatorname{rem}_{\Ein+V_1}(P_1+P_2)\big]_{\deg_g=2}.
+ \label{remainder}
+\end{align}
+The degree counts the two real couplings together. Reducing $P_2$ alone
+against $\Ein$ could miss the effect of corrected evolution in $P_1$.
+For the tuned density the two rows already have no time derivatives
+after \eqref{schur}. This is checked before invoking \eqref{remainder}.
+
+\ssec{Recovery of the omitted equations}
+For the full linearized Euler tensor $E^{ab}$ on a background solution,
+diffeomorphism invariance implies $\nabla_a E^{ab}=0$. Once the six
+equations hold, only components with a $v$ slot can survive.
+The inverse metric gives $\Gamma^a_{av}=0$ after summation,
+$\Gamma^a_{vv}=0$ and $\Gamma^i_{vj}=0$ for $i=u,x,y$ and
+$j=v,x,y$. Also $\Gamma^u_{vu}=0$. The divergence with $b=u$ first
+gives $pE^{vu}=0$. After this component is eliminated the two transverse
+divergences give $pE^{vi}=0$. The last equation is $pE^{vv}=0$.
+Each conclusion that a component vanishes uses the same formal inverse.
+This Bianchi argument explains precisely where an independent zero-mode
+analysis would be needed.
+
+\section{Two cubic insertions}\label{factor}
+\ssec{Spin derivatives}
+We now state the reduced result in terms of four complex fields. The
+normalization of the curvature is chosen to simplify the variation of the
+quadratic invariants. Put
+\begin{align}
+ T&=t_x+\ii t_y,\qquad
+ W=\frac{q_x+\ii q_y}{qs},\qquad \Psi=\frac{F}{q^3s^2},\label{Psi}\\
+ \Lop_n&=\tfrac12(\pa_x+\ii\pa_y)-nT,\qquad
+ D=\frac{\Lop_2 F}{q^3s^3}-\frac12 W\Psi,\qquad U=\overline W\Psi .
+ \label{DU}
+\end{align}
+The $U$ without subscript is a complex scalar. A subscript on $U_j$
+denotes a lift. Although $\Lop_2 F=F_x-2TF$ by \eqref{anti}, one
+cannot in general replace the derivative part of the next $\Lop_n$ by
+$\pa_x$. It acts also on $T$.
+
+\begin{theorem}[Cubic evolution]\label{main}
+On the chart \eqref{metric} with the data \eqref{back} in the classified
+representatives or the polar chart, use \eqref{tuning}, \eqref{shear}
+and the null calculus of Sec.~\ref{reduce}. The equation through degree
+two at $K=0$ is $(\Ein+V_1+V_{33})\psi=0$ modulo higher cubic orders,
+where
+\begin{align}
+ V_1&=-\frac{12p}{qs^4}H(g\Lop_3\Lop_2F),\label{V1}\\
+ V_{33}&=-72q^2p^3R(g)\matM R(g)^\T,\label{V2}\\
+ \matM&=\left(|D|^2+\frac{|U|^2}{4}\right)\id-H(DU).
+ \label{M}
+\end{align}
+The two eigenvalues of $\matM$ are $(|D|\pm |U|/2)^2$.
+\end{theorem}
+
+\ssec{A factorization before solving the last constraint}
+We give the intermediate identities underlying the coefficient calculation.
+Define
+\begin{equation}\label{N}
+ \N=H(D)-\tfrac12R(\overline U),\qquad
+ \xi=(\eta_x+\ii\eta_y)=sW .
+\end{equation}
+For a complex quantity $z$ in a column product let $[z]$ mean its real
+two-vector. Since $[z][w]^\T=(H(zw)+R(z\bar w))/2$, the equivalent
+unscaled expression is
+\begin{equation}
+ q^3s^3\N=H(\Lop_2F)-[\xi][F]^\T .\label{dyadN}
+\end{equation}
+Thus a derivative of the wave and a derivative of the warp factor enter
+the mixed constraints by quite different real maps.
+
+\begin{lemma}[Projected Hessian identities]\label{inter}
+With the above normalizations the first auxiliary response has
+\begin{equation}\label{aux}
+ \tau^{(1)}=0,\qquad
+ \binom{h_{ux}^{(1)}}{h_{uy}^{(1)}}=12q^2s\,\N R(g)^\T p\psi .
+\end{equation}
+On the free lift the cubic pullback is
+\begin{equation}\label{proj}
+ U_0^*\mathsf B U_0=-\frac{24}{qs^2}H(g\Lop_3\Lop_2 F)p^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}[Coefficient proof]
+Take the Euler derivative of \eqref{cubicdensity} with the volume
+restored and insert \eqref{freevec}--\eqref{freeuu}. The $uu$ row
+vanishes. The two $ui$ rows of $\mathsf B U_0$ are
+\begin{equation}\label{source}
+ \frac{12}{q^3s^2}\left[
+ \begin{pmatrix}
+  \Re Z_2&\Im Z_2\\\Im Z_2&-\Re Z_2
+ \end{pmatrix}
+ -\begin{pmatrix}\eta_x\Re F&\eta_x\Im F\\
+                  \eta_y\Re F&\eta_y\Im F\end{pmatrix}
+ \right]R(g)^\T p^3,\qquad Z_2=\Lop_2F .
+\end{equation}
+Dividing by the negative pivots in \eqref{piv} with the sign in
+\eqref{lifts} gives \eqref{aux}. For the physical projection, pair the
+six Euler rows against the free test lift, moving derivatives off the
+test shear. With $\delta_+=(\pa_x+\ii\pa_y)/2$, the complex coefficient
+inside $H$ after taking out $-24g/(qs^2)$ in complex notation is
+\begin{equation}
+ F_{xx}-5TF_x+(6T^2-2\delta_+T)F=\Lop_3\Lop_2 F .\label{expanded}
+\end{equation}
+Here $\delta_+ F_x=F_{xx}$ and the derivative of the product $TF$
+contributes both $T F_x$ and $(\delta_+T)F$.
+
+For reproducibility, the finite expansions giving \eqref{source} and
+\eqref{proj} are checked as follows. Keep $q,s$ as Laurent generators,
+$v$ polynomial, and form independent scalar jets of $f,f_x$ with only
+$u,y$ derivatives. For each further $x$ derivative of $f_x$ replace the
+pair by $-f_{yy}-2Ls^2f$, differentiating the entire right side for
+the remaining indices. Reduce $q$ by \eqref{qs}, and $t$ by
+\eqref{ts} or \eqref{polarjets}. The remaining time derivatives of
+$q,q_x,q_y$ are free. Use the same rules in each factor of \eqref{Y}
+and apply \eqref{order} at every composition. Collect by field, four
+derivative orders, Laurent powers, power of $v$ and sorted scalar jets.
+Subtracting the proposed arrays leaves the empty dictionary in each
+entry. The mixed rows are tested after the invertible pivots, and
+\eqref{proj} after the invertible normalization in \eqref{short1}.
+The supplementary programs \texttt{geometry.py}, \texttt{check.py}
+and \texttt{lift.py} implement these steps. The adjoint pullback in
+\texttt{alternate.py} checks the projection using a second curvature
+variation. These are polynomial comparisons on the full jet data.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Equation \eqref{short1} and the lemma give \eqref{V1}.
+On an auxiliary vector of zero transverse trace the restriction of the
+Einstein quadratic form has only the $ui$ block $-q^{-2}p^2\id$.
+In particular $h_{uu}^{(1)}$ drops out of \eqref{short2}. Set
+$N_g=\N R(g)^\T$. As $p$ annihilates its coefficients, the mixed part
+of $U_1^*$ is $-12q^2s N_g^\T p$. Therefore
+\begin{equation}
+ -U_1^*\mathsf A U_1=-144q^2s^2N_g^\T N_g\,p^4 .
+\end{equation}
+The normalization $2s^2p$ leaves the factor $-72q^2p^3$.
+For the matrix product use
+$H(D)R(\overline U)=R(U)H(D)=H(DU)$. Both cross terms have the
+same sign, and $\N^\T\N=\matM$. This also explains the conjugation
+in \eqref{N}. Finally $H(DU)$ is traceless and squares to $|DU|^2\id$.
+Its two characteristic roots give the claimed squares, including when
+$DU=0$.
+\end{proof}
+
+\ssec{Polarizations and degeneracies}
+For $Z=\Lop_3\Lop_2 F$ the two eigenvalues of $H(gZ)$ are $\pm|gZ|$.
+A real unit vector at angle $\varphi$ is sent to one at
+$\arg(gZ)-\varphi$ times this modulus. The positive eigenline has
+angle $\arg(gZ)/2$ modulo $\pi$. The traceless term at second order
+instead involves $H(g^2DU)$, since $R(g)H(w)R(g)^\T=H(g^2w)$.
+The eigenframes need not coincide. The orientation affects these
+statements about eigenvectors even when the unordered spectra agree.
+
+The invariants of the inner square are
+\begin{equation}
+ \tr\matM=2|D|^2+|U|^2/2,\qquad
+ \det\matM=(|D|^2-|U|^2/4)^2 .\label{det}
+\end{equation}
+At $|D|=|U|/2\ne0$ one direction lies in the kernel of the mixed
+response. Both directions do so precisely at $D=U=0$ for $g\ne0$.
+Positivity here is an ordering of real coefficient matrices after
+removing the displayed common differential factor. There is no order
+relation on $p^3$ implicit in this assertion. The full reduction has
+no separate $L|\Psi|^2$ contact. Curvature enters the fields and their
+differentiation rules.
+
+In the Cartesian pp wave $W=T=0$ so $D=F_x$, $U=0$.
+The quadratic correction is then proportional to the identity.
+For the harmonic profile $f=\Re[(x+\ii y)^3]/6$ one finds
+$F=x-\ii y$, $D=1$ and $\Lop_3\Lop_2F=0$. The linear transport
+vanishes while the second insertion survives. By contrast a transverse
+quadratic harmonic polynomial gives constant $F$ and neither insertion
+survives. These examples distinguish the number of transverse
+derivatives from the degree in the cubic interaction.
+
+\ssec{Separate polar specialization}
+Within \eqref{polarjets} set
+\begin{equation}\label{polar}
+ q=h=c,\quad c_x=c^2-1,\quad s_x=cs,\quad Ls^2=1-c^2,\quad c_y=0 .
+\end{equation}
+Then $\kappa=L$ by \eqref{Phi}. Here $W=(c^2-1)/(cs)$ is real and
+\begin{align}
+ U&=\frac{c^2-1}{cs}\Psi,\qquad
+ D=\frac{F_x}{c^3s^3}+\frac{1-5c^2}{2cs}\Psi,\label{polarD}\\
+ \Lop_3\Lop_2F&=F_{xx}-5cF_x+(1+5c^2)F .\label{polarL}
+\end{align}
+In particular $\delta_+ c=c_x/2$ whereas $\delta_+F=F_x$.
+Using $c_x$ for the former would change the angular dependence of
+the shock below. Relations \eqref{polarD}--\eqref{polarL} follow
+directly from \eqref{DU} and \eqref{expanded}. The polar computation
+of the full Hessian uses \eqref{polarjets} before these substitutions,
+providing a check independent of specialization of stereographic
+derivatives.
+
+\section{Quartics and higher algebraic powers}\label{quartic}
+\ssec{Two invariant variations}
+Let $B_\Psi=([\Psi],[J\Psi])$ be the matrix of columns, where $J\Psi$
+means $\ii\Psi$ in complex notation. Thus $B_\Psi=R(\Psi)$.
+The variations of the two Weyl scalars are particularly simple,
+\begin{equation}\label{inv}
+ \binom{\delta I_C}{\delta P_C}
+ =8\binom{\tr_6(CY)}{\tr_6({\star C}Y)}
+ =4B_\Psi^\T p^2\psi .
+\end{equation}
+Only the reverse of the nonzero block in \eqref{weylblock} can
+contribute to these traces. Its trace-free part follows from
+$\delta R_{vivj}=-p^2h_{ij}/2$ in light-cone gauge, with trace terms
+removed. Raising the first pair for the $ui,vj$ component gives
+$-p^2 e_{ij}/(2q^2)$. Contracting with \eqref{weylblock} uses
+$\tr(H(z)H(w))=2\Re(z\bar w)$. The dual rotates the first column
+by $J$ with the stated orientation. Neither the half-trace nor a mixed
+component contributes to \eqref{inv}.
+
+\begin{theorem}[Einstein plus quartics]\label{thquart}
+With $\mathcal C_3=0$ the linearized shear equation at arbitrary
+$a,b,d$ is $(\Ein+V_4)\psi=0$, with
+\begin{equation}\label{V4}
+ V_4=16q^2p^3 B_\Psi K B_\Psi^\T .
+\end{equation}
+The real coefficient after division by $16q^2p^3$ is positive
+semidefinite on every wave precisely when
+\begin{equation}\label{cone}
+ a\ge0,\qquad b\ge0,\qquad d^2\le4ab .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Both background scalars vanish identically, so only products of their
+first variations contribute. The quadratic density is
+\begin{equation}
+ 16q^2s^2(p^2\psi)^\T B_\Psi K B_\Psi^\T(p^2\psi).
+\end{equation}
+All four auxiliary rows and columns vanish in this Hessian. Varying
+the two identical slots gives $32q^2s^2B_\Psi K B_\Psi^\T p^4$.
+There are no time derivatives and the free constraint solution is
+unchanged. Dividing by $2s^2p$ proves the formula without a series
+expansion in $K$.
+
+Since $B_\Psi^\T B_\Psi=|\Psi|^2\id$, any point with nonzero curvature
+tests both eigenvalues of $K$. Such points occur, for example, on a
+Cartesian wave with nonzero constant $F$. The principal minors of
+$K$ give \eqref{cone}. For $a>0$ the same conclusion follows from
+$a(X+dY/(2a))^2+(b-d^2/(4a))Y^2$. If $a=0$, testing both signs of
+$X$ for fixed nonzero $Y$ forces $d=0$ and leaves $b\ge0$.
+\end{proof}
+
+For $K$ proportional to the identity the two shifts from \eqref{V4}
+are equal. On the nonzero boundary $d^2=4ab$ of the cone, one
+polarization can see zero quartic response even though the other sees
+a strictly positive coefficient. The phase of $\Psi$ rotates the
+two axes. The result is consistent with the earlier propagation and
+amplitude sign conditions in Refs.~\cite{gruz,bcr}. It is exact for
+the Einstein-plus-quartic linearization. We make no arbitrary-strength
+claim for the mixed theory.
+
+\ssec{Where the algebraic series ends}
+\begin{proposition}\label{boost}
+A scalar contraction of $n\ge5$ Weyl tensors, metrics and volume
+tensors, including arbitrary dualizations and \emph{without covariant
+derivatives of curvature}, has zero quadratic action on the background.
+\end{proposition}
+\begin{proof}
+Use a moving null frame adapted at zeroth order to the repeated
+principal null direction. A boost rescales the two null legs
+reciprocally. Each background Weyl factor has weight $-2$.
+Antisymmetry permits at most one copy of a given null leg in each
+pair, so a varied factor has weight at most $+2$, even at second
+variation. In the moving frame the contraction tensors have weight
+zero. The largest possible weights with two first variations or one
+second variation are, respectively,
+\begin{equation}
+ -2(n-2)+4,\qquad -2(n-1)+2 .
+\end{equation}
+Both are negative for $n\ge5$. No weight-zero contraction can result.
+Variations of the volume density multiply scalar coefficients that
+vanish already at lower order.
+\end{proof}
+At $n=4$ the two first variations can reach zero weight, exactly the
+case realized in \eqref{inv}. Derivative indices can carry additional
+weight, so this counting argument leaves open interactions with
+covariant derivatives. The scalar boxes in the next section illustrate
+why the distinction matters.
+
+\section{An obstruction in a finite operator basis}\label{basis}
+\ssec{The space being tested}
+All comparisons in this section are made in the same shear variable
+and at second order in the cubic couplings. Write $\mathfrak R$ for
+the linear response to one contact density, after the free constraint
+solve, the normalization of \eqref{schur} and right division by $\Ein$.
+Use the background scalar wave operator
+\begin{equation}
+ \Box z=(q^2s^2)^{-1}\pa_a(q^2s^2\gmet^{ab}\pa_b z).
+\end{equation}
+Since the background invariants vanish, no variation of $\Box$ occurs
+in the quadratic part of a scalar box contact. Equivalently replace
+one of the two invariant variations in the quartic pairing by its
+scalar box, symmetrizing the mixed term under the integral.
+
+Our ten compensators, with independent constant real weights, are
+the following operators, written in groups to display their origin,
+\begin{align}
+ &L\,\mathfrak R(I_C^2),\quad L\,\mathfrak R(P_C^2),\quad
+ L\,\mathfrak R(I_C P_C),\label{ten1}\\
+ &\mathfrak R(I_C\Box I_C),\quad \mathfrak R(P_C\Box P_C),\quad
+ \mathfrak R(I_C\Box P_C),\label{ten2}\\
+ &[\Ein,p^4 z w^\T],\qquad z,w\in\{[\Psi],[J\Psi]\}
+       \quad\text{(all four ordered pairs)}.\label{ten3}
+\end{align}
+Thus the commutators $[G,p^4zw^\T]$ use $G=\Ein$ of \eqref{free}.
+The enlarged family adds the three unweighted contacts
+\begin{equation}\label{ten4}
+ \mathfrak R(I_C^2),\qquad \mathfrak R(P_C^2),\qquad
+ \mathfrak R(I_C P_C).
+\end{equation}
+The distinction between the two families is useful when comparing
+identities at variable curvature. At fixed $L$ the two groups of
+algebraic contacts can become proportional.
+
+To see the scope of \eqref{ten3}, decompose a real endomorphism of
+the shear plane into the identity, $J$ and a symmetric trace-free
+matrix. The four dyads span, with constant coefficients, the four
+quadratic expressions
+\begin{equation}
+ |\Psi|^2\id,\qquad |\Psi|^2 J,\qquad H(\Psi^2),\qquad H(\ii\Psi^2).
+\end{equation}
+The sum and difference of the two diagonal dyads give the first and
+third expressions, and the antisymmetric and symmetric combinations
+of the cross dyads give the other two up to sign. This count refers
+to a single undifferentiated curvature field and the prescribed
+power of $p$. It imposes a real restriction on the changes of variables.
+
+\begin{theorem}[Three coefficient rows]\label{obstruct}
+For $g\ne0$, no linear combination of \eqref{ten1}--\eqref{ten4}
+cancels $V_{33}$ on all the local waves at a fixed allowed $L$. The
+same obstruction holds for $u$-independent data.
+\end{theorem}
+\begin{proof}
+After eliminating $f_{xx}$, write $a_0=f_{yy}$, $b_0=f_{yyy}$.
+Take in the first physical equation the coefficients of
+\begin{equation}\label{three}
+ a_0 b_0 p^3\pa_y\psi_1,\qquad
+ a_0 b_0 p^3\pa_x\psi_2,\qquad
+ b_0^2p^3\psi_1 .
+\end{equation}
+Multiply each by $q^4s^6$, keeping all powers of the background
+variables. These are independent tests. For example analytic data
+for $f,f_x$ along a line of constant $x$ prescribe the $y$ jets of
+$f$ there. The equation solved for $f_{xx}$ has an analytic
+noncharacteristic Cauchy problem locally. The data can be chosen
+independent of $u$.
+
+For these coefficients the pieces of $[F],[F_x],[F_y]$ of highest
+profile order are
+\begin{equation}
+ Z=(-a_0,0)^\T,\qquad Z_x=(0,-b_0)^\T,\qquad
+ Z_y=(-b_0,0)^\T .
+\end{equation}
+Here the subscript denotes the projected derivative before dropping
+the other jets. By \eqref{anti} the components of $F$ are harmonic.
+In the commutator the Laplacian in \eqref{free} differentiates the
+dyad once in each first-derivative row and gives half its Laplacian
+in the last row. For $z=w=[\Psi]$ this yields the entries
+\begin{equation}
+ (Z_y Z^\T+Z Z_y^\T)_{11},\quad
+ (Z_x Z^\T+Z Z_x^\T)_{12},\quad
+ (Z_x Z_x^\T+Z_y Z_y^\T)_{11}.
+\end{equation}
+Terms from differentiating $q,s$ instead of $F$ lack a required
+profile derivative. Lower-order transport cannot place one $b_0$
+in each factor or one $b_0$ next to a derivative of the shear.
+The same reasoning applies to rotated columns.
+
+For a scalar box the free wave equation removes the second derivatives
+of the shear at principal order. The cross derivative supplies
+$32Z\,Z_i^\T$ in the rescaled first-derivative rows of the even box,
+using the $16$ in \eqref{V4} and the two terms in the product rule.
+The undifferentiated first factor prevents a $b_0^2$ term. Algebraic
+contacts miss all three rows. Finally only $|D|^2$ in \eqref{M}
+can supply $b_0^2$, and the two rotations then give $|g|^2\id$.
+The resulting nonzero columns are displayed in Table~\ref{tabdual}.
+The coefficient extraction in \texttt{obstruction.py} retains
+the lower-order terms as well and checks the same projection.
+
+\begin{table}[htbp]
+\caption{\label{tabdual}Coefficients of \eqref{three} after rescaling.
+The two dyad headings denote commutators. Every compensator omitted
+from the table has three zero entries.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Row & $I_C\Box I_C$ & $\Psi\Psi^\T$ & $(J\Psi)(J\Psi)^\T$ & $V_{33}$\\
+\midrule
+$a_0b_0p^3\pa_y\psi_1$ &32&2&0&0\\
+$a_0b_0p^3\pa_x\psi_2$ &32&1&$-1$&0\\
+$b_0^2p^3\psi_1$      &0&1&1&$-72|g|^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Apply the functional $(1,-1,-1)$ to these columns. Its value on the
+compensators is zero, while its value on the cubic pair is
+\begin{equation}\label{witness}
+ 72(c_3^2+\cx^2).
+\end{equation}
+No time derivative or specialized value of $L$, $t_i$ or $q_i$ is
+used. For real couplings the result follows.
+\end{proof}
+
+\ssec{Ranks and a change of completion}
+For a second test place the full rational coefficient arrays side by
+side. Each row is indexed by the output component and an ordered
+differential monomial. In the Cartesian case set $q=s=1$ and
+suppress their derivatives and $L$. In the flat Kundt case set $L=0$
+and retain the allowed variable warp data. The general array keeps
+$L$ formal. For each family append the even square, the odd square
+and the mixed cubic coefficient as separate targets. Rational
+elimination finds a row functional with target values $(1,1,0)$ and
+zero on the compensators. Solving on pivot columns and evaluating on
+all original columns verifies that statement without a projection
+ambiguity.
+
+\begin{table}[htbp]
+\caption{\label{ranks}Rational ranks before and after adjoining the
+even cubic square. The same ranks occur with static data and in both
+jet calculations. These are ranks across families of jets.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Family & Ten compensators & Thirteen compensators\\
+\midrule
+Cartesian pp waves & $5\to6$ & $8\to9$\\
+Flat Kundt jets     & $7\to8$ & $10\to11$\\
+General jets        & $10\to11$ & $13\to14$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rank gain in Table~\ref{ranks} confirms independence across each
+family. The three-row calculation additionally treats a choice of
+curvature held fixed before taking coefficients. A useful control is
+provided by dropping both Ricci terms in \eqref{tuning}. The linear
+answer stays fixed and the quadratic difference is exactly
+\begin{equation}\label{plain}
+ V_{33}^{\mathrm{plain}}-V_{33}=
+ -\frac38\,\mathfrak R\big[(c_3I_C+\cx P_C)(\Box+4L)
+                                  (c_3I_C+\cx P_C)\big].
+\end{equation}
+This equality is checked on the complete reduced rows, including
+derivative terms outside the support of \eqref{V2}. The cross contact
+has twice the product of the couplings because the scalar box is
+formally symmetric. The right side belongs to the tested span. Thus
+the projection discards a real completion dependence while retaining
+the obstruction.
+
+There is no obstruction here to a coincidence on a particular
+profile. Transformations involving derivatives of the background,
+more general first-order changes, and nonlocal endpoint changes are
+outside the test. For instance let $\Ein=\pa_u+A(u)$ and let
+$\mathcal U(u,t)$ solve its free evolution for smooth data on a region
+where the propagator exists. Then
+\begin{equation}
+ O(u)=-\int_{u_0}^u\mathcal U(u,t)V_{33}(t)\mathcal U(t,u)\dd t
+\end{equation}
+formally satisfies $[\Ein,O]=-V_{33}$ by differentiating both
+propagators and the upper limit. It depends on the intervening
+trajectory and changes the outgoing variable. The locality and
+endpoint qualifications are therefore substantive.
+
+\section{The equal-source de Sitter impulse}\label{shock}
+\ssec{Choosing the solution of the profile equation}
+Set $L=\ell^{-2}>0$ and use the north polar chart
+\begin{equation}\label{sphere}
+ c=\cos\theta,\quad s=\ell\sin\theta,\quad
+ x=\log\tan(\theta/2)=-\art c,\quad y=\phi,\qquad 0<\theta<\pi/2 .
+\end{equation}
+Then $\mathrm d\theta/\mathrm dx=\sin\theta$, giving \eqref{polar}.
+The full wavefront used to specify source strengths is a round
+sphere. The coordinate chart of the metric excludes the source poles
+and $c=0$. Fixing a hemisphere also fixes the sign in a square root
+used below.
+
+Extract a unit-integral pulse in $u$ and denote its integrated profile
+by $f$. The equal-pole representative is
+\begin{equation}\label{green}
+ f=A(-xc-1)=A\,E(\theta),\qquad E(\theta)=c\art c-1 .
+\end{equation}
+This is the real Legendre function of the second kind of degree one
+on the open interval in $c$. The geometry goes back to Hotta and
+Tanaka~\cite{ht}. For matching and for the two polar sources see
+Sfetsos~\cite{sf}, Podolsk\'y and Griffiths~\cite{pg} and
+Podolsk\'y and Ortaggio~\cite{po}, in particular Eq.~(7) of the
+last reference.
+
+With delta functions normalized against unit-sphere area, the
+distributional equation for the profile alone is
+\begin{equation}\label{flux}
+ (\Delta_{S^2}+2) E=-2\pi(\delta_N+\delta_S).
+\end{equation}
+Indeed, away from the poles $f_{xx}+2(1-c^2)f=0$.
+Near the north pole $E=-\log\theta+\log 2-1+o(1)$ and the limiting
+outgoing flux from a small cap is $-2\pi$. Evenness in $c$ gives
+the same flux at the south pole. The potential term has vanishing
+integral over a shrinking cap. The sum of the two point sources is
+orthogonal to all degree-one harmonics, as required by the kernel on
+the sphere.
+
+A smooth global homogeneous solution is a degree-one harmonic.
+Its trace-free Hessian vanishes, so it leaves $F$ unchanged. In the
+axisymmetric sector it is $B_0c$ for a constant $B_0$.
+Equation \eqref{green} fixes $B_0=0$ by reflection symmetry.
+One can also check this freedom directly,
+\begin{equation}
+ F=-cf_x-(1-c^2)f=A,\qquad
+ -c\,\pa_x(B_0c)-(1-c^2)B_0c=0 .\label{constant}
+\end{equation}
+A constant added to $f$ would fail the homogeneous equation.
+The freedom relevant to the flat reference will instead come from
+the small-angle limit of $B_0c$.
+
+\ssec{The smooth quadratic response}
+Before taking the impulse, consider the smooth transverse profile
+\eqref{green} at a given $u$. Its amplitude may be a smooth function
+of $u$. Equations \eqref{constant} and \eqref{polarD} give
+\begin{equation}
+ D=\frac{A(1-5c^2)}{2c^4s^3},\qquad
+ U=\frac{A(c^2-1)}{c^4s^3}.
+\end{equation}
+The inner matrix is diagonal for the chosen meridian frame, and
+\begin{equation}\label{smoothev}
+ \matM=\frac{A^2}{c^8s^6}
+      \begin{pmatrix}(3c^2-1)^2&0\\0&4c^4\end{pmatrix}.
+\end{equation}
+The eigenvalue ordering exchanges at $c^2=1/5$ in the open interval.
+One eigenvalue vanishes at $c^2=1/3$, where the other is nonzero.
+Figure~\ref{smoothfig} separates these two effects. The common
+prefactor is singular at chart boundaries and has been removed in
+the plot.
+
+\input{points.tex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=6.9cm,y=1.04cm]
+\foreach \y in {0,1,2,3,4}{
+ \draw[guide] (0,\y)--(1,\y);
+ \node[left,slate] at (0,\y){$\y$};}
+\foreach \x/\t in {0/0,.2/{1/5},.4/{2/5},.6/{3/5},.8/{4/5},1/1}
+ \draw[axis] (\x,0)--++(0,-.07) node[below]{$\t$};
+\draw[axis] (0,4.1)--(0,0)--(1,0);
+\draw[curve] plot coordinates {\pointsSmoothA};
+\draw[second] plot coordinates {\pointsSmoothB};
+\node[anchor=west,physnavy] at (0,4.48) {(a) Reduced eigenvalues};
+\node[physnavy] at (.39,3.10) {$(3c^2-1)^2$};
+\draw[curve] (.18,3.1)--(.24,3.1);
+\node[wine] at (.318,2.52) {$4c^4$};
+\draw[second] (.18,2.52)--(.24,2.52);
+\node at (.5,-.83) {$c^2$};
+\end{scope}
+\begin{scope}[shift={(8.35cm,0)},x=14.75cm,y=6.5cm]
+\foreach \y in {0,0.2,0.4,0.6}{
+ \draw[guide] (0,\y)--(.4,\y);
+ \node[left,slate] at (0,\y){$\y$};}
+\draw[axis] (0,.64)--(0,0)--(.4,0);
+\foreach \x/\t in {0/0,.1/{1/10},.2/{1/5},.333333/{1/3},.4/{2/5}}
+ \draw[axis] (\x,0)--++(0,-.011) node[below]{$\t$};
+\begin{scope}
+\clip (0,0) rectangle (.4,.64);
+\draw[curve] plot coordinates {\pointsZoomA};
+\draw[second] plot coordinates {\pointsZoomB};
+\end{scope}
+\node[anchor=west,physnavy] at (0,.717) {(b) Crossing and zero};
+\draw[slate] (.2,.16)--(.208,.394) node[above,fill=white,inner sep=1pt]{crossing};
+\draw[slate] (.333333,0)--(.333333,.13) node[above,fill=white,inner sep=1pt]{zero};
+\fill[slate] (.2,.16) circle (1.7pt);
+\fill[physnavy] (.333333,0) circle (1.7pt);
+\node at (.2,-.133) {$c^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{smoothfig}Smooth equal-pole profile. The curves are
+the eigenvalues of $c^8s^6\matM/A^2$ continued as polynomials to the
+endpoints. The right panel enlarges the small-$c^2$ region. The
+crossing preserves rank, whereas the zero removes one direction of
+the mixed response.}
+\end{figure}
+
+For a sequence of pulses $w_\delta(u)=\delta^{-1}w(u/\delta)$
+with smooth compactly supported $w$ of integral one, a quadratic
+term in the profile contains $w_\delta^2$. Its integral grows as
+$\delta^{-1}\int w^2$. Consequently \eqref{smoothev} cannot be used
+as a finite second-order jump for an ideal impulse. The same issue
+appears in \eqref{V4}. We differentiate in the source strength at
+zero before taking the width to zero.
+
+\ssec{Integration and rotation}
+At linear order \eqref{constant} implies
+\begin{equation}\label{raise}
+ \Lop_2F=-2cA,\qquad
+ \Lop_3\Lop_2F=(-c_x+6c^2)A=(1+5c^2)A .
+\end{equation}
+Work at fixed transverse position through the crossing.
+The smooth free propagation can be removed by evolving to and from
+the center of the pulse. At first order the perturbation is a single
+integral of the conjugated profile operator against $w_\delta$.
+For smooth test data away from the poles and equator, continuity of
+that conjugation at the crossing leaves its value at the center.
+Equivalently one can integrate the singular transport coefficient
+of the linearized equation. This step assumes the local characteristic
+comparison in the chosen coordinates.
+
+For $\pa_u+B\pa_v$ the ray equation is $\mathrm dv/\mathrm du=B$.
+By \eqref{free}, \eqref{V1} and \eqref{raise} the integrated matrix
+of chart displacements is
+\begin{equation}\label{chart}
+ \Delta v_{\rm chart}
+ =-\frac{A}{2c}\left[E(\theta)\id+
+                    \frac{24(1+5c^2)}{s^4}H(g)\right].
+\end{equation}
+The eigenvalues of $H(g)$ are $\pm |g|$. Interchanging their names
+has no physical effect. Define the rotated shift with our source
+and light-cone normalization by
+\begin{equation}\label{impulse}
+ \shift_\pm=-2c\,\Delta v_{{\rm chart},\pm}
+ =A\left[c\art c-1\ \pm\
+       \frac{24(1+5c^2)|g|}{\ell^4\sin^4\theta}\right].
+\end{equation}
+All shifts in \eqref{chart}--\eqref{impulse} denote their terms linear
+in $A$. The quartic interaction does not enter at this order.
+
+To relate this convention to the Einstein geodesic calculation, use
+$\rho=\ell\sin\theta$ in the role of the transverse areal coordinate
+of Refs.~\cite{bmr,mr}. In the notation of Bittermann, McLoughlin and
+Rosen, Eqs.~(4.8)--(4.10), the profile is $4cE$ and the raw shift
+is $2Gp_u(4cE)/(4c^2)$. The rotation of McLoughlin and Rosen,
+Eqs.~(9)--(13), multiplies the jump by
+$\sqrt{1-\rho^2/\ell^2}=c$ on the north patch. Their resulting
+Einstein jump is $2Gp_u E$, with the opposite sign for the boundary
+angle in their convention. This accounts for the impact-dependent
+factor in \eqref{impulse}. The remaining $-2$ converts the light-cone
+and profile conventions used here. Matching the bracket does not
+independently calibrate $A$ as an absolute momentum. The nonnegative
+square root is $|c|$ on extension across hemispheres.
+
+For $Ag\ne0$ it is convenient to name the half-separation
+\begin{equation}\label{half}
+ \mathcal B(\theta)=\frac{|\shift_+-\shift_-|}{2|Ag|}
+       =\frac{24(1+5c^2)}{s^4}.
+\end{equation}
+The full polarization separation is $2|Ag|\mathcal B$. A homogeneous
+addition $B_0c$ adds precisely $B_0c$ to both rotated shifts, with no
+change to \eqref{half}. This is one reason to report the separation
+as well as the two signed quantities.
+
+\section{Distance, reference and angular thresholds}\label{arc}
+\ssec{Two ways of holding an impact parameter fixed}
+At fixed areal distance $\rho=s$ the answer is an exact polynomial in
+$\ell^{-2}$,
+\begin{equation}\label{areal}
+ \mathcal B=\frac{144}{\rho^4}-\frac{120}{\ell^2\rho^2}.
+\end{equation}
+This follows immediately from $c^2=1-\rho^2/\ell^2$. The geodesic
+arc distance $b=\ell\theta$ from the pole is different. In this section
+$b$ denotes a distance, with the quartic coefficient of the same name
+held out of the discussion. At fixed $b$ write $K_0=\log(2/\theta)$.
+The identity $\art c=\log((1+c)/\sin\theta)$ gives
+\begin{align}
+ E(\theta)&=K_0-1-\theta^2(K_0/2+1/12)
+       +\order\big(\theta^4(1+|K_0|)\big),\label{series1}\\
+ b^4\mathcal B&=24(1+5c^2)(\theta/\sin\theta)^4
+         =144-24\theta^2-\frac{24}{5}\theta^4+\order(\theta^6).
+         \label{series2}
+\end{align}
+For example, after extracting $K_0$ the remaining logarithm has
+argument $(1+c)/(2\,\sin\theta/\theta)=1-\theta^2/12+\order(\theta^4)$.
+The logarithmic coefficient in \eqref{series1} is simply the expansion
+of $c$. In \eqref{areal} replacing $\rho$ by $b$ at subleading order
+would give a wrong curvature correction. Expanding
+$\rho=b(1-\theta^2/6+\cdots)$ supplies an additional $96\theta^2$
+in $b^4\mathcal B$.
+
+\begin{corollary}[Subtracted arc limit]\label{flatlimit}
+For fixed $b>0$, $A\ne0$ and $g$, in the equal-source representative,
+\begin{equation}
+ \lim_{\ell\to\infty}
+ \left\{\frac{\shift_\pm}{A}
+ -\left[\log\frac{2\ell/e}{b}\ \pm\frac{144|g|}{b^4}\right]\right\}=0 .
+ \label{flatlim}
+\end{equation}
+\end{corollary}
+\begin{proof}
+With $\theta=b/\ell$ the difference in the common part is
+\begin{equation}
+ (c-1)K_0+c\log\frac{1+c}{2(\sin\theta/\theta)} .
+\end{equation}
+The first term tends to zero by $\theta^2\log\theta\to0$, and the
+second by continuity at unit argument. The difference of the
+polarization parts tends to zero by $\sin\theta/\theta\to1$.
+\end{proof}
+The logarithm itself diverges. Its reference length $2\ell/e$ follows
+from the constant $-1$ in the selected solution and agrees with the
+Einstein reference of Refs.~\cite{bmr,mr}. With $B_0c$ added, the
+common limit after the same subtraction changes by $B_0/A$.
+Equivalently the reference length is multiplied by $\exp(B_0/A)$.
+The leading relative shift is independent of this choice.
+
+There is also a flat scattering check. For a complex impact coordinate
+$\beta$ away from the origin,
+$\pa_\beta(-\log|\beta|)=-1/(2\beta)$ with $\bar\beta$ fixed.
+Thus $\pa_\beta^4(-\log|\beta|)=3/\beta^4$.
+The phase pair of Ref.~\cite{cemz}, Eqs.~(3.20)--(3.22),
+and the impact-space conversion in Ref.~\cite{ch}, Eq.~(3.25),
+give, after extraction of the common factor,
+\begin{equation}\label{cemz}
+ 3|\gamma_{\rm CEMZ}|=24|\gh_3|=144|g|.
+\end{equation}
+This checks the signed-term magnitude, with the action conversion
+given in Sec.~\ref{dict}. Using the full separation for the coefficient
+of a single eigenphase would double this answer.
+
+\ssec{A zero of the chosen representative}
+On the northern hemisphere $\mathrm dE/\mathrm dc=\art c+c/(1-c^2)>0$,
+so $E$ decreases from $+\infty$ to $-1$ as $\theta$ increases. A
+strict sign comparison using $220$-bit Arb arithmetic places its
+unique zero $\theta_0$ in
+\begin{equation}\label{root}
+ 33.5341648725^\circ<\theta_0<33.5341648726^\circ .
+\end{equation}
+The degree endpoints are exact rationals multiplied by $\pi/180$
+before evaluation. A sign test at each endpoint suffices. For
+$0<\theta<\theta_0$ the negative branch of $\shift_\pm/A$ vanishes at
+\begin{equation}\label{crit}
+ \lambda_{\rm crit}(\theta)=
+ \frac{E(\theta)\sin^4\theta}{24(1+5c^2)},\qquad
+ \lambda=\frac{|g|}{\ell^4}.
+\end{equation}
+This function tends to zero at both ends of that interval, for
+different reasons. Near the pole the inverse fourth power dominates
+the logarithm. At the other end the common term vanishes while the
+splitting coefficient stays finite. Table~\ref{angles} and
+Fig.~\ref{anglefig} illustrate the comparison.
+\begin{table}[htbp]
+\caption{\label{angles}Critical dimensionless cubic modulus for the
+representative \eqref{green}. Angles are exact in radians. Values
+are rounded to nine significant digits from interval evaluations.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}cr@{\qquad}l@{}}
+\toprule
+$\theta$ & $\lambda_{\rm crit}$ & Vanishing branch\\
+\midrule
+$0.01$ & $2.98480261\times10^{-10}$ & $\shift_-/A$\\
+$0.1$  & $1.37725586\times10^{-6}$  & $\shift_-/A$\\
+$0.4$  & $8.59149530\times10^{-5}$  & $\shift_-/A$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[shift={(-2.10cm,0)},x=9.6cm,y=1.49cm]
+\foreach \y in {-0.5,0,0.5,1,1.5,2}{
+ \draw[guide] (.22,\y)--(.90,\y);
+ \node[left,slate] at (.22,\y){$\y$};}
+\foreach \x in {0.3,0.5,0.7,0.9}
+ \draw[axis] (\x,-.55)--++(0,-.045) node[below]{$\x$};
+\draw[axis] (.22,2.4)--(.22,-.55)--(.9,-.55);
+\draw[slate,line width=.55pt] (.22,0)--(.90,0);
+\draw[slate,densely dotted,line width=1.1pt] plot coordinates {\pointsEinstein};
+\draw[curve] plot coordinates {\pointsPlus};
+\draw[second] plot coordinates {\pointsMinus};
+\node[physnavy,anchor=west] at (.22,2.70) {(a) Rotated shift};
+\draw[curve] (.59,2.10)--(.65,2.10) node[right]{$\shift_+/A$};
+\draw[slate,densely dotted,line width=1.1pt] (.59,1.73)--(.65,1.73) node[right]{$E$};
+\draw[second] (.59,1.36)--(.65,1.36) node[right]{$\shift_-/A$};
+\node at (.56,-1.08) {$\theta$ (rad)};
+\end{scope}
+\begin{scope}[shift={(8.24cm,-.82cm)},x=10cm,y=4.4cm]
+\foreach \y in {0,0.2,0.4,0.6,0.8,1}{
+ \draw[guide] (0,\y)--(.60,\y);
+ \node[left,slate] at (0,\y){$\y$};}
+\draw[axis] (0,1.02)--(0,0)--(.6,0);
+\foreach \x in {0,0.2,0.4,0.6}
+ \draw[axis] (\x,0)--++(0,-.015) node[below]{$\x$};
+\draw[curve] plot coordinates {\pointsCritical};
+\draw[second] (0,.2)--(.6,.2);
+\node[wine,anchor=west] at (.02,.27) {$10^4\lambda$};
+\node[physnavy,anchor=west] at (0,1.10) {(b) Threshold $10^4\lambda_{\rm crit}$};
+\node at (.30,-.18) {$\theta$ (rad)};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{anglefig}The equal-source prescription with
+$\lambda=2\times10^{-5}$. Panel (a) shows the two linear shifts and
+their Einstein mean. In panel (b) intersections with the horizontal
+line give zeros of the lower branch on the positive part of $E$.
+The two panels use different angular intervals.}
+\end{figure}
+
+A shift measured against a different homogeneous solution can cross
+zero elsewhere. Moreover a boundary angle and a chart coordinate can
+have opposite signs. The plotted signs alone do not decide absolute
+causality, resolvability of a signal, or the validity of the effective
+description near a source. The distinction between a phase shift and a
+resolvable advance also arises for stacked pp waves~\cite{stack}.
+No nonlinear distributional gluing rule is assumed here.
+
+\section{Flat-space dispersive inputs}\label{disp}
+\ssec{Amplitude and light exchanges}
+We now use Minkowski kinematics. The letters $s,t,u$ in the scattering
+sections are Mandelstam invariants, $s+t+u=0$. They replace the
+unrelated coordinate symbols above. Use the stripped functions of
+Ref.~\cite{ch}, Eqs.~(2.1)--(2.7). In a fixed spinor phase convention
+the maximal-helicity-violating (MHV) and all-plus amplitudes are
+\begin{align}
+ \mathcal M(1^+2^-3^-4^+)&=\langle23\rangle^4[14]^4 f(s,u),\\
+ \mathcal M(1^+2^+3^+4^+)&=
+ \left(\frac{[12][34]}{\langle12\rangle\langle34\rangle}\right)^2 h(s,u).
+\end{align}
+Define the coefficients after separating any specified additional
+light matter exchanges. The terms of $f$ that we need are
+\begin{equation}\label{mhv}
+ f(s,u)=\frac{8\pi G}{stu}+X\frac{su}{t}+g_4+g_5t+\cdots,
+ \qquad X=2\pi G|\gh_3|^2 .
+\end{equation}
+Define $\gh_4$ by the forward local term $2\gh_4 s^4$ of $h$
+in the same subtraction prescription. The all-plus phase can change
+a complex coefficient, but leaves its modulus invariant.
+
+At fixed $u$ the cubic exchange has the decomposition
+\begin{equation}\label{analytic}
+ \frac{su}{t}=-u+\frac{u^2}{s+u}.
+\end{equation}
+Removing the pole leaves the polynomial $-u$. If the entire exchange
+is taken out of the amplitude, the polynomial must be put on the
+other side of the dispersion relation. Dropping it would set to zero
+the very difference of derivatives that measures the coupling.
+Likewise, removing the Einstein term requires treating its poles at
+$s=0$ and $s=-u$ consistently before a forward limit. In the string
+examples a massless scalar exchange must also be separated.
+
+\ssec{Hypotheses for the weighted rules}
+We give the assumptions in detail since the same expressions may
+otherwise suggest a stronger statement about gravity than the
+derivation supports.
+\begin{enumerate}
+\item Work to leading weak-coupling order in four-dimensional flat
+space. Assume crossing, real analyticity and the cut or pole structure
+needed to deform the fixed-transfer contours. Neglect massless loops
+at this order. Use the same light-state convention in every helicity
+entry and on both sides of each identity. If a sector of low-spin
+matter is removed, also remove its contribution to the Wilson data.
+\item Assume partial-wave unitarity for the retained heavy spectrum.
+Let $M>0$ be a mass floor on the opposite-helicity support. The sign
+argument needs no identical lower bound for the same-helicity part.
+Discrete states, continuum and degeneracies are included in the
+measure. The separation from the light terms must leave the required
+moments finite.
+\item Set $u=-p_t^2$ with $p_t$ the transfer magnitude. Use the
+weighted contours of Ref.~\cite{ch}, Eqs.~(2.26a) and (2.27).
+The symmetric MHV rule of index four uses the factor
+$(2s-p_t^2)/[s(s-p_t^2)]$ and the antisymmetric rule of index five
+uses $1/[s(s-p_t^2)]$, up to the common normalization and choice of
+crossed ordering. The all-plus rule of index four uses the crossed
+combination with denominator $[s(s-p_t^2)]^3$. Assume that the
+large circles vanish through the orders used below, including all
+effects of explicit pole subtractions. Sufficiently uniform growth
+strictly below the fourth power for the corresponding full amplitudes
+can supply the decay after stripping.
+\item Assume legitimate forward limits, the first transfer derivative
+of the symmetric MHV rule, and the required interchanges with spectral
+sums and integrals. For example, integrable majorants for the
+differentiated kernels in a one-sided neighborhood would suffice.
+Fixed negative transfer estimates alone do not give this control.
+A further second derivative and a stronger large-circle condition
+will be stated separately.
+\end{enumerate}
+
+The massless graviton pole obstructs the naive forward spin-two
+argument. The higher moments here use light-pole removal or cancellation
+and a regular forward expansion at the order retained. For perspectives
+on the pole, smearing and Regge behavior see
+Refs.~\cite{pole,smear,regge}. In particular the scalar scattering
+analysis of Caron-Huot, Maz\'a\v{c}, Rastelli and
+Simmons-Duffin~\cite{smear} has different external states from the
+four-graviton rules used here.
+
+Massless cuts can invalidate an analytic Taylor coefficient at the
+origin. Under a scale hierarchy, Eqs.~(2.39)--(2.40) of Ref.~\cite{ch}
+discuss a momentum window $M^2/M_{\rm Pl}\ll p_*\ll M$, with
+schematic corrections of order $G^2/(M^2p_*^2)$ to a quartic estimate
+up to logarithms. A finite transfer changes angular weights at large
+impact parameter. Evaluating a kernel there does not establish its
+exact forward derivative. Neither such a regulator nor the reference
+length in \eqref{flatlim} constructs a dispersion relation in de Sitter
+space.
+
+\ssec{The common spectral measure}
+With the normalization of Eq.~(2.34) of Ref.~\cite{ch}, write
+\begin{equation}\label{measure}
+ \av{Y}=16\sum_{J,\alpha}(2J+1)
+       \int_{\rm retained}\frac{\mathrm dm^2}{m^2}\,Y_{J,\alpha}(m^2).
+\end{equation}
+The label $\alpha$ resolves independent intermediate contributions,
+with delta measures understood for poles. Write
+\begin{equation}\label{weights}
+ A=|c^{++}|^2,\qquad B=|c^{+-}|^2,\qquad j=J(J+1),\qquad
+ |\cin|\le A .
+\end{equation}
+The spectral $A$ here is unrelated to the source amplitude.
+In the resolved phase convention $\cin=(c^{++})^2$. In a matrix
+description the bound on the same-helicity interference follows from
+positivity of the two-by-two spectral block with equal diagonal
+weights. In particular complex phases need not align across states.
+Bose symmetry sets $A=0$ for odd $J$, while $B=0$ for $J<4$.
+
+The two forward rules, Eqs.~(2.36)--(2.37) of Ref.~\cite{ch}, read
+\begin{align}
+ S&=\av{\frac{A}{m^8}},\qquad O=\av{\frac{B}{m^8}},\label{SO}\\
+ g_4&=S+O,\qquad \gh_4=\av{\frac{\cin}{m^8}} .\label{g4}
+\end{align}
+Here $O$ is a moment, with the letter indicating opposite helicity.
+The all-plus modulus is bounded by $S$ before either moment is
+discarded. This is the information that would be lost by working
+with $g_4$ alone.
+
+\ssec{Angular coefficients and the cubic exchange}
+Put $z=p_t^2/m^2$. After the kinematic factors are stripped, the
+reduced angular polynomials for the two channels are
+\begin{equation}
+ P_J^{(0,0)}(1-2z),\qquad P_{J-4}^{(0,8)}(1-2z).
+\end{equation}
+To see the origin of the shift in their derivative, write $h_0=0,4$
+for the two helicity differences. The series of
+$P_{J-h_0}^{(0,2h_0)}(1-2z)$ is the terminating hypergeometric
+series with upper parameters $h_0-J$ and $J+h_0+1$ and lower
+parameter one. The coefficient of $z^r$ is
+\begin{equation}\label{jac}
+ \frac{(-1)^r}{(r!)^2}
+ \prod_{l=0}^{r-1}\big[j-(h_0+l)(h_0+l+1)\big].
+\end{equation}
+In particular the linear coefficients are $-j$ and $-(j-20)$.
+The spin-four kernel multiplies each by
+$(2-z)/(1-z)=2+z+\order(z^2)$. Its constant term gives $2g_4$.
+Using the low residues of Eq.~(2.32a) and the heavy side of
+Eq.~(2.33) of Ref.~\cite{ch}, then the spin-five rule (2.41), gives
+\begin{align}
+ 2X+g_5&=\av{\frac{(1-2j)A+(41-2j)B}{m^{10}}},\label{twox}\\
+ g_5&=\av{\frac{A-B}{m^{10}}}.\label{g5}
+\end{align}
+The index of the contour is distinct from the spin $J$ being summed.
+The term $2X$ counts the exchange in the symmetric combination,
+including both pole locations. Subtracting \eqref{g5} and dividing
+by two yields
+\begin{equation}\label{X}
+ X=\av{\frac{(21-j)B-jA}{m^{10}}}.
+\end{equation}
+The power against $\mathrm dm^2$ is $m^{-12}$, owing to the
+$m^{-2}$ in \eqref{measure}.
+
+One can check the sign directly with a fixed-$u$ Cauchy representation
+when available. The direct propagator $1/(m^2-s)$ carries $B$ and the
+crossed propagator $1/(m^2+s+u)$ carries $A$. With only the light
+pole parts removed, \eqref{analytic} gives
+\begin{align}
+ [s]f_{\rm reg}&=-g_5=\av{\frac{B-A}{m^{10}}},\\
+ [u]f_{\rm reg}&=-g_5-X=
+       \av{\frac{(j-20)B+(j-1)A}{m^{10}}} .\label{checksign}
+\end{align}
+The crossed denominator contributes $-1$ to $j-1$. The argument
+of the angular functions now uses $z=-u/m^2$. Subtracting the
+second coefficient from the first gives \eqref{X}. This form of the
+check will be convenient for the pole sums.
+
+\section{Helicity subtraction and equality}\label{positive}
+\ssec{A conditional corollary}
+Retaining the opposite-helicity part in the published spectral
+representation gives the following subtracted bound
+\cite{bkz,ch,chi}. The role of the common measure is to let the two
+inequalities use disjoint parts of the elastic moment.
+
+\begin{corollary}[Helicity subtraction]\label{sub}
+Under the weighted dispersion and forward-limit hypotheses of
+Sec.~\ref{disp}, at the specified leading order,
+\begin{equation}\label{chain}
+ M^2X\ \le\ O\ \le\ g_4-|\gh_4| .
+\end{equation}
+\end{corollary}
+\begin{proof}
+On the support of $B$ one has $J\ge4$, hence $j\ge20$.
+The weight $21-j$ equals one at $J=4$ and is at most $-9$ for
+$J\ge5$. On the support of $A$ the weight $-j$ is nonpositive.
+Inserting \eqref{X} and \eqref{SO} gives the exact difference
+\begin{equation}\label{gap1}
+ O-M^2X=\av{\frac{M^2jA+
+          [m^2-M^2+M^2(j-20)]B}{m^{10}}}\ge0 .
+\end{equation}
+The mass floor is needed only in the second term.
+By \eqref{weights} and the triangle inequality,
+\begin{equation}\label{gap2}
+ g_4-|\gh_4|-O=S-\left|\av{\frac{\cin}{m^8}}\right|
+   \ge\av{\frac{A-|\cin|}{m^8}}\ge0 .
+\end{equation}
+All integrals use \eqref{measure}. Equivalently one can prove the
+inequalities for positive finite sums and take convergent limits.
+\end{proof}
+
+Equation \eqref{gap1} identifies a necessary positive contribution
+from spin four whenever $X>0$. It also shows how heavier masses and
+larger spin use up the difference between $O$ and $M^2X$. There is
+a separate loss in \eqref{gap2} from incoherent phases. When
+$\gh_4\ne0$, set $\varphi=\arg\gh_4$. This loss can be expressed
+without an inequality as
+\begin{equation}
+ S-|\gh_4|=\av{\frac{A-\Re(e^{-\ii\varphi}\cin)}{m^8}} .
+\end{equation}
+Thus equality on the right requires maximal interference with a
+common phase almost everywhere on the same-helicity support. At
+$\gh_4=0$ it requires $S=0$. These conditions say nothing by
+themselves about the masses in the opposite channel.
+
+To illustrate the logical role of the helicity decomposition, the
+numbers $g_4=1$, $M^2X=3/4$, $|\gh_4|=1/2$ satisfy both separate
+bounds by $g_4$ and violate \eqref{chain}. They are a test of the
+inference alone. No spectrum satisfying the hypotheses yields that
+triple.
+
+\ssec{What rules out saturation}
+The lower inequality in \eqref{chain} can be sharpened to strictness
+at nonzero $X$ if an extra contour is available. Assume that the
+\emph{unweighted} contour of the stripped MHV function has zero
+large-circle contribution through the $u^2$ coefficient. Require
+two transfer derivatives and the corresponding integrability and
+interchanges. For example $f=o(1/s)$ uniformly on the contour with
+the necessary derivative control suffices. If light poles have been
+removed explicitly, their contributions at infinity must be tracked.
+A $1/s$ tail with coefficient independent of $u$ drops out of this
+particular Taylor coefficient. These conditions are stronger than
+those used for \eqref{chain}.
+
+The direct and crossed heavy poles now contribute with opposite
+signs. In the $s$ variable their residues have signs $-$ and $+$,
+respectively. The Einstein residues cancel. At $t=0$ one has
+$\mathrm dt/\mathrm ds=-1$ and $su=-u^2$, so the cubic term
+contributes a residue $+Xu^2$. The quadratic coefficients in
+\eqref{jac} therefore give
+\begin{equation}\label{higher}
+ X=\frac14\av{\frac{(j-20)(j-30)B-j(j-2)A}{m^{10}}}.
+\end{equation}
+The power of the mass is the same as in \eqref{X}. Relative to a
+Cauchy formula for the constant moment, there is one fewer denominator
+and two transfer derivatives.
+
+\begin{proposition}
+Assume also the unweighted rule just specified. Then $X>0$ implies
+$M^2X<O$.
+\end{proposition}
+\begin{proof}
+If \eqref{gap1} vanishes, each nonnegative term vanishes almost
+everywhere. The $A$ support is confined to $J=0$ and the $B$
+support to $J=4$, $m=M$. Each kernel in \eqref{higher} vanishes
+on its respective support. This gives $X=0$, a contradiction.
+\end{proof}
+Excluding equality in this way supplies no uniform positive distance
+from the boundary. The argument does not optimize the coefficient
+against the full set of crossing equations.
+
+\ssec{Comparison of conventions in dispersion analyses}
+In the notation of Bern, Kosmopoulos and Zhiboedov~\cite{bkz},
+$X=|\beta_{R^3}|^2$, $g_4=f_{0,0}$ and $h_{4,0}=2\gh_4$ after
+matching phases. The factor two follows from their use of the square
+of $(s^2+t^2+u^2)/2$. Their Eq.~(6.13) already gives $M^2X\le g_4$.
+In Eq.~(6.12) the diagonal same-helicity contribution allows one to
+keep $S/M^2$ before estimating the rest. Combining that observation
+with the interference bound in Eq.~(4.12) leads to the subtraction.
+Their Eqs.~(5.9)--(5.10) also expose the spin factors. In applying
+a homogeneous rule one must account for the polynomial in
+\eqref{analytic} when $X\ne0$. At spin four the derivative of the
+reduced opposite-helicity angular polynomial vanishes, so a
+nonstrict sign is appropriate.
+
+For Chiang et al.~\cite{chi} the like-helicity invariant is called
+$s$. Then $Xtu/s=-X(t^2/s+t)$ gives $b_{1,1}=-X$ up to an overall
+amplitude normalization. Equations~(2.4)--(2.6) and (2.15)--(2.16)
+translate the projected inequality to
+\begin{equation}
+ -M^2 b_{1,1}+\tfrac12|a_{4,0}|\le b_{0,0}.
+\end{equation}
+The negative endpoint in their Eq.~(3.13) is the relevant one.
+Their Eqs.~(4.36) and (4.42) contain the two signed spin weights
+used here after extracting the common multiplicity. A bound on
+one ratio at a time does not fix a joint projection.
+
+The numerical tangent in Eq.~(4.6) of Ref.~\cite{ch} and bounds
+that retain additional derivative coefficients ask different
+optimization questions. Parity-even and parity-violating examples
+appear in de Rham, Jaitly and Tolley~\cite{dr} and Xu, Hong, Wang
+and Zhou~\cite{xu}. Pasiecznik~\cite{pas}, \S\S\,5.2--5.3, studies
+crossing-symmetric bounds and a spin-four exchange. The use of
+spin four in \eqref{gap1} is the elementary sign property of the
+published kernels. Its utility here is that the all-plus modulus can
+be retained without fixing higher Wilson coefficients.
+
+\section{From amplitude coefficients to wave matrices}\label{dict}
+\ssec{One mixed quartic}
+In the flat-space action normalization \eqref{action}, match the
+three-point and four-point helicity amplitudes of Ref.~\cite{ch}.
+The conversion, expressed in phase-independent form, is
+\begin{equation}\label{dictionary}
+ |\gh_3|=6|g|,\qquad
+ \frac{g_4}{8\pi G}=4(a+b),\qquad
+ \frac{|\gh_4|}{8\pi G}=4\sqrt{(a-b)^2+d^2}.
+\end{equation}
+We detail how the mixed convention enters this matching. At cubic
+order the on-shell linearized Ricci deviations vanish on external
+flat gravitons. The convention of Eqs.~(2.7)--(2.11)
+of Ref.~\cite{ch} places a factor $-1/3!$ in front of its cubic parameters
+and $1/4$ in front of the quartic bracket. Hence $\alpha_3=-6c_3$ and,
+for aligned orientations, $\widetilde\alpha_3=-6\cx$.
+Dualizing a chiral tensor multiplies its amplitude
+by $\pm\ii$. Thus the real and imaginary couplings combine into a
+single modulus, unchanged under reversal of orientation.
+
+Let $I_\pm$ denote the two chiral squares with $I_C=I_++I_-$ and
+$P_C=\ii(I_+-I_-)$, up to simultaneous interchange of the labels.
+The quartic polynomial becomes
+\begin{equation}\label{chiral}
+ (a-b+\ii d)I_+^2+(a-b-\ii d)I_-^2+2(a+b)I_+I_- .
+\end{equation}
+Setting $\alpha_4=4a$ and $\alpha'_4=4b$ for the two unmixed terms
+gives the factor four in \eqref{dictionary}. The relative normalization also
+follows by counting the two orders of the equal-chirality squares
+in the all-plus pairing versus the distinguishable chiral squares in
+the MHV pairing. The symmetric all-plus polynomial becomes $2s^4$
+at forward kinematics in the definition of $\gh_4$.
+
+We use \emph{one} term $dI_CP_C$. In particular the coefficient in
+the imaginary part of \eqref{chiral} is $d$. Taking a literal
+$2\widetilde\alpha_4$ for the mixed coefficient inside the bracket
+in Eq.~(2.9) of Ref.~\cite{ch} would give $2\widetilde\alpha_4$ in
+that part, whereas Eq.~(2.11) there uses one. We use the amplitude
+definitions and \eqref{chiral} throughout. Compare the single mixed
+coefficient in Eq.~(5.24) of Ref.~\cite{xu}. This choice removes
+a factor-of-two ambiguity without relying on an interpretation of
+the printed parameter.
+
+The smaller eigenvalue of $K$ is
+\begin{equation}
+ \lambda_{\min}(K)=\tfrac12(a+b-\sqrt{(a-b)^2+d^2}).
+\end{equation}
+Using \eqref{chain}, $X=2\pi G|\gh_3|^2$ and $G>0$ now gives
+\begin{equation}\label{min}
+ \frac{g_4-|\gh_4|}{8\pi G}
+   =8\lambda_{\min}(K)\ \ge\ 9|g|^2 M^2 .
+\end{equation}
+In particular the bound is on the smaller quartic direction even
+when parity mixes the axes. For a singular positive $K$ it forces
+$g=0$ within the assumptions. Interior points allow nonzero
+couplings. If other exchanges or local terms contribute to the
+amplitude coefficients, \eqref{dictionary} must be established for
+the subtracted coefficients before drawing this inference.
+
+As a normalization check, use $d_\pm=d_1\pm d_2$ and the scale
+$\Lambda_{\rm EFT}$ in the parity-even convention of
+Ref.~\cite{dr}, \S\S\,4.1--4.2. There
+\begin{equation}
+ M_{\rm Pl}^2(X,g_4,\gh_4)=
+ \left(\frac{36d_3^2}{\Lambda_{\rm EFT}^8},
+       \frac{8d_+}{\Lambda_{\rm EFT}^6},
+       \frac{8d_-}{\Lambda_{\rm EFT}^6}\right).
+\end{equation}
+For $M=\Lambda_{\rm EFT}$, the projected bound becomes
+$d_3^2\le4\min(d_1,d_2)/9$. Other conditions in that analysis
+involve additional coefficients. Here $\Lambda_{\rm EFT}$ is a
+mass scale and has no relation to the cosmological constant.
+
+\ssec{A sufficient pointwise comparison}
+Suppose the couplings appearing in the wave action obey
+\eqref{min}. The minimum eigenvalue of $B_\Psi K B_\Psi^\T$
+is $\lambda_{\min}(K)|\Psi|^2$, while the maximum eigenvalue of
+$R(g)\matM R(g)^\T$ is $|g|^2(|D|+|U|/2)^2$. If
+\begin{equation}\label{grad}
+ |D|+\frac{|U|}{2}\le\frac{M|\Psi|}{2},
+\end{equation}
+then
+\begin{equation}\label{compare}
+ 16\lambda_{\min}(K)|\Psi|^2
+ \ \ge\ 18 |g|^2 M^2|\Psi|^2
+ \ \ge\ 72|g|^2(|D|+|U|/2)^2 .
+\end{equation}
+This proves positive semidefiniteness of the sum of the two indicated
+real coefficients of $q^2p^3$, irrespective of their relative
+eigenframes. At a node of $\Psi$ the hypothesis requires $D=U=0$.
+The Cartesian cubic polynomial example of Sec.~\ref{factor} violates
+it at the origin. A local comparison therefore coexists with the
+universal obstruction of Theorem~\ref{obstruct}.
+
+One consistent use of the comparison is a bookkeeping limit with
+$g$ of degree one and $K$ of degree two, retaining the two displayed
+degree-two contributions. It does not sum higher mixed orders.
+A measurement would additionally involve propagation, the linear
+term, boundary data and control of omitted interactions. In
+particular \eqref{grad} is an additional profile condition. A spectral gap
+alone places no such restriction on the wave.
+
+\section{Tree strings as pole sums}\label{strings}
+\ssec{Input amplitudes and subtraction prescription}
+Use units $8\pi G=M=1$, with $m_n^2=n$ at the positive mass
+levels. In superstring, heterotic and bosonic order set $k=0,1,2$.
+The input functions are Eq.~(4.2) of Ref.~\cite{ch} or equivalently
+Appendix~B of Ref.~\cite{bkz} after the channel convention is fixed,
+\begin{equation}\label{string}
+ \mathcal P(s,t,u)=\prod_{z=s,t,u}\frac{\Gamma(1-z)}{\Gamma(1+z)},
+ \qquad f_k=\frac{\mathcal P(s,t,u)}{stu}
+                \left(1-\frac{su}{1+t}\right)^k .
+\end{equation}
+Retain \emph{all} positive levels, including their low-spin components.
+Separate the Einstein term $1/(stu)$, the massless scalar term
+$-k/t$, and the cubic exchange $C_k su/t$, where
+$C_k=\binom{k}{2}$. The analytic part of this last exchange is kept
+in the moment matching. In the bosonic model add $1/(1+t)$ to
+$f_2$ to remove the tachyon. At $t=-1$ one has $s+u=1$, and the
+two remaining gamma quotients have product $1/(su)$. Since
+$\Gamma(1-t)/\Gamma(1+t)$ starts with $1+t$, the singular part
+of $f_2$ there is exactly $-1/(1+t)$.
+
+The analogous bosonic all-plus subtraction adds
+$\sum_{z=s,t,u}z^4/(1+z)$ as in Eq.~(6.7) of Ref.~\cite{bkz}.
+One can verify the forward value without assigning it from the
+MHV sum. In the unsubtracted all-plus expression (B2) there is a
+factor $s^2t^2u^2$ multiplying the product of
+$\Gamma(-z)/\Gamma(1+z)$ and a rational factor regular as
+$u\to0$ at generic fixed $s$. The simple pole in $\Gamma(-u)$
+leaves a zero. The only remaining forward term is
+\begin{equation}\label{allplus}
+ \frac{s^4}{1+s}+\frac{s^4}{1-s}=\frac{2s^4}{1-s^2}.
+\end{equation}
+It gives $\gh_4=1$ in this phase convention. Both supersymmetric
+all-plus amplitudes vanish. In particular a code check that merely
+uses the input $|\gh_4|=C_k$ in a margin calculation would not
+derive this identity.
+
+There is an independent low-energy evaluation of $g_4$. The logarithm
+of the gamma quotient has its linear term canceled by $s+t+u=0$.
+Its cubic term is $2\zeta(3)(s^3+t^3+u^3)/3=2\zeta(3)stu$.
+Thus the regular constant from $\mathcal P/(stu)$ is $2\zeta(3)$.
+Expanding the remaining factor in \eqref{string} adds
+\begin{equation}
+ -\frac{k}{t(1+t)}+\frac{C_k su}{t(1+t)^2}.
+\end{equation}
+After the stated light exchanges are separated, this expression
+contributes the constant $k$. The tachyon subtraction contributes
+another one for the bosonic amplitude. In these units the low-energy
+values are therefore $X=C_k$ and $g_4=2\zeta(3)+k+C_k$.
+The purpose of the pole calculation is to recover these numbers from
+the opposite and same channels, resolving the approach to the limit.
+
+\ssec{Direct and crossed residues}
+Use denominators $n-s$ and $n-t$, respectively, so the pole
+coefficients below are positive at $u=0$. They differ in sign from
+complex residues taken with denominator $s-n$ or $t-n$. Keep $u$
+generic during the residue calculation.
+\begin{lemma}\label{residue}
+For $n\ge1$ put
+\begin{align}
+ r_0(n,u)&=\frac1{n^2}\prod_{i=1}^{n-1}(1+u/i)^2,\label{r0}\\
+ Y_s(n,u)&=1+\frac{nu}{n-1+u},\qquad
+ Y_t(n,u)=1+\frac{u(n+u)}{n+1}.
+\end{align}
+The two positive-level coefficients of \eqref{string} are
+\begin{equation}\label{rsrt}
+ r_s=r_0Y_s^k,\qquad r_t=r_0Y_t^k,\qquad
+ Y_s(1,u)=2 .
+\end{equation}
+The exceptional value is taken before Taylor expansion.
+\end{lemma}
+\begin{proof}
+At $s=n$ the coefficient of $\Gamma(1-s)$ in the chosen denominator
+is $(-1)^{n-1}/(n-1)!$. The denominator $\Gamma(1+s)$ gives $n!$.
+At $t=-n-u$ the product of the other quotients is
+\begin{equation}
+ \frac{\Gamma(1+n+u)\Gamma(1-u)}
+      {\Gamma(1-n-u)\Gamma(1+u)}
+  =(-1)^n u(n+u)\prod_{i=1}^{n-1}(i+u)^2 .
+\end{equation}
+Division by $stu=-nu(n+u)$ cancels both endpoints and the remaining
+sign. The factorials leave \eqref{r0}. Interchanging $s,t$ gives
+the same base coefficient. The helicity-dependent factor evaluated
+at the two respective poles gives $Y_s$ and $Y_t$.
+For $n=1$ the direct fraction is $u/u$ before extending to $u=0$.
+For $n>1$ the factor $(n-1+u)^2$ of the product cancels its
+denominator for each $k\le2$. The tachyon subtraction at $t=-1$
+has no positive-level pole at generic fixed $u$.
+\end{proof}
+In particular the direct forward value is enhanced by $2^k$ at
+precisely one level. A prescription setting $u=0$ inside the fraction
+too early would shift the diagonal opposite-helicity sum and spoil the
+cubic comparison.
+
+\ssec{Four observables at a finite level}
+Denote $[u^i]r_a(n,u)$ by $r_{a,i}$ for $a=s,t$. The factors of the
+mass in the moment definitions can be checked by expanding
+\begin{equation}
+ \frac{r_s(n,u)}{n-s}+\frac{r_t(n,u)}{n+s+u}.
+\end{equation}
+The constant term is $(r_{s,0}+r_{t,0})/n$. Its $s$ coefficient
+minus its $u$ coefficient is $r_{s,0}/n^2-(r_{s,1}+r_{t,1})/n$.
+In particular the crossed constant cancels from this difference.
+For the unweighted contour the direct and crossed coefficients enter
+with opposite signs. Define prefixes by summing the following
+increments from $n=1$ to $N$, with zero initial values,
+\begin{align}
+ \Delta A_n&=\frac{r_{s,0}}{n^2}-\frac{r_{s,1}+r_{t,1}}{n},
+ &\Delta B_n&=r_{s,2}-r_{t,2},\label{AB}\\
+ \Delta O_n&=\frac{r_{s,0}}n,&
+ \Delta S_n&=\frac{r_{t,0}}n .\label{OS}
+\end{align}
+The prefix names $A_N,B_N$ refer to two determinations of $X$.
+They are distinct from the densities $A,B$ of \eqref{weights}.
+In particular neither prefix has to be positive term by term.
+
+\section{Exact prefixes and analytic remainders}\label{prefix}
+\ssec{Closed expressions over the rationals}
+Let $H_N^{(p)}=\sum_{i=1}^N i^{-p}$ with $H_N=H_N^{(1)}$ and
+$H_0^{(p)}=0$. Define
+\begin{equation}\label{Dn}
+ D_N=H_N^{(4)}-4\sum_{n=1}^N\frac{H_{n-1}}{n^3},
+ \qquad t_N=\frac1{N(N+1)} .
+\end{equation}
+The universal term $D_N$ has a cancellation between two large sums.
+A positive representation below will allow an upper bound without
+numerically estimating either limit.
+
+\begin{theorem}[Four exact prefixes]\label{sums}
+For $k=0,1,2$ and every $N\ge1$ the pole sums satisfy
+\begin{align}
+ A_N-C_k&=D_N+k t_N,\label{aform}\\
+ C_k-B_N&=C_k\big(N^{-2}+(N+1)^{-2}\big)
+             +k(2H_{N-1}+1/N)t_N,\label{bform}\\
+ O_N&=H_N^{(3)}+2^k-1,\qquad S_N=H_N^{(3)}.\label{oform}
+\end{align}
+\end{theorem}
+\begin{proof}
+The diagonal formulas follow at once from the forward products
+including the exceptional level. Logarithmic differentiation of
+\eqref{r0} gives
+\begin{equation}
+ n^2r_0=1+2H_{n-1}u+
+       (2H_{n-1}^2-H_{n-1}^{(2)})u^2+\order(u^3).
+\end{equation}
+For $n>1$ the linear and quadratic coefficients of the two remaining
+factors before raising to $k$ are
+\begin{equation}
+ (\alpha_s,\beta_s)=\left(\frac{n}{n-1},-\frac{n}{(n-1)^2}\right),
+ \qquad
+ (\alpha_t,\beta_t)=\left(\frac{n}{n+1},\frac1{n+1}\right).
+\end{equation}
+Their $k$th powers have coefficients $k\alpha_a$ and
+$k\beta_a+C_k\alpha_a^2$. Multiplying out in \eqref{AB}, the
+coefficient $2H_{n-1}^2-H_{n-1}^{(2)}$ cancels in $\Delta B_n$.
+For $\Delta A_n$ the result is
+\begin{equation}
+ \Delta A_n=\frac1{n^4}-\frac{4H_{n-1}}{n^3}
+             -\frac{2k}{n(n^2-1)} .
+\end{equation}
+The final term equals $k(t_n-t_{n-1})$. At level one
+$r_s=2^k$ and $r_t=(1+u/2+u^2/2)^k$, so
+$A_1=2^k-k/2$, $B_1=-k/2-C_k/4$. Since $2^k-1-k=C_k$
+for these three models, the first identity follows.
+
+For the other sum one obtains
+\begin{align}
+ \Delta B_n={}&C_k\big((n-1)^{-2}-(n+1)^{-2}\big)\nonumber\\
+ &+k\left(\frac{4H_{n-1}}{n(n^2-1)}
+              -\frac1{n(n-1)^2}-\frac1{n^2(n+1)}\right).\label{db}
+\end{align}
+To telescope the parentheses, put $R_n=(2H_{n-1}+1/n)t_n$.
+Then $R_{n-1}=(2H_{n-1}-1/(n-1))t_{n-1}$.
+Subtracting $R_n$ leaves exactly the parentheses in \eqref{db}.
+The $C_k$ piece telescopes in two steps. The initial value $B_1$
+fixes the integration constant and proves \eqref{bform}.
+\end{proof}
+
+\ssec{A positive corner sum}
+Set $n=i+j$ with $i,j\ge1$. Partial fractions give
+\begin{equation}\label{partial}
+ \frac1{i^2j^2}=\frac{i^{-2}+j^{-2}}{n^2}
+               +\frac{2(i^{-1}+j^{-1})}{n^3}.
+\end{equation}
+Indeed after multiplying by $i^2j^2$ the two numerators combine
+as $i^2+j^2+2ij=n^2$ over a common $n^2$. Summing first at
+fixed $n$ and then up to $N$ gives
+\begin{equation}
+ \sum_{i+j\le N}\frac1{i^2j^2}
+ =\sum_{n=1}^N\left(\frac{2H_{n-1}^{(2)}}{n^2}
+                 +\frac{4H_{n-1}}{n^3}\right).
+\end{equation}
+In the full square the off-diagonal terms instead give
+$2\sum_{n\le N} H_{n-1}^{(2)}/n^2$ and the diagonal gives
+$H_N^{(4)}$. The difference is
+\begin{equation}\label{corner}
+ D_N=\sum_{\substack{1\le i,j\le N\\i+j>N}}\frac1{i^2j^2}>0 .
+\end{equation}
+One index exceeds $N/2$. Bounding either choice by a tail integral
+and using $\sum_{j\ge1}j^{-2}<2$ gives
+\begin{equation}\label{Dbound}
+ 0<D_N\le\frac4{\lfloor N/2\rfloor},\qquad N\ge2 .
+\end{equation}
+No evaluation of a multiple zeta value has been used. Moreover
+$H_{N-1}\le N-1$ gives $0\le C_k-B_N\le2C_k/N^2+2k/N$.
+Finally, with $Z=\zeta(3)$, monotone integral comparison yields
+\begin{equation}\label{tail3}
+ \frac1{2(N+1)^2}<Z-H_N^{(3)}<\frac1{2N^2}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.52cm,y=.52cm]
+\foreach \i in {1,...,8}{
+ \foreach \j in {1,...,8}{
+  \ifnum\numexpr\i+\j\relax>8
+    \fill[physnavy!14] (\i-.5,\j-.5) rectangle (\i+.5,\j+.5);
+    \fill[physnavy] (\i,\j) circle (1.7pt);
+  \else
+    \fill[slate!45] (\i,\j) circle (1.1pt);
+  \fi
+ }}
+\draw[axis] (.5,8.5)--(.5,.5)--(8.5,.5);
+\draw[second] (.5,7.5)--(7.5,.5);
+\foreach \x in {1,4,8}{
+ \node[below] at (\x,.5) {$\x$};
+ \node[left] at (.5,\x) {$\x$};}
+\node[physnavy,anchor=west] at (0,9.45) {(a) Corner $i+j>N$};
+\node at (4.5,-1.0) {$i$};
+\node at (-.72,4.5) {$j$};
+\end{scope}
+\begin{scope}[shift={(6.65cm,3.8cm)},x=.735cm,y=.71cm]
+\foreach \y in {-5,-4,-3,-2,-1,0}{
+ \draw[guide] (0,\y)--(10,\y);
+ \node[left,slate] at (0,\y) {$10^{\y}$};}
+\draw[axis] (0,.87)--(0,-5)--(10,-5);
+\foreach \x/\n in {0/1,2/4,4/16,6/64,8/256,10/1024}
+ \node[below] at (\x,-5) {$\n$};
+\draw[curve] plot[mark=*,mark size=1.3pt] coordinates {\pointsUpper};
+\draw[second] plot[mark=o,mark size=1.8pt,mark options={solid,fill=white}] coordinates {\pointsLower};
+\draw[curve] (6,.39)--(6.8,.39) node[right]{$A_N-1$};
+\draw[second] (6,-.49)--(6.8,-.49) node[right]{$1-B_N$};
+\node[physnavy,anchor=west] at (0,1.56) {(b) Bosonic truncation errors};
+\node at (5,-6.07) {$N$};
+\end{scope}
+\end{tikzpicture}
+\caption{\label{figsum}The shaded lattice points in (a) contribute
+to $D_N$ at $N=8$. The dashed line belongs to the removed triangle.
+Panel (b) uses logarithmic scales and exact prefixes at powers of two.
+The two cubic sums approach the bosonic value from opposite sides.}
+\end{figure}
+
+Figure~\ref{figsum} shows why a positive finite value of $A_N$ in
+a supersymmetric model is compatible with a vanishing cubic exchange.
+For $k=0$ the entire value is the corner sum and $B_N$ is identically
+zero. For $k=1$ the two errors also have opposite signs in the
+unsubtracted comparison to $X$, even though both limits are zero.
+The bosonic value is approached from above by $A_N$ and from below
+by $B_N$.
+
+\ssec{Limits and an exact finite test}
+Equations \eqref{aform}--\eqref{tail3} prove
+\begin{equation}
+ \lim_{N\to\infty} A_N=\lim_{N\to\infty} B_N=C_k,\qquad
+ O=Z+2^k-1,\qquad S=Z .
+\end{equation}
+These limits match the low-energy computation including the
+tachyon subtraction. Table~\ref{limits} separates the diagonal sum
+from the all-plus modulus. In particular the latter uses
+\eqref{allplus} independently of the two determinations of $X$.
+\begin{table}[htbp]
+\caption{\label{limits}All positive levels with $8\pi G=M=1$,
+$Z=\zeta(3)$. Both inequalities in \eqref{chain} are strict in
+these examples since $Z>1$.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & $k$ & $X$ & $O$ & $g_4$ & $|\gh_4|$ & $g_4-|\gh_4|-X$\\
+\midrule
+Superstring &0&0&$Z$&$2Z$&0&$2Z$\\
+Heterotic &1&0&$Z+1$&$2Z+1$&0&$2Z+1$\\
+Bosonic, tachyon removed &2&1&$Z+3$&$2Z+3$&1&$2Z+1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rational check compares all four components at each $N$ from
+$1$ through $1024$ for each of the three amplitudes, for
+$3\cdot1024\cdot4=12\,288$ comparisons. One implementation uses the
+harmonic expansion and verifies it by full polynomial division in
+both channels through level $64$. A second uses truncated products
+in $\Q[u]/(u^3)$ at every level. For $n>1$ it keeps the base product
+through $n-2$ and appends the two direct factors
+\begin{equation}
+ (1+u/(n-1))^{2-k}\big(1+(n+1)u/(n-1)\big)^k .
+\end{equation}
+This form cancels the last denominator before truncation. For the
+crossed coefficient it restores the last square and multiplies by
+$Y_t^k$. Each prefix can therefore be examined without constructing
+a high-degree residue polynomial or importing the harmonic
+calculation.
+
+\begin{table}[htbp]
+\caption{\label{errors}Endpoint errors at $N=1024$. Each entry is
+the floor of the indicated scaled rational, so an upper bound is
+obtained by adding one. The zero in the upper right is exact.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}crr@{}}
+\toprule
+$k$ & $\lfloor10^{15}(A_N-X)\rfloor$ &
+$\lfloor10^{15}(X-B_N)\rfloor$\\
+\midrule
+0 & $15\,260\,449\,568$ & $0$\\
+1 & $16\,213\,193\,470$ & $14\,307\,712\,254$\\
+2 & $17\,165\,937\,373$ & $30\,520\,913\,221$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an independent check of \eqref{corner}, group pairs by
+$r=\max(i,j)$. Each shell contributes
+\begin{equation}
+ \frac{2(H_r^{(2)}-H_{N-r}^{(2)})-1/r^2}{r^2},
+ \qquad \lfloor N/2\rfloor<r\le N .
+\end{equation}
+The subtraction counts the diagonal once. At the endpoint this
+calculation reproduces the exact $D_N$ used in Table~\ref{errors}.
+The analytic estimates prove the infinite limits independently of
+the finite cutoff. The residue checks do not prove partial-wave
+unitarity level by level. In particular the tachyon-removed bosonic
+amplitude is a formal test of the pole prescription and gives no
+claim of bosonic vacuum stability.
+
+\section{Verification and scope of the proofs}\label{evidence}
+\ssec{Differential polynomials}
+The supplementary archive contains source and execution records.
+The differential ring uses sparse rational dictionaries with keys
+$(a_1,a_2,d_0,\mathcal J,\mathcal H)$ representing a Laurent factor
+$q^{a_1}s^{a_2}$, a polynomial factor $v^{d_0}$, a sorted list of
+background factors and a list of perturbation jets. Only single
+invertible monomials are inverted in the constraint solution. The
+commutation of derivatives on basic generators is tested before
+constructing the connection. In particular derivatives of $Ls^2$
+are retained when the profile relation is differentiated.
+
+The primary calculation varies the mixed-index curvature and uses a
+moving frame. The alternative calculation starts from the lowered
+tensor, with $\Gamma_{abc}$ of the first kind,
+\begin{align}
+ R_{abcd}={}&\tfrac12(\gmet_{ad,bc}+\gmet_{bc,ad}
+                    -\gmet_{bd,ac}-\gmet_{ac,bd})\nonumber\\
+ &+\gmet^{ij}(\Gamma_{iad}\Gamma_{jbc}-\Gamma_{iac}\Gamma_{jbd}).
+\end{align}
+Here the contracted indices run over all coordinates. This calculation
+raises both first indices after variation, differentiates the
+coordinate Hodge operator, and uses the adjoint lift of
+\eqref{short1}--\eqref{short2}. It replaces time jets recursively
+by the corrected evolution equation. It shares the jet ring,
+background and gauge with the primary calculation. The comparison
+therefore tests changes in curvature, variation and projection
+algorithms within those assumptions.
+
+\begin{table}[htbp]
+\caption{\label{sizes}Nonzero Laurent monomials in the tuned cubic
+quadratic density and in one physical row of each normalized operator.
+The two physical rows have equal counts in each operator. Static runs
+suppress time derivatives of the background data only.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Jet rules & Density & $\Ein$ & $V_1$ & $V_{33}$ & $V_4$ & Scalar boxes\\
+\midrule
+Stereographic &1168&21&56&594&67&1615\\
+Stereographic, static &1140&20&56&594&67&1454\\
+Polar &750&17&26&268&36&739\\
+Polar, static &730&16&26&268&36&653\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{sizes} records the sizes of the coefficient comparisons.
+The verification tests formal symmetry, derivative support, every
+entry of the target matrices, and back-substitution of the six rows
+through degree two. Two normal runs with Python and FLINT reproduced
+the same seven ordered operator fingerprints and three endpoint
+fingerprints. The last three cover the final rational tuples. Separate
+stream digests and the per-level comparisons cover the intermediate
+prefixes. Digests test reproducibility. The identities are tested by
+exact subtraction, independently of the digests.
+
+The five Python entry modules explicitly require assertions. A change
+of one target in each module was tested in ordinary mode and at both
+interpreter optimization levels. The five assertion failures and ten
+optimization refusals account for $15$ rejections. Both optimized
+starts of the suite also refused execution. A reversed sign of the
+quadratic term in $v$ was required to fail specifically at the
+Einstein residual. The root and threshold tests use interval
+arithmetic. The finite rational identities have no floating tolerance.
+
+\ssec{Formal lemmas and analytic inputs}
+The Lean~4.37.1 file contains $117$ named theorems, with the
+distribution in Table~\ref{lean}. The dependency output gives
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+for $116$ declarations. For \texttt{Cert.inverse\_p\_recursion}
+it gives only \texttt{propext} and \texttt{Quot.sound}. No admitted
+proof or custom axiom is used. In a separate compilation each of
+$40$ altered statements was tested with its original proof and
+with the original declarations retained for later proofs. All $40$
+changes produced errors in their own ranges. There were $41$
+diagnostics because one equivalence failed in both directions.
+Such tests establish sensitivity of the proofs to those changes.
+
+\begin{table}[htbp]
+\caption{\label{lean}Formal coverage by source section. Counts refer
+to named theorems in the supplied source.}
+\centering
+\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrp{9.5cm}@{}}
+\toprule
+Section & Count & Examples of the checked statements\\
+\midrule
+Geometry &21&Warp identities, nilpotent block, weight and pivot algebra\\
+Wave &24&Gram and characteristic identities, three-row contradiction\\
+Quartic &13&Quadratic-form conditions and conversion of inequalities\\
+Shock &18&Profile derivatives, normalization and eigenvalue identities\\
+Arc &6&One-sided limits and subtraction for both signs\\
+Dispersion &21&Spin signs, finite sums and conditional limiting inequalities\\
+Strings &14&Product, difference and margin identities\\
+\bottomrule
+\end{tabular}
+\end{table}
+The hypotheses of \texttt{Cert.finite\_spectral} include the spectral
+identities. Convergence is assumed in \texttt{Cert.pass\_to\_limit}. The theorem \texttt{Cert.arc\_both} applies to a
+specified function of the angle. The tensor variation and rank
+computations are outside Lean. The local classification, Bianchi
+reconstruction, physical interpretation of the shock, analytic
+dispersion inputs, gamma recurrence and infinite tower argument are
+given by the cited results or by the derivations in the text.
+The formal statements do not construct a scattering theory from
+the curved background.
+
+\section{Conclusion}
+The mixed constraints explain both the sign and the gradient
+dependence of the second cubic insertion. Their response is a linear
+map on the shear, and the Einstein quadratic form restricted to that
+response gives its Gram matrix with a fixed overall factor. A quartic
+contact reaches the same power of the null derivative through a
+different route, the two invariant variations. Testing just three
+profile coefficients distinguishes these mechanisms across the
+specified local basis.
+
+At linear order in an equal-source impulse the surviving correction
+is instead governed by a spin derivative of the curvature. Rotation
+and the distance prescription expose the curvature correction to the
+flat cubic splitting. The common logarithm retains a reference
+dependence that drops out of the separation. Beyond this order the
+limit of a smooth pulse needs additional physical input.
+
+On the scattering side the shared spectral measure permits a
+comparison with the smaller quartic eigenvalue. The opposite channel
+controls the cubic exchange while the same channel bounds the
+all-plus modulus. The rational string sums exhibit both roles and
+make the exceptional direct pole explicit. Applying the resulting
+conditional comparison to propagation still requires a restriction
+on the local gradient, as the operator obstruction anticipates.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

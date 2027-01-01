@@ -1,0 +1,2080 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,graphicx,xcolor,tikz}
+\definecolor{physnavy}{RGB}{20,48,92}
+\definecolor{wine}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Horizonless topological solitons in four and five dimensions: Charges, radial instability and spin ceilings}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{parenlefttp}{239B}
+\pdfglyphtounicode{parenleftex}{239C}
+\pdfglyphtounicode{parenleftbt}{239D}
+\pdfglyphtounicode{parenrighttp}{239E}
+\pdfglyphtounicode{parenrightex}{239F}
+\pdfglyphtounicode{parenrightbt}{23A0}
+\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks[2]
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ko}{k_{\rm T}}
+\newcommand{\kj}{k_{\rm J}}
+\newcommand{\kk}{R_{\rm KK}}
+\newcommand{\rb}{R_{\rm bolt}}
+\newcommand{\rp}{R_{\rm prol}}
+\newcommand{\qt}{Q_{\rm tube}}
+\newcommand{\psd}{p_{\rm seed}}
+\newcommand{\qsd}{Q_{\rm seed}}
+\newcommand{\mad}{M_{\rm ADM}}
+\newcommand{\kq}{\kappa_Q}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sig}{\bm{\Sigma}}
+\newcommand{\ratem}{0.2190401005084600412788997540353285474651}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\calJ}{\mathcal J}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\title{Horizonless topological solitons in four and five dimensions\texorpdfstring{\\[3pt]}{ }
+\large Charges, radial instability and spin ceilings}
+\author{Jannik Schilling}
+\noaffiliation
+\date{January 1, 2027}
+\begin{abstract}
+How much angular momentum can a smooth cap support at fixed gravitational mass?
+For a stationary Ricci-flat spacetime with one product end, a complete spatial filling
+and global Killing fields, the angular momentum, compact momenta and time monopole
+vanish. The four-dimensional Einstein mass can remain positive. It fixes a lower
+bound on the scalar charge and, for touching vacuum rods, a sum rule with the mass
+quadrupole. For the static circle bubble we enclose the unique growing mode of the
+symmetric radial tensor problem to forty decimal places.
+With flux, integral winding constrains a combination of vector and scalar charges.
+For three mapped families of rotating non-supersymmetric bolts we find a sharp
+joint supremum $4-2\sqrt3$ for $\chi=|J|/M^2$. A smooth supersymmetric pair of
+centres exceeds it, with supremum $3\sqrt3/8$ over variable moduli.
+Imposing the Kerr quadrupole selects different extrema. In five noncompact dimensions
+the two-charge edge of the JMaRT family can exceed the neutral
+Myers--Perry threshold, while every genuine three-charge member considered here
+lies below it. Round supersymmetric tubes have no finite ceiling as the charge
+scale varies. We separate geometric assumptions, algebraic proofs and validated
+numerical enclosures throughout.
+\end{abstract}
+\maketitle
+
+\section{What can support the spin?}\label{sec:intro}
+
+A compact circle can close off in a smooth normal plane. An observer who has
+integrated out that circle sees an end of the effective radial coordinate and can
+assign a mass to the object. An observer computing a Killing flux in the full
+geometry sees no inner boundary there. The distinction has two consequences.
+The mass inferred from the long-range force need not equal the time monopole
+upstairs. Any nonzero axial flux at infinity needs an explanation in the
+bulk, in the boundary conditions, or in the failure of a global symmetry.
+
+We use this observation to compare three ways of supporting a horizonless
+configuration. In a vacuum product the compact metric can carry the entire
+mass. In a rotating bolt the closing cycle mixes a compact translation with an
+azimuthal rotation. In a supersymmetric pair the angular momentum comes from
+the symplectic pairing of residues. These mechanisms admit different tests even
+when they lead to much the same far-field parametrization. The static circle
+bubble illustrates a further distinction. It passes the vacuum charge tests
+exactly and has a rapidly growing linear perturbation.
+
+\subsection{Main conclusions and their domains}
+
+We count dimensions at noncompact infinity. A cap is called smooth when it is
+smooth in the specified higher-dimensional lift, with its circle periods imposed.
+We use mostly-plus signature, geometrized four-dimensional units and a
+nonrotating frame with unit asymptotic time. For the stationary reduction we use
+\begin{equation}\label{metric}
+ \begin{gathered}
+ \dd s_E^2=-e^{2U}(\dd t+\omega)^2+e^{-2U}h,\\
+ g^E_{tt}=-1+2M/r+O(r^{-2}),\qquad
+ g^E_{t\phi}=-2J\sin^2\theta/r+O(r^{-2}).
+ \end{gathered}
+\end{equation}
+The signed $J$ changes with the azimuth orientation. In asymptotically Cartesian
+mass-centred coordinates the highest harmonic at order $r^{-3}$ in $g^E_{tt}$
+is $2M_2 P_2(\cos\theta)/r^3$. We use
+\begin{equation}\label{spindefs}
+ \chi=\frac{|J|}{M^2},\qquad
+ \kq=-\frac{MM_2}{J^2}\quad(J\ne0),\qquad
+ \chi_5=\sqrt{\frac{27\pi}{32G_5}}\,
+       \frac{|J_\psi|+|J_\phi|}{\mad^{3/2}} .
+\end{equation}
+Thus a Kerr quadrupole means $\kq=1$. At zero spin we quote $M_2/M^3$
+directly. The five-dimensional normalization uses the two angular momenta
+in orthogonal planes. Its neutral reference is derived in Sec.~\ref{sec:five}.
+
+\begin{table}[t]
+\caption{\label{tab:overview}Spin comparison for positive mass. Every row presupposes
+the end, field equations and regularity conditions of its section.
+A supremum can require a degenerating period or divergent separation.
+For the three-charge row the limit is over integer pairs.}
+\centering\small
+\begin{tabular}{@{}p{.415\linewidth}p{.335\linewidth}p{.16\linewidth}@{}}
+\toprule
+Domain & Spin statement & Status\\
+\midrule
+Vacuum product end, global rotation & $\chi=0$ & necessary\\
+Mapped bolts, $d=p^2-1$, $p\ge2$ & $\chi\le p/(p+\sqrt d)$ & sharp limit\\
+Same data, $\kq=1$ & $\chi\le p/[2(\sqrt{2d}+\sqrt{2d+1})]$ & bound\\
+Two rank-one STU centres & $\chi<3\sqrt3/8$ & sharp limit\\
+Same pair, $\kq=1$ & $\chi\le f(\sqrt{4+\sqrt{17}})$ & attained\\
+JMaRT, $n=0$, $\kj=m\ge2$ & $\chi_5<\kj/\sqrt{\kj^2-1}$ & sharp limit\\
+JMaRT, $n>0$, $\kj=m-n\ge2$ & $\chi_5<1$ & sharp limit\\
+Round unit tube, equal charges & $\chi_5^2=27\qt/(64R_y^2)$ & unbounded\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:overview} collects the spin results. The function $f$ is given
+in Eq.~\eqref{fmax}. A useful test of the scope of the table is to fix the
+mass and allow a second centre. The exact value $10976/17161$ on a smooth
+uplift exceeds the entire mapped single-bolt range. Fixing the quadrupole as
+well changes the question. The example then drops out, and a different pair
+attains a much smaller constrained maximum. Neither comparison uses a
+perturbative expansion in spin.
+
+The static analysis has an analogous distinction between the choice of a
+family and the choice of an observable. The time Killing identity alone
+does not determine the distribution of mass among compact moduli. The
+positive scalar kinetic metric gives a sharp lower bound. Restricting the
+interior to a contiguous set of Weyl rods then gives a second measurement of
+the same quadratic invariant through $M_2$. For the spherical member a
+separate spectral argument yields the growth rate
+\begin{equation}\label{headline}
+ M\Omega\simeq\ratem .
+\end{equation}
+The number is rounded to forty decimal places. Section~\ref{sec:shoot}
+specifies exact rational intervals and the boundary conditions they certify.
+
+\subsection{Geometric conventions}
+
+Table~\ref{tab:units} distinguishes the lengths and integers in the reductions.
+In the rotating four-dimensional charts we use rod units. More explicitly,
+we divide $(r,M,J,M_2)$ by $(c,c,c^2,c^3)$ before dropping the rescaling
+marks. The metric dipole then has units $c^2$ before this division. The
+parameter $D$ denotes its coefficient after the factor $p$ has been removed.
+When an angular or radial auxiliary variable is defined within a calculation
+its definition applies only there. Subscripts on the charges and radii
+remain in force throughout.
+
+\begin{table}[htbp]
+\caption{\label{tab:units}Conversions used when moving between physical solutions.
+The orbit metric $h$ in Eq.~\eqref{metric} is three dimensional.
+$W$ below always denotes the full quartic.}
+\centering\small
+\begin{tabular}{@{}p{.28\linewidth}p{.665\linewidth}@{}}
+\toprule
+Quantity & Meaning and conversion\\
+\midrule
+$c,\ r_0,\ \kk$ & Rod half-length, static sphere radius $r_0=2c=4M$ and asymptotic circle radius $\kk=2r_0=8M$ for the vacuum bubble.\\
+$\rb,\ R_y,\ \rp$ & Running-bolt parameter $m+1$ in rod units, physical compact radius in the brane solutions, and prolate asymptotic radius.\\
+$\ko,\ \kj$ & Number of compact torus circles and integer difference $m-n$ in the five-dimensional rotating family.\\
+$p,\ d$ & Primitive azimuthal winding, signed until an orientation is fixed. It is $n$ in Giusto--Ross--Saxena and $k$ in Heidmann--Pani--Santos. We set $d=p^2-1$.\\
+$\psd,\ \qsd$ & Two seed lengths in the D1--D5--KK system. Their source labels are $p,q$. Neither denotes an integer.\\
+$Q^2,\ \Sigma^2,\ \qt$ & Total weighted vector norm squared, scalar norm squared $\norm{\sig}^2$, and a tube charge of dimension length squared.\\
+$j$ & Reduced current $|J|/p$ for the positively oriented rotating charts. In the flat two-centre chart $p=1$ and $j=|J|$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to earlier work}
+
+The stationary vacuum question has its classical background in
+Lichnerowicz~\cite{lich} and in strict-stationarity theorems such as
+Shiromizu, Ohashi and Suzuki~\cite{sos}. Here the Killing fields must extend
+globally, but the stationary field can become spacelike. Gross and
+Perry~\cite{gp} and Sorkin~\cite{sorkin} explain why the mass definition and
+the circle fibration both matter. The thermodynamics of a chain distinguishes
+time and tension integrals~\cite[Sec.~5]{krt}. In supergravity, cycles
+carrying flux can contribute to the mass through bulk terms
+\cite[Sec.~5.3.3]{gw} and to the first law of solitons~\cite{kl}.
+Static black-hole uniqueness with a horizon~\cite{uniqueness} addresses
+a different boundary problem.
+
+The generalized Weyl construction~\cite{weyl}, the explicit chains
+of Bah and Heidmann~\cite[Sec.~4 and Appendix B]{chains} and their charged
+counterparts~\cite{stars,charged} provide the setting for the scalar and rod
+calculations. We use the asymptotic scalar subtraction familiar from
+scalar--tensor multipoles~\cite[after Eq.~(82)]{ps}. The point of the sum
+rule below is that one can eliminate all the length fractions. Flux-supported
+examples with vanishing net charges provide a sensitive check on its scope
+\cite{bhw,dima}.
+
+For rotation we compare background moments in the spirit of
+Refs.~\cite{multipoles,bianchi,ratios,footprints}. We keep the metric
+identification distinct from the classification of matter fields.
+Generating a rotation~\cite{snap}, constructing related non-supersymmetric
+families~\cite{msw} and computing a tidal response~\cite{love} answer
+different questions. The proofs below start from specified metrics or
+harmonic data. There is no assumption that a rod diagram determines a unique
+spacetime.
+
+
+\section{One product end and the scalar charge}\label{sec:vac}
+
+\subsection{The higher-dimensional surface integral}
+
+Consider a smooth oriented Ricci-flat spacetime of dimension $4+\ko$,
+$\ko\ge1$. Let a complete oriented spatial hypersurface admit an exhaustion
+by compact domains with sole boundary $S^2_r\times T^{\ko}$ at large
+$r$. We exclude additional ends, inner horizons, excisions, strings and
+distributional sources. Assume global commuting Killing generators for
+stationary time, the compact translations and the rotation being tested.
+The end has a trivial torus bundle with orthonormal asymptotic coordinates
+of volume $V_T$. There is no NUT charge, magnetic fibration or asymptotic
+boost. Periods of the internal translations can differ.
+
+In a radial gauge orthogonal to the Killing block to the required order, set
+$s_\theta=\sin\theta$. The higher-dimensional metric satisfies
+\begin{align}
+ g_{tt}&=-1+c_t/r+O(r^{-2}),&
+ g_{ta}&=P_a^{(1)}/r+O(r^{-2}),&
+ g_{t\phi}&=-2Js_\theta^2/r+O(r^{-2}),\nonumber\\
+ G_{ab}&=\delta_{ab}+C_{ab}/r+O(r^{-2}),&
+ g_{a\phi}&=O(r^{-1}),&
+ g_{\phi\phi}&=r^2s_\theta^2+O(r).
+ \label{falloff}
+\end{align}
+Here $G_{ab}$ is the internal block, $C=C^{\mathsf T}$ and $g^{rr}=1+O(r^{-1})$.
+Assume differentiable uniform expansions in regular angular charts, with a
+radial derivative gaining one inverse power. Unlisted cross terms must
+contribute $o(r^{-2})$ to the raised flux components below. The constant
+$P_a^{(1)}$ is proportional to a compact momentum. The equality of the
+angular coefficient in Eqs.~\eqref{metric} and \eqref{falloff} follows
+from the shift subtraction and conformal scaling described below.
+
+\begin{theorem}[One-ended vacuum obstruction]\label{th:komar}
+Under these hypotheses
+\begin{equation}\label{nogo}
+ c_t=0,\qquad P_a^{(1)}=0\quad(1\le a\le\ko),\qquad J=0 .
+\end{equation}
+The angular conclusion applies to each global rotation with the stated
+asymptotics.
+\end{theorem}
+
+\begin{proof}
+For a Killing field $X$, put $F_X=\dd X^\flat$. Commutation of covariant
+derivatives and the Killing equation give
+\begin{equation}
+ \nabla_\mu F_X^{\mu\nu}=-2R^\nu{}_\lambda X^\lambda .
+\end{equation}
+Vacuum makes $\star F_X$ closed. Pulling it back to each compact domain and
+applying Stokes gives zero outer integral. A fixed set of a Killing action
+lies inside the smooth domain. If one temporarily removes a normal tube of
+radius $\epsilon$, its area per bolt volume is $O(\epsilon)$ and the form
+has bounded orthonormal components. Its integral vanishes in the limit.
+Nontrivial cycles inside the domain need no separate contraction.
+
+In the gauge of Eq.~\eqref{falloff}, the leading components follow from
+$F_X^{rt}=g^{rr}g^{tA}\partial_r g_{AX}+o(r^{-2})$, with $A$ running
+over the Killing block. For the axial field one needs
+$g^{t\phi}=-2J/r^3+O(r^{-4})$. Thus
+\begin{align}
+ \lim_{r\to\infty}r^2 F_{\partial_t}^{rt}&=c_t,&
+ \lim_{r\to\infty}r^2 F_{\partial_a}^{rt}&=P_a^{(1)},\nonumber\\
+ \lim_{r\to\infty}r^2 F_{\partial_\phi}^{rt}
+ &=-2Js_\theta^2-4Js_\theta^2=-6Js_\theta^2 .\label{fluxcomponents}
+\end{align}
+The second axial term is the inverse-metric contribution from
+$\partial_r g_{\phi\phi}$. Integrating the three limits over the unit
+sphere and the torus gives, up to orientation, $4\pi V_T c_t$,
+$4\pi V_TP_a^{(1)}$ and $16\pi V_TJ$. Each must vanish.
+\end{proof}
+
+The proof uses the global form even inside an ergoregion. A section at
+constant compact coordinate can have a boundary where the circle degenerates.
+This accounts for the different bolt contribution to tension in
+Ref.~\cite[Sec.~5]{krt}. On a nontrivial bundle the asymptotic evaluation
+also needs fresh justification. A spatial filling of the type specified
+above rules out carrying the axial flux of a rotating Kerr exterior through
+a vacuum cap with the same symmetries.
+
+\subsection{Mass stored in the internal metric}
+
+Let $\lambda=\tfrac12\log\det G_{\rm int}$, where $G_{\rm int}=(G_{ab})$.
+Use the horizontal metric $q_{\mu\nu}=g_{\mu\nu}-g_{\mu a}G^{ab}g_{b\nu}$,
+with $G^{ab}$ the inverse internal matrix. In four noncompact dimensions the
+Einstein metric is $g_E=e^\lambda q$. The subtracted terms in the time and
+time--azimuth entries start at order $r^{-2}$. The volume multiplier begins
+with $1+\tr C/(2r)$, so
+\begin{equation}\label{mass}
+ 2M=c_t-\tfrac12\tr C,\qquad \tr C=-4M
+ \quad\text{in the vacuum setting of Theorem~\ref{th:komar}} .
+\end{equation}
+This is the reason that the no-go statement leaves room for a massive static
+solution.
+
+Normalize the scalar kinetic term in the Einstein action to
+$-2\norm{\partial\bm\varphi}^2$ in an orthonormal target basis at infinity.
+Write $\bm\varphi=\bm\varphi_\infty+\sig/r+O(r^{-2})$ and
+$\alpha^2=\Sigma^2/M^2$ for $M>0$. We include internal shape modes as
+well as the volume radion. In the block reduction the derivative terms in
+the higher-dimensional scalar curvature, apart from the gauge sector, are
+\begin{equation}
+ -2\Box_q\lambda-|\dd\lambda|_q^2
+ -\tfrac14\tr[(G_{\rm int}^{-1}\dd G_{\rm int})^2]_q .
+\end{equation}
+After integrating the divergence with the measure weighted by $e^\lambda$,
+the two volume terms give $+|\dd\lambda|^2$. The conformal transformation of
+the base curvature contributes $-3|\dd\lambda|^2/2$. Consequently the positive
+kinetic length is the trace term with coefficient $1/4$ plus
+$|\dd\lambda|^2/2$. Matching the monopoles gives
+\begin{equation}\label{sigmatch}
+ 2\Sigma^2=\tfrac14\norm{C}_F^2+\tfrac18(\tr C)^2,
+ \qquad \norm{C}_F^2=\sum_{a,b} C_{ab}^2 .
+\end{equation}
+Only an asymptotic reduction was required. A chart for the scalars through
+a collapsing circle would have been too strong a requirement.
+
+\begin{theorem}[Scalar floor and rigidity]\label{th:scalar}
+For $M>0$ in the vacuum product geometry,
+\begin{equation}\label{alpha}
+ \alpha^2=1+\frac{2}{\ko}+
+ \frac{\norm{C+(4M/\ko)I}_F^2}{8M^2}\ \ge\ 1+\frac{2}{\ko}.
+\end{equation}
+Equality holds precisely for $C=-(4M/\ko)I$. For one circle $\alpha^2=3$.
+\end{theorem}
+\begin{proof}
+The trace-free projection is orthogonal to the identity for the Frobenius
+inner product. Subtract $(\tr C)^2/\ko$ from $\norm C_F^2$ to obtain its
+squared norm and insert Eq.~\eqref{mass} into Eq.~\eqref{sigmatch}.
+The remainder vanishes exactly when the entire projection is zero.
+\end{proof}
+
+Isotropy here concerns the asymptotic coefficient in an orthonormal basis.
+Equal diagonal entries alone would miss off-diagonal shape charges. The
+lower bound is sharp as matrix algebra. Which equality data occur in a
+regular solution depends also on the lattice and the cap equations.
+
+\subsection{A formal dipole scale for GW230529}\label{sec:gw}
+
+Consider a Newtonian circular binary with separation vector $\mathbf r_b$,
+reduced mass $\mu_b$, frequency $\omega_b$ and speed $v_b=r_b\omega_b$.
+Assume freely propagating massless scalars and a scalar-neutral companion.
+Let $\bm\alpha_i$ be the individual charge-to-mass vectors. The leading
+scalar dipole is $\mathcal D=\mu_b(\bm\alpha_1-\bm\alpha_2)\mathbf r_b$.
+The vanishing charge product removes the leading scalar correction to the
+conservative force in this model. With flux density
+$|\partial_t\bm\varphi|^2/(4\pi)$, the sky average of $n_i n_j$ gives
+$\delta_{ij}/3$ and the dipole power is $\norm{\ddot{\mathcal D}}^2/3$.
+Relative to the tensor power $32\mu_b^2r_b^4\omega_b^6/5$ one obtains
+\begin{equation}
+ \frac{\mathcal F_{\rm dip}}{\mathcal F_{\rm quad}}=\frac B{v_b^2},
+ \qquad B=\frac5{96}\norm{\bm\alpha_1-\bm\alpha_2}^2
+          =\frac5{96}\alpha^2 .
+\end{equation}
+
+The inverse loss rate enters $\dd t/\dd v_b\propto
+v_b^{-9}(1+B/v_b^2)^{-1}$. In the small-loss expansion the stationary
+phase kernel gives a relative $-1$PN coefficient
+\begin{equation}\label{phase}
+ \delta\widehat\varphi_{-2}
+ =-B\,\frac{\int_1^\infty z^{-11}(1-z^3)\,\dd z}
+            {\int_1^\infty z^{-9}(1-z^3)\,\dd z}
+ =-B\,\frac{1/7-1/10}{1/5-1/8}=-\frac{4B}{7}.
+\end{equation}
+Sänger and collaborators~\cite[version 3, discussion of Fig.~8 and conclusions]{sanger}
+quote an approximate $90\%$ benchmark $8\times10^{-5}$ for GW230529
+under a black-hole-primary analysis. Dividing the magnitude $5\alpha^2/168$
+by that printed number gives exactly $15625\alpha^2/42$. The precision
+of the quotient describes the arithmetic of the conversion.
+The waveform assumptions and uncertainty of the reference value remain.
+
+\begin{table}[htbp]
+\caption{\label{tab:gw}Formal coefficient scales at the scalar floor. The
+inequalities in the last row use finiteness of $\ko$. The decimals are
+reported to four places.}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Circles & $\alpha^2$ & $B$ & $|\delta\widehat\varphi_{-2}|$ & Ratio to printed scale\\
+\midrule
+One & $3$ & $5/32$ & $5/56$ & $15625/14\simeq1116.0714$\\
+Two & $2$ & $5/48$ & $5/84$ & $15625/21\simeq744.0476$\\
+Any finite $\ko$ & $1+2/\ko$ & $>5/96$ & $>5/168$ & $>15625/42>372.0238$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The breakdown of the expansion is quantitative. At one circle,
+$B/v_b^2>1$ for $0<v_b<\sqrt{5/32}$. Writing $\xi=B/v_b^2$, the term
+discarded from the inverse flux is exactly $\xi^2/(1+\xi)$. It need not
+be small anywhere in a slow inspiral. Equal scalar vectors would instead
+cancel the dipole. A scalar mass, screening, additional radiation channels
+or a charged companion require a separate calculation, as does a change
+of the bubble field content~\cite{jackson}. Table~\ref{tab:gw} is a formal
+coefficient-scale comparison only. We perform no data refit and assign
+no exclusion significance.
+
+\section{Touching rods and a mass-moment sum rule}\label{sec:chain}
+
+\subsection{What telescopes}
+
+Take a time-product diagonal generalized Weyl vacuum solution. Suppose the
+finite internal rods tile a single interval $[-\sigma,\sigma]$ of the
+$z$ axis, with no gaps or extra harmonic distortions. Each rod shrinks one
+direction of a common orthonormal internal basis. Define $x_a$ as the sum
+of lengths of rods of type $a$ divided by $2\sigma$. It is immaterial for
+this definition whether a direction occurs once or on several disjoint
+subintervals.
+
+Let $D_i=\sqrt{\rho^2+(z-z_i)^2}$ be the Euclidean distance to endpoint
+$z_i$ and $\mu_i=D_i-(z-z_i)$. A rod of length $L_i=z_{i+1}-z_i$
+contributes to its internal diagonal entry the factor
+\begin{equation}
+ \frac{D_i+D_{i+1}-L_i}{D_i+D_{i+1}+L_i}=\frac{\mu_i}{\mu_{i+1}} .
+\end{equation}
+Multiplication over all directions cancels every internal endpoint in
+$\det G_{\rm int}$. Multiplication over one direction alone adds the
+individual monopoles. Equations~\eqref{mass} and \eqref{alpha} therefore give
+\begin{equation}\label{shares}
+ C_{aa}=-2\sigma x_a=-4Mx_a,\qquad \sum_a x_a=1,\qquad
+ \sigma=2M,\qquad \alpha^2=1+2\sum_a x_a^2 .
+\end{equation}
+For a fixed length distribution, the order of the rods can still affect
+the compatible periods. No construction of smooth periods for arbitrary
+partitions is implicit in this computation.
+
+\subsection{The meridional metric contributes at quadrupole order}
+
+Write $R_W^2=\rho^2+z^2$, $\mu_W=z/R_W$ and $P_2(x)=(3x^2-1)/2$.
+The Einstein metric has $\omega=0$ and
+\begin{equation}
+ h=e^{2\gamma}(\dd\rho^2+\dd z^2)+\rho^2\dd\phi^2,\qquad
+ U=\tfrac14\log\det G_{\rm int}
+ =-\frac M{R_W}-\frac{M\sigma^2}{3R_W^3}P_2(\mu_W)+O(R_W^{-5}).
+\end{equation}
+The coefficient of $P_2$ here is not yet a physical quadrupole. For
+$\mathcal X=(U,\bm\varphi)$ the orbit equation at the required order is
+$R_{ij}=2\partial_i\mathcal X\cdot\partial_j\mathcal X$. The Weyl
+quadratures are
+\begin{equation}
+ \gamma_\rho=\rho\big(\norm{\mathcal X_\rho}^2-\norm{\mathcal X_z}^2\big),
+ \qquad \gamma_z=2\rho\,\mathcal X_\rho\cdot\mathcal X_z .
+\end{equation}
+Substitution of the monopoles and integration from infinity yield
+\begin{equation}
+ \gamma=-\frac{K(1-\mu_W^2)}{2R_W^2}+O(R_W^{-3}),
+ \qquad K=M^2+\Sigma^2 .
+\end{equation}
+This step retains shape charges even though they have disappeared from
+the product of the rod factors.
+
+Set $\rho=\sqrt{r^2-K}\sin\theta$ and $z=r\cos\theta$. Before multiplication
+by $e^{2\gamma}$ the meridional line element becomes
+$(r^2-K\cos^2\theta)[\dd r^2/(r^2-K)+\dd\theta^2]$. Including that multiplier
+gives radial coefficient $1+O(r^{-3})$ and polar coefficient
+$r^2-K+O(r^{-1})$, with the corresponding azimuthal factor.
+A spherical shift $r=s+K/(4s)$ makes the fractional corrections isotropic
+through order $s^{-2}$. It changes only the monopole at order $s^{-3}$
+in the time component. The earlier substitution of $R_W$ in the leading
+potential, however, adds $-MK\sin^2\theta/(2r^3)$. Since there is no
+mass dipole, projecting $-e^{2U}$ now gives
+\begin{equation}\label{rodmoment}
+ M_2=\frac{M}{3}(\sigma^2-K).
+\end{equation}
+The scalar contribution $-M\Sigma^2/3$ agrees with the single-scalar
+subtraction in Ref.~\cite[following Eq.~(82)]{ps}.
+
+\begin{theorem}[Touching-rod sum rule]\label{th:sum}
+For the stated vacuum chain with positive mass,
+\begin{equation}\label{sumrule}
+ 3\frac{M_2}{M^3}+\alpha^2=3,\qquad
+ 0\le \frac{M_2}{M^3}=\frac23\left(1-\sum_a x_a^2\right)
+ \le\frac23\left(1-\frac1{\ko}\right).
+\end{equation}
+The quadrupole vanishes precisely when one shrinking direction accounts
+for the whole interval. The upper endpoint requires equal total shares.
+\end{theorem}
+\begin{proof}
+Insert $\sigma=2M$ into Eq.~\eqref{rodmoment} and use Eq.~\eqref{shares}.
+The lower endpoint follows from $\sum_a x_a(1-x_a)\ge0$ and equality
+requires every $x_a$ to be zero or one. The upper endpoint follows from
+Cauchy--Schwarz applied to the vector of shares.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\input{rods.tex}
+\caption{\label{fig:rods}Redistributing a fixed interval between two internal
+directions. At left the colour of each segment denotes the shrinking circle.
+The product of all factors only retains the outer endpoints. At right the
+two normalized observables $M_2/M^3$ and $(\alpha^2-2)/3$ are shown as
+functions of the share $x_1$. Their sum is constant. The curves describe
+asymptotic data before the cap periods are imposed.}
+\end{figure}
+
+For two directions the formula becomes $4x_1(1-x_1)/3$ for the normalized
+quadrupole (Fig.~\ref{fig:rods}). Its nonnegative sign is useful precisely
+because neutrality alone does not enforce it. In the limiting flux-supported
+solution of Bah, Heidmann and Weck~\cite[Sec.~3, Eqs.~(3.28)--(3.30)]{bhw}
+one finds $M_2/M^3=-8/27$. Substitution of $\sigma=2M/3$ and $K=4M^2/3$
+in Eq.~\eqref{rodmoment} reproduces that sign and magnitude. The relation
+$\sigma=2M$ of the time-product vacuum chain has been lost. Gaps, twisted
+internal directions or additional harmonic moments also require redoing
+the extraction.
+
+
+\section{The static bubble as a spectral problem}\label{sec:static}
+
+\subsection{Circle scale and sector}
+
+The single shrinking direction leads to the time product of Euclidean
+Schwarzschild with a Lorentzian time line,
+\begin{equation}\label{staticmetric}
+ \dd s^2=-\dd t^2+F\,\dd\tau^2+F^{-1}\dd r^2+r^2\dd\Omega_2^2,
+ \qquad F=1-r_0/r .
+\end{equation}
+The coordinate $\eta=2\sqrt{r_0(r-r_0)}$ gives a normal plane with line
+element $\dd\eta^2+\eta^2\dd\tau^2/(4r_0^2)$ to leading order. Its smooth
+origin requires period $4\pi r_0$ for $\tau$. Reduction gives
+$g^E_{tt}=-\sqrt F$, so that
+\begin{equation}\label{circle}
+ r_0=4M=2c,\qquad \kk=2r_0=8M .
+\end{equation}
+With the IAU nominal solar mass parameter
+$1.3271244\times10^{20}\ {\rm m^3\,s^{-2}}$~\cite[p.~3]{iau}
+and light speed $299792458\ {\rm m\,s^{-1}}$, the asymptotic radius is
+$118.130003\ {\rm km}$ at $10M_\odot$. The sphere at the bolt has half
+this radius. Both the mass and the dilaton of the neutral bubble have a
+direct description in Ref.~\cite[Sec.~2]{chains}.
+
+The negative mode of Euclidean Schwarzschild goes back to Gross, Perry
+and Yaffe~\cite{gpy}. Sarbach and Lehner~\cite[Table I and Eqs.~(58), (60)]{sl}
+derived the radial pulsation problem, its uniqueness properties,
+variational estimates and numerical growth rate. Their uncharged $q=2$
+result $r_0\Omega\simeq0.876$ uses the natural scale of the bolt.
+The link to a static black-string threshold is discussed there and in
+the context of Gregory--Laflamme instability~\cite{gl}. The process
+considered here is linear evolution about a pre-existing static solution.
+Semiclassical bubble nucleation~\cite{witten,brane}, quantum tunnelling into a multicentre state~\cite{tunneling} and evolution of
+initially static data~\cite{cj} address other questions.
+
+In the rest of the spectral analysis measure lengths in units of $r_0$.
+On spatial transverse traceless (TT) tensors the equation is
+\begin{equation}
+ \partial_t^2 h_{ij}^{\rm TT}+(\Delta_L h^{\rm TT})_{ij}=0,\qquad
+ (\Delta_L h)_{ij}=-\nabla^k\nabla_k h_{ij}-2R_{ikjl}h^{kl}.
+\end{equation}
+We use the diagonal, rotationally invariant, circle-independent sector.
+There is no compact momentum. The four orthonormal entries in circle,
+radial and sphere order are $(A,v,b,b)$. At eigenvalue $-u<0$ the two
+time dependences are exponential, with $M\Omega=\sqrt u/4$ for the
+growing solution. The TT equations read
+\begin{align}
+ A+v+2b&=0,&
+ v'+\frac{F'}{2F}(v-A)+\frac2r(v-b)&=0,\nonumber\\
+ P&=r(r-1),&
+ b=\frac{(Pv)'}{2r-3},\qquad A&=-v-2b .\label{tt}
+\end{align}
+The pole at $3/2$ arose in solving the constraint. Any regular tensor must
+cancel it. We will avoid propagating data through this apparent singularity.
+
+\subsection{A rational test independent of the shooting calculation}
+
+Use $\xi=1/r$ in the quadratic form, suppressing the common angular and
+period factors. Integration by parts gives
+\begin{align}
+ N&=\int_0^1 (A^2+v^2+2b^2)\xi^{-4}\,\dd\xi,\label{normtt}\\
+ H&=\int_0^1\left[
+ F(A_\xi^2+v_\xi^2+2b_\xi^2)+\frac{(A-v)^2}{2F}
+ +\frac{4F(v-b)^2}{\xi^2}-\frac{4(A-b)(v-b)}{\xi}
+ \right]\dd\xi .\label{energytt}
+\end{align}
+The two positive difference terms are the connection energy of the
+orthonormal frame. In that frame the sectional curvatures of the normal
+and spherical planes are $r^{-3}$, while those of a mixed plane are
+$-1/(2r^3)$. Contracting these curvatures with the diagonal entries gives
+the last term in Eq.~\eqref{energytt}. These expressions also follow by
+applying the rough operator to each entry before integration.
+
+For $v=\xi^4$ one has $A=v=-b$, $H=-4/7$ and $N=4/5$. The quotient
+$-5/7$ was already obtained by Monteiro, Perry and
+Santos~\cite[Eqs.~(49)--(50) and the following paragraph]{mps}.
+To enlarge this trial space while respecting the interior constraint,
+multiply $\xi^4$ by a constant plus a quadratic times $(2-3\xi)^2$.
+The double zero leaves $(Pv)'$ unchanged at $3/2$ relative to the constant
+part. An integer choice giving a substantially tighter estimate is
+\begin{equation}\label{trial}
+ v=\xi^4\big[1000+(2-3\xi)^2(-521+793\xi-355\xi^2)\big].
+\end{equation}
+Here $A=v$ at the bolt, and the difference is analytic and $O(r-1)$,
+as required by smoothness in the normal coordinates. All entries decay
+as $O(r^{-4})$ or faster. Substitution in Eqs.~\eqref{normtt} and
+\eqref{energytt} cancels the denominators and leaves polynomial integrals,
+\begin{equation}\label{trialres}
+ H=-\frac{10355741012}{15015},\qquad
+ N=\frac{13492256842}{15015},\qquad
+ \frac HN=-\frac{5177870506}{6746128421}.
+\end{equation}
+
+On the smooth complete slice use the self-adjoint realization from the
+semibounded form. The rough Laplacian is nonnegative. The curvature
+endomorphism is bounded and tends to zero at infinity. Its multiplication
+operator is compact from the form domain to $L^2$ by local compactness
+on bounded sets and the small norm of its tail. Thus the negative spectrum
+is discrete. Trace and divergence are preserved on the Ricci-flat
+background, and the isometries preserve the symmetry sector. The variational
+principle in that sector implies a growing mode with
+\begin{equation}
+ M\Omega\ge\frac14\sqrt{\frac{5177870506}{6746128421}}
+ \simeq0.2190222817048455>0.219022 .
+\end{equation}
+The strict comparison with the shorter decimal follows by squaring positive
+rationals. This argument requires no fitted eigenfunction or exterior
+boundary truncation.
+
+\subsection{A regular master variable and its inverse}
+
+For completeness the radial component of the eigenvalue equation is
+\begin{equation}\label{radial}
+ -Fv''-(2F/r+F')v'+\frac{(F')^2}{2F}(v-A)
+   +\frac{4F}{r^2}(v-b)-\frac2{r^3}(A-b)=-uv .
+\end{equation}
+Eliminating $A,b$ by Eq.~\eqref{tt} gives
+\begin{equation}
+ P(2r-3)v''+(8r^2-22r+12)v'-[8+ur^2(2r-3)]v=0 .
+\end{equation}
+Set $D_r=4r-3$ and $y=(4r-4)A-2b=D_r w$. Differentiate this identity
+and use the radial equation to remove the higher derivatives of $v$.
+One finds
+\begin{align}
+ PD_r y''+(3-2r)y'+(2-ur^2D_r)y&=0,\label{yeq}\\
+ (Pw')'+(6/D_r^2-ur^2)w&=0 .\label{weq}
+\end{align}
+Equation~\eqref{weq} agrees with the uncharged specialization of
+Ref.~\cite[Eq.~(60)]{sl}. Its coefficients have no singular point in
+$1<r<\infty$.
+
+\begin{lemma}[Tensor reconstruction]\label{lem:inv}
+For $u>0$ the regular solution of Eq.~\eqref{weq} with $w(1)=1$ determines
+a smooth TT eigenfunction whenever it decays on the normalizable tail.
+The radial entry is
+\begin{equation}\label{inv}
+ v=\frac{y-(2r-3)y'/2}{r^2uD_r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The determinant of the map from $(v,v')$ to $(y,y')$ away from the
+exceptional radii is $-4r^3u(r-1)D_r^2/(2r-3)^2$.
+Solving gives Eq.~\eqref{inv}. To check the extension, differentiate
+$Pv$ there and replace $PD_r y''$ using Eq.~\eqref{yeq}. The numerator
+of $(Pv)'$ contains $2r-3$ and the remaining denominator in $b$ is
+$2r^2uD_r^2$. The transverse formula is regular at the apparent pole.
+The same substitution yields $(4r-4)A-2b=y$, Eq.~\eqref{radial} and
+\begin{equation}
+ -\frac{(Pb')'}{r^2}+\frac{2F}{r^2}(b-v)
+       +\frac{A+v-2b}{r^3}=-ub .
+\end{equation}
+Trace preservation supplies the circle equation.
+At the bolt the regular singular equation has a regular branch with
+$w'(1)=u-6$, hence $y'(1)=u-2$ and $A(1)=v(1)=1/2$. The logarithmic
+branch is inadmissible. Analyticity in $r-1$ and equality of the two
+normal entries at the origin give a smooth tensor. At infinity the
+inverse and its differentiated expressions preserve exponential decay.
+\end{proof}
+
+\subsection{Counting the negative eigenvalues}
+
+The zero-energy comparison function $w_0=(3-2r)/D_r$ solves
+Eq.~\eqref{weq} at $u=0$. It has a single simple zero at $r=3/2$ and
+approaches $-1/2$ at infinity, so it is outside $L^2(r^2\dd r)$.
+For a smooth decaying $g$ vanishing at the zero, integrate by parts
+on either side to obtain
+\begin{equation}\label{node}
+ \int_1^\infty\left(Pg'^2-\frac{6g^2}{D_r^2}\right)\dd r
+ =\int_1^\infty P w_0^2\left[(g/w_0)'\right]^2\dd r\ge0 .
+\end{equation}
+The boundary term $P w_0'g^2/w_0$ vanishes at the simple zero, at
+the bolt by $P(1)=0$ and at infinity by decay. Two independent negative
+modes would span a negative subspace for the form on the left. Indeed
+the endpoint Wronskians vanish and distinct eigenfunctions are orthogonal
+with weight $r^2$. A nontrivial linear combination could be chosen to
+vanish at $3/2$, contradicting Eq.~\eqref{node}. The inverse in
+Lemma~\ref{lem:inv} rules out a lost tensor with $y=0$. Together with
+the trial this gives exactly one negative eigenvalue in the specified
+sector.
+
+\section{A validated enclosure of the radial rate}\label{sec:shoot}
+
+We now determine the eigenvalue by matching the regular bolt solution to
+a decaying solution at infinity. The main difficulty for high accuracy is
+the condition at infinity. An arbitrarily accurate integration of the
+wrong terminal data would not by itself control the spectral error.
+Instead we propagate a whole interval of admissible terminal slopes.
+
+\subsection{A boundary condition at infinity from backward contraction}
+
+Write $\nu=M\Omega$, $u=16\nu^2$, and restrict to $0.76<u<0.78$.
+The negative logarithmic derivative $\lambda_s=-w'/w$ satisfies
+\begin{equation}
+ \lambda_s'=\lambda_s^2-\beta\lambda_s-\delta,\qquad
+ \beta=\frac1r+\frac1{r-1},\qquad
+ \delta=\frac{ur}{r-1}-\frac6{PD_r^2}.
+\end{equation}
+For $r\ge81$, $0<\beta<1/20$ and $3/4<\delta<1$. To check the latter
+bounds one can use $r/(r-1)\le81/80$ and
+$6/(PD_r^2)\le6/(81\cdot80\cdot321^2)$. The vector field points
+outwards in forward evolution at the edges of either strip
+\begin{equation}
+ I_y=[1/2,2],\qquad I_w=[3/4,5/4].
+\end{equation}
+Each strip is invariant in backward evolution. The difference of two
+slopes satisfies the linear equation with coefficient
+$\lambda_{s,1}+\lambda_{s,2}-\beta$. Over a backward length $L$ it
+is reduced to at most the initial difference times $e^{-19L/20}$ in $I_y$ and
+$e^{-29L/20}$ in $I_w$.
+
+Compare two remote terminal radii by propagating from the larger to the
+smaller one. The two values there are within the strip width. The contraction
+then gives a uniformly Cauchy family at any fixed exterior radius as both
+terminal radii tend to infinity. Its limit is continuous in $u$ by uniform
+convergence. Integrating the limiting slope defines a positive exponentially
+decaying solution. Reduction of order gives a second solution proportional
+to $w\int^r (Pw^2)^{-1}\dd r$, which grows. For example, on the last unit
+of integration the slope bound controls $w$ by a constant times its value
+at $r$. The second solution thus grows at least as a constant times
+$1/(r^2w(r))$.
+
+Normalize $w=1$ at the outer node. In the $y$ calculation the node is
+$81$, with $(y,y')=(321,4-321\lambda_s)$. Linearity expresses the data
+at the matching point as a convex combination of the propagated extreme
+slopes. For either propagated variable $Y$ the determinant
+\begin{equation}\label{det}
+ \mathcal W=Y_L'Y_R-Y_LY_R'
+\end{equation}
+is affine in the right data. Its continuity in $u$ suffices for a root once
+its signs are opposed at the spectral endpoints for both extreme slopes.
+At those tests we also check $Y_L,Y_R>0$ and report
+$\mathcal W/(Y_LY_R)$. The determinant argument requires no sign
+assumption for intermediate spectral values.
+
+\subsection{Two polynomial recurrences}
+
+On a step $r=r_c+h_s z$, write $a,b_*,c_*$ for the polynomial coefficients
+of $Y_{zz},Y_z,Y$ after clearing denominators. The two choices are
+\begin{align}
+ Y=y:\quad &(a,b_*,c_*)=(PD_r,\ h_s(3-2r),\ h_s^2(2-ur^2D_r)),\nonumber\\
+ Y=w:\quad &(a,b_*,c_*)=(PD_r^2,\ h_s(2r-1)D_r^2,\ h_s^2(6-ur^2D_r^2)).
+ \label{rows}
+\end{align}
+Denote their coefficients by $a_i,b_i,c_i$, extending by zero outside
+the polynomial. Put $\epsilon=1$ for the step out of the bolt and zero
+otherwise. The number of lags is $L_y=5-\epsilon$ or $L_w=6-\epsilon$.
+For $Y=\sum_n z_n z^n$ the coefficient of order $n-2+\epsilon$ gives
+\begin{equation}\label{rec}
+ a_\epsilon n(n-1+\epsilon)z_n
+ =-\sum_{j=1}^{L_Y}
+ \big[a_{j+\epsilon}m(m-1)+b_{j+\epsilon-1}m+c_{j+\epsilon-2}\big]z_m,
+ \qquad m=n-j ,
+\end{equation}
+with negative indices omitted. At the bolt $a_0=0$ and $a_1=b_0=h_s$,
+so the leading coefficient is $h_s n^2$ and $z_0=1$ suffices.
+Ordinary steps start with $z_0=Y$ and $z_1=h_sY'$.
+
+\begin{lemma}[Stepwise remainder]\label{lem:tail}
+Choose $0<q<1$ and compute through degree $N$. Suppose
+\begin{equation}\label{rownorm}
+ \sum_{j=1}^{L_Y}
+ \frac{|a_{j+\epsilon}|+|b_{j+\epsilon-1}|/(N+1)
+             +|c_{j+\epsilon-2}|/[N(N+1)]}{|a_\epsilon|q^j}<1 .
+\end{equation}
+If $E\ge \max_{0\le i<L_Y} q^i|z_{N-i}|$, the omitted value and
+$z$-derivative at $z=1$ have absolute bounds
+\begin{equation}
+ E\frac q{1-q},\qquad E\left(\frac{Nq}{1-q}+\frac q{(1-q)^2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $n>N$ and $0\le m\le n-1$, division by $n(n-1+\epsilon)$ bounds
+the three multipliers $m(m-1),m,1$ by $1,1/(N+1),1/[N(N+1)]$.
+Induction in Eq.~\eqref{rec} gives $|z_{N+j}|\le E q^j$. The geometric
+series and its derivative give the two bounds. In particular the radius
+of convergence exceeds the step length in the scaled coordinate.
+\end{proof}
+
+The $y$ implementation uses the larger derivative multiplier $1/N$ in
+Eq.~\eqref{rownorm}, the sum of the last absolute coefficients for $E$
+and $q=3/4$. The errors are $3E$ and $(3N+12)E$. The independent $w$
+implementation builds the polynomials by multiplication, takes $q=1/2$
+and rounds $\sum_{i=0}^{L_w-1}2^{-i}|z_{N-i}|$ upward. Its errors are
+$E$ and $(N+2)E$. Both add symmetric errors before division by the signed
+step $h_s$. Every coefficient operation and every comparison of the
+row bound uses directed ball arithmetic.
+
+\subsection{Meshes, signs and rounding}
+
+The $y$ mesh starts with step $1/16$, takes eight subdivisions per doubling
+of $r-1$ up to $r=65$, then steps of four to $81$. It matches at $2$.
+The $w$ mesh starts with $1/64$, takes sixteen subdivisions per doubling
+up to $65$, then steps of four to $97$, matching at $3$.
+For $y$ we use $(\text{bits},N)=(256,240),(512,410)$.
+For $w$ the pairs are $(384,300),(448,340)$. Each independent run
+validates $1156$ advances over four spectral endpoints and bounds the
+largest weighted row by $0.559$. The meshes are dyadic. No floating-point
+root estimate enters the sign test.
+
+Define two lower endpoints by the exact decimal strings
+\begin{align}
+ L_{46}&=0.2190401005084600412788997540353285474651406372,\nonumber\\
+ L_{58}&=0.2190401005084600412788997540353285474651406372547981669959 .
+ \label{lowers}
+\end{align}
+Set $U_i=L_i+10^{-i}$. The primary calculation checks the difference of
+its two input strings as an exact rational before converting them to balls.
+The independent calculation uses interpolation only to select the second
+pair. It then integrates afresh at both new endpoints.
+
+\begin{table}[htbp]
+\caption{\label{tab:shoot}Outward enclosures of the normalized mismatch
+in Eq.~\eqref{det} at both terminal slopes, including both working
+precisions of each recurrence. The stated scale multiplies both columns.}
+\centering\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Variable & Interval index & Scale & Lower endpoint & Upper endpoint\\
+\midrule
+$y$ & $46$ & $10^{-45}$ & $[-8.205,-8.204]$ & $[6.767,6.768]$\\
+$w$ & $46$ & $10^{-44}$ & $[-7.020,-7.018]$ & $[5.789,5.791]$\\
+$w$ & $58$ & $10^{-56}$ & $[-1.575,-1.572]$ & $[11.22,11.25]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Symmetric linear growth rate]\label{th:mode}
+For Eq.~\eqref{staticmetric} in the radial TT sector of
+Sec.~\ref{sec:static}, there is one negative eigenvalue.
+With the directed enclosures in Table~\ref{tab:shoot},
+\begin{equation}
+ L_{46}<L_{58}<M\Omega<U_{58}<U_{46},\qquad
+ M\Omega\simeq\ratem .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The two signs in each row hold for the physical slope by the affine
+determinant argument. Continuity gives a zero on each interval.
+The matched solution is regular and decaying, and Lemma~\ref{lem:inv}
+reconstructs its tensor. Equation~\eqref{node} implies that these roots
+coincide. Both wider endpoints differ from the displayed decimal by
+less than $5\times10^{-41}$, which proves the rounding.
+\end{proof}
+
+The two recurrences share the differential equation and the underlying
+ball library. Their agreement tests the choice of variable, mesh, tails
+and implementation. The actual error argument uses the inequalities on
+each step. It gives no nonlinear endpoint, no count for nonzero compact
+momentum and no stability statement for chains or charged rotating caps.
+
+
+\section{Flux, a closing cycle and the unit-winding limit}\label{sec:flux}
+
+We return to physical four-dimensional lengths. The vacuum obstruction used
+a closed higher-dimensional form. To see which part survives a change of
+matter content, keep a specified orbit metric and compare its curvature
+with the stress tensor of the stationary reduction. This argument uses
+fields near infinity and a local regularity condition along an open rod.
+It divides naturally into a charge statement and a separate spin statement.
+
+\subsection{The orbit equation}
+
+Take $x=\cos\theta$, $\Delta_r=r^2-c^2$, $E_r=\Delta_r+a^2(1-x^2)$
+and the Kerr-type orbit metric
+\begin{equation}\label{orbit}
+ h=E_r\left(\frac{\dd r^2}{\Delta_r}+\frac{\dd x^2}{1-x^2}\right)
+            +\Delta_r(1-x^2)\dd\phi^2,\qquad c>0 .
+\end{equation}
+Assume the Einstein equation in an orthonormal field basis near infinity
+has leading radial part given by
+\begin{equation}\label{stress}
+ R_{ij}[h]=2U_iU_j+2\,\partial_i\bm\varphi\cdot\partial_j\bm\varphi
+ -2\sum_I(\partial_i\Phi^I\partial_j\Phi^I+
+                 \partial_i\Psi^I\partial_j\Psi^I)+\cdots .
+\end{equation}
+Here $U_i=\partial_i U$, $\Phi^I,\Psi^I$ are electric and dual magnetic
+potentials and the omitted terms are $o(r^{-4})$ in the radial component.
+There is no potential contribution at that order and no NUT twist monopole.
+The rotational twist potential begins at dipole order. The sign of the
+vector sector in Eq.~\eqref{stress} comes from timelike reduction.
+$Q^2$ denotes the sum of all squared vector monopoles including the
+couplings at infinity. Vanishing of a single asymptotic charge does not
+in general set $Q^2$ to zero.
+
+For a short curvature calculation put $r=c\cosh\eta$ and
+$\rho_* = c\sinh\eta\sin\theta$. The meridional metric is
+$e^{2\lambda_*}(\dd\eta^2+\dd\theta^2)$, with $2\lambda_*=\log E_r$.
+For its circle extension,
+\begin{equation}
+ R_{\eta\eta}=-(\partial_\eta^2+\partial_\theta^2)\lambda_*
+ -\rho_*^{-1}(\partial_\eta^2\rho_*-
+      \partial_\eta\lambda_*\,\partial_\eta\rho_*+
+      \partial_\theta\lambda_*\,\partial_\theta\rho_*) .
+\end{equation}
+Substitution and division by $\Delta_r$ give
+\begin{equation}\label{rr}
+ R_{rr}=\frac{2(c^2-a^2)}{E_r^2},\qquad
+ M^2+\Sigma^2-Q^2=c^2-a^2 .
+\end{equation}
+The second equality matches the $r^{-4}$ coefficients using $U=-M/r+\cdots$.
+It is conditional on precisely this leading stress tensor.
+
+\subsection{The projection of a primitive rod}
+
+Suppose the smooth closing generator of period $2\pi$ is
+$\mathcal L=p\partial_\phi+\sum_i m_i\partial_{\psi_i}$ in a primitive
+angular lattice, with $\phi$ of period $2\pi$ downstairs.
+For $a\ne0$, along the open rod require a nonsingular complementary Gram
+block in the reduction and a smooth positive orbit rescaling. At
+$r=c+\epsilon$, the proper normal radius $\eta_\perp$ in Eq.~\eqref{orbit}
+and the azimuthal coefficient satisfy
+\begin{equation}
+ \eta_\perp^2=2a^2(1-x^2)\epsilon/c+O(\epsilon^2),\qquad
+ h_{\phi\phi}=2c(1-x^2)\epsilon+O(\epsilon^2).
+\end{equation}
+Upstairs, at normal distance $\ell_\perp$, smoothness gives
+$\norm{\mathcal L}^2=\ell_\perp^2+O(\ell_\perp^4)$. Its inner products
+with the other commuting generators are $O(\ell_\perp^2)$ by smooth
+rotation invariance. The Schur complement therefore changes its norm
+squared only by $O(\ell_\perp^4)$. The conformal factor cancels between
+the projected norm and radius squared. The projected generator is
+$p\partial_\phi$, which yields $p^2c^2/a^2=1$.
+For a purely internal collapse use the branch $p=a=0$ separately.
+Examples of the integer condition appear in
+Refs.~\cite[Eqs.~(4.9)--(4.22)]{grs} and \cite[after Eq.~(4.11)]{bolt}.
+
+\begin{proposition}[Winding and total vector charge]\label{th:charge}
+With the above hypotheses,
+\begin{equation}\label{balance}
+ Q^2=M^2+\Sigma^2+(p^2-1)c^2 .
+\end{equation}
+For $M>0$, total neutrality forces $p=0$. For $|p|\ge2$,
+$Q^2\ge M^2+\Sigma^2+3c^2$, with equality in the algebraic gap precisely
+at $|p|=2$. If the branch also satisfies the finite-coefficient spin law
+\begin{equation}\label{spinlaw}
+ J=p(p^2-1)c^2 e_1/4
+\end{equation}
+up to orientation, the neutral branch has $J=0$.
+\end{proposition}
+\begin{proof}
+Substitute $a^2=p^2c^2$ into Eq.~\eqref{rr}. For a nonzero integer $p$
+the right side of Eq.~\eqref{balance} is positive. Subtracting the
+asserted lower bound gives $(p^2-4)c^2$. The spin conclusion uses
+Eq.~\eqref{spinlaw} only after the winding has been fixed.
+\end{proof}
+
+There is no leading spin term in Eq.~\eqref{rr}. Even at zero winding the
+one-circle value $\Sigma^2=3M^2$ would require $c=2M$ as additional input.
+In the next section the twist of the metric supplies Eq.~\eqref{spinlaw}
+directly. The endpoint where its coefficient diverges needs a separate
+description.
+
+\subsection{A charged supersymmetric endpoint at unit winding}
+
+Use Giusto, Ross and Saxena (GRS)~\cite[Eqs.~(3.60)--(3.64), (3.73)--(3.76), (4.17)--(4.22) and Sec.~6.1]{grs}.
+Their winding is $p$ here. With $\psd>0$ the seed length, introduce
+\begin{equation}
+ z_g=\frac{c(\psd+c)}{\psd-cd},\quad \qsd=d z_g,\quad
+ X_1=\qsd\sinh^2\delta_1,\qquad X_5=\qsd\sinh^2\delta_5 .
+\end{equation}
+The magnetic and angular squares from the source can be written
+\begin{equation}
+ \calP^2=\psd(\psd-cd),\qquad
+ \calJ^2=\frac{c^2(1+d)\psd(\qsd+X_1)(\qsd+X_5)}{z_g}.
+\end{equation}
+For finite boosts both $X_i$ vanish with $\qsd$. The supersymmetric
+continuation instead holds $X_1,X_5>0$ fixed as $d\downarrow0$. Both
+boosts diverge. Cancelling the seed factors before taking the limit gives
+\begin{equation}\label{unit}
+ \calP^2=\psd^2,\qquad \calQ_e^2=\frac{cX_1X_5}{c+\psd},\qquad
+ \calJ^2=\calP^2\calQ_e^2,\qquad
+ c=\frac{\psd\calQ_e^2}{X_1X_5-\calQ_e^2}.
+\end{equation}
+The last equality is the distance condition in the supersymmetric
+dictionary. The electric KK charge $\calQ_e$ is one component of the
+data. For $c=\psd=1$, $X_1=X_5=2$, the three squares in order are
+$1,2,2$. This example tests the algebra of the limit. The regular lattice
+must be imposed on the final geometry.
+
+The continuation is through real parameters. No sequence of integers
+greater than one tends to one. The unit-winding supersymmetric (BPS) description has flat
+orbit space and can be represented by two centres. Its nonzero angular
+momentum is compatible with Eq.~\eqref{balance}, which gives
+$Q^2=M^2+\Sigma^2$ there. The stronger $3c^2$ gap and the finite
+coefficient assumption in Eq.~\eqref{spinlaw} would both fail at this
+endpoint.
+
+\section{From a rotating metric to a spin ceiling}\label{sec:spin}
+
+\subsection{A common gravitational field}
+
+We now use $c=1$ as explained in Sec.~\ref{sec:intro}. Choose the
+orientation $p\ge2$ and set $u_p=px$,
+$G=r^2-u_p^2+d$, $d=p^2-1$. Then $G$ is $E_r/c^2$ in
+Eq.~\eqref{orbit}. Let $k_i$ be four real cotangents with elementary
+symmetric polynomials $e_i$. Reverse the simultaneous sign if needed to
+give $e_1>0$. Zero current already satisfies the spin bound. Require
+\begin{align}
+ 2Me_1&=e_3-e_1,\qquad j=d e_1/4,\qquad M>0,\nonumber\\
+ D^2&=M^2+\tfrac d4(e_4-e_2+1)-j^2 .\label{data}
+\end{align}
+The metric data to be tested are
+\begin{align}
+ W&=G\left[G+4Mr+4Du_p+d(e_2-2)+4j^2\right]-4j^2(r-1)^2,\label{quartic}\\
+ e^{2U}&=G/\sqrt W,\qquad
+ \omega_\phi=\pm 2pj(r-1)(1-x^2)/G,\qquad
+ \omega=\omega_\phi\,\dd\phi .\label{twist}
+\end{align}
+Together with Eq.~\eqref{orbit} these specify the entire Einstein metric.
+Reading the $1/r$ twist gives $|J|=pj$, as required by
+Eq.~\eqref{spinlaw}. We impose the necessary axis condition
+$W(r,\pm1)>0$ for every $r>1$. No claim of global regularity follows
+from this test alone.
+
+Put $\vartheta_i=\operatorname{arccot} k_i\in(0,\pi)$, $T=\prod_i\sin\vartheta_i$
+and $\Delta=\sum_i\vartheta_i$. The angles in this chart are algebraic
+parameters, distinct from the brane boosts. Then
+\begin{equation}\label{phasebolt}
+ \prod_i(k_i+\ii)=e_4-e_2+1+\ii(e_3-e_1)=e^{\ii\Delta}/T .
+\end{equation}
+The two amplitudes $z_-=(M-D+\ii j)/2$, $z_+=(M+D-\ii j)/2$
+satisfy $z_-+z_+=M$ and $\overline z_- z_+=-d e^{\ii\Delta}/(16T)$.
+Conversely these phase and mass relations together with the current
+recover Eq.~\eqref{data}. This representation identifies gravitational
+data. It does not reconstruct the full lattice of matter charges.
+
+\subsection{Prolate coordinates and mass centring}\label{sec:prolate}
+
+Use the prolate sign of Heidmann, Pani and Santos (HPS)
+\cite[version 2, Eqs.~(2.33)--(2.35)]{hps} and Bena and Lochet
+\cite[Eqs.~(3.1)--(3.6)]{bl}. Starting with the rod-centred radius, write
+\begin{equation}\label{prolate}
+ \rp^2=r^2-p^2(1-x^2),\qquad \rp X=rx,\qquad X=\cos\Theta .
+\end{equation}
+As a direct gauge check, let $H_p=r^2-p^2x^2$. In flat prolate
+coordinates the coefficients of $\dd r^2,\dd\theta^2,\dd\phi^2$ are
+$H_p/(r^2-p^2),H_p,(r^2-p^2)(1-x^2)$. Dividing the actual orbit
+coefficients by them gives
+\begin{equation}\label{prolratios}
+ \left(\frac{G(r^2-p^2)}{H_p(r^2-1)},\ \frac{G}{H_p},\
+ \frac{r^2-1}{r^2-p^2}\right)
+ =(1,1,1)+\frac{(0,d,d)}{\rp^2}+O(\rp^{-4}) .
+\end{equation}
+The radial term cancels at order two since $G=H_p+d$. The difference
+between the prolate and spherical orthonormal directions is already
+$O(\rp^{-2})$. The spherical shift $\rp=s-d/(4s)$ therefore leaves a
+common fractional correction $d/(2s^2)$ in all three directions. The
+spatial conformal factor is scalar, and the twist square in Cartesian
+components enters at order four. A spherical shift of this size cannot
+affect the highest harmonics used below.
+
+Inverting Eq.~\eqref{prolate} at fixed $X$ gives
+\begin{align}
+ r&=\rp+\frac{p^2(1-X^2)}{2\rp}+O(\rp^{-3}),\qquad
+ G=\rp^2-1+2p^2(1-X^2)+O(\rp^{-2}),\nonumber\\
+ \frac rG&=\frac1{\rp}+
+ \frac{1-\tfrac32p^2(1-X^2)}{\rp^3}+O(\rp^{-5}).\label{prolseries}
+\end{align}
+Now expand $g^E_{tt}=-(W/G^2)^{-1/2}$. At order two only $2Dp x/G$
+supplies the dipole. At order three only $2Mr/G$ supplies the quadrupole.
+To see the latter explicitly, the constant term in the bracket of
+Eq.~\eqref{quartic} divided by $G$ has no order-three quadrupole,
+and $(r-1)^2/G^2$ starts with a monopole. Products involving the
+order-one monopole and the order-two dipole have degree at most one at
+order three. Since $1-\tfrac32p^2(1-X^2)=1-p^2+p^2P_2(X)$,
+the raw moments are $pD,p^2M$. Translating the origin along the axis
+by $pD/M$ gives
+\begin{equation}\label{centred}
+ M_2=p^2(M-D^2/M),\qquad
+ \kq=\frac{D^2-M^2}{j^2}=\frac{4\cos\Delta}{dT e_1^2}-1 .
+\end{equation}
+The final equality uses Eq.~\eqref{data}. Bena and Lochet's ratio
+$M_2M/J^2$ has the opposite sign. The moment extraction up to the
+centred $M_2$ also applies at $p=1$ to the quartic in Sec.~\ref{sec:pair},
+where the constant in its bracket changes. The last expression with a
+denominator $d$ is specific to the nonzero-$d$ chart.
+
+\subsection{Why the axes select a short sum of angles}
+
+The mass relation alone permits more than one angular sector. We derive
+the restriction using a real square identity that retains the dipole.
+For any pairing of the four directions relabel the pairs as $(1,2)$ and
+$(3,4)$. Define
+\begin{equation}
+ A=k_1+k_2,\quad B=k_3+k_4,\quad X_p=k_1k_2-1,\quad Y_p=k_3k_4-1,
+ \qquad U_p=X_p+\ii A,\quad V_p=Y_p+\ii B.
+\end{equation}
+Then $AY_p+BX_p=2M(A+B)$, $X_pY_p-AB=e_4-e_2+1$ and
+$X_p+Y_p+AB=e_2-2$. Introduce
+\begin{align}
+ H&=G+2Mr+2Du_p+d(X_p+Y_p)/2,\nonumber\\
+ \mathcal Y&=2|z_-|^2(r-u_p)-\tfrac d8 U_p\overline V_p(r+u_p)
+           +\tfrac d2(z_-U_p+\overline{z_-V_p}) .
+\end{align}
+Expansion using the three pairing identities and Eq.~\eqref{data} yields
+\begin{equation}\label{sos}
+ |z_-|^2(H^2-W)=|\mathcal Y|^2 .
+\end{equation}
+The two real squares remain valid for either sign of $D$. Since $j>0$
+ensures $z_-\ne0$, $H$ cannot cross zero on either open axis.
+At infinity $H$ is positive. Its two limits at $r=1$, $u_p=\pm p$
+therefore require
+\begin{equation}\label{axes}
+ 4M+d(X_p+Y_p)\ \ge\ 4p|D|\ \ge\ 4|D| .
+\end{equation}
+
+Write $w=T e_1$, $S_\Delta=\sin\Delta=2Mw>0$,
+$C_\Delta=\cos\Delta$, $\ell=dw^2/(2T)$ and $\zeta=2wD$.
+The dipole equation becomes
+\begin{equation}\label{circlebolt}
+ \zeta^2+(C_\Delta-\ell)^2=1,\qquad 0<\ell\le1+C_\Delta .
+\end{equation}
+For $t_\Delta=S_\Delta/(1+C_\Delta)$ subtract squares to get
+\begin{equation}
+ \zeta^2-(S_\Delta-\ell t_\Delta)^2
+    =\frac{2\ell(1+C_\Delta-\ell)}{1+C_\Delta}\ge0 .
+\end{equation}
+Hence $S_\Delta-\ell t_\Delta\le|\zeta|$. Multiplying
+Eq.~\eqref{axes} by $w/2$ bounds $|\zeta|$ from above and yields
+\begin{equation}\label{pairineq}
+ T(X_p+Y_p)+wt_\Delta\ge0 .
+\end{equation}
+
+Pair the largest angle with the smallest and the two middle angles
+together. The two pair sums $L,R$ obey $|L-R|<\pi$ since their
+difference is the difference of two gaps each in $[0,\pi)$.
+Write $P_L=\sin\vartheta_1\sin\vartheta_2$ and $P_R=\sin\vartheta_3\sin\vartheta_4$.
+Using the addition formulas, $T(X_p+Y_p)=\cos L\,P_R+\cos R\,P_L$
+and $w=\sin L\,P_R+\sin R\,P_L$. Thus
+\begin{equation}
+ \cos(\Delta/2)[T(X_p+Y_p)+wt_\Delta]
+       =\cos((L-R)/2)(P_L+P_R)>0 .
+\end{equation}
+It follows that $\cos(\Delta/2)>0$. Together with $0<\Delta<4\pi$
+and $\sin\Delta>0$ this forces $0<\Delta<\pi$.
+Discarding the dipole before imposing both axes would have lost this
+sector selection.
+
+\subsection{Optimization and the Kerr slice}
+
+\begin{theorem}[Mapped single-bolt bound]\label{th:bolt}
+For Eqs.~\eqref{data}--\eqref{twist} with positive mass, real directions,
+positive open axes and $p\ge2$,
+\begin{equation}\label{ceiling}
+ \chi\le\frac{p}{p+\sqrt{p^2-1}}\le4-2\sqrt3\simeq0.5358983849 .
+\end{equation}
+On the nonzero-spin slice $\kq=1$,
+\begin{equation}\label{boltkerr}
+ \chi\le\frac{p}{2(\sqrt{2d}+\sqrt{2d+1})}.
+\end{equation}
+At $p=2$ the latter bound is approximately $0.1962615683$.
+Its sharpness is open here.
+\end{theorem}
+\begin{proof}
+Set $s=\sin^2(\Delta/2)$, $c_0=\cos(\Delta/2)>0$,
+$q=\sqrt d$, $u_0=L/2$ and $v_0=R/2$. The pair sums now lie in
+$(0,\pi)$, so both coefficients in $w=\sin L\,P_R+\sin R\,P_L$
+are positive. Bound $P_L\le\sin^2 u_0$ and $P_R\le\sin^2 v_0$ by
+the sine product formula. With $T=P_LP_R$, substitution gives
+\begin{align}
+ w^2+4c_0s\sqrt T
+ &\le [\sin(2u_0)\sin^2 v_0+\sin(2v_0)\sin^2 u_0]^2+
+       4c_0s\sin u_0\sin v_0\nonumber\\
+ &=s\sin(2u_0)\sin(2v_0)
+ =s[s-\sin^2(u_0-v_0)]\le s^2 .\label{pairsine}
+\end{align}
+By Eq.~\eqref{circlebolt}, $qw\le2c_0\sqrt T$. It follows that
+$s^2-2qws-w^2\ge0$, and the positive root gives $s\ge(p+q)w$.
+Inserting the same reality inequality in the spin gives
+\begin{equation}
+ \chi=\frac{pdw^3}{T\sin^2\Delta}\le\frac{pw}{s}\le\frac p{p+q}.
+\end{equation}
+The last bound decreases for $p>1$.
+At $\kq=1$, Eq.~\eqref{centred} requires
+$dw^2=2T(2c_0^2-1)\le2Tc_0^2$. Thus
+$\sqrt{2d}\,w\le2c_0\sqrt T$ and $\chi\le pw/(2s)$.
+The same quadratic argument with $\sqrt{2d}$ replacing $q$ proves
+Eq.~\eqref{boltkerr}.
+\end{proof}
+
+Equality in the angular steps of the unconstrained proof requires equal
+angles within each pair and equal pair sums. Saturating the remaining
+reality bound fixes the common cotangent to $p+\sqrt d$. The next
+section shows why this boundary of the algebraic problem has a smooth
+approaching sequence when the GRS periods are free to vary.
+
+
+\section{Which single bolts satisfy the hypotheses?}\label{sec:maps}
+
+Theorem~\ref{th:bolt} can be applied without reconstructing the matter
+potentials if the Einstein quartic, twist and moment relations are known.
+Checking the moments alone would leave the axis argument unsupported.
+We give explicit maps and the cleared identities needed to check the full
+field. Each map is restricted to its real nonsingular chart. Periodicity,
+causality and absence of conical singularities are additional conditions
+on an actual solution.
+
+\subsection{Running Kerr--Taub-bolt with three independent fluxes}
+
+The running solutions were developed in Ref.~\cite{running}.
+Use the self-dual branch in Bena and Lochet
+\cite[Eqs.~(2.4)--(2.5), (2.11)--(2.16) and Secs.~4--5]{bl}.
+In this subsection abbreviate $R=\rb=m+1$, $h_b=N-m$,
+$N^2-m^2=d$ and $q_i=h_b t_i$ for the three fluxes. The source
+radial coordinate is $r+m$ in rod units. Define
+\begin{align}
+ S_b&=t_1+t_2+t_3,\quad H_b=t_1t_2+t_2t_3+t_3t_1,\quad l=t_1t_2t_3,\nonumber\\
+ g&=l(2-h_b)-2RS_b,\qquad F_b=16R^2-g^2 .
+\end{align}
+The asymptotic running parameter is $g/(4R)$. Require $R\ne0$, $F_b>0$.
+For $l\ne0$ take
+\begin{equation}
+ v_i=g+4Rt_i\quad(i=1,2,3),\qquad v_4=4l-3g-4RS_b,\qquad
+ k_i=\sgn(l)v_i/\sqrt{F_b}.
+\end{equation}
+Writing $M=M_0/F_b$, $D=D_0/F_b$ and $j=d|l|/\sqrt{F_b}$ gives
+\begin{align}
+ M_0&=4R^2(2m+h_bH_b)+2gRh_bS_b+h_b g^2,\nonumber\\
+ D_0&=4R^2(-2N+h_bH_b)+2gRh_b l .\label{rundip}
+\end{align}
+In particular the pairwise flux products contribute to the dipole
+as well as the mass. In $F_b W$ the coefficients of $r^3$ and $r^2u_p$
+are $4M_0$ and $4D_0$. This gives a direct check on their relative signs.
+
+For a polynomial check write $e_i(v)$ for the elementary polynomials of
+the four numerators. They obey
+\begin{align}
+ e_1(v)&=4l,\qquad e_3(v)=4l(F_b+2M_0),\nonumber\\
+ 4(D_0^2-M_0^2)&=d[e_4(v)-F_b e_2(v)+F_b^2]-4d^2 l^2 F_b .
+\end{align}
+Dividing out $F_b$ gives Eq.~\eqref{data}. For the full metric set
+$X_b=r+m-N-u_p$, $Y_b=r+m+N+u_p$. The rotation numerator is
+\begin{equation}
+ \mu_0=g X_b^2(Y_b-2N)-4RX_b h_b S_b(r+m)
+             +2Rl h_b[(-h_b-2u_p)X_b-2h_b Y_b].
+\end{equation}
+The product of warp factors is $\prod_{i<j}(X_b+h_b t_i t_j)/X_b^3$.
+The two residuals reduce to
+\begin{align}
+ 16R^2Y_bG\prod_{i<j}(X_b+h_b t_i t_j)-\mu_0^2
+   &=F_b X_b^2 W,\nonumber\\
+ (gX_b-4Rl h_b)G-\mu_0&=-2dlX_b(r-1).\label{runfield}
+\end{align}
+These are polynomial identities after inserting Eq.~\eqref{quartic}.
+The second line fixes the twist including its orientation convention.
+The zero-product case $l=0$ has zero current. Clearing denominators
+identifies a possible continuation at a zero of $X_b$ only where the
+source metric itself extends.
+
+\subsection{Rotating dyonic topological stars}
+
+Use HPS~\cite[version 2, Eqs.~(2.7)--(2.10), (2.20)--(2.22) and (2.30)]{hps}.
+Write $s=q^2$ for the source parameter squared, $N$ for the signed seed
+NUT parameter and $p$ for the rotating integer. The chart is
+\begin{align}
+ U_*&=m+1,\quad V_*=m-1,\quad N^2=m^2+d,\quad L=U_*+s^3 V_*,\nonumber\\
+ B_*&=U_*^2-s^3 V_*^2,\qquad W_0=L^2-4s^3N^2,\qquad
+ F_*=(1-s)^3 B_* L^2 .
+\end{align}
+On $0<s<1$, $LB_*\ne0$, $W_0/B_*>0$, put
+\begin{equation}\label{starangles}
+ a_*=2s-U_*+s^2V_*,\qquad b_*=8s-3a_*,\qquad
+ (k_i)=\sqrt{s W_0/F_*}\,(a_*,a_*,a_*,b_*) .
+\end{equation}
+The positive square root is taken on the ratio. This matters when $B_*$
+and $W_0$ are both negative. The identity
+$W_0=(U_*-s^3 V_*)^2-4s^3p^2$ gives the source radicand,
+and the twist has $j^2=4d^2s^3 W_0/F_*$.
+
+Here are the additional polynomial data for checking the dipole and
+metric. Define $v_*=u_p/N$, $H_*=U_*^2-s^2V_*^2$,
+$K_*=U_*^2-s^4V_*^2$ and
+\begin{align}
+ A_*&=m H_* L^2+4s^2N^2[(1-s)U_*V_*L-mK_*],\nonumber\\
+ 4F_*M&=2(1-s)^2[s A_*+B_*(1+s)W_0m],\nonumber\\
+ 4NF_*D&=-2(1-s)^2\{sm A_*+ds(H_* L^2-4s^2N^2K_*)
+                         +B_*(1+s)W_0N^2\} .
+\end{align}
+Put $\mathcal R_*=r-mv_*$. The following three numerators preserve the
+relative denominators of the metric functions,
+\begin{align}
+ f_*={}&2s A_*\mathcal R_*
+ -2sd\big[(H_*v_*-U_*^2-s^2V_*^2)L^2
+           +4s^2N^2(U_*^2+s^4V_*^2-K_*v_*)\big],\nonumber\\
+ z_*={}&(1-s^2)W_0(2m\mathcal R_*-2dv_*)-2dW_0(1+s^2),\nonumber\\
+ y_*={}&2(1-s^2)B_*\mathcal R_*-4ds^2[U_*-sV_*-(U_*+sV_*)v_*].
+\end{align}
+In particular $Z-G=z_*/[(1-s)^2 L^2]$. Substitution gives
+\begin{equation}\label{starpoly}
+ [G(1-s)B_*L^2+f_*][G(1-s)^2L^2+z_*]-s W_0 N^2 y_*^2
+       = F_* L^2 W .
+\end{equation}
+Equations~\eqref{data} and \eqref{starpoly} follow by coefficient
+comparison using $N^2=m^2+d$. This procedure compares the square of
+the twist, which suffices for the absolute spin. It covers the admissible
+chart with both factors negative without extracting two separate real roots.
+No zero of a required denominator is included by cancellation alone.
+
+\subsection{Unequal D1 and D5 boosts and sharpness}\label{sec:grs}
+
+In rod units abbreviate $P_g=\psd/c$, $Q_g=\qsd/c$ with the seed lengths
+of Sec.~\ref{sec:flux}. The constraint from GRS~\cite[Secs.~3.3--4]{grs} is
+\begin{equation}
+ P_g>d,\qquad Q_g=\frac{d(P_g+1)}{P_g-d},\qquad
+ H_g^2=P_g+Q_g+1=P_g Q_g/d,\quad H_g>0 .
+\end{equation}
+Use $a_i=\cosh\delta_i$, $s_i=\sinh\delta_i$ for the two brane boosts
+$i=1,5$ in this subsection. The four directions are the signed sums
+\begin{align}
+ m_g&=H_g a_1a_5,\qquad X_g=\sqrt{P_g+1}\,s_1a_5,\qquad
+ Y_g=\sqrt{P_g+1}\,a_1s_5,\qquad Z_g=H_gs_1s_5,\nonumber\\
+ k_{\epsilon,\eta}&=m_g+\epsilon X_g+\eta Y_g+\epsilon\eta Z_g,
+ \qquad \epsilon,\eta\in\{-1,1\}.
+\end{align}
+Their sum is $4m_g$ and their cubic polynomial is
+$4m_g(m_g^2-X_g^2-Y_g^2-Z_g^2)+8X_gY_gZ_g$. Consequently
+\begin{equation}
+ 2M=P_g+Q_g(1+s_1^2+s_5^2),\quad
+ 2D=p[P_g-Q_g(1+s_1^2+s_5^2)],\quad j=d H_g a_1a_5 .
+\end{equation}
+For an explicit field check put
+\begin{align}
+ A_g&=G+2P_g(r+d+pu_p),\quad B_g=G+2Q_g(r+d-pu_p),\nonumber\\
+ G_0&=G+2(P_g-Q_g)(r+d)+2p(P_g+Q_g)u_p+4Q_g(d-P_g).
+\end{align}
+The auxiliary numerator and the reduced quartic obey
+\begin{align}
+ (A_gG-B_gG_0)(P_g+Q_g)&=4Q_g(Q_g^2+d)[r-1+(1+P_g)(1-x)]^2,\nonumber\\
+ W&=A_gB_g a_1^2a_5^2-A_gG(a_1^2s_5^2+a_5^2s_1^2)+GG_0s_1^2s_5^2 .
+\end{align}
+Both residuals vanish modulo $P_g Q_g=d(P_g+Q_g+1)$.
+The twist gives $|J|=p d H_g a_1a_5$ for independent boosts.
+
+There is also a direct proof of the bound here. Let $z=a_1a_5\ge1$.
+Arithmetic--geometric mean gives $H_g^2-1\ge2\sqrt d\,H_g$ and
+$2M\ge P_g+Q_g(2z-1)$. Write $L_g=[P_g+Q_g(2z-1)]/2$.
+If $P_g\le3Q_g$, then
+\begin{equation}
+ L_g^2-\frac{(P_g+Q_g)^2z}{4}
+ =\frac{(z-1)(P_g+Q_g)(3Q_g-P_g)}4+Q_g^2(z-1)^2\ge0 .
+\end{equation}
+For $P_g\ge3Q_g$ use instead
+\begin{equation}
+ L_g^2-P_gQ_g z=\tfrac14(P_g-Q_g-2Q_g z)^2+Q_g z(P_g-2Q_g)\ge0 .
+\end{equation}
+Thus $M^2\ge dH_g^2 z$ in both ranges. Since $H_g\ge p+\sqrt d$,
+division gives Eq.~\eqref{ceiling} without the angular reduction.
+
+Choose $P_g=Q_g=d+p\sqrt d$ and let both boosts tend to zero through
+positive values. Here $H_g=p+\sqrt d$ and the ratio approaches
+$p/(p+\sqrt d)$. The limiting compact period degenerates. The supremum
+uses the family of smooth lattices allowed in the source, with their
+associated spin structures. A periodic-fermion restriction would remove
+even GRS winding, including $p=2$. This qualification matters for the
+joint supremum $4-2\sqrt3$ and for any comparison at fixed microscopic
+data.
+
+\subsection{Adding momentum by a compact shear}
+
+The specific flow of Al-Alawi and Ross~\cite[Eqs.~(3.24), (4.1), (4.6)--(4.7)]{ar}
+belongs to the broader setting of compact spectral flow~\cite{flow}.
+For two compact directions $\xi=(y,z)$ write the vertical square as
+$(\dd\xi+\mathcal A)^{\mathsf T}H(\dd\xi+\mathcal A)$.
+Under $\dd\xi=S\,\dd\xi'+b\,\dd t$, with $\det S=1$, the new block
+is $S^{\mathsf T}HS$ and the connection is $S^{-1}(\mathcal A+b\,\dd t)$.
+The horizontal metric and fibre determinant are unchanged. In a block
+calculation the same cancellation holds entry by entry in the horizontal
+Schur complement times the vertical determinant. It therefore preserves
+the four-dimensional Einstein field even with unequal boosts.
+
+For $z'=z+\gamma v$, $v=(t-y)/\sqrt2$, the compact slope has
+magnitude $|\gamma_{\rm lat}|=|\gamma|/\sqrt2$. Quantization in terms
+of the actual shift reads, up to orientation,
+\begin{equation}
+ 2\pi p R_y\gamma_{\rm lat}=8\pi i\calP,\qquad i\in\Z .
+\end{equation}
+The momentum covector transforms by $S^{\mathsf T}$, so a charge
+component can be generated without changing the metric comparison.
+At $p=2$, $P_g=5$, $Q_g=9$, $(a_1,a_5)=(5/4,13/12)$ one finds
+$M=165/16$ and $|J|=65\sqrt{15}/8$ before and after the allowed shear.
+A change of lattice basis can also change the asymptotic moduli.
+There is no assertion of an independent fourth continuous boost at fixed
+moduli.
+
+The maps establish membership only for the specified gravitational data.
+In particular the Bobev--Ruef metrics studied by Lochet~\cite{lochet}
+have no map here. Neither a positive quadrupole nor a similar bolt diagram
+is sufficient for inclusion. General many-centre metrics require their
+own hypotheses.
+
+
+\section{Two supersymmetric centres in the STU model}\label{sec:pair}
+
+The non-supersymmetric bound used four real cotangents and $d>0$.
+A smooth supersymmetric pair in the ungauged STU model has a different
+angular parametrization with three directions. We derive it directly from
+the harmonic functions. In particular we never set $d=0$ in a denominator
+of the previous proof.
+
+The relevant background includes Denef's integrability equations~\cite{denef},
+fluxed D6 and anti-D6 bound states~\cite{dm}, and the Gibbons--Hawking
+(GH) regularity analysis of Bena and Warner~\cite{bw}. We allow opposite
+unit GH charges and variable continuous asymptotic moduli. Bianchi and
+collaborators~\cite[Secs.~3.1--3.4, Eq.~(3.9) and footnote 5]{bianchi}
+distinguish their restricted choice of charges and asymptotics from
+other two-centre solutions, including the precedents in
+Refs.~\cite{polar,ads}. Our example lies outside their equal-sign
+restriction. A classification in asymptotically flat five-dimensional
+minimal supergravity~\cite{moduli} has different field content and end
+conditions.
+
+\subsection{Harmonic data and the integrability equations}
+
+Use an asymptotically flat four-dimensional solution with two rank-one
+residues, integrable twist, physical scalar branch and a primitive GH
+lift. As before divide lengths by the half-separation $c$, so the centres
+are separated by two. Pack the eight real harmonic functions into a
+$2\times2\times2$ tensor $\mathcal H$. In increasing Hamming weight the
+entries are $V,K^i,-L_i,N$, where $i$ labels the set bit or the omitted
+bit. The last entry is twice the usual GH mass harmonic. In this
+normalization the warp invariant and twist use
+\begin{equation}\label{stuinput}
+ \mathcal I=-\tfrac14\operatorname{Det}_{\rm Cayley}\mathcal H,\qquad
+ \star_3\dd\omega=\tfrac12\langle\mathcal H,\dd\mathcal H\rangle ,
+\end{equation}
+with the orientation chosen for the curl below. These are geometric
+inputs from the STU ansatz~\cite[Eqs.~(3.2)--(3.3)]{bianchi}.
+The base is flat, $p=1$, $G=r^2-x^2$ and $W=G^2\mathcal I$.
+For vanishing symplectic product the angular momentum vanishes.
+Assume a nonzero product hereafter.
+
+In each real two-dimensional factor send the asymptotic modulus to
+$\ii$ by $SL(2,\R)$ and rotate the first direction to $(1,0)$.
+The second is proportional to $(\cos\phi_i,\sin\phi_i)$ with
+$0<\phi_i<\pi$ after moving signs into the total amplitude.
+Simultaneous reflection of the three second components, accompanied
+by conjugation of the asymptotic phase and reversal of twist, permits
+opposite amplitude signs. Denote the cotangents by $(a,b,e)$ and put
+\begin{align}
+ S&=\sum_{i=1}^3\phi_i,\quad P_\phi=\prod_i\sin\phi_i,\quad
+ E=a+b+e,\quad C_\phi=abe-E,\quad L_\phi=ab+ae+be-1,\nonumber\\
+ C_\phi+\ii L_\phi&=e^{\ii S}/P_\phi .
+\end{align}
+For $t_-=1/(r+x)$, $t_+=1/(r-x)$ and $k=(a,b,e)$ the tensor components
+labelled by the bit set $I$ can now be written
+\begin{equation}\label{harm}
+ \mathcal H_I=h_{|I|}+A t_-\,{\bf1}_{I=\varnothing}
+                   -B t_+\prod_{i\notin I}k_i,\qquad
+ (h_0,h_1,h_2,h_3)=(u,-v,-u,v),\qquad u^2+v^2=1 ,
+\end{equation}
+where $A,B>0$. The pairings of the constant vector with the two
+residues are $-Av$ and $B(C_\phi v+L_\phi u)$, and that of the
+residues is $-AB$. Absence of time strings at the two poles gives
+\begin{equation}\label{bubbleeq}
+ v=B/2,\qquad C_\phi v+L_\phi u=A/2 .
+\end{equation}
+These equations cancel the monopole flux of the twist at each pole.
+
+Direct expansion gives
+\begin{align}
+ 2M&=L_\phi,\qquad j=|J|=AB/4,\nonumber\\
+ D&=-[Au+B(C_\phi u-L_\phi v)]/4,\qquad
+ D^2=M^2+j C_\phi-j^2 .\label{sturelations}
+\end{align}
+For instance $4M=Au-B(C_\phi u-L_\phi v)=2L_\phi$ by
+Eq.~\eqref{bubbleeq}. A compact check on the whole determinant is to
+write $\mathcal I=\sum_{i,j'=0}^2 c_{ij'}t_-^i t_+^{j'}$. In row and
+column order starting at degree zero the coefficient matrix is
+\begin{equation}\label{cayley}
+ (c_{ij'})=\begin{pmatrix}
+ 1&2(M+D)&-j^2\\
+ 2(M-D)&2j^2+4jE&4j^2\\
+ -j^2&4j^2&-4j^2
+ \end{pmatrix}.
+\end{equation}
+To obtain it, take the determinant of the pencil formed by two opposite
+slices of $\mathcal H$. Its binary quadratic discriminant is Cayley's
+determinant. Substituting Eq.~\eqref{bubbleeq} and multiplying the
+resulting invariant by $G^2$ yields
+\begin{equation}\label{stuw}
+ W=G(G+4Mr+4Dx+4jE+4j^2)-4j^2(r-1)^2 .
+\end{equation}
+The half-pairing in Eq.~\eqref{stuinput} reduces to
+$j[-\dd t_-+\dd t_+-2(t_-\,\dd t_+-t_+\,\dd t_-)]$.
+Differentiating $\omega_\phi=2j(r-1)(1-x^2)/G$ with respect to $x,r$
+gives the radial and polar components of this one-form multiplied by
+$r^2-1,-(1-x^2)$ respectively. The potential vanishes on the axes
+and the open rod. Equations~\eqref{centred} and \eqref{sturelations}
+give $\kq=C_\phi/j-1$ at nonzero spin.
+
+\subsection{A necessary angular sector and sufficient exterior signs}
+
+For each cyclic choice let $F_a=M+ja$ and $H_a=G+2Mr+2Dx+2ja$.
+One verifies
+\begin{align}
+ F_a^2-D^2&=j(1+a^2)(j+b+e),\nonumber\\
+ (1+a^2)(H_a^2-W)
+ &=4(Dr+F_a x)^2+4[a(F_a r+Dx)-(1+a^2)j(r-1)]^2 .\label{stusos}
+\end{align}
+Positivity on the open axes again forces the positive sign of $H_a$
+from infinity. Taking the two endpoint limits gives $M+ja\ge|D|$,
+hence $j+b+e\ge0$, cyclically. Order $a\le b\le e$. Since $2M=L_\phi>0$,
+the only alternative to $S<\pi$ is $2\pi<S<3\pi$. In that case every
+pair of angles sums to more than $\pi$, so the cotangent pair sums
+are negative. We would have $a\le b<0$ and $j\ge-a-b$, implying
+\begin{equation}
+ 2(M+ja)\le ab+(a+b)e-1-2a(a+b)\le b^2-2a^2-1<0 .
+\end{equation}
+This contradiction forces $S<\pi$.
+
+Conversely, for $S<\pi$ all cotangent pair sums are positive, so $E>0$.
+The identity
+\begin{equation}
+ (M+jE)^2-D^2=j(a+b)(a+e)(b+e)+j^2(1+E^2)
+\end{equation}
+implies $M+jE>|D|$. The combination controlling the azimuthal metric,
+and hence the exclusion of closed timelike azimuthal curves, factors as
+\begin{equation}\label{ctc}
+ (r+1)W-4j^2(1-x^2)(r-1)
+   =G[(r+1)(G+4Mr+4Dx+4jE)+8j^2]>0
+\end{equation}
+for $r\ge1$, $|x|\le1$, $G>0$. In particular $W>0$ there.
+The discriminant of each binary slice determinant is now negative,
+so the quadratic has no real zero and keeps its asymptotic sign. In
+a GH frame its leading slice determinant is $-VZ_i$ with $Z_i$ the
+warp factors. The positive signs of $VZ_i$ therefore extend from infinity.
+
+At either pole $W/G$ tends to $4(M\pm D+jE+j^2)>0$. For a statement
+about smoothness one must still impose unit GH residues, rank-one pole
+cancellation, the bubble equations and a primitive fibre period.
+The local cap construction~\cite[p.~16]{bw} then supplies the higher-dimensional
+smooth lift. Positivity of the four-dimensional polynomial alone would
+not prove this local assertion.
+
+\subsection{Sharp supremum and a rational example}
+
+\begin{theorem}[Supersymmetric pair]\label{th:pair}
+In the two-centre sector just specified, allowing opposite GH signs and
+continuous asymptotic moduli,
+\begin{equation}
+ \sup\chi=3\sqrt3/8\simeq0.6495190528 .
+\end{equation}
+Every finite-separation member has strict inequality.
+\end{theorem}
+
+\begin{proof}
+The central-charge magnitudes in rod units are $A_1=A/4$ and
+$A_2=B/(4P_\phi)$. Equation~\eqref{bubbleeq} gives
+$M^2=A_1^2+A_2^2-2A_1A_2\cos S$ and $j=4A_1A_2P_\phi$.
+For $z=A_1/A_2$,
+\begin{equation}
+ \chi=\frac{4P_\phi}{z+z^{-1}-2\cos S}
+        \le\frac{P_\phi}{\sin^2(S/2)} .
+\end{equation}
+Put $w=\phi_3/2$. The product of the other two sines is at most
+$\sin^2(S/2-w)$, strictly smaller than $\sin^2(S/2)\cos^2 w$
+since $0<S<\pi$. It follows that
+$\chi<2\sin w\cos^3w\le3\sqrt3/8$, with the last maximum at
+$\sin^2 w=1/4$.
+
+For sharpness take physical GH residues $+1,-1$, flux ratios
+$(-1,-1,-1),(1,1,1)$ and equal moduli $\ii y$, $y>\sqrt3$.
+Let $U_-,U_+$ be the inverse physical distances and $g_y=1/\sqrt y$.
+In this frame
+\begin{equation}
+ V=U_--U_+,\qquad K^i=-g_y-U_--U_+,\qquad L_i=-V,\qquad
+ N=g_y y^2-U_--U_+ .
+\end{equation}
+One has $VZ_i=(g_y+2U_-)(g_y+2U_+)>0$. The coefficient of $U_-^2$
+in $\mathcal I$ is $-[g_y(y^2-3)-8U_+]^2/4$. Its cancellation at
+the pole fixes the physical half-separation
+\begin{equation}\label{sep}
+ c=\frac{4\sqrt y}{y^2-3}.
+\end{equation}
+The second pole gives the same condition. The common cotangent is
+$(y^2-1)/(2y)$, greater than $1/\sqrt3$. Thus the short-angle condition,
+the exterior signs and the primitive cap criteria hold. Expanding in
+rod units gives
+\begin{align}
+ M&=\frac{(y^2-3)(3y^2-1)}{8y^2},\qquad
+ j=\frac{2}{c^2}=\frac{(y^2-3)^2}{8y},\qquad D=0,\nonumber\\
+ \chi(y)&=\frac{8y^3}{(3y^2-1)^2} .\label{line}
+\end{align}
+The ratio tends to $3\sqrt3/8$ as $y\downarrow\sqrt3$, while the
+physical separation diverges. The vanishing rod-unit mass in this limit
+does not describe a finite-separation member.
+\end{proof}
+
+At $y=7/4$ one has $c^2=7168$, $\sin\phi_i=56/65$ and
+$\cos\phi_i=33/65$. The normalized data are
+\begin{equation}\label{witness}
+ M=\frac{131}{6272},\qquad j=\frac1{3584},\qquad
+ \chi=\frac{10976}{17161}\simeq0.6395897675,\qquad
+ \kq=-\frac{274576}{49}.
+\end{equation}
+The inequalities $(4-\chi)^2<12$ and $64\chi^2<27$ place the example
+strictly between the two ceilings. For a direct positivity test put
+$\rho=r-1$, $Y=1-x^2$. The quartic becomes
+\begin{align}
+ W={}&\rho^4+\frac{6403}{1568}\rho^3+2\rho^2Y+
+ \frac{213379}{50176}\rho^2+\frac{6403}{1568}\rho Y\nonumber\\
+ &+\frac{274625}{1605632}\rho+Y^2+\frac{274625}{3211264}Y .
+\end{align}
+All eight coefficients are positive. The corresponding expansion of
+the left side of Eq.~\eqref{ctc} has eleven positive coefficients.
+The only common vanishing points are the coordinate poles. In particular
+this example exceeds the single-bolt bound with a large negative
+$\kq$. Its mass quadrupole has the opposite sign from Kerr.
+
+\begin{figure}[htbp]
+\centering\input{pair.tex}
+\caption{\label{fig:pair}Two distinct optimizations in the same STU sector.
+The left panel follows the equal-modulus line with $D=0$.
+The open end denotes infinite physical separation. The point at $7/4$
+lies above the maximum mapped-bolt ceiling. The right panel follows
+equal cotangents on the Kerr-quadrupole slice. The marked maximum is
+attained at finite separation after adjusting the continuous moduli.}
+\end{figure}
+
+\subsection{The maximum at the Kerr quadrupole}
+
+The identity $\kq=C_\phi/j-1$ requires $C_\phi=2j>0$ at $\kq=1$.
+Within the allowed sector this implies $S<\pi/2$, so all three
+cotangents are positive. Set $3z^2=ab+ae+be$, $z>0$. Applying
+arithmetic--geometric mean to $ab,ae,be$ gives $abe\le z^3$,
+and the sum of squared differences gives $a+b+e\ge3z$. Thus $z>\sqrt3$ and
+\begin{equation}
+ \chi=\frac{2(abe-a-b-e)}{(ab+ae+be-1)^2}
+       \le f(z),\qquad f(z)=\frac{2z(z^2-3)}{(3z^2-1)^2}.
+\end{equation}
+Its derivative is $6(1+8z^2-z^4)/(3z^2-1)^3$. Both endpoint limits
+are zero, so the unique maximum occurs at $b_*=\sqrt{4+\sqrt{17}}$.
+In particular
+\begin{equation}\label{fmax}
+ \max_{\kq=1}\chi=f(b_*)\simeq0.0534727256 .
+\end{equation}
+
+It remains to show that the angular maximum can be realized. Set
+$a=b=e=b_*$, $M=(3b_*^2-1)/2$, $j=(b_*^3-3b_*)/2$ and
+$D=\sqrt{M^2+j^2}$. The amplitudes $z_\mp=(M\mp D\pm\ii j)/2$
+satisfy $\overline z_- z_+=-j(C_\phi+2\ii M)/4$. Choose
+$A=4|z_-|$, $B=4P_\phi|z_+|$ and $u+\ii v=z_-/|z_-|$.
+The magnitude and phase of the product then give $AB=4j$ and both
+equations in Eq.~\eqref{bubbleeq}.
+
+For each factor use primitive vectors $(1,-1),(1,1)$ of determinant
+two. Choose a real determinant-one frame taking them to
+$l_i(1,0),m_i(\cos\phi_i,\sin\phi_i)$, respectively, with positive
+lengths obeying $l_i m_i\sin\phi_i=2$. Choose $c^2=2/j$ and
+$\prod l_i=cA$. Multiplication of the three determinant conditions
+forces $\prod m_i=cB/P_\phi$. Inverting the frames recovers the
+prescribed unit residues at adjusted moduli. These real changes of
+frame construct the moduli and need not preserve an arbitrary integral
+lattice. With the primitive periods, the cap argument applies.
+Here $D\ne0$, which explains why optimizing along Eq.~\eqref{line}
+would miss Eq.~\eqref{fmax} (Fig.~\ref{fig:pair}).
+
+
+\section{Five noncompact dimensions}\label{sec:five}
+
+\subsection{Neutral reference at fixed mass}
+
+For the asymptotically flat neutral Myers--Perry solution~\cite{mp}
+with positive parameter $\mu$, the five-dimensional mass and momenta
+are $\mad=3\pi\mu/(8G_5)$ and $J_i=\pi\mu a_i/(4G_5)$.
+The horizon equation in $z=r^2$ is
+\begin{equation}
+ z^2+(a_1^2+a_2^2-\mu)z+a_1^2a_2^2=0 .
+\end{equation}
+For two nonzero rotations, a nonnegative horizon root requires
+$\mu\ge(|a_1|+|a_2|)^2$. Conversely this inequality gives real nonnegative
+roots. With a vanishing rotation one must discard the spurious zero
+root when testing for a finite-area horizon. The singly spinning limiting
+corner is singular~\cite[Sec.~4]{review}. Equation~\eqref{spindefs} gives
+\begin{equation}
+ \chi_5=\frac{|a_1|+|a_2|}{\sqrt\mu}
+\end{equation}
+for this reference, with threshold one. This sum treats the two planes
+symmetrically even when the momenta have opposite signs.
+
+We ask where a charged horizonless solution lies relative to this neutral
+mass scale. This comparison does not locate a charged extremality
+surface. Dimensionless spins also enter the phase structure of higher
+dimensional horizons~\cite{phases}. Studies of large and small angular
+momenta in charged multicentre families~\cite{four,low} concern a
+different set of restrictions.
+
+\subsection{Smooth rotating geometries and the two-charge edge}
+
+Use the Jejjala--Madden--Ross--Titchener (JMaRT) conventions
+\cite[Eqs.~(2.6)--(2.11), (3.11)--(3.23) and the spin-structure discussion]{jmart}.
+Set $4G_5/\pi=1$. The smooth unorbifolded family has mass parameter
+$\mu>0$, $a_1\ge a_2\ge0$, nonnegative boosts and integers
+$m>n\ge0$ with $\kj=m-n\ge2$ in our domain. The difference $\kj$ is
+independent of any extra orbifold order. With the three boosts indexed
+by $1,5$ and momentum, set
+\begin{equation}
+ C_J=\prod_i\cosh\delta_i,\qquad S_J=\prod_i\sinh\delta_i,\qquad
+ E_J=\sum_i\cosh(2\delta_i).
+\end{equation}
+The ADM mass and signed momenta give
+\begin{align}
+ \mad&=\mu E_J/2,\qquad
+ J_\psi=-\mu(a_1C_J-a_2S_J),\qquad J_\phi=-\mu(a_2C_J-a_1S_J),\nonumber\\
+ \chi_5^2&=\frac{27(|a_1C_J-a_2S_J|+|a_2C_J-a_1S_J|)^2}{\mu E_J^3}.
+ \label{absfive}
+\end{align}
+
+At $n=0$, $a_2=S_J=0$ and the momentum boost vanishes. Smoothness fixes
+$\kj=m=a_1/\sqrt{a_1^2-\mu}$, whence
+\begin{equation}\label{edge}
+ \chi_5^2=\frac{\kj^2}{\kj^2-1}\frac{27C_J^2}{E_J^3}
+ \le\frac{\kj^2}{\kj^2-1}.
+\end{equation}
+Indeed $E_J^3\ge27\prod_i\cosh(2\delta_i)\ge27 C_J^2$, with a strict
+second inequality when a boost is nonzero.
+For both active boosts obeying $\sinh^2\delta_i=\tau_b>0$, the multiplier
+is $27(1+\tau_b)^2/(3+4\tau_b)^3$, tending to one as $\tau_b\downarrow0$.
+The smooth period relation is $R_y=\mu\tau_b/\sqrt{a_1^2-\mu}$, so any
+fixed $R_y>0$ is possible along this sequence by taking
+$\mu=R_y^2/[(\kj^2-1)\tau_b^2]$. Fixing the period in this argument
+allows the mass to vary.
+
+For $\tau_b=1/100$ the squared ratios are $2295225/1755904$ at $\kj=2$
+and $61971075/56188928$ at $\kj=3$. Both exceed unity. The two examples
+include an odd winding choice so that the comparison need not rely on
+allowing even winding. As always, the fermion boundary condition must
+agree with the cap identification.
+
+\subsection{The sign change on the three-charge branch}
+
+For $n>0$ define $h=m+n$, $j_0=\sqrt{a_2/a_1}$,
+$s=\sqrt{S_J/C_J}\in(0,1)$ and $T_J=s^2$. The smoothness equations are
+\begin{align}
+ j_0+j_0^{-1}&=\kj(s+s^{-1}),\qquad
+ j_0-j_0^{-1}=h(s-s^{-1}),\nonumber\\
+ \mu&=a_1a_2[(j_0+j_0^{-1})^2-(s+s^{-1})^2].\label{wind}
+\end{align}
+The difference of squares in the mass relation is unchanged if both inner
+plus signs become minus signs. Consequently
+\begin{equation}
+ \frac{(a_1+a_2)^2}{\mu}=\frac{\kj^2}{\kj^2-1},\qquad
+ \frac{(a_1-a_2)^2}{\mu}=\frac{h^2}{h^2-1}.
+\end{equation}
+The decreasing function $z+1/z$ on $(0,1)$ and the sum equation of
+\eqref{wind} force $j_0<s$. Thus $a_2C_J<a_1S_J$, while
+$a_1C_J>a_2S_J$. The absolute sum in Eq.~\eqref{absfive} reduces to
+$(a_1-a_2)(C_J+S_J)$. The angular difference now involves $h$ rather
+than the integer multiplying $s+s^{-1}$. This change is essential for
+the sharp bound.
+
+\begin{theorem}[Fixed-integer maximum]\label{th:five}
+For $n>0$, $\kj\ge2$, put
+\begin{equation}
+ A_J=\sqrt{\kj^2-1},\qquad B_J=\sqrt{h^2-1},\qquad
+ T_J=\frac{B_J-A_J}{B_J+A_J},\qquad t=T_J^{1/3}.
+\end{equation}
+The maximum over boosts at these integers is
+\begin{equation}\label{jmmax}
+ \max_{m,n\ {\rm fixed}}\chi_5
+ =\frac{h}{\sqrt{h^2-1}}\frac{1+t^3}{(1+t^2)^{3/2}}<1 .
+\end{equation}
+It is attained at equal boosts. At $(m,n)=(3,1)$ it is approximately
+$0.7568183162$.
+\end{theorem}
+\begin{proof}
+Eliminating $j_0$ in Eq.~\eqref{wind} gives
+$(\kj^2-1)(1+T_J)^2=(h^2-1)(1-T_J)^2$, fixing $T_J$ as stated.
+The three positive numbers $t_i=\tanh\delta_i$ have product $T_J$.
+Expanding $\prod_i(1+t_i^2)$ and applying arithmetic--geometric mean
+to the three squares and the three pairwise products of squares gives
+\begin{equation}
+ \prod_i(1+t_i^2)\ge1+3t^2+3t^4+t^6=(1+t^2)^3 .
+\end{equation}
+The energy satisfies $E_J^3\ge27 C_J^2\prod_i(1+t_i^2)$.
+With the absolute sum just determined,
+\begin{equation}
+ \chi_5^2=\frac{h^2}{h^2-1}\frac{27(C_J+S_J)^2}{E_J^3}
+ \le\frac{h^2}{h^2-1}\frac{(1+t^3)^2}{(1+t^2)^3}.
+\end{equation}
+Equality holds in both mean inequalities at $t_i=t$. The smaller positive
+root of the sum equation in \eqref{wind} then satisfies the difference
+equation by the winding relation and its negative sign on the left.
+The mass parameter is positive. For example, writing $s_i=\sinh\delta_i$,
+$c_i=\cosh\delta_i$, the radius in Ref.~\cite[Eq.~(3.20)]{jmart} is
+\begin{equation}
+ R_y=\frac{\mu s_1c_1s_5c_5\sqrt{S_J C_J}}
+              {\sqrt{a_1a_2}(C_J^2-S_J^2)}>0 .
+\end{equation}
+The remaining scale is free.
+
+To prove strictness, $h\ge\kj+2$ implies $B_J>A_J+2$, hence
+$B_J T_J>1$ and $h^2/(h^2-1)<1+T_J^2$. The residual gap is
+\begin{equation}
+ (1+t^2)^3-(1+t^6)(1+t^3)^2
+   =t^2(1-t)(1+t^2)(t^7+t^6+2t^4+3t^3+t^2+t+3)>0 .
+\end{equation}
+This holds on the entire admissible range $0<t<1$.
+\end{proof}
+
+At fixed $\kj$, increasing $n$ increases $t$ and decreases the prefactor
+in Eq.~\eqref{jmmax}. The derivative of the second factor with respect
+to $t$ is $3t(t-1)/(1+t^2)^{5/2}<0$. Thus $n=1$ gives the largest
+three-charge value at each $\kj$. Along $n=1$, $\kj\to\infty$,
+one has $T_J\to0$, and the maxima approach unity from below. Figure~\ref{fig:five} shows these sequences. Combining the branches gives
+\begin{equation}
+ \sup_{\kj\ge2,\,n>0}\chi_5=1,\qquad
+ \sup_{n\ge0,\,\kj\ {\rm fixed}}\chi_5=\frac{\kj}{\sqrt{\kj^2-1}} .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering\input{spins.tex}
+\caption{\label{fig:five}Discrete spin comparison at fixed integer difference.
+Open circles denote the two-charge limiting values. Filled circles and
+squares denote attained equal-boost maxima on the three-charge branch.
+The horizontal line is the neutral Myers--Perry threshold. The points
+at a given integer may use different physical masses and radii.}
+\end{figure}
+
+\subsection{The smooth round tube}
+
+Consider separately the supersymmetric D1--D5 branch of Lunin and Mathur
+\cite[Eqs.~(2.1)--(2.3)]{lm}, with the round singly wound choice
+$\gamma=1$. The more general profile construction~\cite{lmads} and
+three-charge tubes~\cite{kraus} allow additional data.
+At fixed charges $Q_i=\mu\sinh\delta_i\cosh\delta_i$ and radius $R_y$
+the supersymmetric two-charge scaling $\mu\to0$ gives
+\begin{equation}
+ a_1\longrightarrow\frac{\sqrt{Q_1Q_5}}{R_y},\qquad
+ \mad\longrightarrow Q_1+Q_5,\qquad
+ |J_\psi|\longrightarrow Q_1Q_5/R_y,\qquad J_\phi=0 .
+\end{equation}
+This smooth branch imposes its own unit winding. A generic smaller
+$\gamma$ can introduce a defect, and no sequence of non-supersymmetric
+integers above one tends to the unit choice.
+For equal charges $Q_1=Q_5=\qt$, Eq.~\eqref{spindefs} gives
+\begin{equation}\label{tube}
+ \chi_5^2=\frac{27\qt}{64 R_y^2}.
+\end{equation}
+For any proposed positive ceiling $N_*$ take
+$\qt=64R_y^2(N_*^2+1)/27$. This yields $\chi_5>N_*$ by varying the
+charge scale. The statement is restricted to that variation.
+
+
+\section{Verification and scope of the certificates}\label{sec:verification}
+
+The supplementary archive separates the vacuum and radial calculations
+(tree A) from the rotating calculations (tree B). A third directory contains
+independent reconstructions. The separation is important for interpreting
+what has been verified. In particular a formal implication whose premise
+is a surface integral does not prove that the integral represents the
+angular momentum of a given metric.
+
+\subsection{Formal statements}
+
+Table~\ref{tab:formal} lists the main declarations checked in Lean 4.37.1.
+Each source tree is built separately and a joint module imports both.
+For each qualified name it retrieves the theorem declaration and compares
+its elaborated type to the preceding types using \code{Expr.eqv}, then
+repeats after recursive removal of metadata. The $120+150=270$ main
+declarations give $270$ distinct types by both comparisons. Equality of
+types here ignores bound variable names. It does not test logical
+equivalence or count independent physical results.
+
+\begin{table}[htbp]
+\caption{\label{tab:formal}Main Lean declarations grouped by mathematical
+role. Auxiliary controls and proofs of negations are excluded.
+The namespace \code{Bubble} has different uses in the two trees.
+In A it contains radial tensor calculations and in B it contains STU
+identities. The paired edits are generated with separate imports.}
+\centering\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Tree & Module & Count & Examples of checked content\\
+\midrule
+A & Vacuum & 37 & Surface implications and matrix trace split\\
+ & Rods & 38 & Length shares, rigidity and charge balance\\
+ & Spectrum & 35 & TT polynomials and definite integrals\\
+ & Shooting & 10 & Barriers, bracket logic and rounding\\
+\addlinespace
+B & MB & 38 & Pairing inequalities and angular optimization\\
+ & Families & 28 & GRS bounds, fibre shear and five-dimensional spin\\
+ & Bubble & 32 & STU positivity, witness and constrained bound\\
+ & Orbit & 12 & Axes, dipole inequalities and angular sector\\
+ & Lift & 13 & Cyclic squares, strict spin and physical branch\\
+ & Refine & 11 & Fixed-integer three-charge inequalities\\
+ & Bridge & 9 & Polynomial squares and field-to-spin implications\\
+ & Maps & 2 & Running and dyonic moment data\\
+ & Fields & 2 & Two cleared quartics and running twist\\
+ & GRS & 3 & Seed reduction, moments and full metric\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The only reported axioms are \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. The main proofs contain no admitted steps or custom
+axioms. The kernel replay covers the main modules and the positive
+controls. In A, forty true closed instances are paired with changes for
+which the same tactic leaves a false goal. The negation of each changed
+instance is separately proved. In B, fifty-seven unchanged proof copies
+succeed and all fifty-seven changes fail inside their assigned line
+ranges. These latter failures demonstrate sensitivity of the proofs to
+edits. They do not prove negations of the altered statements.
+
+Some examples make the interfaces precise.
+\code{Neutral.spin\_vanishes} takes the surface identity, and
+\code{Neutral.sum\_rule} uses the moment input. The definition
+\code{Neutral.alpha} denotes $\alpha^2$, and the scalar and vector
+arguments of \code{Neutral.balance} are squared norms.
+\code{Bubble.spectral\_floor} assumes the spectral variational
+inequality. \code{Shoot.bracket\_root} requires continuity and endpoint
+hypotheses. In the rotating tree, \code{Bridge.field\_to\_ceiling}
+starts with angle, moment and axis conditions.
+\code{Bubble.kerr\_bound} takes the slice in positive cotangents and
+\code{Refine.three\_charge\_subextremal} takes the winding relation.
+These distinctions leave the geometric reductions, self-adjoint
+realization, cap regularity and interpretation of the observables
+in the written argument.
+
+\subsection{Exact algebra and interval computations}
+
+SymPy 1.14.0 checks rational identities, series, the differentiated orbit
+curvature, the Legendre projection and both directions of the radial
+change of variable. Integrating the directly contracted tensor in $r$
+gives the same numerator and norm as the polynomial calculation in
+$1/r$. The prolate comparison checks the metric ratios in
+Eq.~\eqref{prolratios} and the angular projection in Eq.~\eqref{prolseries}
+separately. Reversing the sign in Eq.~\eqref{prolate} would give a raw
+quadrupole $p^2 M/3$ by the same coefficient prescription. The
+mass-centred result in Eq.~\eqref{centred} depends on using the correct
+coordinates.
+
+FLINT integer polynomials test the running and dyonic fields coefficient
+by coefficient. A second expansion in different generators reconstructs
+the source functions, performs exact division and checks the field
+including the unequal boosts. A separate calculation on a general
+symmetric Killing block checks the determinant and horizontal reduction
+under momentum flow. Ten deliberately changed coefficients give nonzero
+residuals in the expected identities. The equality checks are stronger
+than matching a list of sample points.
+
+The ball calculations use python-flint 0.9.0 with FLINT 3.6.0 and one
+arithmetic thread. For each of $256$ and $512$ bits the finite residual
+checks in A comprise $60$ surface, $72$ scalar, $219$ chain, $37$ flux
+and $15$ trial checks, or $403$ in total. The checks require zero
+inclusion and a residual smaller than $2^{53-b}$ at precision $b$.
+For the STU witness the exact and ball evaluations compare harmonic,
+paired and expanded forms at $196$ nonsingular points, with the ball
+residual test $2^{50-b}$ and separate positivity checks.
+The global sign conclusion instead uses Eq.~\eqref{ctc}. For the
+eigenvalue, Lemma~\ref{lem:tail} controls all omitted coefficients,
+which is essential to treating the sign table as a certificate.
+
+All nine main Python entry points reject optimized execution before
+verification. Twelve deliberate changes, including same-sign and
+double-width shooting intervals, are tested in normal mode and under
+each of the two optimization switches. The $36$ rejections comprise
+twelve mathematical or data checks and twenty-four explicit refusals
+to run without assertions. The independent scripts have the same
+refusal policy. The ball library and its semantics remain numerical
+inputs to the proof. Agreement across architectures provides a
+reproducibility check on their use.
+
+\section{Conclusions}
+
+A time monopole, a reduced mass and a spin measure different parts of
+a compactified geometry. On one smooth vacuum filling the Killing
+integrals remove the time and angular coefficients, yet the trace of the
+internal metric supplies a mass. The trace-free part can only increase
+the scalar norm. In the contiguous Weyl class the same increase lowers
+the quadrupole by a fixed amount. This explains how the single bubble
+can have a spherical exterior mass distribution and still possess the
+negative tensor direction measured in Eq.~\eqref{headline}.
+
+For the flux-supported charts the decisive ingredient is the combination
+of the winding constraint with both axis inequalities. The local cone
+fixes a charge gap, whereas the axis inequalities select the angular
+sector that bounds the spin. The smooth example in Eq.~\eqref{witness}
+shows exactly where this reasoning ceases to apply to a supersymmetric
+pair. The corresponding constrained example in Eq.~\eqref{fmax} further
+shows that matching one additional multipole can select an entirely
+different region of moduli space.
+
+In five dimensions the signs of the two momenta distinguish a smooth
+two-charge edge from the three-charge interior. Only the former
+overspins the neutral reference within the specified non-supersymmetric
+family. The independent round tube illustrates why the charge scale
+must also be stated. None of these comparisons implies dynamical
+stability. Two remaining questions are whether the constrained bolt
+bound is sharp after imposing all periods and how the radial spectrum
+changes when the smooth cap is supported by flux.
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

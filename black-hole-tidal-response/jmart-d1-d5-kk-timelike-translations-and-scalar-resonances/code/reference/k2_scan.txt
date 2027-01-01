@@ -1,0 +1,32 @@
+# family scan: does a globally timelike Killing vector exist? min over (a,b) of max N (convex in (a,b)).
+import numpy as np
+from scipy.optimize import linprog, minimize
+rng=np.random.default_rng(1)
+X=np.concatenate([[1e-9],np.logspace(-4,5,70)]); th=np.linspace(0,np.pi,61); cc=np.cos(th)
+def rel(n,p,s1s,s5s):
+    m2=n*n-1; q=(p+1)*m2/(p-m2); XX,c=np.meshgrid(X,cc,indexing='ij'); s2=1-c*c
+    f2=XX*(XX+2)+n*n*s2; A=f2+2*p*(XX+n*n*(1+c)); B=f2+2*q*(XX+n*n*(1-c))
+    K=4*(1+p)*p*n*n*m2**2/(p-m2)**2 if False else None
+    CC=2*np.sqrt(1+p)*n*m2/(p-m2)*(XX+(1+p)*(1-c)); G=(A*f2-CC**2)/B
+    k1,k5=1+s1s,1+s5s; D=B*k1*k5-f2*(k1*s5s+s1s*k5)+f2*G/A*s1s*s5s
+    v0=n*m2*np.sqrt((p+1)/(p*(p-m2)**3)); V=-(v0/A)*(f2+2*p*(1+XX+p+(p+1)*c)); s=np.sqrt(s1s*s5s); cd=np.sqrt(k1*k5)
+    V=V+v0  # y-orthogonal frame at infinity
+    sc=1/(1+XX**2)
+    f=lambda ab:((A*(ab[0]-s*V*ab[1])**2-G+2*CC*cd*ab[1]+D*ab[1]**2)*sc)
+    # epigraph solve by smoothed max
+    best=1e9;arg=None
+    x=np.array([0.3,-0.3])
+    for beta in (3,10,40,200,1000):
+        g=lambda ab:(lambda h:h.max()+np.log(np.exp(beta*(h-h.max())).sum())/beta)(f(ab))
+        x=minimize(g,x,method='Nelder-Mead',options=dict(xatol=1e-6,fatol=1e-9,maxiter=400)).x
+    return f(x).max(),x,q
+print('witness',rel(2,5.,2/3,10/3))
+print('unboosted C check K2: 216 ->',(2*np.sqrt(6)*2*3/2)**2)
+bad=0;mx=-9;cnt=0
+import time;t0=time.time()
+while time.time()-t0<55:
+    n=int(rng.choice([2,2,3,4,6])); m2=n*n-1; p=m2+10**rng.uniform(-1.5,2.5); a1,a5=10**rng.uniform(-2,2,2)
+    r=rel(n,p,a1,a5); cnt+=1
+    if r[0]>=0: bad+=1; print('NO timelike KV found',n,p,a1,a5,r) if bad<=6 else None
+    mx=max(mx,r[0])
+print('scanned',cnt,'without KV',bad,'worst value',mx)

@@ -1,0 +1,226 @@
+--- a/lean/check.sh
++++ b/lean/check.sh
+@@ -17,4 +17,5 @@
+   }
+-  END{print "main theorems",n,"axiom reports",m; if(n!=m||n<90) exit 1}
++  END{print "main theorems",n,"axiom reports",m; if(n!=m||n!=137) exit 1}
+ ' Cert.lean Cert.log
++test "$(wc -l < Sample.log)" -eq 1
+ grep -Fx "'Census.exactCensus' does not depend on any axioms" Sample.log
+@@ -34,3 +35,3 @@
+  END{for(i=1;i<=n;i++) if(!seen[name[i]]){print "MISSED",name[i];fail=1}
+-   print n,"mutations checked"; if(fail || n<30) exit 1}
++   print n,"mutations checked"; if(fail || n!=51) exit 1}
+ ' mut.idx Mutants.log
+--- a/src/compare.py
++++ b/src/compare.py
+@@ -1,2 +1,4 @@
+ """Run in a remote working directory containing copies of all result logs."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from flint import arb as R, acb as C, ctx
+@@ -29,2 +31,6 @@
+         assert [(a['case'],a['l'],a['m']) for a in rows]==[x[:3] for x in jobs]
++        spectral_meta=meta
++        for row in rows:
++            assert 0<=R(row['ang'])<R('1e-45') and R(row['jac'])>0
++            assert R(row['shoot'])>=0 and abs(1+R(row['z'][1])*R(row['decay']))<R('1e-14')
+         modes.append(rows)
+@@ -35,3 +41,5 @@
+             content=Path(file+'.'+suffix).read_text().splitlines()
+-            assert 'PASS 14' in content[-1] and len(content)==17
++            infinite=suffix=='infinite'
++            assert len(content)==17 and content[-1]=='PASS 14 '+('infinite' if infinite else 'finite')+' systems'
++            assert content[0]==str(spectral_meta)+(' n 100000 size 62' if infinite else '')
+             for line,a in zip(content[2:16],rows):
+@@ -40,3 +48,4 @@
+                 nums=list(map(R,bounds))
+-                assert max(nums[-2:])<1 and min(nums)>0
++                assert len(nums)==(9 if infinite else 6)
++                assert all(x.is_finite() and x>0 for x in nums) and all(x<1 for x in nums[-2:])
+                 if suffix=='infinite': assert nums[2]<1
+@@ -69,3 +78,3 @@
+ meta,fine=data('fine-PN.jsonl')
+-assert meta['n']==8192
++assert meta['n']==8192 and meta['bits']==256 and meta['threads']==1 and len(fine)==9
+ def overlap(x,y):
+@@ -84,3 +93,3 @@
+ ferr=[]
+-for a,b in zip(budgets[0],fine):
++for a,b in zip(budgets[0],fine,strict=True):
+     name=[a['det'],*a['masses']]
+@@ -97,3 +106,3 @@
+     assert abs(R(f['old_ff'])-R(f['ff']))<R('.00005')
+-    assert R('2.98')<R(f['mc_ratio'])<R('4.38')
++    assert R('2.985')<R(f['mc_ratio'])<R('4.373')
+     diffs.append(abs(R(f['ff'])-R(b['fit']['ff'])))
+@@ -101,2 +110,3 @@
+                 [mid(f[k]) for k in ('old_ff','mc_ratio','eta','fit_isco','ff','ff_cap','snr','snr_cap')])
++assert len(snrs)==8 and len(fisher)==90
+ out('ff.csv',['det','m1','m2','lo','hi','initial_B/v2','time_ratio','replay_ff','Mc_ratio','eta','fit_isco','ff','cap','snr_low','snr_high'],snrs)
+--- a/src/budget.py
++++ b/src/budget.py
+@@ -2,4 +2,11 @@
+ All spins aligned. Model choices are those of reference. No fitting in this script."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from flint import arb as R, arb_series as Jet, arb_mat as Mat, ctx
+ import sys,platform,json
++from hashlib import sha256
++from pathlib import Path
++# This certificate is for the sealed nine cases only.
++if sha256(Path('fits.txt').read_bytes()).hexdigest() != '5fb3b62f0fcaead514a21fb690049aa0521812a9a23bbd5ed18f6ac399299e6a':
++    raise ValueError("unexpected fits.txt")
+ ctx.prec=int(sys.argv[1])
+--- a/src/check_integrals.py
++++ b/src/check_integrals.py
+@@ -1,2 +1,4 @@
+ """Cross-host verification of continuous frequency integrals."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from flint import arb as R, ctx
+@@ -24,3 +26,4 @@
+                     val=R(x)
+-                    assert val>0 and val.overlaps(ref.setdefault(idx,val))
++                    other=ref.setdefault(idx,val)
++                    assert val>0 and val.overlaps(other)
+                     delta=max(delta,abs(val/R(b['fisher'][key][1+i])-1))
+@@ -29,3 +32,5 @@
+         assert lines[0]==f'precision {bits} threads 1 host {host}'
+-        for line in lines[1:-1]:
++        fits=[b for b in grid if 'fit' in b]
++        assert len(fits)==8 and len({(b['det'],*b['masses']) for b in fits})==8
++        for line,b in zip(lines[1:-1],fits,strict=True):
+             d,m,n=line.split()[:3]
+@@ -33,6 +38,10 @@
+             assert len(fields)==5
+-            _,ff,cap,lo,hi=fields
++            slope,ff,cap,lo,hi=fields
++            assert (d,float(m),float(n))==(b['det'],*b['masses'])
++            assert slope.overlaps(R(b['fit']['slope'])) and abs(ff-R(b['fit']['ff']))<R('1e-5')
++            assert lo.overlaps(3/(1-ff**2).sqrt()) and hi.overlaps(3/(1-cap**2).sqrt())
+             assert R('0.945')<ff<cap<R('.9979595') and 9<lo<hi<47
+             for i,val in enumerate(fields[1:]):
+-                assert val.overlaps(trials.setdefault((d,m,n,i),val))
++                other=trials.setdefault((d,m,n,i),val)
++                assert val.overlaps(other)
+         print(tag,'checked',len(rows)*20,'Fisher bounds and',len(lines)-2,'overlap intervals')
+--- a/src/continuum.py
++++ b/src/continuum.py
+@@ -3,2 +3,4 @@
+ The amplitude overlap bounds *all* trial phases for this amplitude family."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from pathlib import Path
+@@ -65,3 +67,4 @@
+ with open(sys.argv[3]) as inp:
+-    next(inp)
++    meta=json.loads(next(inp))
++    assert meta['bits']==ctx.prec and meta['threads']==1 and meta['n']==num
+     for line,entry in zip(open('fits.txt'),inp,strict=True):
+--- a/src/curvature.py
++++ b/src/curvature.py
+@@ -3,2 +3,4 @@
+ """
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from pathlib import Path
+--- a/src/enclose.py
++++ b/src/enclose.py
+@@ -2,2 +2,4 @@
+ the infinite continued fraction or angular operator. See PROOF.md."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from modes import C,R,ctx,coeffs,jobs
+@@ -73,2 +75,3 @@
+         meta=json.loads(next(inp))
++        assert meta['bits'] in (256,512) and meta['threads']==1
+         ctx.prec=meta['bits']
+--- a/src/exact.py
++++ b/src/exact.py
+@@ -1,2 +1,4 @@
+ """Polynomial verification over Q. No numerical parameter sampling here."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ import sympy as s
+--- a/src/family.py
++++ b/src/family.py
+@@ -4,2 +4,4 @@
+ """
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ import numpy as np
+@@ -67,2 +69,3 @@
+     print('no KV',Q(counts[-1],1162),'KV',Q(counts[1],1162))
++    assert counts=={-1:581,0:0,1:581}
+     if rel: print('grid no KV',bad)
+--- a/src/fisher_integral.py
++++ b/src/fisher_integral.py
+@@ -2,2 +2,4 @@
+ Supply bits, grid size (for comparison), and the corresponding PN jsonl."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from pathlib import Path
+@@ -63,3 +65,4 @@
+ with open(sys.argv[3]) as inp:
+-    next(inp)
++    meta=json.loads(next(inp))
++    assert meta['bits']==ctx.prec and meta['threads']==1 and meta['n']==num
+     for line,entry in zip(open('fits.txt'),inp,strict=True):
+--- a/src/infinite.py
++++ b/src/infinite.py
+@@ -3,2 +3,4 @@
+ See PROOF.md for the two tail lemmas and the outgoing boundary argument."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from enclose import box,bd
+@@ -104,2 +106,3 @@
+         meta=json.loads(next(inp))
++        assert meta['bits'] in (256,512) and meta['threads']==1
+         ctx.prec=meta['bits']
+--- a/src/locus.py
++++ b/src/locus.py
+@@ -1,2 +1,4 @@
+ """Both classes occur on the rational kappa=1 locus itself."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from fractions import Fraction as Q
+--- a/src/modes.py
++++ b/src/modes.py
+@@ -1,2 +1,4 @@
+ """Use python-flint. Run once for each precision. No dependence on the reference solvers."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from flint import acb as C, arb as R, ctx
+--- a/src/moments.py
++++ b/src/moments.py
+@@ -2,2 +2,4 @@
+ Arithmetic in Q[y][v]/(v^6) with v=1/R and y=cos(Theta)."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ from flint import fmpq_poly as P, fmpq as Q
+--- a/src/replay.py
++++ b/src/replay.py
+@@ -2,2 +2,4 @@
+ The preserved fit parameters allow out-of-sample quadrature checks."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ import sys,hashlib
+@@ -9,2 +11,3 @@
+         ''')
+-exec(compile(s,'instrumented','exec'))
++assert s.count("print('PARAMS'")==1 and s.count('except Exception: continue')==1
++exec(compile(s.replace('except Exception: continue','except Exception: raise'),'instrumented','exec'))
+--- a/src/sample_lean.py
++++ b/src/sample_lean.py
+@@ -1,2 +1,4 @@
+ """Generate kernel-reduced natural-number test from raw binary64 values only."""
++if not __debug__:
++    raise SystemExit("Certification requires assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
+ import csv
+@@ -31,2 +33,5 @@
+ assert len(rows)==1162
++from hashlib import sha256
++inputs=''.join(','.join(r[:5])+'\n' for r in rows)
++assert sha256(('i,n,p.hex,s1sq.hex,s5sq.hex\n'+inputs).encode()).hexdigest()=='fd5bbe296eb57cde6d1d258f61798341082ae0a6c95a3c9787c3e0bad77534d8'
+ parts=[]

@@ -1,0 +1,68 @@
+import numpy as np
+from scipy.optimize import minimize
+G=4.925491e-6; chi=np.sqrt(3900)/625; J=np.sqrt(3900)
+B=589/1500; k22=-87616/(2*25**5); k20=45457776/4075/(2*25**5); L22=2/3*k22; L20=2/3*k20
+S3s,S3k=J*868/25/25**4,-J*156/25/25**4; M4s=25*(16+8*3.2**2-3*3.2**4)/25**5; M4k=25*(156/25)**2/25**5; sg2=(2*J*3.2/25**3)**2
+print('chi',chi,'S3/M^4 sol,Kerr',S3s,S3k,'M4/M^5',M4s,M4k,'S2/M^3',sg2**.5,'L22',L22,'L20',L20)
+def shapes(v,eta,X1):
+    X2=1-X1; p=3/(128*eta)*v**-5; o={}
+    o['-1PN dipole (perturbative)']=-(4/7)*B*p*v**-2
+    o['2.5PN+3.5PN+4PN missing horizon flux']=p*(40/3*X1**3*chi/4*(1+3*chi**2)*v**5*np.log(v)+20*X1**3*(chi+33/16*chi**3)*v**7+40/3*X1**4*v**8*np.log(v))
+    o['  of which 2.5PN']=p*40/3*X1**3*chi/4*(1+3*chi**2)*v**5*np.log(v)
+    o['  of which 4PN']=p*40/3*X1**4*v**8*np.log(v)
+    o['3.5PN octupole S3']=p*440*X1**3*(S3s-S3k)*v**7
+    o['4PN hexadecapole M4']=-p*150*X1**4*(M4s-M4k)*v**8*np.log(v)
+    o['5PN S2^2']=-p*(60763/84+44*X1)*X1**4*sg2*v**10
+    o['5PN static Love k2']=-p*6*X1**4*((4+33*X2)*L22+11*X2*L20)*v**10
+    return o
+def grphase(f,lnMc,eta,c1,c2,m1g=True):
+    m=np.exp(lnMc)/eta**.6; v=(np.pi*m*f)**(1/3); d=np.sqrt(np.maximum(1-4*eta,1e-12)); X1=(1+d)/2; X2=1-X1
+    xs,xa=(c1+c2)/2,(c1-c2)/2
+    b=113/12*(xs+d*xa-76/113*eta*xs); s=-((-405/8+200*eta)*xa**2-405/4*d*xa*xs+(-405/8+5*eta/2)*xs**2)/10
+    g=(732985/2268-24260/81*eta-340/9*eta**2)*xs+d*(732985/2268+140/9*eta)*xa
+    lv=np.log(v); gE=np.euler_gamma
+    s_=1+(3715/756+55/9*eta)*v**2+(4*b-16*np.pi)*v**3+(15293365/508032+27145/504*eta+3085/72*eta**2-10*s)*v**4+(np.pi*(38645/756-65/9*eta)-g)*(1+3*lv)*v**5
+    s_+=(11583231236531/4694215680-640/3*np.pi**2-6848/21*gE+eta*(-15737765635/3048192+2255/12*np.pi**2)+76055/1728*eta**2-127825/1296*eta**3-6848/21*np.log(4*v))*v**6+np.pi*(77096675/254016+378515/1512*eta-74045/756*eta**2)*v**7
+    return 3/(128*eta)*v**-5*s_
+def psd(det,f):
+    x=f/215.
+    if det=='LVK': return 1e-49*(x**-4.14-5*x**-2+111*(1-x**2+x**4/2)/(1+x**2/2))
+    if det=='ET': y=f/100.; return 1e-50*(2.39e-27*y**-15.64+0.349*y**-2.145+1.76*y**-0.12+0.409*y**1.1)**2
+    L=2.5e9; fs=19.09e-3; Po=(1.5e-11)**2*(1+(2e-3/f)**4); Pa=(3e-15)**2*(1+(4e-4/f)**2)*(1+(f/8e-3)**4)
+    return 10/(3*L**2)*(Po+2*(1+np.cos(f/fs)**2)*Pa/(2*np.pi*f)**4)*(1+.6*(f/fs)**2)
+cases=[('LVK GW250114-like 37+35',37,35,'LVK',20,80),('LVK GW241011-like 20+6',20,6,'LVK',20,36),('LVK 10+1.4',10,1.4,'LVK',20,30),('ET 30+30',30.01,30,'ET',3,1000),('ET 30+3',30,3,'ET',3,500),('LISA 1e6+1e6',1.001e6,1e6,'LISA',None,3000),('LISA 1e6+1e5',1e6,1e5,'LISA',None,1000),('LISA 1e6+1e4',1e6,1e4,'LISA',None,200),('LISA EMRI 1e6+10',1e6,10,'LISA',None,30)]
+import sys; cases=cases[int(sys.argv[1])::2]
+for name,m1,m2,det,flo,snr in cases:
+    m=(m1+m2)*G; eta=m1*m2/(m1+m2)**2; X1=m1/(m1+m2); mc=m*eta**.6; fhi=1/(6**1.5*np.pi*m)
+    if flo is None: flo=max(1e-4,(fhi**(-8/3)+(4*3.15e7)*(256/5)*np.pi**(8/3)*mc**(5/3))**(-3/8))
+    f=np.exp(np.linspace(np.log(flo),np.log(fhi),4000)); W=f**(-7/3)/psd(det,f)*f; W/=W.sum(); v=(np.pi*m*f)**(1/3)
+    p0=np.array([np.log(mc),eta,chi,.1]); D=[np.ones_like(f),f/fhi]
+    for i,h in enumerate((1e-6,1e-6*eta,1e-4,1e-4)):
+        a,b=p0.copy(),p0.copy();a[i]+=h;b[i]-=h; a[1]=min(a[1],.25); d=(grphase(f,*a)-grphase(f,*b))/(a[i]-b[i]); D.append(d)
+    Dm=np.array(D).T*np.sqrt(W)[:,None]; Dm/=np.linalg.norm(Dm,axis=0); Q,_=np.linalg.qr(Dm); Q2,_=np.linalg.qr(Dm[:,:2])
+    print(f'\n## {name}  f=[{flo:.3g},{fhi:.4g}]Hz v=[{v[0]:.3f},{v[-1]:.3f}] ref SNR {snr}')
+    for k,s in shapes(v,eta,X1).items():
+        x=s*np.sqrt(W); r=np.linalg.norm(x-Q@(Q.T@x)); r2=np.linalg.norm(x-Q2@(Q2.T@x))
+        print(f'  {k:40s} dPsi(f_isco)={s[-1]:+.3e} rad | rms after tc,phic {r2:.2e} -> SNR(3s)={3/r2:.2e} | after all GR params {r:.2e} -> SNR(3s)={3/r:.2e}; at ref SNR: {snr*r2:.2e}s / {snr*r:.2e}s')
+    if det!='LISA' or 1:
+        # full dipole, exact leading flux 1+B/v^2, fitting factor against GR templates
+        Od=lambda v,Bd:(96/5)*eta*v**11/m**2*(1+Bd/v**2); w_=np.pi*f; dl=np.gradient(w_)
+        dd=2/Od(v,B)-2/Od(v,0); I1=np.concatenate([[0],np.cumsum((dd[1:]+dd[:-1])/2*np.diff(w_))]); I2=np.concatenate([[0],np.cumsum((I1[1:]+I1[:-1])/2*np.diff(w_))])
+        ps=grphase(f,*p0)+I2; amp=1/np.sqrt(1+B/v**2); base=f**(-7/3)/psd(det,f)*f; na=np.sqrt((base*amp**2).sum()*base.sum())
+        tc_gr=5/(256*eta)*m*v[0]**-8; tc=np.sum((np.gradient(w_))/Od(v,B))
+        from scipy.optimize import least_squares
+        wt=base*amp; wt=wt/wt.sum(); sw=np.sqrt(wt); A2=np.array([np.ones_like(f),f/fhi]).T*sw[:,None]; QQ,_=np.linalg.qr(A2)
+        def res(x): 
+            r=(ps-grphase(f,np.log(mc)+x[0],1/(4+np.exp(x[1])),np.tanh(x[2]),np.tanh(x[3])))*sw; return r-QQ@(QQ.T@r)
+        def match(x):
+            r=ps-grphase(f,np.log(mc)+x[0],1/(4+np.exp(x[1])),np.tanh(x[2]),np.tanh(x[3])); c=np.linalg.lstsq(A2,r*sw,rcond=None)[0]; r=r-c[0]-c[1]*f/fhi
+            return abs((base*amp*np.exp(1j*r)).sum())/na
+        sols=[]
+        for lm in (.2,.6,1.0,1.4):
+            for q in (-2.,1.):
+                try: r=least_squares(res,[lm,q,.1,.1],bounds=([-1,-8,-3,-3],[4,5,3,3]),max_nfev=60)
+                except Exception: continue
+                r2=minimize(lambda x:-match(x),r.x,method='Nelder-Mead',options=dict(maxiter=200)); sols.append((-r2.fun,r2.x,np.sqrt(2*r.cost)))
+        ff,x,rm=max(sols,key=lambda t:t[0]); sr=np.sqrt((base*amp**2).sum()/base.sum()); x=[x[0],1/(4+np.exp(x[1]))]
+        if True:
+            print(f'  FULL dipole: P_dip/P_quad at v_lo {B/v[0]**2:.2f}, at ISCO {B/v[-1]**2:.2f}; time in band / GR = {tc/tc_gr:.3f}; signal amplitude/GR={sr:.3f}; best GR match found {ff:.3f} at dlnMc={x[0]:.2f}, eta={x[1]:.3f}, min rms phase residual {min(s[2] for s in sols):.2f} rad -> SNR(3s)={3/np.sqrt(1-min(ff,.99999)**2):.1f}')

@@ -1,0 +1,123 @@
+\section{Convergence and explicit error bounds}\label{sec:bounds}
+
+We give two stationary estimates for the degree sum. A radial comparison works arbitrarily close to the outermost stationary limit, with constants that deteriorate there. A simpler estimate gives small numerical radii at the tabulated distances. Neither argument addresses uniformity in the duration of a switch. Throughout this section $M=1$, $r$ denotes the radius of evaluation, $\rho=r-1$, $p=\ell+1$, $\nu=|am|$, and $D=\rho^2-s^2$.
+
+\subsection{The decaying radial solution}
+
+Set $h_-=\rho-s$, $h_+=\rho+s$. For $s>0$ the decaying scalar of Eq.~\eqref{eq:jets} can be written
+\begin{equation}
+ R=h_+^{-p}(h_-/h_+)^{\ii\nu/(2s)}
+ \,{}_2F_1\left(p,p+\ii\nu/s;2p;\frac{2s}{h_+}\right).
+ \label{eq:gauss}
+\end{equation}
+Substitution of the prefactor and $z=2s/h_+$ gives the Gauss equation with coefficients $z(1-z)$, $2p-(2p+1+\ii\nu/s)z$ and $-p(p+\ii\nu/s)$. The solution analytic at $z=0$ with unit constant term has the required asymptotic coefficient. Uniqueness of the decaying solution of the real radial equation ensures reality. Equivalently, Euler's integral represents $R$ as the expectation, under the probability density proportional to $y^\ell(1-y)^\ell$ on $[0,1]$, of
+\begin{equation}
+ (h_+-2sy)^{-p}
+ \exp\left[\frac{\ii\nu}{s}
+ \left(\tfrac12\log(h_-/h_+)-\log(1-2sy/h_+)\right)\right].
+ \label{eq:euler}
+\end{equation}
+For $s\to0$ the phase tends to $\ii\nu(2y-1)/\rho$ in the exponent. The amplitude and its radial derivative are bounded on compact subintervals of $\rho>1$ at fixed degree. Thus both radial data extend continuously, including to $\nu=0$. No hypergeometric function with an infinite parameter is evaluated at the endpoint.
+
+\subsection{A comparison for every exterior projection sphere}
+
+The difficulty with simply taking absolute values in Eq.~\eqref{eq:euler} is that the product in Eq.~\eqref{eq:weight} can grow with degree. The radial normalization compensates it. Define
+\begin{equation}
+ A_{\ell m}^{\rm rad}=\frac{2^\ell(\ell-1)!}{(2\ell)!}
+          \prod_{j=1}^\ell\sqrt{j^2s^2+\nu^2},\qquad
+ y(r)=\int_r^\infty\frac{\dd r'}{D(r')} .
+ \label{eq:radnorm}
+\end{equation}
+In this subsection $y$ denotes radial distance in the transformed equation. It increases inward, with $y=\log(h_+/h_-)/(2s)$ or $1/\rho$ at $s=0$. We have $R_y=-F$ and
+\begin{equation}
+ R_{yy}=V R,\qquad V=\lambda D-\nu^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:barrier}
+Fix $2<r_*<r$ and put $\delta=\sqrt{r_*(r_*-2)}(r-r_*)/(r-1)^2$. Uniformly for $0\leq\chi\leq1$ and $|m|\leq\ell$,
+\begin{equation}
+ A_{\ell m}^{\rm rad}|F(r)|\leq 6 e^{-\ell\delta},\qquad
+ A_{\ell m}^{\rm rad}|R(r)|\leq 6y(r)e^{-\ell\delta}.
+ \label{eq:barrier}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose $s,\nu>0$. There is one turning point $V=0$ between the horizon and $r=2$, since $D$ decreases inwards and $\nu^2\leq a^2\ell^2$. From $R\sim y^p$ at $y=0$, both $R$ and $R_y$ are positive and increasing up to that point. On the whole radial interval
+\begin{equation}
+ \frac{\dif}{\dif y}\left(R_y^2-V R^2\right)=-V_y R^2\geq0 .
+ \label{eq:radenergy}
+\end{equation}
+The value at the turning point is $R_y^2$ there. To bound it from above, continue Eq.~\eqref{eq:gauss} to argument one. The two leading waves as $y\to\infty$ have conjugate coefficients and phases $\exp(\pm\ii\nu y)$. The modulus of either coefficient is
+\begin{align}
+ |C|&=(2s)^{-p}
+ \left|\frac{\Gamma(2p)\Gamma(-\ii\nu/s)}
+ {\Gamma(p)\Gamma(p-\ii\nu/s)}\right|
+ =\frac{(2\ell+1)!}{2^{\ell+1}\ell!\,\nu\prod_{j=1}^{\ell}\sqrt{j^2s^2+\nu^2}} .
+ \label{eq:connection}
+\end{align}
+Indeed the two powers about argument one differ by $-\ii\nu/s$. The gamma recurrence cancels their imaginary-argument factors in modulus. The analytic remainders in $h_-/h_+$ and their $y$ derivatives decay. Hence the limiting value in Eq.~\eqref{eq:radenergy} is $4\nu^2|C|^2$. Up to the turning point,
+\begin{equation}
+ A_{\ell m}^{\rm rad} R_y\leq A_{\ell m}^{\rm rad} 2\nu|C|
+ =\frac{2\ell+1}{\ell}\leq3.
+\end{equation}
+
+On $[y(r),y(r_*)]$ one has $V\geq\ell^2 r_*(r_*-2)=k_*^2$. Comparing with the constant coefficient equation gives
+\begin{equation}
+ R_y(y(r_*))\geq R_y(y(r))\cosh\!\big(k_*[y(r_*)-y(r)]\big).
+\end{equation}
+This follows by variation of constants since $(V-k_*^2)R\geq0$ and the remaining initial-value term is nonnegative. Now $D(r')\leq(r-1)^2$ on the segment. Consequently the argument of $\cosh$ is at least $\ell\delta$. Use $R(y)\leq y R_y(y)$ on the outward side of the turning point to conclude. The comparison treats $\nu$ as a continuous radial parameter in $0<\nu\leq a\ell$. Passing to zero covers $m=0$ for $a>0$. Continuity of Eq.~\eqref{eq:euler} at fixed degree then gives both spin endpoints.
+\end{proof}
+
+For a normalized harmonic put $N_\ell=\sqrt{(2\ell+1)/(4\pi)}$. The addition theorem bounds the norm of the evaluation vector by $N_\ell$. Differentiating along a unit great circle applies a rotation generator of norm $\ell$ in this representation. It follows that
+\begin{equation}
+ |Y|\leq N_\ell,\quad
+ |\D_\theta Y|,\ |mY/v|\leq\ell N_\ell,\quad
+ |\D_\theta^2Y|\leq\ell^2 N_\ell. \label{eq:angular}
+\end{equation}
+The azimuthal estimate uses a unit tangent to a great circle at the point, even when the parallel through that point is small. For a fixed $r>2$, $y(r)\leq1/(r-2)$, $D\geq r(r-2)$, and $|w|\geq r$. By Eq.~\eqref{eq:jets} the only radial derivative of $F$ costs at most $\lambda+\ell^2/[r(r-2)]$ times $|R|$. Inserting Eq.~\eqref{eq:barrier} in the three derivatives of Eq.~\eqref{eq:up} therefore bounds $A_{\ell m}^{\rm rad}|e_i|$ by $C(r)(\ell+1)N_\ell e^{-\ell\delta}$, with $C(r)$ independent of spin and angle.
+
+Finally $g_m\leq(1+\pi)\ell$ follows from $u\coth u\leq1+u$. The coefficient multiplying $(A_{\ell m}^{\rm rad})^2$ in Eq.~\eqref{eq:weight} is at most $g_m/2$. Summing over signs and orders leaves at most a constant times $(\ell+1)^5 e^{-2\ell\delta}$ per degree, absolutely summable for every fixed $r>2$. This completes Theorem~\ref{th:tensor} and justifies taking the spin limit in the stationary tensor. The constant and exponential rate degenerate as the projection sphere approaches $2M$.
+
+\subsection{Computable geometric bound on omitted degrees}\label{sec:tail}
+
+For the tables a direct bound from Eq.~\eqref{eq:euler} is more useful. The phase has unit modulus. Its logarithmic derivative multiplied by $D$ is $\ii\nu[1-2yh_-/(h_+-2sy)]$ in the integral variable, with the fraction $yh_-/(h_+-2sy)$ between zero and one. The modulus of the analogous amplitude derivative is bounded by $p h_+$. Thus
+\begin{equation}
+ |R|\leq h_-^{-p},\qquad |F|\leq p(h_++a)h_-^{-p} .
+\end{equation}
+Let $l$ be the first omitted degree. For the bounds evaluated at degree $l$ set $K_0=h_++2a$, $U_0=(l+1)K_0$ and define
+\begin{align}
+ A&=\frac{l(l+1)+a^2 l^2/D+al(l+1)K_0/D}{r}
+                   +\frac{U_0}{r^2},\nonumber\\
+ B_1&=\frac{l(l+1)K_0}{r^2}+\frac{aU_0}{r^3},\qquad
+ C=\frac{l(l+1)K_0}{r\sqrt D}. \label{eq:abc}
+\end{align}
+The three entries bound $|e_i|$ after removal of the common factor $N_l h_-^{-l-1}/(l+1)$. For the radial derivative use $F'$ in Eq.~\eqref{eq:jets}, $|R'|=|F|/D$ and $\sqrt{D/\Sigma}\leq1$. For the angular derivative use $|\D_\theta(v\D_\theta Y)|\leq(l^2+l)N_l$. The terms with $U_0$ account for differentiating $1/w$. For the azimuthal derivative the explicit $v$ in the twist term cancels the inverse $v$ in the proper derivative.
+
+The product bound $j^2s^2+a^2m^2\leq l^2$ and $(2l)!/(l-1)!\geq l^{l+1}$ give $(A_{lm}^{\rm rad})^2\leq4^l/l^2$. Bounding each matrix entry by the squared vector norm and counting $2l+1$ orders gives
+\begin{align}
+ T_l&=\frac{(2l+1)(1+\pi)4^l}{2l}
+ \frac{(A^2+B_1^2+C^2)(2l+1)}{4\pi(l+1)^2}h_-^{-2l-2},\nonumber\\
+ Q_l&=\frac4{h_-^2}\left(\frac{l+2}{l+1}\right)^6,\qquad
+ \left|\sum_{\ell\ge l}\G_{ij}^{(\ell)}\right|
+ \leq\frac{T_l}{1-Q_l}\quad(l\ge2,\ Q_l<1).
+ \label{eq:tail}
+\end{align}
+Indeed $(2l+1)^2/[l(l+1)^2]$ decreases. Each quantity in Eq.~\eqref{eq:abc} grows by at most $((l+1)/l)^2$ per step. For $l\ge2$, $((l+1)/l)^4\leq((l+2)/(l+1))^6$, by expansion. Hence $T_{l+1}/T_l\leq Q_l$ and the ratio bound decreases. The computation adds a symmetric interval of this radius to each entry. With $l=3$ fixed and $r\to\infty$ this also bounds the entire tail by $O(r^{-10})$ since $A,B_1,C=O(r^{-1})$. This absolute power is needed in the minimum calculation.
+
+\subsection{A second truncation inside each radial mode}\label{sec:radial}
+
+Let $z=\rho^{-2}$ and write $R=\rho^{-p}\sum_{j\ge0}U_j$, with $U_j$ including the power $z^j$ and $U_0=1$, $U_{-1}=0$. Multiplying the radial equation by $D$ and collecting equal powers with $n=p+2j$ gives
+\begin{align}
+ [n(n-1)-\lambda]U_j
+ &=z\{s^2[2(n-2)^2-\lambda]-\nu^2\}U_{j-1}\nonumber\\
+ &\quad-z^2s^4(n-4)(n-3)U_{j-2} . \label{eq:rec}
+\end{align}
+The denominator is $2j(2\ell+1+2j)$. For $j\geq\ell+1$ one has $n\geq3(\ell+1)$ and $\lambda\leq n(n-1)/9$. The absolute multipliers are bounded by $3z$ and $2z^2$, respectively. For instance the first numerator after removal of $z$ is bounded by $2n(n-1)+2\lambda$, and the denominator is at least $8n(n-1)/9$.
+
+Put $Q_r=4z<1$ at the sampled radii. After $N=\ell+\max(24,\lfloor{\rm bits}/10\rfloor)$ steps set $J=|U_N|+Q_r|U_{N-1}|$. Since $3/4+2/16<1$, induction gives $|U_{N+i}|\leq JQ_r^i$ for $i\geq1$. The derivative satisfies $F=-D\rho^{-p-1}\sum_j(p+2j)U_j$. Before restoring the respective prefactors, the errors in the two sums obey
+\begin{equation}
+ {\cal E}_R\leq\frac{JQ_r}{1-Q_r},\qquad
+ {\cal E}_F\leq JQ_r\left[\frac{p+2N}{1-Q_r}+\frac{2}{(1-Q_r)^2}\right].
+ \label{eq:raderr}
+\end{equation}
+The second radius includes the growth of the differentiated power. A value enclosure for $R$ alone cannot replace both radii because the potential already contains a radial derivative.

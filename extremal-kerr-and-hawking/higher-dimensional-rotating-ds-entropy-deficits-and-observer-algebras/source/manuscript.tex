@@ -1,0 +1,1242 @@
+\documentclass[aps,prd,onecolumn,notitlepage,11pt,nofootinbib,superscriptaddress,longbibliography]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{physnavy}{RGB}{20, 48, 92}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfcompresslevel\pdfcompresslevel=3\fi
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{rust}{RGB}{140,45,25}
+\definecolor{slate}{RGB}{74,85,104}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,linkcolor=physnavy,citecolor=physnavy,urlcolor=physnavy]{hyperref}
+\hypersetup{pdfauthor={Jannik Schilling},pdftitle={Entropy deficits and one-clock observer algebras in rotating de Sitter space}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ds}{\mathrm{dS}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\eqs}{\mathrm{eq}}
+\newcommand{\rot}{\mathrm{rot}}
+\newcommand{\stat}{\mathrm{stat}}
+\newcommand{\LM}{\operatorname{LM}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\III}{\mathrm{III}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\od}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\wt}{\widetilde}
+\newcommand{\hc}{\widehat c}
+\newcommand{\boto}{\mathbin{\bar\otimes}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\GB}{\mathcal G}
+\setlength{\emergencystretch}{1.6em}
+\allowdisplaybreaks[2]
+\begin{document}
+\title{Entropy deficits and one-clock observer algebras\texorpdfstring{\\}{ }in rotating de Sitter space}
+\author{Jannik Schilling}
+\noaffiliation
+\date{January 1, 2027}
+\begin{abstract}
+How much horizon entropy does a spinning black hole remove from de Sitter space, and when can one stationary clock describe both horizons with a trace? We measure the loss against the asymptotically flat mass threshold at the same conserved moments. The sharp coefficient for arbitrary spins is determined in dimensions four through seven. In seven dimensions a bound on a sum of single-plane functions selects the equal-magnitude double outer root uniquely. In dimensions eight through twelve the charged static infimum lies strictly below the rotating one, even though splitting the spins improves upon the symmetric optimum. For equal magnitudes we prove the change of order in every dimension. In five-dimensional Einstein--Gauss--Bonnet gravity, conditional on smooth stationary continuation, the two quadratic Wald responses meet at $\widetilde\alpha\Lambda=3/2$. For the diagonal action on a product of scalar past-horizon algebras, unequal temperatures or any nonzero rotation at separated horizons obstruct semifiniteness. We compute the flow of weights, exhibit finite cuts for independent horizon actions and prove a bulk density statement in four dimensions. Equal temperature alone suffices for the four-dimensional geometric equality but can leave a nontrivial modular period.
+\end{abstract}
+\maketitle
+
+\section{Two tests of horizon equilibrium}\label{intro}
+
+Consider an observer between a black hole and a cosmological horizon. The two roots of the horizon equation give two areas, two surface gravities and two sets of angular velocities. Varying the mass at fixed charges tests just one combination of the thermal data. A common time evolution on observables carrying angular momentum tests more. This difference is visible even in a four-dimensional lukewarm geometry, before any issue about the number of rotation planes arises.
+
+Let $\ell$ be the physical de Sitter radius and use $\hbar=c_{\rm light}=1$. We adopt the area prescription of horizon thermodynamics~\cite{gh} and compare
+\begin{equation}
+ {\cal D}=S_{\ds}-S_+-S_c,\qquad
+ \hc=\frac{{\cal D}}{\ell M_{\ext}},\qquad c_{\mathcal F}=\inf_{\mathcal F}\hc .
+ \label{objective}
+\end{equation}
+Here $M_{\ext}$ is a flat-space threshold. The rotating reference is Myers--Perry~\cite{mp} at the same physical angular momenta. For the charged static problem the reference is extremal Reissner--Nordstr\"om at the same charge. We take an infimum over the allowed moments as well as over mass in each indicated family. A zero threshold is treated by the undivided inequality $\mathcal D\ge c_{\mathcal F}\ell M_{\ext}$. In particular this prescription remains meaningful at a missing flat extremal horizon.
+
+There is a useful diagnostic at fixed $(J_i,Q)$ and fixed cosmological constant. With positive inverse temperatures, signed horizon laws give
+\begin{equation}
+ \partial_M(S_++S_c)=\beta_+-\beta_c .
+ \label{therm}
+\end{equation}
+In contrast, a mode transferring Killing energy $E$ and angular labels $m_i$ sees the difference
+\begin{equation}
+ \beta_+(E-\bm\Omega_+\cdot\bm m)-\beta_c(E-\bm\Omega_c\cdot\bm m).
+ \label{transfer}
+\end{equation}
+For an algebraic conclusion we must specify which modes occur, how the two algebras sit together and which group is gauged. Sections~\ref{model}--\ref{bulk} make these choices and prove the connection with \eqref{transfer}. We never equate the area sum of a general stationary solution to the entropy of a density matrix for a single observer.
+
+\subsection{Comparison theorems}
+
+Use $c_{\rot}$ for the uncharged Kerr--de Sitter family, $c_{\eqs}$ for its equal-magnitude restriction, and $c_{\stat}$ for the charged static family. Horizons in the variational domain are separated outer horizons. When discussing minimizers on its boundary we impose the double-root equation and specify the outer branch. A statement about arbitrary spins allows all signs and all multiplicities of zero planes. No comparison is made to rings, to arbitrary topologies or to mixed charge and spin in dimensions above four.
+
+\begin{theorem}[Einstein comparison]\label{main}
+In the normalizations of \eqref{objective},
+\begin{equation}
+ c_{\eqs}=c_{\stat}\quad(D=4),\qquad
+ c_{\eqs}<c_{\stat}\quad(5\le D\le7),\qquad
+ c_{\eqs}>c_{\stat}\quad(D\ge8).
+\end{equation}
+The same ordering holds for $c_{\rot}$ through $D=12$. In four dimensions the mixed Kerr--Newman--de Sitter inequality has coefficient $2\pi$ with separated equality precisely at equal temperatures. In dimensions five through seven $c_{\rot}=c_{\eqs}$, approached at an equal-magnitude double outer root. In seven dimensions that optimizer is unique on the physical boundary up to signs and permutation. For $8\le D\le20$ one has $c_{\rot}<c_{\eqs}$.
+\end{theorem}
+
+The strict inequality in the last sentence is an upper construction. Its direction is important. It leaves unrestricted ordering for $D\ge13$ open. Table~\ref{sharp} specifies the sharp values with exact roots and Table~\ref{gaps} gives the open enclosures for $c_{\rot}-c_{\stat}$. Figure~\ref{orders} shows why a comparison with the symmetric point alone would be especially inconclusive in nine dimensions.
+
+\begin{figure}[tb]
+\centering
+\input{figures/order.tex}
+\caption{Differences from the charged static coefficient. Circles show the equal-magnitude infimum. The second mark at each dimension gives either the determined unrestricted value or an interval containing it. The enlarged scale resolves the small negative gap in six dimensions and the small positive interval in nine. The dimension is discrete.}
+\label{orders}
+\end{figure}
+
+\begin{theorem}[Diagonal clock]\label{clock}
+In the scalar product representation of Sec.~\ref{model}, let
+$G=\R\times\T^k$ act diagonally on the two open past half-horizons.
+The crossed product is a factor. It is semifinite precisely when
+$\beta_+(1,\bm\Omega_+)=\beta_c(1,\bm\Omega_c)$.
+For separated horizons any nonzero rotation or temperature mismatch gives type $\III$ in every nonzero projection corner.
+At equal temperatures a nonzero discrete gap group $g\Z$ yields $\III_{\exp(-g)}$. A dense gap group or different temperatures yields $\III_1$.
+\end{theorem}
+
+The bridge between the two theorems is a comparison of generators. The mass derivative in \eqref{therm} tests the temporal component. The angular components in \eqref{transfer} survive at many of its zeros. At a coalescing pair the normalization by the original Killing time becomes singular, and Theorem~\ref{clock} makes no assertion there. The conditional higher-curvature calculation in Sec.~\ref{wald} separately illustrates how to take a branch limit without subtracting divergent inverse temperatures.
+
+\subsection{Geometric and thermodynamic context}
+
+The multi-plane metric and its horizon geometry follow Gibbons, L\"u, Page and Pope~\cite{glpp,metrics}. For conserved rotations and the thermodynamic normalization we use Dolan et al., Sec.~III~\cite{dolan}. Mass prescriptions and ensembles matter. Counterterm mass bounds~\cite{mann}, variations of the cosmological constant~\cite{sekiwa} and a York boundary ensemble~\cite{york} address different constraints. The energy comparison in the de Sitter D-bound~\cite{bousso} and an area--angular momentum inequality for one stable surface~\cite{reiris} likewise have different denominators or different surfaces from \eqref{objective}.
+
+Rotating Nariai geometry and rotating thermal phases are discussed in Refs.~\cite{hartman,anous}. McInerney, Satishchandran and Traschen~\cite{mcinerney} use the horizon product to study entropy degeneracies. Chakrabhavi et al.~\cite{chakra}, Eqs.~(2.22)--(2.25), explicitly distinguish fixed $J$ from fixed metric spin and identify the equal-temperature condition at the former extremum. Our four-dimensional calculation factors the global difference from a flat Kerr--Newman mass at those charges. It also distinguishes a whole equality locus from uniqueness for a prescribed pair of charges.
+
+Entropy loss motivates a matrix description of de Sitter black holes~\cite{susskind}. For the neutral and charged static solutions the constrained-instanton actions of Morvan, van der Schaar and Visser~\cite{morvan,rn} give a more direct reason to study the sum of horizon entropies. We use that sum as a geometric functional also for unequal temperatures. The analysis of traces below requires additional hypotheses about the quantum field.
+
+\section{Horizon variables and the reference problem}\label{geometry}
+
+\subsection{A common normalization}
+
+In Einstein gravity put
+\begin{equation}
+ n=D-3,\qquad k=\lfloor(D-1)/2\rfloor,\qquad e=2k-n,\qquad
+ \ell^2=\frac{(D-1)(D-2)}{2\Lambda}.
+\end{equation}
+Thus $e=1$ for even $D$ and $e=2$ for odd $D$. Denote the unit $(n+1)$-sphere area by $\cA$. Divide all radii and signed metric lengths $a_i$ by $\ell$ and use $0<x<y<1$ for event and cosmological radii. Define
+\begin{align}
+ \Xi_i&=1+a_i^2,& c_i&=a_i^2/\Xi_i,& W(z,c)&=z+(1-z)c,\\
+ S_{\ds}&=\frac{\cA\ell^{n+1}}{4G},&
+ s(r)&=\frac{S_r}{S_{\ds}}=r^{1-e}\prod_i W(r^2,c_i),&
+ \Delta&=1-s(x)-s(y),\label{area}\\
+ h(r)&=(1-r^2)r^{-e}\prod_iW(r^2,c_i),&
+ h&=h(x)=h(y),&
+ j_i&=\frac{8\pi GJ_i}{\cA\ell^{n+1}}=h\frac{a_i}{\Xi_i}.\label{level}
+\end{align}
+In particular $W(r^2,c_i)=(r^2+a_i^2)/\Xi_i$. The common level is the metric parameter $2m$ divided by $\prod_i\Xi_i$. A factor of $\Xi_i$ then remains in the individual angular momentum. The letter $G$ denotes Newton's constant in the geometric sections. For the operator algebra it will denote the symmetry group.
+
+Up to a common angular shift, the dimensionless angular velocities and signed gravities are
+\begin{equation}
+ \Omega^i(r)=\frac{a_i(1-r^2)}{r^2+a_i^2},\qquad
+ \kappa(r)=(1-r^2)\sum_i\frac{r}{r^2+a_i^2}
+             -\frac{e}{2r}-\frac{2-e}{2}r .
+ \label{kappas}
+\end{equation}
+Positive temperature means $|\kappa|/(2\pi\ell)$. We require $\kappa(x)>0>\kappa(y)$ and use weak inequalities when enclosing the domain. The entropy is insensitive to the signs of the $a_i$ whereas the velocities are odd.
+
+\begin{lemma}[Outer branch]\label{outer}
+The decreasing zero of the logarithmic radial slope is the final maximum of $h$. At a simple such zero a double outer root is approached by separated physical pairs at the same metric lengths.
+\end{lemma}
+\begin{proof}
+With $z=r^2$ the slope is
+\begin{equation}
+ T(z)=\frac{\od\log h}{\od\log z}
+      =\sum_i\frac{z}{z+a_i^2}-\frac e2-\frac{z}{1-z}
+      =\frac{r\kappa(r)}{1-r^2}.
+ \label{slope}
+\end{equation}
+Each summand in the sum is concave, including the constant from a zero spin. The last term is strictly concave and diverges negatively at one. Thus the positive set is an interval. A crossing with $T'<0$ gives a strict quadratic maximum, with no later maximum. Lowering its level splits it into a pair with the indicated signs. The argument also certifies the root order of any separated witness with these signs. Finally $T(x^2)\ge0$ implies $x^2\le n/(n+2)$.
+\end{proof}
+
+\subsection{Elimination at fixed moments}
+
+Define
+\begin{equation}
+ \mu_f=\frac{16\pi G M_{\ext}}{(n+1)\cA\ell^n},\qquad
+ R=\frac{2\Delta}{(n+1)\mu_f},\qquad \hc=2\pi R .
+ \label{norm}
+\end{equation}
+Write $b_i=a_i/\Xi_i$ for the signed speeds. The flat rotation lengths at mass parameter $\mu$ are $j_i/\mu$. Multiplying the flat horizon equation by the appropriate power of $\mu$ and setting $v=(\mu r_{\rm flat})^2$ gives the exact threshold
+\begin{equation}
+ \mu_f^{n+1}=\inf_{v>0}v^{-e/2}\prod_i(v+j_i^2)=h^n F,\qquad
+ F=\inf_{u>0}u^{-e/2}\prod_i(u+b_i^2).
+ \label{flat}
+\end{equation}
+In the second expression $v=h^2u$ and $b_i^2=c_i(1-c_i)$. A trial radius bounds the mass from above, hence the quotient from below once positivity of the loss is known. A trial alone cannot certify an upper witness for the quotient.
+
+Indeed the logarithmic derivative of the flat objective in $\log v$ is $\sum_i v/(v+j_i^2)-e/2$. It increases strictly if any moment is nonzero and tends to $n/2$ at infinity. With $m_0$ missing planes the behavior at zero is proportional to $v^{m_0-e/2}$. For $m_0>e/2$ the threshold vanishes. For equality it is the endpoint product of the nonzero squared moments in \eqref{flat}. For $m_0<e/2$ there is exactly one interior minimizer. These alternatives explain both the special one-plane behavior in five dimensions and the loss of a mass test for one spinning plane above five dimensions.
+
+For $|a_i|=a>0$, set $b=a/(1+a^2)$. The minimizer is $u=eb^2/n$, giving
+\begin{equation}
+ F=K_{n,e} b^n,\qquad K_{n,e}=(n/e)^{e/2}(1+e/n)^k .
+ \label{flatEq}
+\end{equation}
+This expression eliminates an entire minimization variable. For independent spins the trial in Sec.~\ref{dual} keeps that freedom and adapts it to each region of the horizon data.
+
+\subsection{A coordinate for each rotation plane}\label{exponents}
+
+For a separated pair introduce $t=x/y$ and define exponents by
+\begin{equation}
+ t^{\psi_i}=\frac{x^2+a_i^2}{y^2+a_i^2},\qquad
+ p=\sum_i\psi_i-e,\qquad T=t^p .
+\end{equation}
+Here and below $T$ without an argument denotes this power. Each exponent belongs to $(0,2]$. Division of the two horizon equations gives $(1-y^2)/(1-x^2)=T$, so $0<p\le n$. Solving the resulting linear equations yields
+\begin{align}
+ y^2&=\frac{1-T}{1-Tt^2},&
+ a_i^2&=y^2\frac{t^{\psi_i}-t^2}{1-t^{\psi_i}},&
+ W(y^2,c_i)&=\frac{1-T}{1-Tt^{\psi_i}}.\label{exps}
+\end{align}
+The converse produces a common level exactly, but the sign tests in \eqref{kappas} are still required. Choosing all powers integral in a common base is particularly useful near a double root, where checking equality by subtraction would lose precision.
+
+For $t=\exp(-2H)$ put $r^2=xy$. Then
+\begin{equation}
+ r^2=\frac{\sinh(pH)}{\sinh((p+2)H)},\quad
+ x=r e^{-H},\quad y=r e^H,\quad
+ a_i^2=r^2\frac{\sinh((2-\psi_i)H)}{\sinh(\psi_i H)}.
+ \label{hyper}
+\end{equation}
+Horizon interchange sends $H$ to $-H$. At $H=0$ the squared radius is $p/(p+2)$. The equation for the common level continues to the differentiated horizon equation because the exponents keep the divided differences finite. Simply setting $x=y$ in $h(x)=h(y)$ would erase that constraint.
+
+\section{Four dimensions and the charged static minimum}\label{static}
+
+\subsection{The mixed equality locus}
+
+In this subsection the metric charge is $Q$, $\Xi=1+a^2$ and the horizon polynomial is
+\begin{equation}
+ H_4(r)=(r^2+a^2)(1-r^2)-2mr+Q^2 .
+\end{equation}
+Write $q=Q/\Xi$, $j=am/\Xi^2=GJ/\ell^2$, $\sigma=x+y$, $P=xy$ and $d=(1-a^2-x^2-y^2)/(2\Xi)$. This $j$ is the usual four-dimensional geometric spin, half the $j_1$ of \eqref{level}. The entropy fraction lost is $2d$ and $GM_{\ext}/\ell=\sqrt E$, where
+\begin{equation}
+ E=\tfrac12\big(q^2+\sqrt{q^4+4j^2}\big).
+\end{equation}
+Subtracting $H_4(x)=H_4(y)=0$ gives $m=\Xi d\sigma$ and $a^2+Q^2=P(2\Xi d-P)$, hence $d>0$. Eliminating the charges leaves the two factorizations
+\begin{align}
+ (d^2-E)(d^2+E-q^2)&=\frac{d^2}{4\Xi^2}(\sigma^2-\Xi)^2,\label{kn}\\
+ H_4'(x)(y^2+a^2)+H_4'(y)(x^2+a^2)&=(y-x)^2\sigma(\sigma^2-\Xi).
+\end{align}
+The second factor on the left of \eqref{kn} is positive because $E\ge q^2$. The temperature sum with signs has the numerator in the second identity and a positive denominator. Consequently $\mathcal D\ge2\pi\ell M_{\ext}$, with separated equality exactly on $\sigma^2=\Xi$.
+
+At equality $d=\sqrt E$, $a^2/\Xi=j^2/E$ and $P=\Xi d+a^2$. These determine the signed spin and both ordered roots if admissible. In particular $4(\sqrt E+j^2/E)<1$ is required. There is a continuum of charge pairs. Small positive pure-charge or pure-spin data satisfy the discriminant and outer-sign tests. For example, on the pure-spin line take $d=\sqrt{|j|}$, $a^2/\Xi=d^2$ and $m=\Xi^{3/2}d$. Factoring the remaining quadratic of $H_4$ at these roots gives opposite outer signs. Thus the two pure infima coincide, and the rotating equalities already provide separated examples where \eqref{therm} vanishes while \eqref{transfer} does not.
+
+\subsection{The static variational problem in all higher dimensions}
+
+For $n\ge2$ use $f(r)=1-r^2-\mu r^{-n}+q^2 r^{-2n}$, with flat threshold $\mu_f=2|q|$. Here $q$ is normalized by this metric function. The following proposition supplies the comparator throughout the paper.
+
+\begin{proposition}\label{RN}
+Let $\rho$ be the unique root in the indicated interval,
+\begin{equation}
+ (n+1)(n+2)\rho^2-n^2-2n\rho^{n+1}=0,\qquad
+ \frac{n^2}{(n+1)(n+2)}<\rho^2<\frac{n}{n+2}.
+ \label{rhoroot}
+\end{equation}
+Then $c_{\stat}=2\pi\rho^{-n}\sqrt{1-(n+2)\rho^2/n}$. It is a boundary infimum.
+\end{proposition}
+
+\begin{proof}
+Use $t=x/y$ again and write
+\begin{equation}
+ d=1-t^n,\quad b=1-t^{n+2},\quad B=b/d,\quad W=1+t^{n+1}.
+\end{equation}
+Subtracting the root equations gives $q^2=(ty^2)^n(1-By^2)$ and
+\begin{equation}
+ R(t,y)=\frac{1-Wy^{n+1}}{(n+1)t^{n/2}y^n\sqrt{1-By^2}} .
+ \label{staticR}
+\end{equation}
+Enlarge the domain to $0<y<B^{-1/2}$. Its right endpoint is harmless because $B^{(n+1)/2}>W$. Indeed $B=1+t^n(1-t^2)/d$ and Bernoulli's inequality at exponent $(n+1)/2$, followed by $2td\le(n+1)(1-t^2)$, suffices. The last inequality follows by bounding the geometric sum by $n$ and using $2t\le1+t$. At $t=1$ use $B=(n+2)/n$.
+
+The $y$ derivative has the sign of
+\begin{equation}
+ H_n=(n+1)By^2-n-Wy^{n+1}.
+\end{equation}
+Since $2B>Wy^{n-1}$, this expression increases through zero exactly once. Write $y_*$ for its root. With $H=-\tfrac12\log t$, differentiation of the envelope, conveniently at fixed $\sqrt t\,y$, gives the sign of
+\begin{equation}
+ B-tB'-(1-t^{n+1})y_*^{n-1} .
+ \label{sgn}
+\end{equation}
+To check this sign without enclosing the minimizer separately in every box, put
+\begin{align}
+ a_0&=1-(n+1)t^n+(n+1)t^{n+2}-t^{2n+2},&
+ L&=d^2(1-t^{n+1}),\\
+ X&=a_0/L,& C&=(n+1)bd(1-t^{n+1})-Wa_0 .
+\end{align}
+The numerator $a_0$ is positive by $\sinh((n+1)v)>(n+1)\sinh v$ for $v=-\log t>0$. The prospective zero of \eqref{sgn} is $y_0=X^{1/(n-1)}$. If it is beyond the right endpoint, the sign is positive. Otherwise $H_n(y_0)=X^{2/(n-1)}C/L-n$. The required tests are
+\begin{equation}
+ C>0,\qquad \Phi=2\log X+(n-1)\log\frac{C}{nL}>0 .
+ \label{phi}
+\end{equation}
+We prove them below. They imply strict increase away from $H=0$. At $t=1$ the equation $H_n=0$ becomes \eqref{rhoroot}. Its left side changes sign in the stated interval, and monotonicity gives uniqueness. Substitution of $1-2\rho^{n+1}=(n+1)(1-B\rho^2)$ gives the asserted coefficient.
+
+It remains to show that enlargement has cost nothing. At the stationary charge, $q^2=\rho^{2n}(1-B\rho^2)$. The horizon mass $r^n(1-r^2)+q^2/r^n$ has a strict maximum at $\rho$ by the lower inequality in \eqref{rhoroot}. The mass derivative has only one maximum-side zero since $r^{2n}(1-(n+2)r^2/n)$ is unimodal. Decreasing the mass produces a physical outer pair.
+\end{proof}
+
+\subsection{Proof of the static sign test}\label{staticproof}
+
+For $2\le n\le30$ remove $(1-t)^3$ separately from $a_0,C,L$, checking zero remainders. Using the reduced symbols, the integer test is positivity of
+\begin{equation}
+ a_0,\qquad C,\qquad a_0^2 C^{n-1}-n^{n-1} L^{n+1}.
+\end{equation}
+For a polynomial $P$ of degree $d_P$ the coefficients of $(1+u)^{d_P}P(u/(1+u))$ are obtained by reversing coefficients, translating by one and reversing again. The exact expansions in \texttt{static\_all.py} give nonnegative lists with at least one positive entry in each case. This suffices on the open half-line. The largest degree of the last test is $2697$.
+
+The proof for $n\ge30$ uses the finite rectangle in $(\eps,Z)=(1/n,(n+1)\log(1/t))$ with $0\le Z\le8$ and a separate tail. To describe the removable singularity at $Z=0$, let $m=n+1$, $\nu=n/m$, $G_0(v)=(1-\exp(-v))/v$, $S_1(v)=\sinh(v)/v$, and $S_3(v)=(\sinh(v)-v)/v^3$ with their continuous values. The actual tests use
+\begin{align}
+ X&=\frac{2e^{-Z}[S_3(Z)-m^{-2}S_3(Z/m)]}{\nu^2 G_0(\nu Z)^2G_0(Z)},\\
+ U&=1+\frac{2e^{-Z}S_1(Z/m)}{\nu G_0(\nu Z)}-(1+e^{-Z})X,
+ &\frac{C}{nL}&=1+\eps U,\\
+ \Phi&=2\log X+(1-\eps)U\frac{\log(1+\eps U)}{\eps U}.
+\end{align}
+These follow by collecting powers of $1-t^n$ and extracting the cubic zero of $a_0$. The power series for $S_3$ after the term $v^{116}/119!$ has remainder at most
+$9^{118}/[121!(1-81/(122\cdot123))]<2^{-200}$ even up to argument nine.
+When the log argument increment $v$ straddles zero, $1-v/2+[-1,1]|v|^2$ is used only for $|v|<1/2$. Otherwise the box must be resolved by another enclosure or subdivision.
+
+For clarity, a second evaluation of the same sign avoids the loss of significant digits at the far end of this rectangle. Put $T=t^n$, $D_0=m(1-t^2)$ and define
+\begin{align}
+ h_0(v)&=-\log(1-v)/v,\quad h_1(v)=(\exp v-1)/v,\quad V=T(D_0+Tt^2),\\
+ r_1&=-D_0(h_0(V)-1)-Tt^2 h_0(V)+2h_0(T)+t h_0(tT),\quad \xi=r_1-D_0,\\
+ s_1&=D_0T/(1-T)-t-r_1-[(1+Tt)h_1(T\xi)-1]\xi .
+\end{align}
+Then $\log X=T\xi$ and $U=T(2D_0+s_1)$. With $v=\eps U$, the cancellation can be performed before enclosure,
+\begin{equation}
+ \frac{\Phi}{T}=-2(1-t^2)(1+\eps)+2r_1+(1-\eps)s_1
+ +(1-\eps)(2D_0+s_1)\left(\frac{\log(1+v)}v-1\right).
+\end{equation}
+A strictly positive lower endpoint for either finite expression proves the sign. Starting from quarter lengths in $Z$, bisection visits $106\,682$ boxes and closes $53\,357$ leaves. The original expression handles the small-$Z$ endpoint. A logarithm of uncertain positive domain supplies no certificate.
+
+For $Z\ge8$, write $A=2Z+3$. Here $D_0\le2Z$, $T\le\exp(-30Z/31)<0.00044$ and $AT<0.009$. Use
+\begin{equation}
+ X=\frac{1-D_0T-t^2T^2}{(1-T)^2(1-tT)},\qquad
+ U=1+\frac{D_0T}{1-T}-(1+tT)X .
+\end{equation}
+The negative log series gives
+$\log X/T\ge2+t-D_0-[1+A^2/(2\cdot0.991)]T$.
+The series for $(1+tT)/[(1-T)^2(1-tT)]$ is bounded coefficientwise by $(1+T)/(1-T)^3$, whose remainder beyond degree one is at most $10T^2$ here. Keeping the numerator of $X$ gives $U/T\ge2D_0-2-2t-10T$. In the other direction $(1+tT)X\ge1-D_0T-t^2T^2$ gives $|U/T|\le2.01A$. Thus $1+U/n>0$. Using $\log(1+v)\ge v-v^2/[2(1-|v|)]$ leaves
+\begin{equation}
+ \Phi/T\ge 2+2(1+t-D_0)/n-2.6 A^2T
+             \ge 2t^2-2.6 A^2T>0 .
+\end{equation}
+Indeed $2.6A^2T/t^2\le2.6(2Z+3)^2\exp(-28Z/31)$ decreases from a value below $0.69$. This closes the whole open tail and proves \eqref{phi}.
+
+\section{Equal rotation magnitudes}\label{equal}
+
+\subsection{Exact edge data}
+
+At a double root $q$ write $z=q^2$ and let $A=a^2$. The equation $T(z)=0$ of \eqref{slope} fixes the edge and gives an explicit function to minimize,
+\begin{align}
+ A(z)&=z\left(\frac{k}{e/2+z/(1-z)}-1\right),&
+ s_q&=q^{1-e}\left(\frac{z+A}{1+A}\right)^k,\label{edge}\\
+ {\cal C}_D(q)&=\frac{4\pi(1-2s_q)}{n+1}
+ \left[K_{n,e}\left(\frac{(1-z)s_q\sqrt A}{q(1+A)}\right)^n\right]^{-1/(n+1)} .
+ \label{edgeval}
+\end{align}
+The outer test is $kA/(z+A)^2<1/(1-z)^2$ at fixed spin lengths. In particular differentiating $A(z)$ along the edge to compute this radial test would be incorrect.
+
+\begin{table}[tb]
+\caption{Exact specifications of the low-dimensional coefficients. For $D=5,\ldots,8$ take $\mathcal C_D(q)$ at the unique indicated polynomial root with $3/5<q<3/4$ and $z=q^2$. For each decimal $d$ the certified outward enclosure is $(d-5\cdot10^{-43},d+5\cdot10^{-43})$. The row for eight dimensions applies only to equal magnitudes.}
+\label{sharp}
+\centering
+\begin{tabular}{cll}
+\toprule
+$D$ & Stationary factor & Positive outer test\\
+\midrule
+5 & $8q^4-4q^3+2q^2-1$ & $4z-1$\\
+6 & $535z^4+196z^3-6z^2-60z-9$ & $5z^2+10z-3$\\
+7 & $324q^8-243q^7+216q^6-54q^5-24q^2-4$ & $3z-1$\\
+8 & $15029z^5+4099z^4+290z^3-2170z^2-455z-25$ & $7z^2+14z-5$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{cll}
+\toprule
+$D$ & Family & Coefficient, nearest at 42 decimal places\\
+\midrule
+4 & Mixed, $2\pi$ & $6.283185307179586476925286766559005768394339$\\
+5 & All spins & $5.424116662256657313768452296616030356406579$\\
+6 & All spins & $5.210851629751826201609346349510071287238480$\\
+7 & All spins & $4.733303065509016470765368695660550902129510$\\
+8 & Equal magnitudes & $4.687474314053608675970203818907491635176188$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To obtain the stationary factors, differentiate $\log(\mathcal C_D^{2n+2})$ after substitution of \eqref{edge}. The derivative is rational in $q$. Exact polynomial division, isolation of real roots and intersection with the outer test give Table~\ref{sharp}. One can check root counting in the indicated window directly by transforming it to a positive half-line. The rational sign brackets used in \texttt{edge.py} also exclude spurious zeros from clearing denominators. A separate calculation uses
+\begin{align}
+ A'&=A/z-zk/[ (e/2+z/(1-z))(1-z)]^2,\\
+ D_s&=\frac{1-e}{2z}+k\left(\frac{1+A'}{z+A}-\frac{A'}{1+A}\right),\\
+ \partial_z\log{\cal C}_D
+ &=-\frac{2s_qD_s}{1-2s_q}
+ -\frac n{n+1}\left(D_s-\frac1{1-z}-\frac1{2z}
+                  +\frac{(1-A)A'}{2A(1+A)}\right).
+\end{align}
+Directed bisection with this derivative and \eqref{rhoroot} checks the rounding cells without using the critical polynomials. A rounded value, particularly one rounded upwards, must never be substituted for an exact lower bound.
+
+\subsection{Why the edge values are global in the symmetric sector}
+
+\begin{proposition}\label{finite}
+For $5\le D\le52$ the equal-magnitude infimum is the selected stationary value of \eqref{edgeval} on the outer edge. It is strict for separated roots.
+\end{proposition}
+
+The proof uses two overlapping coordinate systems. We give the formulas and the acceptance rules since global positivity cannot be inferred by testing a sequence of roots near the edge. For the lower dimensions put $\alpha=a^2/x^2$, so $0\le\alpha\le n/e$ by the event test. Define the signed geometric sums $G_{i,j}=(t^i-t^j)/(1-t)$, with $G_{i,j}(1)=j-i$. Then
+\begin{equation}
+ P=\sum_{j=0}^k \binom{k}{j}\alpha^j G_{2j,n},\qquad
+ Q=\sum_{j=0}^k \binom{k}{j}\alpha^j G_{2j,n+2},\qquad
+ y^2=P/Q .
+\end{equation}
+In particular $1-y^2=t^n(1+\alpha)^k(1+t)/Q$ and $1-x^2=(1+\alpha t^2)^k(1+t)/Q$. The slope exclusion uses the polynomial
+\begin{equation}
+ \frac{[2k-e(1+\alpha)](1+t)(1+\alpha t^2)^k-2(1+\alpha)t^2P}{1-t}.
+\end{equation}
+Division is exact by cumulative coefficient sums. For $t<1$ its sign is that of $T(x^2)$ after multiplication by positive factors. Only a strictly negative upper endpoint excludes a box by this test.
+
+For $Y=1-y^2$, compute $[1-W(y^2,c)^k]/Y$ by a geometric sum, and use $(1-y)/Y=1/(1+y)$. This evaluates
+\begin{equation}
+ \frac{\Delta}{h}=\frac{y(1-s(y))}{Y s(y)}-\frac{x}{1-x^2}
+\end{equation}
+even when $y$ approaches one. In $F/h$ factor out $t^n$ from both numerator and denominator. With $R_*={\cal C}_D(q)/(2\pi)$ the test becomes
+\begin{equation}
+ {\cal E}=\frac{2\Delta}{(n+1)h}-R_*(F/h)^{1/(n+1)} .
+ \label{residual}
+\end{equation}
+At $\alpha=0$ use the one-sided positive power. An interval touching zero cannot supply a finite bound on a negative power without further information.
+
+The chart just described covers $D=5,\ldots,13$. An independent reduction for $D=5,\ldots,8$ uses $b_0=x^2/(x^2+a^2)$, $B_0=b_0+(1-b_0)t^2$. In that representation set
+\begin{equation}
+ Q_0=\frac{B_0^k-t^{n+2}}{1-t},\qquad
+ y^2=1-\frac{t^n(1+t)}{Q_0},\quad d_0=b_0+(1-b_0)t^2y^2 .
+\end{equation}
+Then $(\mu_f/h)^{2n+2}=K_{n,e}^2[b_0(1-b_0)]^n/[(1-x^2)^2d_0^{2(n-k)}]$. A positive lower bound for $\Delta/h$ permits raising the comparison to an even power at a fractional-power endpoint. This chart has different interval dependencies and gives a useful check on the small charges.
+
+\subsection{The compact chart and proof of Proposition~\ref{finite}}
+
+In the second chart all $\psi_i=\psi$. Set $s=(p+2)\log(1/t)$, $\theta=p/(p+2)$ and $M=(p+e)\log(1/t)$. Then
+\begin{equation}
+ 0<\theta\le n/(n+2),\quad T=e^{-\theta s},\quad
+ t=e^{-(1-\theta)s/2},\quad M=m_\theta s,\quad
+ m_\theta=\theta+\tfrac e2(1-\theta).
+\end{equation}
+Define $Q_y=W(y^2,c)$, $b_0'=1/(1+a^2)$ and $X=1-x^2$. Direct substitution in \eqref{exps} gives
+\begin{align}
+ Q_y&=\frac{1-T}{1-Tt^\psi},&
+ b_0'&=\frac{(1-t^\psi)(1-Tt^2)}{(1-t^2)(1-Tt^\psi)},\\
+ \frac Fh&=\frac{K_{n,e}}X(b_0')^{n/2}
+ \left(\frac{1-t^{2-\psi}}{1-t^2}\right)^{n/2}
+ \left(\frac{t^{2-\psi}(1-Tt^\psi)}{1-Tt^2}\right)^{e/2} .\label{foh}
+\end{align}
+Thus a multiple of \eqref{residual} with positive multiplier in the interior is
+\begin{equation}
+ 2[y^e Q_y^{-k}-y(1+tT)]-(n+1)R_*TX(F/h)^{1/(n+1)} .
+ \label{compact}
+\end{equation}
+For $s=0$ use $y^2=\theta G_0(\theta s)/G_0(s)$ and
+$X=(1-\theta)G_0((1-\theta)s)/G_0(s)$. Every difference of powers in \eqref{foh} has the same regularization. For example
+\begin{equation}
+ Q_y^{-k}=\left(1+\frac{m_\theta G_0(M/k)T}{k\theta G_0(\theta s)}\right)^k .
+\end{equation}
+If an interval reaches $\theta=0$, a positive lower bound $C$ for the numerator divided by $G_0(\theta s)$ gives the lower comparison
+$\theta^a(1+C/(k\theta))^k$ for the scaled expression. This is decreasing up to the right endpoint $b$ whenever $a(kb+C)<kC$, a condition tested on that interval. Otherwise one subdivides. At the opposite edge the smooth left side of \eqref{compact} is expanded alone and the nonnegative term subtracted with a direct upper bound.
+
+\begin{proof}[Proof of Proposition~\ref{finite}]
+A sign change of the derivative in an isolated interval supplies the target point. The global test concerns the residual with that exact target. On the edge it has zero value and zero tangential derivative by definition and stationarity. In $(\theta,s)$ the quotient is even in $s$ by \eqref{hyper}. In $(t,\alpha)$ interchange acts by $(t,\alpha)\mapsto(1/t,\alpha t^2)$. Differentiation at $t=1$ kills the additional tangential term by stationarity. Multiplication by a regular positive factor preserves the zero and both zero derivatives. This establishes the exact data for the local test.
+
+The program surrounds the point with a rectangle whose edge center has a dyadic coordinate. On each tile it encloses the two Hessian diagonal entries and the mixed entry by Taylor expansion of the second derivatives with third derivatives on the entire tile. Positive leading minor and determinant give strict convexity. A line segment from the exact zero then proves strict positivity off that point. Merely enclosing the value and gradient in small intervals around zero would leave the argument incomplete.
+
+For the remaining rectangles, direct interval evaluation, the slope exclusion where applicable, or a Taylor lower bound decides acceptance. Explicitly, let $C_{ij}$ be coefficients at the midpoint through degree two and enclosures on the box for degree three, including inverse factorials. With half-widths $a,b$ the subtracted error from $C_{00}$ is at most
+\begin{equation}
+ \sum_{1\le i+j\le3} a^i b^j
+ \begin{cases}
+  \sup |C_{ij}|,& i\ \text{or}\ j\ \text{odd},\\
+  \max(0,-\inf C_{ij}),&i,j\ \text{even}.
+ \end{cases}
+\end{equation}
+This is Taylor's theorem on the segment from the midpoint. The mixed terms are included. For $G_0$ the needed derivatives are $(-1)^j\int_0^1 u^j e^{-vu}\dd u$, enclosed by endpoint evaluations using monotonicity. Uncertain boxes are split, and reaching the subdivision limit without a sign is a failure.
+
+The second chart runs from $n=11$ to $49$ with a separate tail as below. The two charts together close $48$ sharp covers. A further $39$ runs in dimensions $14$ through $52$ test \eqref{compact} directly with the static target $c_{\stat}/(2\pi)$. All the complements close at both precisions. The independent small chart gives the same edge values. The physical approach follows from Lemma~\ref{outer}.
+\end{proof}
+
+\subsection{Closing both parities uniformly}\label{large}
+
+For $n\ge50$ the infimum need not be located. It suffices to separate the two families by a common number after scaling by $\sqrt n$. The two ratios in parentheses in \eqref{foh} are at most one since $0\le 2-\psi\le2$ and $t^{2-\psi}-Tt^2\le1-Tt^2$. With $B=nb_0'$ this gives, wherever the loss is positive,
+\begin{equation}
+ \sqrt n\,R\ge\frac{n}{n+1}\,
+ \frac{2\Delta}{h\sqrt B}
+ \left(\frac{\sqrt B\,X}{\sqrt n K_{n,e}}\right)^{1/(n+1)} .
+ \label{unif}
+\end{equation}
+The tests below prove positivity at the same time by clearing only positive factors. The combined exponent on $B$ is negative. With $\beta=k(1-e^{-M/k})$,
+\begin{equation}
+ B\le\frac{2\beta(1-Tt^2)}{(1-t^2)(1-T)}
+   \le\overline B:=\frac{2M(1-Tt^2)}{(1-t^2)(1-T)}.
+\end{equation}
+At fixed $T,t$, $\log Q_y^{-k}$ is $M$ times the mean of $T e^{-v}/(1-Te^{-v})$ on $[0,M/k]$. This decreases in $v$, so the mean increases with $k$. For $f(n)=\log(\sqrt n K_{n,e})$ one has $2f'=1/n+\log(1+e/n)$. Hence $(n+1)f'<f$ for $n\ge50$ by $\log(1+e/n)\le e/n$ and $f\ge\log n$ in this range. These comparisons permit $N=50$ and $k_0=(N+e)/2$ even when $k_0$ is half integral. The factor involving $\sqrt{\overline B}X$ must still allow for a base below one.
+
+In detail put $q_2=2m_\theta G_0((1-\theta)s)/(G_0(s)G_0(\theta s))$ and $K_0=(\sqrt N K_{N,e})^{1/(N+1)}$. For $C=2.088$ the compact test after clearing denominators is
+\begin{multline}
+ 2\theta\sqrt{\frac{G_0(\theta s)}{G_0(s)}}\,
+   [y^{e-1}Q_y^{-k_0}-1-tT]\\
+ >T\sqrt{(1-\theta)q_2}\ C\,\frac{N+1}{N} K_0
+ \max\left\{1,\left(\frac{\theta}{(1-\theta)q_2}\right)^{1/(2N+2)}\right\}.
+ \label{unibox}
+\end{multline}
+Here $Q_y^{-k_0}$ uses $\psi=(p+e)/k_0$. Keeping both terms of the maximum handles either side of unity. Both products have continuous one-sided bounds as $\theta\to1$. The covers of $0\le\theta\le1$, $0\le s\le 2M_0/e$ exclude boxes wholly in the analytic tail $M\ge M_0$. They visit $1256$ nodes for $e=1$, $M_0=5$ and $1474$ for $e=2$, $M_0=5.25$.
+
+For that tail set $V=T/(1-T)$. The binomial terms through degree two give
+\begin{equation}
+ Q_y^{-k}=(1+\beta V/k)^k\ge1+\beta V+\beta V^2
+ \quad\text{if}\quad (1-1/k)\beta/2\ge1 .
+\end{equation}
+For $e=2$ use $y=[1+(1-t^2)V]^{-1/2}\ge1-(1-t)V$ and $y(1+V)\ge1$. Together these imply $y^{e-1}Q_y^{-k}-1-tT\ge(\beta-1)V$ for both parities. Substituting the bound for $B$ containing $\beta$ gives $2\Delta/(h\sqrt{B_{\rm up}})\ge\sqrt{2/\beta}(\beta-1)/\sqrt{1-t^2}$ with $B_{\rm up}=2\beta(1-Tt^2)/[(1-t^2)(1-T)]$. Also $\sqrt{B_{\rm up}}X\ge\sqrt{2\beta(1-t^2)}$. Thus the possibly small base in \eqref{unif} is paid for by the reciprocal square root. Evaluating $N\sqrt{2/\beta}(\beta-1)/[(N+1)K_0]$ at $(k_0,M_0)$ gives a strict lower bound above $C$ for each parity. Monotonicity of $\beta$ in both arguments justifies the endpoint test. This tail argument also works at fixed lower $n$ in the second chart, using the corresponding target and a cutoff chosen in steps of $1/8$.
+
+For the static comparison take $\eps=1/n$, $v=2.3965809-7\eps$ and $u=1-\eps v$ as trial squared radius in \eqref{staticR} at $t=1$. The scaled charge factor $v-2+2\eps v$ is positive, and $u$ exceeds the triple-root value. In computing $u^{n/2}$ one may use
+\begin{equation}
+ \frac{\log u}{\eps}=-v\left(1+\frac{\eps v}{2}
+ +\frac{(\eps v)^2}{3}+\frac{(\eps v)^3}{4}+\eta\right),
+ \qquad |\eta|\le(\eps v)^4 .
+\end{equation}
+The geometric remainder suffices since $\eps v<0.048$. Bisection over $[0,1/50]$ visits $129$ intervals and bounds the trial value of $\sqrt n R$ above by $2.087905$. Together with \eqref{unibox} and its tail this proves
+\begin{equation}
+ \sqrt n\,c_{\stat}/(2\pi)<2.087905<2.088\le \sqrt n\,c_{\eqs}/(2\pi),
+ \qquad D\ge53 .
+\end{equation}
+The weak final sign already suffices after passing to infima. For the finite dimensions the signs follow by disjoint enclosures of \eqref{rhoroot} and \eqref{edgeval}. This completes the equal-magnitude part of Theorem~\ref{main}.
+
+\section{Arbitrary pairs of spins}\label{pairs}
+
+The equality of the two magnitudes at a stationary point would by itself give no control of a highly anisotropic configuration. The mechanism selecting equal spins differs even between the two dimensions with two planes. In five dimensions the flat objective is a square and we can move along the inner-radius coordinate. In six dimensions a trial which depends on both squared speeds converts the comparison into a polynomial sign problem.
+
+\subsection{Five dimensions}
+
+Orient the spins positively for the calculation and denote the inner radius by $w$, allowing $w=0$. Factoring the cubic in the squared radius gives
+\begin{equation}
+ a_1^2+a_2^2=1-w^2-x^2-y^2,\quad a_1a_2=wxy,\quad
+ 2m=(1-w^2)(1-x^2)(1-y^2).
+\end{equation}
+Hence $0\le w<x<y$ and $D_-=1-w^2-x^2-y^2-2wxy\ge0$. In particular $w\le1/2$ by $3w^2+2w^3\le1$. Define
+\begin{align}
+ M&=2+x+y-w^2(1-xy),& X&=2-w^2-x^2-y^2+w^2x^2y^2,\\
+ S&=D_-+4wxy,& K&=(1-w^2)(1+x)(1+y)(1+wxy).
+\end{align}
+The loss is $(1-x)(1-y)M/X>0$. The identity
+$(u+b_1^2)(u+b_2^2)-u(b_1+b_2)^2=(u-b_1b_2)^2$
+gives $F=(b_1+b_2)^2$, including the one-zero endpoint. In physical units $M_{\ext}^3=27\pi(|J_1|+|J_2|)^2/(32G)$. Substitution gives, for $S>0$,
+\begin{equation}
+ R^3=\frac{8(1-x)(1-y)M^3X}{27 K^2 S}.
+ \label{pair5}
+\end{equation}
+At $S=0$ the direct loss test suffices.
+
+On the column $19/32\le x<y\le21/32$, $w\ge1/8$, half the $w$ derivative of $\log R^3$ is
+\begin{equation}
+ -\frac{3w(1-xy)}M-\frac{w(1-x^2y^2)}X
+ +\frac{2w}{1-w^2}-\frac{xy}{1+wxy}-\frac{xy-w}S .
+\end{equation}
+Clearing the positive denominators gives a strictly negative expression on the feasible column, certified in $25$ nodes. At fixed $x,y$ increasing $w$ decreases $D_-$ strictly and reaches $D_-=0$ before $w=x$ or $w=1/2$, by substitution of the lower bounds on $x,y$. The two spin squares stay real and nonnegative. Root ordering is preserved by the factorization. The column therefore reduces to equal magnitudes.
+
+For the complement take the numerator of \eqref{pair5} minus $27K^2 S R_*^3$, with $R_*$ from Table~\ref{sharp}. Its positivity is tested directly or by the value at the center minus the sum of derivative suprema times half-widths. For $y\ge7/8$ the identity
+$S=1-y^2-x^2(1-y^2)-(w-xy)^2$
+permits cancellation of $1-y$. Longest-side bisection on $[0,1]^2\times[0,1/2]$ visits $31\,811$ nodes. The leaves comprise $7422$ order or discriminant exclusions, nine column reductions, $8429$ ordinary strict tests and $46$ corner tests. These sum to half the node count rounded up, as required for a full binary tree. Thus every separated pair satisfies a strict inequality. Proposition~\ref{finite} supplies sharpness.
+
+\subsection{Six dimensions}
+
+Put $p=xy$, $w=x/y+y/x$, $a=a_1^2/p$, $b=a_2^2/p$, $A=a+b$, $B=ab$. Subtracting the levels after clearing denominators gives $(y-x)p^2(N-pQ)=0$ up to orientation, with
+\begin{align}
+ N&=w+1+A-B,&Q&=w^2+w-1+(w+1)A+B,\\
+ Z&=Q^2+NQA+N^2B,&V&=A(Q^2+BN^2)+4NQB,\\
+ W&=(1+wa+a^2)(1+wb+b^2),& (w+2)W&=Q^2-wNQ+N^2 .
+\end{align}
+Thus $p=N/Q$, $N>0$ and $\Xi_1\Xi_2=Z/Q^2$. Eliminating the constant term of the horizon polynomial between the two equations gives
+\begin{equation}
+ h=\frac{(1-wp+p^2)N\sqrt p}{\sqrt{w+2}\,\Xi_1\Xi_2},
+ \qquad \frac{\Delta}h=\frac{N+w+2}{N\sqrt{p(w+2)}}>0 .
+\end{equation}
+If either squared speed $X=pa/(1+pa)^2$, $Y=pb/(1+pb)^2$ is zero this proves the required direct inequality. Otherwise choose $u=2XY/[3(X+Y)]$. Then
+\begin{equation}
+ 9u^2\le XY,\quad 3(u+X)(u+Y)=5XY+3u^2,\quad
+ F^2\le\frac{256}{54}XY(X+Y).
+\end{equation}
+The last step squares the trial objective and uses the preceding two relations. Equality holds for $X=Y$ since $u=X/3$ is then stationary. Since $XY(X+Y)=p^3 BV/[Q^2(\Xi_1\Xi_2)^4]$,
+\begin{equation}
+ R^8\ge\frac{54(N+w+2)^8W^2 Z^2}{256^2N^{12}(w+2)^3BV}.
+ \label{trial}
+\end{equation}
+
+Write $t=w-2$, $g=\sqrt B$, $d=A-2g$. Let $P_\rho$ be the numerator in \eqref{trial} minus $\rho^8$ times its denominator. We test $\rho_0=829333/10^6>R_*$ using $10^{48}P_{\rho_0}$ over the integers. Table~\ref{charts} gives all substitutions. For a degree $h$ in one coordinate, substituting $(L+Hr)/(m(1+r))$ and multiplying by $[m(1+r)]^h$ gives the coefficients by the binomial theorem. Positive constant term and nonnegative remaining coefficients certify strict positivity at finite nonnegative coordinates.
+
+\begin{table}[tb]
+\centering
+\caption{Integer charts for the two-spin comparison in six dimensions. Free parameters are nonnegative. Counts include the edge block in the top row.}
+\label{charts}
+\begin{tabular}{lllrr}
+\toprule
+$g$ range & $g$ substitution & Other substitution & Nonzero & Set aside\\
+\midrule
+$[0,3/4]$ & $3r/[4(1+r)]$ & none & $8423$ & $37$\\
+$[3/4,2]$ & $(3+8r)/[4(1+r)]$ & $d=4s/(1+s)$ & $14763$ & $0$\\
+$[3/4,2]$ & $(3+8r)/[4(1+r)]$ & $d=4+s$ & $8436$ & $0$\\
+$[2,3]$ & $(2+3r)/(1+r)$ & none & $8436$ & $0$\\
+$[3,\infty)$ & $3+z$ & $t/(t+d)=r/(1+r)$ & $6580$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The delicate row is $g\le3/4$. The $37$ omitted terms are exactly its $t=d=0$ polynomial. On that face $a=b=g$, $p=(3-g)/(5+g)$ and $5p^2+10p-3>0$. The trial is exact and the true target $R_*$ gives a nonnegative block by Proposition~\ref{finite}, with $g=0$ immediate by continuity. For fixed $g$ here, $N=t+d+3+2g-g^2$ has positive constant and nonnegative other coefficients in $t,d$. The same nonnegativity holds for $Q,V$ and $N^{12}(w+2)^3BV$. Subtracting its constant leaves nonnegative coefficients. Reducing the target from $\rho_0$ to $R_*$ therefore preserves positivity off the omitted face. The linear $t,d$ terms remain positive at both ends.
+
+In the last chart use $N>0$ as another coordinate and $t+d=N+z(z+4)$. Testing the leading coefficient in $r$ includes $d=0$ at the infinite-coordinate face. The other charts meet at common endpoints. Outside the exceptional block all nonzero coefficients tested are positive. Since $t>0$ for separated horizons, \eqref{trial} proves the strict all-spin comparison. Equal-spin approximants again give the optimal value.
+
+\subsection{A single occupied plane}
+
+For one nonzero plane the flat objective in \eqref{flat} is $u^{(n-2)/2}(u+b^2)$, so only in five dimensions among $D\ge5$ does this leave a positive threshold. A separate comparison $\mathcal D\ge C_J|J|$ remains meaningful. The exact results are
+\begin{equation}
+\begin{array}{cccc}
+ D & C_J & (q^2,a^2)\ \text{at the linear limit} & \inf [s(x)+s(y)]\\ \hline
+ 5&4\sqrt2\,\pi &(1/4,1/2)&0\\
+ 6&9\sqrt5\,\pi/4 &(2/5,2)&16/25\\
+ 7&24(81-25\sqrt5)\pi/(25\sqrt{15})&(5/9,5/3)&25\sqrt5/81
+\end{array}
+\label{one}
+\end{equation}
+In five dimensions set $A=a^2=1-x^2-y^2$ and $\sigma=x+y$. The linear bound reduces to $8(1+x)^2(1+y)^2A\le(2+\sigma)^2(1+A)^2$. Use $(1+x)(1+y)<(1+\sigma/2)^2$ and $2(1+\sigma/2)^2A\le(1+A)^2$ on $A\le1-\sigma^2/2$. Letting both radii shrink gives the zero floor. For the mass test $R>1$ the cleared polynomial is
+\begin{equation}
+ 16(1+A)(A+(1-\sigma)^2)(2+\sigma)^3-27A(A+(1+\sigma)^2)^2 .
+\end{equation}
+For $0\le\sigma\le1$ its coefficient of $A$ is $(1-\sigma)[160+249\sigma+23\sigma^2+53(1-\sigma^3)+16(1-\sigma^4)]$, and the terms of degree at least two are $A^2[47+84\sigma+42\sigma^2+16\sigma^3+27(1-A)]$. For $\sigma=1+t\ge1$ it is bounded below by $144(A-3t/2)^2+45A^2+36t^2$ by grouping the residual in $t$, $A$ and $1-A$. The path $x=u$, $y=1-u$, $0<u<1/2$, gives $R^3=4(1+2u-2u^2)/[(1+u)^2(2-u)^2]\to1$. The one-plane mass coefficient $2\pi$ thus has a different limiting geometry from the linear one.
+
+For $D=6,7$ put $v=a^2/(xy)$, $w=x/y+y/x$, $t=w-2$, $Z=Q+vN$, $W=1+vw+v^2$, $S=s(x)+s(y)$. The level subtraction gives $xy=N/Q$. In six dimensions $N=w+1+v$, $Q=w^2+w-1+v(w+1)$ and
+\begin{equation}
+ 1-S=\frac{(v+2w+3)W}{QZ},\qquad
+ j^2=\frac{v(w+2)N^4W^2}{Q^2Z^4}.
+\end{equation}
+The constant in $t$ of $QZ(25S-16)$ is $2(v+1)(v-5)^2$. For the linear inequality the residual $64(v+2w+3)^2Z^2-405v(w+2)N^4$ has constant $4(v-5)^2(16v^4+171v^3+658v^2+1107v+784)$. Higher coefficients are nonnegative with positive linear coefficient.
+
+In seven dimensions $N=w+v$, $Q=wN-1$, $B=w^2-w-1+v(w-1)$ and
+\begin{equation}
+ S^2=\frac{N^5(w+2)B^2}{Q^3Z^2},\qquad
+ j^2=\frac{vN^5W^2}{Q^3Z^4}.
+\end{equation}
+Set $D_0=Q^3Z^4$, $U=D_0 S^2$, $V=D_0(C_J j/(2\pi))^2$. Check $P=D_0-U-V>0$ \emph{before} checking $P^2-4UV\ge0$. The squared residual and $6561 N^5(w+2)B^2-3125Q^3Z^2$ have constant terms divisible by $(v-3)^2$ with positive quotient. With $v=3r/(1+r)$ or $3+r$ the exact tests in $\mathbb Q(\sqrt5)$ certify nonnegative higher coefficients and strict linear terms. This proves \eqref{one} with strictness at separation. Lemma~\ref{outer} proves sharpness at the listed double roots.
+
+\section{A bound for independent rotation planes}\label{dual}
+
+\subsection{The difficulty in seven dimensions}
+
+With three squared speeds $X_i=b_i^2$ and elementary symmetric functions $A,B,C$, the flat objective is $u^2+Au+B+C/u$. Taking $u=3C/(2B)$ and using $3AC\le B^2$, $27C^2\le B^3$ gives $F\le9B/4$. The estimate is exact at equality of the three speeds. It even controls a neighborhood of the symmetric minimum by variation of the elementary symmetric functions. Yet as one speed goes to zero, $F$ can approach $B$. The upper estimate has then lost a factor $9/4$ in the denominator before the fifth root.
+
+This loss matters on the physical edge. For example take $x=y$ and the three values of $a_i^2/(xy)$ to be $(3/10^5,21/20,353/100)$. Solving \eqref{slope} for the common radius and using $9B/4$ puts the resulting lower estimate for $R$ below $3/4$, whereas using $u=1/1000$ puts it above $7/8$ (the directed test in \texttt{stress.py}). Such a failure concerns the majorant. It cannot decide whether the symmetric optimum is global. We retain a free trial parameter and use the horizon constraints to control the spread of the planes.
+
+\subsection{Weak duality}
+
+Write $z=x^2$, $w=y^2$, $X=1-z$, $Y=1-w$. Determine $g\in[0,1]$ by
+\begin{equation}
+ W(w,g)^k=\prod_i W(w,c_i),\qquad
+ D_h=\frac{\Delta}h=\frac{y^e W(w,g)^{-k}-y}{Y}-\frac{x}{X}.
+ \label{dh}
+\end{equation}
+For $A,B>0$, set $\LM(A,B)=(\log A-\log B)/(A-B)$ with value $1/A$ on the diagonal. Denote $W(z,c)$ and $W(w,c)$ by $W_x(c),W_y(c)$ respectively. Define
+\begin{align}
+ f_1(c)&=(g-c)\LM(W_y(g),W_y(c)),\\
+ f_2(c)&=(1-c)\LM(W_y(c),W_x(c)),&
+ K&=\LM(X,Y)+\tfrac e2\LM(w,z),\\
+ f_3(c)&=z(1-c)/W_x(c),&
+ J&=e/2+z/X .
+\end{align}
+The exact constraints are
+\begin{equation}
+ \sum_i f_1(c_i)=0,\qquad
+ \sum_i f_2(c_i)-K=\frac{\log h(y)-\log h(x)}{w-z}=0,\qquad
+ \sum_i f_3(c_i)-J\ge0 .
+ \label{dualconstraint}
+\end{equation}
+The sign of the numerator in the middle identity follows from $W_y(c)-W_x(c)=(w-z)(1-c)$. On the diagonal this identity means radial stationarity. The final inequality is the event condition.
+
+\begin{lemma}\label{weak}
+Suppose $D_h>0$ and the flat threshold is positive. For a target $C>0$ choose $\theta>0$, $\lambda_1,\lambda_2\in\R$ and $\lambda_3\ge0$. Put
+\begin{align}
+ G_0&=(n+1)\log\frac{(n+1)C}{4\pi}-\log X-\frac e2\log\theta
+ -(n+1)\log D_h-\lambda_2 K-\lambda_3 J,\\
+ P(c)&=\log\frac{z\theta+c(1-c)}{W_x(c)}
+          +\sum_{j=1}^3\lambda_j f_j(c),\qquad E(c)=G_0+kP(c).
+\end{align}
+Then
+\begin{equation}
+ (n+1)\log(C/\hc)\le G_0+\sum_i P(c_i)\le\max_{0\le c\le1} E(c).
+ \label{weakineq}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substitute $u=z\theta$ in \eqref{flat}. Before introducing multipliers, the left side is bounded by the log of the trial objective minus $\log h$, plus $(n+1)\log[(n+1)C/(4\pi D_h)]$. The power $z^{-e/2}$ cancels the identical factor in $h(x)$. Adding the weighted constraints \eqref{dualconstraint} can only increase the result. Bound each plane separately by the same maximum.
+\end{proof}
+
+A strict negative upper bound for $E$ certifies the whole cell. If all objective terms are removed, the constraint sum alone is nonnegative for a physical configuration. A negative upper bound in this mode proves infeasibility and does not require the sign of $D_h$. In objective mode the sign is proved before taking the log, which also handles zero flat thresholds by the direct inequality. The reduction is from $k$ coupled spin coordinates to one variable at fixed $(x/y,y,g)$. It assumes neither equality of a relaxed and an integer optimum nor existence of optimizing multipliers.
+
+\subsection{Compactification at a small event horizon}\label{small}
+
+The main trees and the small-radius calculation meet at $x_0$, the same binary64 parsing of $0.05$ in both programs. Write $z_0=x_0^2$, $X_0=1-z_0$. For $x\le x_0$ use $\theta=1$. The trial numerator minus $W_x(c)$ is $c(z-c)\le z^2/4$, and minus $(1-c)W_x(c)$ it is $zc(2-c)$. Thus
+\begin{equation}
+ \frac{z+c(1-c)}{W_x(c)}
+ \le\min\left(1+z_0/4,\ 1-c+2z_0/X_0\right).
+ \label{relax}
+\end{equation}
+At least one plane has $W_x(c_1)/z\le 2k/e$ by \eqref{dualconstraint}. In particular
+$c_1\le(2k/e-1)\min(z_0,w)/X_0$. Order the planes by increasing $c_i$. For even dimensions use the constant bound in \eqref{relax} on that plane. For odd dimensions use it on two planes if $c_2\le b$, where $b=0.20$ for dimensions seven and nine and $b=0.15$ for eleven.
+
+For the other planes replace the logarithm of the relaxed objective by its value at a common effective spin with their cosmological product fixed. This is an upper bound by Jensen's inequality. Indeed with $A=1+2z_0/X_0$, $u=\log W_y(c)$ one has
+\begin{equation}
+ \log(A-c)=\log(AY+w-e^u)-\log Y ,
+\end{equation}
+a concave function of $u$. For computing a lower bound on $D_h$ use the upper bounds just obtained for the small spins in the cosmological product. All factors of the form $(P^m-1)/Y$, with $P=1/W_y(g)$, are evaluated as $(1-g)\sum_{j=1}^m P^j$. This identity removes a subtraction of nearly equal terms at $y=1$.
+
+It remains to handle odd dimensions with $c_2\ge b$. Let $m=k-1$ and define
+\begin{equation}
+ P_0=\frac{z_0(1-b)}{z_0+X_0 b},\qquad 1+\eta=(1-mP_0)^{-1}.
+\end{equation}
+Each of the last $m$ temperature terms is bounded by $P_0$. Since $e/2=1$, the temperature inequality yields $W_x(c_1)/z\le1+\eta$. With $g$ now the effective spin of these last $m$ planes, the level constraint is
+\begin{align}
+ \sum_{i=2}^k\log\frac{W_y(c_i)}{W_x(c_i)}+\log Y-\omega&=0,\\
+ \omega&=\log X+\log\frac{W_x(c_1)}{z}-\log\frac{W_y(c_1)}w
+ \ \in[\log X_0,\log(1+\eta)] .
+\end{align}
+The interval follows from $w\ge z$ and $W_y(c_1)/w\ge1$. Since $c_1\le\eta z/X_0$, one has $w/W_y(c_1)\ge1-Y\eta\min(1,z_0/w)/X_0$. Consequently with $P=1/W_y(g)$,
+\begin{equation}
+ D_h\ge (1-g)\sum_{j=1}^m P^j+\frac1{1+y}
+ -P^m\frac{\eta}{X_0}\min(1,z_0/w)-\frac{x_0}{X_0}.
+\end{equation}
+The two remaining equalities concern the product and the displayed log sum. Apply the same multiplier argument on $b\le c\le1$, using $W_x(c)\in[c,c+z_0(1-c)]$. The singular $\log Y$ at the upper face is used only one-sided for $y<1$, with a multiplier of permissible sign. The calculation closes six simple cases and three residual cases, including all joining faces.
+
+\subsection{Interior boxes and the double-root neighborhood}
+
+The starting coordinates of a main tree are $(t,y,g)\in[0,1]\times[x_0,1]\times[0,1]$. A node splits one coordinate at the recorded binary midpoint. A terminal box may be covered by Sec.~\ref{small}, violate the radius cap, enter the special seven-dimensional neighborhood, or carry a set of constant or affine trial and multiplier parameters. For affine parameters, minima of $\theta$ and $\lambda_3$ on each box occur at vertices. They are checked as rational expressions in binary data. The one-plane interval $[0,1]$ is then subdivided and the bound of Lemma~\ref{weak} or its infeasibility variant applied on every subinterval.
+
+The analytic kernel uses
+\begin{equation}
+ \LM(A,B)=\int_0^1\frac{\dd u}{uA+(1-u)B},\qquad
+ \partial_c[(1-c)\LM(W_y(c),W_x(c))]=-\frac1{W_y(c)W_x(c)} .
+\end{equation}
+The integral fixes the endpoint monotonicity of the value and each partial derivative. Near the diagonal the derivative series for $\log(1+v)/v$ through degree nine has tail at most $|v|^{10}/(1-|v|)$, below $2^{-195}$ at $|v|\le10^{-6}$. The second-derivative calculation keeps degrees through $45$ and uses $\sum_{j\ge46}\binom{j+2}{2}0.05^j<2^{-186}$ before the outer factors. Both endpoints enter the absolute bound. In a mean-value test the distance to the rounded center is enlarged to the next representable number above the greater endpoint distance. A half-width alone could miss one end.
+
+For $D=7$ the exterior target $4.7333030656$ exceeds the sharp coefficient. The $368$ boxes passed to the next calculation lie in
+\begin{equation}
+ t\ge0.96,\qquad 0.69\le y\le0.725,\qquad 0.19\le g\le0.213 .
+\end{equation}
+Use $\sigma=\sqrt t$, $r=\sigma y$ and four contiguous slabs with endpoints
+$0.9797,0.997,0.999,0.9995,1$. Both $0.9797^2<0.96$ and $0.676^2<0.96\cdot0.69^2$ are needed for containment. The slabs use $0.676\le r\le0.725$ and the same $g$ limits. Their $47$ final exceptions satisfy
+\begin{equation}
+ \sigma\ge0.9995,\quad
+ r\in[0.7054268,0.7056267],\quad g\in[0.2013165,0.2015164].
+ \label{localbox}
+\end{equation}
+The tree coordinates throughout are binary64 values of the specified inputs. The analytic targets are decimal rationals. Verification of containment uses these distinct conventions.
+
+\subsection{Rigidity at the seven-dimensional optimum}\label{rigid}
+
+Let $q$ be the octic root of Table~\ref{sharp}. At the double root put $z=q^2$, $a^2=z(2-3z)$, $c_*=a^2/(1+a^2)$. Then $W(z,c_*)=3z/(1+3z)$ and the flat optimizer is $u_*=c_*(1-c_*)/2$. With $L=1+3z$, $V=2-3z$, $A=L^3-54q^5$, substitution and differentiation give
+\begin{align}
+ {\cal C}_7(q)^5&=\left(\frac{4\pi}5\right)^5\frac{4A^5L}{27^5 q^{20}V^2},\\
+ qVLA\,\frac{\od}{\od q}\log{\cal C}_7(q)^5
+ &=(10-6q^2)(324q^8-243q^7+216q^6-54q^5-24q^2-4).
+\end{align}
+This identifies precisely the edge used in the two-variable proof. The issue is now the three independent spins.
+
+Set $C=\mathcal C_7(q)$ in Lemma~\ref{weak}, $\lambda_3=0$, and use $x=r\sigma$, $y=r/\sigma$. At the point $(\sigma,r,g,c)=(1,q,c_*,c_*)$, take $\theta_*=u_*/z$. The constraints vanish and the trial is exact, so $E=0$ identically there. The $\theta$ derivative vanishes by flat stationarity. The derivatives of the multipliers therefore make no contribution to the gradient. For this gradient alone one can replace $\LM(A,B)$ by $2/(A+B)$ at coincident arguments, since the value and both partial derivatives agree. The $\sigma$ derivative vanishes, and solving the $r,c$ equations for $\lambda_1,\lambda_2$ gives determinant
+\begin{equation}
+ -\frac{4(3q^2-1)(3q^2+1)}{3q^5(q-1)^2(q+1)^2}.
+\end{equation}
+It is nonzero on the isolating interval. Substitution into the remaining $g$ derivative gives zero numerator modulo the octic and a denominator coprime to it. The exact reduction in \texttt{algebra.py} also checks the other components. Thus no numerical zero tolerance enters the stationary claim.
+
+For curvature use the true divided difference. Write $P=(\sigma-1,r-q,g-c_*)$ and let $(\theta/\theta_*-1,\lambda_1-\lambda_{1*},\lambda_2-\lambda_{2*})$ be the linear function of $P$ specified by the array \texttt{SL} in \texttt{near7.cpp}. These slopes are freely chosen binary rationals. The certified rectangle has inward $\sigma$ width $0.00050000001$, $r,g$ half-widths $0.00010000001$ each and spin half-width $0.004$. It contains \eqref{localbox} for the three base variables. For each of $10\cdot4\cdot4\cdot80=12\,800$ tiles a nonsingular triangular matrix $B$ computed from the midpoint is used to test
+\begin{equation}
+ H=B(-\nabla^2E)B^{\mathsf T},\qquad
+ \inf H_{ii}>\sum_{j\ne i}\sup |H_{ij}|\quad\text{for every }i .
+\end{equation}
+The congruence is checked by directed arithmetic. This proves strict concavity on the full rectangle. Another $2742$ cells close the outer spin intervals up to the shared endpoints. It follows that $E\le0$ with equality only at the center. For equality in the full problem each single-plane bound must vanish, since their average bounds the objective. All three $c_i$ therefore equal $c_*$, with $\sigma=1$ and $r=q$. The larger exterior target leaves strict slack everywhere else. Lemma~\ref{outer} proves physical approach. This completes the global seven-dimensional proof.
+
+\section{Static dominance with independent spins}\label{dominance}
+
+\subsection{Two sides of the comparison}
+
+In dimensions eight through twelve the same dual calculation closes on the main trees and the small-radius domains without local exceptions. The strict pointwise result $\hc>L$ gives $c_{\rot}\ge L$ upon taking the infimum. For the other direction the witness must be a physical hole. Table~\ref{gaps} supplies both pieces of information. Every $L$ exceeds the upper endpoint of its static enclosure, and every witness lies below the equal-magnitude optimum.
+
+\begin{table}[tb]
+\centering
+\caption{All-spin enclosures $L\le c_{\rot}<U$. Each static entry $d$ denotes the open interval $d\pm5\cdot10^{-16}$ evaluated at \eqref{rhoroot}. The gap uses a directed evaluation of the witness itself. The two integers $A,B$ give exponents $A/10^4,B/10^4$ with the larger repeated $m$ times.}
+\label{gaps}
+\small
+\begin{tabular}{rccccr}
+\toprule
+$D$ & $c_{\stat}$ & $L$ & $U$ & $c_{\rot}-c_{\stat}$ & $(A,B\,;\,m)$\\
+\midrule
+8&$4.552758338516515$&$4.655$&$4.66804446$&$(0.10224,0.11529)$&$(2278,17198\,;\,1)$\\
+9&$4.303449876634167$&$4.3055$&$4.30602734$&$(0.00205012,0.00257747)$&$(3745,15677\,;\,2)$\\
+10&$4.090684691276265$&$4.255$&$4.25693722$&$(0.16431,0.16626)$&$(1864,17326\,;\,1)$\\
+11&$3.906386440759506$&$3.975$&$3.98643052$&$(0.06861,0.08005)$&$(3252,15531\,;\,2)$\\
+12&$3.744766418157212$&$3.942$&$3.94855457$&$(0.19723,0.20379)$&$(1577,17463\,;\,1)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Specifically, take $t=(1-10^{-13})^{10000}$ in \eqref{exps}. This fixes $x,y,a_i^2$ by integer powers of a rational base. For $k-m$ squared moments $b$ and $m$ squared moments $c$ the unique positive stationary root of \eqref{flat} in physical moment coordinates satisfies
+\begin{equation}
+ nv^2+\big[(2m-e)b+(2(k-m)-e)c\big]v-ebc=0.
+ \label{twoGroup}
+\end{equation}
+This shortcut requires exactly two groups. Independently, \eqref{hyper} and a bracket on the increasing log derivative of the full product give the same comparison. Both signed gravities and the derivative brackets are checked with directed rounding.
+
+For $D=9$ the two exponents are $0.3745$ and $1.5677$, each twice. The sign enclosures are $8.77<10^{10}\kappa(x)<8.78$ and $8.77<-10^{10}\kappa(y)<8.78$. The two relevant numbers satisfy
+\begin{align}
+ 4.30344987663416687&<c_{\stat}<4.30344987663416689,\\
+ 4.30602733933929834&<\hc_{\rm witness}<4.30602733933929836 .
+\end{align}
+For the stated precision of the gap it even suffices to use $4.30344987<c_{\stat}<4.30344988$ and $L=4.3055$, $U=4.30602734$. Thus
+\begin{equation}
+ 0.00205012<L-c_{\stat}\le c_{\rot}-c_{\stat}
+ \le\hc_{\rm witness}-c_{\stat}<0.00257747 .
+\end{equation}
+The main tree here has $189\,452$ objective or infeasibility leaves, $872$ small-radius and $35$ temperature prunings. The residual small-radius test closes $93\,531$ cells. Thus neither a gap in the radial partition nor an extrapolation to the double root enters the upper comparison.
+
+\subsection{Local splitting and global witnesses}
+
+Why do unequal spins matter even when the symmetric minimum looks locally stable? Hold $p$ fixed on the double-root edge. With $z=p/(p+2)$ and $\psi=(p+e)/k$ the squared speed as a function of one exponent is
+\begin{equation}
+ V(a)=\frac{a(2-a)p(p+2)}{4(p+a)^2}.
+\end{equation}
+Let $S=2z^{(1-e)/2}[p/(p+\psi)]^k$ and $u_*=eV(\psi)/n$. A perturbation satisfying $\sum_i\delta\psi_i=0$ has zero linear response in the flat optimizer by permutation symmetry and strict log convexity. Expanding the log of the product and using \eqref{flat} gives the coefficient of $\sum_i(\delta\psi_i)^2/2$ in $\log R$,
+\begin{equation}
+ -\frac{S/(1-S)+n/(n+1)}{(p+\psi)^2}
+ -\frac1{n+1}\left.\frac{\od^2}{\od a^2}\log(u_*+V(a))\right|_{a=\psi}.
+\end{equation}
+Its directed sign is negative for $8,10,11,13$, positive for $9,12$ and $14$ through $30$. In particular a positive local test in nine dimensions coexists with the explicit unequal pair of pairs. For $13\le D\le20$ one can use the same $t$ with the triples $(A,B,m)$, in increasing order of dimension,
+\begin{align*}
+ &(2881,15436,2),\ (1367,17597,1),\ (2590,15376,2),\ (1206,17725,1),\\
+ &(2354,15340,2),\ (1078,17844,1),\ (2157,15322,2),\ (975,17954,1).
+\end{align*}
+The derivative and gravity tests in \texttt{witness.py} put each quotient strictly between $c_{\stat}$ and $c_{\eqs}$. These upper witnesses complete Theorem~\ref{main}. They impose no general lower bound in those dimensions.
+
+\subsection{Large dimension as a check on the comparison}
+
+Set $\rho^2=1-\delta/n$ in \eqref{rhoroot}. The root bounds keep $\delta$ bounded and the limiting equation is $3-\delta=2\exp(-\delta/2)$. The admissible solution $w=\exp(-\delta/2)<1/2$ of $3+2\log w=2w$ gives
+\begin{equation}
+ \lim_{D\to\infty}\sqrt D\,c_{\stat}=2\pi\sqrt{1-2w}/w .
+\end{equation}
+For fixed interior $z$ on the symmetric edge the corresponding limits of $\sqrt n R$ are
+\begin{equation}
+ \frac{2z[\exp((1+z)/(2z))-2]}{\sqrt{1-z^2}}\quad(e=1),\qquad
+ \frac{\sqrt2 z[\sqrt z\exp(1/z)-2]}{\sqrt{1-z}}\quad(e=2).
+\end{equation}
+They follow by taking the exponential limit of $[p/(p+\psi)]^k$ with $p=2z/(1-z)$. They concern the edge. Proving the same limits for the separated infima would require control of minimizing sequences away from it.
+
+For odd $D$ set one exponent exactly to two and the remaining $k-1$ equal to $p/(k-1)$. Now the flat endpoint product gives the limiting upper construction $2\pi\sqrt2(\exp(1)-2\sqrt z)/\sqrt{1-z}$ for $\sqrt D\,c_{\rot}$. Its minimum is at $p=8/(\exp(2)-4)$. For even $D$ setting a plane to zero destroys the denominator. Taking instead $\psi_1=2-1/k$, $\psi_{i>1}=(p+1-\psi_1)/(k-1)$ at $p=2$ gives the construction $8\pi(\sqrt{\exp(1)}-1)$. Indeed all squared speeds are then of order $1/k$, so replacing a single factor changes the normalized flat logarithm by $o(1)$ and the horizon product tends to $\exp(-1/2)/2$. In each construction the radial slope derivative is negative for large $k$ by \eqref{slope}, and the separated approach is taken before the dimension limit. These examples illustrate why the uniform theorem for equal magnitudes cannot simply be continued to free spins.
+
+\section{Wald entropy and slow rotation in five dimensions}\label{wald}
+
+Brihaye and Radu~\cite{brds}, Sec.~4, constructed numerical rotating five-dimensional Einstein--Gauss--Bonnet--de Sitter black holes with equal-magnitude angular momenta. Their work is directly relevant to the family considered here. Related numerical studies treat asymptotically anti-de Sitter~\cite{brads} and flat~\cite{bkk} boundary conditions. Both Kim and Cai~\cite{kim} and Zou, Yang and Yue~\cite{zou} include electric charge in linear slow rotation with anti-de Sitter asymptotics. We calculate a neutral two-horizon response on the de Sitter Einstein branch. Its derivation assumes a smooth stationary family with independent small spins. The signed horizon laws allow us to obtain a quadratic thermodynamic coefficient using linear dragging data.
+
+\subsection{Static branches and the entropy coordinate}
+
+Define $\GB=R_{abcd}R^{abcd}-4R_{ab}R^{ab}+R^2$ in curvature notation and use
+\begin{equation}
+ 16\pi G{\cal L}=R-2\Lambda+\alpha_{\rm GB}\GB,\quad
+ \wt\alpha=2\alpha_{\rm GB},\quad
+ \lambda=\wt\alpha/\ell^2,\quad \wt\alpha\Lambda=6\lambda(1+\lambda).
+ \label{egl}
+\end{equation}
+The radius $\ell$ solves the vacuum equation, with $1+2\lambda>0$. Use units $\cA\ell^3/(4G)$ for entropy throughout this section. The empty Wald entropy is $1+6\lambda$ in these units. Dividing by the full vacuum entropy would rescale the responses below. In the static conventions of Refs.~\cite{cno,cai}, write $f=1-r^2\psi_f$ and allow a normalized Maxwell charge in the static equation,
+\begin{align}
+ \psi_f+\lambda\psi_f^2-(1+\lambda)&=\mu/r^4-q^2/r^6,\\
+ (1+\lambda)u^3-u^2+(\mu-\lambda)u-q^2&=0,\quad
+ u=r^2,\quad u+2\lambda\ge0,\label{gbroot}\\
+ S(r)&=r^3+6\lambda r,\qquad
+ \Delta_W=1+6\lambda-S(x)-S(y).
+\end{align}
+The branch condition in \eqref{gbroot} is essential at negative coupling. With $g=1/(1+\lambda)$ and third squared root $w$, Vieta gives $x^2+y^2+w=g$ and $q^2=(1+\lambda)x^2y^2w$. In particular the charged pair satisfies $x^2+y^2\le g$. For $\lambda\ge0$ the neutral comparison at fixed $x$ gives a lower bound on the deficit, since increasing $y$ to $\sqrt{g-x^2}$ increases $S(y)$.
+
+Take $q=0$, $p=xy$, $s=x+y$ and $s_0=(1+2\lambda)/\sqrt{1+\lambda}$. Then $s^2=g+2p$ and
+\begin{align}
+ \mu_0(r)&=r^2+\lambda-(1+\lambda)r^4,\qquad
+ S(x)+S(y)=s^3-3ps+6\lambda s,\\
+ \Delta_W&=1+6\lambda-s_0^3+\tfrac12(s-s_0)^2(s+2s_0),&
+ \frac{\od\Delta_W}{\od p}&=\frac{3(p-2\lambda)}s .
+ \label{square}
+\end{align}
+The interval ends at $p=g/2$. For positive coupling the neutral optimum moves from $p=2\lambda$ to the endpoint at $4\lambda(1+\lambda)=1$. On the interior branch the minimum begins as $3\lambda/2-39\lambda^2/8+15\lambda^3/16+O(\lambda^4)$. Positivity on that branch follows by comparing $(1+6\lambda)^2(1+\lambda)^3$ with $(1+2\lambda)^6$ under $4\lambda(1+\lambda)\le1$. On the endpoint branch one compares $1+6\lambda$ with $2S(\sqrt{g/2})$. The corresponding squared inequalities are polynomial signs with positive sides. At $\lambda=0$ the lower endpoint is the empty limit.
+
+At a simple root $f'S'=3\mu_0'$. For separated radii the hotter event horizon is equivalent to $xy>2\lambda$, as one sees by comparing $x/(x^2+2\lambda)$ and $y/(y^2+2\lambda)$ with the common factor $2(1+\lambda)(y^2-x^2)$. At a double root the two original gravities vanish. This distinction determines which variations can safely use inverse temperatures.
+
+For completeness let $\lambda=-v$ with $0<v<1/2$. On $2v\le x^2\le y^2$ the entropy is increasing. Again increase $y$ to $Y=\sqrt{g-x^2}$. With $a=\sqrt{2v}$ and $b=\sqrt{g-2v}$ one has $xY\ge ab$ since $(x^2-a^2)(Y^2-a^2)\ge0$. Monotonicity in \eqref{square} gives
+\begin{equation}
+ \Delta_W\ge(1-b)(1+b+b^2-6v)+4va>0 .
+\end{equation}
+Indeed $1/2\le b\le1$. For $v\le1/4$ the product is nonnegative, and above $1/4$ it is at least $-5/8$ while $4va>2/3$. An individual horizon can still have negative Wald entropy. Also minimizing $u+\lambda+q^2/u$ in flat space with $u\ge-2\lambda$ gives $\lambda+2|q|$ only for $|q|\ge-2\lambda$, and $-\lambda+q^2/(-2\lambda)$ otherwise. Positivity of the sum deficit and a mass-normalized comparison are separate questions.
+
+\subsection{An independent stability diagnostic}
+
+The scalar eikonal test follows from the Lovelock perturbation framework~\cite{soda} and the threshold of Konoplya and Zhidenko~\cite{kz}, Eq.~(22). To compare it to \eqref{square}, use the neutral kinetic function $\mathcal T^2=(1+2\lambda)^2r^4+4\lambda\mu$. The sign of $2\mathcal T'^2-\mathcal T\mathcal T''$ equals the sign of $(1+2\lambda)^2r^4-4\lambda\mu$. For positive $\lambda$ its most restrictive value is at $x$. Elimination of $\mu$ there gives
+\begin{equation}
+ 2(1+2\lambda)^2x^4-(x^2+2\lambda)^2
+ =x^4-4\lambda x^2\frac{y^2-x^2}{x^2+y^2}-4\lambda^2.
+ \label{eik}
+\end{equation}
+The factor four in the mixed term follows by substituting the neutral root sum directly in the threshold equation. For $x<y$ a nonnegative sign forces $xy>2\lambda$. For $x=y$ the criterion becomes $x^4-4\lambda^2\ge0$, marginal precisely at the thermal switch. This compares a leading high-angular-frequency obstruction to a thermodynamic optimum. It does not establish dynamical stability when the sign test passes, and a heat-capacity test probes a different variation.
+
+\subsection{Linear dragging and the quadratic coefficient}
+
+\begin{theorem}[Conditional local response]\label{gbthm}
+Fix $\lambda>0$. Assume a smooth neutral stationary family near zero rotation with plane reflections and permutation symmetry, the Noether angular momentum flux below, and signed horizon first laws. Assume regular continuation in squared separation and squared spins at the merger. Write
+$\widehat j_i=8\pi GJ_i/(\cA\ell^3)$ and $J_2=\widehat j_1^2+\widehat j_2^2$. The value on the locally minimizing continuation of the static branch changes by $B J_2+O(J_2^2)$, with
+\begin{equation}
+ B_{\eqs}=\frac1{8\lambda^3(1+\lambda)^{3/2}(1+2\lambda)}
+ \quad(0<\wt\alpha\Lambda<3/2),\qquad
+ B_N=4\sqrt2(1+\lambda)^{3/2}\quad(\wt\alpha\Lambda\ge3/2).
+ \label{branches}
+\end{equation}
+The two expressions agree at $\lambda_*=(\sqrt2-1)/2$.
+\end{theorem}
+
+\begin{proof}
+For the dragging calculation use $g_{t\phi}$ proportional to $-r^2\omega$ in the rotating plane. A useful way to determine the coefficient is to use the round three-sphere coframe $\sigma_i/2$, $\od\sigma_1=-\sigma_2\wedge\sigma_3$ cyclically, and replace $\sigma_3/2$ by $\sigma_3/2-\omega\dd t$. With temporal and radial forms $\sqrt f\dd t,\dd r/\sqrt f$, the order-two terms of the reduced curvature density, up to common normalization, are
+\begin{multline}
+ \frac{r^3}2\omega'\left[(r^2+2\lambda+14\lambda f+4\lambda r f')\omega'
+                 +8\lambda r f\omega''\right]\\
+ =\tfrac12r^5(1+2\lambda\psi_f)\omega'^2+
+             (2\lambda r^4f\omega'^2)' .
+\end{multline}
+The Cartan computation giving the left side is included with the symbolic checks. Reflections forbid a mixed quadratic term, and interchange of the planes makes the two diagonal coefficients equal. Thus the collective perturbation determines the radial equation for each plane.
+
+The flux $r^5(1+2\lambda\psi_f)\omega'$ is constant. Differentiating the neutral static equation gives $r^5(1+2\lambda\psi_f)\psi_f'=-4\mu_0$. With the assumed normalization $\omega_i=a_i(\psi_f-\omega_0)$ and $\widehat j_i=\mu_0a_i$ to linear order, the constant $\omega_0$ chooses the frame. Use $r$ from here on as the static \emph{entropy coordinate}, defined by $S=r^3+6\lambda r$ even on the perturbed family. This makes no assumption that a rotating area is unchanged.
+
+At fixed $S$ the normalized law reads $\partial\mu/\partial\widehat j_i=2\Omega_i/3$. Since $\psi_f=1/r^2$ at the static horizon, integration gives
+\begin{equation}
+ \mu(S,J_2)=\mu_0(r)+J_2 H(r)+O(J_2^2),\qquad
+ H(r)=\frac{r^{-2}-\omega_0}{3\mu_0(r)} .
+ \label{entropycoord}
+\end{equation}
+At an interior extremum $S'(x)/\mu_0'(x)+S'(y)/\mu_0'(y)=0$. Consequently the variation of the optimizing mass makes no contribution, and the change per $J_2$ is
+\begin{equation}
+ \frac{S'(x)}{\mu_0'(x)}[H(x)-H(y)] .
+\end{equation}
+The frame cancels. Inserting $xy=2\lambda$, $\mu_0=\lambda(1+2\lambda)^2$ and $x+y=s_0$ gives $B_{\eqs}$.
+
+At the double root put $r_N^2=1/[2(1+\lambda)]$ and differentiate $\partial_r\mu=0$ in \eqref{entropycoord}. Here $\mu_0''=-4$ and $H'=-2/(3\mu_0r_N^3)$. Therefore
+\begin{equation}
+ \frac{\od r_N}{\od J_2}=-\frac1{6\mu_0 r_N^3},\qquad
+ B_N=-2S'(r_N)\frac{\od r_N}{\od J_2}=\frac{2}{r_N^3},
+\end{equation}
+where $r_N^2+2\lambda=2\mu_0(r_N)$. This calculation avoids individually divergent inverse temperatures. Substitution of $4\lambda_*(1+\lambda_*)=1$ proves the match. At this value the unperturbed cost is quadratic in the product displacement by \eqref{square}. Under the stated regularity an order-$J_2$ change of the minimizing product affects the value only at order $J_2^2$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\input{figures/response.tex}
+\caption{Neutral static optimization and its conditional response. The smaller of the two product curves on the left selects the stationary branch. On the logarithmic scale at right the selected coefficient decreases up to the merger and increases on the double-root branch. Both panels use the physical vacuum length in \eqref{egl}.}
+\label{response}
+\end{figure}
+
+At $\wt\alpha\Lambda=3/2$ both expressions give $7.502284401931314478847522687089$ to the displayed precision. At $\wt\alpha\Lambda=3$ the value is $9.03156793594850036$. The respective outward radii are $5\cdot10^{-31}$ and $5\cdot10^{-18}$ about these decimals, with exact values defined by \eqref{egl} and \eqref{branches}. Equal moments give $2B\widehat j_1^2$ at quadratic order. The endpoint expression tends to $4\sqrt2$ at zero coupling, whereas the interior response diverges as $1/(8\lambda^3)$. The estimate is local at fixed coupling. It gives neither an existence theorem for a fully rotating metric nor control of competing branches or of a global finite-spin minimum.
+
+\section{Four-dimensional curvature operators}\label{fourth}
+
+To see how strongly the interpretation depends on the operator, consider Einstein--Maxwell theory with gravitational Lagrangian
+\begin{equation}
+ {\cal L}_{\rm grav}=\frac{R-2\Lambda}{16\pi G}
+ +c_R R^2+c_{\rm Ric} R_{ab}R^{ab}+c_W C^2+\gamma\GB+c_3 C^3 .
+\end{equation}
+Here $C^2=C_{abcd}C^{abcd}$ and $C^3=C_{ab}{}^{cd}C_{cd}{}^{ef}C_{ef}{}^{ab}$ are bare Weyl contractions. Operators involving additional powers of the Maxwell field or Weyl--Maxwell couplings are excluded. This distinction matters for comparison with the supersymmetric completion studied by Charles and Larsen~\cite{cl}, whose constant entropy shift includes matter terms. Related variational methods for entropy and extremal charges appear in Refs.~\cite{crem,aalsma}.
+
+\subsection{Quadratic terms on the Einstein family}
+
+Set $c_3=0$ and the electric charge to zero. The Einstein metric remains a solution. In four dimensions $C^2=\GB+2R_{ab}R^{ab}-2R^2/3$. The derivatives of $R^2$ and $R_{ab}R^{ab}$ with respect to the Riemann tensor on $R_{ab}=\Lambda g_{ab}$ are $8\Lambda$ and $2\Lambda$ times the scalar-curvature derivative, respectively. Thus on a spherical horizon the Wald entropy and gravitational normalization are
+\begin{align}
+ S&=Z A/(4G)+64\pi^2(c_W+\gamma),\\
+ Z&=1+128\pi G\Lambda c_R+32\pi G\Lambda c_{\rm Ric}
+          -\tfrac{64\pi}{3}G\Lambda c_W,\qquad G_{\rm eff}=G/Z.
+\end{align}
+Use $Z>0$ and conserved charges rescaled with the same $Z$. There is one sphere in the reference geometry and two in the pair. Applying \eqref{kn} to the area term yields the exact inequality on this solution family
+\begin{equation}
+ {\cal D}_W\ge 2\pi\ell\sqrt{|J|/G_{\rm eff}}-64\pi^2(c_W+\gamma).
+\end{equation}
+The equality locus survives. The additive Euler contribution cannot be absorbed by exchanging the number of horizons in the reference. Extrapolating the effective theory to arbitrarily small holes would not justify a coupling sign from this term.
+
+\subsection{Fixed charges and a regular extremum}
+
+On a charged background assume a differentiable continuation at fixed physical charges and the two-horizon variational identity
+\begin{equation}
+ \delta(S_++S_c)=\beta\int_x^y\!\dd r\int\dd^2\vartheta\,
+            \sqrt{-g}\,\delta{\cal L}
+ \label{variation}
+\end{equation}
+for explicit coupling variations at the unperturbed lukewarm pair, with consistent dimensional coordinates and boundary terms. This is a hypothesis about the fixed-charge variation. The common $\beta$ is the reciprocal of the positive temperature. At a regular stationary value \eqref{therm} removes the displacement along the mass family. The use of \eqref{variation} does not require the two angular velocities to coincide.
+
+Write $m=GM_{\ext}^{(0)}(J,Q)/\ell$ for the dimensionless unperturbed flat mass here. Denote the integration on the right of \eqref{variation} by $I[\cdot]$, including $\beta$, and set $K=I[R_{ab}R^{ab}-4\Lambda^2]$, $I_3=I[C^3]$. On the lukewarm roots, integration of the volume density $(r^2+a^2\cos^2\vartheta)\sin\vartheta/\Xi$ gives $I[1]=8\pi^2(1-m)\ell^4/3$. Using $R=4\Lambda$ and the integrated Euler relation $I[\GB]=128\pi^2$ gives $I[C^2]=64\pi^2(1+m)+2K$. Subtracting the stationary correction from the empty de Sitter correction therefore gives
+\begin{align}
+ {\cal D}_{W,\rm loc}
+ ={}&2\pi\ell^2m/G+384\pi^2m c_R+(96\pi^2m-K)c_{\rm Ric}\notag\\
+ &-[64\pi^2(1+m)+2K]c_W-64\pi^2\gamma-I_3c_3+O(\|\bm c\|^2).
+ \label{operators}
+\end{align}
+In particular the bare Weyl square on a charged background retains the matter-dependent $K$ term. No conclusion about a minimum on a different solution branch follows from this variation.
+
+As explicit checks, take $\ell=1$. The two axes give
+\begin{align}
+ I_3^{\rm RN}&=\frac{32\pi^2}{21m^3}(1+2m+6m^2+20m^3-56m^4),
+ &0<m&<1/4,\\
+ I_3^{\rm Kerr}&=-\frac{16\pi^2}{7m^3}
+ (1+4m-38m^2-32m^3+80m^4+64m^5),
+ &0<m&<(\sqrt2-1)/2.
+\end{align}
+For the static line integrate $96m^3(r-m)^3/r^{10}$ with the angular and period factor, then use $u^2-u+m=0$ for the lower root. This also gives $I[C^2]=64\pi^2(1/m+2+6m)/5$. For Kerr put $v=r-iat$ with $t$ the angle cosine. A double primitive is
+$-(v^{-5}+2iat v^{-6})/42$, whose mixed derivative is $ia(r^2+a^2t^2)/v^9$. Taking the angular difference and dividing by $ia$ gives
+\begin{equation}
+ G(r,a)=-\frac{7r^6-35r^4a^2+21r^2a^4-a^6}{21(r^2+a^2)^6}.
+\end{equation}
+After scaling the radii by $\sqrt\Xi$ the roots are $u,1-u$, $u^2-u+m(1+m)=0$. Reducing $384m^3[G(1-u,m)-G(u,m)]/(1-2u)$ modulo this quadratic gives $I_3^{\rm Kerr}/\pi^2$ exactly. The numerator polynomials in the two displayed formulas are positive on their respective ranges. The cubic response thus has opposite signs on the two axes. The flat mass variations in these conventions are $-16\pi c_3/(21G^3M^3)$ and $8\pi c_3/(7G^3M^3)$ respectively, with $-32\pi c_W/(5GM)$ from the static Weyl square. These operator statements do not impose an ultraviolet sign condition.
+
+\section{The scalar past-horizon product}\label{model}
+
+\subsection{What the observer gauges}
+
+We now return to separated Einstein horizons and use dimensionless Killing time. Chandrasekaran, Longo, Penington and Witten~\cite{clpw} construct a finite observer algebra in a pure de Sitter patch. Kudler-Flam, Leutheusser and Satishchandran~\cite{kls}, Secs.~4 and 7.1, discuss gravitational dressing and independent charges at the two Schwarzschild--de Sitter horizons. Chen and Penington~\cite{cp}, in particular Eq.~(3.45), encounter an intermediate $\III_1$ algebra and obtain a different final algebra using a dynamical clock. Criteria of Ali Ahmad, Klinger and Lin~\cite{akl}, Theorems~2--3, involve a KMS subgroup and weight hypotheses, with a relative-commutant condition for necessity. Failure to find a suitable subgroup alone would leave the type undetermined.
+
+Here one clock means the diagonal action of $G=\R\times\T^k$, with angular periods $2\pi$. For each past half-horizon $h=+,c$ let $u$ be the Killing coordinate in corotating angles, $K_h$ its future generator in the chosen orientation and $B_h$ the bifurcation surface. Write $\xi_h=(1,\bm\Omega_h)$, $\beta_h=2\pi/|\kappa_h|$. Take the real scalar Weyl space of compact smooth data on $\R_u\times B_h$, with symplectic flux proportional to
+\begin{equation}
+ \varsigma_h(f,g)=\int (f\partial_u g-g\partial_u f)\dd u\dd A_h .
+\end{equation}
+Choose the sign corresponding to incoming data. Normalize the angular measure and field consistently. There are no added central modes, no charge identifications and no extra gravitational edge variables. Let $\M_h$ be the affine-vacuum restriction in its cyclic representation. Our starting algebra and observer algebra are
+\begin{equation}
+ \M=\M_+\boto\M_c,\qquad P=\M\rtimes_{\rm diag}G ,
+ \label{product}
+\end{equation}
+in the product state with vector $\Omega$. The two factors are spatially independent. Within either factor the Weyl relations are noncommutative for general flux pairings. Local data with disjoint $u$ supports commute. This last property is important for the relative commutant. Mere commutation of two candidate horizon algebras would not supply the product representation or its modular data.
+
+\subsection{Boosts and the product state}
+
+In affine distance $U$ on the half-line the derivative covariance is proportional to the boundary value of $(U-U'-i0)^{-2}$ with the appropriate sign. Substitution of an exponential $U$ in Killing time and both Jacobians gives the thermal kernel proportional to $\sinh^{-2}(\pi(u-u'-i0)/\beta_h)$. Its frequency density, up to a common positive constant, is
+\begin{equation}
+ p_h(\omega)=\frac{\omega}{1-e^{-\beta_h\omega}},\qquad
+ p_h(-\omega)=e^{-\beta_h\omega}p_h(\omega).
+ \label{balance}
+\end{equation}
+This fixes the sign convention for modular time as the action of $-\beta_h s\xi_h$ on the horizon. For real data the even weight is proportional to $|\omega|\coth(\beta_h|\omega|/2)$. It is bounded above and below by positive multiples of $(1+\omega^2)^{1/2}$, so the real one-particle norm is equivalent to the $H^{1/2}(\R_u;L^2(B_h))$ norm.
+
+In weighted positive and reflected frequency coordinates the real subspace is the graph of conjugation times $\exp(-\beta_h\omega/2)$ for $\omega>0$. This bounded multiplier is injective with dense range. The graph meets its imaginary multiple trivially and its complex span is dense, by adding and subtracting graph vectors with inputs $f,if$. The norm equivalence gives density of real compact tests. The standard real-subspace construction of the Weyl algebra therefore makes the vacuum cyclic and separating and gives the modular group just specified.
+
+\begin{lemma}\label{factor}
+Each $\M_h$ is a type $\III_1$ factor. Its boost representation has only the vacuum eigenvector line. The action of $G$ is faithful.
+\end{lemma}
+\begin{proof}
+The one-particle spectral measure in \eqref{balance} is absolutely continuous. On each positive finite particle sector the boost generator is the sum of the frequencies. Absolute continuity follows by convolution or integration along that sum. Approximation by finite particle vectors gives weak convergence of the boosts to the vacuum projection as the translation tends to infinity. Thus no other eigenvector line exists. If $a$ belongs to the centralizer, $a\Omega_h$ is invariant, so separation makes $a$ scalar. This implies factoriality. The only nonzero invariant projection corner for the modular action is the whole algebra. Its Connes spectrum consequently equals its Arveson spectrum, which is $\R$ by cyclicity and the full one-particle spectrum. The modular spectral classification gives $\III_1$.
+
+On the full-measure part of the angular sphere where every complex rotation coordinate is nonzero, multiply any angular character by a smooth cutoff in the amplitudes supported away from zero. These functions realize every element of $\Z^k$. In particular no nontrivial torus translation acts trivially. The continuous boost spectrum on the angularly invariant sector rules out any nonzero time in the kernel. This argument uses the actual angular representation, since effectiveness alone need not supply all characters.
+\end{proof}
+
+\section{Relative commutants and the flow of weights}\label{weights}
+
+\subsection{The continuous-group step}
+
+A pointwise outerness test does not compute a relative commutant for an arbitrary locally compact action. The following argument uses translation of compact supports. It applies also to a one-parameter subgroup with nonclosed image, as needed for several angular velocities.
+
+\begin{proposition}\label{comm}
+Let $K$ be a second-countable locally compact abelian group acting through a continuous homomorphism to the horizon symmetries, on either one factor or their product. Let $U(k)$ implement the action preserving the state vector, and put $Z=\ker U$. In the untwisted representation,
+\begin{equation}
+ \M'\cap(\M\rtimes K)=1\otimes L(Z).
+ \label{rel}
+\end{equation}
+For the diagonal action in \eqref{product}, $\M_+'\cap P=\M_c$.
+\end{proposition}
+\begin{proof}
+Represent the crossed product on $L^2(K,\cH)$ by constant $\M$ and $U(k)\otimes\lambda_k$, where $\lambda_k$ is left translation. It lies in $B(\cH)\boto L(K)$. For every $b'\in\M'$ the multiplication field
+\begin{equation}
+ B(b')(k)=U(k)b'U(k)^*
+\end{equation}
+commutes with both sets of generators. If $X$ belongs to the left side of \eqref{rel}, then $X$ commutes with products $a B(b')$. Initially use local $a,b\in\M$ and $b'=JbJ$ with $J$ modular conjugation. Translate both local operators by large corotating boosts tending to infinity on each factor, obtaining $a_j,b'_j$. The boosts commute with $U$ and $J$.
+
+For fixed $k$, any weak cluster point of $a_j B(b'_j)(k)$ commutes with the local algebra and its $J$ conjugate. On each side the translated supports eventually miss every fixed compact support, including after the shift by $k$. Cross commutation holds identically. These two algebras generate $B(\cH)$ by factoriality, so the cluster point is scalar. Its expectation is independent of $j$ and equals
+\begin{equation}
+ \langle a^*\Omega,U(k)b'\Omega\rangle .
+\end{equation}
+The fields are uniformly bounded. Dominated convergence against pairs of square-integrable vectors now gives weak convergence to scalar multiplication by this coefficient. Hence $X$ commutes with those multiplication operators. Local vectors are dense on both sides by standardness. A countable dense family of such coefficients separates cosets in $K/Z$. The resulting injective Borel map of the standard Borel quotient has Borel inverse on its image. Thus these functions generate $L^\infty(K/Z)$, without any closed-image assumption on the action.
+
+In the Fourier description of $L(K)$, multiplication by characters of $K/Z$ translates by $Z^\perp$. Invariance leaves exactly $L(Z)$, also for operator coefficients by normal slices. Consequently $X\in\M'\boto L(Z)$. Choose a measurable section of $K/Z$, disintegrate Haar measure along $Z$ and Fourier transform in $Z$. Each remaining multiplier coefficient commutes with $U(k)\M'U(k)^*=\M'$ almost everywhere, by commutation with $B(b')$ and constancy along $Z$. A countable strongly dense set in the unit ball suffices to choose the null set. The coefficients are scalar, proving inclusion in $1\otimes L(Z)$. For the reverse inclusion $U(z)=1$ on $Z$.
+
+For the last assertion take local elements on the event factor alone. Its action is faithful by Lemma~\ref{factor}, so the same limiting fields already generate all of $L^\infty(G)$ on the group coordinate. This removes the translation algebra. The remaining constant operator lies in $\M$ by commutation with all $B(b')$, and commutes with $\M_+$ by hypothesis. This leaves precisely $\M_c$.
+\end{proof}
+
+\subsection{The obstruction and its periods}
+
+\begin{proof}[Proof of Theorem~\ref{clock}]
+Faithfulness gives trivial center of $P$ by Proposition~\ref{comm}. The dual weight of the product state has modular group fixing the canonical group unitaries, by invariance and unimodularity. Its restriction to $\M$ is the product modular group. In a semifinite factor this group on $P$ must be inner. Correct an implementing unitary at parameter $s$ by the diagonal group unitary for $s\beta_+\xi_+$. It then acts trivially on $\M_+$ and by $sv$ on $\M_c$, where
+\begin{equation}
+ v=\beta_+\xi_+-\beta_c\xi_c .
+ \label{mismatch}
+\end{equation}
+By Proposition~\ref{comm} the corrected implementer belongs to $\M_c$. Its adjoint action commutes with boosts, so each boosted implementer differs from it by a scalar phase. Applying it to the vacuum gives a boost eigenvector. Lemma~\ref{factor} and separation force the implementer to be scalar. Thus $sv=0$ in $G$ for \emph{every} real $s$, which is precisely $v=0$ in the Lie algebra. Conversely at $v=0$ the diagonal group supplies a strongly continuous inner implementation, hence semifiniteness.
+
+The time component forces $\beta_+=\beta_c$. At equal temperatures the angular test reduces to
+\begin{equation}
+ \Omega_+^i-\Omega_c^i=
+ \frac{a_i(1+a_i^2)(y^2-x^2)}{(x^2+a_i^2)(y^2+a_i^2)} .
+ \label{angdiff}
+\end{equation}
+A common frame shift cancels and either orientation of a nonzero spin defeats alignment. A nonsemifinite factor is type $\III$, as is each nonzero projection corner. Likewise a faithful normal semifinite weight on $\M$ which was KMS for a common Killing flow would, by the modular cocycle theorem, make the product modular flow inner in $P$. The preceding correction excludes it for $v\ne0$. This argument concerns normal weights in the specified representation.
+
+For the finer classification take the continuous core. Because the group unitaries are fixed, this iterated product is the crossed product by $G\times\R$ acting through
+\begin{equation}
+ (g,s)\longmapsto(g-s\beta_+\xi_+,\,g-s\beta_c\xi_c).
+\end{equation}
+Its center is the group algebra of its kernel by \eqref{rel} and abelianness. Projection to $s$ identifies that kernel with $Z_v=\{s:sv=0\text{ in }G\}$. The dual flow translates $\widehat Z_v$ at unit speed. If the time component is nonzero, $Z_v=\{0\}$. Otherwise let $\Gamma=\sum_i\Z\,\beta(\Omega_+^i-\Omega_c^i)$. A dense $\Gamma$ again gives $Z_v=\{0\}$. If $\Gamma=g\Z$ with $g>0$, then $Z_v=(2\pi/g)\Z$ and the flow has circle length $g$. For $\Gamma=\{0\}$ the flow space is a line. By the flow-of-weights classification these cases give respectively $\III_1$, $\III_{\exp(-g)}$ and semifiniteness, with no $\III_0$ case. A discrete period is insufficient for innerness of the entire modular group.
+\end{proof}
+
+For example, one occupied plane in five dimensions has a separated lukewarm branch $x^2+xy+y^2=1$, $a^2=xy<1/3$. Substitution gives $\kappa(x)=y-x$ and
+\begin{equation}
+ g=\frac{2\pi\sqrt{1+a^2}}{|a|}>4\pi .
+\end{equation}
+Thus this genuinely periodic flow gives type $\III_\lambda$ with $\lambda<\exp(-4\pi)$. In four dimensions the spinning part of the equality locus \eqref{kn} likewise has a nonzero cyclic gap group, while the pure-charge equality has aligned generators. The same geometry can saturate a sharp loss inequality without admitting a common-flow trace.
+
+\subsection{Independent actions and finite cuts}\label{cuts}
+
+Gauging $G\times G$ independently gives a tensor product of two factors. Each includes its modular direction and is semifinite. In corotating coordinates it is a continuous core crossed by commuting compact rotations. The dual real action scales the trace, excluding type I since every automorphism of a type I factor preserves its usual trace. The product is $\II_\infty$. The same scaling argument applies to the aligned diagonal case using the common modular direction. A single additional relative modular direction suffices to include the modular group, allowing closure for an angular winding. It need not generate the full relative group $(G\times G)/G_{\rm diag}\simeq G$. With $k>0$ a time-drifting one-parameter subgroup is a closed graph and a purely angular winding adds no time.
+
+In the independent product, normalize the dual Haar measures and write $s_h$ for the negative log of the positive modular implementer on each joint group spectrum. Reweighting the dual Plancherel weight by its inverse and absorbing the constant Jacobian gives trace measure
+\begin{equation}
+ e^{s_++s_c}\dd s_+\dd s_c
+ \quad\text{times counting measure on }\Z^k\times\Z^k .
+\end{equation}
+This fixes the scale of the trace for the rest of the discussion. A nonempty finite spin set $F$ and $s_h\le\sigma_h$ give trace $|F|\exp(\sigma_++\sigma_c)$ and a $\II_1$ corner. A sum-only upper cut leaves infinite trace along the relative coordinate. With both coordinates nonnegative and sum at most $L$, the weight per label is instead
+\begin{equation}
+ T(L)=\int_0^L u e^u\dd u=(L-1)e^L+1\quad (L\ge0),\qquad T(L)=0\quad(L<0).
+\end{equation}
+
+\begin{figure}[tb]
+\centering
+\input{figures/cuts.tex}
+\caption{Spectral cuts in the independently gauged product, per angular label. Colored arrows mark unbounded directions. A single sum ceiling retains a line of constant trace density. Separate ceilings give two decaying directions. In the triangle the length at fixed sum scales with that sum.}
+\label{cutfig}
+\end{figure}
+
+For a spin penalty $c|j|$ with $c>0$ and $j\in\Z$, the pure exponential ceiling sums to $e^{L_0}\coth(c/2)$. For the triangle, $e^{-L}T(L)$ is increasing at nonnegative $L$, so
+\begin{equation}
+ \sum_{j\in\Z}T(L_0-c|j|)\le T(L_0)\coth(c/2).
+\end{equation}
+Only finitely many terms contribute here. In particular identifying such a penalty with the one-plane bound \eqref{one} would require a physical choice of spin spacing and a relation between dual variables and exact entropies. The trace computation by itself supplies neither. Changing the clock, the state, the spatial product or the horizon constraints likewise changes the problem.
+
+\section{From the four-dimensional bulk to the horizon product}\label{bulk}
+
+\subsection{External decay input and its range}
+
+Consider a single smooth bifurcate exterior block of four-dimensional subextremal Kerr--de Sitter with $M,\Lambda>0$ and four distinct real roots of the radial quartic. We use Petersen and Vasy~\cite{pv}, Theorem~1.6, for the resonance framework and specifically Peter Hintz~\cite{hintz}, \textbf{arXiv:2608.25868v2}, Theorems~1.2 and 1.4, for mode stability and exponential decay. For $\Box_g+(\Lambda/3)\nu$ the mass range used here is
+\begin{equation}
+ 0<\nu\le3\sqrt2,\qquad 0<m_{\rm KG}^2\le\sqrt2\,\Lambda .
+\end{equation}
+It includes $2\Lambda/3$. For exponentially weighted supported sources of Sobolev order $s\ge1$ and the corresponding regular Cauchy problem the limiting constant vanishes in this range. Time and azimuth reversal give the past statement. A positive rate on the fixed background suffices. The massless constant resonance, degenerate horizons, spin two and higher-dimensional exterior decay are outside this input.
+
+Klein's construction~\cite{klein} treats the Unruh state and its Hadamard property under parameter restrictions. The later analysis~\cite{klein2} enlarges the rotation range under mode stability while retaining a small cosmological constant hypothesis. The pullback state below is defined by its affine horizon covariance. We infer no unrestricted Hadamard theorem from decay. The finite-slab construction uses the characteristic transport and Borel method of Lupo~\cite{lupo}, Sec.~3 and Appendix~C. The two-side realization and the density argument are given here because decay by itself would provide neither.
+
+\begin{theorem}[Exterior generation]\label{generation}
+Under the preceding geometric and mass assumptions, take smooth compactly supported real interior Cauchy data for the Klein--Gordon field. In the pullback of the product horizon state the von Neumann algebra they generate is the full product $\M$ in \eqref{product}. The identification intertwines the stationary and angular actions.
+\end{theorem}
+
+\subsection{Flux and a finite-slab construction}
+
+Choose a smooth spacelike bridge through the bifurcation spheres, with closed exterior section $\Sigma$. Enlarge the space of data temporarily to smooth bridge data whose field value vanishes at both spheres. No transverse derivative is prescribed. Use a regular extension of the block slightly past all finite cuts. For evolution to the past the sides are outgoing, so finite-time evolution in the exterior is independent of the collar extension. Beyond a spacelike slice transverse to both past horizons, a cutoff in a regular time band reduces the long end to the supported decay estimate. Smooth solutions decay there in arbitrarily high Sobolev orders.
+
+Conservation of the Klein--Gordon current from the bridge to an early spacelike cut now gives, on taking that cut to the past,
+\begin{equation}
+ \varsigma_\Sigma(\phi,\chi)=
+ \varsigma_+(\phi_+,\chi_+)+\varsigma_c(\phi_c,\chi_c).
+\end{equation}
+The early slice term tends to zero by decay. Compact interior tests detect nonzero smooth Cauchy data, so this is a symplectic injection. Near the bifurcation surface a trace is $O(U)$ in affine distance and $\partial_u$ is a fixed multiple of $U\partial_U$ in corotating coordinates. At the long end the decay estimate applies. Cutting off both ends therefore approximates the traces in the one-particle norm.
+
+We next realize a pair of arbitrary compact smooth profiles on the two incoming sides. Choose the early spacelike slice before both supports. Up to the bridge the truncated sides are smooth, disjoint and achronal in the single block. They are past Cauchy boundaries for the exterior bridge. Future causal curves starting in the interior cannot reach those past sides before the bridge. Equivalently one works in the domain of dependence of a slightly enlarged bridge and stops before any inner horizon. These facts give the support condition needed for the following construction.
+
+Use local coordinates with a side at $r=0$ and let $P_{\rm KG}$ denote the scalar operator. Here $g^{rr}=0$ on the side and $g^{r\mu}\partial_\mu$ is a nonzero null generator. Prescribe the field and differentiate the equation $j$ times transversely. The $\partial_r^{j+2}$ term vanishes there. The remaining highest unknown $\partial_r^{j+1}\phi$ satisfies transport along the generator, including the term from differentiating $g^{rr}$. Solving successively with zero early jets gives smooth jets to the final sphere, vanishing on an initial band.
+
+Extend those jets by Borel extension in the two collars, cutting off before the initial slice and away from the sides. For the resulting function $f$, $P_{\rm KG} f$ is flat on both sides. Extend this residual by zero across the null sides and continue smoothly past the final cut with compact cutoff outside the slab. Its retarded solution with zero early data vanishes on the incoming sides by causal support and continuity. Subtract it from $f$. The difference solves the homogeneous equation on the slab with the requested profiles. Extend by zero in the earlier exterior and by Cauchy evolution beyond the bridge. The profiles vanish near the final spheres, hence the endpoint field values vanish. The transverse jets there need not vanish.
+
+\subsection{Trace continuity and removal of the endpoint jets}
+
+Let $\mathcal R$ be the trace map. For data in the enlarged space one has
+\begin{equation}
+ \|\mathcal R\phi\|_{\rm one}\le C_\Sigma
+ \big(\|\phi|_\Sigma\|_{H^2}+\|\nabla_{\boldsymbol n}\phi|_\Sigma\|_{H^1}\big),
+ \label{trace}
+\end{equation}
+with $\boldsymbol n$ a smooth unit normal. Indeed bounded Sobolev extension across both ends and finite-time estimates give spacetime $H^2$ on the finite slab, hence at least $H^1$ on each smooth side in affine coordinates. For a trace $F$ with $F(0)=0$, Cauchy--Schwarz gives
+\begin{equation}
+ \int_0^d\|F\|^2\,\frac{\dd U}U\le d\int_0^d\|F'\|^2\dd U,\qquad
+ \int_0^d\|UF'\|^2\,\frac{\dd U}U\le d\int_0^d\|F'\|^2\dd U .
+\end{equation}
+These inequalities control the Killing $H^1_u$ norm near the spheres. On the long end the cutoff commutator is supported in a fixed band and bounded in $H^1$ by the finite-time $H^2$ estimate. The supported estimate at $s=1$ gives weighted spacetime $H^1$. The ordinary coordinate Sobolev trace has order $1/2$ on a smooth hypersurface regardless of null signature, and corotation acts by a bounded shear on the cylinder. Combining the cutoffs proves \eqref{trace}.
+
+A naive cutoff of bridge data with only zero field values would cost too many derivatives. Instead apply the commuting Killing differential operator
+\begin{equation}
+ {\cal B}=(K_+^2-|\kappa_+|^2)(K_c^2-|\kappa_c|^2)
+\end{equation}
+to a lifted solution. At its own sphere the generator vanishes, with normal linearization eigenvalues $\pm|\kappa_h|$ and zero tangential action. The one-jet of a field vanishing on the sphere is conormal. The corresponding squared generator acts there on that jet by $|\kappa_h|^2$. The other generator is tangent to the sphere and preserves vanishing. Commuting the factors so that the appropriate one acts last shows that $\mathcal B\phi$ has zero field and full first jet at both ends.
+
+At bridge distance $\rho$ its field is $O(\rho^2)$ and its normal derivative $O(\rho)$. Removing a strip of width $\delta$ with a rescaled smooth cutoff therefore costs $O(\sqrt\delta)$ in $H^2\oplus H^1$ by the product rule. Equation~\eqref{trace} puts the traces of these differentiated solutions in the closure of compact interior traces.
+
+Finally on either side take a finite set of angular modes in corotating coordinates. The two Killing fields restrict to translations with constant angular shifts. The Fourier multiplier of $\mathcal B$ is a product of two factors of the form $(\omega+\bm a\cdot\bm m)^2+|\kappa_h|^2$, bounded below in product by $|\kappa_+\kappa_c|^2$. Its inverse sends smooth compact profiles to Schwartz functions on this finite mode set and preserves reality. Smoothly truncate those inverses in $u$ and then apply $\mathcal B$. The resulting profiles converge in $H^{1/2}$, and each truncated inverse pair has the characteristic lift constructed above. Finite smooth angular modes are dense, so the real range is dense. Strong continuity of the Weyl map proves generation of the full product in its cyclic representation. Equivariance of restriction proves the remaining assertion of Theorem~\ref{generation}. The argument uses a free field, regular finite-slab Cauchy theory and the stated decay range.
+
+\section{Evidence and conclusions}\label{evidence}
+
+Table~\ref{counts} lists the finite calculations. We used Lean 4.37.1 with Mathlib. All $340$ theorem declarations have transitive axiom lists contained in \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with zero proof holes or added axioms. The $193$ unchanged paired controls compile and the corresponding statement edits are rejected by the supplied proofs. Rejection tests sensitivity to the edits, without establishing that every edited statement is false.
+
+\begin{table}[tb]
+\centering
+\caption{Scope of the computational evidence. Interval counts refer to a single precision unless both precisions are explicitly combined. Each full replay uses all leaves.}
+\label{counts}
+\small
+\begin{tabular}{lll}
+\toprule
+Calculation & Count & Mathematical role\\
+\midrule
+Geometry, symmetry and flow & $41+34+38+17+29$ & Identities, ordered fields, alignment\\
+Spin, curvature and comparison & $30+36+115$ & Conditional implications\\
+Tree replays & $20/20$ at $256$ and $512$ bits & Directed bounds on spin subintervals\\
+Selected leaves & $992\,474$ & Objective or infeasibility tests\\
+Spin intervals tried & $63\,825\,438$ & Includes internal subdivisions\\
+Terminal closures & $35\,882\,615$ & Zero unresolved\\
+Sharp symmetric covers & $48/48$ & $D=5,\ldots,52$\\
+Direct comparisons & $39/39$ & $D=14,\ldots,52$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The equal-spin and static tests use Arb balls with rational subdivisions. The full-spin reader uses directed FLINT endpoints with Arb transcendental evaluations. Binary floating arithmetic proposes subdivisions and multipliers. Only enclosed inequalities decide acceptance. The two precision runs share a differential kernel. A separate reader checks partitions, decoded digests, exclusions and multiplier signs, and independent $640$-bit computations check the edge and gap enclosures. There are $34$ rounding-cell checks and $96$ static or symmetric interval inclusions. The package separates numerical diagnostics from the acceptance path.
+
+The formal comparison in nine dimensions propagates the lower and witness hypotheses to an infimum over a nonempty family. The hypotheses come from the covers and explicit geometry. Likewise the formal velocity identities supply only part of the proof of Theorem~\ref{clock}. No Lean certification of interval semantics, continuum coverage, field equations, scalar decay or modular classification is claimed.
+
+Redistributing angular momentum improves on equal spins already in eight dimensions. Even when the loss is minimized at a separated pair, a clock seeing both energy and angular transfer can fail to admit a trace. Two questions remain open. How do the unrestricted infima compare above twelve dimensions? Can one control stationary continuation uniformly as the curvature coupling tends to zero?
+
+\begin{acknowledgments}
+\textbf{AI Assistance Disclosure.} Symbolic computations, FLINT/Arb verification code, and manuscript drafting were produced with AI assistance. Quantitative bounds are checked by the accompanying code, but this preprint has not undergone formal peer review and is released as research data.
+\end{acknowledgments}
+\clearpage
+\raggedright
+\bibliographystyle{preprint}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,51 @@
+\subsection{Interval evidence}
+
+The recurrence calculation uses directed Arb balls at 256 and 512 bits with the two error radii in Eq.~\eqref{eq:raderr} and the degree tail in Eq.~\eqref{eq:tail}. For example the omitted-degree bound per dimensionless entry at $10M$ is below $2.51\times10^{-39}$ for every tabulated spin already at 256 bits. This is a bound on a particular absolute truncation error. Working precision, relative accuracy of a small eigenvalue, and accuracy of a measured physical parameter are distinct quantities.
+
+At each precision we evaluate five field sectors and six laboratory orientations for nine spins. The sixth laboratory orientation is oblique, with $\nv=(3/5,0,4/5)$ and $\ev=(0,5/13,12/13)$. For an independent extraction of its fractions, set
+\begin{equation}
+ C(\varphi)=\frac{T:[O_z(\varphi)T O_z(\varphi)^\top]}{T:T}
+ =w_0+w_1\cos\varphi+w_2\cos(2\varphi),
+\end{equation}
+where $O_z$ rotates about spin. Then $w_1=[1-C(\pi)]/2$ and $w_{0,2}=[1+C(\pi)\pm2C(\pi/2)]/4$, with the upper sign for $w_0$. This recovers the fractions by finite rotations instead of using the individual components of Eq.~\eqref{eq:w}.
+
+The comparison contains $99$ field and laboratory entries, $196$ tensor, absolute, and ratio entries, $10$ scaled ratios, and $90$ converted rates per run. Thus each run carries $395$ quantities. For three independent executions at two precisions, all $15$ pairings have overlapping intervals for every entry. The separate function-based implementation at both precisions overlaps all six datasets, giving $4740$ additional comparisons. It checks all $72$ data cells in Tables~\ref{tab:finite}--\ref{tab:si} at each precision. For a nontrivial rounded decimal the whole enclosure must lie inside its half-unit rounding interval. For a symmetry zero or a Schwarzschild identity the exact argument supplies the value and the interval must contain it.
+
+The five mode functions are also positive by interval evaluation on $4101$ closed cells covering $[1/4096,4095/4096]$. There are $4093$ intervals of width $1/4096$ followed by eight of width $1/32768$. The two endpoints of the physical spin domain require the analytic limits. Testing a finite interior cover is useful for detecting numerical instability near a removable singularity. The strict continuum results rest on Eqs.~\eqref{eq:kernel} and \eqref{eq:excess}, together with the inequalities of Sec.~\ref{sec:fields}.
+
+The interval calculations share the underlying FLINT arithmetic. Overlap gives a consistency check conditional on this implementation and the analytic tail bounds. The comparison also checks the precision, row ordering, degrees, signs, expected narrow zeros, and accuracy of the serialized balls. Each nonzero comparison entry must have at least $52$ relative bits in the primary records. At the two poles the $m=1$ amplitude tests cover degrees $1$ through $54$ for both precisions. They check the sign before squaring and compare the resulting reflected tensors.
+
+\subsection{Exact algebra and formal statements}
+
+The exact symbolic calculations use two sets of identities. One recovers the radial recurrence, the current reduction, and the fourth Cartesian derivatives directly, giving $41$ zero residuals and five deliberately nonzero challenges. The independent SymPy calculation checks $34$ groups containing $109$ scalar residuals counted with multiplicity. These include the four entries in Eq.~\eqref{eq:matrix}, the four Kinnersley coefficients and the sixteen entries in the Green formula. They include symmetry-related and identically zero components. The two quadrupole constructions use Cartesian differentiation and polarization of the homogeneous Taylor polynomial, respectively. Rational cancellation after clearing denominators is an identity on the regular domain. It does not evaluate a singular limit.
+
+\begin{table}[htbp]
+\caption{\label{tab:lean}Scope of the 80 distinct named statements in the Lean source, numbered by declaration order. The analytic input to each algebraic reduction is supplied separately.}
+\centering
+\begin{tabular}{cl}
+\toprule
+Declarations & Mathematical content\\
+\midrule
+1--25 & Gap, thermal inequalities, continuity and one-sided limits\\
+26--38 & Absorption products, transfer factors, power and torque\\
+39--58 & Vector and STF projection, null condition and laboratory values\\
+59--73 & Angular weights, leakage polynomial and its quadratic minimum\\
+74--80 & Surface gravity, asymptotics, positivity and calibration\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lean 4.37.1 checks the algebraic and inequality statements in Table~\ref{tab:lean}. Every named declaration was built from source against the pinned Mathlib dependency and examined individually. The reported dependencies are exactly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No admitted argument or additional axiom is used. Division in the formal expressions is total. We interpret a physical ratio only for nonzero denominator and the upper thermal endpoint by its one-sided limit. In particular the formal minimum starts with the second-order form in Eq.~\eqref{eq:loss}. The localization of its minimizer and the uniform remainder on bounded tilts are analytic arguments in Sec.~\ref{sec:minimum}.
+
+The proof tests compile $28$ valid controls and reject $28$ modified targets. Of the latter, $26$ reduce to false goals and two fail to match limit statements. In the latter cases uniqueness of the limit and $\pi>0$ distinguish the values. The separate Python tests require $45$ failures and nine successes over normal execution and the two optimization levels \texttt{-O} and \texttt{-OO}. The verifiers use explicit exceptions so optimization cannot remove a required comparison. These tests exercise selected failure modes. They do not measure the completeness of a physical theory.
+
+\clearpage
+\section{Discussion}\label{sec:end}
+
+Two operations that agree for the static Schwarzschild experiment separate on Kerr. Sending the source frequency to zero still leaves a frequency on a rotating generator, and aligning a leading field still leaves higher angular structure at finite radius. The first distinction accounts for the nonzero transverse dipole limit. The second accounts for the difference between the polar axial and equatorial vertical columns of Table~\ref{tab:finite}. At leading order both produce an axial electric field. Only the polar experiment enforces axisymmetry at every degree.
+
+For gravity the shear response changes how the angular pattern enters the noise. A tide rotating once around the spin axis samples a different radial product from a tide rotating twice. The former retains a finite response below the Schwarzschild value near extremality. The latter is sufficiently strong that even the small twice-rotating fraction of a transverse polar quadrupole yields enhancement. The supported-source calculation turns this statement about a tensor into one about an apparatus, with a specific requirement on its multipoles.
+
+There are two natural extensions of the calculation. The first is a uniform high-degree estimate for the frequency-dependent switched solution. Such an estimate would have to control the low-frequency neighborhood selected by Eq.~\eqref{eq:window} and the switching tails together. The second is a map from a specified conserved stress difference to a state norm including the nonradiative constraints. A finite-radius gravitational prediction would require that map and an actual apparatus model. Neither extension follows from increasing the working precision of the stationary calculation.
+
+Finally the extremal limit used here retains a fixed classical background through the extraction of the rate. Quantum fluctuations can change late-time predictions in near-extremal charged examples \cite{bt}. In Kerr, a long-lived torque would also raise the question of evolution of the spin. The calculation does not extrapolate the plateau indefinitely in a finite dynamical system. Within the stated limit the latitude dependence provides a direct test of the mechanism. Varying the direction cancels the real leading response, while an imaginary dipole amplitude and a distinct quadrupole channel set the residual loss.

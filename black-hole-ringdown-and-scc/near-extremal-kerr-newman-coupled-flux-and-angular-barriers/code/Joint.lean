@@ -1,0 +1,354 @@
+import Limit
+import Window
+import Moments
+import Thermal
+import Cone
+import Frames
+import Closure
+import Hilbert
+open Lean
+set_option maxHeartbeats 8000000
+run_cmd do
+  let ns : List Name := [
+    `KNRem.exp_sub_one_ne
+    , `KNRem.bose_deriv
+    , `KNRem.coth_bose
+    , `KNRem.near_factor
+    , `KNRem.flux_first_order
+    , `KNRem.by_parts
+    , `KNRem.continuation_solve
+    , `KNRem.covariance_identity
+    , `KNRem.occupation_split
+    , `KNRem.conversion_bound
+    , `KNRem.eta_small
+    , `KNRem.pole_first
+    , `KNRem.equator_first
+    , `KNRem.F1_average_coeffs
+    , `KNRem.F1_p2_coeffs
+    , `KNRem.log_env
+    , `KNRem.log_two_hundred
+    , `KNRem.err_linear
+    , `KNRem.sq_shift
+    , `KNRem.P_pos
+    , `KNRem.P_comb_pos
+    , `KNRem.Q_neg
+    , `KNRem.Q1_neg
+    , `KNRem.pole_pos
+    , `KNRem.equator_neg
+    , `KNRem.pole_neg_low
+    , `KNRem.equator_pos_high
+    , `KNRem.bipolar_ray
+    , `KNRem.all_pole_flips_below
+    , `KNRem.all_equator_flips_above
+    , `KNRem.strict_separation
+    , `KNRem.pole_flip_exists
+    , `KNRem.equator_flip_exists
+    , `KNRem.remainder_uniform
+    , `KNRem.pole_drift_up
+    , `KNRem.equator_drift_up
+    , `KNRem.massive_mode_negative
+    , `KNRem.massive_freeze
+    , `KNRem.electron_closes
+    , `KNRem.magnetic_sign
+    , `Drift.jacpos
+    , `Drift.jacsq
+    , `Drift.lambda_deriv
+    , `Drift.implicit_drift
+    , `Drift.positive_ratio
+    , `Drift.squared_bounds
+    , `Drift.root_equation
+    , `Drift.pole_derivative
+    , `Drift.pole_endpoints
+    , `Drift.pole_root
+    , `Drift.pole_denominator
+    , `Drift.pole_numerator
+    , `Drift.pole_jacobian
+    , `Drift.pole_alpha_slope
+    , `Drift.pole_lambda_slope
+    , `Drift.pole_certified
+    , `Drift.pole_comparison
+    , `Drift.pole_unique
+    , `Drift.pole_all_roots
+    , `Drift.equator_derivative
+    , `Drift.equator_endpoints
+    , `Drift.equator_root
+    , `Drift.equator_denominator
+    , `Drift.equator_numerator
+    , `Drift.equator_jacobian
+    , `Drift.equator_alpha_slope
+    , `Drift.equator_lambda_slope
+    , `Drift.equator_certified
+    , `Drift.equator_comparison
+    , `Drift.equator_unique
+    , `Drift.equator_all_roots
+    , `Drift.mean_derivative
+    , `Drift.mean_endpoints
+    , `Drift.mean_root
+    , `Drift.mean_denominator
+    , `Drift.mean_numerator
+    , `Drift.mean_jacobian
+    , `Drift.mean_alpha_slope
+    , `Drift.mean_lambda_slope
+    , `Drift.mean_certified
+    , `Drift.mean_comparison
+    , `Drift.mean_unique
+    , `Drift.mean_all_roots
+    , `Drift.nu_derivative
+    , `Drift.nu_endpoints
+    , `Drift.nu_root
+    , `Drift.nu_denominator
+    , `Drift.nu_numerator
+    , `Drift.nu_jacobian
+    , `Drift.nu_alpha_slope
+    , `Drift.nu_lambda_slope
+    , `Drift.nu_certified
+    , `Thermal.ordered_exponents
+    , `Thermal.horizon_difference
+    , `Thermal.half_gap
+    , `Thermal.eta_square
+    , `Thermal.eta_bounds
+    , `Thermal.denominator
+    , `Thermal.occ_loss
+    , `Thermal.c_excess
+    , `Thermal.c_bound
+    , `Thermal.quadratic_step
+    , `Thermal.small_conversion
+    , `Thermal.small_difference
+    , `Thermal.cov_step
+    , `Thermal.thermal_suppression
+    , `Thermal.shrinking_gap
+    , `Thermal.scalar_witness
+    , `Thermal.no_constant
+    , `Thermal.covariance_expand
+    , `Window.toP
+    , `Window.toQ
+    , `Window.toP1
+    , `Window.toQ1
+    , `Window.powers
+    , `Window.first_lower
+    , `Window.first_upper
+    , `Window.signed
+    , `Window.uniform
+    , `Window.sharp_order
+    , `Window.upward_pole
+    , `Window.upward_equator
+    , `Window.ray69
+    , `Window.ray69_window
+    , `Window.bipolar69
+    , `Window.demonstration
+    , `Window.edge_square
+    , `Window.edge_window
+    , `Window.edge_value
+    , `Window.rounded_positive
+    , `Window.rounded_negative
+    , `Window.inside_rounded_edge
+    , `Fold.leading_mean
+    , `Fold.leading_pole
+    , `Fold.leading_equator
+    , `Fold.first_mean
+    , `Fold.first_pole
+    , `Fold.first_equator
+    , `Fold.variation
+    , `Fold.monomial
+    , `Fold.bose_reflection
+    , `Fold.fermion_reflection
+    , `Fold.symmetrize
+    , `Fold.no_quartic
+    , `Fold.first_decomposition
+    , `Fold.leading_decomposition
+    , `Limits.pole_tangent
+    , `Limits.equator_tangent
+    , `Limits.small_error
+    , `Limits.sequence_drift
+    , `Limits.pole_limit
+    , `Limits.equator_limit
+    , `EnvBarrier.eig_plus
+    , `EnvBarrier.eig_minus
+    , `EnvBarrier.mu_plus_factor
+    , `EnvBarrier.mu_minus_factor
+    , `EnvBarrier.pairing_isometry
+    , `EnvBarrier.coupling_lower
+    , `EnvBarrier.mu_minus_lower
+    , `EnvBarrier.mu_minus_extremal
+    , `EnvBarrier.mu_order
+    , `EnvBarrier.channel_amgm
+    , `EnvBarrier.rotation_min
+    , `EnvBarrier.channel_sum
+    , `EnvBarrier.absorb
+    , `EnvBarrier.cross_split
+    , `EnvBarrier.norm_ge
+    , `EnvBarrier.resolvent_first
+    , `EnvBarrier.perturbation_at_corner
+    , `EnvBarrier.growth
+    , `EnvBarrier.dichotomy
+    , `EnvBarrier.near_exponent
+    , `EnvBarrier.near_rate
+    , `EnvBarrier.far_rate
+    , `EnvBarrier.total_exponent
+    , `EnvBarrier.octupole_beats_ten
+    , `EnvBarrier.tail_sum
+    , `EnvBarrier.sq_up
+    , `EnvBarrier.P_weak
+    , `EnvBarrier.Q_weak
+    , `EnvBarrier.weak_bipolar
+    , `EnvBarrier.weak_separation
+    , `EnvBarrier.weak_flips_exist
+    , `EnvBarrier.explicit_d0
+    , `EnvBarrier.relaxed_pole
+    , `EnvBarrier.relaxed_equator
+    , `EnvBarrier.vertical_delta
+    , `EnvBarrier.vertical_trace
+    , `EnvBarrier.midzone
+    , `EnvBarrier.near_zone_positive
+    , `EnvBarrier.outgoing_negative
+    , `KN.scalar_product
+    , `KN.product_norm
+    , `KN.complex_channel
+    , `KN.tower_bound
+    , `KN.main_form
+    , `KN.error_pair
+    , `KN.split_diagonal
+    , `KN.phase_abs
+    , `KN.phase_coercivity
+    , `KN.no_cutoff
+    , `KN.quotient_energy
+    , `KN.rate_normalize
+    , `KN.barrier_deriv
+    , `KN.real_phase
+    , `KN.vertical_phase
+    , `KN.strict_energy
+    , `KN.outgoing_ray
+    , `KN.excludes_outgoing
+    , `KN.spin_cap
+    , `KN.charge_sq
+    , `KN.charge_range
+    , `KN.exterior
+    , `KN.lambda_monotone
+    , `KN.s_monotone
+    , `KN.s_high
+    , `KN.s_low
+    , `KN.m_bound
+    , `KN.mu_cap
+    , `KN.moment_order
+    , `KN.channel_ranges
+    , `KN.high_v
+    , `KN.high_u
+    , `KN.loss_bound
+    , `KN.root_bootstrap
+    , `KN.abs_loss
+    , `KN.freq_cap
+    , `KN.low_offset
+    , `KN.low_minus
+    , `KN.low_plus
+    , `KN.low_k
+    , `KN.low_mu
+    , `KN.dipole_mu
+    , `KN.radial_start
+    , `KN.low_spin
+    , `KN.low_loss
+    , `KN.low_v_coefficient
+    , `KN.low_dipole_loss
+    , `KN.low_other_loss
+    , `KN.vertical_D
+    , `KN.vertical_radius
+    , `KN.compact_range
+    , `KN.compact_identity
+    , `KN.compact_error
+    , `KN.phase_frequency
+    , `KN.phase_square
+    , `KN.phase_ceiling
+    , `KN.lower_positive
+    , `KN.vertical_factors
+    , `KN.vertical_mu
+    , `KN.global_slack
+    , `KN.end_slack
+    , `KN.v_numerator
+    , `KN.v_budget
+    , `KN.v_middle
+    , `KN.u_budget
+    , `KN.phase_gap
+    , `KN.no_turning
+    , `KN.exp_sixteen
+    , `KN.log_two_hundred
+    , `KN.err_pos
+    , `KN.log_tangent
+    , `KN.err_linear
+    , `KN.env_mono
+    , `KN.hundred_implies
+    , `KN.err_budget
+    , `KN.env_pole_right
+    , `KN.env_eq_left
+    , `KN.env_bipolar
+    , `KN.env_zero_pole
+    , `KN.env_zero_eq
+    , `KN.env_order
+    , `KN.env_endpoint_pole
+    , `KN.env_endpoint_eq
+    , `KN.env_flips
+    , `KN.weak_point_pole
+    , `KN.weak_point_eq
+    , `KN.weak_point
+    , `KN.weak_pole_right
+    , `KN.weak_eq_left
+    , `KN.power_to_weak
+    , `KN.weak_overreach
+    , `KN.env_not_weak
+    , `KN.T_square
+    , `KN.C_square
+    , `KN.T_norm
+    , `KN.frame_orthogonal
+    , `KN.frame_sum
+    , `KN.frame_plus
+    , `KN.frame_minus
+    , `KN.v_identity
+    , `KN.u_identity
+    , `KN.complex_diagonal
+    , `KN.vertical_inverse
+    , `KN.vertical_resolvent
+    , `KN.difference_square
+    , `KN.v_offdiag
+    , `KN.u_offdiag
+    , `KN.gap_at_six_tenths
+    , `KN.safe_radius
+    , `KN.radius_criterion
+    , `KN.radius_high_charge
+    , `KN.radius_small_charge
+    , `KN.corner_radius
+    , `KN.pair_deriv
+    , `KN.split_pair
+    , `KN.pair_system
+    , `KN.pair_error
+    , `KN.error_forms
+    , `KN.hilbert_barrier
+    , `KN.loss_denominators
+    , `KN.unit_sqrt
+    , `KN.tau_ceiling
+    , `KN.v_full_bound
+    , `KN.u_full_bound
+    , `KN.actual_vertical_budget
+    , `KN.vertical_box
+    , `KN.real_normalized
+    , `KN.real_box
+    ]
+  let env ← getEnv
+  let mut previous : Array (Name × Expr) := #[]
+  for n in ns do
+    let some (.thmInfo info) := env.find? n | throwError "expected theorem {n}"
+    let typ := info.type.consumeMData
+    for (m, other) in previous do
+      if typ == other then
+        logInfo m!"Same type {m} and {n}"
+    previous := previous.push (n,typ)
+  logInfo m!"Imported {previous.size} theorem names"
+example (a : ℝ) : KNRem.P a = EnvBarrier.P a := by
+  unfold KNRem.P KNRem.F0 KNRem.F2 EnvBarrier.P
+  ring
+example (a : ℝ) : KNRem.Q a = EnvBarrier.Q a := by
+  unfold KNRem.Q KNRem.F0 KNRem.F2 EnvBarrier.Q
+  ring
+example (a : ℝ) : KNRem.P1 a = EnvBarrier.P1 a := by
+  unfold KNRem.P1 KNRem.E0 KNRem.E2 EnvBarrier.P1
+  ring
+example (a : ℝ) : KNRem.Q1 a = EnvBarrier.Q1 a := by
+  unfold KNRem.Q1 KNRem.E0 KNRem.E2 EnvBarrier.Q1
+  ring
